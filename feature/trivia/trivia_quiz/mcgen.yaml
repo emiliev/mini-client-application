@@ -1,0 +1,1020 @@
+# The interactive exemplar's spec (T-0078, P2-07). `mcgen gen trivia_quiz
+# --check` renders it and compares the render with this package, byte for
+# byte outside keep regions and owned files (plan 02 KD1, ADR-0017). The
+# package stays hand-built (ejected); gen writes only .mcgen/manifest.json.
+#
+# The archetype owns what every round shares: the play bloc (the engine
+# boundary, the pauses, quit, the hint, analytics), the results bloc (the
+# post pinned to the session epoch, sign-in, retry, play again), the flow,
+# the navigator, the barrel and the ids. The engine, the domain, the setup
+# bloc, the three pages and their widgets and painters, the flow state, the
+# analytics vocabulary, the flags, the test env and every step are the
+# module's own (owned): ADR-0014's engine is pure Dart and a module's rules
+# are what make it that module.
+schema: mcgen/1
+module: trivia_quiz
+tier: feature
+archetype: interactive
+ownership: ejected
+exemplar: true
+description: A timed 10-question trivia round with a pure-Dart scoring engine, instant feedback, a streak and a results breakdown.
+deps: [flutter_bloc, mc_analytics, mc_api_auth, mc_api_client, mc_api_errors, mc_ds_buttons, mc_ds_charts, mc_ds_feedback, mc_ds_layout, mc_ds_media, mc_ds_navigation, mc_ds_overlays, mc_ds_theme, mc_ds_tokens, mc_l10n_core, mc_media, mc_prelude, retrofit]
+dev_deps: [mc_fixtures_comics, mc_fixtures_editorial, mc_fixtures_identity, mc_fixtures_media, mc_mocked_backend, mc_storage, mc_test_utils, mocktail, test]
+owned:
+  - lib/src/domain/api/**
+  - lib/src/domain/engine/**
+  - lib/src/domain/model/round_seeds.dart
+  - lib/src/domain/model/trivia.dart
+  - lib/src/domain/model/trivia_analytics.dart
+  - lib/src/domain/model/trivia_dto.dart
+  - lib/src/domain/model/trivia_mapper.dart
+  - lib/src/domain/repository/**
+  - lib/src/domain/time/**
+  - lib/src/flags/**
+  - lib/src/flow/trivia_quiz_flow_state.dart
+  - lib/src/presentation/bloc/trivia_setup_*.dart
+  - lib/src/presentation/page/**
+  - lib/src/presentation/painter/**
+  - lib/src/presentation/widget/**
+  - test/architecture/**
+  - test/contract/**
+  - test/feature/util/**
+  - test/feature/trivia_quiz_scoring.feature
+  - test/flow_scope_test.dart
+  - test/painter/**
+  - test/unit/**
+# What opening an item of the finished round does is where interactive
+# features differ most.
+keep: [results.open]
+
+navigator:
+  name: TriviaQuizNavigator
+  doc: |-
+    What trivia_quiz needs from outside: intents in the feature's own
+    language, never routes (plan 01 §4.1). Implemented in
+    `app/wiring/chronicle_wiring` (T-0064). Only blocs call it.
+
+    The IX archetype's two methods (plan 01 §6.1).
+  outbound: [openComic(ComicId), requestSignIn() -> Future<bool>]
+
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: triviaSetupTitle
+      description: The setup page's app bar title.
+      text: {en: Trivia, de: Trivia, en_XA: "[Ţŕíṽíà ~~]"}
+    - key: triviaCategoryHeader
+      description: Header of the category list on the setup page.
+      text: {en: Category, de: Kategorie, en_XA: "[Çàţéĝóŕý ~~~]"}
+    - key: triviaDifficultyHeader
+      description: Header of the difficulty choice on the setup page.
+      text: {en: Difficulty, de: Schwierigkeit, en_XA: "[Ðíƒƒíçúļţý ~~~~]"}
+    - key: triviaQuestionCount
+      description: How many questions a category holds.
+      placeholders: {"count": {"type": "int"}}
+      text: {en: "{count, plural, =1{1 question} other{{count} questions}}", de: "{count, plural, =1{1 Frage} other{{count} Fragen}}", en_XA: "[{count, plural, =1{1 ǫúéšţíóñ} other{{count} ǫúéšţíóñš}} ~~~~~~~~~~~~~~~~~~~~~~]"}
+    - key: triviaBest
+      description: "A category's best score of the signed-in user, on the setup page."
+      placeholders: {"score": {"type": "int"}}
+      text: {en: "Best {score}", de: "Bestwert {score}", en_XA: "[Ɓéšţ {score} ~~~~]"}
+    - key: triviaEasy
+      description: The easy difficulty.
+      text: {en: Easy, de: Leicht, en_XA: "[Éàšý ~~]"}
+    - key: triviaMedium
+      description: The medium difficulty.
+      text: {en: Medium, de: Mittel, en_XA: "[Ṁéðíúɱ ~~]"}
+    - key: triviaHard
+      description: The hard difficulty.
+      text: {en: Hard, de: Schwer, en_XA: "[Ĥàŕð ~~]"}
+    - key: triviaSecondsPerQuestion
+      description: "The time limit of a difficulty, under its name."
+      placeholders: {"seconds": {"type": "int"}}
+      text: {en: "{seconds} s per question", de: "{seconds} s pro Frage", en_XA: "[{seconds} š þéŕ ǫúéšţíóñ ~~~~~~~~~]"}
+    - key: triviaStart
+      description: Starts a round of the chosen category and difficulty.
+      text: {en: Start, de: Starten, en_XA: "[Šţàŕţ ~~]"}
+    - key: triviaSetupError
+      description: Title of the setup page's error.
+      text: {en: The categories could not be loaded., de: Die Kategorien konnten nicht geladen werden., en_XA: "[Ţĥé çàţéĝóŕíéš çóúļð ñóţ ƀé ļóàðéð. ~~~~~~~~~~~~~~]"}
+    - key: triviaEmptyTitle
+      description: Title of the setup page when there are no categories.
+      text: {en: No trivia yet, de: Noch kein Quiz, en_XA: "[Ñó ţŕíṽíà ýéţ ~~~~~]"}
+    - key: triviaEmpty
+      description: Message of the setup page when there are no categories.
+      text: {en: There are no trivia categories yet., de: Es gibt noch keine Quiz-Kategorien., en_XA: "[Ţĥéŕé àŕé ñó ţŕíṽíà çàţéĝóŕíéš ýéţ. ~~~~~~~~~~~~~~]"}
+    - key: triviaQuestionOf
+      description: The play page's title.
+      placeholders: {"number": {"type": "int"}, "total": {"type": "int"}}
+      text: {en: "Question {number} of {total}", de: "Frage {number} von {total}", en_XA: "[Ǫúéšţíóñ {number} óƒ {total} ~~~~~~~~~~~]"}
+    - key: triviaQuit
+      description: Accessible label of the play page's close button.
+      text: {en: Quit, de: Beenden, en_XA: "[Ǫúíţ ~~]"}
+    - key: triviaQuitTitle
+      description: Title of the dialog that confirms quitting a round.
+      text: {en: Quit this round?, de: Diese Runde beenden?, en_XA: "[Ǫúíţ ţĥíš ŕóúñð? ~~~~~~]"}
+    - key: triviaQuitMessage
+      description: Message of the dialog that confirms quitting a round.
+      text: {en: Your answers so far will be lost., de: Deine bisherigen Antworten gehen verloren., en_XA: "[Ýóúŕ àñšŵéŕš šó ƒàŕ ŵíļļ ƀé ļóšţ. ~~~~~~~~~~~~~]"}
+    - key: triviaQuitConfirm
+      description: Confirms quitting a round.
+      text: {en: Quit, de: Beenden, en_XA: "[Ǫúíţ ~~]"}
+    - key: triviaQuitCancel
+      description: Cancels quitting a round.
+      text: {en: Keep playing, de: Weiterspielen, en_XA: "[Ķééþ þļàýíñĝ ~~~~]"}
+    - key: triviaSecondsLeft
+      description: Screen-reader label of the countdown.
+      placeholders: {"seconds": {"type": "int"}}
+      text: {en: "{seconds, plural, =1{1 second left} other{{seconds} seconds left}}", de: "{seconds, plural, =1{Noch 1 Sekunde} other{Noch {seconds} Sekunden}}", en_XA: "[{seconds, plural, =1{1 šéçóñð ļéƒţ} other{{seconds} šéçóñðš ļéƒţ}} ~~~~~~~~~~~~~~~~~~~~~~~~~~]"}
+    - key: triviaStreak
+      description: How many correct answers in a row.
+      placeholders: {"count": {"type": "int"}}
+      text: {en: "Streak {count}", de: "Serie {count}", en_XA: "[Šţŕéàķ {count} ~~~~~]"}
+    - key: triviaScore
+      description: "The score so far, on the play page."
+      placeholders: {"score": {"type": "int"}}
+      text: {en: "Score {score}", de: "Punkte {score}", en_XA: "[Šçóŕé {score} ~~~~~]"}
+    - key: triviaCorrect
+      description: "Feedback after a correct answer, with its points."
+      placeholders: {"points": {"type": "int"}}
+      text: {en: "Correct! +{points}", de: "Richtig! +{points}", en_XA: "[Çóŕŕéçţ! +{points} ~~~~~~~]"}
+    - key: triviaWrong
+      description: Feedback after a wrong answer.
+      text: {en: Wrong, de: Falsch, en_XA: "[Ŵŕóñĝ ~~]"}
+    - key: triviaTimeUp
+      description: Feedback after a question timed out.
+      text: {en: Time's up, de: Zeit abgelaufen, en_XA: "[Ţíɱé'š úþ ~~~]"}
+    - key: triviaAnswerWas
+      description: Feedback after a wrong answer or a timeout.
+      placeholders: {"answer": {"type": "String"}}
+      text: {en: "The answer was {answer}.", de: "Die Antwort war {answer}.", en_XA: "[Ţĥé àñšŵéŕ ŵàš {answer}. ~~~~~~~~~]"}
+    - key: triviaNext
+      description: Moves on to the next question.
+      text: {en: Next question, de: "Nächste Frage", en_XA: "[Ñéẋţ ǫúéšţíóñ ~~~~~]"}
+    - key: triviaSeeResults
+      description: "After the last question: shows the results."
+      text: {en: See results, de: Zum Ergebnis, en_XA: "[Šéé ŕéšúļţš ~~~~]"}
+    - key: triviaHint
+      description: Hides two wrong choices once per round; a correct answer then earns 50 points less.
+      text: {en: "50/50 hint (−50 points)", de: "50/50-Hinweis (−50 Punkte)", en_XA: "[50/50 ĥíñţ (−50 þóíñţš) ~~~~~~~~~]"}
+    - key: triviaRoundError
+      description: Title of the play page's error.
+      text: {en: This round could not be loaded., de: Diese Runde konnte nicht geladen werden., en_XA: "[Ţĥíš ŕóúñð çóúļð ñóţ ƀé ļóàðéð. ~~~~~~~~~~~~]"}
+    - key: triviaPaused
+      description: Shown over the countdown while it is paused.
+      text: {en: Paused, de: Pausiert, en_XA: "[Þàúšéð ~~]"}
+    - key: triviaResultsTitle
+      description: The results page's app bar title.
+      text: {en: Results, de: Ergebnis, en_XA: "[Ŕéšúļţš ~~]"}
+    - key: triviaCorrectCount
+      description: How many answers of the round were correct.
+      placeholders: {"correct": {"type": "int"}, "total": {"type": "int"}}
+      text: {en: "{correct} of {total} correct", de: "{correct} von {total} richtig", en_XA: "[{correct} óƒ {total} çóŕŕéçţ ~~~~~~~~~~~]"}
+    - key: triviaBestScore
+      description: The best score of the round's category.
+      placeholders: {"score": {"type": "int"}}
+      text: {en: "Best: {score}", de: "Bestwert: {score}", en_XA: "[Ɓéšţ: {score} ~~~~~]"}
+    - key: triviaNewBest
+      description: The round beat the best score of its category.
+      text: {en: New best!, de: Neuer Bestwert!, en_XA: "[Ñéŵ ƀéšţ! ~~~]"}
+    - key: triviaSaving
+      description: While the result is sent.
+      text: {en: "Saving your score…", de: "Dein Ergebnis wird gespeichert …", en_XA: "[Šàṽíñĝ ýóúŕ šçóŕé… ~~~~~~~]"}
+    - key: triviaNotSaved
+      description: The result could not be saved.
+      text: {en: Your score was not saved., de: Dein Ergebnis wurde nicht gespeichert., en_XA: "[Ýóúŕ šçóŕé ŵàš ñóţ šàṽéð. ~~~~~~~~~~]"}
+    - key: triviaSignedOut
+      description: "Signed out, on the results page."
+      text: {en: Sign in to save your score and see your best., de: "Melde dich an, um dein Ergebnis zu speichern und deinen Bestwert zu sehen.", en_XA: "[Šíĝñ íñ ţó šàṽé ýóúŕ šçóŕé àñð šéé ýóúŕ ƀéšţ. ~~~~~~~~~~~~~~~~~~]"}
+    - key: triviaSaveScore
+      description: "Signed out: asks to sign in and saves the result."
+      text: {en: Save your score, de: Ergebnis speichern, en_XA: "[Šàṽé ýóúŕ šçóŕé ~~~~~~]"}
+    - key: triviaSigningIn
+      description: While the app signs someone in to save the result.
+      text: {en: Waiting for you to sign in., de: Warte auf deine Anmeldung., en_XA: "[Ŵàíţíñĝ ƒóŕ ýóú ţó šíĝñ íñ. ~~~~~~~~~~]"}
+    - key: triviaBreakdownTitle
+      description: Header of the results' charts.
+      text: {en: Breakdown, de: Auswertung, en_XA: "[Ɓŕéàķðóŵñ ~~~]"}
+    - key: triviaOutcomeCorrect
+      description: "Donut segment and question row: a correct answer."
+      text: {en: Correct, de: Richtig, en_XA: "[Çóŕŕéçţ ~~]"}
+    - key: triviaOutcomeWrong
+      description: "Donut segment and question row: a wrong answer."
+      text: {en: Wrong, de: Falsch, en_XA: "[Ŵŕóñĝ ~~]"}
+    - key: triviaOutcomeTimeout
+      description: "Donut segment and question row: a question that timed out."
+      text: {en: Timed out, de: Zeit abgelaufen, en_XA: "[Ţíɱéð óúţ ~~~]"}
+    - key: triviaBreakdownSummary
+      description: Screen-reader summary of the outcome donut.
+      placeholders: {"correct": {"type": "int"}, "wrong": {"type": "int"}, "timeout": {"type": "int"}}
+      text: {en: "{correct} correct, {wrong} wrong, {timeout} timed out", de: "{correct} richtig, {wrong} falsch, {timeout} abgelaufen", en_XA: "[{correct} çóŕŕéçţ, {wrong} ŵŕóñĝ, {timeout} ţíɱéð óúţ ~~~~~~~~~~~~~~~~~~~~~]"}
+    - key: triviaPointsTitle
+      description: Header of the points bar chart.
+      text: {en: Points per question, de: Punkte pro Frage, en_XA: "[Þóíñţš þéŕ ǫúéšţíóñ ~~~~~~~]"}
+    - key: triviaPointsSummary
+      description: Screen-reader summary of the points bar chart.
+      placeholders: {"total": {"type": "int"}}
+      text: {en: "Points for each of the {total} questions", de: "Punkte für jede der {total} Fragen", en_XA: "[Þóíñţš ƒóŕ éàçĥ óƒ ţĥé {total} ǫúéšţíóñš ~~~~~~~~~~~~~~~~]"}
+    - key: triviaNoPoints
+      description: The points chart when every answer scored 0.
+      text: {en: No points this round., de: Keine Punkte in dieser Runde., en_XA: "[Ñó þóíñţš ţĥíš ŕóúñð. ~~~~~~~~]"}
+    - key: triviaPoints
+      description: A question's points in the question list.
+      placeholders: {"points": {"type": "int"}}
+      text: {en: "{points, plural, =1{1 point} other{{points} points}}", de: "{points, plural, =1{1 Punkt} other{{points} Punkte}}", en_XA: "[{points, plural, =1{1 þóíñţ} other{{points} þóíñţš}} ~~~~~~~~~~~~~~~~~~~~]"}
+    - key: triviaQuestionsTitle
+      description: Header of the question list on the results page.
+      text: {en: Questions, de: Fragen, en_XA: "[Ǫúéšţíóñš ~~~]"}
+    - key: triviaAboutComic
+      description: Opens the comic a question is about.
+      text: {en: About this comic, de: Zu diesem Comic, en_XA: "[Àƀóúţ ţĥíš çóɱíç ~~~~~~]"}
+    - key: triviaHintUsed
+      description: A question on which the 50/50 hint was used.
+      text: {en: Hint used, de: Hinweis genutzt, en_XA: "[Ĥíñţ úšéð ~~~]"}
+    - key: triviaPlayAgain
+      description: A new round of the same category and difficulty.
+      text: {en: Play again, de: Nochmal spielen, en_XA: "[Þļàý àĝàíñ ~~~~]"}
+
+bdd:
+  - feature: trivia_quiz
+    title: Playing a trivia round
+    description: |-
+      The setup lists the categories (and, signed in, the best score of each).
+      A round is ten questions of four choices, each with a countdown; an answer
+      is judged at once, with the points and the streak. The results show the
+      score, the correct count and the best score once the server has saved it.
+    background:
+      - "Given the backend serves {'trivia.default'}"
+      - "And the backend serves {'identity.default'}"
+    scenarios:
+      - title: "Characters / Easy: ten questions in turn, then the results with the score, the correct count and the best"
+        tags: [T-0064-AC1, smoke]
+        steps:
+          - "Given I am signed in as {'reader@mini-client.test'}"
+          - "When I open the trivia"
+          - "Then the setup shows the categories {'All categories, Characters, Comics, Creators'}"
+          - "And the category {'characters'} shows the best {1340}"
+          - "When I pick the category {'characters'} and the difficulty {'easy'}"
+          - "And I start the round"
+          - "And I play the answers {'C1000 C1000 W0 C0 C0 C0 C2000 C0 C0 C0'}"
+          - "Then the questions shown were those of the {'characters'} {'easy'} round of seed {42} in order"
+          - "And every question showed four choices and a countdown of {20} seconds"
+          - "And the results show {9} correct and the score the server saved"
+          - "And the results show the score as the new best of {'characters'} for {'reader@mini-client.test'}"
+          - "And the backend received {1} requests for {'POST /v1/me/trivia/results'}"
+          - "And the backend received {'POST /v1/me/trivia/results'} with the bearer of {'reader@mini-client.test'}"
+          - "And no error was reported"
+      - title: "Signed out, the setup shows no best and asks the server for none"
+        tags: [T-0064-AC1]
+        steps:
+          - "When I open the trivia"
+          - "Then the setup shows the categories {'All categories, Characters, Comics, Creators'}"
+          - "And no category shows a best score"
+          - "And the backend received {0} requests for {'GET /v1/me/trivia/best'}"
+      - title: "Back from the results, the setup shows the new best"
+        tags: [T-0064-AC1]
+        steps:
+          - "Given I am signed in as {'reader@mini-client.test'}"
+          - "When I open the trivia"
+          - "And I pick the category {'all'} and the difficulty {'easy'}"
+          - "And I start the round"
+          - "And I play the answers {'C1000 C0x9'}"
+          - "Then the results show the score {2622} and {10} correct"
+          - "And I see {'New best!'}"
+          - "When I go back"
+          - "Then the category {'all'} shows the best {2622}"
+      - title: Play again starts a new round of the same category and difficulty
+        tags: [T-0064-AC1]
+        steps:
+          - "Given the next round seeds are {'42, 7'}"
+          - "And I am signed in as {'reader@mini-client.test'}"
+          - "When I open the trivia"
+          - "And I pick the category {'comics'} and the difficulty {'hard'}"
+          - "And I start the round"
+          - "And I play the answers {'W1000 W0x9'}"
+          - "And I play again"
+          - "Then the round shows the first question of the {'comics'} {'hard'} round of seed {7}"
+      - title: The best scores follow the session
+        tags: [T-0064-AC1]
+        steps:
+          - "Given I am signed in as {'reader@mini-client.test'}"
+          - "When I open the trivia"
+          - "Then the category {'all'} shows the best {870}"
+          - "When {'collector@mini-client.test'} signs in elsewhere"
+          - "Then no category shows a best score"
+          - "And the backend received {2} requests for {'GET /v1/me/trivia/best'}"
+      - title: A best-score answer for a session that is gone is read again for the current one
+        tags: [T-0064-AC1]
+        steps:
+          - "Given I am signed in as {'reader@mini-client.test'}"
+          - "And the backend holds the next {'GET /v1/me/trivia/best'}"
+          - "When I open the trivia"
+          - "And the app sends {'GET /v1/me/trivia/best'}"
+          - "And {'reader@mini-client.test'} signs in elsewhere"
+          - "And the backend releases {'GET /v1/me/trivia/best'}"
+          - "Then the category {'all'} shows the best {870}"
+          - "And the backend received {2} requests for {'GET /v1/me/trivia/best'}"
+      - title: A user switch right before the best scores are sent sends nothing under the old user
+        tags: [T-0064-AC1]
+        steps:
+          - "Given I am signed in as {'reader@mini-client.test'}"
+          - "And {'collector@mini-client.test'} signs in just before the app sends {'GET /v1/me/trivia/best'}"
+          - "When I open the trivia"
+          - "And the app finishes writing to storage"
+          - "Then no category shows a best score"
+          - "And the backend received {'GET /v1/me/trivia/best'} with the bearer of {'collector@mini-client.test'}"
+          - "And the backend received {1} requests for {'GET /v1/me/trivia/best'}"
+      - title: A double tap on Start opens one round
+        tags: [T-0064-AC1]
+        steps:
+          - "Given the next round seeds are {'42, 7'}"
+          - "When I open the trivia"
+          - "And I tap {'Start'} twice in quick succession"
+          - "Then the round shows the first question of the {'all'} {'easy'} round of seed {42}"
+          - "And the backend received {1} requests for {'GET /v1/trivia/rounds'}"
+      - title: A failed read of the best scores keeps the categories usable
+        tags: [T-0064-AC1]
+        steps:
+          - "Given I am signed in as {'reader@mini-client.test'}"
+          - "And the backend fails {'GET /v1/me/trivia/best'} with {'server_error'}"
+          - "When I open the trivia"
+          - "Then the setup shows the categories {'All categories, Characters, Comics, Creators'}"
+          - "And no category shows a best score"
+      - title: "The categories fail, and Retry recovers"
+        tags: [T-0064-AC2]
+        steps:
+          - "Given the backend runs the scenario {'trivia.server_error'}"
+          - "When I open the trivia"
+          - "Then I see {'The categories could not be loaded.'}"
+          - "And I see {'The server had a problem. Please try again later.'}"
+          - "When the backend recovers"
+          - "And I tap {'Retry'}"
+          - "Then the setup shows the categories {'All categories, Characters, Comics, Creators'}"
+      - title: "With no categories, the setup shows the empty state"
+        tags: [T-0064-AC2]
+        steps:
+          - "Given the backend runs the scenario {'trivia.empty'}"
+          - "When I open the trivia"
+          - "Then I see {'No trivia yet'}"
+          - "And I see {'There are no trivia categories yet.'}"
+      - title: "The round fails to load, and Retry plays it"
+        tags: [T-0064-AC2]
+        steps:
+          - "Given the backend fails {'GET /v1/trivia/rounds'} with {'server_error'}"
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "Then I see {'This round could not be loaded.'}"
+          - "When the backend recovers"
+          - "And I tap {'Retry'}"
+          - "Then the round shows the first question of the {'all'} {'easy'} round of seed {42}"
+      - title: "A failed save shows the local score, not saved, and Retry saves exactly once"
+        tags: [T-0064-AC2]
+        steps:
+          - "Given I am signed in as {'reader@mini-client.test'}"
+          - "And the backend fails {'POST /v1/me/trivia/results'} with {'server_error'}"
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "And I play the answers {'C0 C0 W0x8'}"
+          - "Then the results show the score {325} and {2} correct"
+          - "And I see {'Your score was not saved. The server had a problem. Please try again later.'}"
+          - "When the backend recovers"
+          - "And I tap {'Retry'} twice in quick succession"
+          - "Then the results show the score {325} and {2} correct"
+          - "And I see {'Best: 870'}"
+          - "And I don't see {'New best!'}"
+          - "And the backend received {2} requests for {'POST /v1/me/trivia/results'}"
+          - "And the best of {'reader@mini-client.test'} for {'all'} is {870}"
+      - title: "Quitting asks first, and Confirm goes back to the setup"
+        tags: [T-0064-AC3]
+        steps:
+          - "When I open the trivia"
+          - "And I start the round"
+          - "And {1000} milliseconds pass"
+          - "And I ask to quit the round"
+          - "Then I see {'Quit this round?'}"
+          - "When I confirm the dialog"
+          - "Then the setup shows the categories {'All categories, Characters, Comics, Creators'}"
+      - title: "Opened at a round, confirming quit leaves the quiz"
+        tags: [T-0064-AC3]
+        steps:
+          - "When I open the round {'all'} {'easy'} of seed {42} over another screen"
+          - "And {3000} milliseconds pass"
+          - "And I ask to quit the round"
+          - "And I confirm the dialog"
+          - "Then the screen under the quiz is shown"
+      - title: "Quitting while the round loads leaves at once, with no dialog"
+        tags: [T-0064-AC3]
+        steps:
+          - "Given the backend holds {'GET /v1/trivia/rounds'}"
+          - "When I open the round {'all'} {'easy'} of seed {42} over another screen"
+          - "And I ask to quit the round"
+          - "Then I don't see {'Quit this round?'}"
+          - "And the screen under the quiz is shown"
+          - "When the backend releases {'GET /v1/trivia/rounds'}"
+          - "Then the screen under the quiz is shown"
+      - title: Quitting a round started from the setup while it loads drops the round when it arrives
+        tags: [T-0064-AC3]
+        steps:
+          - "Given the backend holds {'GET /v1/trivia/rounds'}"
+          - "When I open the trivia"
+          - "And I start the round"
+          - "And {1000} milliseconds pass"
+          - "And I ask to quit the round"
+          - "And the backend releases {'GET /v1/trivia/rounds'}"
+          - "Then the setup shows the categories {'All categories, Characters, Comics, Creators'}"
+          - "And no analytics event was tracked"
+          - "And no error was reported"
+      - title: "Signed out, Save your score asks to sign in and saves for that user"
+        tags: [T-0064-AC3]
+        steps:
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "And I play the answers {'C0 W0x9'}"
+          - "Then I see {'Sign in to save your score and see your best.'}"
+          - "And the backend received {0} requests for {'POST /v1/me/trivia/results'}"
+          - "When I tap {'Save your score'}"
+          - "Then the app was asked to sign in {1} times"
+          - "And I see {'Waiting for you to sign in.'}"
+          - "When signing in succeeds as {'collector@mini-client.test'}"
+          - "Then I see {'Best: 150'}"
+          - "And I see {'New best!'}"
+          - "And the backend received {1} requests for {'POST /v1/me/trivia/results'}"
+          - "And the backend received {'POST /v1/me/trivia/results'} with the bearer of {'collector@mini-client.test'}"
+      - title: "Signed out, backing out of signing in saves nothing"
+        tags: [T-0064-AC3]
+        steps:
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "And I play the answers {'C0 W0x9'}"
+          - "And I tap {'Save your score'} twice in quick succession"
+          - "Then the app was asked to sign in {1} times"
+          - "When signing in is cancelled"
+          - "Then I see {'Sign in to save your score and see your best.'}"
+          - "And the backend received {0} requests for {'POST /v1/me/trivia/results'}"
+      - title: "Signed out, a sign-in elsewhere and then backing out of the sheet saves nothing"
+        tags: [T-0064-AC3]
+        steps:
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "And I play the answers {'C0 W0x9'}"
+          - "And I tap {'Save your score'}"
+          - "And {'collector@mini-client.test'} signs in elsewhere"
+          - "And signing in is cancelled"
+          - "Then the backend received {0} requests for {'POST /v1/me/trivia/results'}"
+      - title: "Signed out, a sign-in answer of yes with nobody signed in saves nothing"
+        tags: [T-0064-AC3]
+        steps:
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "And I play the answers {'C0 W0x9'}"
+          - "And I tap {'Save your score'}"
+          - "And the sign in sheet answers yes but nobody is signed in"
+          - "Then I see {'Sign in to save your score and see your best.'}"
+          - "And the backend received {0} requests for {'POST /v1/me/trivia/results'}"
+      - title: "A user switch while the result is on its way drops the answer, and Retry saves for the new user"
+        tags: [T-0064-AC3]
+        steps:
+          - "Given I am signed in as {'reader@mini-client.test'}"
+          - "And the backend holds the next {'POST /v1/me/trivia/results'}"
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "And I play the answers {'C0x10'}"
+          - "And the app sends {'POST /v1/me/trivia/results'}"
+          - "And {'collector@mini-client.test'} signs in elsewhere"
+          - "And the backend releases {'POST /v1/me/trivia/results'}"
+          - "Then I see {'Your score was not saved. Something went wrong.'}"
+          - "And I don't see {'Best: 2625'}"
+          - "And the backend received {'POST /v1/me/trivia/results'} with a token of {'reader@mini-client.test'}"
+          - "When I tap {'Retry'}"
+          - "Then I see {'Best: 2625'}"
+          - "And the backend received {2} requests for {'POST /v1/me/trivia/results'}"
+          - "And the best of {'collector@mini-client.test'} for {'all'} is {2625}"
+      - title: "A user switch right before the result is sent sends nothing under the old user, and Retry saves for the new one"
+        tags: [T-0064-AC3]
+        steps:
+          - "Given I am signed in as {'reader@mini-client.test'}"
+          - "And {'collector@mini-client.test'} signs in just before the app sends {'POST /v1/me/trivia/results'}"
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "And I play the answers {'C0x10'}"
+          - "And the app finishes writing to storage"
+          - "Then I see {'Your score was not saved. Something went wrong.'}"
+          - "And the backend received {0} requests for {'POST /v1/me/trivia/results'}"
+          - "When I tap {'Retry'}"
+          - "Then I see {'Best: 2625'}"
+          - "And the backend received {1} requests for {'POST /v1/me/trivia/results'}"
+          - "And the backend received {'POST /v1/me/trivia/results'} with the bearer of {'collector@mini-client.test'}"
+          - "And the best of {'reader@mini-client.test'} for {'all'} is {870}"
+      - title: "A question about a comic opens it once, even on a double tap"
+        tags: [T-0064-AC3]
+        steps:
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "And I play the answers {'W0x10'}"
+          - "And I tap the comic of the first question about a comic twice in quick succession"
+          - "Then the app was asked to open the comic of the first question about a comic once"
+      - title: "The round is tracked: started, each answer, finished, and the three screens"
+        tags: [T-0064-AC1, T-0064-AC7]
+        steps:
+          - "When I open the trivia"
+          - "And I pick the category {'creators'} and the difficulty {'hard'}"
+          - "And I start the round"
+          - "And I play the answers {'C1000 C9000 W0 N0 C2600 C5000 C7500 C0 W0 C0'}"
+          - "Then the analytics event {'trivia_round_started'} was tracked with"
+          - "  | 'key'        | 'json'       |"
+          - "  | 'category'   | '\"creators\"' |"
+          - "  | 'difficulty' | '\"hard\"'     |"
+          - "And the answers were tracked with the buckets {'q1 q4 q1 timeout q2 q3 q4 q1 q1 q1'}"
+          - "And the analytics event {'trivia_round_finished'} was tracked with"
+          - "  | 'key'   | 'json'   |"
+          - "  | 'score' | '1099'   |"
+          - "And the screens tracked are {'trivia_setup, trivia_play, trivia_results'}"
+      - title: "With the hint experiment on, the 50/50 hint hides two wrong choices once per round"
+        tags: [T-0064-AC6]
+        steps:
+          - "Given the experiment {'trivia_hint'} is in variant {'hint'}"
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "And I use the hint"
+          - "Then the question shows only the correct choice and one wrong choice"
+          - "And the hint is not offered"
+          - "When I answer {'C'} after {0} milliseconds"
+          - "Then the question shows {'Correct! +100'}"
+          - "And the question shows {'Hint used'}"
+          - "When I go to the next question"
+          - "Then the hint is not offered"
+          - "And the question shows four choices"
+      - title: "A hint asked for as the app leaves the foreground does nothing, and is still there on return"
+        tags: [T-0064-AC6]
+        steps:
+          - "Given the experiment {'trivia_hint'} is in variant {'hint'}"
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "And I tap the hint as the app becomes inactive"
+          - "Then the question shows four choices"
+          - "When the app lifecycle becomes {'resumed'}"
+          - "Then the hint is offered"
+          - "When I use the hint"
+          - "Then the question shows only the correct choice and one wrong choice"
+      - title: Without the hint experiment there is no hint
+        tags: [T-0064-AC6]
+        steps:
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "Then the hint is not offered"
+  - feature: trivia_quiz_l10n
+    title: The quiz in German and in the pseudo-locale
+    description: |-
+      Every page reads in the device's language, and nothing overflows at the
+      default text size or at twice that size, in German and in the pseudo-locale
+      (longer strings with accents).
+    background:
+      - "Given the backend serves {'trivia.default'}"
+      - "And the backend serves {'identity.default'}"
+    scenarios:
+      - title: In German at <scale>x every page reads German and nothing overflows
+        tags: [T-0064-AC4, l10n]
+        steps:
+          - "Given the device locale is {'de'}"
+          - "And the text scale is <scale>"
+          - "And I am signed in as {'reader@mini-client.test'}"
+          - "When I open the trivia"
+          - "Then I see {'Kategorie'}"
+          - "And I see {'Schwierigkeit'}"
+          - "And I see {'Bestwert 870'}"
+          - "And nothing overflows"
+          - "When I start the round"
+          - "And I answer {'W'} after {1000} milliseconds"
+          - "Then I see {'Frage 1 von 10'}"
+          - "And the question shows {'Falsch'}"
+          - "And nothing overflows"
+          - "When I go to the next question"
+          - "And I play the answers {'C0 W0x8'}"
+          - "Then I see {'Ergebnis'}"
+          - "And I see {'1 von 10 richtig'}"
+          - "And I see {'Bestwert: 870'}"
+          - "And nothing overflows"
+        examples:
+          - ["scale"]
+          - ["1"]
+          - ["2"]
+      - title: In the pseudo-locale at <scale>x nothing overflows on any page
+        tags: [T-0064-AC4, l10n]
+        steps:
+          - "Given the pseudo-locale is active"
+          - "And the text scale is <scale>"
+          - "When I open the trivia"
+          - "Then I see {'[Çàţéĝóŕý ~~~]'}"
+          - "And nothing overflows"
+          - "When I start the round"
+          - "And I answer {'C'} after {1000} milliseconds"
+          - "Then nothing overflows"
+          - "When I go to the next question"
+          - "And I play the answers {'W0 N0 W0x7'}"
+          - "Then I see {'[Šàṽé ýóúŕ šçóŕé ~~~~~~]'}"
+          - "And nothing overflows"
+        examples:
+          - ["scale"]
+          - ["1"]
+          - ["2"]
+      - title: In German the quit dialog reads German
+        tags: [T-0064-AC4, l10n]
+        steps:
+          - "Given the device locale is {'de'}"
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "And I ask to quit the round"
+          - "Then I see {'Diese Runde beenden?'}"
+          - "And I see {'Weiterspielen'}"
+          - "And nothing overflows"
+  - feature: trivia_quiz_scoring
+    title: "Scoring a round, exactly as the server does"
+    description: |-
+      The quiz's engine scores every answer at once, for instant feedback, with
+      the rules of mc_fixtures_editorial's CONTRACT.md; the server scores the
+      submitted round again and its score is the one kept. The worked examples of
+      the contract are the Examples below, row for row (a test checks the two
+      tables are the same). Each row is played through the flow on the seed-42
+      round of every category, with fake time setting how long each answer took:
+      the score shown while the result is saved is the engine's, and once saved
+      it is the server's, and both are the row's. A no-answer (`N<ms>`) can only
+      happen in the app by letting the time run out, which scores the same (0,
+      and the streak resets).
+    background:
+      - "Given the backend serves {'trivia.default'}"
+      - "And the backend serves {'identity.default'}"
+      - "And I am signed in as {'reader@mini-client.test'}"
+    scenarios:
+      - title: "<id>: the answers <answers> on <difficulty> score <score> with <correct> correct, locally and on the server"
+        tags: [T-0064-AC6]
+        steps:
+          - "Given the backend holds the next {'POST /v1/me/trivia/results'}"
+          - "When I open the round {'all'} {<difficulty>} of seed {42}"
+          - "And I play the answers {<answers>}"
+          - "Then the results show the score {<score>} and {<correct>} correct"
+          - "And I see {'Saving your score…'}"
+          - "When the backend releases {'POST /v1/me/trivia/results'}"
+          - "Then the results show the score {<score>} and {<correct>} correct"
+          - "And the result was saved with the answers {<answers>}"
+          - "And no error was reported"
+        examples:
+          - ["id", "difficulty", "answers", "score", "correct"]
+          - ["'E1'", "'easy'", "'C0 W0x9'", "150", "1"]
+          - ["'E2'", "'easy'", "'C5000 W0x9'", "137", "1"]
+          - ["'E3'", "'easy'", "'C10000 W0x9'", "125", "1"]
+          - ["'E4'", "'easy'", "'C19999 W0x9'", "100", "1"]
+          - ["'E5'", "'easy'", "'C20000 W0x9'", "0", "0"]
+          - ["'E6'", "'easy'", "'C20001 W0x9'", "0", "0"]
+          - ["'E7'", "'medium'", "'C7000 W0x9'", "126", "1"]
+          - ["'E8'", "'hard'", "'C3333 W0x9'", "133", "1"]
+          - ["'E9'", "'easy'", "'W0x10'", "0", "0"]
+          - ["'E10'", "'easy'", "'N0x10'", "0", "0"]
+          - ["'E11'", "'easy'", "'C0 C0 W0x8'", "325", "2"]
+          - ["'E12'", "'easy'", "'C0 C0 C0 W0 C0 C0 N0 C0 C0 C0'", "1375", "8"]
+          - ["'E13'", "'easy'", "'C0x10'", "2625", "10"]
+          - ["'E14'", "'hard'", "'C1000 C2000 C3000 W0x7'", "495", "3"]
+          - ["'E15'", "'medium'", "'C14999x10'", "2125", "10"]
+          - ["'E16'", "'easy'", "'C0 C20000 C0 C0 W0x6'", "475", "3"]
+          - ["'E17'", "'easy'", "'C0 C0 W19999 C0 W0x6'", "475", "3"]
+      - title: "<id>: with the 50/50 hint, the answers <answers> on <difficulty> score <score>, locally and on the server"
+        tags: [T-0064-AC6]
+        steps:
+          - "Given the experiment {'trivia_hint'} is in variant {'hint'}"
+          - "And the backend holds the next {'POST /v1/me/trivia/results'}"
+          - "When I open the round {'all'} {<difficulty>} of seed {42}"
+          - "And I play the answers {<answers>}"
+          - "Then the results show the score {<score>} and {<correct>} correct"
+          - "When the backend releases {'POST /v1/me/trivia/results'}"
+          - "Then the results show the score {<score>} and {<correct>} correct"
+          - "And the result was saved with the answers {<answers>}"
+          - "And no error was reported"
+        examples:
+          - ["id", "difficulty", "answers", "score", "correct"]
+          - ["'H1'", "'easy'", "'C0h W0x9'", "100", "1"]
+          - ["'H2'", "'easy'", "'C0 C0h C0 W0x7'", "475", "3"]
+          - ["'H3'", "'easy'", "'W0h C0 W0x8'", "150", "1"]
+          - ["'H4'", "'hard'", "'C9999h W0x9'", "50", "1"]
+          - ["'H5'", "'easy'", "'N0h C0x9'", "2250", "9"]
+      - title: "Seed 42 gives the same round every time, and the engine's score is the server's"
+        tags: [T-0064-AC6]
+        steps:
+          - "When I open the round {'characters'} {'medium'} of seed {42}"
+          - "And I play the answers {'C0 W0 C1500 N0 C0 C0 W0 C0 C7000 C0'}"
+          - "Then the questions shown were those of the {'characters'} {'medium'} round of seed {42} in order"
+          - "And the results show the score {1121} and {7} correct"
+          - "And the result was saved with the answers {'C0 W0 C1500 N0 C0 C0 W0 C0 C7000 C0'}"
+          - "And no error was reported"
+      - title: "When the server's score differs from the engine's, the server's is shown and the mismatch is reported once"
+        tags: [T-0064-AC6]
+        steps:
+          - "Given the server scores every round {999}"
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "And I play the answers {'C0x10'}"
+          - "Then the results show the score {999} and {10} correct"
+          - "And the points per question are {'999 0 0 0 0 0 0 0 0 0'}"
+          - "And {1} errors were reported"
+  - feature: trivia_quiz_timer
+    title: "The countdown, under fake time"
+    description: |-
+      Each question has its own limit (20, 15 and 10 seconds by difficulty). The
+      countdown ends the question exactly at the limit: one millisecond before,
+      the question is still open. It runs only while someone can play: in the
+      background, under the quit dialog or covered by another screen it stops,
+      and it goes on from where it stopped. With reduce motion the ring is not
+      drawn: the number only. The app draws no frame while it is hidden or
+      paused, so those checks come once it is back in the foreground.
+    background:
+      - "Given the backend serves {'trivia.default'}"
+    scenarios:
+      - title: "On <difficulty> the question times out at <limit> ms, not one millisecond before"
+        tags: [T-0064-AC6]
+        steps:
+          - "When I open the round {'all'} {<difficulty>} of seed {42}"
+          - "Then the question is open with {<seconds>} seconds left"
+          - "When {<before>} milliseconds pass"
+          - "Then the question is open with {1} seconds left"
+          - "When {1} milliseconds pass"
+          - "Then the question timed out"
+          - "And the analytics event {'trivia_answer'} was tracked with"
+          - "  | 'key'            | 'json'      |"
+          - "  | 'correct'        | 'false'     |"
+          - "  | 'elapsed_bucket' | '\"timeout\"' |"
+        examples:
+          - ["difficulty", "seconds", "limit", "before"]
+          - ["'easy'", "20", "20000", "19999"]
+          - ["'medium'", "15", "15000", "14999"]
+          - ["'hard'", "10", "10000", "9999"]
+      - title: On <difficulty> a millisecond past the limit the question has timed out
+        tags: [T-0064-AC6]
+        steps:
+          - "When I open the round {'all'} {<difficulty>} of seed {42}"
+          - "And {<after>} milliseconds pass"
+          - "Then the question timed out"
+        examples:
+          - ["difficulty", "after"]
+          - ["'easy'", "20001"]
+          - ["'medium'", "15001"]
+          - ["'hard'", "10001"]
+      - title: "In the background (<state>) the countdown stops, and it resumes where it stopped"
+        tags: [T-0064-AC6]
+        steps:
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "And {5000} milliseconds pass"
+          - "And the app lifecycle becomes {<state>}"
+          - "And {60000} milliseconds pass"
+          - "And the app lifecycle becomes {'resumed'}"
+          - "Then the question is open with {15} seconds left"
+          - "When {14999} milliseconds pass"
+          - "Then the question is open with {1} seconds left"
+          - "When {1} milliseconds pass"
+          - "Then the question timed out"
+        examples:
+          - ["state"]
+          - ["'inactive'"]
+          - ["'hidden'"]
+          - ["'paused'"]
+      - title: "A tap on the correct choice at the limit is a timeout, and no choice is marked as the player's"
+        tags: [T-0064-AC6]
+        steps:
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "And I answer {'C'} after {20000} milliseconds"
+          - "Then the question timed out"
+          - "And the choices carry the marks {''}"
+      - title: A judged answer marks the player's choice
+        tags: [T-0064-AC6]
+        steps:
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "And I answer {'W'} after {1000} milliseconds"
+          - "Then the choices carry the marks {'cross'}"
+          - "When I go to the next question"
+          - "And I answer {'C'} after {1000} milliseconds"
+          - "Then the choices carry the marks {'check'}"
+      - title: Time in the background does not count towards an answer
+        tags: [T-0064-AC6]
+        steps:
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "And {4000} milliseconds pass"
+          - "And the app lifecycle becomes {'paused'}"
+          - "And {90000} milliseconds pass"
+          - "And the app lifecycle becomes {'resumed'}"
+          - "And I answer {'C'} after {1000} milliseconds"
+          - "Then the question shows {'Correct! +137'}"
+      - title: "The countdown stops while the quit dialog is open, and Cancel resumes the round"
+        tags: [T-0064-AC3, T-0064-AC6]
+        steps:
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "And {5000} milliseconds pass"
+          - "And I ask to quit the round"
+          - "Then I see {'Quit this round?'}"
+          - "And the countdown shows it is paused"
+          - "When {60000} milliseconds pass"
+          - "And I keep playing"
+          - "Then the question is open with {15} seconds left"
+          - "When I answer {'C'} after {5000} milliseconds"
+          - "Then the question shows {'Correct! +125'}"
+      - title: With reduce motion the countdown is the number only
+        tags: [T-0064-AC4]
+        steps:
+          - "Given reduce motion is on"
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "Then the countdown is the number only"
+          - "When {3000} milliseconds pass"
+          - "Then the question is open with {17} seconds left"
+          - "And the countdown is the number only"
+      - title: Without reduce motion the countdown is a ring around the number
+        tags: [T-0064-AC4]
+        steps:
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "Then the countdown is a ring around the number"
+
+options:
+  prefix: Trivia
+  timed: true
+  ids:
+    - name: ComicId
+      type: int
+      doc: |-
+        A comic's id in this feature's own vocabulary (features never share types,
+        plan 01 §4.3): a question about one comic opens it by this id, so the
+        barrel exports it with the navigator.
+
+        An extension type: an `int` at run time, but not interchangeable with
+        other ids at compile time.
+  request:
+    - {name: category, type: String}
+    - {name: difficulty, type: String}
+  files:
+    engine: domain/engine/trivia_engine.dart
+    models: domain/model/trivia.dart
+    seeds: domain/model/round_seeds.dart
+    analytics: domain/model/trivia_analytics.dart
+    ticker: domain/time/trivia_ticker.dart
+    flags: flags/trivia_quiz_flags.dart
+  names:
+    engine: TriviaEngine
+    phase: RoundPhase
+    seeds: RoundSeeds
+    request: RoundRequest
+    finished: FinishedRound
+    answered: AnsweredQuestion
+    ticker: TriviaTicker
+    clock: QuestionClock
+    setup_page: TriviaSetupPage
+    play_page: TriviaPlayPage
+    results_page: TriviaResultsPage
+    setup_screen: triviaSetupScreen
+    play_screen: triviaPlayScreen
+    results_screen: triviaResultsScreen
+  play:
+    fetch: fetchRound
+    fetch_args: |-
+      category: request.category,
+      difficulty: request.difficulty,
+      seed: _seed ??= request.seed ?? _seeds.next(),
+    answer: "choiceId, elapsedMs: _clock.elapsedMs"
+    finished: |-
+      FinishedRound(
+        round: engine.round,
+        answers: engine.answers,
+        score: engine.score,
+        correct: engine.correct,
+      )
+    view_setup: |-
+      final revealed = engine.revealed;
+      final elapsed = revealed?.elapsedMs ?? _clock.elapsedMs;
+    hint_offered: _flags.variant(triviaHint) == triviaHintOn
+    hint_flags_type: FeatureFlagsReader
+    on_started: _tracker.roundStarted(round.category, round.difficulty.name);
+    on_answered: |-
+      _tracker.answered(
+        answered.outcome,
+        answered.elapsedMs,
+        _engine!.question.limitMs,
+      );
+    on_finished: _tracker.roundFinished(engine.score);
+  view:
+    - {name: question, type: TriviaQuestion, from: engine.question}
+    - {name: number, type: int, from: engine.index + 1, doc: From 1.}
+    - {name: total, type: int, from: engine.total}
+    - {name: remainingMs, type: int, from: "engine.remainingMs(elapsed)", doc: "What is left on the countdown; frozen while paused and once revealed."}
+    - {name: answer, type: "AnsweredQuestion?", from: revealed, doc: "The judged answer, once the question is revealed; null while asking."}
+    - {name: score, type: int, from: engine.score}
+    - {name: streak, type: int, from: engine.streak}
+    - {name: hidden, type: "Set<String>", from: engine.hiddenChoices, doc: "The choices the 50/50 hint hid."}
+    - {name: hintOffered, type: bool, from: "_hintOffered && engine.canUseHint", doc: "Whether the hint can be used now."}
+    - {name: paused, type: bool, from: "_pauses.isNotEmpty"}
+    - {name: confirmingQuit, type: bool, from: _confirmingQuit, doc: The quit dialog should be open.}
+    - {name: isLast, type: bool, from: engine.isLast}
+  results:
+    submit: |-
+      finished.round.id,
+      finished.answers,
+    play_again: |-
+      final round = finished.round;
+      _flow.update(
+        (s) => s.copyWith(
+          result: null,
+          round: RoundRequest(
+            category: round.category,
+            difficulty: round.difficulty.name,
+            seed: _seeds.next(),
+          ),
+        ),
+      );
+    server_type: ServerResult
+    open: openComic
+    round_id: finished.round.id
+  tests:
+    architecture: T-0064-AC7
+  prose:
+    barrel.preamble: |-
+      The public surface (R4, checked by mc_arch_check and the architecture
+      test): the flow, its navigator and the navigator's argument type. No
+      `library;` directive (Tide's `unnecessary_library_directive`).
+    pubspec.preamble: |-
+      T-0064 (P1-23): the trivia_quiz exemplar feature (archetype IX). Phase D's
+      generators copy this package's shape for every interactive feature (plan 01
+      §3.3, §6.1).
+    navigator.openComic: |-
+      A question of the finished round is about this comic: hands over to the
+      comic's page. The results page offers it, so a round is never left
+      half-played for it.
+    navigator.requestSignIn: |-
+      Saving a score needs a signed-in user. Completes with true once someone
+      signed in, false when the user backed out. The feature does not know
+      how signing in works; the app decides.
+    flow.doc: |-
+      The feature's only entry point (R4): pick a category and a difficulty,
+      play a timed round of ten questions, see the results. Its comics and
+      signing in leave the feature through [navigator].
+
+      The app builds it from a route (`/trivia`, or `/trivia/play?...` with a
+      [category], [difficulty] and [seed], chronicle_wiring) with the
+      navigator implementation from its wiring, a monotonic [clock] and a seed
+      source; tests pass a mock, the fake clock of the test binding and a fixed
+      seed (ADR-0014). Opened at a round, the flow has no setup page, so
+      leaving the round leaves the flow.
+
+      Its three pages are screens: `trivia_setup`, `trivia_play` and
+      `trivia_results`, tracked from inside the flow by
+      `AnalyticsFlowObserver` (ADR-0012).
+
+      Immutable after creation: the flow reads [navigator], [clock] and
+      [nextSeed] once, when its scope opens. A different round builds a new
+      flow (its `FeatureFlow` is keyed by it).
+    flow.clock_doc: "Monotonic milliseconds: the countdown's time (ADR-0014)."
+    flow.next_seed_doc: A new round seed (0 to 2^31 - 1) when the player starts a round.
+    flow.request_doc: |-
+      With [difficulty], opens the flow at that round (`/trivia/play`). The
+      server checks both: an unknown one shows the round's error.
+    play.doc: |-
+      The play page: loads the round, wraps the engine, and runs the
+      countdown on the injected ticker (ADR-0014).
+
+      - **The engine judges, the bloc keeps time.** A question's elapsed time
+        is the [QuestionClock]'s reading when the answer arrives; the engine
+        scores it as the server will. A one-shot timer ends the question at its
+        limit exactly (`limit - 1` still counts), a periodic one redraws the
+        countdown every [TriviaTicker.frame].
+      - **The countdown runs only while someone can play.** It pauses while the
+        app is in the background, while another screen or a popup covers the
+        round, and while the quit dialog is open, and resumes from where it
+        stopped: paused time never counts.
+      - **Quit asks first.** A round in progress opens the confirm dialog
+        (paused); Cancel resumes, Confirm leaves the round. With no round yet
+        (loading, failed) it leaves at once.
+      - **The hint** (`trivia_hint` in the `hint` variant, read once per round)
+        hides two wrong choices once per round, on the question being asked.
+      - **Analytics:** `trivia_round_started` when the first question shows,
+        `trivia_answer` per question, `trivia_round_finished` with the engine's
+        score after the last.
+    play.left: |-
+      The round was left (quit). A round that loads after that is dropped:
+      no engine, no `trivia_round_started`, no timers (review round).
+    play.hint_wait: |-
+      Paused (background, covered, the quit dialog), nobody can see the
+      question: the hint waits, and stays available (review round).
+    play.event.next: Next question (or the results, after the last).
+    play.event.use_hint: The 50/50 hint was tapped.
+    play.state.playing: A question is asked or revealed.
+    play.view.doc: What the play page shows of the current question.
+    results.guard: |-
+      How long after opening a comic a second open of the same comic is
+      ignored: the second tap of a double tap (the other exemplars' value).
+    results.doc: |-
+      The results page: saves the round on the server, which scores it again
+      (its score is authoritative), and shows the best score.
+
+      - **Signed in** when the page opens: the result is posted at once,
+        pinned to that session epoch (T-0050).
+      - **Signed out:** the page shows the local score and offers "Save your
+        score". A tap awaits `requestSignIn()`; on true, with someone signed
+        in, the result is posted for that user, pinned to the epoch read right
+        after the answer. On false nothing is sent.
+      - **Every await is a session boundary** (F-0040 fact 21). An answer that
+        arrives under another epoch than the one its post was pinned to is
+        dropped: nothing it says is shown, and the page offers to save for the
+        session now current (Retry signed in, the sign-in offer signed out). A
+        switch just before the post leaves is rejected before any bearer is
+        attached, so a result never goes out under another user's token.
+      - **A failed post** keeps the local score with "Not saved" and Retry;
+        Retry posts once (a second tap finds it saving).
+      - **The server's score wins.** When it differs from the engine's, the
+        server's is shown and [TriviaScoreMismatch] is reported once.
+      - **A comic** of a question opens through the navigator, once per tap
+        (a double tap opens it once).
+    results.event.play_again: A new round of the same category and difficulty.
+    results.event.open: A question's comic was tapped.
+    results.state.doc: |-
+      The results page's save state (Tide's shape, R16). The round itself, as
+      the engine scored it, is [TriviaResultsBloc.finished].
+    results.state.saved: "Saved: the server's score (authoritative) and the best score."
+    results.state.signing_in: |-
+      The app is signing someone in for this save (`requestSignIn()`). A
+      static message, no spinner: it may wait indefinitely (F-0048 §5.10).

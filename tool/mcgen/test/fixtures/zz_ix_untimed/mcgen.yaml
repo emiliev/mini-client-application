@@ -1,0 +1,321 @@
+# Throwaway interactive probe (T-0078-AC3): never committed under feature/;
+# tool/mcgen/tool/T-0078-AC3_ix_probe.sh copies it there, generates it and
+# runs it under Bazel. The owned files beside it are trivia_quiz's under
+# another module name, with this probe's own engine and rules.
+schema: mcgen/1
+module: zz_ix_untimed
+tier: feature
+archetype: interactive
+ownership: mixed
+description: A throwaway untimed interactive round (T-0078-AC3).
+deps: [flutter_bloc, mc_analytics, mc_api_auth, mc_api_client, mc_api_errors, mc_ds_buttons, mc_ds_charts, mc_ds_feedback, mc_ds_layout, mc_ds_media, mc_ds_navigation, mc_ds_overlays, mc_ds_theme, mc_ds_tokens, mc_l10n_core, mc_media, mc_prelude, retrofit]
+dev_deps: [mc_fixtures_comics, mc_fixtures_editorial, mc_fixtures_identity, mc_fixtures_media, mc_mocked_backend, mc_storage, mc_test_utils, mocktail, test]
+keep: [results.open]
+
+navigator:
+  name: ZzIxUntimedNavigator
+  doc: |-
+    What zz_ix_untimed needs from outside: intents in the feature's own language,
+    never routes (plan 01 section 4.1).
+  outbound: [openComic(ComicId), requestSignIn() -> Future<bool>]
+
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: triviaSetupTitle
+      description: The setup page's app bar title.
+      text: {en: Trivia, de: Trivia, en_XA: "[Ţŕíṽíà ~~]"}
+    - key: triviaCategoryHeader
+      description: Header of the category list on the setup page.
+      text: {en: Category, de: Kategorie, en_XA: "[Çàţéĝóŕý ~~~]"}
+    - key: triviaDifficultyHeader
+      description: Header of the difficulty choice on the setup page.
+      text: {en: Difficulty, de: Schwierigkeit, en_XA: "[Ðíƒƒíçúļţý ~~~~]"}
+    - key: triviaQuestionCount
+      description: How many questions a category holds.
+      placeholders: {"count": {"type": "int"}}
+      text: {en: "{count, plural, =1{1 question} other{{count} questions}}", de: "{count, plural, =1{1 Frage} other{{count} Fragen}}", en_XA: "[{count, plural, =1{1 ǫúéšţíóñ} other{{count} ǫúéšţíóñš}} ~~~~~~~~~~~~~~~~~~~~~~]"}
+    - key: triviaBest
+      description: "A category's best score of the signed-in user, on the setup page."
+      placeholders: {"score": {"type": "int"}}
+      text: {en: "Best {score}", de: "Bestwert {score}", en_XA: "[Ɓéšţ {score} ~~~~]"}
+    - key: triviaEasy
+      description: The easy difficulty.
+      text: {en: Easy, de: Leicht, en_XA: "[Éàšý ~~]"}
+    - key: triviaMedium
+      description: The medium difficulty.
+      text: {en: Medium, de: Mittel, en_XA: "[Ṁéðíúɱ ~~]"}
+    - key: triviaHard
+      description: The hard difficulty.
+      text: {en: Hard, de: Schwer, en_XA: "[Ĥàŕð ~~]"}
+    - key: triviaSecondsPerQuestion
+      description: "The time limit of a difficulty, under its name."
+      placeholders: {"seconds": {"type": "int"}}
+      text: {en: "{seconds} s per question", de: "{seconds} s pro Frage", en_XA: "[{seconds} š þéŕ ǫúéšţíóñ ~~~~~~~~~]"}
+    - key: triviaStart
+      description: Starts a round of the chosen category and difficulty.
+      text: {en: Start, de: Starten, en_XA: "[Šţàŕţ ~~]"}
+    - key: triviaSetupError
+      description: Title of the setup page's error.
+      text: {en: The categories could not be loaded., de: Die Kategorien konnten nicht geladen werden., en_XA: "[Ţĥé çàţéĝóŕíéš çóúļð ñóţ ƀé ļóàðéð. ~~~~~~~~~~~~~~]"}
+    - key: triviaEmptyTitle
+      description: Title of the setup page when there are no categories.
+      text: {en: No trivia yet, de: Noch kein Quiz, en_XA: "[Ñó ţŕíṽíà ýéţ ~~~~~]"}
+    - key: triviaEmpty
+      description: Message of the setup page when there are no categories.
+      text: {en: There are no trivia categories yet., de: Es gibt noch keine Quiz-Kategorien., en_XA: "[Ţĥéŕé àŕé ñó ţŕíṽíà çàţéĝóŕíéš ýéţ. ~~~~~~~~~~~~~~]"}
+    - key: triviaQuestionOf
+      description: The play page's title.
+      placeholders: {"number": {"type": "int"}, "total": {"type": "int"}}
+      text: {en: "Question {number} of {total}", de: "Frage {number} von {total}", en_XA: "[Ǫúéšţíóñ {number} óƒ {total} ~~~~~~~~~~~]"}
+    - key: triviaQuit
+      description: Accessible label of the play page's close button.
+      text: {en: Quit, de: Beenden, en_XA: "[Ǫúíţ ~~]"}
+    - key: triviaQuitTitle
+      description: Title of the dialog that confirms quitting a round.
+      text: {en: Quit this round?, de: Diese Runde beenden?, en_XA: "[Ǫúíţ ţĥíš ŕóúñð? ~~~~~~]"}
+    - key: triviaQuitMessage
+      description: Message of the dialog that confirms quitting a round.
+      text: {en: Your answers so far will be lost., de: Deine bisherigen Antworten gehen verloren., en_XA: "[Ýóúŕ àñšŵéŕš šó ƒàŕ ŵíļļ ƀé ļóšţ. ~~~~~~~~~~~~~]"}
+    - key: triviaQuitConfirm
+      description: Confirms quitting a round.
+      text: {en: Quit, de: Beenden, en_XA: "[Ǫúíţ ~~]"}
+    - key: triviaQuitCancel
+      description: Cancels quitting a round.
+      text: {en: Keep playing, de: Weiterspielen, en_XA: "[Ķééþ þļàýíñĝ ~~~~]"}
+    - key: triviaSecondsLeft
+      description: Screen-reader label of the countdown.
+      placeholders: {"seconds": {"type": "int"}}
+      text: {en: "{seconds, plural, =1{1 second left} other{{seconds} seconds left}}", de: "{seconds, plural, =1{Noch 1 Sekunde} other{Noch {seconds} Sekunden}}", en_XA: "[{seconds, plural, =1{1 šéçóñð ļéƒţ} other{{seconds} šéçóñðš ļéƒţ}} ~~~~~~~~~~~~~~~~~~~~~~~~~~]"}
+    - key: triviaStreak
+      description: How many correct answers in a row.
+      placeholders: {"count": {"type": "int"}}
+      text: {en: "Streak {count}", de: "Serie {count}", en_XA: "[Šţŕéàķ {count} ~~~~~]"}
+    - key: triviaScore
+      description: "The score so far, on the play page."
+      placeholders: {"score": {"type": "int"}}
+      text: {en: "Score {score}", de: "Punkte {score}", en_XA: "[Šçóŕé {score} ~~~~~]"}
+    - key: triviaCorrect
+      description: "Feedback after a correct answer, with its points."
+      placeholders: {"points": {"type": "int"}}
+      text: {en: "Correct! +{points}", de: "Richtig! +{points}", en_XA: "[Çóŕŕéçţ! +{points} ~~~~~~~]"}
+    - key: triviaWrong
+      description: Feedback after a wrong answer.
+      text: {en: Wrong, de: Falsch, en_XA: "[Ŵŕóñĝ ~~]"}
+    - key: triviaTimeUp
+      description: Feedback after a question timed out.
+      text: {en: Time's up, de: Zeit abgelaufen, en_XA: "[Ţíɱé'š úþ ~~~]"}
+    - key: triviaAnswerWas
+      description: Feedback after a wrong answer or a timeout.
+      placeholders: {"answer": {"type": "String"}}
+      text: {en: "The answer was {answer}.", de: "Die Antwort war {answer}.", en_XA: "[Ţĥé àñšŵéŕ ŵàš {answer}. ~~~~~~~~~]"}
+    - key: triviaNext
+      description: Moves on to the next question.
+      text: {en: Next question, de: "Nächste Frage", en_XA: "[Ñéẋţ ǫúéšţíóñ ~~~~~]"}
+    - key: triviaSeeResults
+      description: "After the last question: shows the results."
+      text: {en: See results, de: Zum Ergebnis, en_XA: "[Šéé ŕéšúļţš ~~~~]"}
+    - key: triviaHint
+      description: Hides two wrong choices once per round; a correct answer then earns 50 points less.
+      text: {en: "50/50 hint (−50 points)", de: "50/50-Hinweis (−50 Punkte)", en_XA: "[50/50 ĥíñţ (−50 þóíñţš) ~~~~~~~~~]"}
+    - key: triviaRoundError
+      description: Title of the play page's error.
+      text: {en: This round could not be loaded., de: Diese Runde konnte nicht geladen werden., en_XA: "[Ţĥíš ŕóúñð çóúļð ñóţ ƀé ļóàðéð. ~~~~~~~~~~~~]"}
+    - key: triviaPaused
+      description: Shown over the countdown while it is paused.
+      text: {en: Paused, de: Pausiert, en_XA: "[Þàúšéð ~~]"}
+    - key: triviaResultsTitle
+      description: The results page's app bar title.
+      text: {en: Results, de: Ergebnis, en_XA: "[Ŕéšúļţš ~~]"}
+    - key: triviaCorrectCount
+      description: How many answers of the round were correct.
+      placeholders: {"correct": {"type": "int"}, "total": {"type": "int"}}
+      text: {en: "{correct} of {total} correct", de: "{correct} von {total} richtig", en_XA: "[{correct} óƒ {total} çóŕŕéçţ ~~~~~~~~~~~]"}
+    - key: triviaBestScore
+      description: The best score of the round's category.
+      placeholders: {"score": {"type": "int"}}
+      text: {en: "Best: {score}", de: "Bestwert: {score}", en_XA: "[Ɓéšţ: {score} ~~~~~]"}
+    - key: triviaNewBest
+      description: The round beat the best score of its category.
+      text: {en: New best!, de: Neuer Bestwert!, en_XA: "[Ñéŵ ƀéšţ! ~~~]"}
+    - key: triviaSaving
+      description: While the result is sent.
+      text: {en: "Saving your score…", de: "Dein Ergebnis wird gespeichert …", en_XA: "[Šàṽíñĝ ýóúŕ šçóŕé… ~~~~~~~]"}
+    - key: triviaNotSaved
+      description: The result could not be saved.
+      text: {en: Your score was not saved., de: Dein Ergebnis wurde nicht gespeichert., en_XA: "[Ýóúŕ šçóŕé ŵàš ñóţ šàṽéð. ~~~~~~~~~~]"}
+    - key: triviaSignedOut
+      description: "Signed out, on the results page."
+      text: {en: Sign in to save your score and see your best., de: "Melde dich an, um dein Ergebnis zu speichern und deinen Bestwert zu sehen.", en_XA: "[Šíĝñ íñ ţó šàṽé ýóúŕ šçóŕé àñð šéé ýóúŕ ƀéšţ. ~~~~~~~~~~~~~~~~~~]"}
+    - key: triviaSaveScore
+      description: "Signed out: asks to sign in and saves the result."
+      text: {en: Save your score, de: Ergebnis speichern, en_XA: "[Šàṽé ýóúŕ šçóŕé ~~~~~~]"}
+    - key: triviaSigningIn
+      description: While the app signs someone in to save the result.
+      text: {en: Waiting for you to sign in., de: Warte auf deine Anmeldung., en_XA: "[Ŵàíţíñĝ ƒóŕ ýóú ţó šíĝñ íñ. ~~~~~~~~~~]"}
+    - key: triviaBreakdownTitle
+      description: Header of the results' charts.
+      text: {en: Breakdown, de: Auswertung, en_XA: "[Ɓŕéàķðóŵñ ~~~]"}
+    - key: triviaOutcomeCorrect
+      description: "Donut segment and question row: a correct answer."
+      text: {en: Correct, de: Richtig, en_XA: "[Çóŕŕéçţ ~~]"}
+    - key: triviaOutcomeWrong
+      description: "Donut segment and question row: a wrong answer."
+      text: {en: Wrong, de: Falsch, en_XA: "[Ŵŕóñĝ ~~]"}
+    - key: triviaOutcomeTimeout
+      description: "Donut segment and question row: a question that timed out."
+      text: {en: Timed out, de: Zeit abgelaufen, en_XA: "[Ţíɱéð óúţ ~~~]"}
+    - key: triviaBreakdownSummary
+      description: Screen-reader summary of the outcome donut.
+      placeholders: {"correct": {"type": "int"}, "wrong": {"type": "int"}, "timeout": {"type": "int"}}
+      text: {en: "{correct} correct, {wrong} wrong, {timeout} timed out", de: "{correct} richtig, {wrong} falsch, {timeout} abgelaufen", en_XA: "[{correct} çóŕŕéçţ, {wrong} ŵŕóñĝ, {timeout} ţíɱéð óúţ ~~~~~~~~~~~~~~~~~~~~~]"}
+    - key: triviaPointsTitle
+      description: Header of the points bar chart.
+      text: {en: Points per question, de: Punkte pro Frage, en_XA: "[Þóíñţš þéŕ ǫúéšţíóñ ~~~~~~~]"}
+    - key: triviaPointsSummary
+      description: Screen-reader summary of the points bar chart.
+      placeholders: {"total": {"type": "int"}}
+      text: {en: "Points for each of the {total} questions", de: "Punkte für jede der {total} Fragen", en_XA: "[Þóíñţš ƒóŕ éàçĥ óƒ ţĥé {total} ǫúéšţíóñš ~~~~~~~~~~~~~~~~]"}
+    - key: triviaNoPoints
+      description: The points chart when every answer scored 0.
+      text: {en: No points this round., de: Keine Punkte in dieser Runde., en_XA: "[Ñó þóíñţš ţĥíš ŕóúñð. ~~~~~~~~]"}
+    - key: triviaPoints
+      description: A question's points in the question list.
+      placeholders: {"points": {"type": "int"}}
+      text: {en: "{points, plural, =1{1 point} other{{points} points}}", de: "{points, plural, =1{1 Punkt} other{{points} Punkte}}", en_XA: "[{points, plural, =1{1 þóíñţ} other{{points} þóíñţš}} ~~~~~~~~~~~~~~~~~~~~]"}
+    - key: triviaQuestionsTitle
+      description: Header of the question list on the results page.
+      text: {en: Questions, de: Fragen, en_XA: "[Ǫúéšţíóñš ~~~]"}
+    - key: triviaAboutComic
+      description: Opens the comic a question is about.
+      text: {en: About this comic, de: Zu diesem Comic, en_XA: "[Àƀóúţ ţĥíš çóɱíç ~~~~~~]"}
+    - key: triviaHintUsed
+      description: A question on which the 50/50 hint was used.
+      text: {en: Hint used, de: Hinweis genutzt, en_XA: "[Ĥíñţ úšéð ~~~]"}
+    - key: triviaPlayAgain
+      description: A new round of the same category and difficulty.
+      text: {en: Play again, de: Nochmal spielen, en_XA: "[Þļàý àĝàíñ ~~~~]"}
+
+
+bdd:
+  - feature: zz_ix_untimed
+    title: An untimed round
+    background:
+      - "Given the backend serves {'trivia.default'}"
+      - "And the backend serves {'identity.default'}"
+    scenarios:
+      - id: MC-zz_ix_untimed-01
+        title: A round is played to its results
+        steps:
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "And I play the answers {'C0 W0x9'}"
+          - "Then the results show the score {1} and {1} correct"
+      - id: MC-zz_ix_untimed-02
+        title: Quit asks first
+        steps:
+          - "When I open the round {'all'} {'easy'} of seed {42}"
+          - "And I ask to quit the round"
+          - "Then I see {'Quit this round?'}"
+      - id: MC-zz_ix_untimed-03
+        title: Play again starts a new round of the same category and difficulty
+        steps:
+          - "Given the next round seeds are {'42, 7'}"
+          - "And I am signed in as {'reader@mini-client.test'}"
+          - "When I open the trivia"
+          - "And I pick the category {'comics'} and the difficulty {'hard'}"
+          - "And I start the round"
+          - "And I play the answers {'W1000 W0x9'}"
+          - "And I play again"
+          - "Then the round shows the first question of the {'comics'} {'hard'} round of seed {7}"
+    outlines:
+      - id: MC-zz_ix_untimed-04
+        rule: scoring
+        title: "<id>: the answers <answers> on <difficulty> score <expect> with <correct> correct"
+        steps:
+          - "When I open the round {'all'} {<difficulty>} of seed {42}"
+          - "And I play the answers {<answers>}"
+          - "Then the results show the score {<expect>} and {<correct>} correct"
+
+rules:
+  - id: scoring
+    kind: classifier
+    doc: The probe's own scoring rules, row by row.
+    examples:
+      - {id: 'B1', difficulty: 'easy', answers: 'C0 W0x9', expect: 1, correct: 1}
+      - {id: 'B2', difficulty: 'easy', answers: 'C0 C0 C0 W0x7', expect: 3, correct: 3}
+      - {id: 'B3', difficulty: 'hard', answers: 'W0x10', expect: 0, correct: 0}
+      - {id: 'B4', difficulty: 'hard', answers: 'C0x10', expect: 10, correct: 10}
+      - {id: 'B5', difficulty: 'easy', answers: 'C20000 W0x9', expect: 1, correct: 1}
+
+options:
+  prefix: Trivia
+  timed: false
+  ids:
+    - name: ComicId
+      type: int
+      doc: "A comic's id in this feature's own vocabulary."
+  request:
+    - {name: category, type: String}
+    - {name: difficulty, type: String}
+  files:
+    engine: domain/engine/trivia_engine.dart
+    models: domain/model/trivia.dart
+    seeds: domain/model/round_seeds.dart
+    analytics: domain/model/trivia_analytics.dart
+  names:
+    engine: StepEngine
+    phase: RoundPhase
+    seeds: RoundSeeds
+    request: RoundRequest
+    finished: FinishedRound
+    answered: AnsweredQuestion
+    setup_page: TriviaSetupPage
+    play_page: TriviaPlayPage
+    results_page: TriviaResultsPage
+    setup_screen: triviaSetupScreen
+    play_screen: triviaPlayScreen
+    results_screen: triviaResultsScreen
+  play:
+    fetch: fetchRound
+    fetch_args: |-
+      category: request.category,
+      difficulty: request.difficulty,
+      seed: _seed ??= request.seed ?? _seeds.next(),
+    answer: "choiceId"
+    finished: |-
+      FinishedRound(
+        round: engine.round,
+        answers: engine.answers,
+        score: engine.score,
+        correct: engine.correct,
+      )
+    view_setup: |-
+      final revealed = engine.revealed;
+  view:
+    - {name: question, type: "TriviaQuestion", from: "engine.question"}
+    - {name: number, type: "int", from: "engine.index + 1", doc: "From 1."}
+    - {name: total, type: "int", from: "engine.total"}
+    - {name: answer, type: "AnsweredQuestion?", from: "revealed", doc: "The judged answer, once the question is revealed; null while asking."}
+    - {name: score, type: "int", from: "engine.score"}
+    - {name: streak, type: "int", from: "engine.streak"}
+    - {name: confirmingQuit, type: "bool", from: "_confirmingQuit", doc: "The quit dialog should be open."}
+    - {name: isLast, type: "bool", from: "engine.isLast"}
+  results:
+    submit: |-
+      finished.round.id,
+      finished.answers,
+    play_again: |-
+      final round = finished.round;
+      _flow.update(
+        (s) => s.copyWith(
+          result: null,
+          round: RoundRequest(
+            category: round.category,
+            difficulty: round.difficulty.name,
+            seed: _seeds.next(),
+          ),
+        ),
+      );
+    server_type: ServerResult
+    open: openComic
+    round_id: finished.round.id

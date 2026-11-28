@@ -1,0 +1,135 @@
+{
+  "archetype": "settings",
+  "files": {
+    "l10n.yaml": {
+      "hash": "7109e0ca1177481e09b3a67c53c4c76ca6cc685bf0a281b76dc3cb21130971fa",
+      "ownership": "managed"
+    },
+    "lib/settings_home.dart": {
+      "hash": "2439917697b6f8fd870e084d62b0b197434d89f6297695294705b6bf7b26d53a",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "7e71654334a5f08153eab303930e11a8244fb989a084d55f31f1654d32b1bd2d",
+      "ownership": "managed"
+    },
+    "lib/src/flow/settings_home_flow.dart": {
+      "hash": "b4b6a2e7ae6f8e6bca576f9ba120d61b13e2b1398c4e59d7536e25ddd3a21867",
+      "ownership": "managed"
+    },
+    "lib/src/flow/settings_home_flow_state.dart": {
+      "hash": "0450f1314632398a001949fe841a01adef94ad2da8b77a32e1d6dee2450a673b",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/settings_home_de.arb": {
+      "hash": "7d8bdef1c22f5056cc454d0b69473bf2f1b4ae7b1867d8efcaeccb53486b40fe",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/settings_home_en.arb": {
+      "hash": "bbe043b2a8078a0437d729ae2d3d0d28aadc664ac9874d5e9b3653ab560572a8",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/settings_home_en_XA.arb": {
+      "hash": "c1854937f7bdfe5f3950b0aa2864ccf8606ed989105e3dec41985f210334d4e5",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/settings_home_navigator.dart": {
+      "hash": "48c98cafff5e7ad58adca8e1cade1438ff3fc81324957fb26ec2a365c9b6e186",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/settings_spacing.dart": {
+      "hash": "e1f839aebd11d7ed7bdefb97d4060a5d5623a5ccca5f6c76a0da52e6ad2eea2b",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "d29e353a6a5070f3efe4005bf93eb45746ddcd59bd4613bfa33e693bf5ef9acd",
+      "ownership": "managed"
+    },
+    "test/feature/settings_home.feature": {
+      "hash": "ab6117fc2663edf00d38f81d42408888ef40f76bc3e4fb37fc4fc578939a0e4d",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_the_settings.dart": {
+      "hash": "44fdc13024821b6c579a0953f572cc7dad6fd95b7183bc593e407d29241ad3d3",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_scroll_through_the_settings.dart": {
+      "hash": "bf9dee09f322aaf884e118a31444b1469911bb92f4d0b7aca2f462c15a95bf83",
+      "ownership": "managed"
+    },
+    "test/feature/step/signing_in_fails.dart": {
+      "hash": "90b8937986ee3a01dabe5f4169a5ae3350b56a57f09d1f2e023eaeed147be27a",
+      "ownership": "managed"
+    },
+    "test/feature/step/signing_in_is_cancelled.dart": {
+      "hash": "88317a8ca158943bc1603cb43e3c5a4e4a9dc5cbc5b463250b616018dbd0bc2b",
+      "ownership": "managed"
+    },
+    "test/feature/step/signing_in_succeeds_as.dart": {
+      "hash": "9955f98521c6a337ecd3b236c175f646d9ca060e0db2c465153c83b45aaaf25b",
+      "ownership": "managed"
+    },
+    "test/feature/step/signing_out_fails.dart": {
+      "hash": "a99fed8cbbeee5eafbb3848cfac266d128c9c5c4432fe4efa8d9c81a707d0e76",
+      "ownership": "owned"
+    },
+    "test/feature/step/signs_in_elsewhere.dart": {
+      "hash": "ed4f06afc2eb29d444385b94000da0656c2f0f364da253af57b32a277a546659",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_ends_the_session_and_waits_for_the_server.dart": {
+      "hash": "cdb9fdbb93bd557c9a95b0092db8617d120dc9ad8ca0162a366fc1f24cdfebbb",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_app_finishes_waiting_for_the_server.dart": {
+      "hash": "50c1f14a449a7819b63eee352d6d28c8056731f6cfe321e9b9b567668a12ece8",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_app_signs_the_user_out.dart": {
+      "hash": "783e5862eb5f68df1f3eeca27362e5e04661cc194fe937c0ac64ca9a430c55cf",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_app_was_asked_to_sign_in_time.dart": {
+      "hash": "3908dddaf326f1a50c42d772ea4cd5a79dd9d4d30f526705ce1705a724eca078",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_was_asked_to_sign_in_times.dart": {
+      "hash": "0d7db656d9c6be9577236591802b8d08e3415bb9a76292c4ebe7720e5585f5f0",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_was_asked_to_sign_out_time.dart": {
+      "hash": "aeb9e84849d04901a6703272796dadaf7a3c0749348abb72479833af4ce2ab49",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_app_was_asked_to_sign_out_times.dart": {
+      "hash": "6b2f24c72e32981df4e1f491b014e87369a767717bdadb0e7bdbf29c27079d79",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_appearance_settings_were_opened_time.dart": {
+      "hash": "782cf1eb46f1a18da90a17aab1def92be568d56d83abdd7a3433354e0916134a",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_button_is_enabled.dart": {
+      "hash": "93328f3593f3f0ea3a32c8ecb16d9b6e17edaaab5dea311aac13aaf4f731b331",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_row_reads.dart": {
+      "hash": "a706b9239772c551448b0262c800f917435a919959cf2db89fca4b864bb00ce9",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_session_ends_elsewhere.dart": {
+      "hash": "ec6159b4e0d74d291131bcc5b4c0b6225ffa787ce12ab85c2bded0a770d021e9",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_theme_mode_is_changed_elsewhere_to.dart": {
+      "hash": "8eb6e14e9f9ea66d9310594d7376e54035259970a3246c3dec02c201dd522e88",
+      "ownership": "owned"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "settings_home",
+  "ownership": "ejected",
+  "schema": "mcgen-manifest/1",
+  "seed": "0xb4a2e691722a027f",
+  "spec_hash": "a88f7d0123553d3f222730b431e004f94573d33b49c1e2bc1dfa38aa6940bd96"
+}

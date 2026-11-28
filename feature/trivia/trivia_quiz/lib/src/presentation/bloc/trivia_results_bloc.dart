@@ -139,7 +139,9 @@ final class TriviaResultsBloc
         _openGuard?.cancel();
         _openGuard = Timer(openGuard, () {});
         _opened = id;
+        // mcgen:keep results.open
         _navigator.openComic(id);
+      // mcgen:end results.open
     }
   }
 

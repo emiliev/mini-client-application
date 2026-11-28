@@ -1,18 +1,18 @@
 # Project Status
 
-_Last updated: 2026-11-27 by Tech Lead_
+_Last updated: 2026-11-28 by Tech Lead_
 
 | | |
 |---|---|
 | **Product** | An enterprise **Marvel app** in Tide's *Project Miniclient* "Lego" architecture: **169 modules** at S2, ≥ 500k LOC, BDD tests, iOS. It is the workload for **stress-testing and optimising `ai_rules_dart` / `ai_rules_flutter`** ([plan](plan/README.md), [Q-006](open-questions.md#q-006)) |
-| **Phase** | Phase C complete (7 of 7 archetypes). **Phase D started (hybrid, PO 2026-11-27):** the `mcgen` generator plus hand-built features in parallel |
+| **Phase** | Phase C complete; Phase D generator nearly complete (7 of 7 archetypes templated). **PO 2026-11-28: feature work paused for Bazel profiling campaign 1 (T-0082)**; Phase E batches start after it |
 | **Health** | Amber: PO decisions Q-010 to Q-014 open (defaults allow Phase A to proceed); usage limits cap crew at 3 concurrent agents |
 | **Code** | **The Marvel app boots on the iOS simulator** (`app/mini_client`), and the **first feature, `characters_list`**, is merged. About 30 packages (foundation, design system incl. paged lists/media/cards, mocked backend and fixtures, API client, feature flow, paging) and 75 test targets, all built and tested by Bazel 9.3.0 + Flutter 3.47.7. All codegen (freezed, json, go_router, gen-l10n, retrofit, injectable, BDD) runs as Bazel actions through 3 rules patches |
 | **Remote** | [github.com/emiliev/mini-client-application](https://github.com/emiliev/mini-client-application) (private); `origin/main` is the integration branch ([ADR-0004](adr/0004-git-integration-workflow.md)) |
-| **Verification** | Lean since 2026-11-27 ([ADR-0015](adr/0015-lean-verification.md)): no feature goldens, ~15 targeted mutants, correctness-only Verifiers |
+| **Verification** | Lean since 2026-11-27 ([ADR-0015](adr/0015-lean-verification.md)): no feature goldens, no mutation testing; it compiles and the tests pass |
 | **CI** | GitHub Actions (`.github/workflows/ci.yml`, `tool/ci/ci.sh`, 11 gates) on `main`, `fleet/**`, PRs and on demand; cold 44 min, warm 25 min (T-0068) |
-| **Merge gate** | Fresh Verifier PASS + clean review + TL re-verifies the merge result ([ADR-0006](adr/0006-verification-strategy.md)) |
-| **Active crew** | T-0077 (Sonnet), T-0078 (Sonnet), T-0079 (Opus) |
+| **Merge gate** | TL `/code-review` (one fix round, important findings only), then the TL merge gates on the merge result ([ADR-0015](adr/0015-lean-verification.md)) |
+| **Active crew** | T-0079 (Opus), T-0080 (Sonnet), T-0082 (Opus, profiling); T-0081 paused |
 
 ## Now
 - Foundation wave done: T-0017 to T-0026 merged.
@@ -30,6 +30,8 @@ _Last updated: 2026-11-27 by Tech Lead_
 - **T-0042 merged:** `tool/ide_sync` puts generated code in the checkout, so the IDE, `fvm flutter run`, the debugger and hot reload work (README "Developing").
 - **T-0041 merged: `comics_details`, the second exemplar (SC).** A comic's page with cover, facts (localised), creators, cast, and a favourite that asks you to sign in. It is reachable from the characters preview and by `miniclient://app/comics/<id>`.
 - **SR/FW prerequisites merged:** search fixtures (T-0043), DS inputs (T-0044), the forms and wizard kit (T-0045), library fixtures (T-0047).
+- **T-0078 merged: `mcgen` IX archetype. All 7 feature archetypes are templated**, and 11 modules regenerate byte for byte.
+- **T-0077 merged: `mcgen` ST archetype.** 6 of 7 feature archetypes are templated, and 10 modules regenerate byte for byte.
 - **T-0075 and T-0076 merged: the `mcgen` FW and DB archetypes.** 5 of 7 feature archetypes are templated (LD, SC, SR, FW, DB), and all 8 modules regenerate byte for byte on `main`.
 - **T-0074 merged: `mcgen wire` and `buildgen`** (P2-08). Generated BUILD files (all 11 features match), `flow_scope.dart`, workspace members, the app wiring list and generated wiring groups; a `/catalogue` route lists generated flows. ADR-0018 accepted.
 - **T-0072 merged: `mcgen` section-detail archetype.** `comics_details` and `characters_details` regenerate byte for byte. Three of seven feature archetypes are templated (LD, SR, SC).

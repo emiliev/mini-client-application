@@ -1,0 +1,84 @@
+# T-0077-AC3: a throwaway settings module, the choices page: two choices
+# (a theme mode and a density, no reduce motion) bound to the app-wide
+# appearance, over its skeleton. Another prefix, page and body key than
+# settings_appearance, no sync status, no About page, a plain flow state.
+# Never committed as a module: tool/mcgen/tool/T-0077-AC3_st_probe.sh copies
+# it to feature/zz_probe/zz_st_choices, runs gen, wire and buildgen, builds
+# it with `--config=lint` and runs its tests.
+schema: mcgen/1
+module: zz_st_choices
+tier: feature
+archetype: settings
+ownership: mixed
+description: A throwaway page of appearance choices (T-0077-AC3).
+dev_deps: [mc_mocked_backend]
+keep: []
+
+navigator:
+  name: ZzStChoicesNavigator
+  doc: What zz_st_choices needs from outside.
+  outbound: ["requestSignIn() -> bool"]
+
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - {key: zzStChoicesTitle, description: The page title., text: {en: Look and feel, de: Aussehen}}
+    - {key: zzStChoicesThemeHeader, description: Header of the theme mode choice., text: {en: Theme, de: Design}}
+    - {key: zzStChoicesThemeSystem, description: Theme mode - follow the device., text: {en: System, de: System}}
+    - {key: zzStChoicesThemeLight, description: Theme mode - always light., text: {en: Light, de: Hell}}
+    - {key: zzStChoicesThemeDark, description: Theme mode - always dark., text: {en: Dark, de: Dunkel}}
+    - {key: zzStChoicesDensityHeader, description: Header of the density choice., text: {en: Density, de: Dichte}}
+    - {key: zzStChoicesDensityComfortable, description: Density - roomy., text: {en: Comfortable, de: Großzügig}}
+    - {key: zzStChoicesDensityCompact, description: Density - tight., text: {en: Compact, de: Kompakt}}
+
+bdd:
+  - feature: zz_st_choices
+    title: Look and feel
+    description: |-
+      The theme mode and the density apply app-wide at once.
+    background:
+      - "Given the backend serves {'identity.default'}"
+    scenarios:
+      - id: MC-zz_st_choices-01
+        title: With the defaults, System and Comfortable are chosen and nobody was asked to sign in
+        steps:
+          - When I open the look and feel
+          - "Then I see {'Look and feel'}"
+          - And the theme mode is {'System'}
+          - And the density is {'Comfortable'}
+          - And the app was asked to sign in {0} time
+      - id: MC-zz_st_choices-02
+        title: A choice applies app-wide and the page shows it
+        steps:
+          - When I open the look and feel
+          - And I choose the theme mode {'Dark'}
+          - And I choose the density {'Compact'}
+          - Then the theme mode is {'Dark'}
+          - And the density is {'Compact'}
+          - And the app uses the theme mode {'dark'}
+          - And the app uses the density {'compact'}
+      - id: MC-zz_st_choices-03
+        title: In German the labels come from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the look and feel
+          - "Then I see {'Aussehen'}"
+          - And the density is {'Großzügig'}
+      - id: MC-zz_st_choices-04
+        title: Someone who signs in elsewhere changes nothing the page asked for
+        steps:
+          - When I open the look and feel
+          - "And {'reader@mini-client.test'} signs in elsewhere"
+          - Then I see {'Look and feel'}
+          - And the app was asked to sign in {0} time
+
+options:
+  prefix: ZzStChoices
+  body_key: choicesBodyKey
+  open_step: I open the look and feel
+  pages:
+    - {screen: zzStChoicesScreen, screen_name: zz_st_choices, widget: ChoicesPage, file: choices_page.dart}
+  spacing: {extension: ZzStChoicesSpacing, gap: groupGap, word: group}
+  skeleton:
+    kind: choices
+    choices: [theme_mode, density]
