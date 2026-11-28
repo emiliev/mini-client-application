@@ -12,7 +12,7 @@ _Last updated: 2026-11-28 by Tech Lead_
 | **Verification** | Lean since 2026-11-27 ([ADR-0015](adr/0015-lean-verification.md)): no feature goldens, no mutation testing; it compiles and the tests pass |
 | **CI** | GitHub Actions (`.github/workflows/ci.yml`, `tool/ci/ci.sh`, 11 gates) on `main`, `fleet/**`, PRs and on demand; cold 44 min, warm 25 min (T-0068) |
 | **Merge gate** | TL `/code-review` (one fix round, important findings only), then the TL merge gates on the merge result ([ADR-0015](adr/0015-lean-verification.md)) |
-| **Active crew** | T-0079 (Opus), T-0080 (Sonnet) |
+| **Active crew** | T-0079 (Opus), T-0080 (Sonnet), T-0081 (Sonnet) |
 
 ## Now
 - Foundation wave done: T-0017 to T-0026 merged.
