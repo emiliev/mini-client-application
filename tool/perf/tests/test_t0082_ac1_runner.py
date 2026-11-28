@@ -189,6 +189,25 @@ class FakeBazel(rm.Bazel):
 
 
 class RunBuildTest(unittest.TestCase):
+    def setUp(self):
+        self.saved = rm.power_state
+        self.power = {"source": "ac", "low_power": False, "ok": True}
+        rm.power_state = lambda: dict(self.power)
+
+    def tearDown(self):
+        rm.power_state = self.saved
+
+    def test_T_0082_AC1_battery_power_marks_the_build_contaminated(self):
+        self.power = {"source": "battery", "low_power": False, "ok": False}
+        d = tempfile.mkdtemp(prefix="mc-t0082-rb-")
+        try:
+            bz = FakeBazel("/tmp/mc-t0082-none", repo=edits.REPO)
+            s = rm.run_build(bz, "B1", "D", os.path.join(d, "a"), FakeLock(), poll=0.3)
+            self.assertTrue(s["contaminated"])
+            self.assertEqual(s["contamination"][-1]["kind"], "power")
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
     def test_T_0082_AC1_mid_run_intruder_marks_the_build_contaminated(self):
         d = tempfile.mkdtemp(prefix="mc-t0082-rb-")
         try:

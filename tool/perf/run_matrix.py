@@ -246,6 +246,15 @@ class Bazel:
             self.run_quiet("shutdown", timeout=300)
 
 
+def power_state():
+    """Plan 04 §6.1: AC power and Low Power Mode off, else the run is marked."""
+    src = envmod.power_source()
+    out = envmod.sh(["/usr/bin/pmset", "-g"]) or ""
+    m = re.search(r"(?:lowpowermode|powermode)\s+(\d+)", out)
+    low = bool(m and m.group(1) != "0")
+    return {"source": src, "low_power": low, "ok": src == "ac" and not low}
+
+
 def instruments(d, explain, disk_cache):
     f = ["--profile=" + os.path.join(d, "trace.json.gz"), "--noslim_profile",
          "--experimental_profile_include_target_label", "--experimental_collect_worker_data_in_profiler",
@@ -269,6 +278,7 @@ def run_build(bz, build, arm, d, perf_lock=None, explain=False, disk_cache=None,
     """One measured Bazel invocation. Returns the stats dict (also written to d/stats.json)."""
     os.makedirs(d, exist_ok=True)
     argv = build_argv(bz, build, arm, d, explain, disk_cache)
+    power0 = power_state()
     srv = bz.server_pid()
     cpu_srv0 = tree_cpu(srv) if srv else 0.0
     client = {"pid": None}
@@ -303,6 +313,10 @@ def run_build(bz, build, arm, d, perf_lock=None, explain=False, disk_cache=None,
     peaks = smp.stop()
     cpu_client = ru.ru_utime + ru.ru_stime
     cont = (perf_lock.events[ev0:] if perf_lock else []) + watch.events
+    power1 = power_state()
+    if perf_lock is not None and not isinstance(perf_lock, SmokeLock) and \
+            not (power0["ok"] and power1["ok"]):
+        cont = cont + [{"kind": "power", "before": power0, "after": power1}]
     stats = {"build": build, "arm": arm, "argv": argv, "exit": p.returncode, "wall_s": round(wall, 3),
              "cpu_s": round(cpu_client + max(cpu_srv, 0.0), 2), "cpu_client_s": round(cpu_client, 2),
              "cpu_server_s": round(cpu_srv, 2), "contaminated": bool(cont), "contamination": cont,
@@ -569,6 +583,10 @@ def manifest(output_base, subdirs=("app", "feature", "utility")):
                 dns[:] = [x for x in dns if not x.endswith(".runfiles")]
                 for fn in fns:
                     p = os.path.join(dp, fn)
+                    # Excluded with a reason (plan 04 O4): a runfiles manifest maps runfiles to
+                    # absolute paths in the output base by design; it is not a build output.
+                    if fn.endswith(".runfiles_manifest"):
+                        continue
                     if os.path.islink(p) or not os.path.isfile(p):
                         continue
                     h = hashlib.sha256()
@@ -772,6 +790,10 @@ def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, 
         env["smoke"] = smoke
         with open(os.path.join(run.dir, "env.json"), "w") as f:
             json.dump(env, f, indent=2)
+    if not smoke and not power_state()["ok"]:
+        print("REFUSED: timed runs need AC power with Low Power Mode off: %s" % power_state(),
+              file=sys.stderr)
+        return 2
     own = []
     with (SmokeLock(own) if smoke else lockmod.PerfLock(own_output_bases=own)) as lk:
         lk.own_output_bases = own  # series add their output bases as they start

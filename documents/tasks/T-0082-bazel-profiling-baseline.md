@@ -69,3 +69,7 @@ Scaling exponents (K10) need more rungs and are **out of scope**. Record which n
 
 ## Log
 - 2026-11-28: Created and dispatched (TL), on the PO's call to pause feature work and profile Bazel first. T-0081 (CI speed) paused to free the slot and keep the machine quiet; T-0079 and T-0080 finish their current work.
+- 2026-11-28 (Engineer): tooling built and unit-tested before any timed run:
+  - `tool/perf/edits.py`: the edit set lite (E01, E02, E03, E04, E07, E09, E11, E13; E16 is a runner control). Targets: F = `trivia_quiz` (largest leaf feature by lib LOC, only the app depends on it), U = `mc_prelude`. Each edit's expected rebuilt set is written as plan 02 §6.3 bound terms (mnemonic group × `bazel query`) and was committed in `829ccbc4`, before any edit cell ran.
+  - `tool/perf/run_matrix.py` (warm series, E16, clean `--batch` cells, O1 clones), `buildstats.py` (BEP, trace, exec log), `oracles.py` (O1 root causes, O4 diff), `report.py` (`mc-perf-run/1` summary), `classes_v2.json`; `sampler.py` gained an additive `keep_argv` option (top processes per class).
+  - Smoke runs (untimed, contaminated by other crew's servers by design, never reported): every edit builds and tests green in every build kind; contamination detection, discard-and-redo and revert all worked.

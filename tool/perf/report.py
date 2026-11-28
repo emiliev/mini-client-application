@@ -76,6 +76,9 @@ def fmt_gib(v):
     return "n/a" if v is None else "%.2f" % (v / GiB)
 
 
+INCLUDE_CONTAMINATED = False  # --include-contaminated: smoke review only, never for a report
+
+
 def cells_of(recs):
     """(build, arm, state) -> list of stats of kept repeats; plus discarded counts."""
     cells = collections.OrderedDict()
@@ -92,7 +95,7 @@ def cells_of(recs):
             extra[(b, arm, state)].append(r)
             continue
         st = r["stats"]
-        if st.get("contaminated"):
+        if st.get("contaminated") and not INCLUDE_CONTAMINATED:
             discarded[(b, arm, state)] += 1
             continue
         cells.setdefault((b, arm, state), []).append(r)
@@ -422,7 +425,11 @@ def main(argv=None):
     ap.add_argument("--o4", action="store_true")
     ap.add_argument("--classify", action="store_true")
     ap.add_argument("--archive", action="store_true", help="hash the raw data (slow on big runs)")
+    ap.add_argument("--include-contaminated", action="store_true",
+                    help="smoke review only: aggregate contaminated repeats too")
     a = ap.parse_args(argv)
+    global INCLUDE_CONTAMINATED
+    INCLUDE_CONTAMINATED = a.include_contaminated
     rep = build_report(a.run_dir, a.o1, a.o4, a.classify)
     if a.archive:
         sha, n = archive_sha(a.run_dir)
