@@ -6,6 +6,7 @@
 import 'dart:io';
 
 import 'package:args/args.dart';
+import 'package:mcgen/src/analyze/analyze.dart';
 import 'package:mcgen/src/archetypes.dart' as registry;
 import 'package:mcgen/src/buildgen/buildgen.dart';
 import 'package:mcgen/src/core/archetype.dart';
@@ -38,6 +39,7 @@ usage: mcgen <command> [options]
   spec lint [--all] [<module|path>...]     schema + semantic checks
   gen [--check] [--force] <module|path>... render modules (--check: dry run, exit 1 on any diff)
   gen --out <dir> <module|path>            render one module into an empty directory
+  gen [--no-analyze] ...                   gen runs the analyzer over what it writes (P-129); skip it when you analyse yourself
   check [--all] [<module|path>...]         drift: hand edits, stale manifests, keep damage
   wire [--check] [--force] [<dir>...]      the shared app glue, from every spec (plan 02 section 2.8);
                                            with package dirs, only their flow scopes
@@ -102,6 +104,7 @@ int runMcgen(
     parser
       ..addFlag('check', negatable: false)
       ..addFlag('force', negatable: false)
+      ..addFlag('analyze', defaultsTo: true)
       ..addOption('out')
       ..addOption('bricks', hide: true);
   }
@@ -194,6 +197,10 @@ int runMcgen(
         specs,
         check: opts.flag('check'),
         force: opts.flag('force'),
+        // On by default when gen writes; `--check` analyses only when asked.
+        analyze:
+            opts.flag('analyze') &&
+            (!opts.flag('check') || opts.wasParsed('analyze')),
         out: o,
         err: e,
       ),
@@ -226,7 +233,8 @@ class _UsageError implements Exception {
 
 class _Session {
   _Session(this.root, this.tool, this.archetypes, String? dartExecutable)
-    : config = tool.loadConfig(),
+    : dart = dartExecutable,
+      config = tool.loadConfig(),
       schema = SpecSchema.load(tool.schemaPath),
       index = RepoIndex.scan(root) {
     generator = Generator(
@@ -382,10 +390,13 @@ class _Session {
     return gens;
   }
 
+  final String? dart;
+
   int gen(
     List<String> rels, {
     required bool check,
     required bool force,
+    required bool analyze,
     required StringSink out,
     required StringSink err,
   }) {
@@ -436,7 +447,68 @@ class _Session {
       }
       if (!check) applyPlan(plan, p.join(root, dir));
     }
+    if (analyze) {
+      final failed = _analyze(gens, plans, out, err);
+      if (failed) return 1;
+    }
     return check && dirty ? 1 : 0;
+  }
+
+  /// P-129: the analyzer over what gen generated (every module that gen
+  /// writes: not an exemplar, not an ejected module). True when it found
+  /// something. A root that was never resolved (`pub get`) is skipped: there
+  /// is nothing to analyse against.
+  bool _analyze(
+    List<GeneratedModule> gens,
+    List<(GeneratedModule, WritePlan)> plans,
+    StringSink out,
+    StringSink err,
+  ) {
+    if (!canAnalyze(root)) return false;
+    final requests = <AnalyzeRequest>[
+      for (final (g, plan) in plans)
+        if (!plan.ejected && !g.spec.exemplar)
+          AnalyzeRequest(
+            module: g.spec.module,
+            moduleDir: g.spec.moduleDir,
+            archetype: g.spec.archetype,
+            specPath: p.posix.join(g.spec.moduleDir, 'mcgen.yaml'),
+            reportable: {
+              for (final f in g.files.values)
+                if (f.ownership == 'managed') f.path,
+              for (final c in plan.changes) c.path,
+            },
+          ),
+    ];
+    if (requests.isEmpty) return false;
+    final stats = AnalyzeStats();
+    final List<AnalyzeIssue> issues;
+    try {
+      issues = analyzeModules(root, requests, dart: dart, stats: stats);
+    } on AnalyzeUnavailable catch (x) {
+      err.writeln('mcgen gen: ${x.message} (or pass --no-analyze)');
+      return true;
+    }
+    out.writeln(
+      'mcgen gen: analysed ${requests.length} module(s) in '
+      '${stats.totalSeconds.toStringAsFixed(1)} s (generators '
+      '${stats.generatorSeconds.toStringAsFixed(1)} s, analyzer '
+      '${stats.analyzerSeconds.toStringAsFixed(1)} s)',
+    );
+    if (issues.isEmpty) return false;
+    err.writeln(
+      'mcgen gen: the analyzer found ${issues.length} problem(s) in generated code:',
+    );
+    final specOf = {for (final r in requests) r.module: r.specPath};
+    for (final i in issues) {
+      err.writeln('  $i');
+    }
+    for (final m in {for (final i in issues) i.module}) {
+      err.writeln(
+        '  ${specOf[m]}: a spec that lints clean generated code that does not compile; fix the spec, or `mcgen spec lint` is missing a rule (P-129)',
+      );
+    }
+    return true;
   }
 
   int genOut(
