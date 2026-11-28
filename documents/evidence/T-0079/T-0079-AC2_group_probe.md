@@ -1,39 +1,15 @@
 # T-0079-AC2: a flow joins a hand-built group, and a FW flow returns its result
 
-HEAD `a94a36a0`, copy `/tmp/mc-T-0079-probe-engineer-Zt31Vr` (deleted afterwards)
+HEAD `b8e43385`, copy `/tmp/mc-T-0079-probe-engineer-FaRNao` (deleted afterwards)
 
-- the copy: 6268 files; the two hand-written additions: `feature/characters/zz_universe_probe/mcgen.yaml`, `feature/zz_probe/zz_fw_probe/mcgen.yaml`
+- the copy: 6394 files; the two hand-written additions: `feature/characters/zz_universe_probe/mcgen.yaml`, `feature/zz_probe/zz_fw_probe/mcgen.yaml`
 - PASS: mcgen gen zz_universe_probe zz_fw_probe
 - PASS: mcgen wire
 - PASS: mcgen buildgen
   - mcgen buildgen: 21 BUILD file(s), 4 written
 - PASS: mcgen gen --check zz_universe_probe zz_fw_probe (idempotent)
 - PASS: mcgen wire --check (idempotent)
-- **FAIL**: mcgen buildgen --check (idempotent)
-```
-app/wiring/account_wiring/BUILD.bazel: up to date
-app/wiring/chronicle_wiring/BUILD.bazel: up to date
-app/wiring/commerce_wiring/BUILD.bazel: up to date
-app/wiring/discovery_wiring/BUILD.bazel: up to date
-app/wiring/library_wiring/BUILD.bazel: up to date
-app/wiring/publishing_wiring/BUILD.bazel: up to date
-app/wiring/universe_wiring/BUILD.bazel: out of date, line 126: "# mcgen:keep build" | "flutter_test("
-app/wiring/zz_probe_wiring/BUILD.bazel: up to date
-feature/auth/auth_signin/BUILD.bazel: up to date
-feature/characters/characters_details/BUILD.bazel: up to date
-feature/characters/characters_list/BUILD.bazel: up to date
-feature/characters/characters_search/BUILD.bazel: up to date
-feature/characters/zz_universe_probe/BUILD.bazel: up to date
-feature/comics/comics_details/BUILD.bazel: up to date
-feature/discovery/discovery_search/BUILD.bazel: up to date
-feature/library/library_reading_list_editor/BUILD.bazel: up to date
-feature/settings/settings_appearance/BUILD.bazel: up to date
-feature/settings/settings_home/BUILD.bazel: up to date
-feature/store/store_home/BUILD.bazel: up to date
-feature/trivia/trivia_quiz/BUILD.bazel: up to date
-feature/zz_probe/zz_fw_probe/BUILD.bazel: up to date
-mcgen buildgen: 21 BUILD file(s), 1 out of date
-```
+- PASS: mcgen buildgen --check (idempotent)
 
 ## Files mcgen wrote in the copy
 
@@ -143,7 +119,7 @@ pubspec.yaml
 
 - PASS: bazel build --config=sim //app/mini_client:mini_client_ios
 - PASS: bazel test --lockfile_mode=error //...
-  - Executed 3 out of 256 tests: 256 tests pass.
+  - Executed 16 out of 256 tests: 256 tests pass.
   - //feature/characters/zz_universe_probe:bdd_test PASSED
   - //feature/characters/zz_universe_probe:flow_scope_test PASSED
   - //feature/zz_probe/zz_fw_probe:bdd_test PASSED
@@ -178,4 +154,4 @@ pubspec.yaml
   PASS  every route of the universe group is named and absolute
 ```
 
-**FAIL T-0079-AC2**
+**PASS T-0079-AC2**

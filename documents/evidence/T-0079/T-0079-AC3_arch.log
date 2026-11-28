@@ -1,5 +1,5 @@
 $ tool/bazelw --output_base=/tmp/mc-ob-T-0079-engineer run --lockfile_mode=error --config=ci //tool/mc_arch_check:bin
-INFO: Invocation ID: d377f79c-9559-418e-ad5d-e18ae987c180
+INFO: Invocation ID: f0f7e361-063c-4a1b-af96-7cc1053bd963
 Computing main repo mapping: 
 Loading: 
 Loading: 0 packages loaded
@@ -9,7 +9,7 @@ Analyzing: target //tool/mc_arch_check:bin (0 packages loaded, 0 targets configu
 
 INFO: Analyzed target //tool/mc_arch_check:bin (0 packages loaded, 0 targets configured).
 INFO: Found 1 target...
-INFO: Elapsed time: 3.415s, Critical Path: 0.00s
+INFO: Elapsed time: 3.641s, Critical Path: 0.00s
 INFO: 1 process: 1 internal.
 INFO: Build completed successfully, 1 total action
 INFO: Running command line: bazel-bin/tool/mc_arch_check/bin
