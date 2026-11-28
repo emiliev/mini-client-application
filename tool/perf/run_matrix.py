@@ -247,6 +247,14 @@ class Bazel:
             self.run_quiet("shutdown", timeout=300)
 
 
+MIN_BATTERY_PCT = 30
+
+
+def battery_pct():
+    m = re.search(r"(\d+)%", envmod.sh(["/usr/bin/pmset", "-g", "batt"]) or "")
+    return int(m.group(1)) if m else None
+
+
 def power_state():
     """Plan 04 §6.1: AC power and Low Power Mode off, else the run is marked."""
     src = envmod.power_source()
@@ -281,6 +289,11 @@ def run_build(bz, build, arm, d, perf_lock=None, explain=False, disk_cache=None,
     os.makedirs(d, exist_ok=True)
     argv = build_argv(bz, build, arm, d, explain, disk_cache, bare=bare)
     power0 = power_state()
+    if not power0["ok"]:
+        pct = battery_pct()
+        if pct is not None and pct < MIN_BATTERY_PCT:
+            raise SeriesFailure("battery at %d %% (< %d %%): no more builds on battery" % (
+                pct, MIN_BATTERY_PCT))
     srv = bz.server_pid()
     cpu_srv0 = tree_cpu(srv) if srv else 0.0
     client = {"pid": None}
@@ -409,10 +422,13 @@ class Run:
                 self.expected = json.load(f)
         self.results_path = os.path.join(self.dir, "results.jsonl")
         self.smoke = False
+        self.counts_only = False  # battery: counts, hit rates and bytes only, never timings
 
     def record(self, rec):
         rec = dict(rec)
         rec["recorded"] = time.time()
+        if self.counts_only:
+            rec["counts_only"] = "battery: counts and bytes only, timings not reported"
         with open(self.results_path, "a") as f:
             f.write(json.dumps(rec, sort_keys=True) + "\n")
 
@@ -464,7 +480,7 @@ def measured_edit(run, bz, build, arm, eid, k, perf_lock, label, max_attempts=3)
         if s["exit"] != 0:
             raise SeriesFailure("%s %s variant %d failed (exit %s), see %s" % (
                 build, eid, k - 1, s["exit"], os.path.join(d, "bazel.log")))
-        if not s["contaminated"] or run.smoke:  # smoke numbers are never reported
+        if not s["contaminated"] or run.smoke or run.counts_only:  # timings never reported
             return s, k, d
         run.record({"cell": label, "variant": k - 1, "discarded": "contaminated",
                     "contamination": s["contamination"]})
@@ -642,7 +658,7 @@ def run_clean(run, build, arm, perf_lock, repeats=CLEAN_REPEATS, keep_manifest=F
     37; F-0082). CPU is then the fresh server tree's CPU, read while its workers are still alive."""
     repo = repo or run.repo
     for i in range(repeats):
-        load = cooldown()
+        load = round(os.getloadavg()[0], 2) if run.counts_only else cooldown()
         ob = OB_PREFIX + "%s-%s-%s-%s-r%d" % (run.id, build, arm, tag, i)
         rm_tree(ob)
         bz = Bazel(ob, repo, batch=CLEAN_BATCH, startup=ARMS[arm][0], env=env)
@@ -812,9 +828,10 @@ class SmokeLock:
 
 
 def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, n_nr=NR_REPEATS,
-              clean_repeats=CLEAN_REPEATS, smoke=False):
+              clean_repeats=CLEAN_REPEATS, smoke=False, counts_only=False):
     run = Run(run_id)
     run.smoke = smoke
+    run.counts_only = counts_only
     if not os.path.exists(os.path.join(run.dir, "env.json")):
         env = envmod.capture(REPO, profile="U", bazel=os.path.join(REPO, "tool", "bazelw"))
         env["bench_version"] = BENCH_VERSION
@@ -822,12 +839,12 @@ def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, 
         env["smoke"] = smoke
         with open(os.path.join(run.dir, "env.json"), "w") as f:
             json.dump(env, f, indent=2)
-    if not smoke and not power_state()["ok"]:
+    if not smoke and not counts_only and not power_state()["ok"]:
         print("REFUSED: timed runs need AC power with Low Power Mode off: %s" % power_state(),
               file=sys.stderr)
         return 2
     if not smoke:
-        cooldown(min_s=0, max_extra_s=900)  # the lock refuses at load >= 2
+        cooldown(min_s=0, max_extra_s=900)  # the lock refuses at load >= 2 (counts-only too)
     own = []
     with (SmokeLock(own) if smoke else lockmod.PerfLock(own_output_bases=own)) as lk:
         lk.own_output_bases = own  # series add their output bases as they start
@@ -856,6 +873,14 @@ def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, 
                     ob = OB_PREFIX + "%s-%s-e16" % (run.id, rest)
                     own_bases.extend([ob, os.path.realpath(ob)])
                     run_e16(run, rest, lk, repeats=repeats or 5)
+                elif kind == "o4":
+                    # O4 pairs (B1, B2): two clean builds in different output bases, own tag so
+                    # timed clean cells never overwrite them.
+                    for b in ("B1", "B2"):
+                        for i in range(2):
+                            ob = OB_PREFIX + "%s-%s-%s-O4-r%d" % (run.id, b, "D", i)
+                            own_bases.extend([ob, os.path.realpath(ob)])
+                        run_clean(run, b, "D", lk, 2, keep_manifest=True, tag="O4")
                 elif kind == "clean":
                     b, _, arm = rest.partition(":")
                     for i in range(clean_repeats):
@@ -894,6 +919,9 @@ def main(argv=None):
     r.add_argument("--n-null", type=int, default=N_REPEATS)
     r.add_argument("--n-nr", type=int, default=NR_REPEATS)
     r.add_argument("--clean-repeats", type=int, default=CLEAN_REPEATS)
+    r.add_argument("--counts-only", action="store_true",
+                   help="off AC power: counts, hit rates and byte identity only; every record is "
+                        "flagged and its timings are never reported")
     r.add_argument("--smoke", action="store_true",
                    help="untimed smoke: no exclusive lock; numbers are never reported")
     sub.add_parser("revert-all")
@@ -906,7 +934,7 @@ def main(argv=None):
     if a.cmd == "run":
         try:
             return run_cells(a.run_id, a.cells, a.repeats, a.edits, a.n_null, a.n_nr, a.clean_repeats,
-                             a.smoke)
+                             a.smoke, a.counts_only)
         except lockmod.LockBusy as e:
             print("REFUSED: %s" % e, file=sys.stderr)
             return 2

@@ -310,8 +310,9 @@ def o1_result(run_dir):
 def o4_result(run_dir):
     res = {}
     for b in ("B1", "B2"):
-        d1 = os.path.join(run_dir, b + "-D", "C", "r0")
-        d2 = os.path.join(run_dir, b + "-D", "C", "r1")
+        tag = "O4" if os.path.isdir(os.path.join(run_dir, b + "-D", "O4")) else "C"
+        d1 = os.path.join(run_dir, b + "-D", tag, "r0")
+        d2 = os.path.join(run_dir, b + "-D", tag, "r1")
         m1, m2 = os.path.join(d1, "manifest.json"), os.path.join(d2, "manifest.json")
         if not (os.path.exists(m1) and os.path.exists(m2)):
             continue
