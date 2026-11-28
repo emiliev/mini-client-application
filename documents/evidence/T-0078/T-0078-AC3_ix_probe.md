@@ -1,6 +1,6 @@
 # T-0078-AC3: two throwaway interactive modules
 
-HEAD `c43c78b6`
+HEAD `015e32a3`
 
 ## zz_ix_timed
 - PASS: mcgen gen zz_ix_timed
