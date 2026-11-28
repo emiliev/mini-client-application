@@ -1,0 +1,13 @@
+{"version": 2, "classes": [
+ ["bazel-server", ["A-server.jar"]],
+ ["gen_snapshot", ["gen_snapshot"]],
+ ["frontend_server", ["frontend_server"]],
+ ["flutter_tester", ["flutter_tester"]],
+ ["kernel_worker", ["kernel_worker"]],
+ ["kernel_module", ["kernel_module"]],
+ ["analyzer", ["analyzer_summary", "analyze_worker", "dart_analyze", "summary_worker"]],
+ ["codegen", ["codegen", "_shim", "/shim", "combining_shim", "injectable", "freezed", "json_serializable", "retrofit", "go_router", "bdd"]],
+ ["dart_other", ["dartvm", "dartaotruntime", "dart-sdk/bin/dart"]],
+ ["native", ["swift-frontend", "swiftc", "clang", "/ld ", "ld64", "libtool", "ibtool", "actool", "codesign"]],
+ ["wrapper", ["sandbox-exec", "process-wrapper", "bazelisk", "/bazel "]]
+]}

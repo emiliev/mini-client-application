@@ -74,12 +74,27 @@ def repo_sha(repo):
     return sh(["git", "rev-parse", "HEAD"], cwd=repo)
 
 
+def _bazel_for(repo, bazel):
+    """The repo's own wrapper when the caller asks for plain `bazel` (T-0082): inside this repo the
+    Homebrew `bazel` (9.2.0) refuses to run because `.bazelversion` pins 9.3.0 (R18, F-0006)."""
+    if bazel != "bazel" or not repo:
+        return bazel
+    d = os.path.abspath(repo)
+    while True:  # the wrapper of the checkout `repo` sits in (it may be a subdirectory)
+        w = os.path.join(d, "tool", "bazelw")
+        if os.access(w, os.X_OK):
+            return w
+        if os.path.dirname(d) == d:
+            return bazel
+        d = os.path.dirname(d)
+
+
 def capture(repo, profile="none", bazel="bazel", calibration=None, reference=None):
     """Build the env.json document. Tools that are not installed are recorded as null."""
     env = {
         "bench_version": BENCH_VERSION,
         "repo_sha": repo_sha(repo),
-        "bazel": first_line(sh([bazel, "--version"])),
+        "bazel": first_line(sh([_bazel_for(repo, bazel), "--version"], cwd=repo)),
         "flutter": first_line(sh(["fvm", "flutter", "--version"], cwd=repo)),
         "dart": first_line(sh(["fvm", "dart", "--version"], cwd=repo)),
         "xcode": " ".join((sh(["xcodebuild", "-version"]) or "").split()) or None,

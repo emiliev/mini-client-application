@@ -1,0 +1,8 @@
+//utility/mc_test_utils:formatters_container_test               (cached) PASSED in 0.7s
+//utility/mc_test_utils:golden_test                             (cached) PASSED in 1.5s
+//utility/mc_test_utils:harness_test                            (cached) PASSED in 1.6s
+//utility/mc_test_utils:init_flow_test                          (cached) PASSED in 1.4s
+//utility/mc_test_utils:isolation_test                          (cached) PASSED in 0.8s
+
+Executed 0 out of 247 tests: 247 tests pass.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.

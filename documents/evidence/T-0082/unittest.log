@@ -1,0 +1,95 @@
+test_T_0016_AC1_failed_bazel_help_raises_instead_of_reporting_all_missing (test_ac1_flags.FlagsTest) ... ok
+test_T_0016_AC1_help_output_base_is_per_process (test_ac1_flags.FlagsTest) ... ok
+test_T_0016_AC1_inventory_covers_profiles_and_plan (test_ac1_flags.FlagsTest) ... ok
+test_T_0016_AC1_missing_flag_is_reported_by_name_with_stub_help (test_ac1_flags.FlagsTest) ... ok
+test_T_0016_AC1_parse_help_handles_no_prefix (test_ac1_flags.FlagsTest) ... ok
+test_T_0016_AC1_real_bazel_every_flag_classified_and_bogus_fails_by_name (test_ac1_flags.FlagsTest) ... ok
+test_T_0016_AC2_booted_simulator_refuses (test_ac2_lock.LockTest) ... ok
+test_T_0016_AC2_clean_run_not_contaminated (test_ac2_lock.LockTest) ... ok
+test_T_0016_AC2_failed_start_releases_lock (test_ac2_lock.LockTest) ... ok
+test_T_0016_AC2_foreign_bazel_server_refuses (test_ac2_lock.LockTest) ... ok
+test_T_0016_AC2_foreign_server_mid_run_still_contaminates_with_output_base (test_ac2_lock.LockTest) ... ok
+test_T_0016_AC2_high_load_refuses (test_ac2_lock.LockTest) ... ok
+test_T_0016_AC2_mid_run_intruder_marks_contaminated (test_ac2_lock.LockTest) ... ok
+test_T_0016_AC2_own_output_base_server_is_not_an_intruder (test_ac2_lock.LockTest) ... ok
+test_T_0016_AC2_own_server_is_not_an_intruder (test_ac2_lock.LockTest) ... ok
+test_T_0016_AC2_parses_real_ps_output_fixture (test_ac2_lock.LockTest) ... ok
+test_T_0016_AC2_run_strips_only_the_leading_separator (test_ac2_lock.LockTest) ... ok
+test_T_0016_AC2_second_holder_is_refused (test_ac2_lock.LockTest) ... ok
+test_T_0016_AC3_capture_records_drift (test_ac3_env.EnvTest) ... ok
+test_T_0016_AC3_drift_above_5_percent_flags_machine_drift (test_ac3_env.EnvTest) ... ok
+test_T_0016_AC3_env_json_has_all_fields (test_ac3_env.EnvTest) ... ok
+test_T_0016_AC3_power_and_thermal_parsing (test_ac3_env.EnvTest) ... ok
+test_T_0016_AC4_two_real_logs_one_input_edited (test_ac4_execlog.RealBazelTest) ... ok
+test_T_0016_AC4_diff_pairs_and_reports_changed_inputs (test_ac4_execlog.StreamTest) ... ok
+test_T_0016_AC4_key_collisions_are_kept_and_reported (test_ac4_execlog.StreamTest) ... ok
+test_T_0016_AC4_key_includes_target_label (test_ac4_execlog.StreamTest) ... ok
+test_T_0016_AC4_peak_rss_bounded_on_synthetic_large_log (test_ac4_execlog.StreamTest) ... ok
+test_T_0016_AC4_reader_handles_newline_delimited (test_ac4_execlog.StreamTest) ... ok
+test_T_0016_AC4_reader_handles_pretty_printed_concatenated_objects_across_chunks (test_ac4_execlog.StreamTest) ... ok
+test_T_0016_AC4_workspace_copy_skips_bazel_symlinks_and_none_are_tracked (test_ac4_execlog.StreamTest) ... ok
+test_T_0016_AC5_analyze_profile_output_parser (test_ac5_profile.ProfileTest) ... ok
+test_T_0016_AC5_bep_units_ms_fields_not_scaled_durations_converted (test_ac5_profile.ProfileTest) ... ok
+test_T_0016_AC5_matches_bazel_analyze_profile_within_1_percent (test_ac5_profile.ProfileTest) ... skipped 'DEFERRED: Bazel 9.2.0 has no `analyze-profile` command (removed); AC5 reference comparison cannot run. See T-0016 Outcome.'
+test_T_0016_AC5_phase_totals_exact_on_fixture (test_ac5_profile.ProfileTest) ... ok
+test_T_0016_AC5_real_trace_phases_cover_profile_and_match_bep_wall (test_ac5_profile.ProfileTest) ... ok
+test_T_0016_AC5_within_one_percent_comparator (test_ac5_profile.ProfileTest) ... ok
+test_T_0016_AC6_exited_pids_are_evicted_and_reused_pid_is_reclassified (test_ac6_ac7_sampler.CacheTest) ... ok
+test_T_0016_AC6_rusage_is_thread_safe (test_ac6_ac7_sampler.CacheTest) ... ok
+test_T_0016_AC6_three_children_512MiB_tree_peak (test_ac6_ac7_sampler.MemorySamplerTest) ... ok
+test_T_0016_AC7_200_pids_at_250ms_overhead_under_2_percent (test_ac6_ac7_sampler.OverheadTest) ... ok
+test_T_0016_AC7_overhead_counts_sampler_threads_only (test_ac6_ac7_sampler.OverheadTest) ... ok
+test_T_0082_AC1_ambiguous_anchor_is_refused (test_t0082_ac1_runner.EditTest) ... ok
+test_T_0082_AC1_apply_then_revert_is_byte_identical (test_t0082_ac1_runner.EditTest) ... ok
+test_T_0082_AC1_crashed_run_reverts_from_the_state_file (test_t0082_ac1_runner.EditTest) ... ok
+test_T_0082_AC1_every_edit_has_bounds_for_each_build (test_t0082_ac1_runner.EditTest) ... ok
+test_T_0082_AC1_png_edit_keeps_a_valid_png (test_t0082_ac1_runner.EditTest) ... ok
+test_T_0082_AC1_resolve_intersects_with_the_action_graph (test_t0082_ac1_runner.EditTest) ... ok
+test_T_0082_AC1_two_edits_on_one_file_share_the_original_pre_image (test_t0082_ac1_runner.EditTest) ... ok
+test_T_0082_AC1_variants_are_distinct_and_never_accumulate (test_t0082_ac1_runner.EditTest) ... ok
+test_T_0082_AC1_build_helpers_are_not_contamination (test_t0082_ac1_runner.ForeignCpuTest) ... ok
+test_T_0082_AC1_foreign_process_above_one_core_marks_contamination (test_t0082_ac1_runner.ForeignCpuTest) ... ok
+test_T_0082_AC1_ide_tools_and_a_foreign_xcodebuild_are_contamination (test_t0082_ac1_runner.ForeignCpuTest)
+Issue 8: the exemption is an exact executable allowlist, not a substring of argv. ... ok
+test_T_0082_AC1_minimality_precision_and_recall (test_t0082_ac1_runner.MetricsTest) ... ok
+test_T_0082_AC1_noise_cv_and_gate_threshold (test_t0082_ac1_runner.MetricsTest) ... ok
+test_T_0082_AC1_null_build_with_actions_fails_the_series (test_t0082_ac1_runner.MetricsTest) ... ok
+test_T_0082_AC1_battery_power_marks_the_build_contaminated (test_t0082_ac1_runner.RunBuildTest) ... ok
+test_T_0082_AC1_mid_run_intruder_marks_the_build_contaminated (test_t0082_ac1_runner.RunBuildTest) ... ok
+test_T_0082_AC1_contaminated_repeat_is_discarded_and_redone_with_a_new_variant (test_t0082_ac1_runner.SeriesTest) ... ok
+test_T_0082_AC1_crashed_null_build_fails_the_series (test_t0082_ac1_runner.SeriesTest)
+Issue 3: calls are clean (1), N r0 (2): a non-zero exit with 0 spawns must not pass. ... ok
+test_T_0082_AC1_each_repeat_applies_a_distinct_variant (test_t0082_ac1_runner.SeriesTest) ... ok
+test_T_0082_AC1_warm_up_null_build_with_actions_aborts_and_reverts (test_t0082_ac1_runner.SeriesTest) ... ok
+test_T_0082_AC1_keep_bundles_replaces_an_earlier_copy (test_t0082_fix_round.BundleTest)
+Issue 2: copying into an existing directory no longer raises FileExistsError. ... ok
+test_T_0082_AC1_classify_picks_variants_in_numeric_order (test_t0082_fix_round.ClassifyOrderTest)
+Nit: v2 comes before v10. ... ok
+test_T_0082_AC1_run_exits_non_zero_when_a_cell_fails (test_t0082_fix_round.ExitCodeTest)
+Issue 5. ... SERIES FAILURE in series:B1: boom
+FAILED cell groups: series:B1
+ok
+test_T_0082_AC1_a_failed_build_is_never_valid (test_t0082_fix_round.FailedBuildTest)
+Issue 3: a crashed null build has 0 spawns but must fail, and the report drops it. ... ok
+test_T_0082_AC1_empty_exec_log_in_a_keep_outputs_cell (test_t0082_fix_round.FailedBuildTest)
+Issue 4: no KeyError on an empty exec log; the missing log is recorded. ... ok
+test_T_0082_AC1_leftover_edits_refuse_a_new_run (test_t0082_fix_round.LeftoverEditsTest)
+Issue 6: another run's state file, or a modified corpus file without a pre-image. ... ok
+test_T_0082_AC4_o1_scrub_replaces_the_longer_root_first (test_t0082_fix_round.O4StrictTest)
+Nit: `/private/tmp/x` must not become `/private<a>`. ... ok
+test_T_0082_AC4_o4_is_not_identical_when_file_sets_differ (test_t0082_fix_round.O4StrictTest)
+Issue 7. ... ok
+test_T_0082_AC1_counts_only_records_are_never_averaged_with_timed_ones (test_t0082_fix_round.RerunTest) ... ok
+test_T_0082_AC1_demanded_set_comes_from_the_record (test_t0082_fix_round.RerunTest) ... ok
+test_T_0082_AC1_old_record_is_not_read_through_an_overwritten_directory (test_t0082_fix_round.RerunTest) ... ok
+test_T_0082_AC1_record_stores_its_directory_and_timing_validity (test_t0082_fix_round.RerunTest) ... ok
+test_T_0082_AC1_rerun_gets_a_fresh_directory (test_t0082_fix_round.RerunTest) ... ok
+test_T_0082_AC4_o1_names_argv_and_source_leaks (test_t0082_oracles.O1Test) ... ok
+test_T_0082_AC4_o1_traces_a_miss_to_a_non_deterministic_producer (test_t0082_oracles.O1Test) ... ok
+test_T_0082_AC4_o4_lists_differing_files_and_ignores_signatures (test_t0082_oracles.O4Test) ... ok
+test_T_0082_AC1_bep_and_trace_parsing (test_t0082_oracles.ParseTest) ... ok
+
+----------------------------------------------------------------------
+Ran 78 tests in 46.208s
+
+OK (skipped=1)
