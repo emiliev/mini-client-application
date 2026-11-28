@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Verification (engineer handoff; ADR-0015 review next) |
+| Status | Done (merged 2026-11-28 `025daa39`; review-first and merge gates per ADR-0015) |
 | Owner | crew: Engineer (Sonnet), reusing the T-0072 engineer |
 | Verification | ADR-0015: `/code-review`, one fix round, TL merge gates |
 | Branch | `fleet/T-0077-mcgen-settings` |
@@ -73,3 +73,9 @@ Add the ST archetype. `settings_appearance` (choices bound to app-wide state, sy
 8. Owned files are never read for the pubspec: `Out.texts` skips them, and the skeleton's packages are fixed by its kind (`skeletonPackages`); a package a module's own files use is the spec's `deps`. Tests: `T-0077-AC3 $fixture: the pubspec lists what the skeleton imports, and a hand edit of an owned file does not change it` (both fixtures; it also checks every package the skeleton imports is a dependency) and `T-0077-AC3 a package a module's own files use is the spec's `deps``.
 - **Nits:** a `step.<name>.params` slot that the template cannot use now fails gen (`T-0077-AC3 a params slot the template cannot use fails gen, naming it`); the en_XA error is at `l10n.locales` (`T-0077-AC3 the pseudo-locale as the template locale is an error at l10n.locales`); the gate evidence is `T-0077-AC4_gates.md`.
 - **Gates at the review-round HEAD:** 323 mcgen tests, format gate 0 changed, lockfiles unchanged, `test --lockfile_mode=error //...` 247/247, every `gen --check`, `wire --check`, `buildgen --check` and `check --all` clean. `origin/main` had not moved.
+
+## Merge (TL)
+- 2026-11-28: `/code-review` found 8 important issues (lint and emit gaps; owned files feeding the pubspec) and 2 nits. Fix round `ada4d494` fixed all of them; the pubspec now uses a fixed skeleton package set plus `deps`.
+- TL checks: the exemplar diff is specs and manifests only (no keep regions), with no deleted or skipped tests.
+- The TL merged `--no-ff`. On the merge result: 247/247 tests, lint clean, format gate passed, `T-0065-AC5_gates.sh` passed, and `wire`, `buildgen` and `check --all` (10 modules) are up to date.
+- Hand share is 88 % (F-0077), accepted.
