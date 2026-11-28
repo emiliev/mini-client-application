@@ -601,16 +601,24 @@ def keep_bundles(output_base, dest):
     return kept
 
 
+CLEAN_BATCH = False  # see run_clean
+
+
 def run_clean(run, build, arm, perf_lock, repeats=CLEAN_REPEATS, keep_manifest=False, env=None,
               repo=None, disk_cache=None, tag="C"):
-    """Clean cells (KD-8 / plan 04 §5.1): --batch, fresh output base, warm repository cache, no disk
-    cache, committed lockfile (--lockfile_mode=error)."""
+    """Clean cells (KD-8 / plan 04 §5.1): a fresh server (plan 04 allows `--batch` or a fresh server)
+    in a fresh output base, warm repository cache, no disk cache, committed lockfile
+    (--lockfile_mode=error); the server is shut down after the build.
+
+    Not `--batch`: Bazel 9.3.0 in batch mode crashes after a successful build when multiplex workers
+    are alive (`IllegalStateException: Shutdown in progress` in WorkerMultiplexer.destroyProcess, exit
+    37; F-0082). CPU is then the fresh server tree's CPU, read while its workers are still alive."""
     repo = repo or run.repo
     for i in range(repeats):
         load = cooldown()
         ob = OB_PREFIX + "%s-%s-%s-%s-r%d" % (run.id, build, arm, tag, i)
         rm_tree(ob)
-        bz = Bazel(ob, repo, batch=True, startup=ARMS[arm][0], env=env)
+        bz = Bazel(ob, repo, batch=CLEAN_BATCH, startup=ARMS[arm][0], env=env)
         d = run.cell_dir(build + "-" + arm, tag, "r%d" % i)
         try:
             s = run_build(bz, build, arm, d, perf_lock, disk_cache=disk_cache, classes=run.classes,
@@ -624,6 +632,7 @@ def run_clean(run, build, arm, perf_lock, repeats=CLEAN_REPEATS, keep_manifest=F
                                                                "bundles"))
             run.record(rec)
         finally:
+            bz.shutdown()
             rm_tree(ob)
         buildstats.gzip_file(os.path.join(d, "exec.json"))
 
