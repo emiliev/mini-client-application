@@ -1,0 +1,388 @@
+# The settings (ST) exemplar's second spec (T-0077, P2-05): the index. A copy
+# of `settings_appearance`'s shape with no state in the flow, an account row
+# that follows the session, an Appearance row that opens the other settings
+# flow, and About. `mcgen gen settings_home --check` renders it and compares
+# the render with this package, byte for byte outside keep regions and owned
+# files (plan 02 KD1, ADR-0017). BUILD.bazel and lib/src/di/flow_scope.dart
+# are `mcgen buildgen`'s and `mcgen wire`'s (ADR-0018).
+#
+# What the archetype does not template is owned: the bloc and its events and
+# state, the page, the domain, the analytics file, the test env and the
+# architecture, flow-scope, contract and unit tests, and the steps about this
+# page's own rows.
+schema: mcgen/1
+module: settings_home
+tier: feature
+archetype: settings
+ownership: ejected
+exemplar: true
+description: The settings index (account, appearance, about) that opens the settings pages.
+deps: [bloc, dio, flutter_bloc, freezed_annotation, mc_appearance, mc_api_auth, mc_api_client, mc_api_errors, mc_bloc_kit, mc_config, mc_ds_buttons, mc_ds_feedback, mc_ds_navigation, mc_ds_theme, mc_l10n_core, mc_prelude, mc_session]
+dev_deps: [mc_fixtures_identity, mc_mocked_backend, mc_storage, mocktail, test]
+owned:
+  - lib/src/domain/**
+  - lib/src/presentation/bloc/**
+  - lib/src/presentation/page/**
+  - test/architecture/**
+  - test/contract/**
+  - test/feature/util/**
+  - test/flow_scope_test.dart
+  - test/unit_test.dart
+keep: []
+
+navigator:
+  name: SettingsHomeNavigator
+  doc: |-
+    What settings_home needs from outside: intents in the feature's own
+    language, never routes (plan 01 §4.1). Implemented in
+    `app/wiring/account_wiring` (T-0070). Only blocs call it.
+  outbound: [openAppearance(), "requestSignIn() -> bool", "signOut() -> void"]
+
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: settingsHomeTitle
+      description: "The settings index page title."
+      text: {en: "Settings", de: "Einstellungen", en_XA: "[Šéţţíñĝš ~~~]"}
+    - key: settingsHomeAccountHeader
+      description: "Header of the account section."
+      text: {en: "Account", de: "Konto", en_XA: "[Àççóúñţ ~~~]"}
+    - key: settingsHomeNotSignedIn
+      description: "Account row title while nobody is signed in."
+      text: {en: "Not signed in", de: "Nicht angemeldet", en_XA: "[Ńóţ šíĝñéð íñ ~~~~~]"}
+    - key: settingsHomeSignedInAs
+      description: "Account row title while someone is signed in; the name is their display name (their id until it is known)."
+      placeholders: {"name": {"type": "String"}}
+      text: {en: "Signed in as {name}", de: "Angemeldet als {name}", en_XA: "[Šíĝñéð íñ àš {name} ~~~~~]"}
+    - key: settingsHomeSignIn
+      description: "The button that opens the app's sign-in."
+      text: {en: "Sign in", de: "Anmelden", en_XA: "[Šíĝñ íñ ~~~]"}
+    - key: settingsHomeSignOut
+      description: "The button that ends the session."
+      text: {en: "Sign out", de: "Abmelden", en_XA: "[Šíĝñ óúţ ~~~]"}
+    - key: settingsHomeAppearance
+      description: "The Appearance row; it opens the appearance settings."
+      text: {en: "Appearance", de: "Darstellung", en_XA: "[Àþþéàŕàñçé ~~~~]"}
+    - key: settingsHomeThemeSystem
+      description: "Theme mode shown under the Appearance row: follow the device."
+      text: {en: "System", de: "System", en_XA: "[Šýšţéɱ ~~]"}
+    - key: settingsHomeThemeLight
+      description: "Theme mode shown under the Appearance row: always light."
+      text: {en: "Light", de: "Hell", en_XA: "[Ļíĝĥţ ~~]"}
+    - key: settingsHomeThemeDark
+      description: "Theme mode shown under the Appearance row: always dark."
+      text: {en: "Dark", de: "Dunkel", en_XA: "[Ðàŕķ ~~]"}
+    - key: settingsHomeAboutHeader
+      description: "Header of the about section."
+      text: {en: "About", de: "Info", en_XA: "[Àƀóúţ ~~]"}
+    - key: settingsHomeAboutVersion
+      description: "Label of the app's version."
+      text: {en: "Version", de: "Version", en_XA: "[Ṽéŕšíóñ ~~~]"}
+    - key: settingsHomeAboutVersionValue
+      description: "The app's version with its build number."
+      placeholders: {"version": {"type": "String"}, "build": {"type": "String"}}
+      text: {en: "{version} (build {build})", de: "{version} (Build {build})", en_XA: "[{version} (ƀúíļð {build}) ~~~~]"}
+    - key: settingsHomeAboutBuild
+      description: "Label of the build number, when the app has no version."
+      text: {en: "Build", de: "Build", en_XA: "[Ɓúíļð ~~]"}
+    - key: settingsHomeAboutSeed
+      description: "Label of the seed of the mocked backend (the app has no other backend)."
+      text: {en: "Mocked backend seed", de: "Seed des simulierten Backends", en_XA: "[Ṁóçķéð ƀàçķéñð šééð ~~~~~~~~]"}
+
+bdd:
+  - feature: settings_home
+    title: "Settings"
+    description: |-
+      The settings index shows who is signed in, with Sign in or Sign out, the
+      Appearance row with the current theme, and About: the app's build and the
+      mocked backend's seed. It follows the session, and what it learned of one
+      user never shows for another.
+    background:
+      - "Given the backend serves {'identity.default'}"
+    scenarios:
+      - title: "Signed out, the index shows Not signed in with Sign in, Appearance with its theme, and About"
+        tags: [T-0070-AC1, smoke]
+        steps:
+          - "When I open the settings"
+          - "Then I see {'Settings'}"
+          - "And I see {'Not signed in'}"
+          - "And I see {'Sign in'}"
+          - "And I don't see {'Sign out'}"
+          - "And I see {'Appearance'}"
+          - "And the row {'appearance'} reads {'System'}"
+          - "And I see {'Build'}"
+          - "And the row {'about.version'} reads {'test'}"
+          - "And I see {'Mocked backend seed'}"
+          - "And the row {'about.seed'} reads {'42'}"
+          - "And the backend received {0} requests for {'GET /v1/me'}"
+          - "And the screens tracked are {'settings_home'}"
+      - title: "Signed in as the collector, the index shows the user and Sign out"
+        tags: [T-0070-AC1, smoke]
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open the settings"
+          - "Then I see {'Signed in as Cole Collector'}"
+          - "And the row {'account'} reads {'collector@mini-client.test'}"
+          - "And I see {'Sign out'}"
+          - "And I don't see {'Sign in'}"
+          - "And I don't see {'Not signed in'}"
+          - "And the backend received {1} requests for {'GET /v1/me'}"
+      - title: "The profile cannot be read: the user is named by id, and the page still works"
+        tags: [T-0070-AC1]
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "And the backend fails {'GET /v1/me'} with {'server_error'}"
+          - "When I open the settings"
+          - "Then I see {'Signed in as u-101'}"
+          - "And I see {'Sign out'}"
+          - "And I see {'Appearance'}"
+          - "And no error was reported"
+          - "When the backend recovers"
+          - "And {'reader@mini-client.test'} signs in elsewhere"
+          - "Then I see {'Signed in as Rhea Reader'}"
+      - title: "The Appearance row shows the theme chosen elsewhere, also after a sign-out"
+        tags: [T-0070-AC1]
+        steps:
+          - "When I open the settings"
+          - "And the theme mode is changed elsewhere to {'dark'}"
+          - "Then the row {'appearance'} reads {'Dark'}"
+          - "When the theme mode is changed elsewhere to {'light'}"
+          - "Then the row {'appearance'} reads {'Light'}"
+          - "When the theme mode is changed elsewhere to {'system'}"
+          - "Then the row {'appearance'} reads {'System'}"
+      - title: "Sign in waits for the app, then the index shows the user"
+        tags: [T-0070-AC2, smoke]
+        steps:
+          - "When I open the settings"
+          - "And I tap {'Sign in'}"
+          - "Then the app was asked to sign in {1} time"
+          - "When signing in succeeds as {'collector@mini-client.test'}"
+          - "Then I see {'Signed in as Cole Collector'}"
+          - "And I see {'Sign out'}"
+          - "And I don't see {'Not signed in'}"
+          - "And the backend received {1} requests for {'GET /v1/me'}"
+      - title: "Backing out of sign-in leaves the index signed out, and Sign in can be tapped again"
+        tags: [T-0070-AC2]
+        steps:
+          - "When I open the settings"
+          - "And I tap {'Sign in'}"
+          - "And signing in is cancelled"
+          - "Then I see {'Not signed in'}"
+          - "And I see {'Sign in'}"
+          - "And the app was asked to sign in {1} time"
+          - "And the backend received {0} requests for {'GET /v1/me'}"
+          - "When I tap {'Sign in'}"
+          - "Then the app was asked to sign in {2} times"
+      - title: "A sign-in that breaks is reported, and Sign in can be tapped again"
+        tags: [T-0070-AC2]
+        steps:
+          - "When I open the settings"
+          - "And I tap {'Sign in'}"
+          - "And signing in fails"
+          - "Then I see {'Not signed in'}"
+          - "And {1} errors were reported"
+          - "When I tap {'Sign in'}"
+          - "Then the app was asked to sign in {2} times"
+      - title: "A double tap on Sign in asks the app once"
+        tags: [T-0070-AC2]
+        steps:
+          - "When I open the settings"
+          - "And I tap {'Sign in'} twice in quick succession"
+          - "Then the app was asked to sign in {1} time"
+          - "When signing in is cancelled"
+          - "Then I see {'Sign in'}"
+      - title: "Sign out ends the session, and the index shows Not signed in"
+        tags: [T-0070-AC2, smoke]
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open the settings"
+          - "And I tap {'Sign out'}"
+          - "Then the app was asked to sign out {1} time"
+          - "When the app signs the user out"
+          - "Then I see {'Not signed in'}"
+          - "And I see {'Sign in'}"
+          - "And I don't see {'Signed in as Cole Collector'}"
+          - "And I don't see {'Sign out'}"
+      - title: "The server is slow to answer the sign-out: the index shows Not signed in at once, with Sign in enabled"
+        tags: [T-0070-AC2]
+        steps:
+          - "Given the backend holds {'POST /v1/auth/sign-out'}"
+          - "And I am signed in as {'collector@mini-client.test'}"
+          - "When I open the settings"
+          - "And I tap {'Sign out'}"
+          - "And the app ends the session and waits for the server"
+          - "Then I see {'Not signed in'}"
+          - "And the button {'Sign in'} is enabled"
+          - "When the backend releases {'POST /v1/auth/sign-out'}"
+          - "And the app finishes waiting for the server"
+          - "Then I see {'Not signed in'}"
+          - "And the button {'Sign in'} is enabled"
+          - "And the app was asked to sign out {1} time"
+      - title: "A double tap on Sign out asks the app once"
+        tags: [T-0070-AC2]
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open the settings"
+          - "And I tap {'Sign out'} twice in quick succession"
+          - "Then the app was asked to sign out {1} time"
+          - "When the app signs the user out"
+          - "Then I see {'Not signed in'}"
+      - title: "A sign-out that breaks is reported, and the user stays signed in"
+        tags: [T-0070-AC2]
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open the settings"
+          - "And I tap {'Sign out'}"
+          - "And signing out fails"
+          - "Then I see {'Signed in as Cole Collector'}"
+          - "And I see {'Sign out'}"
+          - "And {1} errors were reported"
+          - "When I tap {'Sign out'}"
+          - "Then the app was asked to sign out {2} times"
+      - title: "The session ends elsewhere: the index shows Not signed in"
+        tags: [T-0070-AC2]
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open the settings"
+          - "And the session ends elsewhere"
+          - "Then I see {'Not signed in'}"
+          - "And I see {'Sign in'}"
+      - title: "Another user signs in while the index is open: it shows the new user"
+        tags: [T-0070-AC2]
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open the settings"
+          - "And {'reader@mini-client.test'} signs in elsewhere"
+          - "Then I see {'Signed in as Rhea Reader'}"
+          - "And I see {'reader@mini-client.test'}"
+          - "And I don't see {'Signed in as Cole Collector'}"
+          - "And the session belongs to {'reader@mini-client.test'}"
+      - title: "The user switches while the first profile read is on its way: the late answer is dropped"
+        tags: [T-0070-AC2]
+        steps:
+          - "Given the backend holds the next {'GET /v1/me'}"
+          - "And I am signed in as {'collector@mini-client.test'}"
+          - "When I open the settings"
+          - "And the app sends {'GET /v1/me'}"
+          - "Then I see {'Signed in as u-101'}"
+          - "When {'reader@mini-client.test'} signs in elsewhere"
+          - "Then I see {'Signed in as Rhea Reader'}"
+          - "When the backend releases {'GET /v1/me'}"
+          - "Then I see {'Signed in as Rhea Reader'}"
+          - "And I don't see {'Cole Collector'}"
+          - "And I don't see {'collector@mini-client.test'}"
+          - "And the backend received {2} requests for {'GET /v1/me'}"
+          - "And no error was reported"
+      - title: "Signing out while the profile read is on its way: the late answer does not bring the user back"
+        tags: [T-0070-AC2]
+        steps:
+          - "Given the backend holds the next {'GET /v1/me'}"
+          - "And I am signed in as {'collector@mini-client.test'}"
+          - "When I open the settings"
+          - "And the app sends {'GET /v1/me'}"
+          - "And the session ends elsewhere"
+          - "Then I see {'Not signed in'}"
+          - "When the backend releases {'GET /v1/me'}"
+          - "Then I see {'Not signed in'}"
+          - "And I don't see {'Cole Collector'}"
+      - title: "The Appearance row asks the app to open the appearance settings"
+        tags: [T-0070-AC3]
+        steps:
+          - "When I open the settings"
+          - "And I tap {'Appearance'}"
+          - "Then the appearance settings were opened {1} time"
+          - "And I see {'Appearance'}"
+      - title: "In German every string of the index is German"
+        tags: [T-0070-AC4]
+        steps:
+          - "Given the device locale is {'de'}"
+          - "And I am signed in as {'collector@mini-client.test'}"
+          - "When I open the settings"
+          - "Then I see the texts"
+          - "  | 'text'                       |"
+          - "  | 'Einstellungen'              |"
+          - "  | 'Konto'                      |"
+          - "  | 'Angemeldet als Cole Collector' |"
+          - "  | 'Abmelden'                   |"
+          - "  | 'Darstellung'                |"
+          - "  | 'System'                     |"
+          - "  | 'Info'                       |"
+          - "  | 'Build'                      |"
+          - "  | 'Seed des simulierten Backends' |"
+          - "When the session ends elsewhere"
+          - "Then I see the texts"
+          - "  | 'text'             |"
+          - "  | 'Nicht angemeldet' |"
+          - "  | 'Anmelden'         |"
+          - "When the theme mode is changed elsewhere to {'dark'}"
+          - "Then the row {'appearance'} reads {'Dunkel'}"
+          - "When the theme mode is changed elsewhere to {'light'}"
+          - "Then the row {'appearance'} reads {'Hell'}"
+      - title: "In the pseudo-locale nothing overflows at <scale>x text"
+        tags: [T-0070-AC4]
+        steps:
+          - "Given the pseudo-locale is active"
+          - "And the text scale is {<scale>}"
+          - "And I am signed in as {'collector@mini-client.test'}"
+          - "When I open the settings"
+          - "And I scroll through the settings"
+          - "Then nothing overflows"
+          - "When the session ends elsewhere"
+          - "And I scroll through the settings"
+          - "Then nothing overflows"
+        examples:
+          - ["scale"]
+          - ["1"]
+          - ["2"]
+
+options:
+  prefix: SettingsHome
+  analytics_file: settings_home_analytics.dart
+  body_key: settingsBodyKey
+  open_step: I open the settings
+  pages:
+    - {screen: settingsHomeScreen, widget: SettingsHomePage, file: settings_home_page.dart}
+  spacing: {extension: SettingsHomeSpacing, gap: sectionGap, word: section}
+  prose:
+    pubspec.preamble: |-
+      T-0070: the settings index (archetype B + ST+, plan 01 F055): who is signed
+      in, the Appearance row with the current theme, and About. The shape of
+      settings_appearance (T-0063).
+    navigator.openAppearance: "The Appearance row: opens the appearance settings above this page."
+    navigator.requestSignIn: |-
+      "Sign in", shown while signed out: the app signs someone in. Completes
+      with true once someone signed in, false when the user backed out. The
+      page follows the session by itself, so the answer only ends the wait.
+    navigator.signOut: |-
+      "Sign out", shown while signed in: the app ends the session (the auth
+      port, `AuthApi.signOut`, which also tells the server). The feature never
+      signs anyone out itself; it only reads the session.
+    flow.doc: |-
+      The feature's only entry point (R4): the settings index. Account (who is
+      signed in, Sign in / Sign out), Appearance (opens the appearance settings
+      with the current theme as its subtitle) and About (version, build and the
+      mocked backend's seed).
+
+      The app builds it from `/settings` (account_wiring) with the navigator
+      implementation from its wiring; tests pass a mock. `/settings/appearance`
+      is nested under it, so Back from Appearance lands here.
+
+      Its one page is the screen `settings_home`, tracked from inside the flow by
+      `AnalyticsFlowObserver` (ADR-0012).
+
+      Immutable after creation: the flow reads [navigator] once, when its
+      scope opens.
+    flow_state.doc: |-
+      The flow's state: none. The settings index has one page, and what it
+      shows lives in its bloc (the session, the appearance, the config).
+    spacing.header_gap: The gap between a section's header and its rows.
+    step.the_app_was_asked_to_sign_in_times.doc: "`requestSignIn()` was called exactly [count] times in all (0: never)."
+    step.signs_in_elsewhere.doc: |-
+      Someone signs in without this screen asking (another screen of the app,
+      a user switch): the real `AuthApi` and session. The screen only hears of
+      it through the session.
+    step.i_open_the_settings.doc: |-
+      The flow as the app builds it, over the test root, then the screen
+      settles, so the profile read a signed-in user starts has landed (unless
+      the scenario holds it).
+    step.signing_in_succeeds_as.usage: "signing in succeeds as {'reader@mini-client.test'}"

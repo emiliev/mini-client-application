@@ -1,0 +1,71 @@
+# T-0077-AC3: a throwaway settings module, the index page: three rows, each
+# of which calls one navigator method, over its skeleton. No sign-in, no
+# state in the flow, another prefix, page and body key than settings_home.
+# Never committed as a module: tool/mcgen/tool/T-0077-AC3_st_probe.sh copies
+# it to feature/zz_probe/zz_st_index, runs gen, wire and buildgen, builds it
+# with `--config=lint` and runs its tests.
+schema: mcgen/1
+module: zz_st_index
+tier: feature
+archetype: settings
+ownership: mixed
+description: A throwaway settings index with three rows that open other pages (T-0077-AC3).
+dev_deps: [mc_mocked_backend]
+keep: []
+
+navigator:
+  name: ZzStIndexNavigator
+  doc: What zz_st_index needs from outside.
+  outbound: [openProfile(), openPrivacy(), openHelp()]
+
+l10n:
+  locales: [en, de]
+  strings:
+    - {key: zzStIndexTitle, description: The index title., text: {en: Preferences, de: Einstellungen}}
+    - {key: zzStIndexRowProfile, description: The profile row., text: {en: Profile, de: Profil}}
+    - {key: zzStIndexRowPrivacy, description: The privacy row., text: {en: Privacy, de: Datenschutz}}
+    - {key: zzStIndexRowHelp, description: The help row., text: {en: Help, de: Hilfe}}
+
+bdd:
+  - feature: zz_st_index
+    title: Preferences
+    description: |-
+      The index lists its rows; a tap on one hands over to the app.
+    scenarios:
+      - id: MC-zz_st_index-01
+        title: The index shows its title and its rows
+        steps:
+          - When I open the preferences
+          - "Then I see {'Preferences'}"
+          - And I see {'Profile'}
+          - And I see {'Privacy'}
+          - And I see {'Help'}
+      - id: MC-zz_st_index-02
+        title: A tap on a row asks the app to open it once
+        steps:
+          - When I open the preferences
+          - "And I tap {'Privacy'}"
+          - Then the privacy page was opened {1} time
+          - And the profile page was opened {0} time
+          - And the help page was opened {0} time
+      - id: MC-zz_st_index-03
+        title: In German the rows come from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the preferences
+          - "Then I see {'Einstellungen'}"
+          - And I see {'Datenschutz'}
+
+options:
+  prefix: ZzStIndex
+  body_key: indexBodyKey
+  open_step: I open the preferences
+  pages:
+    - {screen: zzStIndexScreen, screen_name: zz_st_index, widget: IndexPage, file: index_page.dart}
+  spacing: {extension: ZzStIndexSpacing, gap: sectionGap, word: section}
+  skeleton:
+    kind: index
+    rows:
+      - {key: profile, calls: openProfile, phrase: the profile page was opened}
+      - {key: privacy, calls: openPrivacy, phrase: the privacy page was opened}
+      - {key: help, calls: openHelp, phrase: the help page was opened}

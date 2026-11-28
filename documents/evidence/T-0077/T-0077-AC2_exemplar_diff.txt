@@ -1,0 +1,5 @@
+ .../settings_appearance/.mcgen/manifest.json       | 159 ++++++
+ feature/settings/settings_appearance/mcgen.yaml    | 541 +++++++++++++++++++++
+ .../settings/settings_home/.mcgen/manifest.json    | 135 +++++
+ feature/settings/settings_home/mcgen.yaml          | 388 +++++++++++++++
+ 4 files changed, 1223 insertions(+)
