@@ -266,18 +266,19 @@ def instruments(d, explain, disk_cache):
     return f
 
 
-def build_argv(bz, build, arm, d, explain=False, disk_cache=None, extra=()):
+def build_argv(bz, build, arm, d, explain=False, disk_cache=None, extra=(), bare=False):
     command, target_args = BUILDS[build]
     arm_flags = ARMS[arm][1]
-    return bz.argv(command, COMMON + arm_flags + instruments(d, explain, disk_cache) + list(extra)
-                   + target_args)
+    inst = ["--disk_cache=" + (disk_cache or "")] if bare else instruments(d, explain, disk_cache)
+    return bz.argv(command, COMMON + arm_flags + inst + list(extra) + target_args)
 
 
 def run_build(bz, build, arm, d, perf_lock=None, explain=False, disk_cache=None, classes=None,
-              keep_outputs=False, poll=1.0):
-    """One measured Bazel invocation. Returns the stats dict (also written to d/stats.json)."""
+              keep_outputs=False, poll=1.0, bare=False):
+    """One measured Bazel invocation. Returns the stats dict (also written to d/stats.json).
+    `bare`: no profile, BEP or exec log (the instrument-overhead control)."""
     os.makedirs(d, exist_ok=True)
-    argv = build_argv(bz, build, arm, d, explain, disk_cache)
+    argv = build_argv(bz, build, arm, d, explain, disk_cache, bare=bare)
     power0 = power_state()
     srv = bz.server_pid()
     cpu_srv0 = tree_cpu(srv) if srv else 0.0
@@ -655,6 +656,29 @@ def run_clean(run, build, arm, perf_lock, repeats=CLEAN_REPEATS, keep_manifest=F
         buildstats.gzip_file(os.path.join(d, "exec.json"))
 
 
+def run_nbare(run, build, perf_lock, repeats=5, arm="D"):
+    """Instrument-overhead control for K2.1: on one warm server, null builds alternate bare (no
+    profile, BEP, exec log, explain) and instrumented (as every other cell), ABAB."""
+    ob = OB_PREFIX + "%s-%s-nbare" % (run.id, build)
+    rm_tree(ob)
+    bz = Bazel(ob, run.repo, startup=ARMS[arm][0])
+    try:
+        d = run.cell_dir(build + "-Nbare", "clean")
+        s = run_build(bz, build, arm, d, perf_lock, classes=run.classes, bare=True)
+        if s["exit"]:
+            raise SeriesFailure("Nbare base build failed")
+        for i in range(repeats):
+            for bare in (True, False):
+                tag = "Nbare" if bare else "Ninst"
+                d = run.cell_dir(build + "-Nbare", "%s-r%d" % (tag, i))
+                s = run_build(bz, build, arm, d, perf_lock, explain=not bare, classes=run.classes,
+                              bare=bare)
+                run.record({"cell": "%s-%s-%s" % (build, arm, tag), "repeat": i, "stats": run.lean(s)})
+    finally:
+        bz.shutdown()
+        rm_tree(ob)
+
+
 def run_o1(run, perf_lock):
     """O1 quick: clone A and clone B (different path and length, TMPDIR, TZ, LANG) at the same commit
     share a fresh disk cache. A builds B1 and B3 clean, then B does."""
@@ -794,6 +818,8 @@ def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, 
         print("REFUSED: timed runs need AC power with Low Power Mode off: %s" % power_state(),
               file=sys.stderr)
         return 2
+    if not smoke:
+        cooldown(min_s=0, max_extra_s=900)  # the lock refuses at load >= 2
     own = []
     with (SmokeLock(own) if smoke else lockmod.PerfLock(own_output_bases=own)) as lk:
         lk.own_output_bases = own  # series add their output bases as they start
@@ -828,6 +854,10 @@ def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, 
                         ob = OB_PREFIX + "%s-%s-%s-C-r%d" % (run.id, b, arm, i)
                         own_bases.extend([ob, os.path.realpath(ob)])
                     run_clean(run, b, arm, lk, clean_repeats, keep_manifest=b in ("B1", "B2"))
+                elif kind == "nbare":
+                    ob = OB_PREFIX + "%s-%s-nbare" % (run.id, rest)
+                    own_bases.extend([ob, os.path.realpath(ob)])
+                    run_nbare(run, rest, lk)
                 elif kind == "o1":
                     for tag in ("O1a", "O1b"):
                         for b in ("B1", "B3"):
