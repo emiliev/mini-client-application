@@ -1,0 +1,23 @@
+$ tool/bazelw --output_base=/tmp/mc-ob-T-0079-engineer build --lockfile_mode=error --config=sim //app/mini_client:mini_client_ios
+INFO: Invocation ID: 99b4925f-6058-4717-92dd-9e526c58968b
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build options --compilation_mode and --ios_multi_cpus have changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: target //app/mini_client:mini_client_ios (0 packages loaded, 0 targets configured)
+Analyzing: target //app/mini_client:mini_client_ios (0 packages loaded, 0 targets configured)
+
+Analyzing: target //app/mini_client:mini_client_ios (1 packages loaded, 8494 targets configured, 595 aspect applications)
+[1 / 1] no actions running
+INFO: Analyzed target //app/mini_client:mini_client_ios (1 packages loaded, 8494 targets configured, 595 aspect applications).
+[39,685 / 50,680] DartCodegen @@//feature/trivia/trivia_quiz:_results_bloc_freezed; 0s disk-cache
+[80,245 / 87,294] DartCodegen @@//app/wiring/chronicle_wiring:_trivia_routes_go_router_part; 0s disk-cache, worker ... (2 actions, 1 running)
+[87,972 / 87,987] DartCodegen @@//app/wiring/chronicle_wiring:_trivia_routes_go_router_part; 1s disk-cache, worker ... (2 actions running)
+[87,982 / 87,987] [Prepa] Linking Dart kernel @@//app/mini_client:mini_client_app
+INFO: Found 1 target...
+Target //app/mini_client:mini_client_ios up-to-date:
+  bazel-bin/app/mini_client/mini_client_ios.ipa
+INFO: Elapsed time: 8.569s, Critical Path: 4.84s
+INFO: 34 processes: 87953 action cache hit, 13 disk cache hit, 16 internal, 2 darwin-sandbox, 3 worker.
+INFO: Build completed successfully, 34 total actions
+exit=0

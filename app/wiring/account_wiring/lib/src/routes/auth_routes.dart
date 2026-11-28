@@ -40,6 +40,7 @@ class SignInRoute extends GoRouteData with $SignInRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
+    // mcgen:keep route.SignInRoute.build
     final router = GoRouter.of(context);
     return FlowResultRoute<bool>(
       extra: state.extra,
@@ -54,5 +55,6 @@ class SignInRoute extends GoRouteData with $SignInRoute {
         },
       ),
     );
+    // mcgen:end route.SignInRoute.build
   }
 }

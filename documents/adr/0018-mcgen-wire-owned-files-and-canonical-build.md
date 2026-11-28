@@ -75,7 +75,70 @@ Phase E batches (plan 02 §7.1) must never hand-edit shared glue. After every me
   - The flow-scope derivation reads the source text, not an analyzer. A constructor shape the regular expressions miss fails loudly ("cannot tell which import declares T"), but a missed parameter would not. `test/flow_scope_test.dart` in each feature still resolves every registration at test time.
   - Generated groups are per domain. Generated flows in the domains of the 7 hand-written groups need those groups' glue generated first.
 - **Follow-ups** (for the TL to file):
-  - a `route:` spec section and exemplar specs, so that wire can own the hand-written groups (F-0074 §4);
+  - a `route:` spec section and exemplar specs, so that wire can own the hand-written groups (F-0074 §4): done in Amendment 1 (T-0079);
   - buildgen for utility packages once an archetype covers one;
   - shrinking the kept items as packages are next touched (F-0074 §2);
   - The SC and SR archetypes (T-0072, T-0073, merged during T-0074) now leave the flow scope to wire, and SC its BUILD file to buildgen. What remains of Decision 1: SC's brick still renders a BUILD file that is dropped, and the SR skeleton writes an owned first BUILD file (F-0074 §6).
+
+## Amendment 1 (T-0079, 2026-11-28): route specs, the 7 hand-written groups, FW and DB flows
+- **Status:** Accepted (TL, 2026-11-28, on the T-0079 merge)
+- **Related:** T-0079, P-128 (a) and (e), F-0074 §8, F-0049, F-0054, F-0066
+
+### Context
+Phase E batches mostly add features to the 7 groups the app had by hand (universe, publishing, commerce, …). Decision 4 left those groups out of wire, so a generated flow of their domains was only listed as unwired. The FW and DB archetypes (T-0075, T-0076) produced managed modules wire could not route either.
+
+### Options considered
+- **A `route:` section in each module's spec.** Hand-built modules (settings_home, settings_appearance, trivia_quiz) have no spec. A route also nests across modules: the search nests under the characters list. Both make the route a group's concern, not a module's.
+- **A route spec per group, `app/wiring/<group>_wiring/routes.yaml` (chosen).** It holds the group's structure only. The prose stays in the Dart files, which wire carries over as buildgen carries a BUILD file's comments (Decision 2).
+
+### Decision
+1. **The route spec** (`mcgen-routes/1`, one per group) has these sections:
+   - `flows`: each feature's navigator, the impl's field, and the import prefixes of the impl and the DI file;
+   - `fields`: the impl's other arguments, with how the DI initializer resolves them (`chronicleClock`, `commerceClock(getIt)`);
+   - `targets`: each `RouteTargets` member's signature, and the expression its implementation builds, as Dart text where it cannot be derived;
+   - `libraries`, one per route file. Each route has:
+     - its class, path, name and parameters;
+     - its `children` (nesting under a parent: the search under `/characters`, a category under `/store`);
+     - the `call` it makes;
+     - `result:` for a route that ends with a result (`FlowResultRoute`, pushed and awaited through `AppFlows`);
+     - `keep_build:` for a bespoke build body, which is an ADR-0016 keep region (the sign-in route's go-to-`from`);
+     - `location:`, its `AppLocations` entry and the entry's parameters (a query key, the value written).
+   - `targets_imports`, `impl_imports`, `di_imports` and `exports`.
+
+   The guard's protected prefixes stay in `SignInGuard` (F-0066). A route is protected by its path (`/me/**`, `/library/**`).
+2. **A group with a route spec is wire's.** Wire writes:
+   - its route libraries, `RouteTargets`, the implementation, the barrel, both DI initializers and its `.mcgen/wire.json`;
+   - its `AppLocations` entries. `app/wiring/app_core/locations.yaml` (`mcgen-locations/1`) holds the app's own entries (home, the placeholder, the catalogue), and the groups' entries follow in `wire.groups` order;
+   - its BUILD file (buildgen's, adopted graph-neutrally).
+
+   The navigator implementations and the route tests stay hand-written and owned.
+3. **Prose carry-over for Dart** (`wire/dart_carry.dart`):
+   - wire writes a `// «doc»` placeholder above each declaration it documents;
+   - after formatting, each placeholder takes the doc above the same declaration in the file on disk, matched by its line or else by the name it declares, else its default, else nothing;
+   - the leading comment block and keep-region bodies carry over as well.
+4. **A generated flow of a spec-driven group's domain joins the group** without changing the group's own files:
+   - its routes go into `<group>_generated_routes.dart`, with their own `<Group>GeneratedRouteTargets` and implementation, registered by the group's DI initializer;
+   - the app's wiring list spreads their getter next to the group's;
+   - the group's pubspec gains the module (recorded in `wire.json` `deps`, so removing the flow takes it away again);
+   - the group gets a `test/generated_routes_test.dart`.
+
+   A group's own `RouteTargets`, routes getter and tests never see the generated flow.
+5. **FW and DB flows are routed:**
+   - a form-wizard skeleton as a result route at `/me/<module>`, under the guard, since the skeleton needs a session. Its result is the id's `String` value, opened through `GeneratedFlows.<flow>(router)` over the new `AppFlows.open<T>`;
+   - a dashboard as a plain route, its clock `DateTime.now`.
+
+   A form wizard that is not a skeleton (no own-id result, or required arguments) stays unwired, with the reason in the catalogue.
+
+### Consequences
+- **Positive:**
+  - Every hand-written group's route libraries, `RouteTargets`, impl, barrel and DI initializers regenerate byte for byte; three normalisations are declared (F-0074 §8).
+  - The app, route, guard and deep-link tests are green with no test edit.
+  - A flow joins `universe` with gen, wire and buildgen alone (T-0079-AC2).
+- **Negative / trade-offs:**
+  - Target signatures and build expressions are Dart text in YAML: an error in one surfaces at analysis, not at spec lint.
+  - The doc carry-over cannot tell a stale doc from a current one (as for BUILD prose).
+  - `AppLocations` is ordered by group: the file was reordered once (a pure member move).
+- **Follow-ups:**
+  - lint for route specs (unknown keys, a `call` naming no target);
+  - FW flows with arguments, and an `AppFlows`-style helper named per flow;
+  - the sandbox's router.

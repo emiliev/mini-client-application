@@ -12,7 +12,11 @@ import 'dart:io';
 
 import 'package:mcgen/src/core/repo.dart';
 import 'package:mcgen/src/core/spec/spec.dart';
+import 'package:mcgen/src/emit/feature_dashboard/model.dart';
+import 'package:mcgen/src/emit/feature_form_wizard/model.dart';
 import 'package:mcgen/src/emit/feature_section_detail/model.dart';
+import 'package:mcgen/src/wire/route_spec.dart';
+import 'package:mcgen/src/wire/spec_groups.dart';
 import 'package:path/path.dart' as p;
 
 /// The marker of a generated group (buildgen reads it).
@@ -79,21 +83,72 @@ String camel(String snake) {
 /// The archetypes whose flows wire can route, and how each one's flow is
 /// built: list-detail takes only its navigator, search an optional query
 /// (`?q=`), section-detail a required id (`/:id`).
-const routedArchetypes = {'list_detail', 'search', 'section_detail'};
+const routedArchetypes = {
+  'dashboard',
+  'form_wizard',
+  'list_detail',
+  'search',
+  'section_detail',
+};
+
+/// An argument of a generated group's `RouteTargetsImpl` beyond the
+/// navigators, and what its DI initializer passes for it.
+typedef ImplField = ({String type, String name, String resolve});
 
 /// A flow wire routes: one generated feature.
 class WiredFlow {
   WiredFlow(this.spec) {
-    if (spec.archetype == 'section_detail') {
-      final m = ScModel.parse(spec);
-      _flow = m.flow;
-      _idArg = m.idArg;
-      _idType = m.itemIdType;
-      _idIsInt = m.ids.first.type == 'int';
-    } else {
-      _flow = '${pascal(spec.module)}Flow';
+    switch (spec.archetype) {
+      case 'section_detail':
+        final m = ScModel.parse(spec);
+        _flow = m.flow;
+        _idArg = m.idArg;
+        _idType = m.itemIdType;
+        _idIsInt = m.ids.first.type == 'int';
+      case 'form_wizard':
+        // A result route (plan 01 §4.3): the wizard's typed id result, as
+        // its `String` value at the app level (features never share types).
+        final m = FwModel.parse(spec);
+        _flow = m.flow;
+        final skeleton = m.skeleton;
+        if (skeleton == null ||
+            m.resultType != '${skeleton.resultName}?' ||
+            m.flowArgs.any((a) => a.isRequired)) {
+          unroutable =
+              'a form_wizard flow is routed when it is a skeleton whose '
+              'result is its own id and whose arguments are optional';
+        }
+        result = 'String';
+        resultId = skeleton?.resultName;
+      case 'dashboard':
+        final m = DbModel.parse(spec);
+        _flow = m.flow;
+        if (m.hasClock) {
+          implFields = [
+            (
+              type: 'DateTime Function()',
+              name: '${target}Clock',
+              resolve: 'DateTime.now',
+            ),
+          ];
+        }
+      default:
+        _flow = '${pascal(spec.module)}Flow';
     }
   }
+
+  /// Why wire cannot route this flow after all, or null.
+  String? unroutable;
+
+  /// The app-level type the route ends with (a result route), or null.
+  String? result;
+
+  /// The feature's own result type (an id over a `String`).
+  String? resultId;
+
+  /// The flow's constructor arguments the group passes besides its
+  /// navigator (a dashboard's clock).
+  List<ImplField> implFields = const [];
 
   final ModuleSpec spec;
   late final String _flow;
@@ -107,7 +162,14 @@ class WiredFlow {
   String get navigator => spec.navigator!.name;
   String get target => camel(module);
   String get prefix => module;
-  String get base => '/${module.replaceAll('_', '-')}';
+
+  /// A flow that needs a session is routed under the guard's `/me/**`
+  /// (F-0066), so a signed-out user signs in before it opens: a
+  /// form-wizard skeleton ends at once, with no result, without one.
+  bool get needsSession => spec.archetype == 'form_wizard';
+
+  String get base =>
+      '${needsSession ? '/me' : ''}/${module.replaceAll('_', '-')}';
 
   bool get hasId => _idArg != null;
   bool get hasQuery => spec.archetype == 'search';
@@ -125,16 +187,25 @@ class WiredFlow {
   ];
 
   /// The `RouteTargets` member's signature, and the route's call of it.
-  String get targetSig => hasId
+  String get targetSig => result != null
+      ? '$target({required ValueChanged<$result?> onComplete})'
+      : hasId
       ? '$target($idDart id)'
       : (hasQuery ? '$target({String? query})' : '$target()');
-  String get targetCall =>
-      hasId ? '$target(id)' : (hasQuery ? '$target(query: q)' : '$target()');
+  String get targetCall => result != null
+      ? '$target(onComplete: complete)'
+      : hasId
+      ? '$target(id)'
+      : (hasQuery ? '$target(query: q)' : '$target()');
 
   /// The flow's arguments beyond the navigator.
-  String get flowArgs => hasId
-      ? ', $_idArg: $prefix.$_idType(id)'
-      : (hasQuery ? ', initialQuery: query' : '');
+  String get flowArgs => [
+    if (hasId) ', $_idArg: $prefix.$_idType(id)',
+    if (hasQuery) ', initialQuery: query',
+    for (final f in implFields)
+      ', ${f.name.replaceFirst(target, '').toLowerCase()}: _${f.name}',
+    if (result != null) ', onComplete: (result) => onComplete(result?.value)',
+  ].join();
 
   /// The id the catalogue opens: the first `I open <item> {id}` of the
   /// spec's scenarios, else 1.
@@ -199,7 +270,18 @@ class UnwiredFlow {
 
 /// One wiring group.
 class WiringGroup {
-  WiringGroup(this.name, {this.flows = const [], required this.generated});
+  WiringGroup(
+    this.name, {
+    this.flows = const [],
+    required this.generated,
+    this.spec,
+  });
+
+  /// The group's route spec (a group the app had by hand, T-0079), or null.
+  final GroupRouteSpec? spec;
+
+  /// Dart files whose prose wire carries over from the file on disk.
+  final Set<String> carry = {};
 
   final String name;
   final List<WiredFlow> flows;
@@ -248,11 +330,17 @@ GroupPlan planGroups(
   Map<String, String> domains = const {},
   Set<String> locations = const {},
 }) {
+  // A group with a route spec (`routes.yaml`, T-0079) is wire's: its own
+  // routes come from the spec, its domain's generated flows join it.
   final hand = <String>{};
+  final routeSpecs = <String, GroupRouteSpec>{};
   for (final pkg in index.packages) {
     final m = RegExp(r'^app/wiring/([a-z0-9_]+)_wiring$').firstMatch(pkg.dir);
     if (m == null) continue;
-    if (!File(p.join(root, pkg.dir, wireMarker)).existsSync()) {
+    final spec = GroupRouteSpec.read(root, pkg.dir);
+    if (spec != null) {
+      routeSpecs[m.group(1)!] = spec;
+    } else if (!File(p.join(root, pkg.dir, wireMarker)).existsSync()) {
       hand.add(m.group(1)!);
     }
   }
@@ -297,9 +385,14 @@ GroupPlan planGroups(
       );
       continue;
     }
-    (flows[group] ??= []).add(WiredFlow(s));
+    final flow = WiredFlow(s);
+    if (flow.unroutable case final why?) {
+      leaveOut(s, why);
+      continue;
+    }
+    (flows[group] ??= []).add(flow);
   }
-  final names = {...hand, ...flows.keys};
+  final names = {...hand, ...routeSpecs.keys, ...flows.keys};
   final ordered = [
     for (final g in order)
       if (names.contains(g)) g,
@@ -311,10 +404,28 @@ GroupPlan planGroups(
         g,
         flows: (flows[g] ?? [])..sort((a, b) => a.module.compareTo(b.module)),
         generated: !hand.contains(g),
+        spec: routeSpecs[g],
       ),
   ];
   for (final g in groups.where((g) => g.generated)) {
-    _emitGroup(root, g, locations);
+    final spec = g.spec;
+    if (spec == null) {
+      _emitGroup(root, g, locations);
+    } else {
+      g.files.addAll(emitSpecGroup(g, spec));
+      g.carry.addAll(g.files.keys);
+      if (g.flows.isNotEmpty) {
+        emitFlowExtras(
+          g,
+          locations,
+          testFile: 'generated_routes_test.dart',
+          routesGetter: '${camel(g.name)}GeneratedRoutes',
+          routesImport:
+              "import 'package:${g.package}/src/routes/${g.name}_generated_routes.dart';",
+          targetsType: '${g.pascalName}GeneratedRouteTargets',
+        );
+      }
+    }
     for (final e in g.files.entries.toList()) {
       if (e.key.endsWith('.dart')) g.files[e.key] = sortDirectiveRuns(e.value);
     }
@@ -406,6 +517,9 @@ void _emitGroup(String root, WiringGroup g, Set<String> locations) {
   g.files['$dir/lib/src/routes/${g.name}_routes.dart'] = [
     wireHeader.trimRight(),
     '',
+    // A result route is built in app_core's FlowResultRoute (plan 01 §4.3).
+    if (flows.any((f) => f.result != null))
+      "import 'package:app_core/app_core.dart';",
     "import 'package:flutter/widgets.dart';",
     "import 'package:go_router/go_router.dart';",
     "import 'package:mc_di/mc_di.dart';",
@@ -428,15 +542,21 @@ void _emitGroup(String root, WiringGroup g, Set<String> locations) {
       '',
       '  @override',
       '  Widget build(BuildContext context, GoRouterState state) =>',
-      '      diContainer<${g.pascalName}RouteTargets>().${f.targetCall};',
+      if (f.result == null)
+        '      diContainer<${g.pascalName}RouteTargets>().${f.targetCall};'
+      else
+        '      FlowResultRoute<${f.result}>(extra: state.extra, builder: (complete) => '
+            'diContainer<${g.pascalName}RouteTargets>().${f.targetCall});',
       '}',
     ],
     '',
   ].join('\n');
 
+  final results = flows.any((f) => f.result != null);
   g.files['$dir/lib/src/routes/route_targets.dart'] = [
     wireHeader.trimRight(),
     '',
+    if (results) "import 'package:flutter/foundation.dart';",
     for (final f in flows) imp(f),
     '',
     '/// What the typed routes build (R15): each member returns a feature\'s `*Flow`.',
@@ -454,6 +574,7 @@ void _emitGroup(String root, WiringGroup g, Set<String> locations) {
     wireHeader.trimRight(),
     '',
     ...sortedDirectives([
+      if (results) "import 'package:flutter/foundation.dart';",
       "import 'package:$pkg/src/routes/route_targets.dart';",
       for (final f in flows) imp(f),
     ]),
@@ -462,11 +583,18 @@ void _emitGroup(String root, WiringGroup g, Set<String> locations) {
     '/// no generator reads it).',
     'class ${g.pascalName}RouteTargetsImpl implements ${g.pascalName}RouteTargets {',
     '  const ${g.pascalName}RouteTargetsImpl({',
-    for (final f in flows)
+    for (final f in flows) ...[
       '    required ${f.prefix}.${f.navigator} ${f.target},',
-    '  }) : ${[for (final f in flows) '_${f.target} = ${f.target}'].join(', ')};',
+      for (final x in f.implFields) '    required ${x.type} ${x.name},',
+    ],
+    '  }) : ${[
+      for (final f in flows) ...['_${f.target} = ${f.target}', for (final x in f.implFields) '_${x.name} = ${x.name}'],
+    ].join(', ')};',
     '',
-    for (final f in flows) '  final ${f.prefix}.${f.navigator} _${f.target};',
+    for (final f in flows) ...[
+      '  final ${f.prefix}.${f.navigator} _${f.target};',
+      for (final x in f.implFields) '  final ${x.type} _${x.name};',
+    ],
     for (final f in flows) ...[
       '',
       '  @override',
@@ -523,14 +651,42 @@ void _emitGroup(String root, WiringGroup g, Set<String> locations) {
     '    await const ${g.pascalName}NavigatorsDIInitializer().init(getIt);',
     '    getIt.registerLazySingleton<${g.pascalName}RouteTargets>(',
     '      () => ${g.pascalName}RouteTargetsImpl(',
-    for (final f in flows)
+    for (final f in flows) ...[
       '        ${f.target}: getIt<${f.prefix}.${f.navigator}>(),',
+      for (final x in f.implFields) '        ${x.name}: ${x.resolve},',
+    ],
     '      ),',
     '    );',
     '  }',
     '}',
     '',
   ].join('\n');
+
+  emitFlowExtras(
+    g,
+    locations,
+    testFile: 'routes_test.dart',
+    routesGetter: g.routesGetter,
+  );
+}
+
+/// The navigator skeletons (written once, then owned) and the drift test of
+/// [g]'s generated flows: a generated group's `test/routes_test.dart`, a
+/// spec-driven group's `test/generated_routes_test.dart` (T-0079).
+void emitFlowExtras(
+  WiringGroup g,
+  Set<String> locations, {
+  required String testFile,
+  required String routesGetter,
+  String? routesImport,
+  String? targetsType,
+}) {
+  final targets = targetsType ?? '${g.pascalName}RouteTargets';
+  final pkg = g.package;
+  final dir = g.dir;
+  final flows = g.flows;
+  String imp(WiredFlow f) =>
+      "import 'package:${f.module}/${f.module}.dart' as ${f.prefix};";
 
   for (final f in flows) {
     final rel = '$dir/lib/src/navigators/${f.module}_navigator_impl.dart';
@@ -542,7 +698,13 @@ void _emitGroup(String root, WiringGroup g, Set<String> locations) {
         for (final (i, a) in o.args.indexed)
           '$a ${o.args.length == 1 ? 'id' : 'arg$i'}',
       ];
-      final ret = o.returns == null ? 'void' : 'Future<${o.returns!.name}>';
+      // Archetypes write an async intent's type in full (`-> Future<bool>`)
+      // or as its value (`-> bool`): the skeleton overrides it either way.
+      final ret = switch (o.returns) {
+        null => 'void',
+        final r when r.name == 'Future' || r.name == 'FutureOr' => '$r',
+        final r => 'Future<$r>',
+      };
       final loc = o.returns == null && o.args.length == 1
           ? _locationFor(o.name, locations)
           : null;
@@ -592,22 +754,86 @@ void _emitGroup(String root, WiringGroup g, Set<String> locations) {
     ].join('\n');
   }
 
-  g.files['$dir/test/routes_test.dart'] = [
+  final resultFlows = [
+    for (final f in flows)
+      if (f.result != null) f,
+  ];
+  g.files['$dir/test/$testFile'] = [
     wireHeader.trimRight(),
     '',
     "import 'package:app_core/app_core.dart';",
+    if (resultFlows.isNotEmpty) "import 'package:flutter/material.dart';",
     "import 'package:flutter_test/flutter_test.dart';",
-    "import 'package:$pkg/$pkg.dart';",
+    // The barrel: the generated group's routes, and the targets a result
+    // flow's test fakes.
+    if (routesImport == null || resultFlows.isNotEmpty)
+      "import 'package:$pkg/$pkg.dart';",
+    ?routesImport,
     "import 'package:go_router/go_router.dart';",
+    if (resultFlows.isNotEmpty) "import 'package:mc_di/mc_di.dart';",
+    for (final f in resultFlows) imp(f),
     '',
+    for (final f in resultFlows) ...[
+      '/// Stands in for ${f.module}\'s flow: one tap completes it.',
+      'class _Fake${pascal(f.module)} extends ${f.prefix}.${f.flow} {',
+      '  const _Fake${pascal(f.module)}({required super.navigator, required super.onComplete});',
+      '',
+      '  @override',
+      '  Widget build(BuildContext context) => TextButton(',
+      "    onPressed: () => onComplete(const ${f.prefix}.${f.resultId}('result-${f.module}')),",
+      "    child: const Text('complete ${f.module}'),",
+      '  );',
+      '}',
+      '',
+      'class _Nav${pascal(f.module)} implements ${f.prefix}.${f.navigator} {',
+      '  @override',
+      '  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);',
+      '}',
+      '',
+    ],
+    if (resultFlows.isNotEmpty) ...[
+      '/// The group\'s targets with each result flow faked; nothing else is built.',
+      'class _Targets implements $targets {',
+      for (final f in resultFlows) ...[
+        '  @override',
+        '  ${f.prefix}.${f.flow} ${f.targetSig} =>',
+        '      _Fake${pascal(f.module)}(navigator: _Nav${pascal(f.module)}(), onComplete: (r) => onComplete(r?.value));',
+        '',
+      ],
+      '  @override',
+      '  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);',
+      '}',
+      '',
+    ],
     'void main() {',
+    for (final f in resultFlows) ...[
+      "  testWidgets('the ${f.module} route returns its flow\\'s result to the caller (GeneratedFlows)', (tester) async {",
+      '    await resetDIContainer();',
+      '    addTearDown(resetDIContainer);',
+      '    await initializeDIContainer([',
+      '      McDIInitializer((getIt, _) => getIt.registerSingleton<$targets>(_Targets())),',
+      '    ]);',
+      '    final router = GoRouter(',
+      "      routes: [GoRoute(path: '/', builder: (context, state) => const SizedBox()), ...$routesGetter],",
+      '    );',
+      '    addTearDown(router.dispose);',
+      '    await tester.pumpWidget(MaterialApp.router(routerConfig: router));',
+      '    final result = GeneratedFlows.${f.target}(router);',
+      '    await tester.pumpAndSettle();',
+      "    await tester.tap(find.text('complete ${f.module}'));",
+      '    await tester.pumpAndSettle();',
+      "    expect(await result, 'result-${f.module}');",
+      "    expect(router.state.uri.path, '/', reason: 'the route popped itself');",
+      '  });',
+      '',
+    ],
     "  test('every GeneratedLocations entry of the ${g.name} group equals its typed route', () {",
     for (final f in flows)
       for (final (loc, route) in f.driftRows) '    expect($loc, $route);',
     '  });',
     '',
     "  test('every route of the ${g.name} group is named and absolute', () {",
-    '    final routes = ${g.routesGetter}.whereType<GoRoute>().toList();',
+    '    final routes = $routesGetter.whereType<GoRoute>().toList();',
     '    expect(routes.map((r) => r.name).toList(), [',
     for (final f in flows) "      '${f.module}',",
     '    ]);',
@@ -622,6 +848,11 @@ void _emitGroup(String root, WiringGroup g, Set<String> locations) {
 String generatedLocations(GroupPlan plan) => [
   wireHeader.trimRight(),
   '',
+  if (plan.flows.any((f) => f.result != null)) ...[
+    "import 'package:app_core/src/router/flow_results.dart';",
+    "import 'package:go_router/go_router.dart';",
+    '',
+  ],
   '/// Typed locations of the flows `mcgen wire` generated (plan 01 §4.2,',
   '/// T-0074), for navigation across groups and for the catalogue. Each equals',
   '/// its typed route\'s `location`, which the generated group\'s',
@@ -635,5 +866,20 @@ String generatedLocations(GroupPlan plan) => [
       '',
     ],
   '}',
+  if (plan.flows.any((f) => f.result != null)) ...[
+    '',
+    '/// The generated result routes (plan 01 §4.3), each pushed and awaited as',
+    '/// the hand-written groups\' `AppFlows` helpers are (T-0079).',
+    'abstract final class GeneratedFlows {',
+    for (final f in plan.flows)
+      if (f.result != null) ...[
+        '  /// Opens ${f.module}\'s flow and waits for its result (null when it',
+        '  /// ended without one).',
+        '  static Future<${f.result}?> ${f.target}(GoRouter router) =>',
+        '      AppFlows.open<${f.result}>(router, GeneratedLocations.${f.target});',
+        '',
+      ],
+    '}',
+  ],
   '',
 ].join('\n').replaceAll('\n\n}', '\n}');

@@ -8,9 +8,11 @@ code from typed emitters, plus `.mcgen/manifest.json`.
 ```sh
 (cd tool/mcgen && fvm dart pub get --offline)       # once; own lockfile, not a workspace member
 fvm dart run tool/mcgen/bin/mcgen.dart spec lint --all
-fvm dart run tool/mcgen/bin/mcgen.dart gen <module|path>... [--check] [--force]
+fvm dart run tool/mcgen/bin/mcgen.dart gen <module|path>... [--check] [--force] [--no-analyze]
 fvm dart run tool/mcgen/bin/mcgen.dart gen --out <empty dir> <module|path>
 fvm dart run tool/mcgen/bin/mcgen.dart check [--all | <module|path>...]
+#   gen analyses what it writes (mc_analysis, stock generators; F-0080) unless
+#   --no-analyze; exemplars and --check are not analysed.
 fvm dart run tool/mcgen/bin/mcgen.dart wire [--check] [<package dir>...]
 fvm dart run tool/mcgen/bin/mcgen.dart buildgen [--check] [--adopt] [<package dir>...]
 (cd tool/mcgen && fvm dart test)                    # or tool/checks/T-0065-AC5_gates.sh
@@ -41,9 +43,17 @@ Writes, from every spec and package:
   (`list_detail`, `search`, `section_detail`; every spec but an exemplar,
   ejected ones while their package exists), at `app/wiring/<group>_wiring/`,
   and `app_core`'s `GeneratedLocations`. Its navigator implementations are
-  written once and are then yours. Any other flow (another archetype, a
-  hand-written group's domain) is a warning, listed in the catalogue as not
-  wired (F-0074 section 4);
+  written once and are then yours. Form-wizard skeletons are result routes
+  under `/me` (`GeneratedFlows`), dashboards plain routes (T-0079). Any other
+  flow is a warning, listed in the catalogue as not wired (F-0074 section 4);
+- the **7 groups the app had by hand**, from their route specs
+  (`app/wiring/<group>_wiring/routes.yaml`, `mcgen-routes/1`, T-0079): route
+  libraries, `RouteTargets` and impl, barrel, DI initializers, and with
+  `app/wiring/app_core/locations.yaml` all of `AppLocations`. The prose in
+  those files is carried over; a bespoke build body is a keep region; the
+  navigators and route tests stay hand-written. A generated flow of such a
+  group's domain joins it through `<group>_generated_routes.dart` and its own
+  `<Group>GeneratedRouteTargets`;
 - deletions: `.mcgen/wire.json` records what wire wrote in a group, and what
   it no longer generates is deleted (`--check` reports it). An owned file
   someone edited stops the run until `--force`.

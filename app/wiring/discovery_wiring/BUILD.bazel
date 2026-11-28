@@ -25,7 +25,9 @@ _ROUTES = {
 
 _INIT = "lib/src/di/di_initializer.dart"
 
-_NAVIGATOR = "lib/src/navigators/discovery_search_navigator_impl.dart"
+_NAVIGATORS = [
+    "lib/src/navigators/discovery_search_navigator_impl.dart",
+]
 
 _DEPS = [
     "//app/wiring/app_core",
@@ -77,7 +79,7 @@ flutter_library(
 # --- injectable (fork patch 0002) -------------------------------------------
 injectable_package(
     name = "di_config",
-    srcs = [_NAVIGATOR],
+    srcs = _NAVIGATORS,
     init = _INIT,
     init_deps = ["//utility/mc_di"],
     language_version = _LANG,
@@ -113,6 +115,7 @@ _TEST_DEPS = _DEPS + [
     "@pub_deps//:flutter_test",
 ]
 
+# mcgen:keep build
 [flutter_test(
     name = t,
     size = "small",
@@ -127,3 +130,4 @@ _TEST_DEPS = _DEPS + [
 ) for t in [
     "routes_test",
 ]]
+# mcgen:end build

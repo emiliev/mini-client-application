@@ -1,0 +1,53 @@
+# The commerce group's route spec (mcgen-routes/1, T-0079, ADR-0018): what
+# `mcgen wire` writes the group's routes, RouteTargets, their implementation,
+# the barrel, the DI initializers and its AppLocations entries from. The doc
+# comments live in those files; wire carries them over. Edit this file, then
+# run `mcgen wire`; never edit those files by hand.
+schema: mcgen-routes/1
+group: commerce
+
+flows:
+  - {module: store_home, navigator: StoreHomeNavigator, field: storeHome}
+
+# The clock lives in lib/src/di/commerce_clock.dart (hand-written).
+fields:
+  - {type: DateTime Function(), name: clock, resolve: commerceClock(getIt)}
+di_imports: [package:commerce_wiring/src/di/commerce_clock.dart]
+
+targets:
+  - module: store_home
+    returns: StoreHomeFlow
+    signature: "store({String? category})"
+    build: >-
+      StoreHomeFlow(navigator: _storeHome, clock: _clock,
+      initialCategory: category == null ? null : CategoryId(category))
+  # A placeholder until the cart feature exists (no feature, no navigator).
+  - returns: CartPlaceholderFlow
+    signature: cart()
+    build: const CartPlaceholderFlow()
+
+targets_imports: [package:commerce_wiring/src/flows/cart_placeholder_flow.dart]
+impl_imports: [package:commerce_wiring/src/flows/cart_placeholder_flow.dart]
+exports:
+  - "export 'package:commerce_wiring/src/di/commerce_clock.dart' show commerceClock;"
+  - "export 'package:commerce_wiring/src/flows/cart_placeholder_flow.dart' show CartPlaceholderFlow;"
+
+libraries:
+  - file: store_routes
+    routes:
+      - class: StoreRoute
+        path: /store
+        name: store_home
+        call: store()
+        location: store
+        children:
+          - class: StoreCategoryRoute
+            path: categories/:id
+            name: store_category
+            params: [{name: id, type: String}]
+            call: "store(category: id)"
+            location: storeCategory
+          - class: StoreCartRoute
+            path: cart
+            name: store_cart
+            call: cart()

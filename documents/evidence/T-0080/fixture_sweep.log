@@ -1,0 +1,26 @@
+=== zz_ld_probe
+mcgen gen: analysed 1 module(s) in 32.2 s (generators 27.7 s, analyzer 4.3 s)
+=== zz_sc_probe
+mcgen gen: analysed 1 module(s) in 15.7 s (generators 11.9 s, analyzer 3.7 s)
+=== zz_sc_plain
+mcgen gen: analysed 1 module(s) in 13.2 s (generators 10.4 s, analyzer 2.6 s)
+=== zz_sc_story
+mcgen gen: analysed 1 module(s) in 9.9 s (generators 7.1 s, analyzer 2.7 s)
+=== zz_st_choices
+mcgen gen: analysed 1 module(s) in 2.1 s (generators 0.0 s, analyzer 2.0 s)
+=== zz_st_index
+mcgen gen: analysed 1 module(s) in 2.2 s (generators 0.0 s, analyzer 2.1 s)
+=== zz_sr_probe
+mcgen gen: analysed 1 module(s) in 9.8 s (generators 7.1 s, analyzer 2.7 s)
+=== zz_fw_plain
+mcgen gen: analysed 1 module(s) in 7.0 s (generators 5.1 s, analyzer 1.9 s)
+=== zz_fw_probe
+mcgen gen: analysed 1 module(s) in 9.6 s (generators 7.8 s, analyzer 1.8 s)
+=== zz_db_a
+mcgen gen: analysed 1 module(s) in 6.7 s (generators 4.8 s, analyzer 1.8 s)
+=== zz_db_b
+mcgen gen: analysed 1 module(s) in 8.1 s (generators 4.8 s, analyzer 3.2 s)
+=== zz_ix_timed
+mcgen gen: analysed 1 module(s) in 16.8 s (generators 12.3 s, analyzer 4.3 s)
+=== zz_ix_untimed
+mcgen gen: analysed 1 module(s) in 15.3 s (generators 10.9 s, analyzer 4.2 s)

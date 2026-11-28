@@ -1,0 +1,53 @@
+# The universe group's route spec (mcgen-routes/1, T-0079, ADR-0018): what
+# `mcgen wire` writes the group's routes, RouteTargets, their implementation,
+# the barrel, the DI initializers and its AppLocations entries from. The doc
+# comments live in those files; wire carries them over. Edit this file, then
+# run `mcgen wire`; never edit those files by hand. A generated flow of the
+# characters domain joins the group (lib/src/routes/universe_generated_routes.dart).
+schema: mcgen-routes/1
+group: universe
+
+flows:
+  - {module: characters_list, navigator: CharactersListNavigator, field: charactersList}
+  - {module: characters_search, navigator: CharactersSearchNavigator, field: charactersSearch, impl_prefix: search, di_prefix: search}
+  - {module: characters_details, navigator: CharacterDetailsNavigator, field: characterDetails, impl_prefix: details}
+
+targets:
+  - module: characters_list
+    returns: CharactersListFlow
+    signature: characters()
+    build: "CharactersListFlow(navigator: _charactersList)"
+  - module: characters_search
+    returns: CharactersSearchFlow
+    signature: "charactersSearch({String? query})"
+    build: "search.CharactersSearchFlow(navigator: _charactersSearch, initialQuery: query)"
+  - module: characters_details
+    returns: CharacterDetailsFlow
+    signature: characterDetails(int id)
+    build: "details.CharacterDetailsFlow(navigator: _characterDetails, characterId: details.CharacterId(id))"
+
+libraries:
+  - file: characters_routes
+    routes:
+      - class: CharactersRoute
+        path: /characters
+        name: characters_list
+        call: characters()
+        location: characters
+        # The search comes first: `search` is a fixed segment and `:id`
+        # would otherwise take it.
+        children:
+          - class: CharactersSearchRoute
+            path: search
+            name: characters_search
+            params: [{name: q, type: String?}]
+            call: "charactersSearch(query: q)"
+            location:
+              name: charactersSearch
+              params: [{name: query, type: String?, key: q}]
+          - class: CharacterDetailsRoute
+            path: ":id"
+            name: character_details
+            params: [{name: id, type: int}]
+            call: characterDetails(id)
+            location: character

@@ -1,0 +1,15 @@
+$ tool/bazelw --output_base=/tmp/mc-ob-T-0079-engineer build --lockfile_mode=error --config=ci --config=lint //...
+INFO: Invocation ID: 513d9f6a-8a4c-4cca-856a-1078dd97acee
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 653 targets (0 packages loaded)
+Analyzing: 653 targets (0 packages loaded, 0 targets configured)
+Analyzing: 653 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 653 targets (0 packages loaded, 0 targets configured).
+INFO: Found 653 targets...
+INFO: Elapsed time: 3.636s, Critical Path: 0.00s
+INFO: 1 process: 22 action cache hit, 1 internal.
+INFO: Build completed successfully, 1 total action
+exit=0

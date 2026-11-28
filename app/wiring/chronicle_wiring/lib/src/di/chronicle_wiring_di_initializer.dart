@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'dart:math';
 
+import 'package:chronicle_wiring/src/di/chronicle_clock.dart';
 import 'package:chronicle_wiring/src/di/di_initializer.dart';
 import 'package:chronicle_wiring/src/routes/route_targets.dart';
 import 'package:chronicle_wiring/src/routes/route_targets_impl.dart';
@@ -26,15 +26,3 @@ class ChronicleWiringDIInitializer extends McDIInitializer {
     );
   }
 }
-
-final Stopwatch _monotonic = Stopwatch()..start();
-
-/// The quiz's countdown time (ADR-0014): monotonic milliseconds from a
-/// `Stopwatch`, so a change of the device's wall clock cannot add or take
-/// time from a question.
-int chronicleClock() => _monotonic.elapsedMilliseconds;
-
-final Random _random = Random();
-
-/// A new round seed, uniform over the contract's range (0 to 2^31 - 1).
-int chronicleSeed() => _random.nextInt(1 << 31);
