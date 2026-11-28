@@ -45,3 +45,22 @@ Not done: a 20-run flake check of new targets (no Bazel targets added; the mcgen
 
 ### Review round (2026-11-28)
 All in `tool/mcgen/test/analyze_review_test.dart` unless noted: (1) gen-l10n stand-in parameters follow gen-l10n (`T-0080-AC1 the gen-l10n stand-in follows gen-l10n`, 3 tests; `corpus_test.dart` assertion corrected); (2) a failed dependency generator is reported against the dependency (`T-0080-AC1 a failed dependency generator`, 2 tests); (3) the lock holds its pid, a dead owner is taken over, a live one is waited for with a note, other errors are rethrown (`T-0080-AC1 the analysis lock`, 3 tests); (4) `gen --check --analyze` is refused, exit 64 (`T-0080-AC2 gen --check and --analyze ...`); (5) wording by severity, the lint gate runs `--fatal-infos` (`T-0080-AC1 the message follows the severity`, 2 tests); (6) the stamp digests the dependencies' sources (`T-0080-AC3 the generator stamp reads the dependencies`); the AC2 test claiming exemplar coverage was renamed, and an exemplar case added (`T-0080-AC2 an exemplar is never analysed`). Gates re-run: mcgen 420 tests, every `--check`, `test //...` 247 of 247; all 13 fixtures analyse clean (`fixture_sweep.log`); probes not re-run (no Bazel-exercised code changed). Bazel shut down.
+
+## Merge (TL)
+- 2026-11-28: `/code-review` (medium) on `origin/main...27499554` found 6 important issues and 4 nits. All 6 were fixed in one round (`ad43bcae`):
+  - the gen-l10n stand-in's parameter order. The TL checked it against the pinned SDK's `flutter_tools/lib/src/localizations/gen_l10n_types.dart` `_inferPlaceholders`: declared order, then undeclared sorted by name;
+  - per-dependency generator failures;
+  - a pid lock with takeover;
+  - `--check --analyze` refused;
+  - wording by severity (the `dart_analyze` aspect runs with `--fatal-infos`);
+  - a dependency digest in the stamp.
+
+  The AC2 test name was corrected and an exemplar test added. The remaining nits are filed as P-131.
+- Integrity checks passed: no test was deleted or weakened, no `// ignore:` added, the lockfiles and BUILD files are unchanged. The new analyze tests carry `skip: skip` only when the repo root has no `pub get`. In CI the format gate (gate 5) runs `pub get` at the root before gate 6, so they run there.
+- The TL merged `--no-ff` (`e7c74188`). Gates on the merge result:
+  - `rules_fork check`, 247/247, lint, `mc_arch_check`, the sim build, the format gate and provenance pass;
+  - `wire`, `buildgen`, `check --all` and `spec lint --all` are clean, and `gen --check` is clean on all 11 modules;
+  - `T-0065-AC5_gates.sh` passes with 420 mcgen tests;
+  - the tree is clean.
+- **On the first gate run, 4 analyze tests failed in the TL worktree**: the root `.dart_tool/package_config.json` predated T-0079's workspace changes, so `build_runner` in the overlay could not resolve. After `dart pub get --offline` at the root they all pass. The tool reported it as `dependency_generator_failed` instead of "run pub get" (P-131 a).
+- The mcgen suite now takes about 2.5 min locally, up from 34 s, because of the generator runs. That adds to CI gate 6 (P-131 e).
