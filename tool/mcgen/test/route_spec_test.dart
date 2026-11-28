@@ -270,28 +270,38 @@ class C {}
           "@TypedGoRoute<ZzUniverseProbeRoute>( path: '/zz-universe-probe', name: 'zz_universe_probe', )",
         ),
       );
+      // Its own targets (the group's RouteTargets and the tests that fake
+      // it stay as they were), registered next to the group's.
       expect(
-        _read(root, '$dir/lib/src/routes/route_targets.dart'),
-        contains('zz_universe_probe.ZzUniverseProbeFlow zzUniverseProbe();'),
-      );
-      expect(
-        _read(root, '$dir/lib/src/routes/route_targets_impl.dart'),
-        contains(
-          'required zz_universe_probe.ZzUniverseProbeNavigator zzUniverseProbe,',
+        _read(root, '$dir/lib/src/routes/universe_generated_targets.dart'),
+        allOf(
+          contains('abstract interface class UniverseGeneratedRouteTargets {'),
+          contains('zz_universe_probe.ZzUniverseProbeFlow zzUniverseProbe();'),
+          contains(
+            'required zz_universe_probe.ZzUniverseProbeNavigator zzUniverseProbe,',
+          ),
         ),
       );
       expect(
         _read(root, '$dir/lib/src/di/universe_wiring_di_initializer.dart'),
-        contains(
-          'zzUniverseProbe: getIt<zz_universe_probe.ZzUniverseProbeNavigator>(),',
+        allOf(
+          contains(
+            'getIt.registerLazySingleton<UniverseGeneratedRouteTargets>(',
+          ),
+          contains(
+            'zzUniverseProbe: getIt<zz_universe_probe.ZzUniverseProbeNavigator>(),',
+          ),
         ),
       );
+      // The group's own routes are untouched; the app lists the generated
+      // ones next to them.
       expect(
-        _read(
-          root,
-          '$dir/lib/universe_wiring.dart',
-        ).replaceAll(RegExp(r'\s+'), ' '),
-        contains('...charactersRoutes, ...universeGeneratedRoutes'),
+        _read(root, '$dir/lib/universe_wiring.dart'),
+        contains('show ZzUniverseProbeRoute, universeGeneratedRoutes;'),
+      );
+      expect(
+        _read(root, appWiringsPath),
+        contains('  ...universeGeneratedRoutes,\n'),
       );
       expect(
         _read(root, '$dir/pubspec.yaml'),
@@ -319,12 +329,18 @@ class C {}
         ),
       );
       expect(mcgen(['wire', '--check', '--root', root.path]).code, 0);
-      // The hand-written files of the group are untouched.
-      expect(
-        _read(root, '$dir/lib/src/routes/characters_routes.dart'),
-        File(p.join(repoRoot, dir, 'lib/src/routes/characters_routes.dart'))
-            .readAsStringSync(),
-      );
+      // The group's own files are untouched.
+      for (final f in [
+        'lib/src/routes/characters_routes.dart',
+        'lib/src/routes/route_targets.dart',
+        'lib/src/routes/route_targets_impl.dart',
+      ]) {
+        expect(
+          _read(root, '$dir/$f'),
+          File(p.join(repoRoot, dir, f)).readAsStringSync(),
+          reason: f,
+        );
+      }
 
       Directory(p.join(root.path, 'feature/characters/zz_universe_probe'))
           .deleteSync(recursive: true);

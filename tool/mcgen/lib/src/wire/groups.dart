@@ -420,6 +420,9 @@ GroupPlan planGroups(
           locations,
           testFile: 'generated_routes_test.dart',
           routesGetter: '${camel(g.name)}GeneratedRoutes',
+          routesImport:
+              "import 'package:${g.package}/src/routes/${g.name}_generated_routes.dart';",
+          targetsType: '${g.pascalName}GeneratedRouteTargets',
         );
       }
     }
@@ -675,7 +678,10 @@ void emitFlowExtras(
   Set<String> locations, {
   required String testFile,
   required String routesGetter,
+  String? routesImport,
+  String? targetsType,
 }) {
+  final targets = targetsType ?? '${g.pascalName}RouteTargets';
   final pkg = g.package;
   final dir = g.dir;
   final flows = g.flows;
@@ -758,7 +764,11 @@ void emitFlowExtras(
     "import 'package:app_core/app_core.dart';",
     if (resultFlows.isNotEmpty) "import 'package:flutter/material.dart';",
     "import 'package:flutter_test/flutter_test.dart';",
-    "import 'package:$pkg/$pkg.dart';",
+    // The barrel: the generated group's routes, and the targets a result
+    // flow's test fakes.
+    if (routesImport == null || resultFlows.isNotEmpty)
+      "import 'package:$pkg/$pkg.dart';",
+    ?routesImport,
     "import 'package:go_router/go_router.dart';",
     if (resultFlows.isNotEmpty) "import 'package:mc_di/mc_di.dart';",
     for (final f in resultFlows) imp(f),
@@ -783,7 +793,7 @@ void emitFlowExtras(
     ],
     if (resultFlows.isNotEmpty) ...[
       '/// The group\'s targets with each result flow faked; nothing else is built.',
-      'class _Targets implements ${g.pascalName}RouteTargets {',
+      'class _Targets implements $targets {',
       for (final f in resultFlows) ...[
         '  @override',
         '  ${f.prefix}.${f.flow} ${f.targetSig} =>',
@@ -801,7 +811,7 @@ void emitFlowExtras(
       '    await resetDIContainer();',
       '    addTearDown(resetDIContainer);',
       '    await initializeDIContainer([',
-      '      McDIInitializer((getIt, _) => getIt.registerSingleton<${g.pascalName}RouteTargets>(_Targets())),',
+      '      McDIInitializer((getIt, _) => getIt.registerSingleton<$targets>(_Targets())),',
       '    ]);',
       '    final router = GoRouter(',
       "      routes: [GoRoute(path: '/', builder: (context, state) => const SizedBox()), ...$routesGetter],",

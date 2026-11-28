@@ -34,7 +34,12 @@ String appWirings(GroupPlan plan) {
     '/// Every wiring\'s routes, in group order. `buildAppRouter` nests them under',
     '/// home (`nestUnderHome`, T-0049).',
     'List<RouteBase> get wiringRoutes => [',
-    for (final g in plan.all) '  ...${g.routesGetter},',
+    for (final g in plan.all) ...[
+      '  ...${g.routesGetter},',
+      // A spec-driven group's generated flows (T-0079).
+      if (g.spec != null && g.flows.isNotEmpty)
+        '  ...${camel(g.name)}GeneratedRoutes,',
+    ],
     '];',
     '',
     '/// Every flow `mcgen wire` generated, for the `/catalogue` debug screen',

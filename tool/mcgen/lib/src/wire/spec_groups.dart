@@ -95,6 +95,11 @@ Map<String, String> emitSpecGroup(WiringGroup g, GroupRouteSpec spec) {
       '',
     ].join('\n');
   }
+  // The generated flows have their own targets (T-0079): the group's own
+  // RouteTargets stays as its spec writes it, so the tests that fake it never
+  // see a member they do not implement.
+  final genTargets = '${pascalName}GeneratedRouteTargets';
+  final genTargetsFile = '${g.name}_generated_targets';
   if (genLib != null) {
     final results = gen.any((f) => f.result != null);
     out['$dir/lib/src/routes/$genLib.dart'] = [
@@ -105,7 +110,7 @@ Map<String, String> emitSpecGroup(WiringGroup g, GroupRouteSpec spec) {
         "import 'package:flutter/widgets.dart';",
         "import 'package:go_router/go_router.dart';",
         "import 'package:mc_di/mc_di.dart';",
-        "import 'package:$pkg/src/routes/route_targets.dart';",
+        "import 'package:$pkg/src/routes/$genTargetsFile.dart';",
       ]),
       '',
       "part '$genLib.g.dart';",
@@ -127,24 +132,70 @@ Map<String, String> emitSpecGroup(WiringGroup g, GroupRouteSpec spec) {
         '  @override',
         '  Widget build(BuildContext context, GoRouterState state) =>',
         if (f.result == null)
-          '      diContainer<$targets>().${f.targetCall};'
+          '      diContainer<$genTargets>().${f.targetCall};'
         else
           '      FlowResultRoute<${f.result}>(extra: state.extra, builder: (complete) => '
-              'diContainer<$targets>().${f.targetCall});',
+              'diContainer<$genTargets>().${f.targetCall});',
         '}',
       ],
       '',
     ].join('\n');
+    out['$dir/lib/src/routes/$genTargetsFile.dart'] = [
+      wireHeader.trimRight(),
+      '',
+      ..._sorted([
+        if (results) "import 'package:flutter/foundation.dart';",
+        for (final f in gen) "${barrel(f.module)} as ${f.prefix};",
+      ]),
+      '',
+      docDefault(
+        'What the ${g.name} group\'s generated routes build (R15, T-0079): one\n'
+        'member per generated flow.',
+      ),
+      'abstract interface class $genTargets {',
+      for (final f in gen) ...[
+        '  ${docDefault('${f.module}: `${f.path}`.')}',
+        '  ${f.prefix}.${f.flow} ${f.targetSig};',
+        '',
+      ],
+      '}',
+      '',
+      docDefault(
+        'Builds each generated route\'s flow (unannotated: no generator reads it).',
+      ),
+      'class ${genTargets}Impl implements $genTargets {',
+      '  const ${genTargets}Impl({',
+      for (final f in gen) ...[
+        '    required ${f.prefix}.${f.navigator} ${f.target},',
+        for (final x in f.implFields) '    required ${x.type} ${x.name},',
+      ],
+      '  }) : ${[
+        for (final f in gen) ...[
+          '_${f.target} = ${f.target}',
+          for (final x in f.implFields) '_${x.name} = ${x.name}',
+        ],
+      ].join(', ')};',
+      '',
+      for (final f in gen) ...[
+        '  final ${f.prefix}.${f.navigator} _${f.target};',
+        for (final x in f.implFields) '  final ${x.type} _${x.name};',
+      ],
+      for (final f in gen) ...[
+        '',
+        '  @override',
+        '  ${f.prefix}.${f.flow} ${f.targetSig} =>',
+        '      ${f.prefix}.${f.flow}(navigator: _${f.target}${f.flowArgs});',
+      ],
+      '}',
+      '',
+    ].join('\n');
   }
 
-  // --- RouteTargets ----------------------------------------------------------
-  final anyResult = gen.any((f) => f.result != null);
+  // --- RouteTargets: the spec's own ------------------------------------------
   out['$dir/lib/src/routes/route_targets.dart'] = [
     ..._sorted([
       for (final f in spec.flows) "${barrel(f.module)};",
       for (final i in spec.targetsImports) "import '$i';",
-      if (anyResult) "import 'package:flutter/foundation.dart';",
-      for (final f in gen) "${barrel(f.module)} as ${f.prefix};",
     ]),
     '',
     _d,
@@ -152,11 +203,6 @@ Map<String, String> emitSpecGroup(WiringGroup g, GroupRouteSpec spec) {
     for (final t in spec.targets) ...[
       '  $_d',
       '  ${t.returns} ${t.signature};',
-      '',
-    ],
-    for (final f in gen) ...[
-      '  ${docDefault('${f.module}: `${f.path}` (generated).')}',
-      '  ${f.prefix}.${f.flow} ${f.targetSig};',
       '',
     ],
     '}',
@@ -171,8 +217,6 @@ Map<String, String> emitSpecGroup(WiringGroup g, GroupRouteSpec spec) {
       for (final f in spec.flows)
         "${barrel(f.module)}${f.implPrefix == null ? '' : ' as ${f.implPrefix}'};",
       for (final i in spec.implImports) "import '$i';",
-      if (anyResult) "import 'package:flutter/foundation.dart';",
-      for (final f in gen) "${barrel(f.module)} as ${f.prefix};",
     ]),
     '',
     _d,
@@ -181,26 +225,14 @@ Map<String, String> emitSpecGroup(WiringGroup g, GroupRouteSpec spec) {
     for (final f in spec.flows)
       '    required ${f.implPrefix == null ? '' : '${f.implPrefix}.'}${f.navigator} ${f.field},',
     for (final x in spec.fields) '    required ${x.type} ${x.name},',
-    for (final f in gen) ...[
-      '    required ${f.prefix}.${f.navigator} ${f.target},',
-      for (final x in f.implFields) '    required ${x.type} ${x.name},',
-    ],
     '  }) : ${[
       for (final f in spec.flows) '_${f.field} = ${f.field}',
       for (final x in spec.fields) '_${x.name} = ${x.name}',
-      for (final f in gen) ...[
-        '_${f.target} = ${f.target}',
-        for (final x in f.implFields) '_${x.name} = ${x.name}',
-      ],
     ].join(', ')};',
     '',
     for (final f in spec.flows)
       '  final ${f.implPrefix == null ? '' : '${f.implPrefix}.'}${f.navigator} _${f.field};',
     for (final x in spec.fields) '  final ${x.type} _${x.name};',
-    for (final f in gen) ...[
-      '  final ${f.prefix}.${f.navigator} _${f.target};',
-      for (final x in f.implFields) '  final ${x.type} _${x.name};',
-    ],
     for (final t in spec.targets) ...[
       '',
       '  $_d',
@@ -209,12 +241,6 @@ Map<String, String> emitSpecGroup(WiringGroup g, GroupRouteSpec spec) {
         final String px => '$px.',
         null => '',
       }}${t.returns} ${t.signature} => ${t.build};',
-    ],
-    for (final f in gen) ...[
-      '',
-      '  @override',
-      '  ${f.prefix}.${f.flow} ${f.targetSig} =>',
-      '      ${f.prefix}.${f.flow}(navigator: _${f.target}${f.flowArgs});',
     ],
     '}',
     '',
@@ -228,12 +254,20 @@ Map<String, String> emitSpecGroup(WiringGroup g, GroupRouteSpec spec) {
   final classes = {
     for (final l in spec.libraries)
       l.file: [for (final r in l.routes) ...r.all.map((x) => x.cls)]..sort(),
-    if (genLib != null) genLib: [for (final f in gen) f.route]..sort(),
+    // The generated routes' own getter is exported too: the app lists it
+    // next to the group's (wirings.dart), so the group's own routes, and the
+    // tests that check them, never change when a flow joins.
+    if (genLib != null)
+      genLib: [
+        for (final f in gen) f.route,
+        '${camel(g.name)}GeneratedRoutes',
+      ]..sort(),
   };
   out['$dir/lib/$pkg.dart'] = [
     ..._sorted([
       "import 'package:go_router/go_router.dart';",
-      for (final l in libs) "import 'package:$pkg/src/routes/$l.dart';",
+      for (final l in spec.libraries)
+        "import 'package:$pkg/src/routes/${l.file}.dart';",
     ]),
     '',
     ..._sorted([
@@ -242,11 +276,13 @@ Map<String, String> emitSpecGroup(WiringGroup g, GroupRouteSpec spec) {
       for (final l in libs)
         "export 'package:$pkg/src/routes/$l.dart' show ${classes[l]!.join(', ')};",
       "export 'package:$pkg/src/routes/route_targets.dart' show $targets;",
+      if (genLib != null)
+        "export 'package:$pkg/src/routes/$genTargetsFile.dart' show $genTargets;",
       ...spec.exports,
     ]),
     '',
     _d,
-    'List<RouteBase> get ${g.routesGetter} => <RouteBase>[${[for (final l in spec.libraries) '...${l.getter}', if (genLib != null) '...${camel(g.name)}GeneratedRoutes'].join(', ')}];',
+    'List<RouteBase> get ${g.routesGetter} => <RouteBase>[${[for (final l in spec.libraries) '...${l.getter}'].join(', ')}];',
     '',
   ].join('\n');
 
@@ -263,6 +299,8 @@ Map<String, String> emitSpecGroup(WiringGroup g, GroupRouteSpec spec) {
       for (final f in spec.flows)
         "${barrel(f.module)}${f.diPrefix == null ? '' : ' as ${f.diPrefix}'};",
       for (final i in spec.diImports) "import '$i';",
+      if (genLib != null)
+        "import 'package:$pkg/src/routes/$genTargetsFile.dart';",
       for (final f in gen) "${barrel(f.module)} as ${f.prefix};",
     ]),
     '',
@@ -277,12 +315,18 @@ Map<String, String> emitSpecGroup(WiringGroup g, GroupRouteSpec spec) {
     for (final f in spec.flows)
       '        ${f.field}: getIt<${f.diPrefix == null ? '' : '${f.diPrefix}.'}${f.navigator}>(),',
     for (final x in spec.fields) '        ${x.name}: ${x.resolve},',
-    for (final f in gen) ...[
-      '        ${f.target}: getIt<${f.prefix}.${f.navigator}>(),',
-      for (final x in f.implFields) '        ${x.name}: ${x.resolve},',
-    ],
     '      ),',
     '    );',
+    if (gen.isNotEmpty) ...[
+      '    getIt.registerLazySingleton<$genTargets>(',
+      '      () => ${genTargets}Impl(',
+      for (final f in gen) ...[
+        '        ${f.target}: getIt<${f.prefix}.${f.navigator}>(),',
+        for (final x in f.implFields) '        ${x.name}: ${x.resolve},',
+      ],
+      '      ),',
+      '    );',
+    ],
     '  }',
     '}',
     '',
