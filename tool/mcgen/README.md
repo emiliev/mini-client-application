@@ -8,9 +8,11 @@ code from typed emitters, plus `.mcgen/manifest.json`.
 ```sh
 (cd tool/mcgen && fvm dart pub get --offline)       # once; own lockfile, not a workspace member
 fvm dart run tool/mcgen/bin/mcgen.dart spec lint --all
-fvm dart run tool/mcgen/bin/mcgen.dart gen <module|path>... [--check] [--force]
+fvm dart run tool/mcgen/bin/mcgen.dart gen <module|path>... [--check] [--force] [--no-analyze]
 fvm dart run tool/mcgen/bin/mcgen.dart gen --out <empty dir> <module|path>
 fvm dart run tool/mcgen/bin/mcgen.dart check [--all | <module|path>...]
+#   gen analyses what it writes (mc_analysis, stock generators; F-0080) unless
+#   --no-analyze; exemplars and --check are not analysed.
 fvm dart run tool/mcgen/bin/mcgen.dart wire [--check] [<package dir>...]
 fvm dart run tool/mcgen/bin/mcgen.dart buildgen [--check] [--adopt] [<package dir>...]
 (cd tool/mcgen && fvm dart test)                    # or tool/checks/T-0065-AC5_gates.sh

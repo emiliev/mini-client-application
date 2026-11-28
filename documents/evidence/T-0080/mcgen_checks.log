@@ -1,0 +1,58 @@
+== gen --check auth_signin
+feature/auth/auth_signin: exemplar: only the manifest is written
+feature/auth/auth_signin: up to date
+exit=0
+== gen --check characters_details
+feature/characters/characters_details: exemplar: only the manifest is written
+feature/characters/characters_details: up to date
+exit=0
+== gen --check characters_list
+feature/characters/characters_list: exemplar: only the manifest is written
+feature/characters/characters_list: up to date
+exit=0
+== gen --check characters_search
+feature/characters/characters_search: exemplar: only the manifest is written
+feature/characters/characters_search: up to date
+exit=0
+== gen --check comics_details
+feature/comics/comics_details: exemplar: only the manifest is written
+feature/comics/comics_details: up to date
+exit=0
+== gen --check discovery_search
+feature/discovery/discovery_search: exemplar: only the manifest is written
+feature/discovery/discovery_search: up to date
+exit=0
+== gen --check library_reading_list_editor
+feature/library/library_reading_list_editor: exemplar: only the manifest is written
+feature/library/library_reading_list_editor: up to date
+exit=0
+== gen --check settings_appearance
+feature/settings/settings_appearance: exemplar: only the manifest is written
+feature/settings/settings_appearance: up to date
+exit=0
+== gen --check settings_home
+feature/settings/settings_home: exemplar: only the manifest is written
+feature/settings/settings_home: up to date
+exit=0
+== gen --check store_home
+feature/store/store_home: exemplar: only the manifest is written
+feature/store/store_home: up to date
+exit=0
+== gen --check trivia_quiz
+feature/trivia/trivia_quiz: exemplar: only the manifest is written
+feature/trivia/trivia_quiz: up to date
+exit=0
+== wire --check
+pubspec.yaml: up to date
+mcgen wire: 75 file(s), 0 out of date
+exit=0
+== buildgen --check
+feature/trivia/trivia_quiz/BUILD.bazel: up to date
+mcgen buildgen: 18 BUILD file(s), 0 out of date
+exit=0
+== check --all
+mcgen check: 11 module(s), 0 drift, 0 error(s)
+exit=0
+== spec lint --all
+mcgen spec lint: 11 spec(s), 0 error(s)
+exit=0
