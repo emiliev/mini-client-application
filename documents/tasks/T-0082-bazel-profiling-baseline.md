@@ -77,3 +77,43 @@ Scaling exponents (K10) need more rungs and are **out of scope**. Record which n
   - Chunk 1 (B1 series incl. the B1 E01 ×10 noise cell, B2, B4): done, 1 repeat discarded (Spotlight `corespotlightd` at 1.18 cores) and redone.
   - The runner's client wall was quantised to its 1 s poll; fixed in `217f626c`, and the report uses BEP `wallTimeInMs` + the trace's `Launch Blaze` (exact) for every cell.
   - Chunk 2: B3 clean, N, NR, E01, E02 valid; **the Mac then switched to battery power**, so three B3 E03 repeats were marked `power`-contaminated and the series stopped (plan 04 §6.1). E16 B1 and B3: 10/10 pass (0 spawns executed, all disk-cache hits); a count, valid regardless of power. Paused for the TL to restore AC power.
+- 2026-11-28 (Engineer): PO said proceed on battery (TL relayed). Added a counts-only mode (`--counts-only`: real lock, no power refusal, every record flagged, timings never reported, no builds below 30 % battery). On battery: the O4 pairs (B1, B2 clean ×2), B3 E03 to E13 ×1 for the rebuilt sets, and O1 (two clones, B1 and B3). Battery 98 % → 80 %.
+  - Results:
+    - O1: 100 % hits (754/754, 2,656/2,656);
+    - O4: B1 2,867 and B2 1,292 first-party files identical;
+    - every B3 edit keeps 247/247 tests green.
+  - Run summary written (`documents/perf/runs/20261128T1642-S0-N-d510bc9.{md,json}`, 195 KB). F-0082 has the KPI table, critical paths, memory, noise, K4, oracles, the ranked top 10 and the experiment order. Upstream drafts: U-0001 (with a passing upstream-pinned repro), U-0002, U-0003.
+  - Gates:
+    - `python3 -I -m unittest discover -s tests` in `tool/perf`: 63 run, OK (1 pre-existing skip, T-0016 AC5).
+    - One T-0016 test (`test_T_0016_AC3_env_json_has_all_fields`) failed because `bench.py env` ran the Homebrew `bazel` (9.2.0), which refuses inside a repo pinned to 9.3.0. Fixed in the tool, not the test: `env.capture` now uses the checkout's `tool/bazelw` when asked for plain `bazel`.
+    - `tool/bazelw test --lockfile_mode=error //...`: 247/247 pass.
+    - Lockfiles, `.bazelrc`, forks and feature code are unchanged against `origin/main`; the tree is clean.
+
+## Outcome
+**Status: Partial.** Every cell needed for the analysis is done. The timed cells listed below are **PENDING (AC)**: the Mac lost AC power during the window and did not get it back. The TL resumes this task for them.
+
+| AC | Evidence |
+|---|---|
+| T-0082-AC1 | `tool/perf/tests/test_t0082_ac1_runner.py`:<br>- apply/revert: `test_T_0082_AC1_apply_then_revert_is_byte_identical`, `…_variants_are_distinct_and_never_accumulate`, `…_two_edits_on_one_file_share_the_original_pre_image`, `…_crashed_run_reverts_from_the_state_file`;<br>- warm-up check: `test_T_0082_AC1_null_build_with_actions_fails_the_series`, `…_warm_up_null_build_with_actions_aborts_and_reverts`;<br>- distinct variants: `test_T_0082_AC1_each_repeat_applies_a_distinct_variant`;<br>- contamination: `test_T_0082_AC1_mid_run_intruder_marks_the_build_contaminated`, `…_contaminated_repeat_is_discarded_and_redone_with_a_new_variant`, `…_foreign_process_above_one_core_marks_contamination`, `…_battery_power_marks_the_build_contaminated`.<br>Log: `documents/evidence/T-0082/unittest.log` |
+| T-0082-AC2 | F-0082 §Noise floor and the run summary's Noise section (B1 E01 ×10; CV per KPI; thresholds max(5 %, 3 × CV)) |
+| T-0082-AC3 | **Partial.** In `documents/perf/runs/20261128T1642-S0-N-d510bc9.md` (no contaminated cell aggregated), and F-0082:<br>- done: the B1, B2 and B4 warm series, B3 warm clean, N, NR, E01 and E02, all ×n with wall, CPU, peak, spawns, cache hits and critical path;<br>- B3 E03, E04, E07, E09, E11 and E13 rebuilt sets ×1 (counts only);<br>- E16.<br>**PENDING (AC):** B3 E03 to E13 timings ×5; C ×3 for B1, B2, B3 and B4 on arm D, and for B1 and B3 on arm T; bare against instrumented null builds (B1) |
+| T-0082-AC4 | F-0082 §Oracles: O1 hit rate 100 %, 0 misses (so no root causes); O4: no differing files (B1 2,867 files plus the `.ipa`, B2 1,292). Tests: `tool/perf/tests/test_t0082_oracles.py` (`test_T_0082_AC4_o1_traces_a_miss_to_a_non_deterministic_producer`, `…_o1_names_argv_and_source_leaks`, `…_o4_lists_differing_files_and_ignores_signatures`) |
+| T-0082-AC5 | `documents/findings/F-0082-profiling-baseline.md` (ranked top 10, experiment order); `documents/upstream/U-0001-codegen-flutter-closure-reads-sources/`, `U-0002-codegen-worker-pool-per-shim/`, `U-0003-per-target-symlink-staging/`. Personal-path scan (`/Users/`, the user name) of `documents/upstream/` and `documents/perf/`: clean |
+| T-0082-AC6 | `documents/evidence/T-0082/unittest.log` (63 tests OK), `documents/evidence/T-0082/test-lockfile-error.log` (247/247). Lockfiles unchanged; `git status` clean; `tool/perf/edits.py verify-reversible` OK; every series ends with a 0-spawn null build on the reverted tree |
+
+**Pending (AC), about 1.5 h in one window:**
+```
+python3 -I tool/perf/run_matrix.py run --run-id 20261128T1642-S0-N-d510bc9 --cells series:B3 --edits E03 E04 E07 E09 E11 E13
+python3 -I tool/perf/run_matrix.py run --run-id 20261128T1642-S0-N-d510bc9 --cells clean:B1:D clean:B1:T clean:B2:D clean:B4:D nbare:B1
+python3 -I tool/perf/run_matrix.py run --run-id 20261128T1642-S0-N-d510bc9 --cells clean:B3:D clean:B3:T
+python3 -I tool/perf/report.py tool/perf/perf-out/20261128T1642-S0-N-d510bc9 --o1 --o4 --classify --archive --out documents/perf/runs
+```
+Then fill the PENDING rows of F-0082. The B3 series re-run also repeats B3's clean, N and NR, which adds repeats on the same tree.
+
+**Test integrity:** no test deleted, skipped or weakened, and no `// ignore:`. One T-0016 test was failing for an environmental reason; the tool was fixed (above), not the test.
+**Follow-ups (for `pending-work.md`, TL):**
+- correct the K4 bounds (dependents' import check, format and fix; library tags; debug assets);
+- B2 body edits that survive AOT;
+- three warm-up variants for codegen series (`bench_version` 3);
+- a standalone repro for U-0002 and U-0003;
+- a Bazel issue for the `--batch` exit 37.
