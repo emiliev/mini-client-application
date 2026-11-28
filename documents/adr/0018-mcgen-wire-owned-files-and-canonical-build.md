@@ -81,7 +81,7 @@ Phase E batches (plan 02 §7.1) must never hand-edit shared glue. After every me
   - The SC and SR archetypes (T-0072, T-0073, merged during T-0074) now leave the flow scope to wire, and SC its BUILD file to buildgen. What remains of Decision 1: SC's brick still renders a BUILD file that is dropped, and the SR skeleton writes an owned first BUILD file (F-0074 §6).
 
 ## Amendment 1 (T-0079, 2026-11-28): route specs, the 7 hand-written groups, FW and DB flows
-- **Status:** Proposed (T-0079 Engineer)
+- **Status:** Accepted (TL, 2026-11-28, on the T-0079 merge)
 - **Related:** T-0079, P-128 (a) and (e), F-0074 §8, F-0049, F-0054, F-0066
 
 ### Context

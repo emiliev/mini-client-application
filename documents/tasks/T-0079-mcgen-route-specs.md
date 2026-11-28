@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress |
+| Status | Done (merged 2026-11-28 `97457ebf`) |
 | Owner | crew: Engineer (**Opus**, reusing the T-0074 engineer) |
 | Verification | ADR-0015: `/code-review`, one fix round, TL merge gates. Navigation/auth routes are touched, but `--check` byte-equality and the existing route tests are the guard, so no Verifier. |
 | Branch | `fleet/T-0079-mcgen-route-specs` |
@@ -114,3 +114,18 @@ Phase E batches mostly add features to **existing** groups (`universe`, `publish
 - **Decisions:** ADR-0018 Amendment 1 (Proposed). **Findings:** F-0074 §8.
 - **Follow-ups:** route-spec lint; FW flows with arguments; the sandbox's router.
 
+
+## Merge (TL)
+- 2026-11-28: `/code-review` (medium) on `origin/main...80d2cc8b`: 3 important issues and 7 nits.
+- The important three were fixed in one round (`01bfd6e4`), each with a test that fails on the old code:
+  - a missing `routes.yaml` now stops `wire` and deletes nothing;
+  - `rootImports` keeps declared-but-unregistered gateways;
+  - child locations take their ancestors' path params, and a segment no param names is a clear error.
+- The nits are filed as P-130. ADR-0018 Amendment 1 is **Accepted**, and F-0074 §8 stays where it is (the crew edits to existing docs were accepted by the TL).
+- Integrity checks passed. The two retired T-0075/T-0076 "cannot route yet" tests are replaced by `T-0075-AC3 T-0079-AC2` and `T-0076-AC3 T-0079-AC2`, because the contract changed. Nothing was skipped, no `// ignore:` was added, and the lockfiles are unchanged.
+- The TL merged `--no-ff` (`97457ebf`). Gates on the merge result:
+  - `rules_fork check`, 247/247 tests with `--lockfile_mode=error`, lint, `mc_arch_check`, the sim build, the format gate and provenance all pass;
+  - `T-0065-AC5_gates.sh` passes, with 388 mcgen tests;
+  - `wire`, `buildgen`, `check --all` and `spec lint --all` are clean, and `gen --check` is clean on all 11 modules;
+  - the tree is clean.
+- No new Bazel targets were added. The engineer's 20-run uncached flake check of `//app/...` passed 37/37, and the review round changed no app code.
