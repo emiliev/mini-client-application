@@ -339,6 +339,13 @@ abstract final class AppFlows {
   @visibleForTesting
   static VoidCallback? debugOnChange;
 
+  /// Pushes [location], a route that ends with a result ([FlowResultRoute]),
+  /// and waits for its result: what the named helpers above do for the
+  /// hand-written groups, for any location. `mcgen wire`'s `GeneratedFlows`
+  /// open the generated result routes through it (T-0079).
+  static Future<T?> open<T extends Object>(GoRouter router, String location) =>
+      _open<T>(router, location);
+
   /// Pushes [location] and waits for a [FlowCall], which completes exactly
   /// once, whatever happens to the push (see [FlowResultRoute]):
   ///

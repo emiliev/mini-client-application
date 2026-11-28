@@ -965,9 +965,13 @@ void main() {
   });
 
   group('T-0075-AC3 wire and buildgen with a managed form/wizard module', () {
-    test('T-0075-AC3 wire only warns about a form_wizard flow and lists it as '
-        'not wired; it fails neither wire nor wire --check, and the flow '
-        'scope and BUILD come from wire and buildgen', () {
+    // T-0079 (P-128 (e)): wire routes a form_wizard skeleton now, as a
+    // result route under the guard's `/me/**`. This test pinned the T-0074
+    // contract (warn, never fail); it now pins the routing.
+    test('T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a '
+        'result route under /me (no warning); wire --check and buildgen '
+        '--check stay clean, and the flow scope and BUILD come from wire and '
+        'buildgen', () {
       final root = _wireRoot('fw');
       const rel = 'feature/zz_probe/zz_fw_probe';
       writeFile(root, '$rel/mcgen.yaml', readFixture('zz_fw_probe/mcgen.yaml'));
@@ -979,13 +983,7 @@ void main() {
         final r = mcgen([...args, '--root', root.path]);
         expect(r.code, 0, reason: '${args.first}: $r');
         if (args.first == 'wire') {
-          expect(
-            r.err,
-            contains(
-              'warning: $rel/mcgen.yaml: not wired: wire cannot route a '
-              '"form_wizard" flow yet',
-            ),
-          );
+          expect(r.err, isNot(contains('$rel/mcgen.yaml: not wired')));
         }
       }
       expect(
@@ -998,7 +996,26 @@ void main() {
       );
       expect(
         readFile(root, appWiringsPath),
-        contains("CatalogueEntry(\n    module: 'zz_fw_probe',\n    note:"),
+        contains(
+          "CatalogueEntry(module: 'zz_fw_probe', location: '/me/zz-fw-probe')",
+        ),
+      );
+      const routes = 'app/wiring/zz_probe_wiring/lib/src/routes';
+      expect(
+        readFile(root, '$routes/zz_probe_routes.dart'),
+        allOf(
+          contains("path: '/me/zz-fw-probe'"),
+          contains('FlowResultRoute<String>('),
+          contains('zzFwProbe(onComplete: complete)'),
+        ),
+      );
+      expect(
+        readFile(root, '$routes/route_targets_impl.dart'),
+        contains('onComplete: (result) => onComplete(result?.value)'),
+      );
+      expect(
+        readFile(root, generatedLocationsPath),
+        contains('static Future<String?> zzFwProbe(GoRouter router) =>'),
       );
       final c = mcgen(['wire', '--check', '--root', root.path]);
       expect(c.code, 0, reason: 'a warning is not drift: $c');

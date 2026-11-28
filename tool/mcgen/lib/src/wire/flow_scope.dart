@@ -180,7 +180,17 @@ List<RootImport> rootImports(String name, String dir, String repoRoot) {
   final lib = dartFiles(dir, 'lib');
   final injectables = [for (final f in lib) ..._injectables(f)];
   final registered = {for (final i in injectables) ...i.registers};
-  final provided = <String>{'FeatureFlowController'};
+  // A type the package declares is never the root's: it registers it itself
+  // (or it is a value it is given), whatever annotation does it.
+  final provided = <String>{
+    'FeatureFlowController',
+    for (final f in lib)
+      for (final m in RegExp(
+        r'^(?:(?:abstract|final|base|sealed|interface)\s+)*(?:class|mixin|enum|extension type(?: const)?|typedef)\s+(\w+)',
+        multiLine: true,
+      ).allMatches(f.text))
+        m.group(1)!,
+  };
   for (final f in lib) {
     if (f.path.startsWith('lib/src/navigator/')) {
       for (final m in _classDecl.allMatches(f.text)) {

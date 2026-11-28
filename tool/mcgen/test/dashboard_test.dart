@@ -831,20 +831,28 @@ void main() {
       return root;
     }
 
-    test('T-0076-AC3 wire cannot route a dashboard yet: repo-wide it warns, '
-        'shows a disabled catalogue entry and does not fail', () {
+    // T-0079 (P-128 (e)): wire routes a dashboard now. This test pinned the
+    // T-0074 contract (warn, list as not wired, never fail); it now pins the
+    // routing that replaced it, still without a failure or a warning.
+    test('T-0076-AC3 T-0079-AC2 wire routes a dashboard repo-wide: a plain '
+        'route with the group\'s clock, a catalogue entry that opens it, '
+        'and no warning', () {
       final root = wireRoot('route', 'zz_db_a', managed: true);
       final r = mcgen(['wire', '--root', root.path]);
       expect(r.code, 0, reason: '$r');
-      expect(
-        r.err,
-        contains('warning: feature/zz_probe/zz_db_a/mcgen.yaml: not wired'),
-      );
+      expect(r.err, isNot(contains('zz_db_a/mcgen.yaml: not wired')));
       expect(
         readFile(root, appWiringsPath),
+        contains("CatalogueEntry(module: 'zz_db_a', location: '/zz-db-a')"),
+      );
+      expect(
+        readFile(
+          root,
+          'app/wiring/zz_probe_wiring/lib/src/routes/route_targets_impl.dart',
+        ),
         allOf(
-          contains("module: 'zz_db_a'"),
-          contains('wire cannot route a "dashboard" flow yet'),
+          contains('required DateTime Function() zzDbAClock,'),
+          contains('clock: _zzDbAClock'),
         ),
       );
       final c = mcgen(['wire', '--check', '--root', root.path]);
