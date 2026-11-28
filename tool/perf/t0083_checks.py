@@ -62,6 +62,35 @@ def filtered(manifest):
     return {k: v for k, v in manifest.items() if not k.endswith(NEW_BY_DESIGN)}
 
 
+NEW_FLAGS = ("--prunable-inputs", "--unused-inputs-list")
+
+
+def normalise_params(ob, manifest):
+    """A codegen action's `*-0.params` file is its command line, not a build output: the patch adds
+    exactly NEW_FLAGS (and their values) to it. Re-hash every params file with those lines removed,
+    so a params file differs only if anything else on the command line changed."""
+    root = os.path.join(ob, "execroot", "_main", "bazel-out")
+    out = dict(manifest)
+    n = 0
+    for rel in manifest:
+        if not rel.endswith("-0.params"):
+            continue
+        with open(os.path.join(root, rel), "rb") as f:
+            lines = f.read().split(b"\n")
+        kept, skip = [], False
+        for ln in lines:
+            if skip:
+                skip = False
+                continue
+            if ln.decode(errors="replace") in NEW_FLAGS:
+                skip = True
+                n += 1
+                continue
+            kept.append(ln)
+        out[rel] = hashlib.sha256(b"\n".join(kept)).hexdigest()
+    return out, n
+
+
 def check_o4(base_ref, builds):
     sha = subprocess.run(["git", "rev-parse", base_ref], cwd=REPO, capture_output=True,
                          text=True).stdout.strip()
@@ -81,19 +110,34 @@ def check_o4(base_ref, builds):
                     r = bazel(repo, ob, *build_args(b))
                     if r.returncode:
                         raise SystemExit("%s build %s failed:\n%s" % (name, b, r.stderr[-3000:]))
-                    mans[name] = rm.manifest(ob)
+                    raw = rm.manifest(ob)
+                    mans[name + "_raw"] = raw
+                    mans[name], mans[name + "_flags"] = normalise_params(ob, raw)
                 finally:
                     shutdown(repo, ob)
                     rm_tree(ob)
             new = sorted(k for k in mans["branch"] if k.endswith(NEW_BY_DESIGN))
             res = oracles.o4(mans["base"], filtered(mans["branch"]))
+            raw = oracles.o4(mans["base_raw"], filtered(mans["branch_raw"]))
+            outputs_only = {k: v for k, v in filtered(mans["branch_raw"]).items()
+                            if not k.endswith("-0.params")}
+            res_out = oracles.o4({k: v for k, v in mans["base_raw"].items() if not k.endswith("-0.params")},
+                                 outputs_only)
             res["new_by_design"] = len(new)
+            res["params_differing_raw"] = raw["differing"]
+            res["new_flag_lines_removed"] = mans["branch_flags"]
+            res["outputs_excluding_params"] = {"compared": res_out["compared"],
+                                               "differing": res_out["differing"],
+                                               "identical": res_out["identical"]}
             res["base"] = sha
             results[b] = res
-            print("T_0083_AC3_byte_identity_%s %s: %d files compared, %d differ, only_in_base %d, "
-                  "only_in_branch %d, new by design %d" % (
-                      b, "PASS" if res["identical"] else "FAIL", res["compared"], res["differing"],
-                      len(res["only_in_1"]), len(res["only_in_2"]), len(new)))
+            print("T_0083_AC3_byte_identity_%s %s: %d build outputs (no params files) compared, %d "
+                  "differ; %d codegen params files differ raw and %d after removing the %d new flag "
+                  "lines; only_in_base %d, only_in_branch %d, new by design %d" % (
+                      b, "PASS" if res["identical"] and res_out["identical"] else "FAIL",
+                      res_out["compared"], res_out["differing"], raw["differing"], res["differing"],
+                      mans["branch_flags"], len(res["only_in_1"]), len(res["only_in_2"]), len(new)),
+                  flush=True)
     finally:
         rm_tree(base_src)
     with open(os.path.join(OUT, "o4.json"), "w") as f:
@@ -201,12 +245,27 @@ load("@rules_flutter//flutter:defs.bzl", "flutter_library")
 flutter_library(
     name = "_stage",
     package_name = "zz_ui",
-    srcs = ["lib/src/routes.dart"],
+    srcs = ["lib/src/routes.dart", "lib/src/ui_model.dart"],
     language_version = "3.13",
     deps = [
         "//%(fix)s/dep",
         "@pub_deps//:flutter",
         "@pub_deps//:go_router",
+        "@pub_deps//:json_annotation",
+    ],
+)
+
+# json in a Flutter closure (no summaries): its output depends on an enum read from source.
+dart_codegen(
+    name = "ui_model_json",
+    package_name = "zz_ui",
+    src = "lib/src/ui_model.dart",
+    generator_bin = "@rules_dart//dart/ext/json_serializable:shim",
+    language_version = "3.13",
+    output_suffixes = [".json_serializable.g.part"],
+    deps = [
+        ":_stage",
+        "@flutter_sky_engine//:sky_engine",
     ],
 )
 
@@ -244,6 +303,29 @@ class ColorRoute extends GoRouteData with $ColorRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) => const SizedBox();
+}
+''',
+    "ui/lib/src/ui_model.dart": '''import 'package:flutter/foundation.dart';
+import 'package:json_annotation/json_annotation.dart';
+import 'package:zz_dep/dep.dart';
+
+part 'ui_model.g.dart';
+
+/// A Flutter-side model: its closure holds Flutter, so its codegen gets no summaries.
+@immutable
+@JsonSerializable()
+class UiModel {
+  /// Creates a model.
+  const UiModel(this.color);
+
+  /// Reads a model.
+  factory UiModel.fromJson(Map<String, dynamic> json) => _$UiModelFromJson(json);
+
+  /// The colour.
+  final Color color;
+
+  /// Writes the model.
+  Map<String, dynamic> toJson() => _$UiModelToJson(this);
 }
 ''',
     "app/lib/src/shade.dart": '''import 'package:json_annotation/json_annotation.dart';
@@ -366,23 +448,25 @@ class Content {
 CASES = [
     ("enum_value_in_a_dependency_package",
      {"dep/lib/dep.dart": ("@JsonValue('g')\n  green,", "@JsonValue('g')\n  green,\n  @JsonValue('b')\n  blue,")},
-     ["model_json", "routes_go_router"]),
+     ["model_json", "routes_go_router", "ui_model_json"],
+     ["model.json_serializable.g.part", "routes.go_router.g.part",
+      "ui_model.json_serializable.g.part"]),
     ("route_path_change",
      {"ui/lib/src/routes.dart": ("path: '/color'", "path: '/colour'")},
-     ["routes_go_router"]),
+     ["routes_go_router"], ["routes.go_router.g.part"]),
     ("enum_wire_value_in_the_same_package",
      {"app/lib/src/shade.dart": ("@JsonValue('d')", "@JsonValue('D')")},
-     ["model_json"]),
+     ["model_json"], ["model.json_serializable.g.part"]),
     ("field_in_a_part_file",
      {"app/lib/src/model_extra.dart": ("  Extra(this.note);\n\n",
                                        "  Extra(this.note, this.count);\n\n  /// A count.\n  final int count;\n\n")},
-     ["model_json"]),
+     ["model_json"], ["model.json_serializable.g.part"]),
     ("annotation_removed_from_an_embedded_class",
      {"app/lib/src/content.dart": None},  # whole-file rewrite, see CONTENT_PLAIN
-     ["box_freezed", "content_freezed"]),
+     ["box_freezed", "content_freezed"], ["box.freezed.dart", "content.freezed.dart"]),
     ("injectable_constructor_signature",
      {"app/lib/src/repo.dart": ("  Repo(this.service);\n", "  Repo(this.service, this.color);\n\n  /// A colour.\n  final Color color;\n")},
-     ["_di_src_repo_inj"]),
+     ["_di_src_repo_inj"], ["repo.injectable.json"]),
 ]
 CONTROL = ("body_only_edit_in_a_dependency",
            {"dep/lib/dep.dart": ("return 'hello';", "return 'hello there';")})
@@ -464,7 +548,7 @@ def check_adversarial():
             raise SystemExit("fixture base build failed:\n" + r.stderr[-4000:])
         prev_out = codegen_outputs(inc)
         # The control first: a body-only edit in the dependency must not re-run summarised codegen.
-        for name, changes, expect in [(CONTROL[0], CONTROL[1], [])] + CASES:
+        for name, changes, expect, must_change in [(CONTROL[0], CONTROL[1], [], [])] + CASES:
             apply_case(root, changes)
             log = os.path.join(OUT, "%s.exec.json" % name)
             r = bazel(root, inc, "build", *common, "--execution_log_json_file=" + log,
@@ -493,13 +577,15 @@ def check_adversarial():
             gen_changed = [k for k in changed if k.endswith((".g.part", ".freezed.dart", ".json"))]
             if expect:
                 reran = all(e in ran for e in expect)
-                meaningful = bool(gen_changed)
+                changed_names = {os.path.basename(k) for k in gen_changed}
+                meaningful = bool(gen_changed) and all(m in changed_names for m in must_change)
             else:  # control: the summarised json and freezed actions must stay cut off
                 reran = not ({"model_json", "box_freezed", "content_freezed"} & ran)
                 meaningful = True
             passed = same and reran and meaningful
             ok = ok and passed
-            rec = {"case": name, "expected_rerun": expect, "codegen_ran": sorted(ran),
+            rec = {"case": name, "expected_rerun": expect, "must_change": must_change,
+                   "codegen_ran": sorted(ran),
                    "incremental_equals_clean": same, "differing": differ[:20],
                    "generated_outputs_changed_by_the_edit": gen_changed,
                    "outputs_compared": len(clean_out), "pass": passed}

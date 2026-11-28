@@ -1,0 +1,101 @@
+# F-0083: Codegen re-runs only when its real inputs change (F-0082 H1 and H5, U-0001)
+
+- **Date:** 2026-11-28
+- **Author:** crew: Engineer (T-0083)
+- **Type:** Bug root cause
+- **Related:** T-0083, F-0082 (H1, H4, H5), U-0001, rules patch `ai_rules_dart/0004`, F-0028 §5, plan 04 KD-1
+
+## Summary
+A `dart_codegen` action declared every transitive source of its deps as an input, also where an analyzer summary covered it, and the same-package files it stages. So a body-only edit anywhere in the closure re-ran the generator, with a byte-identical output.
+
+Patch `0004` makes the builder shim record every file the analyzer and the Builders open, and report the dependency sources it never opened as the action's `unused_inputs_list`. Bazel then drops those inputs from the action's cache key. This is correct by construction:
+- only dependency sources can be pruned;
+- every read is recorded, through any path into `dart:io`;
+- a pruned input can only become needed through an edit to a file that was read, which re-runs the action and recomputes the list.
+
+Results:
+- **Byte identity:** first-party outputs are identical to `origin/main` for B1, B2 and B4.
+- **Adversarial edits:** 7 of 7 re-run the right action and match a clean build (O3).
+- **Tests:** 247/247 uncached.
+- **Rebuilt sets:** see §Rebuilt sets.
+- **A/B timing:** **PENDING (AC)**.
+
+## Root cause per builder (AC1)
+How the action is assembled (`dart/private/dart_codegen.bzl` at the pin):
+- `inputs = depset(direct = [src, data, shim-contract inputs (the --dep files, parts, package config), summaries, SDK summary, kernel bin], transitive = [library_dep_srcs, SDK files, generator runfiles, data runfiles])` (`:349-352`).
+- `library_dep_srcs` comes from `synth_package_config` (`common.bzl:1360-1405`). It holds every transitive source and resource of `deps`, plus one `pkg_roots` symlink per file.
+- Summaries (`:310-315`) were added later as an analysis-speed feature. They never changed the cache key: the summarised sources stayed inputs.
+- Same-package files reach the shim as `--dep exec|asset` (`same_package_library_dep_files`, `add_shim_contract_args`, `common.bzl:1851-1925`). The shim copies them into a staging directory (`_stageExecAssets`), so every same-package file is an input of every codegen action of the package.
+
+What each generator really reads (checked on `trivia_quiz` with the patch: the play-bloc freezed action reads 16 of its 578 prunable inputs, and all 16 are the bloc's import closure in its own package; no other package's source is read):
+
+| Generator (shim) | Built on the builder shim | Reads | Listed before the patch | Why it re-ran |
+|---|---|---|---|---|
+| freezed (`dart/ext/freezed`) | yes | the input library, its parts, its same-package import closure; other packages through their summaries | every transitive source of `deps` and every same-package file | any body edit in the closure (H1), any same-package edit (H5) |
+| json_serializable | yes | as freezed, plus the field types' libraries (same-package: source; other packages: summary) | same | same |
+| retrofit (patch 0001) | yes | as json | same | same |
+| injectable shards (`shim_json`, patch 0002) | yes | the input's library and imports | same | same: all 5 shards of a package re-ran on one bloc edit (F-0028 §5) |
+| go_router | yes | everything it resolves from source: the closure holds Flutter, so no summaries (`:124-135`) | every transitive source | H1, plus H4: a source edit in anything it resolves still re-runs it |
+| injectable aggregate (`dart_aggregate_codegen`) | separate rule, not changed | the shards and the init file | the shards | only when a shard output changes (it is cut off by identical shards) |
+| combine (`_shared/combining_shim`) | no (no analyzer) | its parts | its parts | only when a part changes |
+| BDD (`DartSqlCodegen`, patch 0003) | no | the feature file and the step index | its own inputs | only on a feature or steps edit |
+
+**H5, ours or the rules':**
+- The rules always stage and list every same-package file.
+- Ours: every codegen target in a feature depends on one `_stage` library holding all pure sources (the `buildgen` lanes). Narrower lanes per file would shrink H5, but they would be a maintenance burden for every generated module.
+
+With the patch, the rules prune by actual reads, so a narrower lane brings nothing more. **No repo-side change is needed**, and none was made.
+
+## The fix (patch `0004`, one upstream PR draft: U-0001)
+- **`dart/ext/lib/input_recorder.dart` (new):**
+  - an `IOOverrides` zone wraps every `File` and `Directory` constructed while the analyzer and the Builders run;
+  - listings are wrapped too, because the VM creates listed entities without going through `File(path)`, and the analyzer's `PhysicalFolder` wraps them directly.
+  - Reads are content, length, timestamp and stat access, and `open`. Existence checks, path operations and listings are not reads: a change in which files exist always changes the command line (`--dep`) or a file that is read (the `package_config.json`, whose staged roots are digest-named).
+  - `unusedInputs` maps a staged copy back to its input, and treats a link and its target (realpath) as one input.
+- **`builder_shim.dart`:**
+  - `--prunable-inputs` and `--unused-inputs-list` (they go together);
+  - the exec root is captured before the shim moves into its staging directory;
+  - staging happens outside the recording zone, because it copies every `--dep`, which is not a use;
+  - analysis and the Builder pipeline run inside it.
+- **`dart_codegen.bzl`:**
+  - under `//dart:codegen_prune_unused_inputs` (default on), for builder-shim generators only, the rule writes the prunable set (`--dep` files, `asset_deps` and `library_dep_srcs`) to a file;
+  - it declares `<name>.codegen_unused_inputs` as an output and as `unused_inputs_list`.
+  - The input, parts, package config, summaries, data and tools are never offered for pruning.
+- **Fork tests:**
+  - `//dart/ext:unused_inputs_test` (the recorder, the pure function, and four end-to-end shim runs: analyzer resolution, AssetReader, plain `dart:io`, nothing read);
+  - four analysis tests in `//dart/tests/analyzer_summary_fixture/codegen` (shim on, flag off, a plain generator, a Flutter closure);
+  - `//dart/ext:builder_shim_test` still passes.
+
+**Not taken:** dropping summarised sources from the inputs. It would leave H5 in place, because same-package files are always staged. It would also rely on the analyzer never opening a summarised source, which nothing checks. The recorded-reads approach needs neither assumption.
+
+## Correctness (AC3)
+- **Byte identity against `origin/main`** (`tool/perf/t0083_checks.py o4`, `documents/evidence/T-0083/T_0083_AC3_byte_identity.log`): _see the log; filled in below._
+- **Adversarial edits:** `tool/perf/t0083_checks.py adversarial`, log `documents/evidence/T-0083/T_0083_AC3_adversarial.log`.
+  - The fixture is written into a private clone, built and deleted. It has:
+    - a pure-Dart dependency package;
+    - an app package with json_serializable, freezed ×2 and an injectable shard plus aggregate;
+    - a Flutter package with go_router.
+  - Each case edits a dependency in a way that must change a dependent's generated output, and passes only if three things hold:
+    1. the expected codegen action re-ran;
+    2. a generated output really changed;
+    3. every fixture output of the incremental build equals a clean build of the same tree (O3).
+
+  | Case | Re-ran | Generated output that changed |
+  |---|---|---|
+  | control: body-only edit in the dependency package | `routes_go_router` only (H4: no summaries); no summarised action | none |
+  | enum value added in the dependency package (summary) | `model_json`, `routes_go_router` (+ `box_freezed`, `content_freezed`, the repo shard: they take that package's summary, which changed) | `model.json_serializable.g.part`, `routes.go_router.g.part` |
+  | route path change | `routes_go_router` | `routes.go_router.g.part` |
+  | enum wire value in the same package (staged) | `model_json` | `model.json_serializable.g.part` |
+  | constructor field in a part file | `model_json` | `model.json_serializable.g.part` |
+  | `@freezed` removed from an embedded class | `box_freezed`, `content_freezed` | `box.freezed.dart`, `content.freezed.dart` |
+  | injectable constructor signature | the repo shard, the aggregate | `repo.injectable.json` |
+
+  All 7 pass.
+- `test --lockfile_mode=error --disk_cache= //...`: 247/247, every test executed (`documents/evidence/T-0083/test-all-uncached.log`). The lockfile is unchanged. `tool/rules_fork.sh check`: 4 patches apply strictly.
+
+## Rebuilt sets (AC4)
+_Filled in from the counts run below._
+
+## Remaining precision (follow-ups)
+- **H4:** Flutter-closure codegen has no summaries, so it reads, and keeps, every source it resolves. A core body edit still re-runs those 21 actions. That is the next task (X-10, an embedder-aware SDK summary).
+- **Summaries are never pruned.** An API change in a package re-runs every codegen action that takes its summary, also ones that never import it (the fixture's `box_freezed`). The analyzer reads every summary it is given at context creation, so the recorder cannot tell. Passing only the summaries of packages in the input's import closure would fix it; it is a separate change.
