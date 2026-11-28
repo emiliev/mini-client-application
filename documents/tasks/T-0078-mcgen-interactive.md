@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress |
+| Status | In Verification (Engineer handoff) |
 | Owner | crew: Engineer (Sonnet), reusing the T-0073 engineer |
 | Verification | ADR-0015: `/code-review`, one fix round, TL merge gates |
 | Branch | `fleet/T-0078-mcgen-interactive` |
@@ -48,3 +48,29 @@ Add the IX archetype. `trivia_quiz` must round-trip. It is the only IX module, s
 
 ## Log
 - 2026-11-28: Created and dispatched (TL), as part of the fourth wave.
+- 2026-11-28 (Engineer, Sonnet): Done on `fleet/T-0078-mcgen-interactive`.
+  - **Archetype** `interactive` (`lib/src/emit/feature_interactive/`, brick `feature_interactive_package`). It renders the play bloc (engine boundary, pauses, quit, hint, analytics hooks), the results bloc (the post pinned to the session epoch, sign-in, retry, play again), the flow, the navigator, the barrel, the ids, DI, the ARBs, the pubspec and the features. `timed: false` drops the clock, the ticker and the pauses.
+  - **`trivia_quiz`:** a spec (`exemplar: true`) and a manifest. Its diff against `main` is the spec, the manifest and the two marker lines of the keep region `results.open`.
+  - **Owned, not rendered:** the engine, the domain, the setup bloc, the pages, the widgets, the painters, the flow state, the env, every step (as a stub) and the tests. `test/feature/trivia_quiz_scoring.feature` is owned too: its Examples tables are unpadded (a test matches them by regex), which a generated table cannot be.
+  - **ADR-0018:** no `BUILD.bazel` and no `flow_scope.dart` are emitted. The pubspec carries the root-import packages.
+  - **Lint** covers every role (`files`, `names`, `play`, `results`, `view`, `request`, `ids`), the identifier and path syntax of every value written into Dart, the hook trio, the hint pair, the untimed round's roles, and `requestSignIn()`. Nothing in a template writes a spec string inside a Dart literal, so no `dartString` is needed.
+  - **Probes** `zz_ix_timed` (flat scoring with a quick bonus, no hint) and `zz_ix_untimed` (no clock, one point per correct answer): `tool/mcgen/tool/T-0078-AC3_ix_probe.sh` runs gen, wire, buildgen, an idempotent `--check`, `build --config=lint` and an uncached `test`.
+  - **Pitfalls and hand share:** [F-0078](../findings/F-0078-mcgen-interactive.md).
+  - **Tests:** nothing deleted or weakened. `tool/mcgen/test/interactive_test.dart` is new (50 tests).
+
+## Outcome
+**Status: In Verification.** `mcgen gen trivia_quiz --check` exits 0: 19 managed files equal the exemplar byte for byte, and 52 owned files (51 step stubs and the scoring feature) are checked to exist. Two throwaway probes with other engines and rules generate, analyse clean and pass their BDD under Bazel, including a rule-driven Scenario Outline: 11 of 11 for the timed one and 8 of 8 for the untimed one.
+
+| AC | Evidence |
+|---|---|
+| T-0078-AC1 | `tool/mcgen/test/interactive_test.dart`:<br>- `T-0078-AC1 mcgen gen trivia_quiz --check exits 0 against the exemplar`<br>- `T-0078-AC1 the round-trip golden: compareToExemplar finds the render identical to the real exemplar`<br>- `T-0078-AC1 a changed spec field makes --check exit 1 and name the file` (`trivia_quiz_de.arb`, `trivia_play_state.dart`)<br>- `T-0078-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it`<br>- `T-0078-AC1 gen writes only the manifest into an exemplar, and the committed manifest is the one it writes` |
+| T-0078-AC2 | - [T-0078-AC2_bazel_test_after.log](../evidence/T-0078/T-0078-AC2_bazel_test_after.log): `test --nocache_test_results` on `trivia_quiz` and `//app/...`, 44 of 44<br>- [T-0078-AC2_exemplar_diff.txt](../evidence/T-0078/T-0078-AC2_exemplar_diff.txt): two marker lines, the spec and the manifest<br>- `T-0078-AC2 the only keep region is the results open handler, and the engine, the pages and the env are owned, not rendered`<br>- `wire --check` and `buildgen --check` are still up to date |
+| T-0078-AC3 | - [T-0078-AC3_ix_probe.md](../evidence/T-0078/T-0078-AC3_ix_probe.md): both probes pass gen, wire, buildgen, `--check`, lint and an uncached test<br>- `interactive_test.dart`:<br>&nbsp;&nbsp;- `T-0078-AC3 $module lints clean and renders the same bytes in two roots` (both probes)<br>&nbsp;&nbsp;- `T-0078-AC3 the timed probe has a ticker, pauses and a countdown clock; the untimed one has none of them`<br>&nbsp;&nbsp;- `T-0078-AC3 each probe has a Scenario Outline driven by its rule's examples, with rows that differ between the engines`<br>&nbsp;&nbsp;- `T-0078-AC3 gen emits no BUILD.bazel and no flow_scope.dart (ADR-0018)`<br>&nbsp;&nbsp;- `T-0078-AC3 a step no template knows is written once, as a failing owned stub`<br>&nbsp;&nbsp;- `T-0078-AC3 a prose slot no template uses fails gen, naming it`<br>&nbsp;&nbsp;- one rejection test per role: `T-0078-AC3 options.<section>.<role> is required` (28 roles in `files`, `names`, `play` and `results`)<br>&nbsp;&nbsp;- `T-0078-AC3 the untimed probe needs no ticker or clock, and rejects them`<br>&nbsp;&nbsp;- `T-0078-AC3 lint names the other mistakes a spec can make`<br>&nbsp;&nbsp;- `T-0078-AC3 a hint needs both its keys and the flags file`<br>&nbsp;&nbsp;- `T-0078-AC3 a missing de string is a lint error, not pseudo text` |
+| T-0078-AC4 | - [gate_test_all.log](../evidence/T-0078/gate_test_all.log): `test --lockfile_mode=error //...`<br>- [gate_lint.log](../evidence/T-0078/gate_lint.log): `build --config=lint //...`<br>- [gate_arch.log](../evidence/T-0078/gate_arch.log): `mc_arch_check`<br>- [T-0065-AC5_gates.md](../evidence/T-0078/T-0065-AC5_gates.md): the format gate, mcgen analyze and tests, lockfiles unchanged<br>- `T-0078-AC4 every other exemplar still round-trips` (`check --all`)<br>- [F-0078](../findings/F-0078-mcgen-interactive.md) |
+
+- **Hand share** (tool/loc): source 1,917 hand of 2,593, test 2,120 of 2,120, overall 4,037 of 4,713 (86 %). An interactive feature is its engine; the shared behaviour is the template.
+- **Keep regions:** `results.open`, the only one. Debounce-like logic, the pauses, the quit flow, the session epoch and the open guard are all template.
+- **Follow-ups (for `pending-work.md`):**
+  - a skeleton for the engine, the pages and the env (P2-09's widget DSL);
+  - buildgen deriving the `engine_srcs.txt` lane, so the engine-purity check can become a template;
+  - `wire` routing for an IX flow (T-0079).
