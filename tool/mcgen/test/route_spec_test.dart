@@ -9,6 +9,8 @@ import 'dart:io';
 import 'package:mcgen/src/core/roundtrip.dart' show listTree;
 import 'package:mcgen/src/wire/app.dart';
 import 'package:mcgen/src/wire/dart_carry.dart';
+import 'package:mcgen/src/wire/flow_scope.dart';
+import 'package:mcgen/src/wire/route_spec.dart';
 import 'package:mcgen/src/wire/spec_groups.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
@@ -385,6 +387,133 @@ class C {}
           reason: '$f is back to the repo\'s',
         );
       }
+    });
+  });
+
+  group('T-0079 review round', () {
+    Map<String, String> snapshotOf(Directory root, String rel) => {
+      for (final f in listTree(p.join(root.path, rel)))
+        f: File(p.join(root.path, rel, f)).readAsStringSync(),
+    };
+
+    test('T-0079-AC1 a missing routes.yaml stops wire with a clear message, '
+        'and nothing of the group is deleted or written', () {
+      final root = _root('no-spec');
+      const dir = 'app/wiring/discovery_wiring';
+      File(p.join(root.path, dir, 'routes.yaml')).deleteSync();
+      final before = snapshotOf(root, 'app');
+      final workspace = _read(root, 'pubspec.yaml');
+      for (final args in [
+        ['wire'],
+        ['wire', '--check'],
+      ]) {
+        final r = mcgen([...args, '--root', root.path]);
+        expect(r.code, 1, reason: '$r');
+        expect(r.err, contains('routes.yaml missing for the discovery group'));
+        expect(r.err, contains('$dir/.mcgen/wire.json'));
+      }
+      expect(
+        snapshotOf(root, 'app'),
+        before,
+        reason: 'nothing deleted or written',
+      );
+      expect(_read(root, 'pubspec.yaml'), workspace);
+      expect(_read(root, 'pubspec.yaml'), contains('  - $dir\n'));
+    });
+
+    test('T-0079-AC1 a declared gateway nothing in the package registers '
+        'stays a root import (from its own file); a registered class and a '
+        'typedef\'d value do not', () {
+      final root = _root('gateway');
+      const f = 'feature/x/zz_gate';
+      writeFile(root, '$f/pubspec.yaml', 'name: zz_gate\n');
+      writeFile(root, '$f/lib/src/di/di_initializer.dart', '// init\n');
+      writeFile(root, '$f/lib/src/flow/zz_gate_flow.dart', '// flow\n');
+      writeFile(root, '$f/lib/src/domain/foo_gateway.dart', '''
+/// Implemented by the app's wiring, not by this package.
+abstract interface class FooGateway {}
+
+typedef FooClock = DateTime Function();
+''');
+      writeFile(root, '$f/lib/src/domain/foo_repo.dart', '''
+import 'package:zz_gate/src/domain/foo_gateway.dart';
+
+@injectable
+class FooRepo {
+  const FooRepo(this._gateway, this._clock);
+
+  final FooGateway _gateway;
+  final FooClock _clock;
+}
+
+@injectable
+class FooBloc {
+  FooBloc(FooRepo repo);
+}
+''');
+      final imports = rootImports('zz_gate', p.join(root.path, f), root.path);
+      expect([for (final i in imports) i.type], ['FooGateway']);
+      expect(imports.single.uri, 'package:zz_gate/src/domain/foo_gateway.dart');
+    });
+
+    test('T-0079-AC1 a child route\'s location takes its ancestors\' path '
+        'parameters; a segment no parameter names is a clear error', () {
+      RouteNode tree({required bool parentParams}) => RouteNode(
+        cls: 'BookRoute',
+        path: '/books/:id',
+        name: 'book',
+        call: 'book(id)',
+        params: parentParams ? [RouteParam('id', 'int')] : const [],
+        children: [
+          RouteNode(
+            cls: 'BookReviewsRoute',
+            path: 'reviews',
+            name: 'book_reviews',
+            call: 'bookReviews(id)',
+            location: RouteLocation('bookReviews', const []),
+          ),
+        ],
+      );
+      GroupRouteSpec spec(RouteNode r) => GroupRouteSpec(
+        file: 'app/wiring/zz_wiring/routes.yaml',
+        group: 'zz',
+        flows: const [],
+        fields: const [],
+        targets: const [],
+        libraries: [
+          RouteLibrary('books_routes', [r]),
+        ],
+      );
+      final out = appLocations(
+        [spec(tree(parentParams: true))],
+        imports: const [],
+        before: const [],
+        after: const [],
+      );
+      expect(
+        out,
+        contains("static String bookReviews(int id) => '/books/\$id/reviews';"),
+      );
+      expect(
+        () => appLocations(
+          [spec(tree(parentParams: false))],
+          imports: const [],
+          before: const [],
+          after: const [],
+        ),
+        throwsA(
+          isA<StateError>().having(
+            (e) => e.message,
+            'message',
+            allOf(
+              contains('app/wiring/zz_wiring/routes.yaml: BookReviewsRoute'),
+              contains(
+                'no parameter names the path segment ":id" of /books/:id/reviews',
+              ),
+            ),
+          ),
+        ),
+      );
     });
   });
 }

@@ -354,7 +354,16 @@ Map<String, String> emitSpecGroup(WiringGroup g, GroupRouteSpec spec) {
 }
 
 /// The `AppLocations` member of [r] (unformatted, with a placeholder).
-String? locationMember(RouteNode r, String fullPath) {
+///
+/// [inherited] are the ancestors' parameters: a child of `/books/:id` takes
+/// `id` from its parent. A path segment no parameter names is an error that
+/// names [spec] and the route.
+String? locationMember(
+  RouteNode r,
+  String fullPath, {
+  List<RouteParam> inherited = const [],
+  String spec = 'routes.yaml',
+}) {
   final loc = r.location;
   if (loc == null) return null;
   if (loc.code != null) return '  $_d\n  ${loc.code}';
@@ -362,18 +371,29 @@ String? locationMember(RouteNode r, String fullPath) {
       .allMatches(fullPath)
       .map((m) => m[1]!)
       .toList();
-  final params = loc.params.isNotEmpty
+  ({String name, String type, String key, String value, bool named}) asLoc(
+    RouteParam x,
+  ) => (name: x.name, type: x.type, key: x.name, value: x.name, named: false);
+  final own = loc.params.isNotEmpty
       ? loc.params
-      : [
-          for (final x in r.params)
-            (
-              name: x.name,
-              type: x.type,
-              key: x.name,
-              value: x.name,
-              named: false,
-            ),
-        ];
+      : [for (final x in r.params) asLoc(x)];
+  final params = [
+    // The path segments the route's own parameters leave out come from
+    // its ancestors, in path order.
+    for (final k in pathParams)
+      if (!own.any((p) => p.key == k))
+        for (final x in inherited.reversed)
+          if (x.name == k) asLoc(x),
+    ...own,
+  ];
+  for (final k in pathParams) {
+    if (!params.any((p) => p.key == k)) {
+      throw StateError(
+        '$spec: ${r.cls}: no parameter names the path segment ":$k" of '
+        '$fullPath (add it to the route\'s params, or to its location\'s)',
+      );
+    }
+  }
   String pathText() => fullPath.replaceAllMapped(RegExp(r':(\w+)'), (m) {
     final x = params.firstWhere((p) => p.key == m[1]);
     final base = x.type.replaceAll('?', '');
@@ -432,7 +452,7 @@ String appLocations(
     for (final b in before) '  $_d\n  $b',
     for (final g in groups)
       for (final lib in g.libraries)
-        for (final r in lib.routes) ..._locations(r, ''),
+        for (final r in lib.routes) ..._locations(r, '', const [], g.file),
     for (final a in after) '  $_d\n  $a',
   ];
   return [
@@ -446,11 +466,16 @@ String appLocations(
   ].join('\n');
 }
 
-Iterable<String> _locations(RouteNode r, String parent) sync* {
+Iterable<String> _locations(
+  RouteNode r,
+  String parent,
+  List<RouteParam> inherited,
+  String spec,
+) sync* {
   final full = r.path.startsWith('/') ? r.path : '$parent/${r.path}';
-  final m = locationMember(r, full);
+  final m = locationMember(r, full, inherited: inherited, spec: spec);
   if (m != null) yield m;
   for (final c in r.children) {
-    yield* _locations(c, full);
+    yield* _locations(c, full, [...inherited, ...r.params], spec);
   }
 }

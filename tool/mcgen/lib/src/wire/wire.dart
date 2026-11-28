@@ -31,6 +31,7 @@ import 'package:mcgen/src/wire/app.dart';
 import 'package:mcgen/src/wire/dart_carry.dart';
 import 'package:mcgen/src/wire/flow_scope.dart';
 import 'package:mcgen/src/wire/groups.dart';
+import 'package:mcgen/src/wire/route_spec.dart';
 import 'package:mcgen/src/wire/spec_groups.dart';
 import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
@@ -130,6 +131,7 @@ class WireMarker {
     this.managed,
     this.owned, {
     this.deps = const [],
+    this.fromSpec = false,
   });
 
   factory WireMarker.parse(String text, String path) {
@@ -154,12 +156,17 @@ class WireMarker {
           // with no hash: every one counts as edited, so none is deleted.
           : {for (final o in strings(owned)) o: ''},
       deps: strings(j['deps']),
+      fromSpec: j['spec'] == routeSpecFile,
     );
   }
 
   /// The pubspec dependencies wire added to a spec-driven group's pubspec
   /// (its generated flows' packages), so a later run can take them away.
   final List<String> deps;
+
+  /// The group is one the app had by hand, wire's through its route spec
+  /// (T-0079): its files are the app's, so wire never deletes the group.
+  final bool fromSpec;
 
   final String group;
   final List<String> modules;
@@ -174,6 +181,7 @@ class WireMarker {
         'modules': modules,
         'owned': owned,
         if (deps.isNotEmpty) 'deps': deps,
+        if (fromSpec) 'spec': routeSpecFile,
       })}\n';
 }
 
@@ -337,6 +345,7 @@ WireResult wireAll(
       managed,
       ownedHashes,
       deps: g.spec == null ? const [] : [for (final f in g.flows) f.module],
+      fromSpec: g.spec != null,
     );
     out.add(
       WireOutput(
@@ -359,6 +368,15 @@ WireResult wireAll(
   }
   for (final e in previous.entries) {
     if (generatedDirs.contains(e.key)) continue;
+    // A group the app had by hand whose route spec is gone: its files are
+    // the app's, so nothing is deleted (T-0079 review round).
+    if (e.value.fromSpec) {
+      throw StateError(
+        '$routeSpecFile missing for the ${e.value.group} group '
+        '(${e.key}/$routeSpecFile): restore it, or remove ${e.key}/$wireMarker '
+        'to hand the group back; wire deletes nothing of it',
+      );
+    }
     // A group with no flow left: everything wire wrote there goes.
     _orphans(root, e.key, e.value, const {}, const {}, out, blocked);
   }

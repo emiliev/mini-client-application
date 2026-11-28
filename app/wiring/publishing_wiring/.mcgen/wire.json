@@ -14,5 +14,6 @@
     "pubspec.yaml"
   ],
   "modules": [],
-  "owned": {}
+  "owned": {},
+  "spec": "routes.yaml"
 }

@@ -180,16 +180,22 @@ List<RootImport> rootImports(String name, String dir, String repoRoot) {
   final lib = dartFiles(dir, 'lib');
   final injectables = [for (final f in lib) ..._injectables(f)];
   final registered = {for (final i in injectables) ...i.registers};
-  // A type the package declares is never the root's: it registers it itself
-  // (or it is a value it is given), whatever annotation does it.
-  final provided = <String>{
-    'FeatureFlowController',
+  // A value the package declares (a typedef'd clock, an extension-type id,
+  // an enum) is passed in, never resolved from the root. A class or mixin
+  // it declares is a root import unless the package registers or provides
+  // it: a gateway interface the app's wiring implements (T-0079 review).
+  final declared = <String, String>{
     for (final f in lib)
       for (final m in RegExp(
-        r'^(?:(?:abstract|final|base|sealed|interface)\s+)*(?:class|mixin|enum|extension type(?: const)?|typedef)\s+(\w+)',
+        r'^(?:(?:abstract|final|base|sealed|interface)\s+)*(class|mixin|enum|extension type(?: const)?|typedef)\s+(\w+)',
         multiLine: true,
       ).allMatches(f.text))
-        m.group(1)!,
+        m.group(2)!: '${m.group(1)}|${f.path}',
+  };
+  final provided = <String>{
+    'FeatureFlowController',
+    for (final e in declared.entries)
+      if (!e.value.startsWith('class|') && !e.value.startsWith('mixin|')) e.key,
   };
   for (final f in lib) {
     if (f.path.startsWith('lib/src/navigator/')) {
@@ -219,7 +225,12 @@ List<RootImport> rootImports(String name, String dir, String repoRoot) {
       if (out.containsKey(base)) continue;
       out[base] = (
         type: t.replaceAll('?', ''),
-        uri: _uriOf(base, i.file, name, repoRoot),
+        uri: switch (declared[base]) {
+          // Declared here: imported from its own file.
+          final String d =>
+            'package:$name/${d.split('|').last.substring('lib/'.length)}',
+          null => _uriOf(base, i.file, name, repoRoot),
+        },
       );
     }
   }
