@@ -500,11 +500,14 @@ ${[for (final f in m.view) '      ${f.name}: ${f.from},'].join('\n')}
     );
   }
 
+${timed ? '''
   @override
   Future<void> close() {
-${timed ? '    _frame?.cancel();\n    _due?.cancel();\n' : ''}    return super.close();
+    _frame?.cancel();
+    _due?.cancel();
+    return super.close();
   }
-}
+''' : ''}}
 ''');
   return t(
     '$head$pauseEnum${_doc(m, 'play.doc', 'The play page: loads the round, wraps the engine and keeps its time.')}'
