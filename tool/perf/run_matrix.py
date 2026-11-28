@@ -1,0 +1,811 @@
+"""Scenario runner, lite (T-0082; plan 04 §5, §6). Python 3.9 stdlib; run as `python3 -I`.
+
+  python3 -I tool/perf/run_matrix.py resolve  --run-id ID            # expected sets, before measuring
+  python3 -I tool/perf/run_matrix.py run      --run-id ID --cells G…  # timed cells (needs a perf window)
+  python3 -I tool/perf/run_matrix.py revert-all                        # emergency: restore edited files
+
+Cell groups (`--cells`):
+  series:B1 … series:B4   warm server: clean (unmeasured), N ×5, NR ×3, then each edit: one warm-up
+                          variant and `repeats` measured variants (B1 E01 ×10 is the noise cell)
+  e16:B1, e16:B3          E16 control: apply E01, build, revert, build with a private disk cache
+  clean:B1:D …            `--batch`, fresh output base, no disk cache, ×3
+  o1                      two clones at different paths share a fresh disk cache; B1 and B3 clean
+
+Every Bazel call goes through tool/bazelw with its own output base under /tmp/mc-perf-T-0082-*, and
+every server is shut down (KD-4). Each measured build records: client wall time; CPU (wait4 rusage of
+the client tree for --batch, plus the server tree's growth for warm builds); the sampler's Σfootprint
+peaks per class and per phase; BEP; JSON trace; JSON exec log; contamination (foreign Bazel server,
+Simulator, or a foreign process above one core).
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import statistics
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import buildstats  # noqa: E402
+import edits as editsmod  # noqa: E402
+import env as envmod  # noqa: E402
+import lock as lockmod  # noqa: E402
+import sampler as samplermod  # noqa: E402
+
+REPO = os.path.dirname(os.path.dirname(HERE))
+OUT_ROOT = os.path.join(HERE, "perf-out")
+OB_PREFIX = "/tmp/mc-perf-T-0082-"
+BENCH_VERSION = 2  # 1 = T-0016 skeleton; 2 = T-0082 runner, classes_v2, edit set lite
+
+BUILDS = {
+    "B1": ("build", ["--config=sim", "//app/mini_client:mini_client_ios"]),
+    "B2": ("build", ["--config=device", "//app/mini_client:__mini_client_ios_app_framework"]),
+    "B3": ("test", ["--build_tests_only", "--test_tag_filters=-ios_integration,-app", "//..."]),
+    "B4": ("build", ["--config=lint", "//..."]),
+}
+# Arm T: tool/bazelw --budget16 adds exactly these (plan 04 §3.3).
+ARMS = {"D": ([], []), "T": (["--host_jvm_args=-Xmx3g"], ["--config=budget16"])}
+COMMON = ["--lockfile_mode=error", "--color=no", "--curses=no"]
+SERIES_EDITS = {
+    "B1": ["E01", "E02", "E03", "E04", "E07", "E09", "E11"],
+    "B2": ["E01", "E03", "E04", "E07", "E09", "E11"],
+    "B3": ["E01", "E02", "E03", "E04", "E07", "E09", "E11", "E13"],
+    "B4": ["E01", "E02", "E03", "E04", "E07", "E13"],
+}
+REPEATS = {"B1": 5, "B2": 3, "B3": 5, "B4": 5}
+NOISE = ("B1", "E01", 10)
+N_REPEATS, NR_REPEATS, CLEAN_REPEATS = 5, 3, 3
+COOLDOWN_S = 60
+
+# Processes outside the Bazel tree that Apple's build tools start through launchd (XPC): their CPU is
+# part of the build, not contamination. Anything else above one core marks the run.
+BUILD_HELPERS = re.compile(r"ibtool|ibtoold|IBAgent|Interface Builder|actool|AssetCatalog|"
+                           r"xcrun|xcodebuild|swift|clang|/ld$|codesign|lipo|dsymutil|libtool|"
+                           r"simctl|CoreSimulator|xcbuild|amfid|syspolicyd|trustd")
+
+
+class SeriesFailure(Exception):
+    pass
+
+
+def check_null(stats, what="warm-up null build"):
+    """KD-8: a null build must execute 0 actions, otherwise the series fails."""
+    n = stats.get("executed_spawns", 0)
+    if n:
+        raise SeriesFailure("%s executed %d spawns (must be 0): %s" % (
+            what, n, ", ".join("%s %s" % p for p in stats.get("pairs_executed", [])[:8])))
+    return True
+
+
+def cv(values):
+    """Coefficient of variation (sample stdev / mean); None below 2 values or a zero mean."""
+    vals = [v for v in values if v is not None]
+    if len(vals) < 2:
+        return None
+    m = statistics.mean(vals)
+    return statistics.stdev(vals) / m if m else None
+
+
+def gate_threshold(c):
+    """P4-06: gate threshold = max(5 %, 3 × CV)."""
+    return None if c is None else max(0.05, 3 * c)
+
+
+def summarize_repeats(values):
+    vals = sorted(v for v in values if v is not None)
+    if not vals:
+        return None
+    q = statistics.quantiles(vals, n=4) if len(vals) >= 2 else [vals[0]] * 3
+    return {"median": statistics.median(vals), "min": vals[0], "max": vals[-1],
+            "iqr": q[2] - q[0], "n": len(vals)}
+
+
+# --- CPU accounting ------------------------------------------------------------------------------
+def _rusage_v4(pid):
+    """(own cpu s, reaped-children cpu s) of pid, or None."""
+    buf = samplermod.ctypes.create_string_buffer(16 + 8 * 48)
+    if samplermod._libproc.proc_pid_rusage(pid, samplermod.RUSAGE_INFO_V4, buf) != 0:
+        return None
+    v = samplermod._RU_STRUCT.unpack_from(buf, 16)
+    k = samplermod.MACH_TO_NS * 1e-9
+    return (v[0] + v[1]) * k, (v[10] + v[11]) * k
+
+
+def tree_pids(root):
+    pids = samplermod.list_pids()
+    kids = {}
+    for p in pids:
+        kids.setdefault(samplermod.ppid_of(p), []).append(p)
+    out, stack = [], [root]
+    while stack:
+        p = stack.pop()
+        if p in out:
+            continue
+        out.append(p)
+        stack.extend(kids.get(p, ()))
+    return out
+
+
+def tree_cpu(root):
+    """CPU seconds of a live tree: Σ over live processes of own + reaped children (no double count:
+    a live process is never in its parent's children time)."""
+    if not root:
+        return 0.0
+    tot = 0.0
+    for p in tree_pids(root):
+        r = _rusage_v4(p)
+        if r:
+            tot += r[0] + r[1]
+    return tot
+
+
+class ForeignCpuWatch:
+    """Marks a run when a process outside our tree uses more than `cores` cores over two consecutive
+    intervals (KD-4: 'any process using more than one core')."""
+
+    def __init__(self, own_tree_fn, cores=1.0, interval=2.0, helpers=BUILD_HELPERS):
+        self.own_tree_fn = own_tree_fn
+        self.cores = cores
+        self.interval = interval
+        self.helpers = helpers
+        self.last = {}
+        self.last_t = None
+        self.hot = {}
+        self.events = []
+        self.helper_cpu = {}
+        self._names = {}
+
+    def name(self, pid):
+        if pid not in self._names:
+            self._names[pid] = samplermod.argv_of(pid)[:160]
+        return self._names[pid]
+
+    def poll(self, now=None, sample=None):
+        """`sample`: optional {pid: cpu_s} (tests); default reads every process."""
+        now = time.time() if now is None else now
+        if self.last_t is not None and now - self.last_t < self.interval:
+            return []
+        own = set(self.own_tree_fn()) | {os.getpid()}
+        if sample is None:
+            sample = {}
+            for p in samplermod.list_pids():
+                if p in own:
+                    continue
+                r = samplermod.rusage(p)
+                if r:
+                    sample[p] = r[2]
+        new = []
+        if self.last_t is not None:
+            dt = now - self.last_t
+            for p, c in sample.items():
+                if p in own or p not in self.last:
+                    continue
+                rate = (c - self.last[p]) / dt
+                nm = self.name(p)
+                if self.helpers and self.helpers.search(nm):
+                    self.helper_cpu[nm[:60]] = self.helper_cpu.get(nm[:60], 0) + (c - self.last[p])
+                    continue
+                if rate > self.cores:
+                    self.hot[p] = self.hot.get(p, 0) + 1
+                    if self.hot[p] == 2:
+                        ev = {"t": now, "pid": p, "cores": round(rate, 2), "cmd": nm}
+                        self.events.append(ev)
+                        new.append(ev)
+                else:
+                    self.hot.pop(p, None)
+        self.last, self.last_t = sample, now
+        return new
+
+
+# --- Bazel ---------------------------------------------------------------------------------------
+class Bazel:
+    def __init__(self, output_base, repo=REPO, batch=False, startup=(), env=None):
+        self.output_base = output_base
+        self.repo = repo
+        self.batch = batch
+        self.startup = list(startup)
+        self.env = env
+
+    def argv(self, command, args):
+        s = ["--output_base=" + self.output_base] + self.startup + (["--batch"] if self.batch else [])
+        return [os.path.join(self.repo, "tool", "bazelw")] + s + [command] + list(args)
+
+    def server_pid(self):
+        return None if self.batch else lockmod.server_pid(self.output_base)
+
+    def run_quiet(self, command, args=(), timeout=900):
+        return subprocess.run(self.argv(command, args), cwd=self.repo, capture_output=True, text=True,
+                              timeout=timeout, env=self.env)
+
+    def info(self, keys):
+        r = self.run_quiet("info", list(keys) + ["--lockfile_mode=error"])
+        out = {}
+        for ln in r.stdout.splitlines():
+            k, _, v = ln.partition(": ")
+            out[k.strip()] = v.strip()
+        return out
+
+    def shutdown(self):
+        if not self.batch:
+            self.run_quiet("shutdown", timeout=300)
+
+
+def instruments(d, explain, disk_cache):
+    f = ["--profile=" + os.path.join(d, "trace.json.gz"), "--noslim_profile",
+         "--experimental_profile_include_target_label", "--experimental_collect_worker_data_in_profiler",
+         "--build_event_json_file=" + os.path.join(d, "bep.json"),
+         "--execution_log_json_file=" + os.path.join(d, "exec.json"), "--noexecution_log_sort",
+         "--disk_cache=" + (disk_cache or "")]
+    if explain:
+        f.append("--explain=" + os.path.join(d, "explain.log"))
+    return f
+
+
+def build_argv(bz, build, arm, d, explain=False, disk_cache=None, extra=()):
+    command, target_args = BUILDS[build]
+    arm_flags = ARMS[arm][1]
+    return bz.argv(command, COMMON + arm_flags + instruments(d, explain, disk_cache) + list(extra)
+                   + target_args)
+
+
+def run_build(bz, build, arm, d, perf_lock=None, explain=False, disk_cache=None, classes=None,
+              keep_outputs=False, poll=1.0):
+    """One measured Bazel invocation. Returns the stats dict (also written to d/stats.json)."""
+    os.makedirs(d, exist_ok=True)
+    argv = build_argv(bz, build, arm, d, explain, disk_cache)
+    srv = bz.server_pid()
+    cpu_srv0 = tree_cpu(srv) if srv else 0.0
+    client = {"pid": None}
+
+    def roots():
+        r = [client["pid"]] if client["pid"] else []
+        s = bz.server_pid()
+        return r + ([s] if s else [])
+
+    smp = samplermod.Sampler(roots, d, classes=classes, keep_argv=True)
+    watch = ForeignCpuWatch(lambda: smp._tree)
+    ev0 = len(perf_lock.events) if perf_lock else 0
+    log = open(os.path.join(d, "bazel.log"), "w")
+    smp.start()
+    t0 = time.time()
+    p = subprocess.Popen(argv, cwd=bz.repo, stdout=log, stderr=subprocess.STDOUT, env=bz.env)
+    client["pid"] = p.pid
+    ru = None
+    while True:
+        pid, status, ru = os.wait4(p.pid, os.WNOHANG)
+        if pid:
+            p.returncode = os.waitstatus_to_exitcode(status)
+            break
+        if perf_lock:
+            perf_lock.check()
+        watch.poll()
+        time.sleep(poll)
+    wall = time.time() - t0
+    log.close()
+    srv_after = bz.server_pid()
+    cpu_srv = (tree_cpu(srv_after) - cpu_srv0) if srv_after else 0.0
+    peaks = smp.stop()
+    cpu_client = ru.ru_utime + ru.ru_stime
+    cont = (perf_lock.events[ev0:] if perf_lock else []) + watch.events
+    stats = {"build": build, "arm": arm, "argv": argv, "exit": p.returncode, "wall_s": round(wall, 3),
+             "cpu_s": round(cpu_client + max(cpu_srv, 0.0), 2), "cpu_client_s": round(cpu_client, 2),
+             "cpu_server_s": round(cpu_srv, 2), "contaminated": bool(cont), "contamination": cont,
+             "helper_cpu_s": {k: round(v, 1) for k, v in watch.helper_cpu.items()},
+             "sampler_t0": smp._t0}
+    stats.update(derive(d, peaks, smp, keep_outputs))
+    with open(os.path.join(d, "stats.json"), "w") as f:
+        json.dump(stats, f, indent=1, sort_keys=True)
+    return stats
+
+
+def derive(d, peaks, smp, keep_outputs=False):
+    """Everything computed from the files of one invocation."""
+    bep = buildstats.parse_bep(os.path.join(d, "bep.json"))
+    trace = buildstats.load_trace(os.path.join(d, "trace.json.gz"))
+    totals, windows = buildstats.phases(trace)
+    ph_peak, fam_peak = buildstats.phase_peaks(smp.tree, smp._t0, windows,
+                                               buildstats.action_intervals(trace))
+    ex = buildstats.parse_exec(os.path.join(d, "exec.json"), keep_outputs=keep_outputs)
+    if keep_outputs:
+        with open(os.path.join(d, "spawn_outputs.json"), "w") as f:
+            json.dump(ex.pop("outputs"), f)
+    cp = buildstats.critical_path(trace)
+    by_class = {k: v["peak_footprint"] for k, v in peaks["by_class"].items()}
+    # Σ footprint per class at the tree peak (peak attribution).
+    at_peak = {}
+    t_peak = peaks["tree_peak_footprint_t"]
+    for t, _p, _pp, c, fp, _rss, _cpu in smp.rows:
+        if t == t_peak:
+            at_peak[c] = at_peak.get(c, 0) + fp
+    # Σ footprint per class over time, peak of each class's sum (Σ over pools).
+    class_sum = {}
+    cur = {}
+    for t, _p, _pp, c, fp, _rss, _cpu in smp.rows:
+        cur.setdefault(t, {}).setdefault(c, 0)
+        cur[t][c] += fp
+    for t, m in cur.items():
+        for c, v in m.items():
+            class_sum[c] = max(class_sum.get(c, 0), v)
+    return {
+        "bep": bep, "phases_ms": totals, "critical_path": cp,
+        "tree_peak_footprint": peaks["tree_peak_footprint"], "tree_peak_rss": peaks["tree_peak_rss"],
+        "class_peak_footprint": by_class, "class_sum_peak_footprint": class_sum,
+        "at_peak_by_class": at_peak, "phase_peak_footprint": ph_peak, "family_peak_footprint": fam_peak,
+        "top_processes": peaks.get("top_processes", [])[:15], "samples": peaks["samples"],
+        "executed_spawns": ex["executed"], "spawn_cache_hits": ex["cache_hits"], "spawns": ex["spawns"],
+        "exec_by_mnemonic": ex["by_mnemonic"], "exec_wall_s_by_mnemonic": ex["exec_wall_s_by_mnemonic"],
+        "pairs_executed": ex["pairs_executed"], "spawn_runners": ex["runners"],
+        "inputs_total": ex["inputs_total"], "max_inputs": ex["max_inputs"],
+        "actions_executed": bep.get("actions_executed"),
+        "action_cache_hits": (bep.get("action_cache") or {}).get("hits"),
+    }
+
+
+def minimality(executed_pairs, exp):
+    """K4 against resolved bounds: `exp` = {"lo": [[m, l]…], "hi": [[m, l]…]}. First-party only."""
+    o = {tuple(p) for p in executed_pairs if p[1].startswith("//")}
+    lo = {tuple(p) for p in exp["lo"]}
+    hi = {tuple(p) for p in exp["hi"]} | lo
+    prec = (len(o & hi) / len(o)) if o else 1.0
+    rec = (len(o & lo) / len(lo)) if lo else 1.0
+    extra = sorted(o - hi)
+    missing = sorted(lo - o)
+    return {"O": len(o), "E_lo": len(lo), "E_hi": len(hi), "precision": round(prec, 4),
+            "recall": round(rec, 4), "over": [list(x) for x in extra], "missing": [list(x) for x in missing]}
+
+
+# --- the run -------------------------------------------------------------------------------------
+class Run:
+    def __init__(self, run_id, repo=REPO):
+        self.id = run_id
+        self.repo = repo
+        self.dir = os.path.join(OUT_ROOT, run_id)
+        os.makedirs(self.dir, exist_ok=True)
+        self.editor = editsmod.Editor(repo, os.path.join(self.dir, editsmod.STATE_NAME))
+        self.classes = samplermod.load_classes(os.path.join(HERE, "classes_v2.json"))
+        self.expected = None
+        p = os.path.join(self.dir, "expected.json")
+        if os.path.exists(p):
+            with open(p) as f:
+                self.expected = json.load(f)
+        self.results_path = os.path.join(self.dir, "results.jsonl")
+
+    def record(self, rec):
+        rec = dict(rec)
+        rec["recorded"] = time.time()
+        with open(self.results_path, "a") as f:
+            f.write(json.dumps(rec, sort_keys=True) + "\n")
+
+    def cell_dir(self, *parts):
+        d = os.path.join(self.dir, *parts)
+        os.makedirs(d, exist_ok=True)
+        return d
+
+    def exp_for(self, build, eid):
+        if not self.expected:
+            return None
+        return self.expected.get("edits", {}).get(eid, {}).get(build)
+
+    def lean(self, s):
+        """The stats kept in results.jsonl (the full file stays in the cell dir)."""
+        keep = ("build", "arm", "exit", "wall_s", "cpu_s", "cpu_client_s", "cpu_server_s",
+                "contaminated", "contamination", "tree_peak_footprint", "tree_peak_rss",
+                "class_peak_footprint", "class_sum_peak_footprint", "at_peak_by_class",
+                "phase_peak_footprint", "family_peak_footprint", "phases_ms", "critical_path",
+                "executed_spawns", "spawn_cache_hits", "spawns", "exec_by_mnemonic",
+                "actions_executed", "action_cache_hits", "inputs_total", "max_inputs",
+                "exec_wall_s_by_mnemonic", "spawn_runners", "top_processes", "helper_cpu_s")
+        out = {k: s.get(k) for k in keep}
+        b = s.get("bep", {})
+        out["bep"] = {k: b.get(k) for k in ("by_mnemonic", "runners", "action_cache", "timing_ms",
+                                            "heap", "tests", "exit_name", "workers", "worker_pools",
+                                            "actions_created", "artifacts")}
+        return out
+
+
+def cooldown(min_s=COOLDOWN_S, max_load=2.0, max_extra_s=240):
+    """Plan 04 §6.1: a 60 s idle cool-down, then (bounded) until the 1-min load is below max_load."""
+    time.sleep(min_s)
+    t0 = time.time()
+    while os.getloadavg()[0] >= max_load and time.time() - t0 < max_extra_s:
+        time.sleep(10)
+    return round(os.getloadavg()[0], 2)
+
+
+def measured_edit(run, bz, build, arm, eid, k, perf_lock, label, max_attempts=3):
+    """Apply variant k (then k+1… if contaminated) and build; returns (stats, next k)."""
+    e = editsmod.EDITS[eid]
+    for _ in range(max_attempts):
+        run.editor.apply(e, k)
+        d = run.cell_dir(build + "-" + arm, "warm", eid, "v%d" % k)
+        s = run_build(bz, build, arm, d, perf_lock, explain=True, classes=run.classes)
+        k += 1
+        if s["exit"] != 0:
+            raise SeriesFailure("%s %s variant %d failed (exit %s), see %s" % (
+                build, eid, k - 1, s["exit"], os.path.join(d, "bazel.log")))
+        if not s["contaminated"]:
+            return s, k, d
+        run.record({"cell": label, "variant": k - 1, "discarded": "contaminated",
+                    "contamination": s["contamination"]})
+    raise SeriesFailure("%s %s: %d contaminated attempts in a row" % (build, eid, max_attempts))
+
+
+def run_series(run, build, arm, perf_lock, edit_ids=None, repeats=None, n_null=N_REPEATS,
+               n_nr=NR_REPEATS):
+    """Warm-server series (KD-8): clean (unmeasured), N, NR, then edits (warm-up + measured)."""
+    ob = OB_PREFIX + "%s-%s-%s" % (run.id, build, arm)
+    shutil.rmtree(ob, ignore_errors=True)
+    bz = Bazel(ob, run.repo, startup=ARMS[arm][0])
+    edit_ids = SERIES_EDITS[build] if edit_ids is None else edit_ids
+    try:
+        d = run.cell_dir(build + "-" + arm, "warm", "clean")
+        s = run_build(bz, build, arm, d, perf_lock, classes=run.classes)
+        if s["exit"] != 0:
+            raise SeriesFailure("warm clean build failed: see %s" % os.path.join(d, "bazel.log"))
+        run.record({"cell": "%s-%s-warmclean" % (build, arm), "stats": run.lean(s),
+                    "du_output_base_kb": du_kb(ob)})
+        for i in range(n_null):
+            d = run.cell_dir(build + "-" + arm, "warm", "N", "r%d" % i)
+            s = run_build(bz, build, arm, d, perf_lock, explain=True, classes=run.classes)
+            check_null(s, "null build %d" % i)
+            run.record({"cell": "%s-%s-N" % (build, arm), "repeat": i, "stats": run.lean(s)})
+        for i in range(n_nr):
+            bz.shutdown()
+            d = run.cell_dir(build + "-" + arm, "warm", "NR", "r%d" % i)
+            s = run_build(bz, build, arm, d, perf_lock, explain=True, classes=run.classes)
+            check_null(s, "null build after restart %d" % i)
+            heap = bz.info(["used-heap-size-after-gc", "used-heap-size", "peak-heap-size",
+                            "committed-heap-size", "max-heap-size"])
+            run.record({"cell": "%s-%s-NR" % (build, arm), "repeat": i, "stats": run.lean(s),
+                        "heap": heap})
+        for eid in edit_ids:
+            reps = repeats if repeats is not None else REPEATS[build]
+            if (build, eid) == NOISE[:2] and repeats is None:
+                reps = NOISE[2]
+            label = "%s-%s-%s" % (build, arm, eid)
+            du0 = du_kb(ob) if eid == "E01" else None
+            k = 1
+            # One unmeasured warm-up variant of the kind (plan 04 §6.1).
+            run.editor.apply(editsmod.EDITS[eid], k)
+            d = run.cell_dir(build + "-" + arm, "warm", eid, "warmup")
+            s = run_build(bz, build, arm, d, perf_lock, explain=True, classes=run.classes)
+            if s["exit"] != 0:
+                raise SeriesFailure("%s warm-up failed, see %s" % (label, os.path.join(d, "bazel.log")))
+            k += 1
+            for i in range(reps):
+                s, k, d = measured_edit(run, bz, build, arm, eid, k, perf_lock, label)
+                rec = {"cell": label, "repeat": i, "variant": k - 1, "stats": run.lean(s)}
+                exp = run.exp_for(build, eid)
+                if exp:
+                    rec["minimality"] = minimality(s["pairs_executed"], exp)
+                run.record(rec)
+            if du0 is not None:
+                run.record({"cell": label + "-du", "du_before_kb": du0, "du_after_kb": du_kb(ob),
+                            "builds": reps + 1})
+        # Restore the tree and check that the restored state builds to a 0-action null build.
+        run.editor.revert_all()
+        d = run.cell_dir(build + "-" + arm, "warm", "restore")
+        s = run_build(bz, build, arm, d, perf_lock, classes=run.classes)
+        d = run.cell_dir(build + "-" + arm, "warm", "restore-null")
+        s = run_build(bz, build, arm, d, perf_lock, explain=True, classes=run.classes)
+        check_null(s, "null build after the series was reverted")
+        run.record({"cell": "%s-%s-restored" % (build, arm), "stats": run.lean(s)})
+    finally:
+        run.editor.revert_all()
+        bz.shutdown()
+        shutil.rmtree(ob, ignore_errors=True)
+
+
+def run_e16(run, build, perf_lock, repeats=5, arm="D"):
+    """E16 control: with a private, fresh disk cache, apply E01 → build → revert → build. The second
+    build must execute 0 spawns: all disk-cache hits."""
+    ob = OB_PREFIX + "%s-%s-e16" % (run.id, build)
+    dc = OB_PREFIX + "%s-%s-e16-disk" % (run.id, build)
+    for p in (ob, dc):
+        shutil.rmtree(p, ignore_errors=True)
+    bz = Bazel(ob, run.repo, startup=ARMS[arm][0])
+    try:
+        d = run.cell_dir(build + "-E16", "clean")
+        s = run_build(bz, build, arm, d, perf_lock, disk_cache=dc, classes=run.classes)
+        if s["exit"]:
+            raise SeriesFailure("E16 base build failed")
+        e = editsmod.EDITS["E01"]
+        for i in range(repeats):
+            k = 101 + i
+            run.editor.apply(e, k)
+            d = run.cell_dir(build + "-E16", "apply-v%d" % k)
+            run_build(bz, build, arm, d, perf_lock, disk_cache=dc, classes=run.classes)
+            run.editor.revert(e)
+            d = run.cell_dir(build + "-E16", "revert-v%d" % k)
+            s = run_build(bz, build, arm, d, perf_lock, explain=True, disk_cache=dc, classes=run.classes)
+            run.record({"cell": "%s-%s-E16" % (build, arm), "repeat": i, "variant": k,
+                        "stats": run.lean(s), "e16_pass": s["executed_spawns"] == 0 and s["exit"] == 0})
+    finally:
+        run.editor.revert_all()
+        bz.shutdown()
+        shutil.rmtree(ob, ignore_errors=True)
+        shutil.rmtree(dc, ignore_errors=True)
+
+
+def du_kb(path):
+    r = subprocess.run(["/usr/bin/du", "-sk", path], capture_output=True, text=True)
+    try:
+        return int(r.stdout.split()[0])
+    except (IndexError, ValueError):
+        return None
+
+
+def manifest(output_base, subdirs=("app", "feature", "utility")):
+    """O4: path -> SHA-256 of every first-party regular file under bazel-out/*/bin/{app,feature,utility}
+    (runfiles trees and symlinks skipped). App bundles (.ipa/.app/.framework) are expanded with
+    signatures stripped by oracles.py at analysis time; here the raw bytes are hashed."""
+    execroot = os.path.join(output_base, "execroot", "_main", "bazel-out")
+    out = {}
+    if not os.path.isdir(execroot):
+        return out
+    for cfg in sorted(os.listdir(execroot)):
+        for sub in subdirs:
+            base = os.path.join(execroot, cfg, "bin", sub)
+            for dp, dns, fns in os.walk(base):
+                dns[:] = [x for x in dns if not x.endswith(".runfiles")]
+                for fn in fns:
+                    p = os.path.join(dp, fn)
+                    if os.path.islink(p) or not os.path.isfile(p):
+                        continue
+                    h = hashlib.sha256()
+                    with open(p, "rb") as f:
+                        for b in iter(lambda: f.read(1 << 20), b""):
+                            h.update(b)
+                    out[os.path.relpath(p, execroot)] = h.hexdigest()
+    return out
+
+
+def keep_bundles(output_base, dest):
+    """Copy the app artefacts (ipa / App.framework) for the O4 signature-stripped comparison."""
+    bin_glob = os.path.join(output_base, "execroot", "_main", "bazel-out")
+    kept = []
+    if not os.path.isdir(bin_glob):
+        return kept
+    for cfg in os.listdir(bin_glob):
+        app = os.path.join(bin_glob, cfg, "bin", "app", "mini_client")
+        if not os.path.isdir(app):
+            continue
+        for fn in os.listdir(app):
+            if fn.endswith(".ipa") or fn.endswith(".framework") or fn.endswith(".app") or fn == "App.framework":
+                src = os.path.join(app, fn)
+                dst = os.path.join(dest, cfg + "__" + fn)
+                if os.path.isdir(src):
+                    shutil.copytree(src, dst, symlinks=True)
+                else:
+                    shutil.copy2(src, dst)
+                kept.append(dst)
+    return kept
+
+
+def run_clean(run, build, arm, perf_lock, repeats=CLEAN_REPEATS, keep_manifest=False, env=None,
+              repo=None, disk_cache=None, tag="C"):
+    """Clean cells (KD-8 / plan 04 §5.1): --batch, fresh output base, warm repository cache, no disk
+    cache, committed lockfile (--lockfile_mode=error)."""
+    repo = repo or run.repo
+    for i in range(repeats):
+        load = cooldown()
+        ob = OB_PREFIX + "%s-%s-%s-%s-r%d" % (run.id, build, arm, tag, i)
+        shutil.rmtree(ob, ignore_errors=True)
+        bz = Bazel(ob, repo, batch=True, startup=ARMS[arm][0], env=env)
+        d = run.cell_dir(build + "-" + arm, tag, "r%d" % i)
+        try:
+            s = run_build(bz, build, arm, d, perf_lock, disk_cache=disk_cache, classes=run.classes,
+                          keep_outputs=keep_manifest)
+            rec = {"cell": "%s-%s-%s" % (build, arm, tag), "repeat": i, "load_before": load,
+                   "stats": run.lean(s), "du_output_base_kb": du_kb(ob)}
+            if keep_manifest and s["exit"] == 0:
+                with open(os.path.join(d, "manifest.json"), "w") as f:
+                    json.dump(manifest(ob), f)
+                rec["bundles"] = keep_bundles(ob, run.cell_dir(build + "-" + arm, tag, "r%d" % i,
+                                                               "bundles"))
+            run.record(rec)
+        finally:
+            shutil.rmtree(ob, ignore_errors=True)
+        buildstats.gzip_file(os.path.join(d, "exec.json"))
+
+
+def run_o1(run, perf_lock):
+    """O1 quick: clone A and clone B (different path and length, TMPDIR, TZ, LANG) at the same commit
+    share a fresh disk cache. A builds B1 and B3 clean, then B does."""
+    sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=run.repo, capture_output=True,
+                         text=True).stdout.strip()
+    root = OB_PREFIX + "%s-o1-clones" % run.id
+    a = root + "/a"
+    b = "/private" + root + "/b/with/a/much/longer/path/than/clone/a"  # other path, other length
+    dc = OB_PREFIX + "%s-o1-disk" % run.id
+    for p in (root, dc):
+        shutil.rmtree(p, ignore_errors=True)
+    for p in (a, b):
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        subprocess.run(["git", "clone", "-q", "--no-hardlinks", run.repo, p], check=True)
+        subprocess.run(["git", "checkout", "-q", sha], cwd=p, check=True)
+    env_b = dict(os.environ)
+    tmp_b = OB_PREFIX + "%s-o1-tmpdir-b" % run.id
+    os.makedirs(tmp_b, exist_ok=True)
+    env_b.update({"TMPDIR": tmp_b, "TZ": "Pacific/Kiritimati", "LANG": "de_DE.UTF-8",
+                  "LC_ALL": "de_DE.UTF-8"})
+    try:
+        for clone, env, tag in ((a, None, "O1a"), (b, env_b, "O1b")):
+            for build in ("B1", "B3"):
+                run_clean(run, build, "D", perf_lock, repeats=1, env=env, repo=clone, disk_cache=dc,
+                          tag=tag)
+        run.record({"cell": "O1-disk-cache", "du_kb": du_kb(dc), "commit": sha})
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+        shutil.rmtree(dc, ignore_errors=True)
+        shutil.rmtree(tmp_b, ignore_errors=True)
+
+
+def calibrate():
+    """A fixed CPU micro-benchmark, recorded as this run's machine reference (no reference exists
+    before this baseline; plan 04 §6.1 drift needs one)."""
+    buf = b"\x5a" * (256 << 20)
+    t0 = time.perf_counter()
+    for _ in range(4):
+        hashlib.sha256(buf).digest()
+    return {"sha256_1GiB_s": round(time.perf_counter() - t0, 3)}
+
+
+# --- expected-set resolution (before measuring) --------------------------------------------------
+AQUERY = {
+    "B1": ["--config=sim", "deps(//app/mini_client:mini_client_ios)"],
+    "B2": ["--config=device", "deps(//app/mini_client:__mini_client_ios_app_framework)"],
+    "B3": ["--output_groups=+dart_analyze,+dart_format", "set(//...)"],
+    "B4": ["--config=lint", "set(//...)"],
+}
+
+
+def aquery_pairs(bz, build):
+    args = ["--lockfile_mode=error", "--disk_cache=", "--output=jsonproto", "--include_commandline=false",
+            "--include_artifacts=false"] + AQUERY[build][:-1] + [AQUERY[build][-1]]
+    r = bz.run_quiet("aquery", args, timeout=1800)
+    if r.returncode:
+        raise RuntimeError("aquery %s failed: %s" % (build, r.stderr[-1500:]))
+    d = json.loads(r.stdout or "{}")
+    t = {x["id"]: x["label"] for x in d.get("targets", [])}
+    return sorted({(a["mnemonic"], t.get(a.get("targetId"), "")) for a in d.get("actions", [])})
+
+
+def resolve(run_id, repo=REPO):
+    run = Run(run_id, repo)
+    bz = Bazel(OB_PREFIX + "%s-resolve" % run_id, repo)
+    cache = {}
+
+    def q(expr):
+        if expr not in cache:
+            r = bz.run_quiet("query", ["--lockfile_mode=error", expr], timeout=900)
+            if r.returncode:
+                raise RuntimeError("query failed: %s: %s" % (expr, r.stderr[-800:]))
+            cache[expr] = [ln for ln in r.stdout.splitlines() if ln.startswith("//")]
+        return cache[expr]
+
+    try:
+        pairs = {b: aquery_pairs(bz, b) for b in BUILDS}
+        out = {"bench_version": BENCH_VERSION, "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+               "groups": editsmod.GROUPS, "edits": {}, "terms": {}, "pair_counts": {}}
+        for b, ps in pairs.items():
+            out["pair_counts"][b] = len(ps)
+        for eid, e in editsmod.EDITS.items():
+            for b in e.builds:
+                terms = editsmod.expected_terms(e, b)
+                lo = editsmod.resolve_terms(terms["lo"], q, pairs[b])
+                hi = editsmod.resolve_terms(terms["hi"], q, pairs[b]) | lo
+                out["edits"].setdefault(eid, {})[b] = {"lo": sorted(lo), "hi": sorted(hi)}
+                out["terms"].setdefault(eid, {})[b] = terms
+        with open(os.path.join(run.dir, "expected.json"), "w") as f:
+            json.dump(out, f, indent=1, sort_keys=True)
+        with open(os.path.join(run.dir, "aquery_pairs.json"), "w") as f:
+            json.dump(pairs, f)
+        return out
+    finally:
+        bz.shutdown()
+        shutil.rmtree(bz.output_base, ignore_errors=True)
+
+
+# --- CLI -----------------------------------------------------------------------------------------
+def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, n_nr=NR_REPEATS,
+              clean_repeats=CLEAN_REPEATS):
+    run = Run(run_id)
+    if not os.path.exists(os.path.join(run.dir, "env.json")):
+        env = envmod.capture(REPO, profile="U", bazel=os.path.join(REPO, "tool", "bazelw"))
+        env["bench_version"] = BENCH_VERSION
+        env["calibration"] = calibrate()
+        with open(os.path.join(run.dir, "env.json"), "w") as f:
+            json.dump(env, f, indent=2)
+    own = []
+    with lockmod.PerfLock(own_output_bases=own) as lk:
+        lk.own_output_bases = own  # series add their output bases as they start
+        own_bases = own
+
+        def own_pids():
+            pids = []
+            for ob in list(own_bases):
+                p = lockmod.server_pid(ob)
+                if p:
+                    pids.append(p)
+            return pids
+        lk.own_server_pids = own_pids
+        for cell in cells:
+            kind, _, rest = cell.partition(":")
+            run.record({"cell": "begin " + cell})
+            try:
+                if kind == "series":
+                    b = rest
+                    ob = OB_PREFIX + "%s-%s-%s" % (run.id, b, "D")
+                    own_bases.extend([ob, os.path.realpath(ob)])
+                    ids = SERIES_EDITS[b] if not edits_filter else [e for e in SERIES_EDITS[b]
+                                                                    if e in edits_filter]
+                    run_series(run, b, "D", lk, ids, repeats, n_null, n_nr)
+                elif kind == "e16":
+                    ob = OB_PREFIX + "%s-%s-e16" % (run.id, rest)
+                    own_bases.extend([ob, os.path.realpath(ob)])
+                    run_e16(run, rest, lk, repeats=repeats or 5)
+                elif kind == "clean":
+                    b, _, arm = rest.partition(":")
+                    for i in range(clean_repeats):
+                        ob = OB_PREFIX + "%s-%s-%s-C-r%d" % (run.id, b, arm, i)
+                        own_bases.extend([ob, os.path.realpath(ob)])
+                    run_clean(run, b, arm, lk, clean_repeats, keep_manifest=b in ("B1", "B2"))
+                elif kind == "o1":
+                    for tag in ("O1a", "O1b"):
+                        for b in ("B1", "B3"):
+                            ob = OB_PREFIX + "%s-%s-D-%s-r0" % (run.id, b, tag)
+                            own_bases.extend([ob, os.path.realpath(ob)])
+                    run_o1(run, lk)
+                else:
+                    raise SystemExit("unknown cell group %r" % cell)
+                run.record({"cell": "end " + cell})
+            except SeriesFailure as e:
+                run.record({"cell": "FAILED " + cell, "error": str(e)})
+                print("SERIES FAILURE in %s: %s" % (cell, e), file=sys.stderr)
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="run_matrix.py")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("resolve")
+    r.add_argument("--run-id", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("--run-id", required=True)
+    r.add_argument("--cells", nargs="+", required=True)
+    r.add_argument("--repeats", type=int, default=None, help="override edit repeats (smoke)")
+    r.add_argument("--edits", nargs="*", default=None, help="only these edits (smoke)")
+    r.add_argument("--n-null", type=int, default=N_REPEATS)
+    r.add_argument("--n-nr", type=int, default=NR_REPEATS)
+    r.add_argument("--clean-repeats", type=int, default=CLEAN_REPEATS)
+    sub.add_parser("revert-all")
+    a = ap.parse_args(argv)
+    if a.cmd == "resolve":
+        out = resolve(a.run_id)
+        print(json.dumps({e: {b: (len(v["lo"]), len(v["hi"])) for b, v in bs.items()}
+                          for e, bs in out["edits"].items()}, indent=1))
+        return 0
+    if a.cmd == "run":
+        try:
+            return run_cells(a.run_id, a.cells, a.repeats, a.edits, a.n_null, a.n_nr, a.clean_repeats)
+        except lockmod.LockBusy as e:
+            print("REFUSED: %s" % e, file=sys.stderr)
+            return 2
+    if a.cmd == "revert-all":
+        n = 0
+        for d in os.listdir(OUT_ROOT) if os.path.isdir(OUT_ROOT) else []:
+            st = os.path.join(OUT_ROOT, d, editsmod.STATE_NAME)
+            if os.path.exists(st):
+                n += len(editsmod.Editor(REPO, st).revert_all())
+        print("reverted %d file(s)" % n)
+        return 0
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

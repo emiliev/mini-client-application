@@ -171,7 +171,7 @@ class Sampler:
     """
 
     def __init__(self, roots, out_dir, interval=0.25, sys_interval=1.0, classes=None,
-                 group="bazel"):
+                 group="bazel", keep_argv=False):
         self.roots = roots
         self.out_dir = out_dir
         self.interval = interval
@@ -186,6 +186,10 @@ class Sampler:
         self.cls = {}    # pid -> class
         self.incarnation = {}  # pid -> start_abstime of the incarnation the caches belong to
         self.max_fp = {}
+        # T-0082: with keep_argv, the peak footprint of every process incarnation, with its argv
+        # (first 300 chars), so a report can name the top processes of each class.
+        self.keep_argv = keep_argv
+        self.procs = {}  # (pid, start_abstime) -> [class, peak footprint, argv]
         self.cpu_by_thread = {}
         self.cpu_used = 0.0
         self.wall = 0.0
@@ -234,8 +238,14 @@ class Sampler:
                 self.pp[p] = ppid_of(p)
             self.incarnation[p] = start
             if p not in self.cls:
-                self.cls[p] = classify(argv_of(p), self.classes)
+                a = argv_of(p)
+                self.cls[p] = classify(a, self.classes)
+                if self.keep_argv:
+                    self.procs.setdefault((p, start), [self.cls[p], 0, a[:300]])
             self.max_fp[p] = max(self.max_fp.get(p, 0), lmax, fp)
+            if self.keep_argv:
+                rec = self.procs.setdefault((p, start), [self.cls[p], 0, ""])
+                rec[1] = max(rec[1], fp)
             rows.append((t, p, self.pp.get(p), self.cls[p], fp, rss, cpu))
             fp_sum += fp
             rss_sum += rss
@@ -297,6 +307,8 @@ class Sampler:
             "by_class": by_class,
             "sampler_cpu_fraction": (self.cpu_used / self.wall) if self.wall else None,
             "interval_s": self.interval,
+            "top_processes": [{"pid": k[0], "class": v[0], "peak_footprint": v[1], "argv": v[2]}
+                              for k, v in sorted(self.procs.items(), key=lambda kv: -kv[1][1])[:25]],
         }
 
     def write(self):
