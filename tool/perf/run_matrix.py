@@ -62,11 +62,33 @@ NOISE = ("B1", "E01", 10)
 N_REPEATS, NR_REPEATS, CLEAN_REPEATS = 5, 3, 3
 COOLDOWN_S = 60
 
-# Processes outside the Bazel tree that Apple's build tools start through launchd (XPC): their CPU is
-# part of the build, not contamination. Anything else above one core marks the run.
-BUILD_HELPERS = re.compile(r"ibtool|ibtoold|IBAgent|Interface Builder|actool|AssetCatalog|"
-                           r"xcrun|xcodebuild|swift|clang|/ld$|codesign|lipo|dsymutil|libtool|"
-                           r"simctl|CoreSimulator|xcbuild|amfid|syspolicyd|trustd")
+# Processes outside the Bazel tree that Apple's build tools start through launchd (XPC) on behalf of
+# our actions: their CPU is booked as helper CPU, not contamination. Matched on the executable's real
+# path (proc_pidpath): an exact basename under an allowed directory. Tools that our actions run
+# directly (swift-frontend, clang, ld, xcrun, codesign) are descendants of the Bazel tree and are never
+# foreign; the same tools outside the tree (an IDE's clangd or sourcekit-lsp, a foreign xcodebuild) are
+# contamination like anything else above one core.
+BUILD_HELPERS = (
+    (("/Applications/Xcode", "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/"),
+     ("ibtoold", "IBAgent-iOS", "Interface Builder Cocoa Touch Tool", "AssetCatalogSimulatorAgent",
+      "com.apple.CoreSimulator.CoreSimulatorService", "SimLaunchHost.arm64", "simdiskimaged")),
+    (("/usr/libexec/",), ("trustd", "syspolicyd", "amfid")),
+)
+
+
+def is_build_helper(exe, helpers=BUILD_HELPERS):
+    """True when `exe` (an absolute executable path) is one of the allowlisted helper binaries."""
+    if not exe:
+        return False
+    base = os.path.basename(exe)
+    return any(exe.startswith(prefixes) and base in names for prefixes, names in helpers)
+
+
+def exe_path(pid):
+    """The executable path of pid (proc_pidpath), or ''."""
+    buf = samplermod.ctypes.create_string_buffer(4096)
+    n = samplermod._libproc.proc_pidpath(pid, buf, 4096)
+    return buf.raw[:n].decode(errors="replace") if n > 0 else ""
 
 
 class SeriesFailure(Exception):
@@ -83,6 +105,26 @@ def rm_tree(path):
         raise ValueError("refusing to delete %s (not a T-0082 scratch path)" % path)
     subprocess.run(["/bin/chmod", "-R", "u+w", path], capture_output=True)
     subprocess.run(["/bin/rm", "-rf", path], capture_output=True)
+
+
+def fresh_dir(d):
+    """`d`, or `d-a2`, `d-a3`… when `d` already holds a measurement; created empty."""
+    cand, n = d, 1
+    while os.path.exists(os.path.join(cand, "stats.json")) or os.path.exists(os.path.join(cand, "bep.json")):
+        n += 1
+        cand = "%s-a%d" % (d, n)
+    os.makedirs(cand, exist_ok=True)
+    return cand
+
+
+def require_ok(stats, what):
+    """Issue 3: every measured build must exit 0 and (unless bare) leave an exec log."""
+    if stats.get("exit") != 0:
+        raise SeriesFailure("%s exited %s, see %s" % (what, stats.get("exit"),
+                                                     os.path.join(stats.get("dir", "?"), "bazel.log")))
+    if not stats.get("exec_log_present", True):
+        raise SeriesFailure("%s left no execution log in %s" % (what, stats.get("dir", "?")))
+    return True
 
 
 def check_null(stats, what="warm-up null build"):
@@ -160,22 +202,30 @@ class ForeignCpuWatch:
     """Marks a run when a process outside our tree uses more than `cores` cores over two consecutive
     intervals (KD-4: 'any process using more than one core')."""
 
-    def __init__(self, own_tree_fn, cores=1.0, interval=2.0, helpers=BUILD_HELPERS):
+    def __init__(self, own_tree_fn, cores=1.0, interval=2.0, helpers=BUILD_HELPERS, exe_fn=exe_path):
         self.own_tree_fn = own_tree_fn
         self.cores = cores
         self.interval = interval
         self.helpers = helpers
+        self.exe_fn = exe_fn
         self.last = {}
         self.last_t = None
         self.hot = {}
         self.events = []
         self.helper_cpu = {}
+        self.helper_max_cores = {}  # the highest per-interval rate of each helper, for re-validation
         self._names = {}
+        self._paths = {}
 
     def name(self, pid):
         if pid not in self._names:
             self._names[pid] = samplermod.argv_of(pid)[:160]
         return self._names[pid]
+
+    def path(self, pid):
+        if pid not in self._paths:
+            self._paths[pid] = self.exe_fn(pid)
+        return self._paths[pid]
 
     def poll(self, now=None, sample=None):
         """`sample`: optional {pid: cpu_s} (tests); default reads every process."""
@@ -198,10 +248,12 @@ class ForeignCpuWatch:
                 if p in own or p not in self.last:
                     continue
                 rate = (c - self.last[p]) / dt
-                nm = self.name(p)
-                if self.helpers and self.helpers.search(nm):
-                    self.helper_cpu[nm[:60]] = self.helper_cpu.get(nm[:60], 0) + (c - self.last[p])
+                if self.helpers and is_build_helper(self.path(p), self.helpers):
+                    hk = os.path.basename(self.path(p))
+                    self.helper_cpu[hk] = self.helper_cpu.get(hk, 0) + (c - self.last[p])
+                    self.helper_max_cores[hk] = max(self.helper_max_cores.get(hk, 0.0), round(rate, 2))
                     continue
+                nm = self.name(p)
                 if rate > self.cores:
                     self.hot[p] = self.hot.get(p, 0) + 1
                     if self.hot[p] == 2:
@@ -285,8 +337,9 @@ def build_argv(bz, build, arm, d, explain=False, disk_cache=None, extra=(), bare
 def run_build(bz, build, arm, d, perf_lock=None, explain=False, disk_cache=None, classes=None,
               keep_outputs=False, poll=1.0, bare=False):
     """One measured Bazel invocation. Returns the stats dict (also written to d/stats.json).
-    `bare`: no profile, BEP or exec log (the instrument-overhead control)."""
-    os.makedirs(d, exist_ok=True)
+    `bare`: no profile, BEP or exec log (the instrument-overhead control).
+    If `d` already holds a measurement (a re-run under the same run id), a fresh `d-aN` is used."""
+    d = fresh_dir(d)
     argv = build_argv(bz, build, arm, d, explain, disk_cache, bare=bare)
     power0 = power_state()
     if not power0["ok"]:
@@ -343,8 +396,16 @@ def run_build(bz, build, arm, d, perf_lock=None, explain=False, disk_cache=None,
              "cpu_s": round(cpu_client + max(cpu_srv, 0.0), 2), "cpu_client_s": round(cpu_client, 2),
              "cpu_server_s": round(cpu_srv, 2), "contaminated": bool(cont), "contamination": cont,
              "helper_cpu_s": {k: round(v, 1) for k, v in watch.helper_cpu.items()},
-             "sampler_t0": smp._t0}
+             "helper_max_cores": dict(watch.helper_max_cores),
+             "sampler_t0": smp._t0, "dir": d, "bare": bare,
+             "exec_log_present": bare or os.path.exists(os.path.join(d, "exec.json"))}
     stats.update(derive(d, peaks, smp, keep_outputs))
+    # Issue 1: everything the report needs is fixed in the record at measure time, so a re-run that
+    # reuses a cell name can never pair an old record with new raw files.
+    bw = ((stats.get("bep") or {}).get("timing_ms") or {}).get("wallTimeInMs")
+    launch = (stats.get("phases_ms") or {}).get("Launch Blaze", 0.0)
+    stats["launch_s"] = round(launch / 1000.0, 3)
+    stats["wall_precise_s"] = round((bw + launch) / 1000.0, 3) if bw is not None else None
     with open(os.path.join(d, "stats.json"), "w") as f:
         json.dump(stats, f, indent=1, sort_keys=True)
     return stats
@@ -360,7 +421,7 @@ def derive(d, peaks, smp, keep_outputs=False):
     ex = buildstats.parse_exec(os.path.join(d, "exec.json"), keep_outputs=keep_outputs)
     if keep_outputs:
         with open(os.path.join(d, "spawn_outputs.json"), "w") as f:
-            json.dump(ex.pop("outputs"), f)
+            json.dump(ex.pop("outputs", {}), f)  # an empty or missing log has no outputs
     cp = buildstats.critical_path(trace)
     by_class = {k: v["peak_footprint"] for k, v in peaks["by_class"].items()}
     # Σ footprint per class at the tree peak (peak attribution).
@@ -429,6 +490,8 @@ class Run:
         rec["recorded"] = time.time()
         if self.counts_only:
             rec["counts_only"] = "battery: counts and bytes only, timings not reported"
+        # Issue 1: explicit, so counts-only or smoke records can never be averaged with timed ones.
+        rec["timing_valid"] = not (self.counts_only or self.smoke)
         with open(self.results_path, "a") as f:
             f.write(json.dumps(rec, sort_keys=True) + "\n")
 
@@ -451,8 +514,11 @@ class Run:
                 "executed_spawns", "spawn_cache_hits", "spawns", "exec_by_mnemonic",
                 "actions_executed", "action_cache_hits", "inputs_total", "max_inputs",
                 "exec_wall_s_by_mnemonic", "spawn_runners", "top_processes", "helper_cpu_s",
-                "pairs_executed")
+                "pairs_executed", "wall_precise_s", "launch_s", "helper_max_cores",
+                "exec_log_present", "bare")
         out = {k: s.get(k) for k in keep}
+        if s.get("dir"):
+            out["dir"] = os.path.relpath(s["dir"], self.dir)
         b = s.get("bep", {})
         out["bep"] = {k: b.get(k) for k in ("by_mnemonic", "runners", "action_cache", "timing_ms",
                                             "heap", "tests", "exit_name", "workers", "worker_pools",
@@ -477,11 +543,9 @@ def measured_edit(run, bz, build, arm, eid, k, perf_lock, label, max_attempts=3)
         d = run.cell_dir(build + "-" + arm, "warm", eid, "v%d" % k)
         s = run_build(bz, build, arm, d, perf_lock, explain=True, classes=run.classes)
         k += 1
-        if s["exit"] != 0:
-            raise SeriesFailure("%s %s variant %d failed (exit %s), see %s" % (
-                build, eid, k - 1, s["exit"], os.path.join(d, "bazel.log")))
+        require_ok(s, "%s %s variant %d" % (build, eid, k - 1))
         if not s["contaminated"] or run.smoke or run.counts_only:  # timings never reported
-            return s, k, d
+            return s, k, s["dir"]
         run.record({"cell": label, "variant": k - 1, "discarded": "contaminated",
                     "contamination": s["contamination"]})
     raise SeriesFailure("%s %s: %d contaminated attempts in a row" % (build, eid, max_attempts))
@@ -497,20 +561,21 @@ def run_series(run, build, arm, perf_lock, edit_ids=None, repeats=None, n_null=N
     try:
         d = run.cell_dir(build + "-" + arm, "warm", "clean")
         s = run_build(bz, build, arm, d, perf_lock, classes=run.classes)
-        if s["exit"] != 0:
-            raise SeriesFailure("warm clean build failed: see %s" % os.path.join(d, "bazel.log"))
+        require_ok(s, "%s warm clean build" % build)
         run.record({"cell": "%s-%s-warmclean" % (build, arm), "stats": run.lean(s),
                     "du_output_base_kb": du_kb(ob)})
-        buildstats.gzip_file(os.path.join(d, "exec.json"))
+        buildstats.gzip_file(os.path.join(s["dir"], "exec.json"))
         for i in range(n_null):
             d = run.cell_dir(build + "-" + arm, "warm", "N", "r%d" % i)
             s = run_build(bz, build, arm, d, perf_lock, explain=True, classes=run.classes)
+            require_ok(s, "null build %d" % i)
             check_null(s, "null build %d" % i)
             run.record({"cell": "%s-%s-N" % (build, arm), "repeat": i, "stats": run.lean(s)})
         for i in range(n_nr):
             bz.shutdown()
             d = run.cell_dir(build + "-" + arm, "warm", "NR", "r%d" % i)
             s = run_build(bz, build, arm, d, perf_lock, explain=True, classes=run.classes)
+            require_ok(s, "null build after restart %d" % i)
             check_null(s, "null build after restart %d" % i)
             heap = bz.info(["used-heap-size-after-gc", "used-heap-size", "peak-heap-size",
                             "committed-heap-size", "max-heap-size"])
@@ -527,8 +592,7 @@ def run_series(run, build, arm, perf_lock, edit_ids=None, repeats=None, n_null=N
             run.editor.apply(editsmod.EDITS[eid], k)
             d = run.cell_dir(build + "-" + arm, "warm", eid, "warmup")
             s = run_build(bz, build, arm, d, perf_lock, explain=True, classes=run.classes)
-            if s["exit"] != 0:
-                raise SeriesFailure("%s warm-up failed, see %s" % (label, os.path.join(d, "bazel.log")))
+            require_ok(s, "%s warm-up" % label)
             k += 1
             for i in range(reps):
                 s, k, d = measured_edit(run, bz, build, arm, eid, k, perf_lock, label)
@@ -544,8 +608,10 @@ def run_series(run, build, arm, perf_lock, edit_ids=None, repeats=None, n_null=N
         run.editor.revert_all()
         d = run.cell_dir(build + "-" + arm, "warm", "restore")
         s = run_build(bz, build, arm, d, perf_lock, classes=run.classes)
+        require_ok(s, "%s restore build" % build)
         d = run.cell_dir(build + "-" + arm, "warm", "restore-null")
         s = run_build(bz, build, arm, d, perf_lock, explain=True, classes=run.classes)
+        require_ok(s, "%s null build after the restore" % build)
         check_null(s, "null build after the series was reverted")
         run.record({"cell": "%s-%s-restored" % (build, arm), "stats": run.lean(s)})
     finally:
@@ -565,17 +631,18 @@ def run_e16(run, build, perf_lock, repeats=5, arm="D"):
     try:
         d = run.cell_dir(build + "-E16", "clean")
         s = run_build(bz, build, arm, d, perf_lock, disk_cache=dc, classes=run.classes)
-        if s["exit"]:
-            raise SeriesFailure("E16 base build failed")
+        require_ok(s, "E16 base build")
         e = editsmod.EDITS["E01"]
         for i in range(repeats):
             k = 101 + i
             run.editor.apply(e, k)
             d = run.cell_dir(build + "-E16", "apply-v%d" % k)
-            run_build(bz, build, arm, d, perf_lock, disk_cache=dc, classes=run.classes)
+            require_ok(run_build(bz, build, arm, d, perf_lock, disk_cache=dc, classes=run.classes),
+                       "E16 apply build v%d" % k)
             run.editor.revert(e)
             d = run.cell_dir(build + "-E16", "revert-v%d" % k)
             s = run_build(bz, build, arm, d, perf_lock, explain=True, disk_cache=dc, classes=run.classes)
+            require_ok(s, "E16 revert build v%d" % k)
             run.record({"cell": "%s-%s-E16" % (build, arm), "repeat": i, "variant": k,
                         "stats": run.lean(s), "e16_pass": s["executed_spawns"] == 0 and s["exit"] == 0})
     finally:
@@ -636,6 +703,11 @@ def keep_bundles(output_base, dest):
             if fn.endswith(".ipa") or fn.endswith(".framework") or fn.endswith(".app") or fn == "App.framework":
                 src = os.path.join(app, fn)
                 dst = os.path.join(dest, cfg + "__" + fn)
+                # Issue 2: a re-run must not fail after its build because an earlier copy exists.
+                if os.path.isdir(dst) and not os.path.islink(dst):
+                    shutil.rmtree(dst)
+                elif os.path.lexists(dst):
+                    os.remove(dst)
                 if os.path.isdir(src):
                     shutil.copytree(src, dst, symlinks=True)
                 else:
@@ -666,14 +738,18 @@ def run_clean(run, build, arm, perf_lock, repeats=CLEAN_REPEATS, keep_manifest=F
         try:
             s = run_build(bz, build, arm, d, perf_lock, disk_cache=disk_cache, classes=run.classes,
                           keep_outputs=keep_manifest)
+            d = s["dir"]
             rec = {"cell": "%s-%s-%s" % (build, arm, tag), "repeat": i, "load_before": load,
                    "stats": run.lean(s), "du_output_base_kb": du_kb(ob)}
-            if keep_manifest and s["exit"] == 0:
+            ok = s["exit"] == 0 and s.get("exec_log_present", True)
+            if keep_manifest and ok:
                 with open(os.path.join(d, "manifest.json"), "w") as f:
                     json.dump(manifest(ob), f)
-                rec["bundles"] = keep_bundles(ob, run.cell_dir(build + "-" + arm, tag, "r%d" % i,
-                                                               "bundles"))
-            run.record(rec)
+                bdir = os.path.join(d, "bundles")
+                os.makedirs(bdir, exist_ok=True)
+                rec["bundles"] = [os.path.relpath(b, run.dir) for b in keep_bundles(ob, bdir)]
+            run.record(rec)  # recorded even when it failed (the report drops it), then the cell fails
+            require_ok(s, "%s clean build %s r%d" % (build, tag, i))
         finally:
             bz.shutdown()
             rm_tree(ob)
@@ -689,14 +765,15 @@ def run_nbare(run, build, perf_lock, repeats=5, arm="D"):
     try:
         d = run.cell_dir(build + "-Nbare", "clean")
         s = run_build(bz, build, arm, d, perf_lock, classes=run.classes, bare=True)
-        if s["exit"]:
-            raise SeriesFailure("Nbare base build failed")
+        require_ok(s, "Nbare base build")
         for i in range(repeats):
             for bare in (True, False):
                 tag = "Nbare" if bare else "Ninst"
                 d = run.cell_dir(build + "-Nbare", "%s-r%d" % (tag, i))
                 s = run_build(bz, build, arm, d, perf_lock, explain=not bare, classes=run.classes,
                               bare=bare)
+                require_ok(s, "%s %d" % (tag, i))
+                check_null(s, "%s %d" % (tag, i))
                 run.record({"cell": "%s-%s-%s" % (build, arm, tag), "repeat": i, "stats": run.lean(s)})
     finally:
         bz.shutdown()
@@ -802,6 +879,36 @@ def resolve(run_id, repo=REPO):
 
 
 # --- CLI -----------------------------------------------------------------------------------------
+def git_modified(repo, paths):
+    """Repo-relative paths among `paths` that `git status` reports as changed."""
+    r = subprocess.run(["git", "status", "--porcelain", "--"] + list(paths), cwd=repo,
+                       capture_output=True, text=True)
+    return sorted({ln[3:].strip() for ln in r.stdout.splitlines() if ln.strip()})
+
+
+def leftover_edits(run, out_root=None, modified_fn=None):
+    """Issue 6: reasons to refuse before the first apply, else [].
+
+    - another run's edit state file exists: a crashed run's edits may still be in the tree;
+    - an edit-corpus file is modified in the checkout and this run's own state does not hold its
+      pre-image (it would become the new pre-image, and the revert would keep the old edit)."""
+    out_root = out_root or OUT_ROOT
+    problems = []
+    own = os.path.realpath(os.path.join(run.dir, editsmod.STATE_NAME))
+    if os.path.isdir(out_root):
+        for d in sorted(os.listdir(out_root)):
+            st = os.path.join(out_root, d, editsmod.STATE_NAME)
+            if os.path.exists(st) and os.path.realpath(st) != own:
+                problems.append("another run's edit state exists: %s (revert it: run_matrix.py "
+                                "revert-all)" % st)
+    modified = (modified_fn or (lambda paths: git_modified(run.repo, paths)))(editsmod.all_paths())
+    for rel in modified:
+        if rel not in run.editor.pre:
+            problems.append("edit-corpus file modified in the checkout without a recorded "
+                            "pre-image: %s" % rel)
+    return problems
+
+
 class SmokeLock:
     """Smoke runs (untimed, never reported): no exclusive lock and no refusal, but intruders are
     still recorded so the contamination path is exercised."""
@@ -839,6 +946,10 @@ def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, 
         env["smoke"] = smoke
         with open(os.path.join(run.dir, "env.json"), "w") as f:
             json.dump(env, f, indent=2)
+    problems = leftover_edits(run)
+    if problems:
+        print("REFUSED: %s" % "; ".join(problems), file=sys.stderr)
+        return 2
     if not smoke and not counts_only and not power_state()["ok"]:
         print("REFUSED: timed runs need AC power with Low Power Mode off: %s" % power_state(),
               file=sys.stderr)
@@ -846,6 +957,7 @@ def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, 
     if not smoke:
         cooldown(min_s=0, max_extra_s=900)  # the lock refuses at load >= 2 (counts-only too)
     own = []
+    failed = []
     with (SmokeLock(own) if smoke else lockmod.PerfLock(own_output_bases=own)) as lk:
         lk.own_output_bases = own  # series add their output bases as they start
         own_bases = own
@@ -901,8 +1013,12 @@ def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, 
                     raise SystemExit("unknown cell group %r" % cell)
                 run.record({"cell": "end " + cell})
             except SeriesFailure as e:
+                failed.append(cell)
                 run.record({"cell": "FAILED " + cell, "error": str(e)})
                 print("SERIES FAILURE in %s: %s" % (cell, e), file=sys.stderr)
+    if failed:  # issue 5: a failed cell is a failed run
+        print("FAILED cell groups: %s" % ", ".join(failed), file=sys.stderr)
+        return 1
     return 0
 
 

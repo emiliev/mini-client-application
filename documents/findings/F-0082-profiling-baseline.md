@@ -107,7 +107,7 @@ Run `20261128T1642-S0-N-d510bc9` (summary: [`documents/perf/runs/20261128T1642-S
 |---|---|---|---|
 | K1.1 clean B1 | 73.6 s (n = 1, fresh server) | ≤ 8 min | C ×3 **PENDING (AC)** |
 | K1.2 clean B2 | 68.4 s (n = 1) | ≤ 10 min | C ×3 **PENDING (AC)** |
-| K1.3 clean B3 / B4 | 158 s / 94.4 s (n = 1) | ≤ 12 / ≤ 8 min | C ×3 and arm T **PENDING (AC)** |
+| K1.3 clean B3 / B4 | 157 s / 94.4 s (n = 1) | ≤ 12 / ≤ 8 min | C ×3 and arm T **PENDING (AC)** |
 | K1.4 clean CPU | B1 819 s, B2 514 s, B3 1,256 s, B4 945 s | baseline | server tree growth plus client |
 | K2.1 null, warm | B1 3.35 s, B2 3.27 s, B3 3.75 s, B4 4.00 s; **0 spawns** | ≤ 1.0 s; 0 | **miss** (H3); instrument share **PENDING (AC)** (bare vs instrumented) |
 | K2.2 null after restart | B1 7.75 s, B2 6.96 s, B3 12.5 s, B4 13.5 s; 0 spawns | ≤ 30 s | met |
@@ -237,6 +237,26 @@ Bazel re-runs any action whose declared inputs changed, so a missing action mean
   - `*.runfiles_manifest` is excluded, because it maps to absolute output-base paths by design.
   - Only the output-base axis was toggled. The `TZ`/`LANG`, `--jobs`, strategy and time axes are not done.
 - **E16:** in 10 of 10 repeats (B1 ×5, B3 ×5), revert then rebuild executed 0 spawns: all disk-cache hits, and 247/247 tests passed from cache.
+
+### Re-validation after the review fix round (2026-11-28)
+`/code-review` on `40216074` found 8 harness issues; they are fixed in the fix-round commit. The reported results were re-checked under the stricter rules:
+- **Failed builds (issue 3):** none of the 164 measured records in `results.jsonl` has `exit != 0`. The report now drops such records and the runner fails the cell; nothing changed.
+- **Re-run directories (issue 1):** the battery re-run of the B3 series had overwritten `B3-D/warm/clean` and `warm/N/r0`, so the old report took two launch intervals from the wrong build. The report now verifies each directory against its record (BEP wall time) and otherwise uses the BEP wall alone (`launch_unverified`). Effects:
+  - **B3 warm clean: 158.1 s → 157.3 s;**
+  - B3 N maximum: 4.18 → 4.17 s;
+  - every other number is unchanged.
+
+  New records store `wall_precise_s`, `launch_s`, their own `dir` and `timing_valid`, and every invocation gets a fresh directory.
+- **O4 (issue 7):** with `identical` now also requiring equal file sets, B1 and B2 are still identical: `only_in_1`, `only_in_2` and per-bundle `only_in_one` are empty, and the bundle sets match.
+- **Contamination exemptions (issue 8):** in the 137 valid timed builds only four kinds of process were booked as helpers. In total:
+  - `com.apple.CoreSimulator.CoreSimulatorService` 19.6 s;
+  - `ibtoold` 0.8 s;
+  - `trustd` 0.2 s;
+  - one iPhoneSimulator-platform helper, 0.0 s.
+
+  No IDE tool (`clangd`, `sourcekit-lsp`) and no foreign `xcodebuild` appears. 17.6 of CoreSimulatorService's 19.6 s fall in the four fresh-server builds (B1 1.4, B2 1.4, B4 6.0, B3 8.8 s; ≤ 0.06 cores averaged over each build), and the other 133 builds share 2.0 s. That pattern fits Xcode toolchain and simulator-SDK probing by a new server, so it is judged a genuine build helper. CoreSimulatorService stays on the new, anchored allowlist (exact executable names under the Xcode and CoreSimulator directories, matched on the real executable path). No repeat was re-marked.
+
+  The old records do not hold per-interval helper rates, so for the B3 and B4 warm clean builds it cannot be proven that the helper stayed under one core. New records store `helper_max_cores`. The pending C ×3 cells replace these single clean numbers anyway.
 
 ## Top 10 hotspots (ranked for the 16 GB goal and the dev loop)
 1. **H1: codegen inputs include every transitive source, even under summaries** (U-0001).

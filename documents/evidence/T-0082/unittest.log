@@ -49,20 +49,47 @@ test_T_0082_AC1_two_edits_on_one_file_share_the_original_pre_image (test_t0082_a
 test_T_0082_AC1_variants_are_distinct_and_never_accumulate (test_t0082_ac1_runner.EditTest) ... ok
 test_T_0082_AC1_build_helpers_are_not_contamination (test_t0082_ac1_runner.ForeignCpuTest) ... ok
 test_T_0082_AC1_foreign_process_above_one_core_marks_contamination (test_t0082_ac1_runner.ForeignCpuTest) ... ok
+test_T_0082_AC1_ide_tools_and_a_foreign_xcodebuild_are_contamination (test_t0082_ac1_runner.ForeignCpuTest)
+Issue 8: the exemption is an exact executable allowlist, not a substring of argv. ... ok
 test_T_0082_AC1_minimality_precision_and_recall (test_t0082_ac1_runner.MetricsTest) ... ok
 test_T_0082_AC1_noise_cv_and_gate_threshold (test_t0082_ac1_runner.MetricsTest) ... ok
 test_T_0082_AC1_null_build_with_actions_fails_the_series (test_t0082_ac1_runner.MetricsTest) ... ok
 test_T_0082_AC1_battery_power_marks_the_build_contaminated (test_t0082_ac1_runner.RunBuildTest) ... ok
 test_T_0082_AC1_mid_run_intruder_marks_the_build_contaminated (test_t0082_ac1_runner.RunBuildTest) ... ok
 test_T_0082_AC1_contaminated_repeat_is_discarded_and_redone_with_a_new_variant (test_t0082_ac1_runner.SeriesTest) ... ok
+test_T_0082_AC1_crashed_null_build_fails_the_series (test_t0082_ac1_runner.SeriesTest)
+Issue 3: calls are clean (1), N r0 (2): a non-zero exit with 0 spawns must not pass. ... ok
 test_T_0082_AC1_each_repeat_applies_a_distinct_variant (test_t0082_ac1_runner.SeriesTest) ... ok
 test_T_0082_AC1_warm_up_null_build_with_actions_aborts_and_reverts (test_t0082_ac1_runner.SeriesTest) ... ok
+test_T_0082_AC1_keep_bundles_replaces_an_earlier_copy (test_t0082_fix_round.BundleTest)
+Issue 2: copying into an existing directory no longer raises FileExistsError. ... ok
+test_T_0082_AC1_classify_picks_variants_in_numeric_order (test_t0082_fix_round.ClassifyOrderTest)
+Nit: v2 comes before v10. ... ok
+test_T_0082_AC1_run_exits_non_zero_when_a_cell_fails (test_t0082_fix_round.ExitCodeTest)
+Issue 5. ... SERIES FAILURE in series:B1: boom
+FAILED cell groups: series:B1
+ok
+test_T_0082_AC1_a_failed_build_is_never_valid (test_t0082_fix_round.FailedBuildTest)
+Issue 3: a crashed null build has 0 spawns but must fail, and the report drops it. ... ok
+test_T_0082_AC1_empty_exec_log_in_a_keep_outputs_cell (test_t0082_fix_round.FailedBuildTest)
+Issue 4: no KeyError on an empty exec log; the missing log is recorded. ... ok
+test_T_0082_AC1_leftover_edits_refuse_a_new_run (test_t0082_fix_round.LeftoverEditsTest)
+Issue 6: another run's state file, or a modified corpus file without a pre-image. ... ok
+test_T_0082_AC4_o1_scrub_replaces_the_longer_root_first (test_t0082_fix_round.O4StrictTest)
+Nit: `/private/tmp/x` must not become `/private<a>`. ... ok
+test_T_0082_AC4_o4_is_not_identical_when_file_sets_differ (test_t0082_fix_round.O4StrictTest)
+Issue 7. ... ok
+test_T_0082_AC1_counts_only_records_are_never_averaged_with_timed_ones (test_t0082_fix_round.RerunTest) ... ok
+test_T_0082_AC1_demanded_set_comes_from_the_record (test_t0082_fix_round.RerunTest) ... ok
+test_T_0082_AC1_old_record_is_not_read_through_an_overwritten_directory (test_t0082_fix_round.RerunTest) ... ok
+test_T_0082_AC1_record_stores_its_directory_and_timing_validity (test_t0082_fix_round.RerunTest) ... ok
+test_T_0082_AC1_rerun_gets_a_fresh_directory (test_t0082_fix_round.RerunTest) ... ok
 test_T_0082_AC4_o1_names_argv_and_source_leaks (test_t0082_oracles.O1Test) ... ok
 test_T_0082_AC4_o1_traces_a_miss_to_a_non_deterministic_producer (test_t0082_oracles.O1Test) ... ok
 test_T_0082_AC4_o4_lists_differing_files_and_ignores_signatures (test_t0082_oracles.O4Test) ... ok
 test_T_0082_AC1_bep_and_trace_parsing (test_t0082_oracles.ParseTest) ... ok
 
 ----------------------------------------------------------------------
-Ran 63 tests in 46.108s
+Ran 78 tests in 46.208s
 
 OK (skipped=1)

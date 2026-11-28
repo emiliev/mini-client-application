@@ -155,11 +155,32 @@ class ForeignCpuTest(unittest.TestCase):
         self.assertEqual([e["pid"] for e in ev], [50])  # our own tree (pid 10) is never foreign
 
     def test_T_0082_AC1_build_helpers_are_not_contamination(self):
-        w = rm.ForeignCpuWatch(lambda: set(), interval=1.0)
-        w._names = {70: "/Applications/Xcode.app/.../ibtoold --foo"}
+        paths = {70: "/Applications/Xcode.app/Contents/Developer/usr/bin/ibtoold"}
+        w = rm.ForeignCpuWatch(lambda: set(), interval=1.0, exe_fn=paths.get)
         for t, c in ((0.0, 0.0), (1.0, 3.0), (2.0, 6.0), (3.0, 9.0)):
             self.assertEqual(w.poll(t, {70: c}), [])
         self.assertGreater(sum(w.helper_cpu.values()), 8.0)
+        self.assertEqual(w.helper_max_cores["ibtoold"], 3.0)
+
+    def test_T_0082_AC1_ide_tools_and_a_foreign_xcodebuild_are_contamination(self):
+        """Issue 8: the exemption is an exact executable allowlist, not a substring of argv."""
+        x = "/Applications/Xcode.app/Contents/Developer"
+        paths = {81: x + "/Toolchains/XcodeDefault.xctoolchain/usr/bin/clangd",
+                 82: x + "/Toolchains/XcodeDefault.xctoolchain/usr/bin/sourcekit-lsp",
+                 83: x + "/usr/bin/xcodebuild",
+                 84: "/tmp/evil/ibtoold",  # an allowlisted name outside the allowed directories
+                 85: "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/"
+                     "XPCServices/com.apple.CoreSimulator.CoreSimulatorService.xpc/Contents/MacOS/"
+                     "com.apple.CoreSimulator.CoreSimulatorService"}
+        w = rm.ForeignCpuWatch(lambda: set(), interval=1.0, exe_fn=paths.get)
+        w._names = {p: paths[p] for p in paths}
+        events = []
+        for t in (0.0, 1.0, 2.0):
+            events += w.poll(t, {p: 2.0 * t for p in paths})
+        self.assertEqual(sorted(e["pid"] for e in events), [81, 82, 83, 84])
+        self.assertIn("com.apple.CoreSimulator.CoreSimulatorService", w.helper_cpu)
+        self.assertFalse(rm.is_build_helper(""))
+        self.assertFalse(rm.is_build_helper("/usr/bin/swift"))
 
 
 class FakeLock:
@@ -239,6 +260,7 @@ class SeriesTest(unittest.TestCase):
         self.calls = []
         self.null_actions = 0
         self.contaminate = set()
+        self.fail = set()
 
         class B:
             def __init__(s, ob, repo, batch=False, startup=(), env=None):
@@ -261,9 +283,11 @@ class SeriesTest(unittest.TestCase):
             n = len(self.calls)
             is_null = "N" in part or "NR" in part or "restore-null" in part
             cont = n in self.contaminate
-            return {"exit": 0, "executed_spawns": self.null_actions if is_null else 1,
+            failed = n in self.fail
+            return {"exit": 1 if failed else 0, "executed_spawns": self.null_actions if is_null else 1,
                     "pairs_executed": [] if is_null else [["DartKernel", "//x:x"]],
-                    "contaminated": cont, "contamination": [{"x": 1}] if cont else []}
+                    "contaminated": cont, "contamination": [{"x": 1}] if cont else [], "dir": d,
+                    "exec_log_present": True}
 
         rm.run_build = fake_build
         rm.Bazel = B
@@ -299,6 +323,15 @@ class SeriesTest(unittest.TestCase):
         with self.assertRaises(rm.SeriesFailure):
             self.series()
         self.assertFalse(self.edit_calls("E01"))  # no edit was measured
+        self.assertEqual(edits.tree_hash(self.repo, edits.all_paths()), self.before)
+
+    def test_T_0082_AC1_crashed_null_build_fails_the_series(self):
+        """Issue 3: calls are clean (1), N r0 (2): a non-zero exit with 0 spawns must not pass."""
+        self.fail = {2}
+        with self.assertRaises(rm.SeriesFailure) as cm:
+            self.series()
+        self.assertIn("exited 1", str(cm.exception))
+        self.assertFalse(self.edit_calls("E01"))
         self.assertEqual(edits.tree_hash(self.repo, edits.all_paths()), self.before)
 
     def test_T_0082_AC1_contaminated_repeat_is_discarded_and_redone_with_a_new_variant(self):

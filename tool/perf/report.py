@@ -12,6 +12,7 @@ import collections
 import hashlib
 import json
 import os
+import re
 import statistics
 import sys
 
@@ -79,8 +80,15 @@ def fmt_gib(v):
 INCLUDE_CONTAMINATED = False  # --include-contaminated: smoke review only, never for a report
 
 
+def is_counts(r, state):
+    """Counts-only records: explicitly timing-invalid (`timing_valid: false`, written by the runner
+    since the fix round), the older battery records (`counts_only`), and the E16 control, whose result
+    is a spawn count. Their timings are never aggregated or reported."""
+    return r.get("timing_valid") is False or bool(r.get("counts_only")) or state == "E16"
+
+
 def cells_of(recs):
-    """(build, arm, state) -> list of stats of kept repeats; plus discarded counts."""
+    """(build, arm, state, counts) -> kept records; plus discarded and failed counts."""
     cells = collections.OrderedDict()
     discarded = collections.Counter()
     extra = collections.defaultdict(list)
@@ -95,9 +103,10 @@ def cells_of(recs):
             extra[(b, arm, state)].append(r)
             continue
         st = r["stats"]
-        # Counts-only cells: battery runs (flagged by the runner) and the E16 control, whose result
-        # is a spawn count. Their timings are never aggregated or reported.
-        counts = bool(r.get("counts_only")) or state == "E16"
+        counts = is_counts(r, state)
+        if st.get("exit") != 0 or st.get("exec_log_present") is False:
+            discarded[(b, arm, state + " (failed build)")] += 1  # issue 3: never a valid record
+            continue
         if st.get("contaminated") and not INCLUDE_CONTAMINATED and not counts:
             discarded[(b, arm, state)] += 1
             continue
@@ -106,7 +115,11 @@ def cells_of(recs):
 
 
 def cell_dir(run_dir, r):
-    """The raw-data directory of one record (the runner's layout)."""
+    """The raw-data directory of one record: the `dir` the runner stored in it, or, for records
+    written before the fix round, the runner's layout (which a later re-run may have overwritten:
+    callers verify the directory against the record)."""
+    if (r.get("stats") or {}).get("dir"):
+        return os.path.join(run_dir, r["stats"]["dir"])
     b, arm, state = split_cell(r["cell"])
     if state == "warmclean":
         return os.path.join(run_dir, b + "-" + arm, "warm", "clean")
@@ -126,21 +139,40 @@ def cell_dir(run_dir, r):
 def add_precise_wall(run_dir, recs):
     """wall_precise_s = BEP wallTimeInMs + the trace's `Launch Blaze` interval (client launch and, on a
     cold server, its start-up). Exact to the millisecond, unlike the runner's client wall before
-    217f626c, which was quantised to its 1 s poll."""
+    217f626c, which was quantised to its 1 s poll.
+
+    Records written since the fix round carry both values from measure time and are left alone. For
+    older records the trace is read only if the directory still belongs to the record: its stats.json
+    must have the record's BEP wall time. Otherwise the launch interval is left out (0) and the record
+    is flagged `launch_unverified`.
+    """
     for r in recs:
         st = r.get("stats")
-        if not st or not st.get("bep"):
+        if not st or not st.get("bep") or st.get("wall_precise_s") is not None:
             continue
         bw = ((st["bep"] or {}).get("timing_ms") or {}).get("wallTimeInMs")
         if bw is None:
             continue
         launch = 0.0
-        tp = os.path.join(cell_dir(run_dir, r), "trace.json.gz")
-        tr = buildstats.load_trace(tp) if os.path.exists(tp) else None
-        if tr:
-            launch = buildstats.phases(tr)[0].get("Launch Blaze", 0.0)
+        d = cell_dir(run_dir, r)
+        if dir_belongs_to(d, bw):
+            tr = buildstats.load_trace(os.path.join(d, "trace.json.gz"))
+            if tr:
+                launch = buildstats.phases(tr)[0].get("Launch Blaze", 0.0)
+        else:
+            st["launch_unverified"] = True
         st["wall_precise_s"] = round((bw + launch) / 1000.0, 3)
         st["launch_s"] = round(launch / 1000.0, 3)
+
+
+def dir_belongs_to(d, bep_wall_ms):
+    """True if the raw directory's stats.json was written by the build whose BEP wall is given."""
+    p = os.path.join(d, "stats.json")
+    if not os.path.exists(p):
+        return False
+    with open(p) as f:
+        st = json.load(f)
+    return ((st.get("bep") or {}).get("timing_ms") or {}).get("wallTimeInMs") == bep_wall_ms
 
 
 def agg(rs, key):
@@ -151,12 +183,23 @@ def cache_hits(st):
     return (st.get("action_cache_hits") or 0) + (st.get("spawn_cache_hits") or 0)
 
 
-def demanded(run_dir, build):
-    p = os.path.join(run_dir, build + "-D", "warm", "clean", "stats.json")
-    if not os.path.exists(p):
-        return None
-    with open(p) as f:
-        return {tuple(x) for x in json.load(f).get("pairs_executed", [])}
+def warmclean_record(recs, build, counts):
+    """The series' clean build for `build`: the latest valid one of the same kind (timed or counts),
+    else of the other kind (same tree)."""
+    best = {True: None, False: None}
+    for r in recs:
+        b, _arm, state = split_cell(r.get("cell", ""))
+        st = r.get("stats") or {}
+        if b == build and state == "warmclean" and st.get("exit") == 0 and st.get("pairs_executed"):
+            best[is_counts(r, state)] = r
+    return best[counts] or best[not counts]
+
+
+def demanded(recs, build, counts=False):
+    """Spawns the build kind demands: those its series' clean build executed, from the record itself
+    (issue 1: never from a directory a re-run may have overwritten)."""
+    r = warmclean_record(recs, build, counts)
+    return {tuple(x) for x in r["stats"]["pairs_executed"]} if r else None
 
 
 def minimality_demanded(pairs_executed, exp, dem):
@@ -165,20 +208,34 @@ def minimality_demanded(pairs_executed, exp, dem):
     return rm.minimality(pairs_executed, {"lo": lo, "hi": hi})
 
 
-def classify_over(run_dir, build, eid, over, edited_path):
-    """For each over-rebuilt (mnemonic, label): which inputs changed against the series' clean build."""
-    cell = os.path.join(run_dir, build + "-D", "warm", eid)
-    vs = sorted(d for d in os.listdir(cell) if d.startswith("v")) if os.path.isdir(cell) else []
-    if not vs or not over:
+def classify_over(run_dir, build, eid, over, edited_path, edit_rec=None, clean_rec=None):
+    """For each over-rebuilt (mnemonic, label): which inputs changed against the series' clean build.
+    Uses the directories of the given records (verified against them), else the first variant
+    directory in numeric order."""
+    if not over:
         return {}
+    if edit_rec is not None:
+        log_dir = cell_dir(run_dir, edit_rec)
+        bw = (((edit_rec.get("stats") or {}).get("bep") or {}).get("timing_ms") or {}).get("wallTimeInMs")
+        if not dir_belongs_to(log_dir, bw):
+            return {"unverified": {"why": "raw directory overwritten by a later run", "changed": []}}
+    else:
+        cell = os.path.join(run_dir, build + "-D", "warm", eid)
+        vs = sorted((d for d in os.listdir(cell) if re.match(r"^v\d+$", d)),
+                    key=lambda d: int(d[1:])) if os.path.isdir(cell) else []
+        if not vs:
+            return {}
+        log_dir = os.path.join(cell, vs[0])
     want = {tuple(p) for p in over}
     cur = {}
-    log = os.path.join(cell, vs[0], "exec.json")
+    log = os.path.join(log_dir, "exec.json")
     for sp in buildstats.iter_spawns(log):
         k = (sp.get("mnemonic"), sp.get("targetLabel"))
         if k in want and not sp.get("cacheHit"):
             cur[k] = oracles._detail(sp)["inputs"]
-    clean = os.path.join(run_dir, build + "-D", "warm", "clean", "exec.json.gz")
+    clean_dir = cell_dir(run_dir, clean_rec) if clean_rec is not None else \
+        os.path.join(run_dir, build + "-D", "warm", "clean")
+    clean = os.path.join(clean_dir, "exec.json.gz")
     if not os.path.exists(clean):
         clean = clean[:-3]
     base = {}
@@ -246,10 +303,10 @@ def build_report(run_dir, do_o1=False, do_o4=False, do_classify=False):
             c["heap_after_gc_mb"] = med([_mb(h.get("used-heap-size-after-gc")) for h in heaps])
             c["peak_heap_mb"] = med([_mb(h.get("peak-heap-size")) for h in heaps])
         if state.startswith("E") and exp and state in exp.get("edits", {}) and b in exp["edits"][state]:
-            if b not in dem_cache:
-                dem_cache[b] = demanded(run_dir, b)
+            if (b, counts) not in dem_cache:
+                dem_cache[(b, counts)] = demanded(recs, b, counts)
             ms = [minimality_demanded(r["stats"].get("pairs_executed") or [], exp["edits"][state][b],
-                                      dem_cache[b]) for r in rs if "pairs_executed" in r["stats"]]
+                                      dem_cache[(b, counts)]) for r in rs if "pairs_executed" in r["stats"]]
             if not ms:
                 ms = [r["minimality"] for r in rs if r.get("minimality")]
             if ms:
@@ -266,7 +323,8 @@ def build_report(run_dir, do_o1=False, do_o4=False, do_classify=False):
                 if do_classify:
                     import edits as editsmod
                     c["minimality"]["over_classified"] = classify_over(
-                        run_dir, b, state, ms[0]["over"], editsmod.EDITS[state].path)
+                        run_dir, b, state, ms[0]["over"], editsmod.EDITS[state].path,
+                        edit_rec=rs[0], clean_rec=warmclean_record(recs, b, counts))
         if state == "E16":
             c["e16_pass"] = all(r.get("e16_pass") for r in rs)
         c["targets_s"] = TARGETS.get((b, state))

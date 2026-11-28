@@ -71,7 +71,9 @@ def scrub(s, roots):
     """Replace the clones' roots and home in a string with placeholders (no personal paths)."""
     if not isinstance(s, str):
         return s
-    for name, r in roots:
+    # Longest root first, so a root that contains another (`/private/tmp/x` and `/tmp/x`) is
+    # replaced whole.
+    for name, r in sorted(roots, key=lambda nr: -len(nr[1] or "")):
         if r:
             s = s.replace(r, name)
     home = os.path.expanduser("~")
@@ -192,6 +194,9 @@ def o4(m1, m2, bundles1=(), bundles2=()):
     res = {"compared": len(common), "differing": len(differ), "differing_files": differ[:200],
            "only_in_1": sorted(set(m1) - set(m2))[:50], "only_in_2": sorted(set(m2) - set(m1))[:50]}
     bres = {}
+    names1 = sorted(os.path.basename(x) for x in bundles1)
+    names2 = sorted(os.path.basename(x) for x in bundles2)
+    res["bundle_sets_match"] = names1 == names2
     for b1 in bundles1:
         name = os.path.basename(b1)
         b2 = [x for x in bundles2 if os.path.basename(x) == name]
@@ -208,8 +213,11 @@ def o4(m1, m2, bundles1=(), bundles2=()):
         if not br["differing_after_strip"] and not br["only_in_one"]:
             explained |= {p for p in differ if name.split("__", 1)[-1] in p}
     res["differing_unexplained"] = [p for p in differ if p not in explained][:200]
-    res["identical"] = not res["differing_unexplained"] and not any(
-        br["differing_after_strip"] for br in bres.values())
+    # Issue 7: identical means the same file sets too, not only equal bytes where both have a file.
+    res["identical"] = (not res["differing_unexplained"] and not res["only_in_1"]
+                        and not res["only_in_2"] and res["bundle_sets_match"]
+                        and not any(br["differing_after_strip"] or br["only_in_one"]
+                                    for br in bres.values()))
     return res
 
 
