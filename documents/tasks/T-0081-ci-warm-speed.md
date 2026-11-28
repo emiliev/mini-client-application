@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress |
+| Status | Paused (PO 2026-11-28: Bazel profiling first, T-0082) |
 | Owner | crew: Engineer (Sonnet, worktree). The TL pushes the branch and relays CI logs and artifacts, because crew never push. |
 | Verification | ADR-0015: `/code-review`, TL merge gates, **plus green CI runs on GitHub that show the time saved** |
 | Branch | `fleet/T-0081-ci-warm-speed` |
@@ -41,3 +41,4 @@ Every merge to `main` starts a macOS run. Private-repo macOS minutes bill at 10Ã
 
 ## Log
 - 2026-11-28: Created and dispatched (TL). Recent warm `main` runs took 9, 12, 21, 22 and 23 min. Runs on `main` cancel older runs of the same ref.
+- 2026-11-28: Paused by the TL. The PO paused feature work to profile Bazel (T-0082), which needs a quiet machine and the agent slot. Resume after T-0082.

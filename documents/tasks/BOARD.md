@@ -5,7 +5,8 @@ _Owned by Tech Lead. Last updated 2026-11-24._ Status values and lifecycle: [fle
 ## Active and recent
 | ID | Title | Status | Owner | Depends on | Branch |
 |---|---|---|---|---|---|
-| [T-0081](T-0081-ci-warm-speed.md) | CI: profile a warm run and cut its fixed overhead (P-123) | **In Progress** | Engineer (Sonnet) / ADR-0015 | T-0068 | `fleet/T-0081-ci-warm-speed` |
+| [T-0082](T-0082-bazel-profiling-baseline.md) | Bazel profiling, campaign 1: baseline of the current tree | **In Progress** | Engineer (Opus) / ADR-0015 | T-0016 | `fleet/T-0082-bazel-profiling-baseline` |
+| [T-0081](T-0081-ci-warm-speed.md) | CI: profile a warm run and cut its fixed overhead (P-123) | **Paused** (PO: profiling first) | Engineer (Sonnet) / ADR-0015 | T-0068 | `fleet/T-0081-ci-warm-speed` |
 | [T-0080](T-0080-mcgen-analyze-on-gen.md) | `mcgen gen` analyses what it generates (P-129) | **In Progress** | Engineer (Sonnet) / ADR-0015 | T-0077 | `fleet/T-0080-mcgen-analyze-on-gen` |
 | [T-0077](T-0077-mcgen-settings.md) | `mcgen` ST archetype: `settings_appearance` and `settings_home` round-trip | merged `025daa39` |
 | [T-0078](T-0078-mcgen-interactive.md) | `mcgen` IX archetype: `trivia_quiz` round-trip + 2 probes | Done (`fe640ffb`) | Engineer (Sonnet) / ADR-0015 | T-0074 | `fleet/T-0078-mcgen-interactive` |
