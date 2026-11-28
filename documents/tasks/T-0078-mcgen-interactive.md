@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Verification (Engineer handoff) |
+| Status | Done (merged 2026-11-28 `fe640ffb`) |
 | Owner | crew: Engineer (Sonnet), reusing the T-0073 engineer |
 | Verification | ADR-0015: `/code-review`, one fix round, TL merge gates |
 | Branch | `fleet/T-0078-mcgen-interactive` |
@@ -84,3 +84,13 @@ Add the IX archetype. `trivia_quiz` must round-trip. It is the only IX module, s
   - **Nits fixed:** a `<<word>>` in a prose slot or a snippet is text, not a template variable; `ids[].type`, `request[].type`, `view[].type`, `hint_flags_type` and `server_type` are checked for type syntax; the duplicate `paused` diagnostic is gone.
   - **Accepted by the TL:** the 86 % hand share, the owned scoring feature and architecture test, and the probes reusing `trivia_quiz`'s hand domain.
   - **Tests:** `T-0078-AC3 requestSignIn takes no argument and answers a Future<bool>`, `T-0078-AC3 the open method cannot be named like a results event, and a request field cannot be named like a flow member`, `T-0078-AC3 a type that is not a Dart type is a lint error`, `T-0078-AC3 a navigator method with several arguments gets distinct parameter names`, `T-0078-AC3 a <<word>> in a prose slot or a snippet is text, not a template variable`.
+
+## Merge (TL)
+- 2026-11-28: the review round (`c791f8c9`) fixed all 4 important issues and the 3 nits: the `requestSignIn` signature, multi-argument parameter names, the reserved `results.open` and request field names, and type-syntax checks. Integrity checks passed: no deleted, skipped or `// ignore:` tests, and the lockfiles are unchanged.
+- The TL merged `--no-ff` (`fe640ffb`). Gates on the merge result:
+  - `rules_fork check`, 247/247 tests with `--lockfile_mode=error`, lint, `mc_arch_check`, the sim build, the format gate and provenance all pass;
+  - `T-0065-AC5_gates.sh` passes, with 378 mcgen tests;
+  - `wire`, `buildgen` and `check --all` are up to date;
+  - `spec lint --all` is clean, and `gen --check` is up to date on all 11 feature modules;
+  - the tree is clean.
+- There are no new Bazel targets, so no flake check was run. **All 7 feature archetypes are now templated.**

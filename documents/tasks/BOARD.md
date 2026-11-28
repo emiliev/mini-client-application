@@ -7,7 +7,7 @@ _Owned by Tech Lead. Last updated 2026-11-24._ Status values and lifecycle: [fle
 |---|---|---|---|---|---|
 | [T-0080](T-0080-mcgen-analyze-on-gen.md) | `mcgen gen` analyses what it generates (P-129) | **In Progress** | Engineer (Sonnet) / ADR-0015 | T-0077 | `fleet/T-0080-mcgen-analyze-on-gen` |
 | [T-0077](T-0077-mcgen-settings.md) | `mcgen` ST archetype: `settings_appearance` and `settings_home` round-trip | merged `025daa39` |
-| [T-0078](T-0078-mcgen-interactive.md) | `mcgen` IX archetype: `trivia_quiz` round-trip + 2 probes | **In Progress** | Engineer (Sonnet) / ADR-0015 | T-0074 | `fleet/T-0078-mcgen-interactive` |
+| [T-0078](T-0078-mcgen-interactive.md) | `mcgen` IX archetype: `trivia_quiz` round-trip + 2 probes | Done (`fe640ffb`) | Engineer (Sonnet) / ADR-0015 | T-0074 | `fleet/T-0078-mcgen-interactive` |
 | [T-0079](T-0079-mcgen-route-specs.md) | `mcgen wire` owns the hand-written groups (route specs); FW/DB routing (P-128 a, e) | **In Progress** | Engineer (Opus) / ADR-0015 | T-0074, T-0075, T-0076 | `fleet/T-0079-mcgen-route-specs` |
 | [T-0075](T-0075-mcgen-form-wizard.md) | `mcgen` FW archetype: `library_reading_list_editor` and `auth_signin` round-trip | merged `071062c4` |
 | [T-0076](T-0076-mcgen-dashboard.md) | `mcgen` DB archetype: `store_home` round-trip, plus 2 probes | merged `99d40574` |
