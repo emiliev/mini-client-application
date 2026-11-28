@@ -1,0 +1,361 @@
+// T-0079: route specs (`routes.yaml`, the ADR-0018 amendment). The 7 wiring
+// groups the app had by hand are wire's now: their route libraries,
+// RouteTargets, implementations, barrels, DI initializers and AppLocations
+// regenerate byte for byte, with their prose carried over, and a generated
+// flow of their domain joins them.
+
+import 'dart:io';
+
+import 'package:mcgen/src/core/roundtrip.dart' show listTree;
+import 'package:mcgen/src/wire/app.dart';
+import 'package:mcgen/src/wire/dart_carry.dart';
+import 'package:mcgen/src/wire/spec_groups.dart';
+import 'package:path/path.dart' as p;
+import 'package:test/test.dart';
+
+import 'support/support.dart';
+
+const _groups = [
+  'account',
+  'chronicle',
+  'commerce',
+  'discovery',
+  'library',
+  'publishing',
+  'universe',
+];
+
+void _copy(Directory root, String rel) {
+  File(p.join(root.path, rel))
+    ..parent.createSync(recursive: true)
+    ..writeAsBytesSync(File(p.join(repoRoot, rel)).readAsBytesSync());
+}
+
+void _copyTree(Directory root, String rel, {bool Function(String)? where}) {
+  for (final f in listTree(p.join(repoRoot, rel))) {
+    if (f.startsWith('.dart_tool/') || !(where?.call(f) ?? true)) continue;
+    _copy(root, '$rel/$f');
+  }
+}
+
+/// A temp root with what wire reads: the root and app pubspecs and lists,
+/// every wiring package (sources, specs, markers), the utility packages'
+/// pubspecs and libraries, and the given feature packages.
+Directory _root(String tag, {List<String> features = const []}) {
+  final root = tempRoot('T-0079-$tag');
+  addTearDown(() => root.deleteSync(recursive: true));
+  for (final f in [
+    'pubspec.yaml',
+    appPubspecPath,
+    appWiringsBzlPath,
+    appWiringsPath,
+  ]) {
+    _copy(root, f);
+  }
+  _copyTree(
+    root,
+    'app/wiring',
+    where: (f) => !f.contains('/test/') && !f.endsWith('.g.dart'),
+  );
+  for (final d in Directory(p.join(repoRoot, 'utility')).listSync()) {
+    if (d is! Directory) continue;
+    _copyTree(
+      root,
+      p.relative(d.path, from: repoRoot),
+      where: (f) => f == 'pubspec.yaml' || f.startsWith('lib/'),
+    );
+  }
+  for (final f in features) {
+    _copyTree(root, f);
+  }
+  return root;
+}
+
+String _read(Directory root, String rel) => readFile(root, rel);
+
+void main() {
+  group('T-0079-AC1 wire owns the 7 groups the app had by hand', () {
+    test('T-0079-AC1 wire --check exits 0 on the repo: every group\'s route '
+        'libraries, RouteTargets, impl, barrel, DI initializers and '
+        'AppLocations are up to date', () {
+      final r = mcgen(['wire', '--check'], cwd: repoRoot);
+      expect(r.code, 0, reason: '$r');
+      for (final g in _groups) {
+        final dir = 'app/wiring/${g}_wiring';
+        expect(File(p.join(repoRoot, dir, 'routes.yaml')).existsSync(), isTrue);
+        for (final f in [
+          'lib/src/routes/route_targets.dart',
+          'lib/src/routes/route_targets_impl.dart',
+          'lib/${g}_wiring.dart',
+          'lib/src/di/${g}_wiring_di_initializer.dart',
+          'lib/src/di/di_initializer.dart',
+        ]) {
+          expect(r.out, contains('$dir/$f: up to date'), reason: '$dir/$f');
+        }
+      }
+      for (final lib in [
+        'universe_wiring/lib/src/routes/characters_routes.dart',
+        'account_wiring/lib/src/routes/auth_routes.dart',
+        'account_wiring/lib/src/routes/settings_routes.dart',
+        'library_wiring/lib/src/routes/reading_lists_routes.dart',
+        'commerce_wiring/lib/src/routes/store_routes.dart',
+        'chronicle_wiring/lib/src/routes/trivia_routes.dart',
+        'publishing_wiring/lib/src/routes/comics_routes.dart',
+        'publishing_wiring/lib/src/routes/creators_routes.dart',
+        'discovery_wiring/lib/src/routes/search_routes.dart',
+      ]) {
+        expect(r.out, contains('app/wiring/$lib: up to date'), reason: lib);
+      }
+      expect(r.out, contains('$appLocationsPath: up to date'));
+    });
+
+    test('T-0079-AC1 a spec change reaches the route library, the targets and '
+        'AppLocations; the prose stays', () {
+      final root = _root('spec-change');
+      const spec = 'app/wiring/publishing_wiring/routes.yaml';
+      File(p.join(root.path, spec)).writeAsStringSync(
+        _read(root, spec).replaceAll('/comics/:id', '/issues/:id'),
+      );
+      final c = mcgen(['wire', '--check', '--root', root.path]);
+      expect(c.code, 1, reason: '$c');
+      expect(mcgen(['wire', '--root', root.path]).code, 0);
+      final lib = _read(
+        root,
+        'app/wiring/publishing_wiring/lib/src/routes/comics_routes.dart',
+      );
+      expect(
+        lib,
+        contains("@TypedGoRoute<ComicDetailsRoute>(path: '/issues/:id'"),
+      );
+      expect(
+        lib,
+        contains('/// `/comics/:id`: one comic.'),
+        reason: 'the doc is the file\'s prose, carried over as it was',
+      );
+      expect(
+        _read(root, appLocationsPath),
+        contains("static String comic(int id) => '/issues/\$id';"),
+      );
+    });
+
+    test('T-0079-AC1 a hand edit to a route library is drift: --check names '
+        'the file, wire restores the code and keeps an edited doc', () {
+      final root = _root('hand-edit');
+      const rel =
+          'app/wiring/discovery_wiring/lib/src/routes/search_routes.dart';
+      final f = File(p.join(root.path, rel));
+      final before = f.readAsStringSync();
+      f.writeAsStringSync(
+        before
+            .replaceFirst("name: 'discovery_search'", "name: 'search_by_hand'")
+            .replaceFirst(
+              '/// `/search`: the search,',
+              '/// `/search`: my words; the search,',
+            ),
+      );
+      final c = mcgen(['wire', '--check', '--root', root.path]);
+      expect(c.code, 1, reason: '$c');
+      expect(c.err, contains('$rel: out of date'));
+      expect(mcgen(['wire', '--root', root.path]).code, 0);
+      final after = f.readAsStringSync();
+      expect(after, contains("name: 'discovery_search'"));
+      expect(after, contains('/// `/search`: my words; the search,'));
+    });
+
+    test('T-0079-AC1 a keep region (the sign-in route\'s build) keeps its body '
+        'through a regeneration', () {
+      final root = _root('keep');
+      const rel = 'app/wiring/account_wiring/lib/src/routes/auth_routes.dart';
+      final f = File(p.join(root.path, rel));
+      f.writeAsStringSync(
+        f.readAsStringSync().replaceFirst(
+          '    final router = GoRouter.of(context);',
+          '    final router = GoRouter.of(context); // kept',
+        ),
+      );
+      expect(mcgen(['wire', '--root', root.path]).code, 0);
+      expect(f.readAsStringSync(), contains('GoRouter.of(context); // kept'));
+      expect(mcgen(['wire', '--check', '--root', root.path]).code, 0);
+    });
+
+    test('T-0079-AC1 AppLocations follows the specs: a route\'s location is '
+        'written by its kind (constant, path, one query, several)', () {
+      final al = File(p.join(repoRoot, appLocationsPath)).readAsStringSync();
+      expect(al, contains("static const String store = '/store';"));
+      expect(
+        al,
+        contains(
+          "static String editReadingList(String id) =>\n      '/me/lists/\${Uri.encodeComponent(id)}/edit';",
+        ),
+      );
+      expect(
+        al,
+        contains("queryParameters: query == null ? null : {'q': query},"),
+      );
+      expect(al, contains("if (reason != null) 'reason': reason.name,"));
+      expect(al, contains("if (seed != null) 'seed': '\$seed',"));
+    });
+
+    test('T-0079-AC1 carryProse: a placeholder takes the doc above the same '
+        'declaration, after annotations, else its default, else nothing', () {
+      const existing = '''
+// header
+import 'x.dart';
+
+/// A's doc.
+@Anno(
+  a: 1,
+)
+class A {}
+
+class B {}
+''';
+      const generated = '''
+import 'x.dart';
+
+// «doc»
+@Anno(
+  a: 2,
+)
+class A {}
+
+// «doc:B's default.»
+class B {}
+
+// «doc»
+class C {}
+''';
+      expect(carryProse(generated, existing), '''
+// header
+import 'x.dart';
+
+/// A's doc.
+@Anno(
+  a: 2,
+)
+class A {}
+
+/// B's default.
+class B {}
+
+class C {}
+''');
+    });
+  });
+
+  group('T-0079-AC2 a generated flow joins a group the app had by hand', () {
+    test('T-0079-AC2 a list-detail spec of the characters domain joins '
+        'universe: its route library, targets member, impl field, DI '
+        'registration, barrel routes, pubspec dep and drift test; removing it '
+        'takes them away again', () {
+      final root = _root('join');
+      writeFile(
+        root,
+        'feature/characters/zz_universe_probe/mcgen.yaml',
+        readFixture('zz_ld_probe/mcgen.yaml')
+            .replaceAll('zz_ld_probe', 'zz_universe_probe')
+            .replaceAll('ZzLdProbe', 'ZzUniverseProbe')
+            .replaceAll('zzLdProbe', 'zzUniverseProbe'),
+      );
+      final w = mcgen(['wire', '--root', root.path]);
+      expect(w.code, 0, reason: '$w');
+      expect(w.err, isNot(contains('not wired')));
+      const dir = 'app/wiring/universe_wiring';
+      expect(
+        _read(
+          root,
+          '$dir/lib/src/routes/universe_generated_routes.dart',
+        ).replaceAll(RegExp(r'\s+'), ' '),
+        contains(
+          "@TypedGoRoute<ZzUniverseProbeRoute>( path: '/zz-universe-probe', name: 'zz_universe_probe', )",
+        ),
+      );
+      expect(
+        _read(root, '$dir/lib/src/routes/route_targets.dart'),
+        contains('zz_universe_probe.ZzUniverseProbeFlow zzUniverseProbe();'),
+      );
+      expect(
+        _read(root, '$dir/lib/src/routes/route_targets_impl.dart'),
+        contains(
+          'required zz_universe_probe.ZzUniverseProbeNavigator zzUniverseProbe,',
+        ),
+      );
+      expect(
+        _read(root, '$dir/lib/src/di/universe_wiring_di_initializer.dart'),
+        contains(
+          'zzUniverseProbe: getIt<zz_universe_probe.ZzUniverseProbeNavigator>(),',
+        ),
+      );
+      expect(
+        _read(
+          root,
+          '$dir/lib/universe_wiring.dart',
+        ).replaceAll(RegExp(r'\s+'), ' '),
+        contains('...charactersRoutes, ...universeGeneratedRoutes'),
+      );
+      expect(
+        _read(root, '$dir/pubspec.yaml'),
+        contains('  zz_universe_probe: any\n'),
+      );
+      expect(
+        File(p.join(root.path, dir, 'test/generated_routes_test.dart'))
+            .existsSync(),
+        isTrue,
+      );
+      expect(
+        File(
+          p.join(
+            root.path,
+            dir,
+            'lib/src/navigators/zz_universe_probe_navigator_impl.dart',
+          ),
+        ).existsSync(),
+        isTrue,
+      );
+      expect(
+        _read(root, appWiringsPath),
+        contains(
+          "CatalogueEntry(module: 'zz_universe_probe', location: '/zz-universe-probe')",
+        ),
+      );
+      expect(mcgen(['wire', '--check', '--root', root.path]).code, 0);
+      // The hand-written files of the group are untouched.
+      expect(
+        _read(root, '$dir/lib/src/routes/characters_routes.dart'),
+        File(p.join(repoRoot, dir, 'lib/src/routes/characters_routes.dart'))
+            .readAsStringSync(),
+      );
+
+      Directory(p.join(root.path, 'feature/characters/zz_universe_probe'))
+          .deleteSync(recursive: true);
+      final gone = mcgen(['wire', '--root', root.path]);
+      expect(gone.code, 0, reason: '$gone');
+      expect(
+        File(
+          p.join(
+            root.path,
+            dir,
+            'lib/src/routes/universe_generated_routes.dart',
+          ),
+        ).existsSync(),
+        isFalse,
+      );
+      expect(
+        _read(root, '$dir/pubspec.yaml'),
+        isNot(contains('zz_universe_probe')),
+      );
+      for (final f in [
+        'lib/src/routes/route_targets.dart',
+        'lib/src/routes/route_targets_impl.dart',
+        'lib/universe_wiring.dart',
+        'lib/src/di/universe_wiring_di_initializer.dart',
+      ]) {
+        expect(
+          _read(root, '$dir/$f'),
+          File(p.join(repoRoot, dir, f)).readAsStringSync(),
+          reason: '$f is back to the repo\'s',
+        );
+      }
+    });
+  });
+}

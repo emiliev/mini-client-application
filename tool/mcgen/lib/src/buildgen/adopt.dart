@@ -72,7 +72,13 @@ String adoptBuild(String source, String Function(BuildFile existing) generate) {
 }
 
 /// The lists buildgen merges `# keep` items into.
-const _keptAttrs = {'_PURE_DEPS', '_FLUTTER_DEPS', '_TEST_DEPS', 'deps'};
+const _keptAttrs = {
+  '_PURE_DEPS',
+  '_FLUTTER_DEPS',
+  '_TEST_DEPS',
+  '_DEPS',
+  'deps',
+};
 
 /// [text] with `# keep` added to each line holding a list item of an
 /// [existing] statement that [gen]'s statement of the same key lacks.

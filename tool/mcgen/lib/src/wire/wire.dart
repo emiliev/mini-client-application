@@ -28,8 +28,10 @@ import 'package:mcgen/src/core/format.dart';
 import 'package:mcgen/src/core/repo.dart';
 import 'package:mcgen/src/core/spec/spec.dart';
 import 'package:mcgen/src/wire/app.dart';
+import 'package:mcgen/src/wire/dart_carry.dart';
 import 'package:mcgen/src/wire/flow_scope.dart';
 import 'package:mcgen/src/wire/groups.dart';
+import 'package:mcgen/src/wire/spec_groups.dart';
 import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
 
@@ -122,7 +124,13 @@ class WireConfig {
 /// A generated group's `.mcgen/wire.json`: the files wire wrote there
 /// (group-relative), and each owned file's first-write hash.
 class WireMarker {
-  WireMarker(this.group, this.modules, this.managed, this.owned);
+  WireMarker(
+    this.group,
+    this.modules,
+    this.managed,
+    this.owned, {
+    this.deps = const [],
+  });
 
   factory WireMarker.parse(String text, String path) {
     final Object? j;
@@ -145,8 +153,13 @@ class WireMarker {
           // A marker from before T-0074's review round listed owned paths
           // with no hash: every one counts as edited, so none is deleted.
           : {for (final o in strings(owned)) o: ''},
+      deps: strings(j['deps']),
     );
   }
+
+  /// The pubspec dependencies wire added to a spec-driven group's pubspec
+  /// (its generated flows' packages), so a later run can take them away.
+  final List<String> deps;
 
   final String group;
   final List<String> modules;
@@ -160,6 +173,7 @@ class WireMarker {
         'managed': managed,
         'modules': modules,
         'owned': owned,
+        if (deps.isNotEmpty) 'deps': deps,
       })}\n';
 }
 
@@ -218,6 +232,7 @@ WireResult wireAll(
   final out = <WireOutput>[];
   final dart = <String, String>{};
   final owned = <String>{};
+  final carry = <String>{for (final g in groups.generated) ...g.carry};
 
   // Generated groups first: they add packages the rest must see.
   for (final g in groups.generated) {
@@ -231,6 +246,25 @@ WireResult wireAll(
     owned.addAll(g.owned);
   }
   dart[generatedLocationsPath] = generatedLocations(groups);
+  // AppLocations, once the app has a locations spec: its own entries and
+  // every spec-driven group's (T-0079).
+  final locationsSpec = _read(root, appLocationsSpec);
+  if (locationsSpec != null) {
+    final y = loadYaml(locationsSpec);
+    List<String> list(String key) => y is YamlMap && y[key] is YamlList
+        ? [for (final x in y[key] as YamlList) '$x']
+        : const [];
+    dart[appLocationsPath] = appLocations(
+      [
+        for (final g in groups.all)
+          if (g.spec case final spec?) spec,
+      ],
+      imports: list('imports'),
+      before: list('before'),
+      after: list('after'),
+    );
+    carry.add(appLocationsPath);
+  }
 
   // Flow scopes: every feature package with a flow and a DI initializer.
   for (final pkg in index.packages) {
@@ -248,12 +282,32 @@ WireResult wireAll(
   dart[appWiringsPath] = appWirings(groups);
   final formatted = formatter.formatAll(dart);
   for (final e in formatted.entries) {
+    final before = _read(root, e.key);
     out.add(
       WireOutput(
         e.key,
-        e.value,
-        _read(root, e.key),
+        carry.contains(e.key) ? carryProse(e.value, before) : e.value,
+        before,
         owned: owned.contains(e.key),
+      ),
+    );
+  }
+  // A spec-driven group's own pubspec: it depends on its generated flows'
+  // packages, which wire adds and (when a flow goes) takes away again.
+  for (final g in groups.generated) {
+    if (g.spec == null) continue;
+    final rel = '${g.dir}/pubspec.yaml';
+    final text = _read(root, rel);
+    if (text == null) continue;
+    out.add(
+      WireOutput(
+        rel,
+        groupDeps(
+          text,
+          add: [for (final f in g.flows) f.module],
+          remove: previous[g.dir]?.deps ?? const [],
+        ),
+        text,
       ),
     );
   }
@@ -269,6 +323,7 @@ WireResult wireAll(
     final managed = {
       for (final f in g.files.keys)
         if (!g.owned.contains(f)) rel(f),
+      if (g.spec != null) 'pubspec.yaml',
       'BUILD.bazel',
       wireMarker,
     }.toList()..sort();
@@ -281,6 +336,7 @@ WireResult wireAll(
       [for (final f in g.flows) f.module],
       managed,
       ownedHashes,
+      deps: g.spec == null ? const [] : [for (final f in g.flows) f.module],
     );
     out.add(
       WireOutput(

@@ -15,6 +15,8 @@ import 'package:mcgen/src/core/spec/spec.dart';
 import 'package:mcgen/src/emit/feature_dashboard/model.dart';
 import 'package:mcgen/src/emit/feature_form_wizard/model.dart';
 import 'package:mcgen/src/emit/feature_section_detail/model.dart';
+import 'package:mcgen/src/wire/route_spec.dart';
+import 'package:mcgen/src/wire/spec_groups.dart';
 import 'package:path/path.dart' as p;
 
 /// The marker of a generated group (buildgen reads it).
@@ -268,7 +270,18 @@ class UnwiredFlow {
 
 /// One wiring group.
 class WiringGroup {
-  WiringGroup(this.name, {this.flows = const [], required this.generated});
+  WiringGroup(
+    this.name, {
+    this.flows = const [],
+    required this.generated,
+    this.spec,
+  });
+
+  /// The group's route spec (a group the app had by hand, T-0079), or null.
+  final GroupRouteSpec? spec;
+
+  /// Dart files whose prose wire carries over from the file on disk.
+  final Set<String> carry = {};
 
   final String name;
   final List<WiredFlow> flows;
@@ -317,11 +330,17 @@ GroupPlan planGroups(
   Map<String, String> domains = const {},
   Set<String> locations = const {},
 }) {
+  // A group with a route spec (`routes.yaml`, T-0079) is wire's: its own
+  // routes come from the spec, its domain's generated flows join it.
   final hand = <String>{};
+  final routeSpecs = <String, GroupRouteSpec>{};
   for (final pkg in index.packages) {
     final m = RegExp(r'^app/wiring/([a-z0-9_]+)_wiring$').firstMatch(pkg.dir);
     if (m == null) continue;
-    if (!File(p.join(root, pkg.dir, wireMarker)).existsSync()) {
+    final spec = GroupRouteSpec.read(root, pkg.dir);
+    if (spec != null) {
+      routeSpecs[m.group(1)!] = spec;
+    } else if (!File(p.join(root, pkg.dir, wireMarker)).existsSync()) {
       hand.add(m.group(1)!);
     }
   }
@@ -373,7 +392,7 @@ GroupPlan planGroups(
     }
     (flows[group] ??= []).add(flow);
   }
-  final names = {...hand, ...flows.keys};
+  final names = {...hand, ...routeSpecs.keys, ...flows.keys};
   final ordered = [
     for (final g in order)
       if (names.contains(g)) g,
@@ -385,10 +404,25 @@ GroupPlan planGroups(
         g,
         flows: (flows[g] ?? [])..sort((a, b) => a.module.compareTo(b.module)),
         generated: !hand.contains(g),
+        spec: routeSpecs[g],
       ),
   ];
   for (final g in groups.where((g) => g.generated)) {
-    _emitGroup(root, g, locations);
+    final spec = g.spec;
+    if (spec == null) {
+      _emitGroup(root, g, locations);
+    } else {
+      g.files.addAll(emitSpecGroup(g, spec));
+      g.carry.addAll(g.files.keys);
+      if (g.flows.isNotEmpty) {
+        emitFlowExtras(
+          g,
+          locations,
+          testFile: 'generated_routes_test.dart',
+          routesGetter: '${camel(g.name)}GeneratedRoutes',
+        );
+      }
+    }
     for (final e in g.files.entries.toList()) {
       if (e.key.endsWith('.dart')) g.files[e.key] = sortDirectiveRuns(e.value);
     }
@@ -625,6 +659,29 @@ void _emitGroup(String root, WiringGroup g, Set<String> locations) {
     '',
   ].join('\n');
 
+  emitFlowExtras(
+    g,
+    locations,
+    testFile: 'routes_test.dart',
+    routesGetter: g.routesGetter,
+  );
+}
+
+/// The navigator skeletons (written once, then owned) and the drift test of
+/// [g]'s generated flows: a generated group's `test/routes_test.dart`, a
+/// spec-driven group's `test/generated_routes_test.dart` (T-0079).
+void emitFlowExtras(
+  WiringGroup g,
+  Set<String> locations, {
+  required String testFile,
+  required String routesGetter,
+}) {
+  final pkg = g.package;
+  final dir = g.dir;
+  final flows = g.flows;
+  String imp(WiredFlow f) =>
+      "import 'package:${f.module}/${f.module}.dart' as ${f.prefix};";
+
   for (final f in flows) {
     final rel = '$dir/lib/src/navigators/${f.module}_navigator_impl.dart';
     g.owned.add(rel);
@@ -695,7 +752,7 @@ void _emitGroup(String root, WiringGroup g, Set<String> locations) {
     for (final f in flows)
       if (f.result != null) f,
   ];
-  g.files['$dir/test/routes_test.dart'] = [
+  g.files['$dir/test/$testFile'] = [
     wireHeader.trimRight(),
     '',
     "import 'package:app_core/app_core.dart';",
@@ -747,7 +804,7 @@ void _emitGroup(String root, WiringGroup g, Set<String> locations) {
       '      McDIInitializer((getIt, _) => getIt.registerSingleton<${g.pascalName}RouteTargets>(_Targets())),',
       '    ]);',
       '    final router = GoRouter(',
-      "      routes: [GoRoute(path: '/', builder: (context, state) => const SizedBox()), ...${g.routesGetter}],",
+      "      routes: [GoRoute(path: '/', builder: (context, state) => const SizedBox()), ...$routesGetter],",
       '    );',
       '    addTearDown(router.dispose);',
       '    await tester.pumpWidget(MaterialApp.router(routerConfig: router));',
@@ -766,7 +823,7 @@ void _emitGroup(String root, WiringGroup g, Set<String> locations) {
     '  });',
     '',
     "  test('every route of the ${g.name} group is named and absolute', () {",
-    '    final routes = ${g.routesGetter}.whereType<GoRoute>().toList();',
+    '    final routes = $routesGetter.whereType<GoRoute>().toList();',
     '    expect(routes.map((r) => r.name).toList(), [',
     for (final f in flows) "      '${f.module}',",
     '    ]);',

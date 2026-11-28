@@ -4,8 +4,10 @@
 import 'package:chronicle_wiring/src/routes/trivia_routes.dart';
 import 'package:go_router/go_router.dart';
 
+export 'package:chronicle_wiring/src/di/chronicle_clock.dart'
+    show chronicleClock, chronicleSeed;
 export 'package:chronicle_wiring/src/di/chronicle_wiring_di_initializer.dart'
-    show ChronicleWiringDIInitializer, chronicleClock, chronicleSeed;
+    show ChronicleWiringDIInitializer;
 export 'package:chronicle_wiring/src/di/di_initializer.dart'
     show ChronicleNavigatorsDIInitializer;
 export 'package:chronicle_wiring/src/routes/route_targets.dart'

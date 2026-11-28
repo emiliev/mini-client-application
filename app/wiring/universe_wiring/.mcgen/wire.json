@@ -1,0 +1,17 @@
+{
+  "generator": "mcgen wire",
+  "group": "universe",
+  "managed": [
+    ".mcgen/wire.json",
+    "BUILD.bazel",
+    "lib/src/di/di_initializer.dart",
+    "lib/src/di/universe_wiring_di_initializer.dart",
+    "lib/src/routes/characters_routes.dart",
+    "lib/src/routes/route_targets.dart",
+    "lib/src/routes/route_targets_impl.dart",
+    "lib/universe_wiring.dart",
+    "pubspec.yaml"
+  ],
+  "modules": [],
+  "owned": {}
+}

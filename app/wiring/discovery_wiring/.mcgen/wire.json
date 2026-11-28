@@ -1,0 +1,17 @@
+{
+  "generator": "mcgen wire",
+  "group": "discovery",
+  "managed": [
+    ".mcgen/wire.json",
+    "BUILD.bazel",
+    "lib/discovery_wiring.dart",
+    "lib/src/di/di_initializer.dart",
+    "lib/src/di/discovery_wiring_di_initializer.dart",
+    "lib/src/routes/route_targets.dart",
+    "lib/src/routes/route_targets_impl.dart",
+    "lib/src/routes/search_routes.dart",
+    "pubspec.yaml"
+  ],
+  "modules": [],
+  "owned": {}
+}

@@ -1,0 +1,76 @@
+# The account group's route spec (mcgen-routes/1, T-0079, ADR-0018): what
+# `mcgen wire` writes the group's routes, RouteTargets, their implementation,
+# the barrel, the DI initializers and its AppLocations entries from. The doc
+# comments live in those files; wire carries them over. Edit this file, then
+# run `mcgen wire`; never edit those files by hand.
+schema: mcgen-routes/1
+group: account
+
+flows:
+  - {module: settings_home, navigator: SettingsHomeNavigator, field: settingsHome}
+  - {module: settings_appearance, navigator: SettingsAppearanceNavigator, field: settingsAppearance}
+  - {module: auth_signin, navigator: AuthSignInNavigator, field: authSignIn}
+
+targets_imports: [package:flutter/foundation.dart]
+impl_imports: [package:flutter/foundation.dart, package:mc_fixtures_identity/mc_fixtures_identity.dart]
+
+targets:
+  - module: settings_home
+    returns: SettingsHomeFlow
+    signature: settingsHome()
+    build: "SettingsHomeFlow(navigator: _settingsHome)"
+  - module: settings_appearance
+    returns: SettingsAppearanceFlow
+    signature: settingsAppearance()
+    build: "SettingsAppearanceFlow(navigator: _settingsAppearance)"
+  - module: auth_signin
+    returns: AuthSignInFlow
+    signature: "signIn({required ValueChanged<bool> onComplete, String? reason})"
+    build: |-
+      AuthSignInFlow(
+          navigator: _authSignIn,
+          reason: SignInReason.parse(reason),
+          demoAccounts: [
+            for (final user in fixtureUsers)
+              DemoAccount(
+                email: user.email,
+                password: user.password,
+                displayName: user.displayName,
+              ),
+          ],
+          onComplete: (result) => onComplete(result == SignInResult.signedIn),
+        )
+
+# Settings first: the barrel's routes list them before the sign-in.
+libraries:
+  - file: settings_routes
+    routes:
+      - class: SettingsHomeRoute
+        path: /settings
+        name: settings_home
+        call: settingsHome()
+        location: settings
+        children:
+          - class: SettingsAppearanceRoute
+            path: appearance
+            name: settings_appearance
+            call: settingsAppearance()
+            location: settingsAppearance
+  - file: auth_routes
+    routes:
+      # The guard's route (F-0066): after a sign-in it goes to `from`, so its
+      # build body is the hand-written keep region `route.SignInRoute.build`.
+      - class: SignInRoute
+        path: /auth/sign-in
+        name: auth_sign_in
+        params:
+          - {name: from, type: String?}
+          - {name: reason, type: String?}
+        result: bool
+        keep_build: true
+        call: "signIn(reason: reason, onComplete: complete)"
+        location:
+          name: signIn
+          params:
+            - {name: from, type: String?}
+            - {name: reason, type: SignInPurpose?, value: reason.name}

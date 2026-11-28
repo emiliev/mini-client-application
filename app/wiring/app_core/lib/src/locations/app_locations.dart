@@ -11,13 +11,17 @@ abstract final class AppLocations {
   /// features exist.
   static String placeholder(int id) => '/placeholder/$id';
 
+  /// The search (T-0046), starting with [query] when given (encoded as a
+  /// query parameter). Equals `SearchRoute(q: query).location` in
+  /// discovery_wiring.
+  static String search([String? query]) => Uri(
+    path: '/search',
+    queryParameters: query == null ? null : {'q': query},
+  ).toString();
+
   /// The characters list (T-0033). Equals `CharactersRoute().location` in
   /// universe_wiring.
   static const String characters = '/characters';
-
-  /// One character's details (T-0033), by the `CharacterId` value. Equals
-  /// `CharacterDetailsRoute(id: id).location` in universe_wiring.
-  static String character(int id) => '/characters/$id';
 
   /// The character search (T-0071), starting with [query] when given
   /// (encoded as a query parameter). Equals
@@ -27,38 +31,13 @@ abstract final class AppLocations {
     queryParameters: query == null ? null : {'q': query},
   ).toString();
 
+  /// One character's details (T-0033), by the `CharacterId` value. Equals
+  /// `CharacterDetailsRoute(id: id).location` in universe_wiring.
+  static String character(int id) => '/characters/$id';
+
   /// One comic (T-0041), by the `ComicId` value. Equals
   /// `ComicDetailsRoute(id: id).location` in publishing_wiring.
   static String comic(int id) => '/comics/$id';
-
-  /// The search (T-0046), starting with [query] when given (encoded as a
-  /// query parameter). Equals `SearchRoute(q: query).location` in
-  /// discovery_wiring.
-  static String search([String? query]) => Uri(
-    path: '/search',
-    queryParameters: query == null ? null : {'q': query},
-  ).toString();
-
-  /// The reading-list editor on a new list (T-0048). Equals
-  /// `NewReadingListRoute().location` in library_wiring. It ends with a
-  /// result: push it through `AppFlows.createReadingList`.
-  static const String newReadingList = '/me/lists/new';
-
-  /// The reading-list editor on list [id] (T-0048). Equals
-  /// `EditReadingListRoute(id: id).location` in library_wiring. It ends with
-  /// a result: push it through `AppFlows.editReadingList`.
-  static String editReadingList(String id) =>
-      '/me/lists/${Uri.encodeComponent(id)}/edit';
-
-  /// The store home (T-0056). Equals `StoreRoute().location` in
-  /// commerce_wiring.
-  static const String store = '/store';
-
-  /// The store opened at category [id] (T-0056), encoded as go_router_builder
-  /// encodes a path parameter. Equals `StoreCategoryRoute(id: id).location`
-  /// in commerce_wiring.
-  static String storeCategory(String id) =>
-      '/store/categories/${Uri.encodeComponent(id)}';
 
   /// The trivia quiz's setup (T-0064). Equals `TriviaRoute().location` in
   /// chronicle_wiring.
@@ -78,6 +57,27 @@ abstract final class AppLocations {
     ).toString();
   }
 
+  /// The store home (T-0056). Equals `StoreRoute().location` in
+  /// commerce_wiring.
+  static const String store = '/store';
+
+  /// The store opened at category [id] (T-0056), encoded as go_router_builder
+  /// encodes a path parameter. Equals `StoreCategoryRoute(id: id).location`
+  /// in commerce_wiring.
+  static String storeCategory(String id) =>
+      '/store/categories/${Uri.encodeComponent(id)}';
+
+  /// The reading-list editor on a new list (T-0048). Equals
+  /// `NewReadingListRoute().location` in library_wiring. It ends with a
+  /// result: push it through `AppFlows.createReadingList`.
+  static const String newReadingList = '/me/lists/new';
+
+  /// The reading-list editor on list [id] (T-0048). Equals
+  /// `EditReadingListRoute(id: id).location` in library_wiring. It ends with
+  /// a result: push it through `AppFlows.editReadingList`.
+  static String editReadingList(String id) =>
+      '/me/lists/${Uri.encodeComponent(id)}/edit';
+
   /// The settings index (T-0070). Equals `SettingsHomeRoute().location` in
   /// account_wiring. The appearance settings are nested under it.
   static const String settings = '/settings';
@@ -86,10 +86,6 @@ abstract final class AppLocations {
   /// opens `[home, settings, appearance]`. Equals
   /// `SettingsAppearanceRoute().location` in account_wiring.
   static const String settingsAppearance = '/settings/appearance';
-
-  /// The catalogue (T-0074, P2-08): every generated flow, one tap away. A
-  /// debug screen: home has no link to it, and release builds no route.
-  static const String catalogue = '/catalogue';
 
   /// The sign-in screen (T-0066), which ends with a result (push it through
   /// `AppFlows.signIn`). Equals `SignInRoute(...).location` in
@@ -108,4 +104,8 @@ abstract final class AppLocations {
       queryParameters: query.isEmpty ? null : query,
     ).toString();
   }
+
+  /// The catalogue (T-0074, P2-08): every generated flow, one tap away. A
+  /// debug screen: home has no link to it, and release builds no route.
+  static const String catalogue = '/catalogue';
 }

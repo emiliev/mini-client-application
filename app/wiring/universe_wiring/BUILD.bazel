@@ -18,7 +18,9 @@ _PKG = "universe_wiring"
 
 _LANG = "3.13"  # the pubspec floor (F-0011)
 
-_ROUTES = "lib/src/routes/characters_routes.dart"
+_ROUTES = {
+    "characters": "lib/src/routes/characters_routes.dart",
+}
 
 _INIT = "lib/src/di/di_initializer.dart"
 
@@ -33,7 +35,7 @@ _DEPS = [
     "//feature/characters/characters_details",
     "//feature/characters/characters_list",
     "//feature/characters/characters_search",
-    "//utility/mc_api_auth",
+    "//utility/mc_api_auth",  # keep
     "//utility/mc_di",
     "//utility/mc_session",
     "@pub_deps//:flutter",
@@ -56,10 +58,10 @@ flutter_library(
 )
 
 # --- go_router_builder (F-0007 workaround: sky_engine turns summaries off) ---
-dart_codegen(
-    name = "_characters_routes_go_router_part",
+[dart_codegen(
+    name = "_%s_routes_go_router_part" % name,
     package_name = _PKG,
-    src = _ROUTES,
+    src = src,
     generator_bin = "@rules_dart//dart/ext/go_router:shim",
     language_version = _LANG,
     output_suffixes = [".go_router.g.part"],
@@ -67,17 +69,17 @@ dart_codegen(
         ":_stage",
         "@flutter_sky_engine//:sky_engine",
     ] + _DEPS,
-)
+) for name, src in _ROUTES.items()]
 
-dart_codegen(
-    name = "_characters_routes_g",
+[dart_codegen(
+    name = "_%s_routes_g" % name,
     package_name = _PKG,
-    src = _ROUTES,
+    src = src,
     generator_bin = "@rules_dart//dart/ext/_shared/combining_shim:bin",
     language_version = _LANG,
     output_suffixes = [".g.dart"],
-    parts = [":_characters_routes_go_router_part"],
-)
+    parts = [":_%s_routes_go_router_part" % name],
+) for name, src in _ROUTES.items()]
 
 # --- injectable (fork patch 0002) -------------------------------------------
 injectable_package(
@@ -117,6 +119,7 @@ _TEST_DEPS = _DEPS + [
     "@pub_deps//:flutter_test",
 ]
 
+# mcgen:keep build
 [flutter_test(
     name = t,
     size = "small",
@@ -131,3 +134,4 @@ _TEST_DEPS = _DEPS + [
 ) for t in [
     "routes_test",
 ]]
+# mcgen:end build
