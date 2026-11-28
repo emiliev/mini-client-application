@@ -17,6 +17,14 @@ String tpl(String raw, Map<String, String> vars) =>
       return v;
     });
 
+/// A spec text with its `<<` hidden from [tpl]: a prose slot or a snippet
+/// that says `<<Bloc>>` is text, not a template variable. [Out.file] puts
+/// the `<<` back.
+String escapeTpl(String s) => s.replaceAll('<<', '\uE000\uE000');
+
+/// The inverse of [escapeTpl].
+String unescapeTpl(String s) => s.replaceAll('\uE000\uE000', '<<');
+
 /// A directive block: the `dart:` imports, a blank line, then the `package:`
 /// imports, each section sorted by code unit (`directives_ordering`).
 String imports(Iterable<String> uris) {
@@ -60,6 +68,7 @@ class Out {
   McgenConfig get config => _ctx.config;
 
   void file(String path, String content, {bool owned = false}) {
+    content = unescapeTpl(content);
     _texts[path] = content;
     _ctx.file(path, content, owned: owned);
   }

@@ -63,7 +63,13 @@ A managed file calls these names; the module (or a probe) provides them. `option
 6. **A test data table in a step** (`| 'key' | 'json' |` under a step line) is not an Examples table: it goes into the step list, indented two more spaces.
 7. **A rule's examples need an `expect` column** (`rules[].examples[]`, schema), so a scoring outline calls its score column `expect`.
 8. **A probe's sign-in matters.** "Play again" from a signed-out results page does not reload the round in the harness; the probes' play-again scenarios sign in first, as `trivia_quiz`'s own does.
-9. **A role is only a role once lint says so.** Every `names`, `files`, `play`, `results` and `view` key the emitters read is checked, as are the identifier and path syntax of every value that reaches Dart text, so no spec string needs `dartString` escaping: nothing in an IX template writes a spec string inside a Dart string literal. An analytics hook is all three snippets or none, a hint is both its keys and the flags file, and an untimed round rejects the ticker and clock roles.
+9. **A role is only a role once lint says so.** Every `names`, `files`, `play`, `results` and `view` key the emitters read is checked, as are the identifier, path and type syntax of every value that reaches Dart text (including `ids[].type`, `request[].type`, `view[].type`, `hint_flags_type` and `server_type`), so no spec string needs `dartString` escaping: nothing in an IX template writes a spec string inside a Dart string literal. An analytics hook is all three snippets or none, a hint is both its keys and the flags file, and an untimed round rejects the ticker and clock roles.
+10. **Review round: four specs lint used to accept that generated code which did not compile.**
+    - `requestSignIn` must take no argument and answer `Future<bool>`.
+    - A navigator method with several arguments gets `id`, `id2`, ... as parameter names.
+    - `results.open` names the open event, so it cannot be `start`, `save`, `retry` or `playAgain`.
+    - A request field cannot be named like a flow member (`navigator`, `clock`, `nextSeed`, `seed`, `key`, `linked`, `build`, ...).
+11. **A `<<word>>` in a prose slot or a snippet is text.** Spec text is stored with its `<<` hidden from the template pass and put back when a file is written, so `<<Bloc>>` in a doc comment is not read as a variable.
 
 ## 5. The probes (the generalisation proof)
 `trivia_quiz` is the only IX module, so two throwaway probes carry the proof. Their spec and owned files live in `tool/mcgen/test/fixtures/zz_ix_timed` and `zz_ix_untimed` (owned files stored as `*.fixture`). `tool/mcgen/tool/T-0078-AC3_ix_probe.sh` copies each to `feature/zz_probe/`, runs `mcgen gen`, `wire`, `buildgen`, an idempotent `gen --check`, `build --config=lint` and an uncached `test`, and deletes them again. See [T-0078-AC3_ix_probe.md](../evidence/T-0078/T-0078-AC3_ix_probe.md).

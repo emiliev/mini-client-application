@@ -416,6 +416,40 @@ void main() {
       );
     });
 
+    test('T-0078-AC3 a navigator method with several arguments gets distinct '
+        'parameter names', () {
+      final root = _probeRoot(
+        'zz_ix_timed',
+        'params',
+        edit: (s) => s.replaceFirst(
+          'outbound: [openComic(ComicId),',
+          'outbound: [openComic(ComicId), "openBoth(ComicId, ComicId)",',
+        ),
+      );
+      addTearDown(() => root.deleteSync(recursive: true));
+      final g = _render(root.path, _probeSpec('zz_ix_timed'));
+      expect(
+        g.files['lib/src/navigator/zz_ix_timed_navigator.dart']!.content,
+        contains('openBoth(ComicId id, ComicId id2)'),
+      );
+    });
+
+    test('T-0078-AC3 a <<word>> in a prose slot or a snippet is text, not a '
+        'template variable', () {
+      final root = _probeRoot(
+        'zz_ix_timed',
+        'tplword',
+        edit: (s) =>
+            '$s  prose:\n    play.state.playing: Step <<Bloc>> and <<nothing>>.\n',
+      );
+      addTearDown(() => root.deleteSync(recursive: true));
+      final g = _render(root.path, _probeSpec('zz_ix_timed'));
+      expect(
+        g.files['lib/src/presentation/bloc/trivia_play_state.dart']!.content,
+        contains('/// Step <<Bloc>> and <<nothing>>.'),
+      );
+    });
+
     test('T-0078-AC3 a prose slot no template uses fails gen, naming it', () {
       final root = _probeRoot(
         'zz_ix_timed',
@@ -561,7 +595,7 @@ void main() {
           (s) => s.replaceFirst(', requestSignIn() -> Future<bool>', ''),
         ),
         [
-          'error [interactive] navigator: an interactive navigator needs requestSignIn() (plan 01 section 6.1)',
+          'error [interactive] navigator: an interactive navigator needs requestSignIn() -> Future<bool> (plan 01 section 6.1)',
         ],
       );
       expect(
@@ -615,6 +649,115 @@ void main() {
           ),
         ),
         ['error [interactive] options.play.colour: unknown key "colour"'],
+      );
+    });
+
+    test('T-0078-AC3 requestSignIn takes no argument and answers a '
+        'Future<bool>', () {
+      expect(
+        lintWith(
+          'zz_ix_timed',
+          (s) => s.replaceFirst(
+            'requestSignIn() -> Future<bool>',
+            'requestSignIn(ComicId) -> Future<bool>',
+          ),
+        ),
+        [
+          'error [interactive] navigator: an interactive navigator needs requestSignIn() -> Future<bool> (plan 01 section 6.1)',
+        ],
+      );
+      expect(
+        lintWith(
+          'zz_ix_timed',
+          (s) => s.replaceFirst(
+            'requestSignIn() -> Future<bool>',
+            'requestSignIn()',
+          ),
+        ),
+        [
+          'error [interactive] navigator: an interactive navigator needs requestSignIn() -> Future<bool> (plan 01 section 6.1)',
+        ],
+      );
+    });
+
+    test('T-0078-AC3 the open method cannot be named like a results event, '
+        'and a request field cannot be named like a flow member', () {
+      expect(
+        lintWith('zz_ix_timed', (s) => s.replaceAll('openComic', 'start')),
+        [
+          'error [interactive] options.results.open: "start" is the name of a results event; name the navigator method otherwise',
+        ],
+      );
+      for (final name in [
+        'navigator',
+        'clock',
+        'nextSeed',
+        'seed',
+        'key',
+        'linked',
+      ]) {
+        expect(
+          lintWith(
+            'zz_ix_timed',
+            (s) => s.replaceFirst(
+              '{name: category, type: String}',
+              '{name: $name, type: String}',
+            ),
+          ),
+          [
+            'error [interactive] options.request[0].name: "$name" is a member of the flow; name the request field otherwise',
+          ],
+          reason: name,
+        );
+      }
+    });
+
+    test('T-0078-AC3 a type that is not a Dart type is a lint error', () {
+      expect(
+        lintWith(
+          'zz_ix_timed',
+          (s) => s.replaceFirst(
+            'type: "int", from: "engine.total"',
+            'type: "int; x", from: "engine.total"',
+          ),
+        ),
+        [
+          'error [interactive] options.view[2].type: "int; x" is not a Dart type',
+        ],
+      );
+      expect(
+        lintWith(
+          'zz_ix_timed',
+          (s) => s.replaceFirst(
+            '{name: category, type: String}',
+            '{name: category, type: "String x"}',
+          ),
+        ),
+        [
+          'error [interactive] options.request[0].type: "String x" is not a Dart type',
+        ],
+      );
+      expect(
+        lintWith(
+          'zz_ix_timed',
+          (s) => s.replaceFirst(
+            'server_type: ServerResult',
+            'server_type: Server Result',
+          ),
+        ),
+        [
+          'error [interactive] options.results.server_type: "Server Result" is not a Dart type',
+        ],
+      );
+      expect(
+        lintWith(
+          'zz_ix_timed',
+          (s) => s.replaceFirst(
+            '    - name: ComicId\n      type: int\n',
+            '    - name: ComicId\n      type: "int x"\n',
+          ),
+        ),
+        ['error [interactive] options.ids[0].type: "int x" is not a Dart type'],
       );
     });
 

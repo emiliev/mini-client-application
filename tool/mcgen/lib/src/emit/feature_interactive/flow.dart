@@ -84,7 +84,7 @@ String _navigator(IxModel m) {
             m.text('navigator.${o.name}', 'Leaves the feature: ${o.name}.'),
             indent: '  ',
           ) +
-          '  ${o.returns ?? 'void'} ${o.name}(${[for (final a in o.args) '$a id'].join(', ')});',
+          '  ${o.returns ?? 'void'} ${o.name}(${[for (final (i, a) in o.args.indexed) '$a ${i == 0 ? 'id' : 'id${i + 1}'}'].join(', ')});',
   ];
   return '${imports(argUris)}${argUris.isEmpty ? '' : '\n\n'}'
       '${docBlock(nav.doc)}abstract interface class ${m.navigator} {\n'

@@ -24,6 +24,7 @@ import 'package:mcgen/src/core/diagnostics.dart';
 import 'package:mcgen/src/core/naming.dart';
 import 'package:mcgen/src/core/spec/spec.dart';
 import 'package:mcgen/src/emit/common/options_reader.dart';
+import 'package:mcgen/src/emit/feature_interactive/text.dart' show escapeTpl;
 
 class IxId {
   const IxId(this.name, this.type, this.doc);
@@ -173,19 +174,23 @@ class IxModel {
       x.only(const ['name', 'type', 'doc']);
       return IxRequestField(x.str('name'), x.str('type'), x.optStr('doc'));
     });
+    String Function(String) esc = escapeTpl;
+    Map<String, String> escaped(Map<String, String> x) => {
+      for (final e in x.entries) e.key: esc(e.value),
+    };
     m.files = r.strMap('files');
     m.names = r.strMap('names');
-    m.play = r.strMap('play');
-    m.results = r.strMap('results');
+    m.play = escaped(r.strMap('play'));
+    m.results = escaped(r.strMap('results'));
     m.tests = r.strMap('tests');
-    m.prose = r.strMap('prose');
+    m.prose = escaped(r.strMap('prose'));
     m.view = r.items('view', (x) {
       x.only(const ['name', 'type', 'from', 'doc']);
       return IxViewField(
         x.str('name'),
         x.str('type'),
-        x.str('from'),
-        x.optStr('doc'),
+        esc(x.str('from')),
+        x.optStr('doc') == null ? null : esc(x.optStr('doc')!),
       );
     });
     return m;
@@ -338,6 +343,54 @@ class IxModel {
     if (openMethod != null && !lowerCamel.hasMatch(openMethod)) {
       err('options.results.open', '"$openMethod" is not a method name');
     }
+    // The results events are start, save, retry and playAgain: the open
+    // event is named after its navigator method and must not collide.
+    if (const ['start', 'save', 'retry', 'playAgain'].contains(openMethod)) {
+      err(
+        'options.results.open',
+        '"$openMethod" is the name of a results event; name the navigator '
+            'method otherwise',
+      );
+    }
+    const flowMembers = [
+      'navigator',
+      'clock',
+      'nextSeed',
+      'seed',
+      'key',
+      'linked',
+      'build',
+      'hashCode',
+      'runtimeType',
+      'toString',
+    ];
+    for (final (i, f) in m.request.indexed) {
+      if (flowMembers.contains(f.name)) {
+        err(
+          'options.request[$i].name',
+          '"${f.name}" is a member of the flow; name the request field '
+              'otherwise',
+        );
+      }
+    }
+    final type = RegExp(r'^[A-Za-z_][A-Za-z0-9_]*(<[A-Za-z0-9_<>?, ]+>)?\??$');
+    void typed(String path, String? value) {
+      if (value != null && !type.hasMatch(value)) {
+        err(path, '"$value" is not a Dart type');
+      }
+    }
+
+    for (final (i, id) in m.ids.indexed) {
+      typed('options.ids[$i].type', id.type);
+    }
+    for (final (i, f) in m.request.indexed) {
+      typed('options.request[$i].type', f.type);
+    }
+    for (final (i, f) in m.view.indexed) {
+      typed('options.view[$i].type', f.type);
+    }
+    typed('options.play.hint_flags_type', m.play['hint_flags_type']);
+    typed('options.results.server_type', m.results['server_type']);
     if (m.timed && m.view.isNotEmpty) {
       for (final need in const ['remainingMs', 'paused']) {
         if (!m.view.any((v) => v.name == need)) {
@@ -370,12 +423,8 @@ class IxModel {
     if (m.view.isEmpty)
       err('options.view', 'options.view needs the play view fields');
     final viewNames = {for (final v in m.view) v.name};
-    for (final need in const ['question', 'paused', 'confirmingQuit']) {
-      if (need == 'paused' && !m.timed) continue;
-      if (need == 'question') continue;
-      if (!viewNames.contains(need)) {
-        err('options.view', 'options.view needs the field "$need"');
-      }
+    if (!viewNames.contains('confirmingQuit')) {
+      err('options.view', 'options.view needs the field "confirmingQuit"');
     }
     final methods = {for (final o in spec.navigator!.outbound) o.name: o};
     final openName = m.results['open'];
@@ -390,10 +439,14 @@ class IxModel {
         );
       }
     }
-    if (!methods.containsKey('requestSignIn')) {
+    final signIn = methods['requestSignIn'];
+    if (signIn == null ||
+        signIn.args.isNotEmpty ||
+        '${signIn.returns}' != 'Future<bool>') {
       err(
         'navigator',
-        'an interactive navigator needs requestSignIn() (plan 01 section 6.1)',
+        'an interactive navigator needs requestSignIn() -> Future<bool> '
+            '(plan 01 section 6.1)',
       );
     }
     final argTypes = {for (final o in spec.navigator!.outbound) ...o.args};

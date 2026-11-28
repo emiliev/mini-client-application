@@ -74,3 +74,13 @@ Add the IX archetype. `trivia_quiz` must round-trip. It is the only IX module, s
   - a skeleton for the engine, the pages and the env (P2-09's widget DSL);
   - buildgen deriving the `engine_srcs.txt` lane, so the engine-purity check can become a template;
   - `wire` routing for an IX flow (T-0079).
+
+## Review round (ADR-0015's single fix round)
+- 2026-11-28 (Engineer): `/code-review` found 4 important issues, each a spec that lint accepted and that generated code which would not compile.
+  1. `requestSignIn` must take no argument and answer `Future<bool>`.
+  2. A navigator method with several arguments gets distinct parameter names (`id`, `id2`, ...).
+  3. `results.open` cannot be `start`, `save`, `retry` or `playAgain`.
+  4. A request field cannot be named `navigator`, `clock`, `nextSeed`, `seed`, `key`, `linked` (nor `build`, `hashCode`, `runtimeType`, `toString`).
+  - **Nits fixed:** a `<<word>>` in a prose slot or a snippet is text, not a template variable; `ids[].type`, `request[].type`, `view[].type`, `hint_flags_type` and `server_type` are checked for type syntax; the duplicate `paused` diagnostic is gone.
+  - **Accepted by the TL:** the 86 % hand share, the owned scoring feature and architecture test, and the probes reusing `trivia_quiz`'s hand domain.
+  - **Tests:** `T-0078-AC3 requestSignIn takes no argument and answers a Future<bool>`, `T-0078-AC3 the open method cannot be named like a results event, and a request field cannot be named like a flow member`, `T-0078-AC3 a type that is not a Dart type is a lint error`, `T-0078-AC3 a navigator method with several arguments gets distinct parameter names`, `T-0078-AC3 a <<word>> in a prose slot or a snippet is text, not a template variable`.

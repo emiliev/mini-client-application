@@ -1,28 +1,27 @@
-INFO: Invocation ID: 5948912c-8d11-499f-80c0-0460033c562c
+INFO: Invocation ID: ad1c4cdf-c829-49e7-acdd-cec1544026df
 Computing main repo mapping: 
 Loading: 
 Loading: 0 packages loaded
-Analyzing: 653 targets (16 packages loaded)
-Analyzing: 653 targets (16 packages loaded, 0 targets configured)
-Analyzing: 653 targets (16 packages loaded, 50 targets configured)
+Analyzing: 653 targets (48 packages loaded, 0 targets configured)
+Analyzing: 653 targets (48 packages loaded, 133 targets configured)
 
-INFO: From DartCodegen @@//spike/api_envelope:_api_response_json_part:
-[WARNING] rules_dart_ext: You are missing a required dependency on json_annotation in the "dependencies" section of your pubspec with a lower bound of at least "4.12.0".
-Analyzing: 653 targets (20 packages loaded, 3775 targets configured, 821 aspect applications)
-[45,849 / 46,309] 8 / 111 tests; Compiling Dart kernel module utility/mc_test_utils/fonts_test.flutter_entry.kmod; 0s disk-cache ... (11 actions, 0 running)
-Analyzing: 653 targets (21 packages loaded, 3924 targets configured, 1260 aspect applications)
-[101,904 / 102,132] 129 / 151 tests; Writing file spike/bdd_sample/bdd_test.dart_analyze.summary.proj/src/spike/bdd_sample/pubspec.yaml; 0s local ... (13 actions, 2 running)
-Analyzing: 653 targets (21 packages loaded, 3966 targets configured, 1390 aspect applications)
-[108,872 / 108,883] 185 / 186 tests; [Prepa] Writing file feature/auth/auth_signin/architecture_test.dart_analyze.summary.proj/.dart_tool/src_manifest.txt ... (4 actions, 0 running)
-INFO: From DartCodegen @@//spike/api_envelope:_api_response_json_part:
-[WARNING] rules_dart_ext: You are missing a required dependency on json_annotation in the "dependencies" section of your pubspec with a lower bound of at least "4.12.0".
-Analyzing: 653 targets (21 packages loaded, 4007 targets configured, 1494 aspect applications)
-[110,672 / 110,686] 227 / 229 tests; Writing file utility/mc_paging/purity_test.dart_analyze.summary.proj/analysis_options.yaml; 0s local ... (8 actions, 4 running)
-INFO: Analyzed 653 targets (21 packages loaded, 4025 targets configured, 1531 aspect applications).
+Analyzing: 653 targets (97 packages loaded, 10940 targets configured, 1152 aspect applications)
+[14,015 / 14,387] 30 / 31 tests; checking cached actions
+Analyzing: 653 targets (97 packages loaded, 11075 targets configured, 1581 aspect applications)
+[31,774 / 31,774] 84 / 85 tests; no actions running
+Analyzing: 653 targets (97 packages loaded, 11163 targets configured, 1808 aspect applications)
+[50,456 / 51,301] 124 / 126 tests; checking cached actions
+Analyzing: 653 targets (97 packages loaded, 11226 targets configured, 1975 aspect applications)
+[69,832 / 69,946] 161 / 162 tests; checking cached actions
+Analyzing: 653 targets (97 packages loaded, 11285 targets configured, 2133 aspect applications)
+[98,729 / 101,872] 184 / 188 tests; checking cached actions
+Analyzing: 653 targets (97 packages loaded, 11328 targets configured, 2266 aspect applications)
+[110,371 / 110,381] 219 / 220 tests; checking cached actions
+INFO: Analyzed 653 targets (97 packages loaded, 11351 targets configured, 2319 aspect applications).
 INFO: Found 406 targets and 247 test targets...
-INFO: Elapsed time: 7.701s, Critical Path: 0.21s
-INFO: 17769 processes: 2232 action cache hit, 1910 disk cache hit, 15859 internal.
-INFO: Build completed successfully, 17769 total actions
+INFO: Elapsed time: 7.131s, Critical Path: 0.13s
+INFO: 1 process: 107627 action cache hit, 1 internal.
+INFO: Build completed successfully, 1 total action
 //app/mini_client:analytics_screens_test                        (cached) PASSED in 6.0s
 //app/mini_client:app_test                                      (cached) PASSED in 2.4s
 //app/mini_client:bdd_test                                      (cached) PASSED in 1.9s
