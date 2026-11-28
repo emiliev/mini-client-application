@@ -26,8 +26,7 @@ void main() {
     expect(r.out, isNot(contains('analysed')));
   }, skip: skip);
 
-  test('T-0080-AC2 gen --check does not analyse unless asked, and an '
-      'exemplar is never analysed', () {
+  test('T-0080-AC2 gen --check does not analyse', () {
     final check = genInRepo(
       'zzanschk',
       specOf('zz_sc_plain', 'zzanschk'),

@@ -75,25 +75,24 @@ void _write(String path, String text) {
     if (e.key.startsWith('@') || e.value is! String) continue;
     final message = e.value! as String;
     final meta = json['@${e.key}'];
-    final placeholders = meta is Map && meta['placeholders'] is Map
+    final declared = meta is Map && meta['placeholders'] is Map
         ? (meta['placeholders']! as Map).cast<String, Object?>()
         : const <String, Object?>{};
-    // gen-l10n orders the parameters by their first use in the message.
-    final order = <String>[];
-    for (final m in RegExp(r'\{(\w+)').allMatches(message)) {
-      final n = m[1]!;
-      if (placeholders.containsKey(n) && !order.contains(n)) order.add(n);
-    }
-    for (final n in placeholders.keys) {
-      if (!order.contains(n)) order.add(n);
-    }
-    if (order.isEmpty) {
+    // As gen-l10n does (flutter_tools, lib/src/localizations/
+    // gen_l10n_types.dart, class Message): the placeholders of `@key` in
+    // declaration order, then those the message uses without declaring them,
+    // sorted by name; `num` for a plural, `String` for a select, `Object`
+    // otherwise.
+    final params = <(String, String)>[
+      for (final d in declared.entries) (d.key, _type(d.value)),
+      ...undeclaredPlaceholders(message, declared.keys.toSet()),
+    ];
+    if (params.isEmpty) {
       members.writeln('  String get ${e.key};');
     } else {
-      final params = [
-        for (final n in order) '${_type(placeholders[n])} $n',
-      ].join(', ');
-      members.writeln('  String ${e.key}($params);');
+      members.writeln(
+        '  String ${e.key}(${[for (final (n, t) in params) '$t $n'].join(', ')});',
+      );
     }
   }
   return (
@@ -129,4 +128,80 @@ String _type(Object? placeholder) {
     'String' => 'String',
     _ => 'Object',
   };
+}
+
+/// The placeholders [message] uses that [declared] does not: (name, type),
+/// sorted by name.
+List<(String, String)> undeclaredPlaceholders(
+  String message,
+  Set<String> declared,
+) {
+  final types = <String, String>{};
+  _scan(message, 0, types, declared, nested: false);
+  return [for (final k in types.keys.toList()..sort()) (k, types[k]!)];
+}
+
+/// Scans ICU text from [i]; at [nested], up to the `}` that closes the
+/// option body. Returns the offset after what it read.
+int _scan(
+  String m,
+  int i,
+  Map<String, String> types,
+  Set<String> declared, {
+  required bool nested,
+}) {
+  void note(String name, String type) {
+    if (declared.contains(name)) return;
+    // A typed use (plural, select) wins over a plain one.
+    if (types[name] == null || types[name] == 'Object') types[name] = type;
+  }
+
+  while (i < m.length) {
+    final c = m[i];
+    if (c == '}' && nested) return i + 1;
+    if (c != '{') {
+      i++;
+      continue;
+    }
+    final head = RegExp(r'\{\s*(\w+)\s*').matchAsPrefix(m, i);
+    if (head == null) {
+      i++;
+      continue;
+    }
+    final name = head[1]!;
+    i = head.end;
+    if (i < m.length && m[i] == '}') {
+      note(name, 'Object');
+      i++;
+      continue;
+    }
+    final kind = RegExp(r',\s*(\w+)\s*').matchAsPrefix(m, i);
+    if (kind == null) continue;
+    i = kind.end;
+    final type = kind[1];
+    if (type != 'plural' && type != 'select' && type != 'selectordinal') {
+      note(name, 'Object');
+      // Skip to the end of this placeholder.
+      var depth = 1;
+      while (i < m.length && depth > 0) {
+        if (m[i] == '{') depth++;
+        if (m[i] == '}') depth--;
+        i++;
+      }
+      continue;
+    }
+    note(name, type == 'select' ? 'String' : 'num');
+    // `, key {body} key {body} }`
+    if (i < m.length && m[i] == ',') i++;
+    while (i < m.length && m[i] != '}') {
+      final key = RegExp(r'\s*(=\d+|\w+)\s*\{').matchAsPrefix(m, i);
+      if (key == null) {
+        i++;
+        continue;
+      }
+      i = _scan(m, key.end, types, declared, nested: true);
+    }
+    if (i < m.length) i++; // the closing brace of the placeholder
+  }
+  return i;
 }

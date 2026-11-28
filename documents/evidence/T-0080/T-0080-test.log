@@ -1,310 +1,33 @@
 $ test //...
-INFO: Invocation ID: 56d89c24-615f-4359-8d0b-8a7e1bfbd2d2
+Starting local Bazel server (9.3.0) and connecting to it...
+INFO: Invocation ID: 48732d41-e06a-40cf-9d21-f7e44cc06260
 Computing main repo mapping: 
 Loading: 
-Loading: 0 packages loaded
-Analyzing: 653 targets (42 packages loaded, 0 targets configured)
-Analyzing: 653 targets (42 packages loaded, 480 targets configured)
+Loading: 1 packages loaded
+Analyzing: 653 targets (91 packages loaded, 6 targets configured)
+Analyzing: 653 targets (91 packages loaded, 6 targets configured)
 
-INFO: From DartCodegen @@//spike/api_envelope:_api_response_json_part:
-[WARNING] rules_dart_ext: You are missing a required dependency on json_annotation in the "dependencies" section of your pubspec with a lower bound of at least "4.12.0".
-INFO: From DartCodegen @@//utility/mc_api_client:_api_page_json_part:
-[WARNING] rules_dart_ext: You are missing a required dependency on json_annotation in the "dependencies" section of your pubspec with a lower bound of at least "4.12.0".
-Analyzing: 653 targets (50 packages loaded, 4382 targets configured, 763 aspect applications)
-[10,012 / 11,272] 53 / 69 tests; Writing file utility/mc_fixtures_commerce/cart_test.flutter_entry.kmod.package_config.json; 0s local ... (13 actions, 2 running)
-Analyzing: 653 targets (50 packages loaded, 4490 targets configured, 1142 aspect applications)
-[22,846 / 24,941] 94 / 104 tests; Compiling Dart kernel module ../ai_rules_dart++pub+ext_pub_deps__get_it/get_it.kmod [for tool]; 0s disk-cache ... (13 actions, 0 running)
-INFO: From DartCodegen @@//feature/trivia/trivia_quiz:_trivia_dto_json_part:
-[WARNING] rules_dart_ext: You are missing a required dependency on json_annotation in the "dependencies" section of your pubspec with a lower bound of at least "4.12.0".
-INFO: From DartCodegen @@//feature/characters/characters_search:_character_dto_json_part:
-[WARNING] rules_dart_ext: You are missing a required dependency on json_annotation in the "dependencies" section of your pubspec with a lower bound of at least "4.12.0".
-INFO: From DartCodegen @@//feature/discovery/discovery_search:_search_dto_json_part:
-[WARNING] rules_dart_ext: You are missing a required dependency on json_annotation in the "dependencies" section of your pubspec with a lower bound of at least "4.12.0".
-INFO: From DartCodegen @@//feature/characters/characters_details:_character_dto_json_part:
-[WARNING] rules_dart_ext: You are missing a required dependency on json_annotation in the "dependencies" section of your pubspec with a lower bound of at least "4.12.0".
-INFO: From DartCodegen @@//feature/store/store_home:_store_dto_json_part:
-[WARNING] rules_dart_ext: You are missing a required dependency on json_annotation in the "dependencies" section of your pubspec with a lower bound of at least "4.12.0".
-INFO: From DartCodegen @@//spike/api_envelope:_api_response_json_part:
-[WARNING] rules_dart_ext: You are missing a required dependency on json_annotation in the "dependencies" section of your pubspec with a lower bound of at least "4.12.0".
-INFO: From DartCodegen @@//feature/library/library_reading_list_editor:_reading_list_dto_json_part:
-[WARNING] rules_dart_ext: You are missing a required dependency on json_annotation in the "dependencies" section of your pubspec with a lower bound of at least "4.12.0".
-Analyzing: 653 targets (51 packages loaded, 4733 targets configured, 1516 aspect applications)
-[34,012 / 35,700] 96 / 143 tests; [Prepa] Creating symlink feature/characters/characters_details/_character_freezed.pkg_roots.e48ff8ad040f8cff/dio/lib/src/compute/compute.dart ... (2 actions, 0 running)
-INFO: From DartCodegen @@//feature/comics/comics_details:_comic_dto_json_part:
-[WARNING] rules_dart_ext: You are missing a required dependency on json_annotation in the "dependencies" section of your pubspec with a lower bound of at least "4.12.0".
-Analyzing: 653 targets (51 packages loaded, 4819 targets configured, 1716 aspect applications)
-[42,327 / 47,763] 101 / 190 tests; Writing file feature/characters/characters_list/architecture_test.dart_analyze.summary.proj/.dart_tool/src_manifest.txt; 0s local ... (12 actions, 1 running)
-INFO: From DartAggregateCodegen @@//feature/comics/comics_details:di_config:
-Missing dependencies in comics_details/src/di/di_initializer.dart
-
-[ComicDetailsBloc] depends on unregistered type [FeatureFlowController<(ComicsDetailsFlowState)>] , from package:mc_bloc_kit/mc_bloc_kit.dart
-[ComicDetailsBloc] depends on unregistered type [ComicsDetailsNavigator] , from package:comics_details/src/navigator/comics_details_navigator.dart
-[ComicDetailsBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-[ComicsDetailsApi] depends on unregistered type [Dio] , from package:dio/dio.dart
-[ComicFavouriteBloc] depends on unregistered type [FeatureFlowController<(ComicsDetailsFlowState)>] , from package:mc_bloc_kit/mc_bloc_kit.dart
-[ComicFavouriteBloc] depends on unregistered type [ComicsDetailsNavigator] , from package:comics_details/src/navigator/comics_details_navigator.dart
-[ComicFavouriteBloc] depends on unregistered type [SessionReader] , from package:mc_session/mc_session.dart
-[ComicFavouriteBloc] depends on unregistered type [EventBus] , from package:mc_event_bus/mc_event_bus.dart
-[ComicFavouriteBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-
-Did you forget to annotate the above class(s) or their implementation with @injectable? 
-or add the right environment keys?
------------------------------------------------------------------------- 
-
-Analyzing: 653 targets (51 packages loaded, 4886 targets configured, 1896 aspect applications)
-[52,607 / 57,512] 106 / 223 tests; [Prepa] Creating symlink external/ai_rules_dart++pub+ext_pub_deps__string_scanner/string_scanner.dart_analyzer_summary.summary_root/lib/string_scanner.dart ... (12 actions, 0 running)
-INFO: From DartAggregateCodegen @@//feature/settings/settings_appearance:di_config:
-Missing dependencies in settings_appearance/src/di/di_initializer.dart
-
-[AppearanceBloc] depends on unregistered type [AppearanceSettings] , from package:mc_appearance/mc_appearance.dart
-[AppearanceBloc] depends on unregistered type [SettingsAppearanceNavigator] , from package:settings_appearance/src/navigator/settings_appearance_navigator.dart
-[AppearanceBloc] depends on unregistered type [FeatureFlowController<(SettingsAppearanceFlowState)>] , from package:mc_bloc_kit/mc_bloc_kit.dart
-[AppearanceBloc] depends on unregistered type [AnalyticsTracker] , from package:mc_monitoring/mc_monitoring.dart
-[AppearanceBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-
-Did you forget to annotate the above class(s) or their implementation with @injectable? 
-or add the right environment keys?
------------------------------------------------------------------------- 
-
-INFO: From DartAggregateCodegen @@//feature/trivia/trivia_quiz:di_config:
-Missing dependencies in trivia_quiz/src/di/di_initializer.dart
-
-[TriviaQuizApi] depends on unregistered type [Dio] , from package:dio/dio.dart
-[TriviaResultsBloc] depends on unregistered type [FeatureFlowController<(TriviaQuizFlowState)>] , from package:mc_bloc_kit/mc_bloc_kit.dart
-[TriviaResultsBloc] depends on unregistered type [TriviaQuizNavigator] , from package:trivia_quiz/src/navigator/trivia_quiz_navigator.dart
-[TriviaResultsBloc] depends on unregistered type [SessionReader] , from package:mc_session/mc_session.dart
-[TriviaResultsBloc] depends on unregistered type [RoundSeeds] , from package:trivia_quiz/src/domain/model/round_seeds.dart
-[TriviaResultsBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-[TriviaSetupBloc] depends on unregistered type [FeatureFlowController<(TriviaQuizFlowState)>] , from package:mc_bloc_kit/mc_bloc_kit.dart
-[TriviaSetupBloc] depends on unregistered type [SessionReader] , from package:mc_session/mc_session.dart
-[TriviaSetupBloc] depends on unregistered type [RoundSeeds] , from package:trivia_quiz/src/domain/model/round_seeds.dart
-[TriviaSetupBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-[TriviaPlayBloc] depends on unregistered type [FeatureFlowController<(TriviaQuizFlowState)>] , from package:mc_bloc_kit/mc_bloc_kit.dart
-[TriviaPlayBloc] depends on unregistered type [FeatureFlagsReader] , from package:mc_feature_flags/mc_feature_flags.dart
-[TriviaPlayBloc] depends on unregistered type [AnalyticsTracker] , from package:mc_monitoring/mc_monitoring.dart
-[TriviaPlayBloc] depends on unregistered type [RoundSeeds] , from package:trivia_quiz/src/domain/model/round_seeds.dart
-[TriviaPlayBloc] depends on unregistered type [TriviaTicker] , from package:trivia_quiz/src/domain/time/trivia_ticker.dart
-[TriviaPlayBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-
-Did you forget to annotate the above class(s) or their implementation with @injectable? 
-or add the right environment keys?
------------------------------------------------------------------------- 
-
-INFO: Analyzed 653 targets (51 packages loaded, 4934 targets configured, 2031 aspect applications).
-[64,884 / 80,216] 111 / 247 tests; [Prepa] Creating symlink app/wiring/universe_wiring/_di_config_src_navigators_characters_list_navigator_impl_inj.pkg_roots.eea80eb9d5413f9f/sky__engine/lib/_internal/vm/bin/vmservice_server.dart ... (12 actions, 0 running)
-INFO: From DartAggregateCodegen @@//feature/library/library_reading_list_editor:di_config:
-Missing dependencies in library_reading_list_editor/src/di/di_initializer.dart
-
-[ComicPickerBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-[ReadingListEditorApi] depends on unregistered type [Dio] , from package:dio/dio.dart
-[ReadingListEditorBloc] depends on unregistered type [FeatureFlowController<(ReadingListEditorFlowState)>] , from package:mc_bloc_kit/mc_bloc_kit.dart
-[ReadingListEditorBloc] depends on unregistered type [ReadingListEditorNavigator] , from package:library_reading_list_editor/src/navigator/reading_list_editor_navigator.dart
-[ReadingListEditorBloc] depends on unregistered type [SessionReader] , from package:mc_session/mc_session.dart
-[ReadingListEditorBloc] depends on unregistered type [EventBus] , from package:mc_event_bus/mc_event_bus.dart
-[ReadingListEditorBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-
-Did you forget to annotate the above class(s) or their implementation with @injectable? 
-or add the right environment keys?
------------------------------------------------------------------------- 
-
-INFO: From DartAggregateCodegen @@//feature/characters/characters_search:di_config:
-Missing dependencies in characters_search/src/di/di_initializer.dart
-
-[CharactersSearchApi] depends on unregistered type [Dio] , from package:dio/dio.dart
-[CharactersSearchBloc] depends on unregistered type [FeatureFlowController<(CharactersSearchFlowState)>] , from package:mc_bloc_kit/mc_bloc_kit.dart
-[CharactersSearchBloc] depends on unregistered type [CharactersSearchNavigator] , from package:characters_search/src/navigator/characters_search_navigator.dart
-[CharactersSearchBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-[SearchHistory] depends on unregistered type [FileStore] , from package:mc_storage/mc_storage.dart
-
-Did you forget to annotate the above class(s) or their implementation with @injectable? 
-or add the right environment keys?
------------------------------------------------------------------------- 
-
-INFO: From DartAggregateCodegen @@//feature/settings/settings_home:di_config:
-Missing dependencies in settings_home/src/di/di_initializer.dart
-
-[AccountProfileReader] depends on unregistered type [Dio] , from package:dio/dio.dart
-[SettingsHomeBloc] depends on unregistered type [SessionReader] , from package:mc_session/mc_session.dart
-[SettingsHomeBloc] depends on unregistered type [AppearanceReader] , from package:mc_appearance/mc_appearance.dart
-[SettingsHomeBloc] depends on unregistered type [SettingsHomeNavigator] , from package:settings_home/src/navigator/settings_home_navigator.dart
-[SettingsHomeBloc] depends on unregistered type [AppConfig] , from package:mc_config/mc_config.dart
-[SettingsHomeBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-
-Did you forget to annotate the above class(s) or their implementation with @injectable? 
-or add the right environment keys?
------------------------------------------------------------------------- 
-
-[81,147 / 97,605] 122 / 247 tests; [Prepa] Creating symlink app/wiring/library_wiring/_di_config_src_navigators_reading_list_editor_navigator_impl_inj.pkg_roots.49a3c91fc792ba06/flutter/lib/src/material/animated_icons/data/ellipsis_search.g.dart ... (13 actions, 0 running)
-INFO: From DartAggregateCodegen @@//feature/discovery/discovery_search:di_config:
-Missing dependencies in discovery_search/src/di/di_initializer.dart
-
-[SearchHistory] depends on unregistered type [FileStore] , from package:mc_storage/mc_storage.dart
-[DiscoverySearchApi] depends on unregistered type [Dio] , from package:dio/dio.dart
-[DiscoverySearchBloc] depends on unregistered type [FeatureFlowController<(DiscoverySearchFlowState)>] , from package:mc_bloc_kit/mc_bloc_kit.dart
-[DiscoverySearchBloc] depends on unregistered type [DiscoverySearchNavigator] , from package:discovery_search/src/navigator/discovery_search_navigator.dart
-[DiscoverySearchBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-
-Did you forget to annotate the above class(s) or their implementation with @injectable? 
-or add the right environment keys?
------------------------------------------------------------------------- 
-
-INFO: From DartAggregateCodegen @@//feature/auth/auth_signin:di_config:
-Missing dependencies in auth_signin/src/di/di_initializer.dart
-
-[AuthSignInBloc] depends on unregistered type [FeatureFlowController<(AuthSignInFlowState)>] , from package:mc_bloc_kit/mc_bloc_kit.dart
-[AuthSignInBloc] depends on unregistered type [SessionReader] , from package:mc_session/mc_session.dart
-[AuthSignInBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-[AuthSignInRepository] depends on unregistered type [AuthApi] , from package:mc_api_auth/mc_api_auth.dart
-
-Did you forget to annotate the above class(s) or their implementation with @injectable? 
-or add the right environment keys?
------------------------------------------------------------------------- 
-
-INFO: From DartAggregateCodegen @@//feature/characters/characters_details:di_config:
-Missing dependencies in characters_details/src/di/di_initializer.dart
-
-[CharacterDetailsBloc] depends on unregistered type [FeatureFlowController<(CharacterDetailsFlowState)>] , from package:mc_bloc_kit/mc_bloc_kit.dart
-[CharacterDetailsBloc] depends on unregistered type [CharacterDetailsNavigator] , from package:characters_details/src/navigator/characters_details_navigator.dart
-[CharacterDetailsBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-[CharacterDetailsApi] depends on unregistered type [Dio] , from package:dio/dio.dart
-[CharacterFavouriteBloc] depends on unregistered type [FeatureFlowController<(CharacterDetailsFlowState)>] , from package:mc_bloc_kit/mc_bloc_kit.dart
-[CharacterFavouriteBloc] depends on unregistered type [CharacterDetailsNavigator] , from package:characters_details/src/navigator/characters_details_navigator.dart
-[CharacterFavouriteBloc] depends on unregistered type [SessionReader] , from package:mc_session/mc_session.dart
-[CharacterFavouriteBloc] depends on unregistered type [EventBus] , from package:mc_event_bus/mc_event_bus.dart
-[CharacterFavouriteBloc] depends on unregistered type [AnalyticsTracker] , from package:mc_monitoring/mc_monitoring.dart
-[CharacterFavouriteBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-
-Did you forget to annotate the above class(s) or their implementation with @injectable? 
-or add the right environment keys?
------------------------------------------------------------------------- 
-
-[96,133 / 109,998] 148 / 247 tests; [Prepa] Creating symlink app/wiring/commerce_wiring/_store_routes_go_router_part.pkg_roots.920bce7003d27ae0/flutter/lib/src/cupertino/nav_bar.dart ... (13 actions, 0 running)
-INFO: From DartAggregateCodegen @@//feature/store/store_home:di_config:
-Missing dependencies in store_home/src/di/di_initializer.dart
-
-[CartSummaryBloc] depends on unregistered type [StoreHomeNavigator] , from package:store_home/src/navigator/store_home_navigator.dart
-[CartSummaryBloc] depends on unregistered type [SessionReader] , from package:mc_session/mc_session.dart
-[CartSummaryBloc] depends on unregistered type [AnalyticsTracker] , from package:mc_monitoring/mc_monitoring.dart
-[CartSummaryBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-[BannersBloc] depends on unregistered type [FeatureFlowController<(StoreHomeFlowState)>] , from package:mc_bloc_kit/mc_bloc_kit.dart
-[BannersBloc] depends on unregistered type [StoreHomeNavigator] , from package:store_home/src/navigator/store_home_navigator.dart
-[BannersBloc] depends on unregistered type [AnalyticsTracker] , from package:mc_monitoring/mc_monitoring.dart
-[BannersBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-[FeaturedBloc] depends on unregistered type [StoreHomeNavigator] , from package:store_home/src/navigator/store_home_navigator.dart
-[FeaturedBloc] depends on unregistered type [AnalyticsTracker] , from package:mc_monitoring/mc_monitoring.dart
-[FeaturedBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-[StoreHomeApi] depends on unregistered type [Dio] , from package:dio/dio.dart
-[DealsBloc] depends on unregistered type [StoreHomeNavigator] , from package:store_home/src/navigator/store_home_navigator.dart
-[DealsBloc] depends on unregistered type [StoreClock] , from package:store_home/src/domain/model/store_clock.dart
-[DealsBloc] depends on unregistered type [AnalyticsTracker] , from package:mc_monitoring/mc_monitoring.dart
-[DealsBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-[CategoriesBloc] depends on unregistered type [FeatureFlowController<(StoreHomeFlowState)>] , from package:mc_bloc_kit/mc_bloc_kit.dart
-[CategoriesBloc] depends on unregistered type [AnalyticsTracker] , from package:mc_monitoring/mc_monitoring.dart
-[CategoriesBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-[CategoryProductsBloc] depends on unregistered type [FeatureFlowController<(StoreHomeFlowState)>] , from package:mc_bloc_kit/mc_bloc_kit.dart
-[CategoryProductsBloc] depends on unregistered type [StoreHomeNavigator] , from package:store_home/src/navigator/store_home_navigator.dart
-[CategoryProductsBloc] depends on unregistered type [AnalyticsTracker] , from package:mc_monitoring/mc_monitoring.dart
-[CategoryProductsBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-
-Did you forget to annotate the above class(s) or their implementation with @injectable? 
-or add the right environment keys?
------------------------------------------------------------------------- 
-
-INFO: From DartAggregateCodegen @@//feature/characters/characters_list:di_config:
-Missing dependencies in characters_list/src/di/di_initializer.dart
-
-[CharacterPreviewBloc] depends on unregistered type [CharactersListNavigator] , from package:characters_list/src/navigator/characters_list_navigator.dart
-[CharacterPreviewBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-[CharactersListBloc] depends on unregistered type [FeatureFlowController<(CharactersListFlowState)>] , from package:mc_bloc_kit/mc_bloc_kit.dart
-[CharactersListBloc] depends on unregistered type [CharactersListNavigator] , from package:characters_list/src/navigator/characters_list_navigator.dart
-[CharactersListBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-[RelatedComicsBloc] depends on unregistered type [CharactersListNavigator] , from package:characters_list/src/navigator/characters_list_navigator.dart
-[RelatedComicsBloc] depends on unregistered type [Monitoring] , from package:mc_monitoring/mc_monitoring.dart
-[CharactersListApi] depends on unregistered type [Dio] , from package:dio/dio.dart
-
-Did you forget to annotate the above class(s) or their implementation with @injectable? 
-or add the right environment keys?
------------------------------------------------------------------------- 
-
-[110,639 / 111,107] 192 / 247 tests; Writing file feature/discovery/discovery_search/golden_test.dart_analyze.summary.proj/.dart_tool/package_config.json; 0s local ... (12 actions, 2 running)
-INFO: From DartAggregateCodegen @@//app/wiring/publishing_wiring:di_config:
-Missing dependencies in publishing_wiring/src/di/di_initializer.dart
-
-[ComicsDetailsNavigatorImpl] depends on unregistered type [RouterRef] , from package:app_core/app_core.dart
-[ComicsDetailsNavigatorImpl] depends on unregistered type [SessionReader] , from package:mc_session/mc_session.dart
-
-Did you forget to annotate the above class(s) or their implementation with @injectable? 
-or add the right environment keys?
------------------------------------------------------------------------- 
-
-INFO: From DartAggregateCodegen @@//app/wiring/discovery_wiring:di_config:
-Missing dependencies in discovery_wiring/src/di/di_initializer.dart
-
-[DiscoverySearchNavigatorImpl] depends on unregistered type [RouterRef] , from package:app_core/app_core.dart
-
-Did you forget to annotate the above class(s) or their implementation with @injectable? 
-or add the right environment keys?
------------------------------------------------------------------------- 
-
-INFO: From DartAggregateCodegen @@//app/wiring/chronicle_wiring:di_config:
-Missing dependencies in chronicle_wiring/src/di/di_initializer.dart
-
-[TriviaQuizNavigatorImpl] depends on unregistered type [RouterRef] , from package:app_core/app_core.dart
-[TriviaQuizNavigatorImpl] depends on unregistered type [SessionReader] , from package:mc_session/mc_session.dart
-
-Did you forget to annotate the above class(s) or their implementation with @injectable? 
-or add the right environment keys?
------------------------------------------------------------------------- 
-
-INFO: From DartAggregateCodegen @@//app/wiring/commerce_wiring:di_config:
-Missing dependencies in commerce_wiring/src/di/di_initializer.dart
-
-[StoreHomeNavigatorImpl] depends on unregistered type [RouterRef] , from package:app_core/app_core.dart
-[StoreHomeNavigatorImpl] depends on unregistered type [SessionReader] , from package:mc_session/mc_session.dart
-
-Did you forget to annotate the above class(s) or their implementation with @injectable? 
-or add the right environment keys?
------------------------------------------------------------------------- 
-
-INFO: From DartAggregateCodegen @@//app/wiring/library_wiring:di_config:
-Missing dependencies in library_wiring/src/di/di_initializer.dart
-
-[ReadingListEditorNavigatorImpl] depends on unregistered type [RouterRef] , from package:app_core/app_core.dart
-[ReadingListEditorNavigatorImpl] depends on unregistered type [SessionReader] , from package:mc_session/mc_session.dart
-
-Did you forget to annotate the above class(s) or their implementation with @injectable? 
-or add the right environment keys?
------------------------------------------------------------------------- 
-
-INFO: From DartAggregateCodegen @@//app/wiring/universe_wiring:di_config:
-Missing dependencies in universe_wiring/src/di/di_initializer.dart
-
-[CharactersListNavigatorImpl] depends on unregistered type [RouterRef] , from package:app_core/app_core.dart
-[CharacterDetailsNavigatorImpl] depends on unregistered type [RouterRef] , from package:app_core/app_core.dart
-[CharacterDetailsNavigatorImpl] depends on unregistered type [SessionReader] , from package:mc_session/mc_session.dart
-[CharactersSearchNavigatorImpl] depends on unregistered type [RouterRef] , from package:app_core/app_core.dart
-
-Did you forget to annotate the above class(s) or their implementation with @injectable? 
-or add the right environment keys?
------------------------------------------------------------------------- 
-
-INFO: From DartAggregateCodegen @@//app/wiring/account_wiring:di_config:
-Missing dependencies in account_wiring/src/di/di_initializer.dart
-
-[SettingsAppearanceNavigatorImpl] depends on unregistered type [RouterRef] , from package:app_core/app_core.dart
-[SettingsAppearanceNavigatorImpl] depends on unregistered type [SessionReader] , from package:mc_session/mc_session.dart
-[SettingsHomeNavigatorImpl] depends on unregistered type [RouterRef] , from package:app_core/app_core.dart
-[SettingsHomeNavigatorImpl] depends on unregistered type [SessionReader] , from package:mc_session/mc_session.dart
-[SettingsHomeNavigatorImpl] depends on unregistered type [AuthApi] , from package:mc_api_auth/mc_api_auth.dart
-
-Did you forget to annotate the above class(s) or their implementation with @injectable? 
-or add the right environment keys?
------------------------------------------------------------------------- 
-
+Analyzing: 653 targets (353 packages loaded, 21276 targets configured)
+[20 / 20] no actions running
+Analyzing: 653 targets (388 packages loaded, 22731 targets configured, 1165 aspect applications)
+[950 / 1,519] checking cached actions
+Analyzing: 653 targets (388 packages loaded, 22953 targets configured, 1852 aspect applications)
+[9,221 / 9,500] 63 / 67 tests; checking cached actions
+Analyzing: 653 targets (388 packages loaded, 23027 targets configured, 2126 aspect applications)
+[19,207 / 19,208] 104 / 104 tests; checking cached actions
+Analyzing: 653 targets (388 packages loaded, 23140 targets configured, 2394 aspect applications)
+[30,896 / 30,897] 178 / 179 tests; checking cached actions
+Analyzing: 653 targets (388 packages loaded, 23250 targets configured, 2673 aspect applications)
+[54,536 / 55,867] 203 / 215 tests; checking cached actions
+Analyzing: 653 targets (388 packages loaded, 23272 targets configured, 2853 aspect applications)
+[75,236 / 76,193] 221 / 223 tests; checking cached actions
+Analyzing: 653 targets (388 packages loaded, 23329 targets configured, 3029 aspect applications)
+[103,621 / 108,361] 228 / 246 tests; checking cached actions
+INFO: Analyzed 653 targets (388 packages loaded, 23330 targets configured, 3036 aspect applications).
 INFO: Found 406 targets and 247 test targets...
-INFO: Elapsed time: 9.713s, Critical Path: 0.41s
-INFO: 105582 processes: 481 action cache hit, 2670 disk cache hit, 102912 internal.
-INFO: Build completed successfully, 105582 total actions
+INFO: Elapsed time: 10.196s, Critical Path: 0.20s
+INFO: 1 process: 111165 action cache hit, 1 internal.
+INFO: Build completed successfully, 1 total action
 //app/mini_client:analytics_screens_test                        (cached) PASSED in 4.9s
 //app/mini_client:app_test                                      (cached) PASSED in 3.2s
 //app/mini_client:bdd_test                                      (cached) PASSED in 2.3s

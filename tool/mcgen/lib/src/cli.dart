@@ -163,6 +163,13 @@ int runMcgen(
       archetypes ?? registry.archetypes,
       dartExecutable,
     );
+    if (command == 'gen' && opts.flag('check') && _analyzeAsked(opts)) {
+      throw _UsageError(
+        '--analyze cannot go with --check: --check writes nothing, so the '
+        "files on disk are the last gen's, not what the spec renders now. "
+        'Run `gen` without --check',
+      );
+    }
     final specs = command == 'wire'
         ? const <String>[]
         : session.resolve(opts.rest, all: opts.flag('all'), cwd: workDir);
@@ -198,9 +205,7 @@ int runMcgen(
         check: opts.flag('check'),
         force: opts.flag('force'),
         // On by default when gen writes; `--check` analyses only when asked.
-        analyze:
-            opts.flag('analyze') &&
-            (!opts.flag('check') || opts.wasParsed('analyze')),
+        analyze: opts.flag('analyze') && !opts.flag('check'),
         out: o,
         err: e,
       ),
@@ -497,16 +502,18 @@ class _Session {
     );
     if (issues.isEmpty) return false;
     err.writeln(
-      'mcgen gen: the analyzer found ${issues.length} problem(s) in generated code:',
+      'mcgen gen: the analyzer found ${issues.length} problem(s) in generated code (the lint gate fails on every severity):',
     );
     final specOf = {for (final r in requests) r.module: r.specPath};
     for (final i in issues) {
       err.writeln('  $i');
     }
     for (final m in {for (final i in issues) i.module}) {
-      err.writeln(
-        '  ${specOf[m]}: a spec that lints clean generated code that does not compile; fix the spec, or `mcgen spec lint` is missing a rule (P-129)',
-      );
+      if (specOf[m] case final spec?) {
+        err.writeln(
+          '  ${specNote(spec, issues.where((i) => i.module == m))}',
+        );
+      }
     }
     return true;
   }
@@ -573,3 +580,7 @@ class _Session {
     return drift.isEmpty && diags.isEmpty ? 0 : 1;
   }
 }
+
+/// Whether `--analyze` was given as such (not the default, not `--no-analyze`).
+bool _analyzeAsked(ArgResults opts) =>
+    opts.wasParsed('analyze') && opts.flag('analyze');

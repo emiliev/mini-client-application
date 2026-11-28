@@ -141,7 +141,7 @@ void main() {
       expect(path, 'lib/l10n/x_l10n.dart');
       expect(text, contains('abstract class XL10n'));
       expect(text, contains('String get title;'));
-      expect(text, contains('String count(String name, int n);'));
+      expect(text, contains('String count(int n, String name);'));
       expect(text, isNot(contains('@@locale')));
     });
   });

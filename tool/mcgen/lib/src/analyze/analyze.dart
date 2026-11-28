@@ -90,6 +90,64 @@ class AnalyzeIssue {
       '${role == null ? '' : ' [spec: $role]'}';
 }
 
+/// The line that points [specPath] out after the issues of its module: the
+/// wording follows the worst severity. The Bazel lint gate runs `dart analyze
+/// --fatal-infos` (ai_rules_dart's dart_analyze aspect), so every severity
+/// fails it.
+String specNote(String specPath, Iterable<AnalyzeIssue> issues) {
+  final compiles = !issues.any((i) => i.severity == 'ERROR');
+  return compiles
+      ? '$specPath: a spec that lints clean generated code the Bazel lint gate would fail on (it runs `dart analyze --fatal-infos`: infos and warnings fail it too); fix the spec, or `mcgen spec lint` is missing a rule (P-129)'
+      : '$specPath: a spec that lints clean generated code that does not compile; fix the spec, or `mcgen spec lint` is missing a rule (P-129)';
+}
+
+/// The issues of generators that failed: [failures] maps `dep:<package>` (a
+/// dependency overlay) or a module name to the tail of the generator's output.
+List<AnalyzeIssue> generatorIssues(
+  Map<String, String> failures,
+  List<AnalyzeRequest> requests,
+) {
+  return <AnalyzeIssue>[
+    // A dependency package whose generators failed is the environment's (or
+    // that package's) problem, not a spec's: named, and the modules' own
+    // diagnostics are kept.
+    for (final e in failures.entries)
+      if (e.key.startsWith('dep:'))
+        AnalyzeIssue(
+          module: e.key.substring(4),
+          file: 'pubspec.yaml',
+          line: 1,
+          column: 1,
+          severity: 'ERROR',
+          code: 'dependency_generator_failed',
+          message:
+              'the generators failed on the dependency package ${e.key.substring(4)}, so the code that uses it cannot be analysed (not a spec problem):\n${e.value}',
+        ),
+    for (final r in requests)
+      if (failures[r.module] case final out?)
+        () {
+          // The generator names the file it failed on (`E freezed on lib/...`).
+          final file =
+              RegExp(
+                r'^E \S+ on (lib/\S+?):',
+                multiLine: true,
+              ).firstMatch(out)?[1] ??
+              'pubspec.yaml';
+          return AnalyzeIssue(
+            module: r.module,
+            file: file,
+            line: 1,
+            column: 1,
+            severity: 'ERROR',
+            code: 'generator_failed',
+            message:
+                'a stock generator (freezed, json_serializable, retrofit) failed:\n$out',
+            role: roleOf(r.archetype, file),
+          );
+        }(),
+  ];
+}
+
 /// What an analysis cost, for the finding's numbers.
 class AnalyzeStats {
   final modules = <String, double>{};
@@ -134,7 +192,7 @@ List<AnalyzeIssue> analyzeModules(
   Directory(p.join(root, '.dart_tool', 'mcgen_analyze'))
       .createSync(recursive: true);
   final lock = File(p.join(root, '.dart_tool', 'mcgen_analyze', '.lock'));
-  _acquire(lock);
+  acquireAnalyzeLock(lock, onWait: (m) => stderr.writeln(m));
   try {
     return _analyze(root, requests, dart, stats);
   } finally {
@@ -142,27 +200,52 @@ List<AnalyzeIssue> analyzeModules(
   }
 }
 
-/// A mutex that holds across processes and isolates: whoever creates [lock]
-/// owns it. A lock older than ten minutes is a crashed run's, and is taken.
-void _acquire(File lock) {
+/// Takes [lock], a mutex that holds across processes and isolates: whoever
+/// creates it owns it, and writes its pid into it. A lock whose owner is dead
+/// (a crash, Ctrl-C) is taken over; a lock whose owner lives is waited for,
+/// with a note on [onWait] once. Any error but "exists" is rethrown.
+void acquireAnalyzeLock(File lock, {void Function(String)? onWait}) {
+  var told = false;
   while (true) {
     try {
       lock.createSync(exclusive: true);
+      lock.writeAsStringSync('$pid');
       return;
-    } on FileSystemException {
-      final age = DateTime.now().difference(lock.statSync().modified);
-      if (lock.existsSync() && age > const Duration(minutes: 10)) {
-        try {
-          lock.deleteSync();
-        } on FileSystemException {
-          // Someone else took it.
+    } on FileSystemException catch (e) {
+      if (e.osError?.errorCode != 17) rethrow;
+      final owner = _lockOwner(lock);
+      if (owner != null && !_alive(owner)) {
+        // Re-read before deleting: someone else may have taken it over.
+        if (_lockOwner(lock) == owner) {
+          try {
+            lock.deleteSync();
+          } on FileSystemException {
+            // Someone else took it.
+          }
         }
-      } else {
-        sleep(const Duration(milliseconds: 100));
+        continue;
       }
+      if (!told) {
+        told = true;
+        onWait?.call(
+          'mcgen: waiting for another analysis (pid ${owner ?? '?'}) of this '
+          'repo to finish; if none is running, delete ${lock.path}',
+        );
+      }
+      sleep(const Duration(milliseconds: 100));
     }
   }
 }
+
+int? _lockOwner(File lock) {
+  try {
+    return int.tryParse(lock.readAsStringSync().trim());
+  } on FileSystemException {
+    return null;
+  }
+}
+
+bool _alive(int pid) => Process.runSync('kill', ['-0', '$pid']).exitCode == 0;
 
 List<AnalyzeIssue> _analyze(
   String root,
@@ -191,7 +274,7 @@ List<AnalyzeIssue> _analyze(
     p.join(root, '.dart_tool', 'mcgen_analyze'),
   ).resolveSymbolicLinksSync();
   final dirs = <String>[];
-  final needGen = <(AnalyzeRequest, String)>[];
+  final needGen = <(String, String)>[];
   final setup = <String, double>{};
   // The first-party packages the modules depend on, whose own generated code
   // is missing from the tree (mc_paging's freezed state, mc_l10n_core's
@@ -211,7 +294,7 @@ List<AnalyzeIssue> _analyze(
       const {},
     );
     if (_needsGenerators(dir) && !_upToDate(dir)) {
-      needGen.add((requests.first, dir));
+      needGen.add(('dep:$name', dir));
     }
   }
   for (final r in requests) {
@@ -228,37 +311,14 @@ List<AnalyzeIssue> _analyze(
       depOverlays,
     );
     dirs.add(dir);
-    if (_needsGenerators(dir) && !_upToDate(dir)) needGen.add((r, dir));
+    if (_needsGenerators(dir) && !_upToDate(dir)) needGen.add((r.module, dir));
     setup[r.module] = t.elapsedMilliseconds / 1000;
   }
   // The generators, one build_runner per module, in parallel.
   final gen = Stopwatch()..start();
   final failures = _runGenerators(needGen, tool, exe);
   stats?.generatorSeconds = gen.elapsedMilliseconds / 1000;
-  final issues = <AnalyzeIssue>[
-    for (final r in requests)
-      if (failures[r.module] case final out?)
-        () {
-          // The generator names the file it failed on (`E freezed on lib/...`).
-          final file =
-              RegExp(
-                r'^E \S+ on (lib/\S+?):',
-                multiLine: true,
-              ).firstMatch(out)?[1] ??
-              'pubspec.yaml';
-          return AnalyzeIssue(
-            module: r.module,
-            file: file,
-            line: 1,
-            column: 1,
-            severity: 'ERROR',
-            code: 'generator_failed',
-            message:
-                'a stock generator (freezed, json_serializable, retrofit) failed:\n$out',
-            role: roleOf(r.archetype, file),
-          );
-        }(),
-  ];
+  final issues = generatorIssues(failures, requests);
   final analysis = Stopwatch()..start();
   final res = Process.runSync(exe, [
     'analyze',
@@ -471,6 +531,12 @@ void _buildOverlay(
     'dependencies': deps,
     'devDependencies': devDeps,
   };
+  // What the generators read of the packages this one depends on: a changed
+  // DTO over there changes what json_serializable writes here.
+  _writeIfChanged(
+    p.join(dir, '.dart_tool', 'deps.digest'),
+    depsDigest(root, name, deps, rootConfig, rootGraph),
+  );
   _writeIfChanged(
     p.join(dir, '.dart_tool', 'package_graph.json'),
     const JsonEncoder.withIndent(' ').convert({
@@ -483,6 +549,50 @@ void _buildOverlay(
     'packages:\n${[for (final n in packages.keys)
       if (n != name) '  $n:\n    dependency: transitive\n    source: hosted\n'].join()}',
   );
+}
+
+/// A digest of the sources (and pubspecs) of the first-party packages that
+/// [name] depends on, transitively, with the generated files left out.
+String depsDigest(
+  String root,
+  String name,
+  List<String> deps,
+  _Config config,
+  Map<String, Map<String, Object?>> graph,
+) {
+  final seen = <String>{name};
+  final queue = [...deps];
+  final files = <File>[];
+  while (queue.isNotEmpty) {
+    final n = queue.removeLast();
+    if (!seen.add(n)) continue;
+    final entry = config[n];
+    if (entry == null) continue;
+    final dir = Uri.parse(entry['rootUri']! as String).toFilePath();
+    if (!p.isWithin(root, dir)) continue;
+    queue.addAll(
+      ((graph[n]?['dependencies'] ?? const []) as List).cast<String>(),
+    );
+    final pubspec = File(p.join(dir, 'pubspec.yaml'));
+    if (pubspec.existsSync()) files.add(pubspec);
+    final lib = Directory(p.join(dir, 'lib'));
+    if (lib.existsSync()) {
+      files.addAll([
+        for (final f in lib.listSync(recursive: true).whereType<File>())
+          if (!_isGenerated(p.relative(f.path, from: dir)) &&
+              (f.path.endsWith('.dart') || f.path.endsWith('.arb')))
+            f,
+      ]);
+    }
+  }
+  files.sort((a, b) => a.path.compareTo(b.path));
+  final bytes = BytesBuilder();
+  for (final f in files) {
+    bytes
+      ..add(utf8.encode(f.path))
+      ..add(f.readAsBytesSync());
+  }
+  return '${md5.convert(bytes.takeBytes())}';
 }
 
 void _copyDir(Directory from, Directory to) {
@@ -560,8 +670,10 @@ String _stamp(String dir) {
     for (final f in Directory(dir).listSync(recursive: true).whereType<File>())
       if (!_isGenerated(p.relative(f.path, from: dir)) &&
           (!p.relative(f.path, from: dir).startsWith('.dart_tool') ||
-              p.relative(f.path, from: dir) ==
-                  '.dart_tool/package_config.json'))
+              const {
+                '.dart_tool/package_config.json',
+                '.dart_tool/deps.digest',
+              }.contains(p.relative(f.path, from: dir))))
         f,
   ]..sort((a, b) => a.path.compareTo(b.path));
   final bytes = BytesBuilder();
@@ -603,7 +715,7 @@ bool _needsGenerators(String dir) {
 /// Runs build_runner in each overlay (in parallel); a module whose generators
 /// failed maps to the tail of their output.
 Map<String, String> _runGenerators(
-  List<(AnalyzeRequest, String)> modules,
+  List<(String, String)> modules,
   ({_Config config, Map<String, Map<String, Object?>> graph, String runner})
   tool,
   String exe,
@@ -640,7 +752,7 @@ Map<String, String> _runGenerators(
       break;
     }
   }
-  for (final (r, dir) in modules) {
+  for (final (key, dir) in modules) {
     // A success leaves its stamp: the same sources need no second run.
     if (File(p.join(dir, '.dart_tool', 'generators.exit')).existsSync() &&
         File(p.join(dir, '.dart_tool', 'generators.exit'))
@@ -658,7 +770,7 @@ Map<String, String> _runGenerators(
       final lines = log.existsSync()
           ? const LineSplitter().convert(log.readAsStringSync())
           : const <String>[];
-      failed[r.module] = lines
+      failed[key] = lines
           .skip(lines.length > 25 ? lines.length - 25 : 0)
           .join('\n');
     }
