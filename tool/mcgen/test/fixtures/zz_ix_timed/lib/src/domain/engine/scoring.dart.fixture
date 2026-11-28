@@ -1,0 +1,37 @@
+import 'package:zz_ix_timed/src/domain/model/trivia.dart';
+
+// The rules of the timed probe: integer arithmetic only. They are not the
+// server's, so the local score differs from the saved one and the page shows
+// the server's (the mismatch is reported to monitoring once).
+
+/// Points for a correct answer.
+const int basePoints = 100;
+
+/// What an answer in the first quarter of its time adds.
+const int quickBonus = 50;
+
+/// How an answer was judged.
+enum AnswerOutcome { correct, wrong, timeout }
+
+/// Judges [choiceId] (null: no answer) given at [elapsedMs] on [question].
+/// A choice at or after the limit is a timeout, even the correct one.
+AnswerOutcome judge(TriviaQuestion question, String? choiceId, int elapsedMs) {
+  if (choiceId == null || elapsedMs >= question.limitMs) {
+    return AnswerOutcome.timeout;
+  }
+  return choiceId == question.correctChoiceId
+      ? AnswerOutcome.correct
+      : AnswerOutcome.wrong;
+}
+
+/// The points of one answer: flat, with a bonus in the first quarter.
+int pointsFor(
+  AnswerOutcome outcome, {
+  required int elapsedMs,
+  required int limitMs,
+}) {
+  if (outcome != AnswerOutcome.correct) {
+    return 0;
+  }
+  return basePoints + (4 * elapsedMs < limitMs ? quickBonus : 0);
+}

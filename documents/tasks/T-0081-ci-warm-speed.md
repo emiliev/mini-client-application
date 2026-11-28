@@ -1,0 +1,44 @@
+# T-0081: CI: profile a warm run and cut its fixed overhead (P-123)
+
+| Field | Value |
+|---|---|
+| Status | Paused (PO 2026-11-28: Bazel profiling first, T-0082) |
+| Owner | crew: Engineer (Sonnet, worktree). The TL pushes the branch and relays CI logs and artifacts, because crew never push. |
+| Verification | ADR-0015: `/code-review`, TL merge gates, **plus green CI runs on GitHub that show the time saved** |
+| Branch | `fleet/T-0081-ci-warm-speed` |
+| Created | 2026-11-28 |
+| Depends on | T-0068 (CI) |
+| Related | P-123; F-0068; ADR-0015 |
+
+## Why
+Every merge to `main` starts a macOS run. Private-repo macOS minutes bill at 10×. Recent warm `main` runs took 9 to 23 min, about 90 to 230 billed minutes each. Phase E will merge one batch after another. In run 3 the work was mostly fixed overhead: `bazel test` took 750 s with about 2,400 disk-cache hits and only about 500 actions executed, and the sim build took 403 s.
+
+## Scope
+- **In:**
+  - **Measure first.**
+    - Add `--profile` / `--generate_json_trace_profile` output for the Bazel gates. Also add `--execution_log_compact_file`, or a cheaper equivalent, only if it helps.
+    - Upload the profiles as a CI artifact on every run, not only on failure; they are small.
+    - Locally, reproduce "warm disk cache, fresh output base" (`MC_CI_CACHE_DIR`, new `--output_base`) and break the time down:
+      - analysis;
+      - external-repo fetch and extraction (Flutter SDK, iOS engine and the rest);
+      - actions that miss the disk cache, and why (`--execution_log`, or the profile's critical path);
+      - test execution;
+      - link and sign.
+  - **Then cut, keeping the gates' meaning:**
+    - Avoid repeated analysis across gates 2, 3, 4, 7 and 10. Can lint run as an aspect inside the test invocation? Can the sim build share it?
+    - Find actions that should hit the cache but don't, such as non-hermetic inputs or volatile stamps.
+    - Cache what is safe to cache: for example, the extracted external repos or `--repo_contents_cache`, if Bazel 9.3 supports it. Mind the 10 GB repo cache cap.
+    - Stop running the same work twice: gate 6, mcgen pub get, analyze and test, vs anything else.
+  - Any change to what a gate checks must be argued in the finding. "Faster but checks less" is not acceptable without TL sign-off.
+  - **Budget:** at most 4 GitHub runs, each pushed by the TL on `fleet/T-0081-ci-warm-speed`. Make each one count, and ask the TL for a push with a clear hypothesis.
+- **Out:** remote cache or remote execution, self-hosted runners, dropping gates, Linux runners for subsets (note the idea in the finding if the numbers support it).
+
+## Acceptance criteria
+- **T-0081-AC1:** a warm-run breakdown table goes in the finding: local warm with a fresh output base, plus at least one GitHub warm run, with the profile attached as evidence. It shows where the minutes go.
+- **T-0081-AC2:** a warm GitHub run of the final branch is measurably faster than the median of recent warm `main` runs. Record before and after per gate. Every gate still runs and still fails when it should; re-run the T-0068-AC4 style negative only if the gate wiring changed.
+- **T-0081-AC3:** `tool/ci/ci.sh` still passes on a fresh local clone, and `actionlint` is clean, with actions pinned to SHAs. `test --lockfile_mode=error //...` stays green, and the lockfiles are unchanged.
+- **T-0081-AC4:** finding `F-0081-ci-warm-speed.md` exists, and `tool/README.md` has the new CI durations.
+
+## Log
+- 2026-11-28: Created and dispatched (TL). Recent warm `main` runs took 9, 12, 21, 22 and 23 min. Runs on `main` cancel older runs of the same ref.
+- 2026-11-28: Paused by the TL. The PO paused feature work to profile Bazel (T-0082), which needs a quiet machine and the agent slot. Resume after T-0082.

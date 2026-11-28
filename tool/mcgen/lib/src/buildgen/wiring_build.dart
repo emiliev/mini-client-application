@@ -178,8 +178,27 @@ String wiringBuild(
         '    deps = _DEPS,\n'
         ')\n',
   );
+  // A group the app had by hand already defines its own tests (a rule of
+  // the test's name, or the hand region naming it, T-0079): buildgen writes
+  // only the others (a generated flow's drift test), each a target of its
+  // own. A group wire generated has its tests in one comprehension.
+  final hand = existing?.hand ?? '';
+  // Only the hand region's statements are the file's own: everything above
+  // it is buildgen's, so a test target buildgen wrote is written again.
+  final defined = {...?existing?.handKeys};
   final tests = pkg.tests;
-  if (tests.isNotEmpty) {
+  final mine = [
+    for (final t in tests)
+      if (!defined.contains('rule:$t') && !hand.contains('"$t"')) t,
+  ];
+  final byHand = mine.length != tests.length || hand.isNotEmpty;
+  // `_TEST_DEPS` exists whenever a test target uses it: buildgen's, or the
+  // hand region's.
+  final usesTestDeps =
+      mine.isNotEmpty ||
+      hand.contains('_TEST_DEPS') ||
+      defined.contains('var:_TEST_DEPS');
+  if (tests.isNotEmpty && usesTestDeps) {
     final testDeps = w.kept(
       'var:_TEST_DEPS',
       '_TEST_DEPS',
@@ -195,20 +214,39 @@ String wiringBuild(
           .listVar('_TEST_DEPS', testDeps, keptOf: 'var:_TEST_DEPS')
           .replaceFirst('_TEST_DEPS = [', '_TEST_DEPS = _DEPS + ['),
     );
-    // A comprehension named by its loop variable has no string name.
-    w.add(
-      'expr:[ flutter_test ( name',
-      '[flutter_test(\n'
-          '    name = t,\n'
-          '    size = "small",\n'
-          '    package_name = _PKG,\n'
-          '    language_version = _LANG,\n'
-          '    main = "test/%s.dart" % t,\n'
-          '    deps = _TEST_DEPS,\n'
-          ') for t in [\n'
-          '${[for (final t in tests) '    "$t",\n'].join()}'
-          ']]\n',
-    );
+    if (mine.isEmpty) {
+      // Only the hand region's tests: nothing more to write.
+    } else if (!byHand) {
+      // A comprehension named by its loop variable has no string name.
+      w.add(
+        'expr:[ flutter_test ( name',
+        '[flutter_test(\n'
+            '    name = t,\n'
+            '    size = "small",\n'
+            '    package_name = _PKG,\n'
+            '    language_version = _LANG,\n'
+            '    main = "test/%s.dart" % t,\n'
+            '    deps = _TEST_DEPS,\n'
+            ') for t in [\n'
+            '${[for (final t in mine) '    "$t",\n'].join()}'
+            ']]\n',
+      );
+    } else {
+      for (final t in mine) {
+        w.add(
+          'rule:$t',
+          'flutter_test(\n'
+              '    name = "$t",\n'
+              '    size = "small",\n'
+              '    package_name = _PKG,\n'
+              '    data = ["//utility/mc_ds_theme:fonts"],\n'
+              '    language_version = _LANG,\n'
+              '    main = "test/$t.dart",\n'
+              '    deps = _TEST_DEPS,\n'
+              ')\n',
+        );
+      }
+    }
   }
   return w.finish();
 }

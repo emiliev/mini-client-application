@@ -1,0 +1,45 @@
+# The library group's route spec (mcgen-routes/1, T-0079, ADR-0018): what
+# `mcgen wire` writes the group's routes, RouteTargets, their implementation,
+# the barrel, the DI initializers and its AppLocations entries from. The doc
+# comments live in those files; wire carries them over. Edit this file, then
+# run `mcgen wire`; never edit those files by hand. Both routes end with a
+# result (`result:`, plan 01 §4.3) and sit under the guard's /me (F-0066).
+schema: mcgen-routes/1
+group: library
+
+flows:
+  - {module: library_reading_list_editor, navigator: ReadingListEditorNavigator, field: readingListEditor}
+
+targets_imports: [package:flutter/foundation.dart]
+impl_imports: [package:flutter/foundation.dart]
+
+targets:
+  - module: library_reading_list_editor
+    returns: ReadingListEditorFlow
+    signature: "newReadingList({required ValueChanged<String?> onComplete})"
+    build: >-
+      ReadingListEditorFlow(navigator: _readingListEditor,
+      onComplete: (id) => onComplete(id?.value))
+  - module: library_reading_list_editor
+    returns: ReadingListEditorFlow
+    signature: "editReadingList(String id, {required ValueChanged<String?> onComplete})"
+    build: >-
+      ReadingListEditorFlow(navigator: _readingListEditor,
+      editing: ReadingListId(id), onComplete: (saved) => onComplete(saved?.value))
+
+libraries:
+  - file: reading_lists_routes
+    routes:
+      - class: NewReadingListRoute
+        path: /me/lists/new
+        name: reading_list_new
+        result: String
+        call: "newReadingList(onComplete: complete)"
+        location: newReadingList
+      - class: EditReadingListRoute
+        path: /me/lists/:id/edit
+        name: reading_list_edit
+        params: [{name: id, type: String}]
+        result: String
+        call: "editReadingList(id, onComplete: complete)"
+        location: editReadingList

@@ -1,0 +1,19 @@
+import 'package:zz_ix_untimed/src/domain/model/trivia.dart';
+
+// The rules of the untimed probe: a point for each correct answer. They are
+// not the server's, so the local score differs from the saved one and the
+// page shows the server's.
+
+/// How an answer was judged. An untimed round has no timeout; the value
+/// stays so that the results page and the breakdown need no second type.
+enum AnswerOutcome { correct, wrong, timeout }
+
+/// Judges [choiceId] on [question].
+AnswerOutcome judge(TriviaQuestion question, String choiceId) =>
+    choiceId == question.correctChoiceId
+    ? AnswerOutcome.correct
+    : AnswerOutcome.wrong;
+
+/// The points of one answer.
+int pointsFor(AnswerOutcome outcome) =>
+    outcome == AnswerOutcome.correct ? 1 : 0;

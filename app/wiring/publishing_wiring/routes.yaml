@@ -1,0 +1,42 @@
+# The publishing group's route spec (mcgen-routes/1, T-0079, ADR-0018): what
+# `mcgen wire` writes the group's routes, RouteTargets, their implementation,
+# the barrel, the DI initializers and its AppLocations entries from. The doc
+# comments live in those files; wire carries them over. Edit this file, then
+# run `mcgen wire`; never edit those files by hand.
+schema: mcgen-routes/1
+group: publishing
+
+flows:
+  - {module: comics_details, navigator: ComicsDetailsNavigator, field: comicsDetails}
+
+targets:
+  - module: comics_details
+    returns: ComicsDetailsFlow
+    signature: comicDetails(int id)
+    build: "ComicsDetailsFlow(navigator: _comicsDetails, comicId: ComicId(id))"
+  # A placeholder until creators_details exists (no feature, no navigator).
+  - returns: CreatorDetailsPlaceholderFlow
+    signature: creatorDetails(int id)
+    build: "CreatorDetailsPlaceholderFlow(id: id)"
+
+targets_imports: [package:publishing_wiring/src/flows/creator_details_placeholder_flow.dart]
+impl_imports: [package:publishing_wiring/src/flows/creator_details_placeholder_flow.dart]
+exports:
+  - "export 'package:publishing_wiring/src/flows/creator_details_placeholder_flow.dart' show CreatorDetailsPlaceholderFlow;"
+
+libraries:
+  - file: comics_routes
+    routes:
+      - class: ComicDetailsRoute
+        path: /comics/:id
+        name: comics_details
+        params: [{name: id, type: int}]
+        call: comicDetails(id)
+        location: comic
+  - file: creators_routes
+    routes:
+      - class: CreatorDetailsRoute
+        path: /creators/:id
+        name: creator_details
+        params: [{name: id, type: int}]
+        call: creatorDetails(id)

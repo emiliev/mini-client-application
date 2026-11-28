@@ -1,0 +1,298 @@
+{
+  "archetype": "interactive",
+  "files": {
+    "l10n.yaml": {
+      "hash": "0505d1aa51131a6852c568f0ad0d85b17207b7d28c4ed6daab74e238367e4058",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "ac5a5dce9f25ca357c6ac6347af73f8295c4fba854c70f852bfb92da61466efd",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/comic_id.dart": {
+      "hash": "504cff86edb175f03e89be5d91476a3ca999064068f0670ba33df17a5c870640",
+      "ownership": "managed"
+    },
+    "lib/src/flow/trivia_quiz_flow.dart": {
+      "hash": "2846cdcfaa261c8d2888b0441512bfae885d548b56b8f0b8e7d2a82d0c38953b",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/trivia_quiz_de.arb": {
+      "hash": "69bc1a4df064df7419f6839be45c24b4536e9b55c50575cfa8bf85c998ce8e2a",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/trivia_quiz_en.arb": {
+      "hash": "4014edc2c81a865fe963128f38c04dee7b6da48c002a40b6db9f9c14b4cb52fa",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/trivia_quiz_en_XA.arb": {
+      "hash": "05608ce050d9b53f2f0826b5b52b5fbdb6d02c2aeb099f211b115e79d3656e66",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/trivia_quiz_navigator.dart": {
+      "hash": "7916d9ae3e3c67cf3dd0af60b0309abb8f5e0358f61d2dd3a68c02f152b620d4",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/trivia_play_bloc.dart": {
+      "hash": "54b1be486ce7a7d7eb7352dc61dc2f74c55c8a267494d432bb12199ab7e3e90d",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/trivia_play_event.dart": {
+      "hash": "c870f1f2bc2396b3336d57b64c0591f79991971cb9285382c7fad34b337dbeda",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/trivia_play_state.dart": {
+      "hash": "f32b374c7259c420b979ae9aa48688bcf60b778f872ea167306d709563a5bbb1",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/trivia_results_bloc.dart": {
+      "hash": "711afb8d47624d111b14a032389cb707b25dec0455150036cf277f43aa75b18c",
+      "keep": {
+        "results.open": "f1dc8295342c36b65bbe1ac4c962edec92f6aa7f3ff039b3f4aa9d71b056b7c6"
+      },
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/trivia_results_event.dart": {
+      "hash": "b58a8206b1c20a88495e98d4db974395422591ea42a96a187a42a8d515a372ec",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/trivia_results_state.dart": {
+      "hash": "092554e0f2292b9e46645ca3a197ccc612c7ceaf4853e72edbb0a72bcb0fd792",
+      "ownership": "managed"
+    },
+    "lib/trivia_quiz.dart": {
+      "hash": "1d518ad1dc600d37e7def7fc413a9489a36ee287e8b4b70d493d327a0d5f88c5",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "6d9f47504bb44b785c33009b8e676c11b61e4e66a4a464a3397d0a7830bd0177",
+      "ownership": "managed"
+    },
+    "test/feature/step/every_question_showed_four_choices_and_a_countdown_of_seconds.dart": {
+      "hash": "c5ec5af167084c5ffb0028238c8f53ae20a7a88294a594f99d1da7d47933732e",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_answer_after_milliseconds.dart": {
+      "hash": "acaae9a24ac19bd5753c15e67f959a621b3515276a0b438c520a38ea6ad17c38",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_ask_to_quit_the_round.dart": {
+      "hash": "000ce03e92496f28f3a64943c0f1bef5c50d6ac3f5d93260922027ed6fa07804",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_go_back.dart": {
+      "hash": "510f1dbe5224420967c0bca40129e44736b70eae66dbe353130a390c78125f9d",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_go_to_the_next_question.dart": {
+      "hash": "55da55ea73857492b1f6e5915f9c56610a1cf262bad8b53d76437c1871df9d2a",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_keep_playing.dart": {
+      "hash": "f6ec4d0b5f6affcaa516e78fb0c6280d53f725d42a89d5cb83157c4ddeab4969",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_open_the_round_of_seed.dart": {
+      "hash": "6601e2ec84e60d1ec221a8a81e6c1edec24fd92b44c08cdef36389e249ab271a",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_open_the_round_of_seed_over_another_screen.dart": {
+      "hash": "4c9c064a0c6a946cb9db220dfaf2a24e6781a939f13e7e07904ba787c1644a17",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_open_the_trivia.dart": {
+      "hash": "f996a6d566786bb5082759612b6d2870f7470e4218a063e62ecdce66ec1db45a",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_pick_the_category_and_the_difficulty.dart": {
+      "hash": "953b9c5438992e42b52f68a52deba17601dd6503ff022fbc0dba537a00192736",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_play_again.dart": {
+      "hash": "bf948ef814e62685e7bd85bd32c168d77aff53f041c9bb0c4d56fd3be802d119",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_play_the_answers.dart": {
+      "hash": "19cee0653ee4253b1aae9e2971e1f6d5b403bcc825664159f92cb66f08f96014",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_start_the_round.dart": {
+      "hash": "5e55e3bd5e74c784884fa6907d9d6f379ebb701360b7e89e4f19953b7c118251",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_tap_the_comic_of_the_first_question_about_a_comic_twice_in_quick_succession.dart": {
+      "hash": "b9e2553ee085215fba78533eb1dc90d618062a6a62040d35ec51a2a42d297c0c",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_tap_the_hint_as_the_app_becomes_inactive.dart": {
+      "hash": "4d5eb061918017ef9e7deecd93ee2f4c8d10bdccd08585f5cc2bb2be94f286a0",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_use_the_hint.dart": {
+      "hash": "7b5c2bb1dbd4307d9969f1532c75670d665f30ec6a93b87f30d59c55fac25fea",
+      "ownership": "owned"
+    },
+    "test/feature/step/no_category_shows_a_best_score.dart": {
+      "hash": "ab224caf2813f63fadf832dc6dcf8877c39ebb49717dc97d10831afcc52dcfc9",
+      "ownership": "owned"
+    },
+    "test/feature/step/reduce_motion_is_on.dart": {
+      "hash": "29d7abf49cb13837309947f8bdcd44151365f65f3440d6fc22d16378e6d541e6",
+      "ownership": "owned"
+    },
+    "test/feature/step/signing_in_is_cancelled.dart": {
+      "hash": "d8041684746c7bdd0979e72577caf01d70a42cb82568b620942ff90cf55ff190",
+      "ownership": "owned"
+    },
+    "test/feature/step/signing_in_succeeds_as.dart": {
+      "hash": "b229c00710d8cb61cb4db6102ee780dcb539b393cd9892c9cc2800ff844dc808",
+      "ownership": "owned"
+    },
+    "test/feature/step/signs_in_elsewhere.dart": {
+      "hash": "dea88633b81710f9f5ae35edcc1374b1131dff15804743173c28f4447e2fb333",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_answers_were_tracked_with_the_buckets.dart": {
+      "hash": "a067463b1c0bf31ca98623d08caf239a226855105be8fe7140c1933de8233a34",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_app_lifecycle_becomes.dart": {
+      "hash": "1f3851ccb7b4d74753520f548bb274bc79ec9e7c72459daa93800e9f29ba55c3",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_app_was_asked_to_open_the_comic_of_the_first_question_about_a_comic_once.dart": {
+      "hash": "48a83b15c3aa24a4710b001097cd20ff7ac81269584ba9d727aba1d1130df7b4",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_app_was_asked_to_sign_in_times.dart": {
+      "hash": "56bb533105507d024ed3bf71ec6ba44bff5c00d298d0433583e14c810d41eea9",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_best_of_for_is.dart": {
+      "hash": "d5666a4c339974c154e39a1d8382ac88a09fe8dde4fef8fbf7d5570df92dd2d6",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_category_shows_the_best.dart": {
+      "hash": "61c74d37b2adcc6cf0d2beeb0ee1c53afdb6c482c952c4e05a4d4064853bce5f",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_choices_carry_the_marks.dart": {
+      "hash": "dae72158fbd70225dc5410999429f057c6f5454f7f9402333d231a40d902c500",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_countdown_is_a_ring_around_the_number.dart": {
+      "hash": "c2a6959e46e1d75bcbd162db8b20e3e255041314d931cba5b2fc9c4ab51ea25f",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_countdown_is_the_number_only.dart": {
+      "hash": "cde873fc49b2eba79c6cafe8cfaf516d4be29ceef71f9216c7eb16eb9572da76",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_countdown_shows_it_is_paused.dart": {
+      "hash": "4211fd710bff953fc9d5f1b0b17c7301bcf47986c29aff456e15f84623fa1d97",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_experiment_is_in_variant.dart": {
+      "hash": "4a313cdd0861b89aa708673dcdfb12d454372b4a9e365bc7909739c8cf504aa0",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_hint_is_not_offered.dart": {
+      "hash": "68557ae9cbabee561c8acb1b265db4bc1b800353d658f2940b7f149d09789fa9",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_hint_is_offered.dart": {
+      "hash": "d07157beecf87ec4a8550d552a43b80f91381c0cfe2ef9d11fa40859db903337",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_next_round_seeds_are.dart": {
+      "hash": "36fe5ce77139ef1c73f034a6ab20914acda18ef0b9d3d5b72033abd542fb0ad2",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_points_per_question_are.dart": {
+      "hash": "2e17454595b842a78ccafeca6905b290068c98703d6105474e45b785296e7c52",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_question_is_open_with_seconds_left.dart": {
+      "hash": "cacc143d8cb1ddcf0aab384cb4a496a67ae287bfcf4717a8697e601ac94b8200",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_question_shows.dart": {
+      "hash": "affcca85515a70f18f32b40f3f250e4b7ee2d82161626f3ee369deea61226e36",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_question_shows_four_choices.dart": {
+      "hash": "def96256488a04eaaa3e00912402ccb51d68b03c47f5e2c8bf963d6f99758673",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_question_shows_only_the_correct_choice_and_one_wrong_choice.dart": {
+      "hash": "6037dc464364e6eb1dd30a3074b1d8cdb47ffd387b7375c64edaf9f53e8360d9",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_question_timed_out.dart": {
+      "hash": "8594f5223877d478d29fde9e60b4264dd1283dd4480038c00761cddb014d8ba3",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_questions_shown_were_those_of_the_round_of_seed_in_order.dart": {
+      "hash": "c3720552abfcbd649052dc27edca18cb1b4b17eabeaef7ab84b3281ac8e6b722",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_result_was_saved_with_the_answers.dart": {
+      "hash": "5b7c6f203439b0b15182917aedb1bf28c46473ae9a37901c24049c51ee46863e",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_results_show_correct_and_the_score_the_server_saved.dart": {
+      "hash": "786031c636076b238e772f11ebdd69fcef3c33f3d996287495916e8cdd642f8d",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_results_show_the_score_and_correct.dart": {
+      "hash": "d3806603d71b5a12c5d20a047c8330810666460046c563d22d20744a16659573",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_results_show_the_score_as_the_new_best_of_for.dart": {
+      "hash": "6bc2e477b026b3bd30318b9d6773efee8d15bb6c2ddcbfa28aa410c7b80c7789",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_round_shows_the_first_question_of_the_round_of_seed.dart": {
+      "hash": "6a36c8494234d5e9908986a96ca8e879379dc4760ccce8f029e5edcd5a6e603a",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_screen_under_the_quiz_is_shown.dart": {
+      "hash": "2a341ba4e3d87292c3d9a670e57eb21fbc13550e8ea0fa5ae04e42584f970f52",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_server_scores_every_round.dart": {
+      "hash": "82e7d8fb39605c9595b255ae6b47c5a5682a72b67afbdae35917f4bd50ad62f0",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_setup_shows_the_categories.dart": {
+      "hash": "06a18d59b6cfa8794d6abeaff362bfebdb8e708ad72692935cf8540f75f6413d",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_sign_in_sheet_answers_yes_but_nobody_is_signed_in.dart": {
+      "hash": "0e00bc418344b258cb781c24f6b068d622b99cc9c205c652988470c5553262a7",
+      "ownership": "owned"
+    },
+    "test/feature/trivia_quiz.feature": {
+      "hash": "b75b266c910d140400da73970f6a3a9063a3fac4cfd1012d9cdf91e6f9142a30",
+      "ownership": "managed"
+    },
+    "test/feature/trivia_quiz_l10n.feature": {
+      "hash": "05f561e3e4156ee00779b5e8a52b8a4a8ec402fae390fda2675b58ad46d2938f",
+      "ownership": "managed"
+    },
+    "test/feature/trivia_quiz_scoring.feature": {
+      "hash": "71544b6b311c2c09d258ce7f7ff9bb86a7537e2f506f83f5ef4d73ce530f34e1",
+      "ownership": "owned"
+    },
+    "test/feature/trivia_quiz_timer.feature": {
+      "hash": "311ae0ef01a9762320db4c97f996e4c1e4e02a20b35146ee43e63031ce8066da",
+      "ownership": "managed"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "trivia_quiz",
+  "ownership": "ejected",
+  "schema": "mcgen-manifest/1",
+  "seed": "0xafa1b9b319cdde97",
+  "spec_hash": "2b66fbd12ec8ffd80855c56da4df458ec536cd2f5009eca1a9dd5e8b10bdb09d"
+}

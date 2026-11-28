@@ -25,12 +25,14 @@ _ROUTES = {
 
 _INIT = "lib/src/di/di_initializer.dart"
 
-_NAVIGATOR = "lib/src/navigators/reading_list_editor_navigator_impl.dart"
+_NAVIGATORS = [
+    "lib/src/navigators/reading_list_editor_navigator_impl.dart",
+]
 
 _DEPS = [
     "//app/wiring/app_core",
     "//feature/library/library_reading_list_editor",
-    "//utility/mc_api_auth",
+    "//utility/mc_api_auth",  # keep
     "//utility/mc_di",
     "//utility/mc_session",
     "@pub_deps//:flutter",
@@ -79,7 +81,7 @@ flutter_library(
 # --- injectable (fork patch 0002) -------------------------------------------
 injectable_package(
     name = "di_config",
-    srcs = [_NAVIGATOR],
+    srcs = _NAVIGATORS,
     init = _INIT,
     init_deps = ["//utility/mc_di"],
     language_version = _LANG,
@@ -108,6 +110,7 @@ flutter_library(
     deps = _DEPS,
 )
 
+# mcgen:keep build
 flutter_test(
     name = "routes_test",
     size = "small",
@@ -123,3 +126,4 @@ flutter_test(
         "@pub_deps//:flutter_test",
     ],
 )
+# mcgen:end build

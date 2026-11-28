@@ -1,0 +1,12 @@
+# AppLocations' own entries (mcgen-locations/1, T-0079, ADR-0018). `mcgen
+# wire` writes lib/src/locations/app_locations.dart: these first (`before`),
+# then each wiring group's routes that name a `location:` in their
+# routes.yaml (group order, tool/mcgen/mcgen.yaml wire.groups), then `after`.
+# The doc comments live in the Dart file; wire carries them over.
+schema: mcgen-locations/1
+imports: [package:app_core/src/sign_in/sign_in_request.dart]
+before:
+  - "static const String home = '/';"
+  - "static String placeholder(int id) => '/placeholder/$id';"
+after:
+  - "static const String catalogue = '/catalogue';"

@@ -71,10 +71,17 @@ void main() {
         outputs.where((o) => o.path.startsWith('utility/')),
         isEmpty,
       );
+      // T-0079: the 7 wiring groups are covered too (their route specs make
+      // them wire's); app_core, the app and the sandbox are not.
       expect(
         outputs.map((o) => o.path),
-        everyElement(startsWith('feature/')),
-        reason: 'and no hand-written app or wiring BUILD file (F-0074)',
+        everyElement(
+          anyOf(
+            startsWith('feature/'),
+            matches(RegExp(r'^app/wiring/[a-z_]+_wiring/BUILD\.bazel$')),
+          ),
+        ),
+        reason: 'no app_core, app or sandbox BUILD file (F-0074)',
       );
     });
 

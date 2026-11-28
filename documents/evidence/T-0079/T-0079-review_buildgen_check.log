@@ -1,0 +1,21 @@
+$ fvm dart run tool/mcgen/bin/mcgen.dart buildgen --check
+app/wiring/account_wiring/BUILD.bazel: up to date
+app/wiring/chronicle_wiring/BUILD.bazel: up to date
+app/wiring/commerce_wiring/BUILD.bazel: up to date
+app/wiring/discovery_wiring/BUILD.bazel: up to date
+app/wiring/library_wiring/BUILD.bazel: up to date
+app/wiring/publishing_wiring/BUILD.bazel: up to date
+app/wiring/universe_wiring/BUILD.bazel: up to date
+feature/auth/auth_signin/BUILD.bazel: up to date
+feature/characters/characters_details/BUILD.bazel: up to date
+feature/characters/characters_list/BUILD.bazel: up to date
+feature/characters/characters_search/BUILD.bazel: up to date
+feature/comics/comics_details/BUILD.bazel: up to date
+feature/discovery/discovery_search/BUILD.bazel: up to date
+feature/library/library_reading_list_editor/BUILD.bazel: up to date
+feature/settings/settings_appearance/BUILD.bazel: up to date
+feature/settings/settings_home/BUILD.bazel: up to date
+feature/store/store_home/BUILD.bazel: up to date
+feature/trivia/trivia_quiz/BUILD.bazel: up to date
+mcgen buildgen: 18 BUILD file(s), 0 out of date
+exit=0

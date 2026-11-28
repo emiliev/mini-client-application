@@ -1,0 +1,19 @@
+ feature/trivia/trivia_quiz/.mcgen/manifest.json    |  298 ++++++
+ .../src/presentation/bloc/trivia_results_bloc.dart |    2 +
+ feature/trivia/trivia_quiz/mcgen.yaml              | 1020 ++++++++++++++++++++
+ 3 files changed, 1320 insertions(+)
+
+diff --git a/feature/trivia/trivia_quiz/lib/src/presentation/bloc/trivia_results_bloc.dart b/feature/trivia/trivia_quiz/lib/src/presentation/bloc/trivia_results_bloc.dart
+index f20c75f9..4bd4b851 100644
+--- a/feature/trivia/trivia_quiz/lib/src/presentation/bloc/trivia_results_bloc.dart
++++ b/feature/trivia/trivia_quiz/lib/src/presentation/bloc/trivia_results_bloc.dart
+@@ -139,7 +139,9 @@ final class TriviaResultsBloc
+         _openGuard?.cancel();
+         _openGuard = Timer(openGuard, () {});
+         _opened = id;
++        // mcgen:keep results.open
+         _navigator.openComic(id);
++      // mcgen:end results.open
+     }
+   }
+ 

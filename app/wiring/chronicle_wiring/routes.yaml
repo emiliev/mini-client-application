@@ -1,0 +1,55 @@
+# The chronicle group's route spec (mcgen-routes/1, T-0079, ADR-0018): what
+# `mcgen wire` writes the group's routes, RouteTargets, their implementation,
+# the barrel, the DI initializers and its AppLocations entries from. The doc
+# comments live in those files; wire carries them over. Edit this file, then
+# run `mcgen wire`; never edit those files by hand.
+schema: mcgen-routes/1
+group: chronicle
+
+flows:
+  - {module: trivia_quiz, navigator: TriviaQuizNavigator, field: trivia}
+
+# The clock and seed live in lib/src/di/chronicle_clock.dart (hand-written).
+fields:
+  - {type: int Function(), name: clock, resolve: chronicleClock}
+  - {type: int Function(), name: nextSeed, resolve: chronicleSeed}
+di_imports: [package:chronicle_wiring/src/di/chronicle_clock.dart]
+exports:
+  - "export 'package:chronicle_wiring/src/di/chronicle_clock.dart' show chronicleClock, chronicleSeed;"
+
+targets:
+  - module: trivia_quiz
+    returns: TriviaQuizFlow
+    signature: trivia()
+    build: "TriviaQuizFlow(navigator: _trivia, clock: _clock, nextSeed: _nextSeed)"
+  - module: trivia_quiz
+    returns: TriviaQuizFlow
+    # The trailing comma keeps the parameters one per line, as the file has them.
+    signature: "triviaRound({String? category, String? difficulty, int? seed,})"
+    build: >-
+      TriviaQuizFlow(navigator: _trivia, clock: _clock, nextSeed: _nextSeed,
+      category: category ?? 'all', difficulty: difficulty ?? 'easy', seed: seed)
+
+libraries:
+  - file: trivia_routes
+    routes:
+      - class: TriviaRoute
+        path: /trivia
+        name: trivia_setup
+        call: trivia()
+        location: trivia
+        children:
+          - class: TriviaPlayRoute
+            path: play
+            name: trivia_play
+            params:
+              - {name: category, type: String?}
+              - {name: difficulty, type: String?}
+              - {name: seed, type: int?}
+            call: "triviaRound(category: category, difficulty: difficulty, seed: seed)"
+            location:
+              name: triviaPlay
+              params:
+                - {name: category, type: String?}
+                - {name: difficulty, type: String?}
+                - {name: seed, type: int?, value: "'$seed'"}
