@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress |
+| Status | Partial: merged 2026-11-28 `2fa2517c`; timed clean cells **PENDING (AC power)** |
 | Owner | crew: Engineer (Opus, worktree) |
 | Verification | ADR-0015: `/code-review`, TL merge gates (harness unit tests included). The numbers are evidence, not tests |
 | Branch | `fleet/T-0082-bazel-profiling-baseline` |
@@ -129,3 +129,22 @@ Then fill the PENDING rows of F-0082. The B3 series re-run also repeats B3's cle
 - three warm-up variants for codegen series (`bench_version` 3);
 - a standalone repro for U-0002 and U-0003;
 - a Bazel issue for the `--batch` exit 37.
+
+## Merge (TL)
+- 2026-11-28: `/code-review` (medium) on `origin/main...40216074` found 8 important harness issues and 2 nits. All were fixed in one round (`3fa3b7ad`, 16 new unit tests):
+  - failed builds recorded as valid;
+  - re-runs mixing old records with new raw files;
+  - an O4 verdict that ignored one-sided files;
+  - an over-broad contamination exemption;
+  - leftover edits;
+  - the exit code;
+  - two crashes.
+- Re-validation changed one number: B3 warm clean is 157.3 s, not 158.1 s. O4 holds under the stricter rule, and no kept record has a non-zero exit.
+- Integrity checks passed. Nothing outside `tool/perf` and `documents/` changed, no test was deleted or skipped (the one skip is T-0016's deferred AC5), and `documents/upstream/` has no personal paths.
+- The TL merged `--no-ff` (`2fa2517c`) **as a partial result**, so the finding, the run report, the drafts and the harness are on `main`. Gates on the merge:
+  - `tool/perf` unit tests: 78 pass;
+  - 247/247 with `--lockfile_mode=error`, lint, `mc_arch_check`, the sim build, the format gate and provenance pass;
+  - mcgen gates pass (420 tests), and every `--check` is clean;
+  - the tree is clean.
+- **Still open (AC3):** the timed cells in the Outcome need one window on AC power, about 1.5 h. The Mac stayed on battery for the rest of the day. The TL resumes the engineer for them; the task closes when F-0082's PENDING rows are filled.
+- Follow-ups are filed as P-132. U-0001 to U-0003 are in the upstream index.

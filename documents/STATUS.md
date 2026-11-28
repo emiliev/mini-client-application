@@ -12,7 +12,7 @@ _Last updated: 2026-11-28 by Tech Lead_
 | **Verification** | Lean since 2026-11-27 ([ADR-0015](adr/0015-lean-verification.md)): no feature goldens, no mutation testing; it compiles and the tests pass |
 | **CI** | GitHub Actions (`.github/workflows/ci.yml`, `tool/ci/ci.sh`, 11 gates) on `main`, `fleet/**`, PRs and on demand; cold 44 min, warm 25 min (T-0068) |
 | **Merge gate** | TL `/code-review` (one fix round, important findings only), then the TL merge gates on the merge result ([ADR-0015](adr/0015-lean-verification.md)) |
-| **Active crew** | T-0082 (Opus, profiling); T-0081 paused |
+| **Active crew** | None running. T-0082 (profiling) is partial and waits for AC power; T-0081 is paused |
 
 ## Now
 - Foundation wave done: T-0017 to T-0026 merged.
@@ -30,6 +30,7 @@ _Last updated: 2026-11-28 by Tech Lead_
 - **T-0042 merged:** `tool/ide_sync` puts generated code in the checkout, so the IDE, `fvm flutter run`, the debugger and hot reload work (README "Developing").
 - **T-0041 merged: `comics_details`, the second exemplar (SC).** A comic's page with cover, facts (localised), creators, cast, and a favourite that asks you to sign in. It is reachable from the characters preview and by `miniclient://app/comics/<id>`.
 - **SR/FW prerequisites merged:** search fixtures (T-0043), DS inputs (T-0044), the forms and wizard kit (T-0045), library fixtures (T-0047).
+- **T-0082 merged (partial): Bazel profiling campaign 1** ([F-0082](findings/F-0082-profiling-baseline.md)). On a tree about the size of S0, memory and incremental times already miss the S2 targets: whole-repo peak 21 to 22 GiB (target 8), a core body edit 18.8 s (target 6), a null build 3.3 to 4.0 s (target 1). The causes are in `ai_rules_dart`: codegen inputs (U-0001), a worker pool per shim (U-0002) and per-file symlink staging (U-0003). Cache portability, determinism and the revert control are clean. Clean ×3, arm T and the B3 edit timings wait for AC power.
 - **T-0080 merged:** `mcgen gen` analyses every non-exemplar module it generates (P-129), with a regression corpus. **The generator is ready for Phase E.**
 - **T-0079 merged: route specs.** `mcgen wire` owns the 7 hand-written wiring groups (`routes.yaml` per group) and routes FW and DB flows; ADR-0018 Amendment 1 accepted. 
 - **T-0078 merged: `mcgen` IX archetype. All 7 feature archetypes are templated**, and 11 modules regenerate byte for byte.
