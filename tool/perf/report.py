@@ -95,10 +95,13 @@ def cells_of(recs):
             extra[(b, arm, state)].append(r)
             continue
         st = r["stats"]
-        if st.get("contaminated") and not INCLUDE_CONTAMINATED:
+        # Counts-only cells: battery runs (flagged by the runner) and the E16 control, whose result
+        # is a spawn count. Their timings are never aggregated or reported.
+        counts = bool(r.get("counts_only")) or state == "E16"
+        if st.get("contaminated") and not INCLUDE_CONTAMINATED and not counts:
             discarded[(b, arm, state)] += 1
             continue
-        cells.setdefault((b, arm, state), []).append(r)
+        cells.setdefault((b, arm, state, counts), []).append(r)
     return cells, discarded, extra
 
 
@@ -209,8 +212,9 @@ def build_report(run_dir, do_o1=False, do_o4=False, do_classify=False):
     failures = [r for r in recs if r.get("cell", "").startswith("FAILED")]
     out["series_failures"] = failures
     dem_cache = {}
-    for (b, arm, state), rs in cells.items():
-        c = {"build": b, "arm": arm, "state": state, "profile": "U", "n": len(rs)}
+    for (b, arm, state, counts), rs in cells.items():
+        c = {"build": b, "arm": arm, "state": state, "profile": "U", "n": len(rs),
+             "counts_only": counts}
         for key in ("wall_precise_s", "wall_s", "cpu_s", "tree_peak_footprint", "tree_peak_rss",
                     "executed_spawns", "actions_executed"):
             c[key] = agg(rs, key)
@@ -256,7 +260,9 @@ def build_report(run_dir, do_o1=False, do_o4=False, do_classify=False):
                                    "n_over": len(ms[0]["over"]), "missing": ms[0]["missing"][:40],
                                    "n_missing": len(ms[0]["missing"]),
                                    "over_by_mnemonic": dict(collections.Counter(
-                                       x[0] for x in ms[0]["over"]))}
+                                       x[0] for x in ms[0]["over"])),
+                                   "missing_by_mnemonic": dict(collections.Counter(
+                                       x[0] for x in ms[0]["missing"]))}
                 if do_classify:
                     import edits as editsmod
                     c["minimality"]["over_classified"] = classify_over(
@@ -271,7 +277,12 @@ def build_report(run_dir, do_o1=False, do_o4=False, do_classify=False):
             out.setdefault("disk_growth", {})["%s %s" % (b, state[:-3])] = {
                 "kb_per_build": round((r["du_after_kb"] - r["du_before_kb"]) / max(r["builds"], 1), 1)}
     # Noise cell (P4-06 AC1): CV per KPI and the gate thresholds.
-    nc = [c for c in out["cells"] if (c["build"], c["state"], c["arm"]) == ("B1", "E01", "D")]
+    have = {(c["build"], c["state"], c["arm"]) for c in out["cells"] if not c.get("counts_only")}
+    want = [(b, st, "D") for b in rm.BUILDS for st in ["C", "N", "NR"] + rm.SERIES_EDITS[b]]
+    want += [("B1", "C", "T"), ("B3", "C", "T"), ("B1", "Nbare", "D"), ("B1", "Ninst", "D")]
+    out["pending"] = ["%s %s %s" % w for w in want if w not in have]
+    nc = [c for c in out["cells"] if (c["build"], c["state"], c["arm"]) == ("B1", "E01", "D")
+          and not c.get("counts_only")]
     if nc:
         c = nc[0]
         out["noise"] = {"cell": "B1 E01 D", "n": c["n"],
@@ -368,6 +379,8 @@ def md(rep):
              "Spawns executed | Cache hits | Critical path (top component) | Target s |")
     L.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
     for c in rep["cells"]:
+        if c.get("counts_only"):
+            continue
         w = c["wall_precise_s"] or c["wall_s"] or {}
         cp = (c.get("critical_path") or {}).get("components") or [["", 0]]
         L.append("| %s | %s | %s | %d | %s [%s-%s] | %s | %s | %s | %s | %s | %s (%.1f s of %.1f s) | %s |" % (
@@ -379,6 +392,24 @@ def md(rep):
             cp[0][0].replace("|", "/")[:70], cp[0][1] / 1000.0,
             ((c.get("critical_path") or {}).get("total_ms") or 0) / 1000.0,
             c.get("targets_s") if c.get("targets_s") is not None else ""))
+    if rep.get("pending"):
+        L.append("")
+        L.append("**PENDING (AC)**, timed cells not yet measured on AC power: %s" % ", ".join(rep["pending"]))
+    counts = [c for c in rep["cells"] if c.get("counts_only")]
+    if counts:
+        L.append("")
+        L.append("## Counts-only cells (battery or a count control; timings not reported)")
+        L.append("")
+        L.append("| Build | State | Arm | n | Spawns executed | Cache hits | Tests passed | Note |")
+        L.append("|---|---|---|---|---|---|---|---|")
+        for c in counts:
+            t = c.get("tests") or {}
+            note = ("E16: 0 spawns after revert in every repeat: %s" % c.get("e16_pass")) \
+                if c["state"] == "E16" else "battery"
+            L.append("| %s | %s | %s | %d | %s | %s | %s | %s |" % (
+                c["build"], c["state"], c["arm"], c["n"], _i((c["executed_spawns"] or {}).get("median")),
+                _i((c["cache_hits"] or {}).get("median")),
+                "%s/%s" % (t.get("passed"), t.get("total")) if t.get("total") else "", note))
     if rep.get("noise"):
         n = rep["noise"]
         L.append("")
@@ -399,8 +430,8 @@ def md(rep):
         m = c.get("minimality")
         if not m:
             continue
-        L.append("| %s | %s | %s | %d / %d | %.2f | %.2f | %s | %s |" % (
-            c["build"], c["state"], _i(m["O"]), m["E_lo"], m["E_hi"], m["precision"], m["recall"],
+        L.append("| %s | %s%s | %s | %d / %d | %.2f | %.2f | %s | %s |" % (
+            c["build"], c["state"], " (counts)" if c.get("counts_only") else "", _i(m["O"]), m["E_lo"], m["E_hi"], m["precision"], m["recall"],
             "; ".join("%s %s" % (x[0], x[1]) for x in m["over"][:4]) + (" (+%d)" % (m["n_over"] - 4)
                                                                      if m["n_over"] > 4 else ""),
             "; ".join("%s %s" % (x[0], x[1]) for x in m["missing"][:3])))
@@ -410,7 +441,7 @@ def md(rep):
     L.append("| Build | State | Arm | Tree peak | Largest single process per class | Σ per class |")
     L.append("|---|---|---|---|---|---|")
     for c in rep["cells"]:
-        if c["state"] not in ("C", "E01", "E03", "E04", "NR"):
+        if c["state"] not in ("C", "E01", "E03", "E04", "NR", "warmclean") or c.get("counts_only"):
             continue
         cl = c.get("class_peak_footprint") or {}
         cs = c.get("class_sum_peak_footprint") or {}
@@ -449,6 +480,38 @@ def _mib(v):
     return "n/a" if v is None else "%d" % round(v / MiB)
 
 
+def compact(rep):
+    """KD-9: the committed summary stays under 200 KB. Lists are cut (their full lengths are kept);
+    worker lists become per-mnemonic (count, Σ MiB, max MiB)."""
+    for c in rep["cells"]:
+        ws = c.get("workers") or []
+        agg = {}
+        for w in ws:
+            a = agg.setdefault(w["mnemonic"], [0, 0, 0])
+            a[0] += 1
+            a[1] += w["mem_kb"] // 1024
+            a[2] = max(a[2], w["mem_kb"] // 1024)
+        c["workers"] = {k: {"processes": v[0], "sum_mib": v[1], "max_mib": v[2]} for k, v in agg.items()}
+        cp = c.get("critical_path") or {}
+        if cp.get("components"):
+            cp["components"] = [[n[:110], t] for n, t in cp["components"][:3]]
+        c.pop("worker_pools", None)
+        for k in ("exec_by_mnemonic", "exec_wall_s_by_mnemonic"):
+            v = c.get(k) or {}
+            if c["state"] not in ("warmclean", "C") and len(v) > 6:
+                key = (lambda kv: -kv[1]) if k.startswith("exec_wall") else (lambda kv: -kv[1]["executed"])
+                c[k] = dict(sorted(v.items(), key=key)[:6])
+        m = c.get("minimality")
+        if m:
+            m["over"] = m["over"][:5]
+            m["missing"] = m["missing"][:5]
+            oc = m.get("over_classified") or {}
+            if oc:
+                m["over_classified"] = dict(list(oc.items())[:3])
+                m["over_why"] = dict(collections.Counter(v["why"] for v in oc.values()))
+    return rep
+
+
 def scrub_obj(o):
     """No personal paths in committed summaries."""
     home = os.path.expanduser("~")
@@ -474,12 +537,12 @@ def main(argv=None):
     if a.archive:
         sha, n = archive_sha(a.run_dir)
         rep["archive"] = {"sha256": sha, "files": n}
-    rep = scrub_obj(rep)
+    rep = scrub_obj(compact(rep))
     text = md(rep)
     if a.out:
         os.makedirs(a.out, exist_ok=True)
         with open(os.path.join(a.out, rep["run_id"] + ".json"), "w") as f:
-            json.dump(rep, f, indent=1, sort_keys=True)
+            json.dump(rep, f, sort_keys=True, separators=(",", ":"))  # KD-9: <= 200 KB
         with open(os.path.join(a.out, rep["run_id"] + ".md"), "w") as f:
             f.write(text)
     print(text)
