@@ -1,0 +1,541 @@
+# The settings (ST) exemplar's spec (T-0077, P2-05): the choices page.
+# `mcgen gen settings_appearance --check` renders it and compares the render
+# with this package, byte for byte outside keep regions and owned files
+# (plan 02 KD1, ADR-0017). The package stays hand-built (ejected); gen
+# writes only .mcgen/manifest.json. BUILD.bazel and lib/src/di/flow_scope.dart
+# are `mcgen buildgen`'s and `mcgen wire`'s (ADR-0018).
+#
+# What the archetype does not template is owned: the bloc and its events and
+# state, the pages and widgets, the analytics file (the screen names and the
+# settings vocabulary), the test env, the architecture, flow-scope and
+# contract tests and the steps about this page's own controls. They hold
+# what this page does with the app-wide appearance (ADR-0013), which is not
+# what any other settings page does.
+schema: mcgen/1
+module: settings_appearance
+tier: feature
+archetype: settings
+ownership: ejected
+exemplar: true
+description: The appearance settings (theme mode, density, reduce motion), applied app-wide and synced with the account.
+deps: [bloc, flutter_bloc, mc_appearance, mc_bloc_kit, mc_ds_buttons, mc_ds_feedback, mc_ds_inputs, mc_ds_navigation, mc_ds_overlays, mc_ds_theme, mc_l10n_core, mc_storage]
+dev_deps: [dio, mc_api_auth, mc_fixtures_identity, mc_mocked_backend, mc_session, mocktail, test]
+owned:
+  - lib/src/domain/**
+  - lib/src/presentation/bloc/**
+  - lib/src/presentation/page/**
+  - lib/src/presentation/widget/appearance_controls.dart
+  - lib/src/presentation/widget/save_failed_banner.dart
+  - lib/src/presentation/widget/sync_status.dart
+  - test/architecture/**
+  - test/contract/**
+  - test/feature/util/**
+  - test/flow_scope_test.dart
+keep: []
+
+navigator:
+  name: SettingsAppearanceNavigator
+  doc: |-
+    What settings_appearance needs from outside: intents in the feature's own
+    language, never routes (plan 01 §4.1). Implemented in
+    `app/wiring/account_wiring` (T-0063). Only blocs call it.
+
+    The ST archetype's one method (plan 01 §6.1). The "About themes" explainer
+    is a page of this flow, not a navigator call.
+  outbound: ["requestSignIn() -> bool"]
+
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: settingsAppearanceTitle
+      description: "The appearance settings page title."
+      text: {en: "Appearance", de: "Darstellung", en_XA: "[Àþþéàŕàñçé ~~~~]"}
+    - key: settingsAppearanceThemeHeader
+      description: "Header of the theme mode choice."
+      text: {en: "Theme", de: "Design", en_XA: "[Ţĥéɱé ~~]"}
+    - key: settingsAppearanceThemeSystem
+      description: "Theme mode: follow the device."
+      text: {en: "System", de: "System", en_XA: "[Šýšţéɱ ~~]"}
+    - key: settingsAppearanceThemeLight
+      description: "Theme mode: always light."
+      text: {en: "Light", de: "Hell", en_XA: "[Ļíĝĥţ ~~]"}
+    - key: settingsAppearanceThemeDark
+      description: "Theme mode: always dark."
+      text: {en: "Dark", de: "Dunkel", en_XA: "[Ðàŕķ ~~]"}
+    - key: settingsAppearanceDensityHeader
+      description: "Header of the density choice."
+      text: {en: "Density", de: "Dichte", en_XA: "[Ðéñšíţý ~~]"}
+    - key: settingsAppearanceDensityComfortable
+      description: "Density: the default spacing."
+      text: {en: "Comfortable", de: "Komfortabel", en_XA: "[Çóɱƒóŕţàƀļé ~~~~]"}
+    - key: settingsAppearanceDensityCompact
+      description: "Density: tighter spacing."
+      text: {en: "Compact", de: "Kompakt", en_XA: "[Çóɱþàçţ ~~]"}
+    - key: settingsAppearanceReduceMotion
+      description: "The reduce motion switch."
+      text: {en: "Reduce motion", de: "Bewegung reduzieren", en_XA: "[Ŕéðúçé ɱóţíóñ ~~~~~]"}
+    - key: settingsAppearanceReduceMotionHint
+      description: "Below the reduce motion switch."
+      text: {en: "Turns off the app's own animations.", de: "Schaltet die Animationen der App aus.", en_XA: "[Ţúŕñš óƒƒ ţĥé àþþ'š óŵñ àñíɱàţíóñš. ~~~~~~~~~~~~]"}
+    - key: settingsAppearanceSyncLocal
+      description: "Sync status when signed out."
+      text: {en: "Saved on this device.", de: "Auf diesem Gerät gespeichert.", en_XA: "[Šàṽéð óñ ţĥíš ðéṽíçé. ~~~~~~~]"}
+    - key: settingsAppearanceSyncPending
+      description: "Sync status while a sync is on its way."
+      text: {en: "Syncing with your account…", de: "Wird mit deinem Konto synchronisiert …", en_XA: "[Šýñçíñĝ ŵíţĥ ýóúŕ àççóúñţ… ~~~~~~~~~]"}
+    - key: settingsAppearanceSyncSynced
+      description: "Sync status when the account holds what is shown."
+      text: {en: "Synced with your account.", de: "Mit deinem Konto synchronisiert.", en_XA: "[Šýñçéð ŵíţĥ ýóúŕ àççóúñţ. ~~~~~~~~~]"}
+    - key: settingsAppearanceSyncOffline
+      description: "Sync status after a failed sync."
+      text: {en: "Not synced. Your choice is kept on this device.", de: "Nicht synchronisiert. Deine Auswahl bleibt auf diesem Gerät.", en_XA: "[Ñóţ šýñçéð. Ýóúŕ çĥóíçé íš ķéþţ óñ ţĥíš ðéṽíçé. ~~~~~~~~~~~~~~~~]"}
+    - key: settingsAppearanceSyncConflictResolved
+      description: "Sync status after a conflict was resolved."
+      text: {en: "Synced. A change from another device was kept too.", de: "Synchronisiert. Eine Änderung von einem anderen Gerät wurde ebenfalls übernommen.", en_XA: "[Šýñçéð. À çĥàñĝé ƒŕóɱ àñóţĥéŕ ðéṽíçé ŵàš ķéþţ ţóó. ~~~~~~~~~~~~~~~~~~]"}
+    - key: settingsAppearanceSyncAcrossDevices
+      description: "Signed out: the button that asks to sign in."
+      text: {en: "Sync across devices", de: "Auf allen Geräten synchronisieren", en_XA: "[Šýñç àçŕóšš ðéṽíçéš ~~~~~~~]"}
+    - key: settingsAppearanceSigningIn
+      description: "While the app signs the user in."
+      text: {en: "Waiting for you to sign in.", de: "Warte auf deine Anmeldung.", en_XA: "[Ŵàíţíñĝ ƒóŕ ýóú ţó šíĝñ íñ. ~~~~~~~~~]"}
+    - key: settingsAppearanceAbout
+      description: "Opens the explainer, and its title."
+      text: {en: "About themes", de: "Über Designs", en_XA: "[Àƀóúţ ţĥéɱéš ~~~~]"}
+    - key: settingsAppearanceAboutSystem
+      description: "Explainer: the system theme."
+      text: {en: "System follows your device: the app is dark when your device is.", de: "System folgt deinem Gerät: Die App ist dunkel, wenn dein Gerät es ist.", en_XA: "[Šýšţéɱ ƒóļļóŵš ýóúŕ ðéṽíçé: ţĥé àþþ íš ðàŕķ ŵĥéñ ýóúŕ ðéṽíçé íš. ~~~~~~~~~~~~~~~~~~~~~~]"}
+    - key: settingsAppearanceAboutLightDark
+      description: "Explainer: light and dark."
+      text: {en: "Light and Dark keep the app in one look, whatever your device does.", de: "Hell und Dunkel halten die App in einem Aussehen, egal was dein Gerät tut.", en_XA: "[Ļíĝĥţ àñð Ðàŕķ ķééþ ţĥé àþþ íñ óñé ļóóķ, ŵĥàţéṽéŕ ýóúŕ ðéṽíçé ðóéš. ~~~~~~~~~~~~~~~~~~~~~~~]"}
+    - key: settingsAppearanceAboutDensity
+      description: "Explainer: density."
+      text: {en: "Compact fits more on the screen by tightening the spacing.", de: "Kompakt zeigt mehr auf dem Bildschirm, mit engeren Abständen.", en_XA: "[Çóɱþàçţ ƒíţš ɱóŕé óñ ţĥé šçŕééñ ƀý ţíĝĥţéñíñĝ ţĥé šþàçíñĝ. ~~~~~~~~~~~~~~~~~~~~]"}
+    - key: settingsAppearanceAboutReduceMotion
+      description: "Explainer: reduce motion."
+      text: {en: "Reduce motion turns off the app's own animations, such as charts drawing in. Your device's setting still applies.", de: "Bewegung reduzieren schaltet die Animationen der App aus, etwa das Einzeichnen von Diagrammen. Die Einstellung deines Geräts gilt weiterhin.", en_XA: "[Ŕéðúçé ɱóţíóñ ţúŕñš óƒƒ ţĥé àþþ'š óŵñ àñíɱàţíóñš, šúçĥ àš çĥàŕţš ðŕàŵíñĝ íñ. Ýóúŕ ðéṽíçé'š šéţţíñĝ šţíļļ àþþļíéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"}
+    - key: settingsAppearanceAboutSync
+      description: "Explainer: sync."
+      text: {en: "Signed in, your choice follows you to every device. Signed out, it stays on this one.", de: "Angemeldet folgt dir deine Auswahl auf jedes Gerät. Abgemeldet bleibt sie auf diesem.", en_XA: "[Šíĝñéð íñ, ýóúŕ çĥóíçé ƒóļļóŵš ýóú ţó éṽéŕý ðéṽíçé. Šíĝñéð óúţ, íţ šţàýš óñ ţĥíš óñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"}
+    - key: settingsAppearanceReset
+      description: "The reset button."
+      text: {en: "Reset to defaults", de: "Auf Standard zurücksetzen", en_XA: "[Ŕéšéţ ţó ðéƒàúļţš ~~~~~~]"}
+    - key: settingsAppearanceResetTitle
+      description: "Title of the reset confirmation."
+      text: {en: "Reset the appearance?", de: "Darstellung zurücksetzen?", en_XA: "[Ŕéšéţ ţĥé àþþéàŕàñçé? ~~~~~~~]"}
+    - key: settingsAppearanceResetMessage
+      description: "Body of the reset confirmation."
+      text: {en: "The app goes back to System, Comfortable and Reduce motion off.", de: "Die App kehrt zu System, Komfortabel und ausgeschaltetem Bewegung reduzieren zurück.", en_XA: "[Ţĥé àþþ ĝóéš ƀàçķ ţó Šýšţéɱ, Çóɱƒóŕţàƀļé àñð Ŕéðúçé ɱóţíóñ óƒƒ. ~~~~~~~~~~~~~~~~~~~~~~]"}
+    - key: settingsAppearanceResetConfirm
+      description: "Confirm button of the reset confirmation."
+      text: {en: "Reset", de: "Zurücksetzen", en_XA: "[Ŕéšéţ ~~]"}
+    - key: settingsAppearanceSaveFailedTitle
+      description: "Title when the device could not save."
+      text: {en: "Not saved", de: "Nicht gespeichert", en_XA: "[Ñóţ šàṽéð ~~~]"}
+    - key: settingsAppearanceSaveFailed
+      description: "Message when the device could not save."
+      text: {en: "Your choice applies now, but this device could not save it.", de: "Deine Auswahl gilt jetzt, aber dieses Gerät konnte sie nicht speichern.", en_XA: "[Ýóúŕ çĥóíçé àþþļíéš ñóŵ, ƀúţ ţĥíš ðéṽíçé çóúļð ñóţ šàṽé íţ. ~~~~~~~~~~~~~~~~~~~~~]"}
+
+bdd:
+  - feature: settings_appearance
+    title: "Appearance settings"
+    description: |-
+      You choose the theme mode, the density and Reduce motion. The whole app uses
+      the choice at once, it is kept on the device, and signed in it follows you
+      through your account.
+    background:
+      - "Given the backend serves {'identity.default'}"
+    scenarios:
+      - title: "With the defaults, Appearance shows System, Comfortable and Reduce motion off"
+        tags: [T-0063-AC1, smoke]
+        steps:
+          - "When I open the appearance settings"
+          - "Then the theme mode is {'System'}"
+          - "And the density is {'Comfortable'}"
+          - "And reduce motion is {'off'}"
+          - "And the sync status reads {'Saved on this device.'}"
+          - "And I see {'Sync across devices'}"
+          - "And the backend received {0} requests for {'GET /v1/me/preferences'}"
+      - title: "Signed in as the collector, Appearance shows Dark, the account's seed"
+        tags: [T-0063-AC1]
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open the appearance settings"
+          - "Then the theme mode is {'Dark'}"
+          - "And the density is {'Comfortable'}"
+          - "And the app uses {'dark'} {'comfortable'} with reduce motion {'off'}"
+          - "And the sync status reads {'Synced with your account.'}"
+          - "And I don't see {'Sync across devices'}"
+          - "And the backend received {1} requests for {'GET /v1/me/preferences'}"
+          - "And the backend received {0} requests for {'PATCH /v1/me/preferences'}"
+      - title: "Signed out, a choice applies app-wide at once and is kept on the device"
+        tags: [T-0063-AC6]
+        steps:
+          - "When I open the appearance settings"
+          - "And I choose the theme mode {'Dark'}"
+          - "And I choose the density {'Compact'}"
+          - "And I switch reduce motion {'on'}"
+          - "Then the theme mode is {'Dark'}"
+          - "And the density is {'Compact'}"
+          - "And reduce motion is {'on'}"
+          - "And the app uses {'dark'} {'compact'} with reduce motion {'on'}"
+          - "And the device keeps {'dark'} {'compact'} with reduce motion {'on'}"
+          - "And the backend received {0} requests for {'* /v1/me/preferences'}"
+      - title: "Signed in, a choice goes to the account with its version and only its own setting"
+        tags: [T-0063-AC6]
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open the appearance settings"
+          - "And I choose the theme mode {'Light'}"
+          - "Then the app uses {'light'} {'comfortable'} with reduce motion {'off'}"
+          - "And the sync status reads {'Synced with your account.'}"
+          - "And the preferences writes were {'[{\"ifVersion\": 0, \"themeMode\": \"light\"}]'}"
+          - "And the account of {'collector@mini-client.test'} holds {'themeMode'} {'\"light\"'}"
+      - title: "Choosing the value already chosen saves, sends and tracks nothing"
+        tags: [T-0063-AC6]
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open the appearance settings"
+          - "And I choose the theme mode {'Dark'}"
+          - "And I choose the density {'Comfortable'}"
+          - "Then the backend received {0} requests for {'PATCH /v1/me/preferences'}"
+          - "And the settings changes tracked are {''}"
+      - title: "Each change is tracked once with its setting and value"
+        tags: [T-0063-AC6]
+        steps:
+          - "When I open the appearance settings"
+          - "And I choose the theme mode {'Dark'}"
+          - "And I choose the density {'Compact'}"
+          - "And I switch reduce motion {'on'}"
+          - "And I switch reduce motion {'off'}"
+          - "Then the settings changes tracked are {'theme_mode=dark, density=compact, reduce_motion=true, reduce_motion=false'}"
+          - "And the analytics event {'settings_changed'} was tracked with"
+          - "  | 'key'     | 'json'   |"
+          - "  | 'setting' | '\"theme_mode\"' |"
+          - "  | 'value'   | '\"dark\"' |"
+      - title: "A double tap on Reduce motion switches it on once and tracks it once"
+        tags: [T-0063-AC6]
+        steps:
+          - "When I open the appearance settings"
+          - "And I tap {'Reduce motion'} twice in quick succession"
+          - "Then reduce motion is {'on'}"
+          - "And the settings changes tracked are {'reduce_motion=true'}"
+      - title: "The explainer opens in the flow, and Back returns to the settings"
+        tags: [T-0063-AC3]
+        steps:
+          - "When I open the appearance settings"
+          - "And I tap {'About themes'}"
+          - "Then the explainer is open"
+          - "And I see {'Compact fits more on the screen by tightening the spacing.'}"
+          - "When I go back"
+          - "Then the theme mode is {'System'}"
+          - "And the screens tracked are {'settings_appearance, settings_appearance_about, settings_appearance'}"
+      - title: "Reset asks first, and Cancel changes nothing"
+        tags: [T-0063-AC3]
+        steps:
+          - "When I open the appearance settings"
+          - "And I choose the theme mode {'Dark'}"
+          - "And I choose the density {'Compact'}"
+          - "And I tap {'Reset to defaults'}"
+          - "Then I see {'Reset the appearance?'}"
+          - "When I cancel the dialog"
+          - "Then the theme mode is {'Dark'}"
+          - "And the density is {'Compact'}"
+          - "And the settings changes tracked are {'theme_mode=dark, density=compact'}"
+      - title: "Confirming the reset restores the defaults and syncs them"
+        tags: [T-0063-AC3]
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open the appearance settings"
+          - "And I choose the density {'Compact'}"
+          - "And I switch reduce motion {'on'}"
+          - "And I tap {'Reset to defaults'}"
+          - "And I confirm the dialog"
+          - "Then the theme mode is {'System'}"
+          - "And the density is {'Comfortable'}"
+          - "And reduce motion is {'off'}"
+          - "And the app uses {'system'} {'comfortable'} with reduce motion {'off'}"
+          - "And the settings changes tracked are {'density=compact, reduce_motion=true, reset=defaults'}"
+          - "And the account of {'collector@mini-client.test'} holds {'themeMode'} {'\"system\"'}"
+          - "And the account of {'collector@mini-client.test'} holds {'reduceMotion'} {'false'}"
+          - "And the sync status reads {'Synced with your account.'}"
+      - title: "Confirming the reset when everything is already the default does nothing"
+        tags: [T-0063-AC3]
+        steps:
+          - "When I open the appearance settings"
+          - "And I tap {'Reset to defaults'}"
+          - "And I confirm the dialog"
+          - "Then the theme mode is {'System'}"
+          - "And the settings changes tracked are {''}"
+      - title: "The device cannot save: the controls stay, every change still applies, a banner says so, and Retry tries again"
+        tags: [T-0063-AC6]
+        steps:
+          - "When I open the appearance settings"
+          - "And the app can no longer write to storage"
+          - "And I choose the theme mode {'Dark'}"
+          - "Then the app uses {'dark'} {'comfortable'} with reduce motion {'off'}"
+          - "And I see {'Not saved'}"
+          - "And I see {'Your choice applies now, but this device could not save it.'}"
+          - "When I choose the theme mode {'Light'}"
+          - "Then the theme mode is {'Light'}"
+          - "And the app uses {'light'} {'comfortable'} with reduce motion {'off'}"
+          - "When I switch reduce motion {'on'}"
+          - "Then reduce motion is {'on'}"
+          - "And I see {'Not saved'}"
+          - "When I tap {'Retry'}"
+          - "Then I see {'Not saved'}"
+          - "And the theme mode is {'Light'}"
+  - feature: settings_appearance_sync
+    title: "The appearance follows the account"
+    description: |-
+      Signed out, the choice lives on the device, and "Sync across devices" asks
+      the app to sign in. On sign-in the account's values win, unless a change
+      made here has not been synced yet. A failed sync never blocks a change, and
+      another user's choice never shows for the user signed in now.
+    background:
+      - "Given the backend serves {'identity.default'}"
+    scenarios:
+      - title: "Signed out, Sync across devices waits for sign-in, then the account's values show"
+        tags: [T-0063-AC3, smoke]
+        steps:
+          - "When I open the appearance settings"
+          - "And I tap {'Sync across devices'}"
+          - "Then the app was asked to sign in {1} time"
+          - "And the sync status reads {'Waiting for you to sign in.'}"
+          - "When signing in succeeds as {'collector@mini-client.test'}"
+          - "Then the theme mode is {'Dark'}"
+          - "And the sync status reads {'Synced with your account.'}"
+          - "And the backend received {1} requests for {'GET /v1/me/preferences'}"
+          - "And the backend received {0} requests for {'PATCH /v1/me/preferences'}"
+      - title: "A choice made signed out goes to the account that signs in, over its value"
+        tags: [T-0063-AC3]
+        steps:
+          - "When I open the appearance settings"
+          - "And I choose the theme mode {'Light'}"
+          - "And I tap {'Sync across devices'}"
+          - "And signing in succeeds as {'collector@mini-client.test'}"
+          - "Then the theme mode is {'Light'}"
+          - "And the preferences writes were {'[{\"ifVersion\": 0, \"themeMode\": \"light\"}]'}"
+          - "And the account of {'collector@mini-client.test'} holds {'themeMode'} {'\"light\"'}"
+          - "And the sync status reads {'Synced with your account.'}"
+      - title: "Backing out of sign-in keeps the choice on the device and sends nothing"
+        tags: [T-0063-AC3]
+        steps:
+          - "When I open the appearance settings"
+          - "And I tap {'Sync across devices'}"
+          - "And signing in is cancelled"
+          - "Then the sync status reads {'Saved on this device.'}"
+          - "And I see {'Sync across devices'}"
+          - "And the app was asked to sign in {1} time"
+          - "And the backend received {0} requests for {'* /v1/me/preferences'}"
+      - title: "Signing in fails: the error is reported, and Sync across devices can be tapped again (review round)"
+        tags: [T-0063-AC3]
+        steps:
+          - "When I open the appearance settings"
+          - "And I tap {'Sync across devices'}"
+          - "And signing in fails"
+          - "Then the sync status reads {'Saved on this device.'}"
+          - "And {1} errors were reported"
+          - "When I tap {'Sync across devices'}"
+          - "Then the app was asked to sign in {2} times"
+          - "And the sync status reads {'Waiting for you to sign in.'}"
+          - "When signing in is cancelled"
+          - "Then the sync status reads {'Saved on this device.'}"
+      - title: "A double tap on Sync across devices asks to sign in once"
+        tags: [T-0063-AC3]
+        steps:
+          - "When I open the appearance settings"
+          - "And I tap {'Sync across devices'} twice in quick succession"
+          - "Then the app was asked to sign in {1} time"
+          - "When signing in is cancelled"
+          - "Then I see {'Sync across devices'}"
+      - title: "The account preferences fail: the device's values show, the status says offline, a change still applies, and Retry syncs"
+        tags: [T-0063-AC2, smoke]
+        steps:
+          - "Given the backend runs the scenario {'identity.preferences_error'}"
+          - "And I am signed in as {'collector@mini-client.test'}"
+          - "When I open the appearance settings"
+          - "Then the theme mode is {'System'}"
+          - "And the sync status reads {'Not synced. Your choice is kept on this device.'}"
+          - "When I choose the theme mode {'Light'}"
+          - "Then the theme mode is {'Light'}"
+          - "And the app uses {'light'} {'comfortable'} with reduce motion {'off'}"
+          - "And the sync status reads {'Not synced. Your choice is kept on this device.'}"
+          - "And the backend received {6} requests for {'GET /v1/me/preferences'}"
+          - "And the backend received {0} requests for {'PATCH /v1/me/preferences'}"
+          - "When the backend recovers"
+          - "And I tap {'Retry'}"
+          - "Then the sync status reads {'Synced with your account.'}"
+          - "And the theme mode is {'Light'}"
+          - "And the backend received {7} requests for {'GET /v1/me/preferences'}"
+          - "And the preferences writes were {'[{\"ifVersion\": 0, \"themeMode\": \"light\"}]'}"
+          - "And the account of {'collector@mini-client.test'} holds {'themeMode'} {'\"light\"'}"
+      - title: "A version conflict re-applies the change on the new version, with exactly 2 PATCHes, and ends synced"
+        tags: [T-0063-AC2]
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open the appearance settings"
+          - "And the backend runs the scenario {'identity.preferences_conflict'}"
+          - "And I switch reduce motion {'on'}"
+          - "Then the backend received {2} requests for {'PATCH /v1/me/preferences'}"
+          - "And the preferences writes were {'[{\"ifVersion\": 0, \"reduceMotion\": true}, {\"ifVersion\": 0, \"reduceMotion\": true}]'}"
+          - "And the sync status reads {'Synced with your account.'}"
+          - "And the theme mode is {'Dark'}"
+          - "And reduce motion is {'on'}"
+          - "And the account of {'collector@mini-client.test'} holds {'reduceMotion'} {'true'}"
+          - "And the account of {'collector@mini-client.test'} holds {'version'} {'1'}"
+      - title: "Another device changed another setting: it is kept, the change goes on top, and the status says so"
+        tags: [T-0063-AC2]
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open the appearance settings"
+          - "And another device of {'collector@mini-client.test'} sets {'density'} {'\"compact\"'}"
+          - "And I choose the theme mode {'Light'}"
+          - "Then the preferences writes were {'[{\"ifVersion\": 0, \"themeMode\": \"light\"}, {\"ifVersion\": 1, \"themeMode\": \"light\"}]'}"
+          - "And the theme mode is {'Light'}"
+          - "And the density is {'Compact'}"
+          - "And the sync status reads {'Synced. A change from another device was kept too.'}"
+      - title: "Another user signs in right before the change is sent: it never leaves, and that user's values show"
+        tags: [T-0063-AC6]
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "And {'reader@mini-client.test'} signs in just before the app sends {'PATCH /v1/me/preferences'}"
+          - "When I open the appearance settings"
+          - "And I choose the theme mode {'Light'}"
+          - "And the app finishes writing to storage"
+          - "Then the session belongs to {'reader@mini-client.test'}"
+          - "And the theme mode is {'System'}"
+          - "And the app uses {'system'} {'comfortable'} with reduce motion {'off'}"
+          - "And the backend received {0} requests for {'PATCH /v1/me/preferences'}"
+          - "And the account of {'collector@mini-client.test'} holds {'themeMode'} {'\"dark\"'}"
+          - "And the account of {'reader@mini-client.test'} holds {'version'} {'0'}"
+          - "And no error was reported"
+      - title: "Another user signs in while the change is on its way: its late answer changes nothing, and that user's values show"
+        tags: [T-0063-AC6]
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "And the backend holds the next {'PATCH /v1/me/preferences'}"
+          - "When I open the appearance settings"
+          - "And I choose the theme mode {'Light'}"
+          - "And the app sends {'PATCH /v1/me/preferences'}"
+          - "And {'reader@mini-client.test'} signs in elsewhere"
+          - "Then the theme mode is {'System'}"
+          - "When the backend releases {'PATCH /v1/me/preferences'}"
+          - "Then the theme mode is {'System'}"
+          - "And the app uses {'system'} {'comfortable'} with reduce motion {'off'}"
+          - "And the sync status reads {'Synced with your account.'}"
+          - "And the account of {'collector@mini-client.test'} holds {'themeMode'} {'\"light\"'}"
+          - "And the account of {'reader@mini-client.test'} holds {'version'} {'0'}"
+          - "And no error was reported"
+      - title: "Signing out keeps the last values on this device"
+        tags: [T-0063-AC6]
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open the appearance settings"
+          - "And the session ends elsewhere"
+          - "Then the theme mode is {'Dark'}"
+          - "And the sync status reads {'Saved on this device.'}"
+          - "And I see {'Sync across devices'}"
+      - title: "In German every string of both pages is German"
+        tags: [T-0063-AC4]
+        steps:
+          - "Given the device locale is {'de'}"
+          - "When I open the appearance settings"
+          - "Then I see the texts"
+          - "  | 'text'                                |"
+          - "  | 'Darstellung'                         |"
+          - "  | 'Design'                              |"
+          - "  | 'System'                              |"
+          - "  | 'Hell'                                |"
+          - "  | 'Dunkel'                              |"
+          - "  | 'Dichte'                              |"
+          - "  | 'Komfortabel'                         |"
+          - "  | 'Kompakt'                             |"
+          - "  | 'Bewegung reduzieren'                 |"
+          - "  | 'Schaltet die Animationen der App aus.' |"
+          - "  | 'Auf diesem Gerät gespeichert.'       |"
+          - "  | 'Auf allen Geräten synchronisieren'   |"
+          - "  | 'Über Designs'                        |"
+          - "  | 'Auf Standard zurücksetzen'           |"
+          - "When I tap {'Auf Standard zurücksetzen'}"
+          - "Then I see {'Darstellung zurücksetzen?'}"
+          - "And I see {'Zurücksetzen'}"
+          - "When I cancel the dialog"
+          - "And I tap {'Über Designs'}"
+          - "Then I see {'Kompakt zeigt mehr auf dem Bildschirm, mit engeren Abständen.'}"
+      - title: "In the pseudo-locale nothing overflows at <scale>x text"
+        tags: [T-0063-AC4]
+        steps:
+          - "Given the pseudo-locale is active"
+          - "And the text scale is {<scale>}"
+          - "And I am signed in as {'collector@mini-client.test'}"
+          - "When I open the appearance settings"
+          - "And I scroll through the settings"
+          - "Then nothing overflows"
+          - "When I tap {'[Àƀóúţ ţĥéɱéš ~~~~]'}"
+          - "Then the explainer is open"
+          - "And nothing overflows"
+        examples:
+          - ["scale"]
+          - ["1"]
+          - ["2"]
+
+options:
+  prefix: SettingsAppearance
+  analytics_file: settings_analytics.dart
+  body_key: appearanceBodyKey
+  open_step: I open the appearance settings
+  flow_state:
+    fields:
+      - name: aboutOpen
+        type: bool
+        default: "false"
+        doc: The "About themes" explainer is open above the settings.
+  pages:
+    - {screen: settingsAppearanceScreen, widget: AppearancePage, file: appearance_page.dart}
+    - {screen: settingsAppearanceAboutScreen, widget: AboutThemesPage, file: about_themes_page.dart, when: aboutOpen}
+  spacing: {extension: SettingsSpacing, gap: groupGap, word: group}
+  prose:
+    pubspec.preamble: |-
+      T-0063 (P1-22): the settings_appearance exemplar feature (archetype ST).
+      Phase D's generators copy this package's shape for every settings feature
+      (plan 01 §3.3).
+    navigator.requestSignIn: |-
+      "Sync across devices", shown while signed out: the app signs someone
+      in. Completes with true once someone signed in, false when the user
+      backed out. The feature does not know how signing in works; the
+      appearance follows whoever signs in by itself (ADR-0013).
+    flow.doc: |-
+      The feature's only entry point (R4): the appearance settings (theme mode,
+      density, reduce motion), with the "About themes" explainer inside the
+      flow. The values themselves are app-wide (`mc_appearance`, ADR-0013):
+      the screen changes them, and the whole app follows.
+
+      The app builds it from `/settings/appearance` (account_wiring) with the
+      navigator implementation from its wiring; tests pass a mock.
+
+      Its two pages are screens: `settings_appearance` and
+      `settings_appearance_about`, tracked from inside the flow by
+      `AnalyticsFlowObserver` (ADR-0012).
+
+      Immutable after creation: the flow reads [navigator] once, when its
+      scope opens.
+    flow_state.doc: |-
+      What the flow shows, not which page is on top (plan 01 §4.1). Pure Dart,
+      so the bloc that updates it stays Flutter-free (R15). The preferences
+      themselves are app-wide (`mc_appearance`), never flow state.
+    spacing.doc: |-
+      The screen's spacing under the app's density (ADR-0013): `Compact` sets
+      `ThemeData.visualDensity` to `VisualDensity.compact`, and every gap and
+      row of this screen tightens with it.
+    spacing.header_gap: The gap between a group's header and its control.
+    step.signs_in_elsewhere.doc: |-
+      Someone signs in without this screen asking (another screen of the app,
+      a user switch): the real `AuthApi` and session. The screen and the
+      appearance only hear of it through the session.
+    step.the_app_was_asked_to_sign_in_times.doc: "`requestSignIn()` was called exactly [count] times in all."
+    step.i_open_the_appearance_settings.doc: |-
+      The flow as the app builds it, over the test root (its appearance follows
+      the account in this package), then the screen settles, so a sync that a
+      sign-in started has landed.
+    step.signing_in_succeeds_as.usage: "signing in succeeds as {'reader@mini-client.test'}"
+    step.the_app_was_asked_to_sign_in_times.params: "WidgetTester tester,\n  int count,"
