@@ -50,6 +50,7 @@ class Out {
 
   final EmitContext _ctx;
   final _texts = <String, String>{};
+  final _owned = <String>{};
 
   BrickSet get bricks => _ctx.bricks;
   PackageCatalog get packages => _ctx.packages;
@@ -57,14 +58,18 @@ class Out {
 
   void file(String path, String content, {bool owned = false}) {
     _texts[path] = content;
+    if (owned) _owned.add(path);
     _ctx.file(path, content, owned: owned);
   }
 
   void deferred(String path, Deferred build) => _ctx.deferred(path, build);
 
-  /// The text of every emitted file whose path satisfies [where].
+  /// The text of every managed file whose path satisfies [where]. An owned
+  /// file is not read: after its first write it is the module's own, so
+  /// nothing generated may depend on what it imports (a package it uses is
+  /// the spec's `deps`).
   Iterable<String> texts(bool Function(String path) where) => [
     for (final e in _texts.entries)
-      if (where(e.key)) e.value,
+      if (!_owned.contains(e.key) && where(e.key)) e.value,
   ];
 }

@@ -36,6 +36,36 @@ List<String> _calls(StModel m) => [
     if (o.name != 'requestSignIn') o.name,
 ];
 
+/// The packages the skeleton's own files import: what pubspec.yaml lists for
+/// them. Fixed by the kind, not read from the files, which are the module's
+/// own after the first write (a package they use later is the spec's `deps`).
+/// A test checks that this covers what the skeleton imports.
+({Set<String> lib, Set<String> test}) skeletonPackages(StModel m) {
+  final choices = m.kind == StKind.choicesPage;
+  return (
+    lib: {
+      'bloc',
+      'flutter',
+      'flutter_bloc',
+      'injectable',
+      'mc_bloc_kit',
+      'mc_ds_navigation',
+      'mc_feature_flow',
+      'mc_monitoring',
+      if (choices) ...['mc_appearance', 'mc_ds_feedback'],
+    },
+    test: {
+      'flutter',
+      'flutter_test',
+      'mc_test_utils',
+      'mocktail',
+      'test',
+      if (m.hasSignIn) ...['mc_api_auth', 'mc_di', 'mc_fixtures_identity'],
+      if (choices) ...['mc_appearance', 'mc_di'],
+    },
+  );
+}
+
 void emitSkeleton(Out ctx, StModel m) {
   final bloc = '${_base(m)}Bloc';
   final event = '${_base(m)}Event';
@@ -713,10 +743,12 @@ Future<void> theAppUsesThe${c.pascal}(WidgetTester tester, String wire) async {
     }
   } else {
     for (final r in m.rows) {
-      final name = stepFileName('${r.phrase} {1} time');
-      final fn = camelCase(name);
-      out[name] = (usage) =>
-          '''
+      // `{1} time` and `{2} times` are two step files.
+      for (final unit in ['time', 'times']) {
+        final name = stepFileName('${r.phrase} {1} $unit');
+        final fn = camelCase(name);
+        out[name] = (usage) =>
+            '''
 import 'package:flutter_test/flutter_test.dart';
 
 $env
@@ -727,6 +759,7 @@ Future<void> $fn(WidgetTester tester, int count) async {
   expect(requestsOf('${r.calls}'), count);
 }
 ''';
+      }
     }
   }
   return out;

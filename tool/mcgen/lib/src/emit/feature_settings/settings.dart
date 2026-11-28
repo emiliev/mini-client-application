@@ -33,16 +33,20 @@ class SettingsArchetype extends Archetype {
     final m = StModel.parse(context.spec);
     final ctx = Out(context);
     emitFlow(ctx, m);
+    final skeleton = m.kind == null ? null : skeletonPackages(m);
     if (m.kind != null) emitSkeleton(ctx, m);
     emitTests(ctx, m);
-    // The packages the generated files import, read back from what was
-    // emitted (`lib/` and `test/` apart), so pubspec.yaml needs no list of
-    // its own beyond what the owned files use (`deps`, `dev_deps`).
+    // The packages the managed files import, read back from what was
+    // emitted (`lib/` and `test/` apart), plus the skeleton's fixed ones:
+    // an owned file is never read, so what a module's own files use beyond
+    // that is the spec's `deps` and `dev_deps`.
     emitPackage(
       ctx,
       m,
       libSources: ctx.texts((p) => p.startsWith('lib/')),
       testSources: ctx.texts((p) => p.startsWith('test/')),
+      skeletonLib: skeleton?.lib ?? const {},
+      skeletonTest: skeleton?.test ?? const {},
     );
     final unused = m.unusedProse;
     if (unused.isNotEmpty) {

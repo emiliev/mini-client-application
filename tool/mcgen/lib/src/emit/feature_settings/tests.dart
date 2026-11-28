@@ -28,16 +28,6 @@ const _stepKeys = {
   'i_scroll_through_the_settings': 'scroll_through',
 };
 
-/// The steps whose templates read the sign-in half of the env.
-const needsSignIn = {
-  'signing_in_fails',
-  'signing_in_is_cancelled',
-  'signing_in_succeeds_as',
-  'signs_in_elsewhere',
-  'the_app_was_asked_to_sign_in_time',
-  'the_app_was_asked_to_sign_in_times',
-};
-
 /// Every step file this module's features use that is not a shared step,
 /// with the feature text of its first use.
 Map<String, String> stepsUsed(StModel m) {
@@ -69,12 +59,15 @@ void emitTests(Out ctx, StModel m) {
       // A slot may spell the parameter list the way the exemplar's author
       // broke it (a trailing comma is kept by the formatter).
       final params = m.optionalText('step.$name.params');
+      const pattern = '(WidgetTester tester, int count)';
+      if (params != null && !t.file.contains(pattern)) {
+        throw StateError(
+          'step.$name.params: the template has no "$pattern" to replace',
+        );
+      }
       final file = params == null
           ? t.file
-          : t.file.replaceFirst(
-              '(WidgetTester tester, int count)',
-              '($params)',
-            );
+          : t.file.replaceFirst(pattern, '($params)');
       ctx.file(
         path,
         tpl(file, {

@@ -1,6 +1,6 @@
 # T-0077-AC3: throwaway settings modules
 
-HEAD `c5dc3089`
+HEAD `2052ff5d`
 
 ## zz_st_choices
 - PASS: mcgen gen zz_st_choices

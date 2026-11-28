@@ -25,6 +25,7 @@ import 'package:mcgen/src/core/diagnostics.dart';
 import 'package:mcgen/src/core/naming.dart';
 import 'package:mcgen/src/core/spec/spec.dart';
 import 'package:mcgen/src/core/spec/types.dart';
+import 'package:mcgen/src/emit/common/bdd.dart';
 import 'package:mcgen/src/emit/common/options_reader.dart';
 import 'package:yaml/yaml.dart';
 
@@ -126,6 +127,17 @@ class StRow {
 }
 
 enum StKind { choicesPage, indexPage }
+
+/// The steps whose templates read the sign-in half of the env: a module that
+/// uses one needs `requestSignIn` on its navigator.
+const signInSteps = {
+  'signing_in_fails',
+  'signing_in_is_cancelled',
+  'signing_in_succeeds_as',
+  'signs_in_elsewhere',
+  'the_app_was_asked_to_sign_in_time',
+  'the_app_was_asked_to_sign_in_times',
+};
 
 class StModel {
   StModel._(this.spec);
@@ -364,6 +376,13 @@ class StModel {
           '"${f.name}" is not a camelCase name',
         );
       }
+      if (f.defaultValue == null && !f.type.endsWith('?')) {
+        err(
+          node,
+          'options.flow_state.fields[$i].default',
+          'field "${f.name}" is not nullable and has no default: the flow builds its state with none',
+        );
+      }
       if (!names.add(f.name)) {
         err(
           node,
@@ -383,12 +402,20 @@ class StModel {
       err(node, 'options.pages', 'a settings flow needs at least one page');
     }
     final files = <String>{};
+    final screens = <String>{};
     for (final (i, p) in m.pages.indexed) {
       if (!ident.hasMatch(p.screen)) {
         err(
           node,
           'options.pages[$i].screen',
           '"${p.screen}" is not a camelCase name',
+        );
+      }
+      if (p.widget == 'Page') {
+        err(
+          node,
+          'options.pages[$i].widget',
+          '"Page" has no name before "Page": the skeleton names its bloc after the widget',
         );
       }
       if (!klass.hasMatch(p.widget)) {
@@ -403,6 +430,13 @@ class StModel {
           node,
           'options.pages[$i].file',
           '"${p.file}" is not a snake_case .dart file name',
+        );
+      }
+      if (!screens.add(p.screen)) {
+        err(
+          node,
+          'options.pages[$i].screen',
+          'two pages share the screen constant "${p.screen}"',
         );
       }
       if (!files.add(p.file)) {
@@ -448,6 +482,27 @@ class StModel {
         err(node, 'options.spacing.gap', '"${sp.gap}" is not a camelCase name');
       }
     }
+    final signIn = (spec.navigator?.outbound ?? const <Signature>[])
+        .where((o) => o.name == 'requestSignIn')
+        .firstOrNull;
+    if (signIn != null &&
+        (signIn.returns?.toString() != 'bool' || signIn.args.isNotEmpty)) {
+      err(
+        node,
+        'navigator.outbound',
+        'requestSignIn must be `requestSignIn() -> bool`: the sign-in steps and the env read its answer',
+      );
+    }
+    if (signIn == null) {
+      final used = {for (final l in allSteps(spec.bdd)) stepFileName(l)};
+      for (final step in signInSteps.where(used.contains)) {
+        err(
+          spec.optionsNode,
+          'navigator.outbound',
+          'the step "$step" needs `requestSignIn() -> bool` on the navigator',
+        );
+      }
+    }
     final methods = {
       for (final o in spec.navigator?.outbound ?? const <Signature>[])
         o.name: o,
@@ -469,7 +524,7 @@ class StModel {
     if (locales.isNotEmpty && locales.first == 'en_XA') {
       err(
         spec.l10n!.node,
-        'options.l10n.locales',
+        'l10n.locales',
         'the template locale (the first) cannot be the pseudo-locale en_XA',
       );
     }
@@ -540,6 +595,16 @@ class StModel {
           if (m.rows.isNotEmpty) {
             err(node, 'options.skeleton.rows', 'a choices page has no rows');
           }
+          final seen = <StChoice>{};
+          for (final (i, c) in m.choices.indexed) {
+            if (!seen.add(c)) {
+              err(
+                node,
+                'options.skeleton.choices[$i]',
+                'choice "${c.wire}" is listed twice',
+              );
+            }
+          }
           for (final c in m.choices) {
             if (c.options.isEmpty) {
               needString(c.strings, 'choice "${c.wire}"');
@@ -574,7 +639,7 @@ class StModel {
                 '"${row.key}" is not a snake_case key',
               );
             }
-            if (!keys.add(row.key)) {
+            if (!keys.add(pascalCase(row.key))) {
               err(
                 node,
                 'options.skeleton.rows[$i].key',

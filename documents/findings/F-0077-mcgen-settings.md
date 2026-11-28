@@ -59,13 +59,18 @@ Each option the emitters read has a rejection test (`T-0077-AC3 lint rejects wha
 7. **An env that includes the sign-in half only when the navigator has `requestSignIn`**: `zz_st_index`'s first analysis failed on an unused `flutter_test` import and an unused `Completer`.
 8. **The step names of a hyphen.** `the app-wide density is` is the file `the_appwide_density_is`; the skeleton's step is `the app uses the density`.
 
+## 4a. Review round: what a batch of settings specs hit
+Eight specs that lint clean and then broke: a non-nullable flow state field with no default; a sign-in step with no `requestSignIn` (and a `requestSignIn` that does not return `bool`); `{2} times` of an index row being a stub; a choice listed twice; rows that collide as `foo_bar` and `fooBar`; two pages with one screen constant; a widget named `Page`; and a pubspec that followed the text of owned skeleton files.
+- **The last one is a rule:** nothing generated may depend on a file the module owns. `Out.texts` skips owned files, and the skeleton's packages are a fixed set per kind, checked against what it imports. A package the module's own files add later is the spec's `deps`.
+- **A slot a template cannot use is an error**, like a prose slot nobody reads (`step.<name>.params`).
+
 ## 5. Not done, and why
 - **`mcgen wire` does not route ST modules**: it warns and lists them unwired (T-0079 owns routing). The probes only run `wire` for the flow scope.
 - **No flow-scope or contract test in the skeleton**: they read the port the page uses, so a new module writes them.
 - **A sync status, a banner and an About page in the skeleton**: that is the exemplar's hand code, and a second `choices` module would copy it.
 
 ## Evidence
-- `T-0077-AC1 *`, `T-0077-AC2 *`, `T-0077-AC3 *` in `tool/mcgen/test/settings_test.dart`; the whole suite is 313 mcgen tests ([T-0065-AC5_gates.md](../evidence/T-0077/T-0065-AC5_gates.md)).
+- `T-0077-AC1 *`, `T-0077-AC2 *`, `T-0077-AC3 *` in `tool/mcgen/test/settings_test.dart`; the whole suite is 313 mcgen tests ([T-0065-AC5_gates.md](../evidence/T-0077/T-0077-AC4_gates.md)).
 - The exemplars are unchanged: 46 of 46 Bazel tests uncached for `//feature/settings/...` and `//app/...` ([T-0077-AC2_bazel_test_after.log](../evidence/T-0077/T-0077-AC2_bazel_test_after.log)); the diff is two specs and two manifests ([T-0077-AC2_exemplar_diff.txt](../evidence/T-0077/T-0077-AC2_exemplar_diff.txt)).
 - Gates: [gate_test_all.log](../evidence/T-0077/gate_test_all.log) (247/247), [gate_lint.log](../evidence/T-0077/gate_lint.log), [gate_arch.log](../evidence/T-0077/gate_arch.log), [gate_rules_fork.log](../evidence/T-0077/gate_rules_fork.log).
 - Hand share: `fvm dart run tool/loc/bin/loc.dart . --json out.json`, modules `settings_appearance` and `settings_home`.

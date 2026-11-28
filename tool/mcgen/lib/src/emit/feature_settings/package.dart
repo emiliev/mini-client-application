@@ -29,6 +29,8 @@ void emitPackage(
   StModel m, {
   required Iterable<String> libSources,
   required Iterable<String> testSources,
+  Set<String> skeletonLib = const {},
+  Set<String> skeletonTest = const {},
 }) {
   for (final f in m.spec.bdd) {
     ctx.file(
@@ -47,6 +49,7 @@ void emitPackage(
       String entry(String p) => ctx.packages.pubspecEntry(p);
       final lib = {
         ...libPackages,
+        ...skeletonLib,
         ...m.spec.deps,
         // The runtimes the generated code uses without naming them:
         // injectable's output uses get_it, gen-l10n's flutter_localizations
@@ -62,6 +65,7 @@ void emitPackage(
       }..remove(m.module);
       final dev = {
         ...testPackages.where((p) => !lib.contains(p)),
+        ...skeletonTest.where((p) => !lib.contains(p)),
         ...m.spec.devDeps.where((p) => !lib.contains(p)),
         'mc_analysis',
         'mc_test_steps',

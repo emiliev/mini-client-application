@@ -446,6 +446,214 @@ void main() {
     });
   });
 
+  group('T-0077-AC3 review round: specs that lint clean and then break', () {
+    String choices(String Function(String) edit) =>
+        _lint('zz_st_choices', edit);
+    String index(String Function(String) edit) => _lint('zz_st_index', edit);
+
+    test('T-0077-AC3 a flow state field that is not nullable needs a '
+        'default', () {
+      expect(
+        choices(
+          (s) => s.replaceFirst(
+            '  pages:\n',
+            '  flow_state:\n    fields:\n      - {name: open, type: bool}\n  pages:\n',
+          ),
+        ),
+        contains(
+          'options.flow_state.fields[0].default: field "open" is not nullable and has no default',
+        ),
+      );
+    });
+
+    test('T-0077-AC3 a sign-in step needs requestSignIn on the navigator', () {
+      expect(
+        index(
+          (s) => s.replaceFirst(
+            "          - And I see {'Help'}\n",
+            "          - And I see {'Help'}\n"
+                '          - And the app was asked to sign in {0} time\n',
+          ),
+        ),
+        contains(
+          'the step "the_app_was_asked_to_sign_in_time" needs `requestSignIn() -> bool`',
+        ),
+      );
+    });
+
+    test('T-0077-AC3 requestSignIn must be `requestSignIn() -> bool`', () {
+      expect(
+        choices(
+          (s) => s.replaceFirst(
+            '"requestSignIn() -> bool"',
+            '"requestSignIn() -> void"',
+          ),
+        ),
+        contains('requestSignIn must be `requestSignIn() -> bool`'),
+      );
+      expect(
+        choices(
+          (s) => s.replaceFirst('"requestSignIn() -> bool"', 'requestSignIn()'),
+        ),
+        contains('requestSignIn must be `requestSignIn() -> bool`'),
+      );
+    });
+
+    test('T-0077-AC3 an index row gets both its `time` and its `times` '
+        'step, not a stub', () {
+      final root = _probeRoot(
+        'times',
+        'zz_st_index',
+        edit: (s) => s.replaceFirst(
+          "          - And the help page was opened {0} time\n",
+          "          - And the help page was opened {0} time\n"
+              '          - And the privacy page was opened {2} times\n',
+        ),
+      );
+      final gen = _generate(root.path, _specOf('zz_st_index'));
+      final times = gen
+          .files['test/feature/step/the_privacy_page_was_opened_times.dart']!;
+      expect(
+        times.content,
+        contains("expect(requestsOf('openPrivacy'), count);"),
+      );
+      expect(times.content, isNot(contains('is not written yet')));
+      expect(
+        gen
+            .files['test/feature/step/the_privacy_page_was_opened_time.dart']!
+            .content,
+        contains("expect(requestsOf('openPrivacy'), count);"),
+      );
+    });
+
+    test('T-0077-AC3 a choice twice, rows that collide in Pascal case, two '
+        'pages with one screen constant, and a widget named Page', () {
+      expect(
+        choices(
+          (s) => s.replaceFirst(
+            '[theme_mode, density]',
+            '[theme_mode, density, theme_mode]',
+          ),
+        ),
+        contains(
+          'options.skeleton.choices[2]: choice "theme_mode" is listed twice',
+        ),
+      );
+      expect(
+        index(
+          (s) => s.replaceFirst(
+            '      - {key: help, calls: openHelp, phrase: the help page was opened}\n',
+            '      - {key: help, calls: openHelp, phrase: the help page was opened}\n'
+                '      - {key: foo_bar, calls: openHelp, phrase: foo bar was opened}\n'
+                '      - {key: fooBar, calls: openHelp, phrase: foo bar was opened}\n',
+          ),
+        ),
+        contains(
+          'options.skeleton.rows[4].key: row "fooBar" is declared twice',
+        ),
+      );
+      expect(
+        choices(
+          (s) => s.replaceFirst(
+            'file: choices_page.dart}\n',
+            'file: choices_page.dart}\n'
+                '    - {screen: zzStChoicesScreen, screen_name: other, widget: Other, file: other.dart}\n',
+          ),
+        ),
+        contains(
+          'options.pages[1].screen: two pages share the screen constant "zzStChoicesScreen"',
+        ),
+      );
+      expect(
+        choices((s) => s.replaceFirst('widget: ChoicesPage', 'widget: Page')),
+        contains('options.pages[0].widget: "Page" has no name before "Page"'),
+      );
+    });
+
+    test('T-0077-AC3 the pseudo-locale as the template locale is an error at '
+        'l10n.locales', () {
+      expect(
+        index(
+          (s) =>
+              s.replaceFirst('locales: [en, de]', 'locales: [en_XA, en, de]'),
+        ),
+        contains('l10n.locales: the template locale (the first) cannot be'),
+      );
+    });
+
+    test('T-0077-AC3 a params slot the template cannot use fails gen, naming '
+        'it', () {
+      final root = _probeRoot(
+        'params',
+        'zz_st_index',
+        edit: (s) =>
+            '$s  prose:\n    step.i_open_the_preferences.params: "WidgetTester tester,"\n',
+      );
+      final r = mcgen(['gen', '--check', '--root', root.path, 'zz_st_index']);
+      expect(r.code, 1, reason: '$r');
+      expect(
+        r.err,
+        contains('step.i_open_the_preferences.params: the template has no'),
+      );
+    });
+
+    for (final fixture in ['zz_st_choices', 'zz_st_index']) {
+      test('T-0077-AC3 $fixture: the pubspec lists what the skeleton imports, '
+          'and a hand edit of an owned file does not change it', () {
+        final root = _probeRoot('deps-$fixture', fixture);
+        final gen = mcgen(['gen', '--root', root.path, fixture]);
+        expect(gen.code, 0, reason: '$gen');
+        final dir = p.join(root.path, 'feature/zz_probe', fixture);
+        final pubspec = File(p.join(dir, 'pubspec.yaml')).readAsStringSync();
+        final import = RegExp(r"^import 'package:(\w+)/", multiLine: true);
+        for (final rel in listTree(dir)) {
+          if (!rel.endsWith('.dart')) continue;
+          final text = File(p.join(dir, rel)).readAsStringSync();
+          for (final m in import.allMatches(text)) {
+            final pkg = m[1]!;
+            if (pkg == fixture) continue;
+            expect(
+              pubspec,
+              contains('\n  $pkg:'),
+              reason: '$rel imports $pkg: it is a dependency',
+            );
+          }
+        }
+        // A hand edit of an owned file's imports changes nothing generated.
+        final bloc = File(
+          p.join(
+            dir,
+            'lib/src/presentation/bloc/${fixture == 'zz_st_index' ? 'index' : 'choices'}_bloc.dart',
+          ),
+        );
+        bloc.writeAsStringSync(
+          bloc.readAsStringSync().replaceFirst(
+            "import 'package:bloc/bloc.dart';",
+            "import 'package:bloc/bloc.dart';\nimport 'package:mc_session/mc_session.dart';",
+          ),
+        );
+        final check = mcgen(['gen', '--check', '--root', root.path, fixture]);
+        expect(check.code, 0, reason: '$check');
+        expect(File(p.join(dir, 'pubspec.yaml')).readAsStringSync(), pubspec);
+        expect(pubspec, isNot(contains('mc_session:')));
+      });
+    }
+
+    test('T-0077-AC3 a package a module\'s own files use is the spec\'s '
+        '`deps`', () {
+      final root = _probeRoot(
+        'deps-spec',
+        'zz_st_index',
+        edit: (s) =>
+            s.replaceFirst('dev_deps:', 'deps: [mc_session]\ndev_deps:'),
+      );
+      expect(
+        _files(root, 'zz_st_index')['pubspec.yaml'],
+        contains('  mc_session: any'),
+      );
+    });
+  });
+
   group('T-0077-AC3 lint rejects what each role reads', () {
     String choices(String Function(String) edit) =>
         _lint('zz_st_choices', edit);
