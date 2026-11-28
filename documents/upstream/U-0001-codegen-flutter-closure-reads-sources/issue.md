@@ -49,7 +49,7 @@ digest, and the main-repo cells.
   (`:441`) and holds every transitive library source, so it is an input whether or not the shim reads
   it. There is no `unused_inputs_list`, so Bazel cannot prune it after the fact.
 - `dart_codegen.bzl:124-135` returns `None` (no summaries) as soon as one dep's closure holds an
-  embedder (`dart_analyzer_summary.bzl:120-132`, which also flattens `transitive_packages` per
+  embedder (`dart_analyzer_summary.bzl:120-137`, which also flattens `transitive_packages` per
   target during analysis). Every Flutter-package codegen action then resolves the framework from
   source.
 
