@@ -9,8 +9,14 @@ import 'package:mcgen/src/emit/feature_interactive/text.dart';
 void emitResults(Out ctx, IxModel m) {
   final base = 'lib/src/presentation/bloc/${m.prefixSnake}_results';
   ctx.file('${base}_bloc.dart', _bloc(m));
-  ctx.file('${base}_event.dart', "part of '${m.prefixSnake}_results_bloc.dart';\n\n${_event(m)}");
-  ctx.file('${base}_state.dart', "part of '${m.prefixSnake}_results_bloc.dart';\n\n${_state(m)}");
+  ctx.file(
+    '${base}_event.dart',
+    "part of '${m.prefixSnake}_results_bloc.dart';\n\n${_event(m)}",
+  );
+  ctx.file(
+    '${base}_state.dart',
+    "part of '${m.prefixSnake}_results_bloc.dart';\n\n${_state(m)}",
+  );
 }
 
 String _doc(IxModel m, String slot, String fallback, {String indent = ''}) =>

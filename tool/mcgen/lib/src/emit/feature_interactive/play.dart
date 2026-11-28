@@ -9,8 +9,14 @@ import 'package:mcgen/src/emit/feature_interactive/text.dart';
 void emitPlay(Out ctx, IxModel m) {
   final base = 'lib/src/presentation/bloc/${m.prefixSnake}_play';
   ctx.file('${base}_bloc.dart', _bloc(m));
-  ctx.file('${base}_event.dart', "part of '${m.prefixSnake}_play_bloc.dart';\n\n${_event(m)}");
-  ctx.file('${base}_state.dart', "part of '${m.prefixSnake}_play_bloc.dart';\n\n${_state(m)}");
+  ctx.file(
+    '${base}_event.dart',
+    "part of '${m.prefixSnake}_play_bloc.dart';\n\n${_event(m)}",
+  );
+  ctx.file(
+    '${base}_state.dart',
+    "part of '${m.prefixSnake}_play_bloc.dart';\n\n${_state(m)}",
+  );
 }
 
 String _join(List<String> blocks) => '${blocks.join('\n\n')}\n';
@@ -40,10 +46,22 @@ String _event(IxModel m) {
       '_Retry',
       [],
     ),
-    ('answer', 'A choice was tapped.', 'answer(String choiceId)', '_Answer', [
-      ('String', 'choiceId'),
-    ]),
-    ('next', 'Next step (or the results, after the last).', 'next()', '_Next', []),
+    (
+      'answer',
+      'A choice was tapped.',
+      'answer(String choiceId)',
+      '_Answer',
+      [
+        ('String', 'choiceId'),
+      ],
+    ),
+    (
+      'next',
+      'Next step (or the results, after the last).',
+      'next()',
+      '_Next',
+      [],
+    ),
     if (m.hasHint)
       ('use_hint', 'The hint was tapped.', 'useHint()', '_UseHint', []),
     if (timed) ...[
@@ -103,7 +121,11 @@ String _event(IxModel m) {
       caseClass(cls, fields, named: factory.contains('{required')),
     if (timed) ...[
       caseClass('_Tick', [], doc: "Internal: the countdown's frame timer."),
-      caseClass('_TimeUp', [], doc: "Internal: the question's limit was reached."),
+      caseClass(
+        '_TimeUp',
+        [],
+        doc: "Internal: the question's limit was reached.",
+      ),
     ],
   ]);
 }
@@ -265,10 +287,8 @@ String _bloc(IxModel m) {
     if (timed) '      case _TimeUp():\n        _timeUp(emit);',
     '      case _Next():\n        _next(emit);',
     if (hint) '      case _UseHint():\n        _useHint(emit);',
-    if (timed)
-      '      case _Foreground(:final foreground):\n        _setPause(emit, _Pause.background, paused: !foreground);',
-    if (timed)
-      '      case _Shown(:final shown):\n        _setPause(emit, _Pause.covered, paused: !shown);',
+    if (timed) '      case _Foreground(:final foreground):\n        _setPause(emit, _Pause.background, paused: !foreground);',
+    if (timed) '      case _Shown(:final shown):\n        _setPause(emit, _Pause.covered, paused: !shown);',
     '      case _QuitAsked():\n        _quitAsked(emit);',
     '      case _QuitAnswered(:final confirmed):\n        _quitAnswered(emit, confirmed);',
   ];

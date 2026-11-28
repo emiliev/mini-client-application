@@ -43,10 +43,8 @@ String docBlock(String? text, {String indent = ''}) {
 }
 
 /// [text] with every non-empty line indented by [indent].
-String indent(String text, String indent) => text
-    .split('\n')
-    .map((l) => l.isEmpty ? l : '$indent$l')
-    .join('\n');
+String indent(String text, String indent) =>
+    text.split('\n').map((l) => l.isEmpty ? l : '$indent$l').join('\n');
 
 /// The context the emitters write into: [EmitContext] plus a record of every
 /// file's text, so `pubspec.yaml`'s dependencies can be read back from the

@@ -97,8 +97,12 @@ class IxModel {
   String name(String role) => names[role]!;
   String file(String role) => files[role]!;
 
-  bool get hasHint => play.containsKey('hint_offered');
-  bool get hasTracker => play.containsKey('on_started');
+  bool get hasHint =>
+      play.containsKey('hint_offered') || play.containsKey('hint_flags_type');
+  bool get hasTracker =>
+      play.containsKey('on_started') ||
+      play.containsKey('on_answered') ||
+      play.containsKey('on_finished');
   bool get hasSession => true;
 
   /// The id type the results page opens: the argument of `results.open`.
@@ -251,10 +255,13 @@ class IxModel {
         yamlPath: path,
       ),
     );
-    if (spec.navigator == null) top('navigator', 'interactive needs a navigator');
+    if (spec.navigator == null)
+      top('navigator', 'interactive needs a navigator');
     if (spec.l10n == null) top('l10n', 'interactive needs l10n strings');
-    if (spec.bdd.isEmpty) top('bdd', 'interactive needs at least one BDD feature');
-    if (spec.description == null) top('description', 'interactive needs a description (the pubspec)');
+    if (spec.bdd.isEmpty)
+      top('bdd', 'interactive needs at least one BDD feature');
+    if (spec.description == null)
+      top('description', 'interactive needs a description (the pubspec)');
     if (out.isNotEmpty) return out;
     final IxModel m;
     try {
@@ -271,6 +278,73 @@ class IxModel {
       );
       return out;
     }
+    final ident = RegExp(r'^[A-Za-z_][A-Za-z0-9_]*$');
+    final lowerCamel = RegExp(r'^[a-z][A-Za-z0-9]*$');
+    final path = RegExp(r'^[a-z0-9_]+(/[a-z0-9_]+)*\.dart$');
+    if (!RegExp(r'^[A-Z][A-Za-z0-9]*$').hasMatch(m.prefix)) {
+      err('options.prefix', '"${m.prefix}" is not a PascalCase prefix');
+    }
+    for (final k in m.files.keys) {
+      if (!m.fileRoles.contains(k)) {
+        err(
+          'options.files.$k',
+          'unknown key "$k" for ${m.timed ? 'a timed' : 'an untimed'} round${m.hasHint ? '' : ' without a hint'}',
+        );
+      } else if (!path.hasMatch(m.files[k]!)) {
+        err(
+          'options.files.$k',
+          '"${m.files[k]}" is not a path under lib/src/ ending in .dart',
+        );
+      }
+    }
+    for (final k in m.names.keys) {
+      if (!m.nameRoles.contains(k)) {
+        err(
+          'options.names.$k',
+          'unknown key "$k" for ${m.timed ? 'a timed' : 'an untimed'} round',
+        );
+      } else if (!ident.hasMatch(m.names[k]!)) {
+        err('options.names.$k', '"${m.names[k]}" is not a Dart identifier');
+      }
+    }
+    for (final (i, f) in m.request.indexed) {
+      if (!lowerCamel.hasMatch(f.name)) {
+        err(
+          'options.request[$i].name',
+          '"${f.name}" is not a lower camel case name',
+        );
+      }
+    }
+    for (final (i, f) in m.view.indexed) {
+      if (!lowerCamel.hasMatch(f.name)) {
+        err(
+          'options.view[$i].name',
+          '"${f.name}" is not a lower camel case name',
+        );
+      }
+    }
+    for (final (i, id) in m.ids.indexed) {
+      if (!RegExp(r'^[A-Z][A-Za-z0-9]*$').hasMatch(id.name)) {
+        err('options.ids[$i].name', '"${id.name}" is not a PascalCase name');
+      }
+    }
+    for (final k in const ['fetch']) {
+      final v = m.play[k];
+      if (v != null && !ident.hasMatch(v)) {
+        err('options.play.$k', '"$v" is not a Dart identifier');
+      }
+    }
+    final openMethod = m.results['open'];
+    if (openMethod != null && !lowerCamel.hasMatch(openMethod)) {
+      err('options.results.open', '"$openMethod" is not a method name');
+    }
+    if (m.timed && m.view.isNotEmpty) {
+      for (final need in const ['remainingMs', 'paused']) {
+        if (!m.view.any((v) => v.name == need)) {
+          err('options.view', 'a timed round needs the view field "$need"');
+        }
+      }
+    }
     for (final role in m.fileRoles) {
       if (!m.files.containsKey(role)) {
         err('options.files.$role', 'options.files needs "$role"');
@@ -286,20 +360,15 @@ class IxModel {
         err('options.play.$role', 'options.play needs "$role"');
       }
     }
-    if (m.hasTracker) {
-      for (final k in const ['on_started', 'on_answered', 'on_finished']) {
-        if (!m.play.containsKey(k)) {
-          err('options.play.$k', 'options.play needs "$k" (all three analytics hooks, or none)');
-        }
-      }
-    }
     for (final role in m.resultsRoles) {
       if (!m.results.containsKey(role)) {
         err('options.results.$role', 'options.results needs "$role"');
       }
     }
-    if (m.request.isEmpty) err('options.request', 'options.request needs at least one field');
-    if (m.view.isEmpty) err('options.view', 'options.view needs the play view fields');
+    if (m.request.isEmpty)
+      err('options.request', 'options.request needs at least one field');
+    if (m.view.isEmpty)
+      err('options.view', 'options.view needs the play view fields');
     final viewNames = {for (final v in m.view) v.name};
     for (final need in const ['question', 'paused', 'confirmingQuit']) {
       if (need == 'paused' && !m.timed) continue;
@@ -315,11 +384,17 @@ class IxModel {
       if (o == null) {
         err('options.results.open', 'the navigator has no method "$openName"');
       } else if (o.args.length != 1 || m.idOf(o.args.single) == null) {
-        err('options.results.open', 'navigator method "$openName" must take one id type of options.ids');
+        err(
+          'options.results.open',
+          'navigator method "$openName" must take one id type of options.ids',
+        );
       }
     }
     if (!methods.containsKey('requestSignIn')) {
-      err('navigator', 'an interactive navigator needs requestSignIn() (plan 01 section 6.1)');
+      err(
+        'navigator',
+        'an interactive navigator needs requestSignIn() (plan 01 section 6.1)',
+      );
     }
     final argTypes = {for (final o in spec.navigator!.outbound) ...o.args};
     final idNames = {for (final i in m.ids) i.name};
@@ -327,7 +402,10 @@ class IxModel {
       err('options.ids', 'the navigator takes "$a", which options.ids lacks');
     }
     for (final i in idNames.difference(argTypes)) {
-      err('options.ids', 'options.ids has "$i", which no navigator method takes');
+      err(
+        'options.ids',
+        'options.ids has "$i", which no navigator method takes',
+      );
     }
     for (final k in m.play.keys) {
       if (!const [
@@ -346,7 +424,13 @@ class IxModel {
       }
     }
     for (final k in m.results.keys) {
-      if (!const ['submit', 'play_again', 'server_type', 'open', 'round_id'].contains(k)) {
+      if (!const [
+        'submit',
+        'play_again',
+        'server_type',
+        'open',
+        'round_id',
+      ].contains(k)) {
         err('options.results.$k', 'unknown key "$k"');
       }
     }
@@ -355,7 +439,10 @@ class IxModel {
     };
     final locales = spec.l10n?.locales ?? const [];
     if (locales.isNotEmpty && locales.first == 'en_XA') {
-      err('l10n.locales', 'the template locale (the first) cannot be the pseudo-locale en_XA');
+      err(
+        'l10n.locales',
+        'the template locale (the first) cannot be the pseudo-locale en_XA',
+      );
     }
     for (final s in strings.values) {
       for (final l in locales) {
@@ -365,7 +452,10 @@ class IxModel {
       }
       for (final l in s.text.keys) {
         if (!locales.contains(l)) {
-          err('${s.path}.text', '"${s.key}" has "$l" text, but "$l" is not in l10n.locales');
+          err(
+            '${s.path}.text',
+            '"${s.key}" has "$l" text, but "$l" is not in l10n.locales',
+          );
         }
       }
     }

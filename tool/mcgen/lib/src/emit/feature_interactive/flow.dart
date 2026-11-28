@@ -145,7 +145,8 @@ String _flow(IxModel m) {
   ];
   final provide = [
     '..registerSingleton<${m.navigator}>(navigator)',
-    if (timed) '..registerSingleton<${m.name('ticker')}>(${m.name('ticker')}(clock))',
+    if (timed)
+      '..registerSingleton<${m.name('ticker')}>(${m.name('ticker')}(clock))',
     '..registerSingleton<$seeds>($seeds(nextSeed))',
   ];
   return tpl(
