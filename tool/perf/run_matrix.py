@@ -822,6 +822,158 @@ def calibrate():
     return {"sha256_1GiB_s": round(time.perf_counter() - t0, 3)}
 
 
+# --- A/B (T-0083; plan 04 §6.1 "Order", §6.2) ----------------------------------------------------
+AB_KPIS = ("wall_precise_s", "cpu_s", "tree_peak_footprint")
+AB_CONTROL = ("B1", "E11")  # an asset edit: no codegen, no Dart compile, untouched by a codegen patch
+AB_CONTROL_LIMIT = 0.05
+
+
+def abba_order(pair):
+    """Pair 0 runs A then B, pair 1 B then A, and so on: ABBA ABBA…"""
+    return ("A", "B") if pair % 2 == 0 else ("B", "A")
+
+
+def geomean(values):
+    import math
+    vals = [v for v in values if v and v > 0]
+    if not vals:
+        return None
+    return math.exp(sum(math.log(v) for v in vals) / len(vals))
+
+
+def ab_summary(records, control=AB_CONTROL, limit=AB_CONTROL_LIMIT):
+    """Paired geometric mean of B/A per cell and KPI, with min, max and n; the verdict is
+    `inconclusive` when the control cell's wall time moves by more than ±limit."""
+    pairs = {}
+    for r in records:
+        if r.get("discarded") or not r.get("ab") or "stats" not in r:
+            continue
+        st = r["stats"]
+        if st.get("contaminated") or st.get("exit") != 0:
+            continue
+        key = (r["ab"]["cell"], r["ab"]["pair"])
+        pairs.setdefault(key, {})[r["ab"]["side"]] = st
+    cells = {}
+    for (cell, _pair), sides in sorted(pairs.items()):
+        if "A" not in sides or "B" not in sides:
+            continue
+        for kpi in AB_KPIS:
+            a, b = sides["A"].get(kpi), sides["B"].get(kpi)
+            if a and b:
+                cells.setdefault(cell, {}).setdefault(kpi, []).append(b / a)
+    out = {"cells": {}}
+    for cell, kpis in cells.items():
+        out["cells"][cell] = {
+            kpi: {"geomean": round(geomean(rs), 4), "min": round(min(rs), 4), "max": round(max(rs), 4),
+                  "n": len(rs)} for kpi, rs in kpis.items()}
+    ctrl = out["cells"].get("%s-%s" % control, {}).get("wall_precise_s")
+    if ctrl is None:
+        out["verdict"] = "inconclusive (no control pairs)"
+    elif abs(ctrl["geomean"] - 1.0) > limit:
+        out["verdict"] = "inconclusive (control %s-%s moved %+.1f %%)" % (
+            control[0], control[1], 100 * (ctrl["geomean"] - 1))
+    else:
+        out["verdict"] = "conclusive (control within ±%d %%)" % round(100 * limit)
+    return out
+
+
+def clone_at(repo, ref, dest):
+    """A private clone of `repo` at `ref` (edits are applied there, never in the checkout)."""
+    sha = subprocess.run(["git", "rev-parse", ref], cwd=repo, capture_output=True, text=True,
+                         check=True).stdout.strip()
+    rm_tree(os.path.dirname(dest))
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", repo, dest], check=True)
+    subprocess.run(["git", "checkout", "-q", sha], cwd=dest, check=True)
+    return sha
+
+
+def run_ab(run, perf_lock, base_ref, builds=("B1", "B3"), edit_ids=("E01", "E03", "E07"), pairs=4,
+           clean_pairs=2, branch_ref="HEAD", clone_fn=clone_at):
+    """ABBA A/B between two checkouts (A = `base_ref`, B = `branch_ref`), separate output bases.
+
+    Incremental cells: one warm server per side and build kind, a warm-up variant per edit, then
+    `pairs` measured pairs in ABBA order, each repeat with a fresh variant. Clean cells: `clean_pairs`
+    ABBA pairs of fresh-server builds. Every record carries `ab: {cell, pair, side}`."""
+    roots, shas = {}, {}
+    for side, ref in (("A", base_ref), ("B", branch_ref)):
+        roots[side] = OB_PREFIX + "%s-ab%s/src" % (run.id, side)
+        shas[side] = clone_fn(run.repo, ref, roots[side])
+    run.record({"cell": "AB-setup", "A": shas["A"], "B": shas["B"]})
+    editors = {s: editsmod.Editor(roots[s], os.path.join(run.dir, "ab%s%s" % (s, editsmod.STATE_NAME)))
+               for s in roots}
+    try:
+        for build in builds:
+            eids = list(edit_ids) + ([AB_CONTROL[1]] if build == AB_CONTROL[0]
+                                     and AB_CONTROL[1] not in edit_ids else [])
+            bzs = {s: Bazel(OB_PREFIX + "%s-ab%s-%s" % (run.id, s, build), roots[s]) for s in roots}
+            if hasattr(perf_lock, "own_output_bases"):
+                for bz in bzs.values():
+                    perf_lock.own_output_bases.extend([bz.output_base, os.path.realpath(bz.output_base)])
+            try:
+                for s, bz in bzs.items():
+                    rm_tree(bz.output_base)
+                    require_ok(run_build(bz, build, "D", run.cell_dir("AB", s, build, "warm-clean"),
+                                         perf_lock, classes=run.classes), "A/B %s %s warm clean" % (s, build))
+                    st = run_build(bz, build, "D", run.cell_dir("AB", s, build, "warm-null"), perf_lock,
+                                   classes=run.classes)
+                    require_ok(st, "A/B %s %s null" % (s, build))
+                    check_null(st, "A/B %s %s null" % (s, build))
+                k = {s: {} for s in roots}
+                for eid in eids:
+                    e = editsmod.EDITS[eid]
+                    for s, bz in bzs.items():  # one unmeasured warm-up variant per side
+                        k[s][eid] = 1
+                        editors[s].apply(e, 1)
+                        require_ok(run_build(bz, build, "D", run.cell_dir("AB", s, build, eid, "warmup"),
+                                             perf_lock, explain=True, classes=run.classes),
+                                   "A/B %s %s %s warm-up" % (s, build, eid))
+                    for i in range(pairs):
+                        for s in abba_order(i):
+                            k[s][eid] += 1
+                            editors[s].apply(e, k[s][eid])
+                            st = run_build(bzs[s], build, "D",
+                                           run.cell_dir("AB", s, build, eid, "v%d" % k[s][eid]),
+                                           perf_lock, explain=True, classes=run.classes)
+                            require_ok(st, "A/B %s %s %s v%d" % (s, build, eid, k[s][eid]))
+                            run.record({"cell": "AB-%s-%s" % (build, eid), "variant": k[s][eid],
+                                        "ab": {"cell": "%s-%s" % (build, eid), "pair": i, "side": s},
+                                        "stats": run.lean(st)})
+                for s in roots:
+                    editors[s].revert_all()
+            finally:
+                for s, bz in bzs.items():
+                    editors[s].revert_all()
+                    bz.shutdown()
+                    rm_tree(bz.output_base)
+            for i in range(clean_pairs):
+                for s in abba_order(i):
+                    cooldown()
+                    ob = OB_PREFIX + "%s-ab%s-%s-C-p%d" % (run.id, s, build, i)
+                    rm_tree(ob)
+                    if hasattr(perf_lock, "own_output_bases"):
+                        perf_lock.own_output_bases.extend([ob, os.path.realpath(ob)])
+                    bz = Bazel(ob, roots[s])
+                    try:
+                        st = run_build(bz, build, "D", run.cell_dir("AB", s, build, "C", "p%d" % i),
+                                       perf_lock, classes=run.classes)
+                        require_ok(st, "A/B %s %s clean p%d" % (s, build, i))
+                        run.record({"cell": "AB-%s-C" % build,
+                                    "ab": {"cell": "%s-C" % build, "pair": i, "side": s},
+                                    "stats": run.lean(st)})
+                    finally:
+                        bz.shutdown()
+                        rm_tree(ob)
+    finally:
+        for s in roots:
+            editors[s].revert_all()
+            rm_tree(os.path.dirname(roots[s]))
+    with open(run.results_path) as f:
+        summary = ab_summary([json.loads(ln) for ln in f if ln.strip()])
+    run.record({"cell": "AB-summary", "summary": summary})
+    return summary
+
+
 # --- expected-set resolution (before measuring) --------------------------------------------------
 AQUERY = {
     "B1": ["--config=sim", "deps(//app/mini_client:mini_client_ios)"],
@@ -935,7 +1087,7 @@ class SmokeLock:
 
 
 def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, n_nr=NR_REPEATS,
-              clean_repeats=CLEAN_REPEATS, smoke=False, counts_only=False):
+              clean_repeats=CLEAN_REPEATS, smoke=False, counts_only=False, ab_opts=None):
     run = Run(run_id)
     run.smoke = smoke
     run.counts_only = counts_only
@@ -1003,6 +1155,8 @@ def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, 
                     ob = OB_PREFIX + "%s-%s-nbare" % (run.id, rest)
                     own_bases.extend([ob, os.path.realpath(ob)])
                     run_nbare(run, rest, lk)
+                elif kind == "ab":
+                    print(json.dumps(run_ab(run, lk, **(ab_opts or {})), indent=1))
                 elif kind == "o1":
                     for tag in ("O1a", "O1b"):
                         for b in ("B1", "B3"):
@@ -1040,8 +1194,23 @@ def main(argv=None):
                         "flagged and its timings are never reported")
     r.add_argument("--smoke", action="store_true",
                    help="untimed smoke: no exclusive lock; numbers are never reported")
+    b = sub.add_parser("ab", help="ABBA A/B: --base (A) against this checkout's HEAD (B)")
+    b.add_argument("--run-id", required=True)
+    b.add_argument("--base", default="origin/main")
+    b.add_argument("--builds", nargs="+", default=["B1", "B3"])
+    b.add_argument("--edits", nargs="+", default=["E01", "E03", "E07"])
+    b.add_argument("--pairs", type=int, default=4, help="ABBA pairs per incremental cell (>= 4)")
+    b.add_argument("--clean-pairs", type=int, default=2, help="ABBA pairs per clean cell (>= 2)")
     sub.add_parser("revert-all")
     a = ap.parse_args(argv)
+    if a.cmd == "ab":
+        try:
+            return run_cells(a.run_id, ["ab"], ab_opts={
+                "base_ref": a.base, "builds": a.builds, "edit_ids": a.edits, "pairs": a.pairs,
+                "clean_pairs": a.clean_pairs})
+        except lockmod.LockBusy as e:
+            print("REFUSED: %s" % e, file=sys.stderr)
+            return 2
     if a.cmd == "resolve":
         out = resolve(a.run_id)
         print(json.dumps({e: {b: (len(v["lo"]), len(v["hi"])) for b, v in bs.items()}
