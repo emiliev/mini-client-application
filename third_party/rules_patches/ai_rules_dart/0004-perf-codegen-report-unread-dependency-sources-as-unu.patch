@@ -1,0 +1,1028 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Emil Iliev <emil_iliev1994@yahoo.com>
+Date: Sat, 28 Nov 2026 21:26:49 +0200
+Subject: [PATCH 4/4] perf(codegen): report unread dependency sources as
+ `unused_inputs_list`
+
+A `dart_codegen` action listed every transitive source of its deps as an
+input, also where an analyzer summary covered it, so a body-only edit
+anywhere in the closure re-ran the generator with an identical output.
+
+The builder shim now records every file the analyzer and the Builders
+open (an `IOOverrides` zone wraps `File` and `Directory`, so reads through
+the analyzer's resource provider, the AssetReader and plain `dart:io` all
+count) and writes the dependency sources it never opened to the action's
+`unused_inputs_list`. Only dependency sources are offered for pruning
+(`--prunable-inputs`); the input, its parts, the package config,
+summaries, data and tools stay in the cache key. A staged `--dep` copy
+counts as its input, and a `pkg_roots` link and its target count as one.
+
+Behind `//dart:codegen_prune_unused_inputs` (default on), for generators
+built on the builder shim only.
+
+Changelog: `dart_codegen` no longer re-runs when only a function body changes in a dependency
+
+diff --git a/dart/BUILD.bazel b/dart/BUILD.bazel
+index 9b5701bc..c349bf45 100644
+--- a/dart/BUILD.bazel
++++ b/dart/BUILD.bazel
+@@ -121,6 +121,20 @@ bool_flag(
+     visibility = ["//visibility:public"],
+ )
+ 
++# Whether a `dart_codegen` action built on the builder shim reports the dependency
++# sources it never read as an `unused_inputs_list`. The shim records every file
++# the analyzer and the Builders open (`dart/ext/lib/input_recorder.dart`); a
++# dependency source that was not opened stops being part of the action's cache
++# key, so a body edit there no longer re-runs the generator. Any input that was
++# read still re-runs it. On by default; turn it off to key codegen on every
++# transitive source again:
++#   common --@rules_dart//dart:codegen_prune_unused_inputs=false
++bool_flag(
++    name = "codegen_prune_unused_inputs",
++    build_setting_default = True,
++    visibility = ["//visibility:public"],
++)
++
+ # The worker `dart_analyze` runs on supported SDKs (3.13 to 3.14, bounded by
+ # `ANALYZER_MIN_LANGUAGE_VERSION` and `ANALYZER_MAX_LANGUAGE_VERSION`) in both
+ # summary and full-source modes. A `label_flag` (rather than a direct label)
+diff --git a/dart/ext/BUILD.bazel b/dart/ext/BUILD.bazel
+index a855f208..10c0f34b 100644
+--- a/dart/ext/BUILD.bazel
++++ b/dart/ext/BUILD.bazel
+@@ -42,6 +42,7 @@ dart_library(
+     package_name = "rules_dart_ext",
+     srcs = [
+         "lib/builder_shim.dart",
++        "lib/input_recorder.dart",
+         "lib/staging_bounded_provider.dart",
+         "lib/worker_entry.dart",
+     ],
+@@ -65,6 +66,23 @@ dart_library(
+     ],
+ )
+ 
++# T-0083 / U-0001: the shim's unused-inputs report (`lib/input_recorder.dart`).
++dart_test(
++    name = "unused_inputs_test",
++    size = "small",
++    srcs = ["test/builder_shim_test_support.dart"],
++    main = "test/unused_inputs_test.dart",
++    deps = [
++        ":builder_shim",
++        "@ext_pub_deps//:analyzer",
++        "@ext_pub_deps//:build",
++        "@ext_pub_deps//:glob",
++        "@ext_pub_deps//:package_config",
++        "@ext_pub_deps//:path",
++        "@ext_pub_deps//:test",
++    ],
++)
++
+ dart_test(
+     name = "builder_shim_test",
+     size = "medium",
+diff --git a/dart/ext/lib/builder_shim.dart b/dart/ext/lib/builder_shim.dart
+index 8916ac8f..e23dd6fa 100644
+--- a/dart/ext/lib/builder_shim.dart
++++ b/dart/ext/lib/builder_shim.dart
+@@ -49,6 +49,7 @@ import 'package:glob/glob.dart';
+ import 'package:logging/logging.dart';
+ import 'package:package_config/package_config.dart';
+ import 'package:path/path.dart' as p;
++import 'package:rules_dart_ext/input_recorder.dart';
+ import 'package:rules_dart_ext/staging_bounded_provider.dart';
+ import 'package:rules_dart_guard/directive_guard.dart';
+ 
+@@ -66,6 +67,9 @@ class ShimArgs {
+     this.sdkPath,
+     this.summaryPaths = const [],
+     this.sdkSummaryPath,
++    this.prunableInputsPath,
++    this.unusedInputsListPath,
++    this.execRoot,
+   });
+ 
+   final String inputPath;
+@@ -100,6 +104,18 @@ class ShimArgs {
+   /// alongside [summaryPaths]. Null when not given.
+   final String? sdkSummaryPath;
+ 
++  /// A file listing the action inputs (exec paths, one per line) that may be
++  /// reported unused: dependency sources. Null disables the report.
++  final String? prunableInputsPath;
++
++  /// Where to write the prunable inputs that no analyzer or Builder read
++  /// touched, one exec path per line: the action's `unused_inputs_list`.
++  final String? unusedInputsListPath;
++
++  /// The directory relative exec paths resolve against (the working directory
++  /// before the shim moves into its staging dir); set by `_absoluteArgs`.
++  final String? execRoot;
++
+   final LanguageVersion rootLanguageVersion;
+ 
+   static void _addInputOptions(ArgParser parser) {
+@@ -199,6 +215,21 @@ class ShimArgs {
+             'Analyzer summary of the Dart SDK\'s own libraries. Read with '
+             'each `--summary`, since a dependency summary refers to them.',
+         defaultsTo: '',
++      )
++      ..addOption(
++        'prunable-inputs',
++        help:
++            'File listing the inputs (exec paths, one per line) that may be '
++            'reported unused. Given together with `--unused-inputs-list`.',
++        defaultsTo: '',
++      )
++      ..addOption(
++        'unused-inputs-list',
++        help:
++            'Output file: the prunable inputs that neither the analyzer nor '
++            'any Builder read, one exec path per line (Bazel '
++            '`unused_inputs_list`).',
++        defaultsTo: '',
+       );
+   }
+ 
+@@ -337,6 +368,14 @@ class ShimArgs {
+     final sdkPath = parsed['sdk-path'] as String;
+     final List<String> summaries = (parsed['summary'] as List).cast<String>();
+     final sdkSummary = parsed['sdk-summary'] as String;
++    final prunable = parsed['prunable-inputs'] as String;
++    final unusedList = parsed['unused-inputs-list'] as String;
++    if (prunable.isEmpty != unusedList.isEmpty) {
++      throw FormatException(
++        '--prunable-inputs and --unused-inputs-list go together.\n'
++        '${parser.usage}',
++      );
++    }
+ 
+     return ShimArgs(
+       inputPath: input,
+@@ -349,6 +388,8 @@ class ShimArgs {
+       sdkPath: sdkPath.isEmpty ? null : sdkPath,
+       summaryPaths: summaries,
+       sdkSummaryPath: sdkSummary.isEmpty ? null : sdkSummary,
++      prunableInputsPath: prunable.isEmpty ? null : prunable,
++      unusedInputsListPath: unusedList.isEmpty ? null : unusedList,
+       rootLanguageVersion: _parseRootLanguageVersion(rootLvRaw),
+     );
+   }
+@@ -588,6 +629,13 @@ ShimArgs _absoluteArgs(ShimArgs a) => ShimArgs(
+   sdkSummaryPath: a.sdkSummaryPath != null
+       ? _absAndNormalize(a.sdkSummaryPath!)
+       : null,
++  prunableInputsPath: a.prunableInputsPath != null
++      ? _absAndNormalize(a.prunableInputsPath!)
++      : null,
++  unusedInputsListPath: a.unusedInputsListPath != null
++      ? _absAndNormalize(a.unusedInputsListPath!)
++      : null,
++  execRoot: a.execRoot ?? p.normalize(p.absolute(p.current)),
+   rootLanguageVersion: a.rootLanguageVersion,
+ );
+ 
+@@ -644,8 +692,6 @@ Future<void> _runWithStaging(
+   // names) on [stagingDir] so staged paths, package_config.json, library URIs,
+   // and `Directory.current` all share one canonical spelling.
+   final _StagingPrep prep = await _prepareStaging(args, stagingDir);
+-  final String stagingPath = prep.stagingPath;
+-  final PackageConfig packageConfig = prep.packageConfig;
+ 
+   // Include ONLY the staging dir. Cross-package imports (`package:drift/...`,
+   // `package:json_annotation/...`, …) are resolved through the
+@@ -665,6 +711,47 @@ Future<void> _runWithStaging(
+   // drift pub-cache context). Forcing one context canonicalises them.
+   final AnalysisContextBuilder contextBuilder =
+       buildAnalysisContext ?? _defaultBuildAnalysisContext;
++  // Everything from here to the end of the pipeline runs in a recording zone:
++  // the analyzer, the Resolver, the AssetReader and the Builders all read
++  // files through `dart:io`, so every read lands in [recorder]. Staging above
++  // is outside it on purpose: it copies every `--dep`, which is not a use.
++  final recorder = InputRecorder();
++  await recorder.run(
++    () => _analyseAndBuild(
++      args,
++      builderFactories,
++      prep,
++      contextBuilder,
++      writeDiagnostic,
++    ),
++  );
++  final String? unusedListPath = args.unusedInputsListPath;
++  if (unusedListPath != null) {
++    final List<String> prunable = (await File(
++      args.prunableInputsPath!,
++    ).readAsLines()).where((String l) => l.isNotEmpty).toList();
++    final List<String> unused = unusedInputs(
++      prunable: prunable,
++      execRoot: args.execRoot ?? p.current,
++      read: recorder.readPaths,
++      stagedToExec: prep.stagedToExec,
++    );
++    await File(
++      unusedListPath,
++    ).writeAsString(unused.isEmpty ? '' : '${unused.join('\n')}\n');
++  }
++}
++
++/// The analysis and Builder pipeline of one request (see [_runWithStaging]).
++Future<void> _analyseAndBuild(
++  ShimArgs args,
++  List<Builder Function(BuilderOptions)> builderFactories,
++  _StagingPrep prep,
++  AnalysisContextBuilder contextBuilder,
++  DiagnosticSink writeDiagnostic,
++) async {
++  final String stagingPath = prep.stagingPath;
++  final PackageConfig packageConfig = prep.packageConfig;
+   final AnalysisContextCollection collection = await contextBuilder(
+     includedPaths: [stagingPath],
+     sdkPath: args.sdkPath != null ? p.absolute(args.sdkPath!) : null,
+@@ -736,6 +823,7 @@ typedef _StagingPrep = ({
+   AssetId inputId,
+   Map<AssetId, String> assetIdToPath,
+   PackageConfig packageConfig,
++  Map<String, String> stagedToExec,
+ });
+ 
+ /// Creates and canonicalises [stagingDir], stages every exec asset into it,
+@@ -774,6 +862,13 @@ Future<_StagingPrep> _prepareStaging(
+     inputId: inputId,
+     assetIdToPath: staged.assetIdToPath,
+     packageConfig: packageConfig,
++    // A read of a staged copy is a read of the input it was copied from.
++    stagedToExec: {
++      for (final MapEntry<String, String> e in execByAsset.entries)
++        p.normalize(stagedPath(p.context, stagingPath, e.key)): p.normalize(
++          e.value,
++        ),
++    },
+   );
+ }
+ 
+diff --git a/dart/ext/lib/input_recorder.dart b/dart/ext/lib/input_recorder.dart
+new file mode 100644
+index 00000000..55fe3f29
+--- /dev/null
++++ b/dart/ext/lib/input_recorder.dart
+@@ -0,0 +1,356 @@
++/// Records which files a builder-shim request really reads, so `dart_codegen`
++/// can hand Bazel an `unused_inputs_list` (dependency sources that neither the
++/// analyzer nor any Builder opened).
++///
++/// Correct by construction:
++/// - Every `File` constructed in the recording zone is wrapped
++///   (`IOOverrides.createFile`), whoever constructs it: the analyzer's
++///   `PhysicalResourceProvider`, the shim's `AssetReader`, or a Builder calling
++///   `dart:io` itself. A file counts as read as soon as anything opens it or
++///   asks for its contents, length or timestamps.
++/// - Existence checks, path operations and directory listings are not reads: a
++///   change to which files exist always changes the action's command line or a
++///   file that is read (the `--dep` list, or the `package_config.json` whose
++///   staged roots are digest-named), so Bazel re-runs the action anyway.
++/// - Only the inputs the rule names as prunable can be reported unused; tools,
++///   summaries, the input, its parts and the package config are never pruned.
++/// - The result is a pure function of what was read, so a pruned input can only
++///   become needed through an edit to a file that was read, which re-runs the
++///   action and recomputes the list.
++library;
++
++import 'dart:async';
++import 'dart:convert';
++import 'dart:io';
++import 'dart:typed_data';
++
++import 'package:path/path.dart' as p;
++
++/// Collects the absolute, normalised paths of files whose contents were used.
++final class InputRecorder {
++  final Set<String> _read = {};
++
++  /// Paths read so far (absolute, normalised).
++  Set<String> get readPaths => Set.unmodifiable(_read);
++
++  /// Marks [path] as read. Relative paths resolve against the current
++  /// directory at the time of the call, as `dart:io` itself would.
++  void record(String path) => _read.add(p.normalize(p.absolute(path)));
++
++  /// Runs [body] with every `File` it (or anything it calls) constructs
++  /// wrapped so that reads are recorded.
++  Future<T> run<T>(Future<T> Function() body) {
++    final Zone outer = Zone.current;
++    return IOOverrides.runZoned(
++      body,
++      createFile: (String path) =>
++          _RecordingFile(this, outer.run(() => File(path))),
++      // Files that come out of a directory listing are created by the VM, not
++      // through `File(path)`, so listings are wrapped as well.
++      createDirectory: (String path) =>
++          _RecordingDirectory(this, outer.run(() => Directory(path))),
++    );
++  }
++
++  FileSystemEntity _wrapEntity(FileSystemEntity e) {
++    if (e is _RecordingFile || e is _RecordingDirectory) return e;
++    if (e is File) return _RecordingFile(this, e);
++    if (e is Directory) return _RecordingDirectory(this, e);
++    return e;
++  }
++}
++
++/// A `Directory` whose listings yield recording files and directories.
++final class _RecordingDirectory implements Directory {
++  _RecordingDirectory(this._recorder, this._delegate);
++
++  final InputRecorder _recorder;
++  final Directory _delegate;
++
++  Directory _wrap(Directory d) =>
++      d is _RecordingDirectory ? d : _RecordingDirectory(_recorder, d);
++
++  @override
++  Stream<FileSystemEntity> list({
++    bool recursive = false,
++    bool followLinks = true,
++  }) => _delegate
++      .list(recursive: recursive, followLinks: followLinks)
++      .map(_recorder._wrapEntity);
++  @override
++  List<FileSystemEntity> listSync({
++    bool recursive = false,
++    bool followLinks = true,
++  }) => [
++    for (final FileSystemEntity e in _delegate.listSync(
++      recursive: recursive,
++      followLinks: followLinks,
++    ))
++      _recorder._wrapEntity(e),
++  ];
++  @override
++  String get path => _delegate.path;
++  @override
++  Uri get uri => _delegate.uri;
++  @override
++  bool get isAbsolute => _delegate.isAbsolute;
++  @override
++  Directory get absolute => _wrap(_delegate.absolute);
++  @override
++  Directory get parent => _wrap(_delegate.parent);
++  @override
++  Future<bool> exists() => _delegate.exists();
++  @override
++  bool existsSync() => _delegate.existsSync();
++  @override
++  Future<Directory> create({bool recursive = false}) =>
++      _delegate.create(recursive: recursive).then(_wrap);
++  @override
++  void createSync({bool recursive = false}) =>
++      _delegate.createSync(recursive: recursive);
++  @override
++  Future<Directory> createTemp([String? prefix]) =>
++      _delegate.createTemp(prefix).then(_wrap);
++  @override
++  Directory createTempSync([String? prefix]) =>
++      _wrap(_delegate.createTempSync(prefix));
++  @override
++  Future<String> resolveSymbolicLinks() => _delegate.resolveSymbolicLinks();
++  @override
++  String resolveSymbolicLinksSync() => _delegate.resolveSymbolicLinksSync();
++  @override
++  Future<Directory> rename(String newPath) =>
++      _delegate.rename(newPath).then(_wrap);
++  @override
++  Directory renameSync(String newPath) => _wrap(_delegate.renameSync(newPath));
++  @override
++  Future<FileSystemEntity> delete({bool recursive = false}) =>
++      _delegate.delete(recursive: recursive);
++  @override
++  void deleteSync({bool recursive = false}) =>
++      _delegate.deleteSync(recursive: recursive);
++  @override
++  Future<FileStat> stat() => _delegate.stat();
++  @override
++  FileStat statSync() => _delegate.statSync();
++  @override
++  Stream<FileSystemEvent> watch({
++    int events = FileSystemEvent.all,
++    bool recursive = false,
++  }) => _delegate.watch(events: events, recursive: recursive);
++  @override
++  String toString() => _delegate.toString();
++}
++
++/// Returns the prunable inputs that were not used, in their original spelling.
++///
++/// - [prunable]: the rule's prunable inputs, as Bazel spelled them (exec paths,
++///   relative to [execRoot]).
++/// - [read]: absolute paths the request read ([InputRecorder.readPaths]).
++/// - [stagedToExec]: staged copy (absolute) -> the input it was copied from
++///   (absolute): a read of the copy is a read of the input.
++/// - [realpath]: resolves symbolic links (injected for tests); a `pkg_roots`
++///   link and the file it names are one input for this purpose.
++/// - [isDirectory]: a prunable directory (a tree artifact) is used when
++///   anything under it was read.
++List<String> unusedInputs({
++  required List<String> prunable,
++  required String execRoot,
++  required Set<String> read,
++  required Map<String, String> stagedToExec,
++  String Function(String path)? realpath,
++  bool Function(String path)? isDirectory,
++}) {
++  final String Function(String) real = realpath ?? _realpathOrSelf;
++  final bool Function(String) isDir =
++      isDirectory ?? (String path) => FileSystemEntity.isDirectorySync(path);
++  final Set<String> used = {};
++  for (final String r in read) {
++    used.add(r);
++    final String? exec = stagedToExec[r];
++    if (exec != null) used.add(exec);
++  }
++  final Set<String> usedReal = {for (final String u in used) real(u)};
++  final List<String> out = [];
++  for (final String rel in prunable) {
++    if (rel.isEmpty) continue;
++    final String abs = p.normalize(
++      p.isAbsolute(rel) ? rel : p.join(execRoot, rel),
++    );
++    if (used.contains(abs)) continue;
++    final String absReal = real(abs);
++    if (usedReal.contains(absReal)) continue;
++    if (isDir(abs) && usedReal.any((String u) => p.isWithin(absReal, u))) {
++      continue;
++    }
++    out.add(rel);
++  }
++  return out;
++}
++
++String _realpathOrSelf(String path) {
++  try {
++    return p.normalize(File(path).resolveSymbolicLinksSync());
++  } on FileSystemException {
++    return path;
++  }
++}
++
++/// A `File` that records a read on every content, length or timestamp access,
++/// and forwards everything to the real file.
++final class _RecordingFile implements File {
++  _RecordingFile(this._recorder, this._delegate);
++
++  final InputRecorder _recorder;
++  final File _delegate;
++
++  T _read<T>(T Function() f) {
++    _recorder.record(_delegate.path);
++    return f();
++  }
++
++  File _wrap(File f) => f is _RecordingFile ? f : _RecordingFile(_recorder, f);
++
++  // --- reads ----------------------------------------------------------------
++  @override
++  Future<RandomAccessFile> open({FileMode mode = FileMode.read}) =>
++      _read(() => _delegate.open(mode: mode));
++  @override
++  RandomAccessFile openSync({FileMode mode = FileMode.read}) =>
++      _read(() => _delegate.openSync(mode: mode));
++  @override
++  Stream<List<int>> openRead([int? start, int? end]) =>
++      _read(() => _delegate.openRead(start, end));
++  @override
++  Future<Uint8List> readAsBytes() => _read(_delegate.readAsBytes);
++  @override
++  Uint8List readAsBytesSync() => _read(_delegate.readAsBytesSync);
++  @override
++  Future<String> readAsString({Encoding encoding = utf8}) =>
++      _read(() => _delegate.readAsString(encoding: encoding));
++  @override
++  String readAsStringSync({Encoding encoding = utf8}) =>
++      _read(() => _delegate.readAsStringSync(encoding: encoding));
++  @override
++  Future<List<String>> readAsLines({Encoding encoding = utf8}) =>
++      _read(() => _delegate.readAsLines(encoding: encoding));
++  @override
++  List<String> readAsLinesSync({Encoding encoding = utf8}) =>
++      _read(() => _delegate.readAsLinesSync(encoding: encoding));
++  @override
++  Future<int> length() => _read(_delegate.length);
++  @override
++  int lengthSync() => _read(_delegate.lengthSync);
++  @override
++  Future<DateTime> lastModified() => _read(_delegate.lastModified);
++  @override
++  DateTime lastModifiedSync() => _read(_delegate.lastModifiedSync);
++  @override
++  Future<DateTime> lastAccessed() => _read(_delegate.lastAccessed);
++  @override
++  DateTime lastAccessedSync() => _read(_delegate.lastAccessedSync);
++  @override
++  Future<FileStat> stat() => _read(_delegate.stat);
++  @override
++  FileStat statSync() => _read(_delegate.statSync);
++  @override
++  Future<File> copy(String newPath) =>
++      _read(() => _delegate.copy(newPath).then(_wrap));
++  @override
++  File copySync(String newPath) =>
++      _read(() => _wrap(_delegate.copySync(newPath)));
++
++  // --- not reads: identity, existence, writes, metadata changes -------------
++  @override
++  String get path => _delegate.path;
++  @override
++  Uri get uri => _delegate.uri;
++  @override
++  bool get isAbsolute => _delegate.isAbsolute;
++  @override
++  File get absolute => _wrap(_delegate.absolute);
++  @override
++  Directory get parent => _delegate.parent;
++  @override
++  Future<bool> exists() => _delegate.exists();
++  @override
++  bool existsSync() => _delegate.existsSync();
++  @override
++  Future<String> resolveSymbolicLinks() => _delegate.resolveSymbolicLinks();
++  @override
++  String resolveSymbolicLinksSync() => _delegate.resolveSymbolicLinksSync();
++  @override
++  Future<File> create({bool recursive = false, bool exclusive = false}) =>
++      _delegate.create(recursive: recursive, exclusive: exclusive).then(_wrap);
++  @override
++  void createSync({bool recursive = false, bool exclusive = false}) =>
++      _delegate.createSync(recursive: recursive, exclusive: exclusive);
++  @override
++  Future<File> rename(String newPath) => _delegate.rename(newPath).then(_wrap);
++  @override
++  File renameSync(String newPath) => _wrap(_delegate.renameSync(newPath));
++  @override
++  Future<FileSystemEntity> delete({bool recursive = false}) =>
++      _delegate.delete(recursive: recursive);
++  @override
++  void deleteSync({bool recursive = false}) =>
++      _delegate.deleteSync(recursive: recursive);
++  @override
++  Stream<FileSystemEvent> watch({
++    int events = FileSystemEvent.all,
++    bool recursive = false,
++  }) => _delegate.watch(events: events, recursive: recursive);
++  @override
++  Future<void> setLastAccessed(DateTime time) =>
++      _delegate.setLastAccessed(time);
++  @override
++  void setLastAccessedSync(DateTime time) =>
++      _delegate.setLastAccessedSync(time);
++  @override
++  Future<void> setLastModified(DateTime time) =>
++      _delegate.setLastModified(time);
++  @override
++  void setLastModifiedSync(DateTime time) =>
++      _delegate.setLastModifiedSync(time);
++  @override
++  IOSink openWrite({
++    FileMode mode = FileMode.write,
++    Encoding encoding = utf8,
++  }) => _delegate.openWrite(mode: mode, encoding: encoding);
++  @override
++  Future<File> writeAsBytes(
++    List<int> bytes, {
++    FileMode mode = FileMode.write,
++    bool flush = false,
++  }) => _delegate.writeAsBytes(bytes, mode: mode, flush: flush).then(_wrap);
++  @override
++  void writeAsBytesSync(
++    List<int> bytes, {
++    FileMode mode = FileMode.write,
++    bool flush = false,
++  }) => _delegate.writeAsBytesSync(bytes, mode: mode, flush: flush);
++  @override
++  Future<File> writeAsString(
++    String contents, {
++    FileMode mode = FileMode.write,
++    Encoding encoding = utf8,
++    bool flush = false,
++  }) => _delegate
++      .writeAsString(contents, mode: mode, encoding: encoding, flush: flush)
++      .then(_wrap);
++  @override
++  void writeAsStringSync(
++    String contents, {
++    FileMode mode = FileMode.write,
++    Encoding encoding = utf8,
++    bool flush = false,
++  }) => _delegate.writeAsStringSync(
++    contents,
++    mode: mode,
++    encoding: encoding,
++    flush: flush,
++  );
++
++  @override
++  String toString() => _delegate.toString();
++}
+diff --git a/dart/ext/test/unused_inputs_test.dart b/dart/ext/test/unused_inputs_test.dart
+new file mode 100644
+index 00000000..8eb6a81a
+--- /dev/null
++++ b/dart/ext/test/unused_inputs_test.dart
+@@ -0,0 +1,199 @@
++// T-0083 / U-0001: the builder shim reports the dependency sources it never
++// read, and only those.
++import 'dart:io';
++
++import 'package:build/build.dart';
++import 'package:package_config/package_config.dart' show LanguageVersion;
++import 'package:path/path.dart' as p;
++import 'package:rules_dart_ext/builder_shim.dart';
++import 'package:rules_dart_ext/input_recorder.dart';
++import 'package:test/test.dart';
++
++import 'builder_shim_test_support.dart';
++
++void main() {
++  late Directory tmp;
++
++  setUp(() async {
++    tmp = await Directory.systemTemp.createTemp('shim_unused_');
++    tmp = Directory(await tmp.resolveSymbolicLinks());
++  });
++
++  tearDown(() async {
++    await tmp.delete(recursive: true);
++  });
++
++  group('InputRecorder', () {
++    test('records content reads, not existence checks or listings', () async {
++      final read = File(p.join(tmp.path, 'read.txt'))..writeAsStringSync('r');
++      final stat = File(p.join(tmp.path, 'stat.txt'))..writeAsStringSync('s');
++      final probed = File(p.join(tmp.path, 'probed.txt'))
++        ..writeAsStringSync('p');
++      final listed = Directory(p.join(tmp.path, 'dir'))..createSync();
++      File(p.join(listed.path, 'listed.txt')).writeAsStringSync('l');
++      final readFromListing = File(p.join(listed.path, 'via_listing.txt'))
++        ..writeAsStringSync('v');
++
++      final recorder = InputRecorder();
++      await recorder.run(() async {
++        File(read.path).readAsStringSync();
++        await File(stat.path).length();
++        expect(File(probed.path).existsSync(), isTrue);
++        // A listing alone is not a read; reading an entity it returned is,
++        // even though the VM (not `File(path)`) created that entity.
++        for (final FileSystemEntity e in Directory(listed.path).listSync()) {
++          if (p.basename(e.path) == 'via_listing.txt') {
++            (e as File).readAsBytesSync();
++          }
++        }
++      });
++
++      expect(
++        recorder.readPaths,
++        unorderedEquals([read.path, stat.path, readFromListing.path]),
++      );
++    });
++
++    test('records nothing outside its zone', () async {
++      final f = File(p.join(tmp.path, 'outside.txt'))..writeAsStringSync('x');
++      final recorder = InputRecorder();
++      f.readAsStringSync();
++      await recorder.run(() async {});
++      expect(recorder.readPaths, isEmpty);
++    });
++  });
++
++  group('unusedInputs', () {
++    test('a read of a staged copy uses the input it was copied from', () {
++      final List<String> unused = unusedInputs(
++        prunable: ['pkg/lib/a.dart', 'pkg/lib/b.dart'],
++        execRoot: '/exec',
++        read: {'/stage/lib/a.dart'},
++        stagedToExec: {
++          '/stage/lib/a.dart': '/exec/pkg/lib/a.dart',
++          '/stage/lib/b.dart': '/exec/pkg/lib/b.dart',
++        },
++        realpath: (String path) => path,
++        isDirectory: (_) => false,
++      );
++      expect(unused, ['pkg/lib/b.dart']);
++    });
++
++    test('a link and the file it names are one input', () {
++      // `pkg_roots` links: reading the link uses the source, and vice versa.
++      final real = <String, String>{
++        '/exec/x.pkg_roots.0/dep/lib/d.dart': '/ws/dep/lib/d.dart',
++        '/exec/dep/lib/d.dart': '/ws/dep/lib/d.dart',
++        '/exec/dep/lib/e.dart': '/ws/dep/lib/e.dart',
++      };
++      final List<String> unused = unusedInputs(
++        prunable: [
++          'x.pkg_roots.0/dep/lib/d.dart',
++          'dep/lib/d.dart',
++          'dep/lib/e.dart',
++        ],
++        execRoot: '/exec',
++        read: {'/exec/x.pkg_roots.0/dep/lib/d.dart'},
++        stagedToExec: const {},
++        realpath: (String path) => real[path] ?? path,
++        isDirectory: (_) => false,
++      );
++      expect(unused, ['dep/lib/e.dart']);
++    });
++
++    test('a directory input is used when anything under it was read', () {
++      final List<String> unused = unusedInputs(
++        prunable: ['gen/tree', 'gen/other'],
++        execRoot: '/exec',
++        read: {'/exec/gen/tree/sub/f.dart'},
++        stagedToExec: const {},
++        realpath: (String path) => path,
++        isDirectory: (String path) => path.startsWith('/exec/gen/'),
++      );
++      expect(unused, ['gen/other']);
++    });
++  });
++
++  group('runShimWithArgs reports unused dependency sources', () {
++    Future<List<String>> run({
++      required String inputSource,
++      required Future<void> Function(BuildStep) body,
++    }) async {
++      final input = File(p.join(tmp.path, 'src.dart'))
++        ..writeAsStringSync(inputSource);
++      final used = File(p.join(tmp.path, 'used.dart'))
++        ..writeAsStringSync('class Used {}');
++      final unused = File(p.join(tmp.path, 'unused.dart'))
++        ..writeAsStringSync('class Unused {}');
++      final prunable = File(p.join(tmp.path, 'prunable.txt'))
++        ..writeAsStringSync('${used.path}\n${unused.path}\n');
++      final list = File(p.join(tmp.path, 'unused.list'));
++      await runShimWithArgs(
++        ShimArgs(
++          inputPath: input.path,
++          inputAssetPath: 'lib/src.dart',
++          outputPaths: [p.join(tmp.path, 'src.g.dart')],
++          packageName: 'fixture',
++          depPaths: [
++            (exec: used.path, asset: 'lib/used.dart'),
++            (exec: unused.path, asset: 'lib/unused.dart'),
++          ],
++          config: const {},
++          rootLanguageVersion: LanguageVersion(3, 11),
++          prunableInputsPath: prunable.path,
++          unusedInputsListPath: list.path,
++        ),
++        (_) => CapturingBuilder(body),
++      );
++      return list.readAsLinesSync();
++    }
++
++    test('what the analyzer resolves for the input is used', () async {
++      final List<String> unused = await run(
++        inputSource: "import 'used.dart';\nclass Src extends Used {}\n",
++        body: (BuildStep step) async {
++          await step.inputLibrary;
++        },
++      );
++      expect(unused, [p.join(tmp.path, 'unused.dart')]);
++    });
++
++    test('what a Builder reads through the AssetReader is used', () async {
++      final List<String> unused = await run(
++        inputSource: 'class Src {}\n',
++        body: (BuildStep step) async {
++          await step.readAsString(AssetId('fixture', 'lib/unused.dart'));
++        },
++      );
++      expect(unused, [p.join(tmp.path, 'used.dart')]);
++    });
++
++    test('what a Builder reads with dart:io itself is used', () async {
++      // The shim runs Builders with the staging base as the working directory
++      // and the package staged under it (`prepareSourceGenCwd`).
++      final List<String> unused = await run(
++        inputSource: 'class Src {}\n',
++        body: (BuildStep step) async {
++          File(
++            p.join(Directory.current.path, 'fixture', 'lib', 'used.dart'),
++          ).readAsStringSync();
++        },
++      );
++      expect(unused, [p.join(tmp.path, 'unused.dart')]);
++    });
++
++    test('a builder that reads nothing leaves both unused', () async {
++      final List<String> unused = await run(
++        inputSource: 'class Src {}\n',
++        body: (_) async {},
++      );
++      expect(
++        unused,
++        unorderedEquals([
++          p.join(tmp.path, 'used.dart'),
++          p.join(tmp.path, 'unused.dart'),
++        ]),
++      );
++    });
++  });
++}
+diff --git a/dart/private/dart_codegen.bzl b/dart/private/dart_codegen.bzl
+index 133ffb4b..c77d42d1 100644
+--- a/dart/private/dart_codegen.bzl
++++ b/dart/private/dart_codegen.bzl
+@@ -113,6 +113,16 @@ def is_builder_shim_generator(generator):
+             return True
+     return False
+ 
++def _prune_unused_inputs_eligible(ctx):
++    """Returns whether the action reports unused dependency sources.
++
++    Needs `//dart:codegen_prune_unused_inputs` and a generator built on the
++    builder shim, the one that records its reads and parses the flags.
++    """
++    if not ctx.attr._codegen_prune_unused_inputs[BuildSettingInfo].value:
++        return False
++    return is_builder_shim_generator(ctx.attr.generator_bin)
++
+ def _summaries_flag_eligible(ctx):
+     """Returns whether summary passing is enabled by flag, SDK, and generator kind."""
+     if not ctx.attr._analyzer_summaries[BuildSettingInfo].value:
+@@ -314,6 +324,27 @@ def _codegen_run_worker(ctx, cg):
+         direct_inputs.extend(summaries)
+         direct_inputs.append(sdk_summary)
+ 
++    # Under `//dart:codegen_prune_unused_inputs` only: the shim reports the
++    # dependency sources it never read, and Bazel drops them from the action's
++    # cache key (`unused_inputs_list`). Only dependency sources are offered for
++    # pruning; the input, its parts, the package config, summaries, data and
++    # tools always stay in the key.
++    unused_list = None
++    if _prune_unused_inputs_eligible(ctx):
++        prunable = depset(
++            cg.auto_staged + ctx.files.asset_deps,
++            transitive = _transitive(cg.library_dep_srcs),
++        )
++        prunable_args = ctx.actions.args()
++        prunable_args.set_param_file_format("multiline")
++        prunable_args.add_all(prunable)
++        prunable_file = ctx.actions.declare_file(ctx.label.name + ".codegen_prunable_inputs")
++        ctx.actions.write(prunable_file, prunable_args)
++        unused_list = ctx.actions.declare_file(ctx.label.name + ".codegen_unused_inputs")
++        args.add("--prunable-inputs", prunable_file)
++        args.add("--unused-inputs-list", unused_list)
++        direct_inputs.append(prunable_file)
++
+     generator_runfiles = ctx.attr.generator_bin[DefaultInfo].default_runfiles.files
+     is_kernel_bin = (
+         DartCompileInfo in ctx.attr.generator_bin and
+@@ -352,7 +383,8 @@ def _codegen_run_worker(ctx, cg):
+             transitive = _transitive(cg.library_dep_srcs) + [bin_sdk_files, generator_runfiles] + data_runfiles,
+         ),
+         tools = action_tools,
+-        outputs = cg.outputs,
++        outputs = cg.outputs + ([unused_list] if unused_list else []),
++        unused_inputs_list = unused_list,
+         mnemonic = "DartCodegen",
+         progress_message = "DartCodegen %s" % ctx.label,
+         env = writable_home_env(cg.dart, cg.outputs[0]),
+@@ -557,6 +589,11 @@ dart_codegen = rule(
+             default = "//dart:analyzer_summaries",
+             providers = [BuildSettingInfo],
+         ),
++        "_codegen_prune_unused_inputs": attr.label(
++            doc = "Build setting telling a builder-shim action to report the dependency sources it never read as its `unused_inputs_list`. Defaults to `//dart:codegen_prune_unused_inputs`.",
++            default = "//dart:codegen_prune_unused_inputs",
++            providers = [BuildSettingInfo],
++        ),
+         "_analyzer_sdk_summary": attr.label(
+             doc = "Prebuilt summary of the SDK's own libraries, read by the generator's analyzer alongside the dependency summaries. Defaults to `//dart/private:analyzer_sdk_summary_input`.",
+             default = "//dart/private:analyzer_sdk_summary_input",
+diff --git a/dart/tests/analyzer_summary_fixture/codegen/BUILD.bazel b/dart/tests/analyzer_summary_fixture/codegen/BUILD.bazel
+index 1e88afb5..9522e76b 100644
+--- a/dart/tests/analyzer_summary_fixture/codegen/BUILD.bazel
++++ b/dart/tests/analyzer_summary_fixture/codegen/BUILD.bazel
+@@ -8,6 +8,11 @@ load(
+     "dart_sqlcodegen",
+     "dart_test",
+ )
++load(
++    "//dart/tests:codegen_unused_inputs_test.bzl",
++    "codegen_unused_inputs_off_test",
++    "codegen_unused_inputs_test",
++)
+ load(
+     "//dart/tests:codegen_summary_test.bzl",
+     "no_summaries_codegen_inputs_test",
+@@ -241,3 +246,33 @@ dart_test(
+         "@ext_pub_deps//:test",
+     ],
+ )
++
++# T-0083 / U-0001: which codegen actions report their unused dependency sources
++# (`//dart:codegen_prune_unused_inputs`, dart/tests/codegen_unused_inputs_test.bzl).
++codegen_unused_inputs_test(
++    name = "shim_codegen_unused_inputs_test",
++    size = "small",
++    expect_report = True,
++    target_under_test = ":shim_codegen",
++)
++
++codegen_unused_inputs_off_test(
++    name = "shim_codegen_unused_inputs_off_test",
++    size = "small",
++    expect_report = False,
++    target_under_test = ":shim_codegen",
++)
++
++codegen_unused_inputs_test(
++    name = "plain_codegen_unused_inputs_test",
++    size = "small",
++    expect_report = False,
++    target_under_test = ":plain_codegen",
++)
++
++codegen_unused_inputs_test(
++    name = "flutter_codegen_unused_inputs_test",
++    size = "small",
++    expect_report = True,
++    target_under_test = ":flutter_codegen",
++)
+diff --git a/dart/tests/codegen_unused_inputs_test.bzl b/dart/tests/codegen_unused_inputs_test.bzl
+new file mode 100644
+index 00000000..e886af36
+--- /dev/null
++++ b/dart/tests/codegen_unused_inputs_test.bzl
+@@ -0,0 +1,69 @@
++"""Tests which `dart_codegen` actions report their unused dependency sources.
++
++Under `//dart:codegen_prune_unused_inputs` a generator built on the builder shim
++gets `--prunable-inputs <file>` and `--unused-inputs-list <file>`, and the action
++declares the list as its `unused_inputs_list`. The command line is an args object
++the tests cannot read, so each test reads the action's inputs and outputs: the
++prunable-inputs file is an input and the list an output exactly when the action
++reports. A generator outside the shim never does, and nor does any action with
++the flag off.
++"""
++
++load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
++
++visibility(["//dart/..."])
++
++_FLAG = str(Label("//dart:codegen_prune_unused_inputs"))
++
++def _reports(actions, label):
++    """(has prunable-inputs input, has unused-inputs output) over the `DartCodegen` actions."""
++    has_in = False
++    has_out = False
++    for action in actions:
++        if action.mnemonic != "DartCodegen":
++            continue
++        for f in action.inputs.to_list():
++            if f.basename == label.name + ".codegen_prunable_inputs":
++                has_in = True
++        for f in action.outputs.to_list():
++            if f.basename == label.name + ".codegen_unused_inputs":
++                has_out = True
++    return has_in, has_out
++
++def _prunable_written(actions, label):
++    """Whether a `FileWrite` writes the prunable-inputs file."""
++    for action in actions:
++        for f in action.outputs.to_list():
++            if f.basename == label.name + ".codegen_prunable_inputs":
++                return action.mnemonic == "FileWrite"
++    return False
++
++def _impl(ctx):
++    env = analysistest.begin(ctx)
++    actions = analysistest.target_actions(env)
++    target = analysistest.target_under_test(env)
++    has_in, has_out = _reports(actions, target.label)
++    expect = ctx.attr.expect_report
++    asserts.equals(env, expect, has_in, "%s: prunable-inputs file is an input" % target.label)
++    asserts.equals(env, expect, has_out, "%s: unused-inputs list is an output" % target.label)
++    asserts.equals(env, expect, _prunable_written(actions, target.label), "%s: prunable-inputs file is written" % target.label)
++    files = target[DefaultInfo].files
++    for f in files.to_list():
++        asserts.false(
++            env,
++            f.basename.endswith(".codegen_unused_inputs"),
++            "%s: the unused-inputs list is not a default output" % target.label,
++        )
++    return analysistest.end(env)
++
++_ATTRS = {"expect_report": attr.bool(mandatory = True)}
++
++# The flag at its default (on).
++codegen_unused_inputs_test = analysistest.make(_impl, attrs = _ATTRS)
++
++# The flag off: no action reports, as before the flag.
++codegen_unused_inputs_off_test = analysistest.make(
++    _impl,
++    attrs = _ATTRS,
++    config_settings = {_FLAG: False},
++)
