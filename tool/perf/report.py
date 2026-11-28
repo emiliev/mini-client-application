@@ -102,6 +102,44 @@ def cells_of(recs):
     return cells, discarded, extra
 
 
+def cell_dir(run_dir, r):
+    """The raw-data directory of one record (the runner's layout)."""
+    b, arm, state = split_cell(r["cell"])
+    if state == "warmclean":
+        return os.path.join(run_dir, b + "-" + arm, "warm", "clean")
+    if state in ("N", "NR"):
+        return os.path.join(run_dir, b + "-" + arm, "warm", state, "r%d" % r["repeat"])
+    if state == "E16":
+        return os.path.join(run_dir, b + "-E16", "revert-v%d" % r["variant"])
+    if state.startswith("E"):
+        return os.path.join(run_dir, b + "-" + arm, "warm", state, "v%d" % r["variant"])
+    if state in ("Nbare", "Ninst"):
+        return os.path.join(run_dir, b + "-Nbare", "%s-r%d" % (state, r["repeat"]))
+    if state == "restored":
+        return os.path.join(run_dir, b + "-" + arm, "warm", "restore-null")
+    return os.path.join(run_dir, b + "-" + arm, state, "r%d" % r.get("repeat", 0))
+
+
+def add_precise_wall(run_dir, recs):
+    """wall_precise_s = BEP wallTimeInMs + the trace's `Launch Blaze` interval (client launch and, on a
+    cold server, its start-up). Exact to the millisecond, unlike the runner's client wall before
+    217f626c, which was quantised to its 1 s poll."""
+    for r in recs:
+        st = r.get("stats")
+        if not st or not st.get("bep"):
+            continue
+        bw = ((st["bep"] or {}).get("timing_ms") or {}).get("wallTimeInMs")
+        if bw is None:
+            continue
+        launch = 0.0
+        tp = os.path.join(cell_dir(run_dir, r), "trace.json.gz")
+        tr = buildstats.load_trace(tp) if os.path.exists(tp) else None
+        if tr:
+            launch = buildstats.phases(tr)[0].get("Launch Blaze", 0.0)
+        st["wall_precise_s"] = round((bw + launch) / 1000.0, 3)
+        st["launch_s"] = round(launch / 1000.0, 3)
+
+
 def agg(rs, key):
     return rm.summarize_repeats([r["stats"].get(key) for r in rs])
 
@@ -162,6 +200,7 @@ def classify_over(run_dir, build, eid, over, edited_path):
 
 def build_report(run_dir, do_o1=False, do_o4=False, do_classify=False):
     recs, env, exp = load(run_dir)
+    add_precise_wall(run_dir, recs)
     cells, discarded, extra = cells_of(recs)
     out = {"schema": "mc-perf-run/1", "run_id": os.path.basename(run_dir.rstrip("/")),
            "bench_version": env.get("bench_version"), "env": env,
@@ -172,12 +211,12 @@ def build_report(run_dir, do_o1=False, do_o4=False, do_classify=False):
     dem_cache = {}
     for (b, arm, state), rs in cells.items():
         c = {"build": b, "arm": arm, "state": state, "profile": "U", "n": len(rs)}
-        for key in ("wall_s", "cpu_s", "tree_peak_footprint", "tree_peak_rss", "executed_spawns",
-                    "actions_executed"):
+        for key in ("wall_precise_s", "wall_s", "cpu_s", "tree_peak_footprint", "tree_peak_rss",
+                    "executed_spawns", "actions_executed"):
             c[key] = agg(rs, key)
         c["cache_hits"] = rm.summarize_repeats([cache_hits(r["stats"]) for r in rs])
         c["cv"] = {k: rm.cv([r["stats"].get(k) for r in rs])
-                   for k in ("wall_s", "cpu_s", "tree_peak_footprint")}
+                   for k in ("wall_precise_s", "cpu_s", "tree_peak_footprint", "executed_spawns")}
         last = rs[len(rs) // 2]["stats"]
         c["critical_path"] = last.get("critical_path")
         c["phases_ms"] = last.get("phases_ms")
@@ -324,11 +363,11 @@ def md(rep):
     L.append("")
     L.append("## Scenarios")
     L.append("")
-    L.append("| Build | State | Arm | n | Wall s median [min-max] | CPU s | Peak Σfootprint GiB | ΣRSS GiB | "
+    L.append("| Build | State | Arm | n | Wall s (BEP + launch) median [min-max] | CPU s | Peak Σfootprint GiB | ΣRSS GiB | "
              "Spawns executed | Cache hits | Critical path (top component) | Target s |")
     L.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
     for c in rep["cells"]:
-        w = c["wall_s"] or {}
+        w = c["wall_precise_s"] or c["wall_s"] or {}
         cp = (c.get("critical_path") or {}).get("components") or [["", 0]]
         L.append("| %s | %s | %s | %d | %s [%s-%s] | %s | %s | %s | %s | %s | %s (%.1f s of %.1f s) | %s |" % (
             c["build"], c["state"], c["arm"], c["n"], fmt_s(w.get("median")), fmt_s(w.get("min")),
