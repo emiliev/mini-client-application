@@ -67,6 +67,20 @@ Phase E batches mostly add features to **existing** groups (`universe`, `publish
   - The first AC2 probe found buildgen non-idempotent with a joined flow (it dropped a test target it had written); fixed, with a test.
   - Merged `origin/main` (T-0078). Final gates and the AC2 probe all green on `b8e43385`.
 
+- 2026-11-28 (Engineer, review round; one fix round), 3 important findings, each with a `T-0079-AC1` test in `route_spec_test.dart`'s "T-0079 review round" group:
+  1. **A missing `routes.yaml` no longer makes wire delete the group.** The marker records `"spec": "routes.yaml"`. Without the spec, wire and `--check` stop with "routes.yaml missing for the <group> group … restore it, or remove … wire.json". Nothing is deleted or written (`… stops wire with a clear message, and nothing of the group is deleted or written`).
+  2. **`rootImports` keeps a declared class or mixin nothing in the package registers** (a gateway the wiring implements), imported from its own file. Only declared values (typedefs, extension types, enums) and registered or provided types are left out (`a declared gateway nothing in the package registers stays a root import …`).
+  3. **An `AppLocations` entry of a child route takes its ancestors' path parameters.** A segment no parameter names is an error naming the spec and the route, not `Bad state: No element` (`a child route's location takes its ancestors' path parameters …`).
+  - Gates: every `--check`, `test --lockfile_mode=error //...` 247 of 247, `T-0065-AC5_gates.sh` (388 mcgen tests), `ci.sh --only 6`, unchanged lockfiles (`documents/evidence/T-0079/T-0079-review_*.log`). No app code changed (only the 7 `wire.json` markers gained `spec`), so no flake run.
+  - **The 7 review nits are not fixed** (TL: to `pending-work.md`):
+    - the `carryProse` name fallback;
+    - `groupDeps` removal;
+    - a `/` parent path;
+    - query-parameter typing;
+    - header duplication;
+    - the `locations.yaml` schema and `group:` check;
+    - the ADR and finding edits.
+
 ## Outcome
 - **Changed** (branch `fleet/T-0079-mcgen-route-specs`; HEAD in the handoff):
   - `tool/mcgen/lib/src/wire/`: `route_spec.dart`, `spec_groups.dart`, `dart_carry.dart`, and changes in `groups.dart`, `wire.dart` and `app.dart`;
