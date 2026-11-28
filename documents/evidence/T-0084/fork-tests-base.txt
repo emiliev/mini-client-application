@@ -1,0 +1,9 @@
+FAILED: //dart/private/tools:kernel_module_test (Summary)
+FAILED: //dart/private/tools:app_jit_snapshot_test (Summary)
+//dart/tests/defines_fixture:modular_comma_defines_test         FAILED TO BUILD
+//dart/tests/defines_fixture:test_defines_test                  FAILED TO BUILD
+//dart/tests/defines_fixture:test_defines_with_code_asset_test  FAILED TO BUILD
+//dart/tests/corpus:exports_test                                         FAILED in 0.9s
+//dart/private/tools:app_jit_snapshot_test                               FAILED in 2 out of 8 in 36.0s
+//dart/private/tools:kernel_module_test                                  FAILED in 3 out of 16 in 15.5s
+Executed 1065 out of 1068 tests: 1062 tests pass, 3 fail to build, and 3 fail locally.

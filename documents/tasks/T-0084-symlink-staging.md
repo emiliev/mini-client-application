@@ -53,3 +53,43 @@ Feature work stays paused. First confirm the root causes behind F-0082, then fix
 
 ## Log
 - 2026-11-28: Created and dispatched (TL).
+- 2026-11-28: Root cause confirmed in the fork source (F-0084). Four `Symlink` families, all per consuming target. The extpkgs family (80 % of B4's links) is created but never executed here: summary mode reads only own files, and `DartFix` is not requested. Since upstream `f7a0b7c1` nothing is referenced in place, so U-0003's "split package" question is moot. The executed family is codegen `pkg_roots` (T-0083's file): plan only.
+- 2026-11-28: Patch `ai_rules_dart/0004` (exported as 0004, because T-0083 has not merged; renumber at merge). It adds the `dart_analyze_package_staging` aspect: one tree copy per external package, used only on an exact file-set match, and listed for the staged-directive guard. Fork `//dart/...` fails the same 6 targets as the unpatched queue, plus 11 new tests that pass.
+- 2026-11-28: Counts, O4 and diagnostics done; gates 1 to 5 green. Timings PENDING (AC). Measured with other crew building (load 60 to 95); AC power only at the end.
+
+## Outcome
+**Status: Done except T-0084-AC5 (timed A/B), which is PENDING (AC).** Branch `fleet/T-0084-symlink-staging`.
+
+| AC | Evidence |
+|---|---|
+| T-0084-AC1 | `documents/findings/F-0084-symlink-staging-root-cause.md` §Families: each family's count, declaring code and why it is per target; corrects F-0082 H3. Counts: `documents/evidence/T-0084/aquery-B4-base-symlink-families.json`, made by `tool/perf/symlink_families.py` (tests `test_T_0084_AC1_classify_names_each_staging_family`, `test_T_0084_AC4_summarise_counts_mnemonics_families_and_owners` in `tool/perf/tests/test_t0084_staging.py`) |
+| T-0084-AC2 | `third_party/rules_patches/ai_rules_dart/0004-perf-analyze-stage-each-external-package-once-shared.patch`, listed in `MODULE.bazel`; `tool/rules_fork.sh check`: 4 patches apply strictly (`documents/evidence/T-0084/gates/gate-1.log`); no `.bazelrc.user`; every gate ran on the committed queue |
+| T-0084-AC3 | **O4:** `documents/evidence/T-0084/T_0084_AC3_o4_B1-B4.json`: 18,160 first-party files of B1 to B4, 0 differing, identical file sets (`.ipa`, both `App.framework/App`, both app dills).<br>**Diagnostics:** the seeded-error tree in summary and source mode, `T_0084_AC3_seed_{summary,source}_{base,after}.diag`, identical (made by `T_0084_AC3_seed.sh` and `T_0084_AC3_seed_run.sh`); `dart fix` outputs identical (`T_0084_AC3_seed_outputs_o4.txt`).<br>**Visibility:** `uri_does_not_exist` for `dio`, and for `collection` from the pure library, although `collection`'s shared copy exists in the same build. Fork `//dart/tests/shared_pkg_staging_fixture:a_records_test` (`expect_not_visible = ["collection"]`) and `:probe_missing_file_test`.<br>**Tooling:** `tool/perf/staging_ab.py`, tests `test_T_0084_AC3_manifest_skips_staging_and_exec_metadata_only`, `test_T_0084_AC3_o4_fails_on_one_changed_output_byte`, `test_T_0084_AC3_diagnostics_equal_across_layouts_but_not_across_findings` |
+| T-0084-AC4 | F-0084 §Counts; `T_0084_AC4_bep_clean_counts.json`, `aquery-B4-{base,after}-*.{txt,json}`, `aquery-B3-tests-{base,after}-summary.txt`, `T_0084_AC4_heap.txt` (script `T_0084_AC4_nr_heap.sh`).<br>**`Symlink` actions:** B4 `set(//...)` 700,436 → 139,745 (**−80.0 %**); B3 `tests(//...)` 493,587 → 37,037 (**−92.5 %**).<br>**Created actions (BEP):** B4 728,120 → 167,947; B3 604,258 → 148,059. B1 and B2 unchanged; executed actions unchanged in all four.<br>**Heap after restart + null build:** B4 546 → 372 MB, B3 495 → 354 MB, B1 302 → 303 MB.<br>By BEP (which also counts actions outside `//...`), B4's `Symlink` actions are 709,739 → 149,048 (−79.0 %) |
+| T-0084-AC5 | **PENDING (AC)** (below) |
+| T-0084-AC6 | **Gates** (`documents/evidence/T-0084/gates/`): `rules_fork.sh check`; `test --config=ci //...` 247/247; `--config=lint //...`; `mc_arch_check`; format gate. All pass.<br>**U-0003** (`documents/upstream/U-0003-per-target-symlink-staging/`): README, issue (PR text) and evidence updated; standalone `repro/run.sh` pinned to the upstream tags, with before and after numbers in `documents/evidence/T-0084/repro-u0003.txt`. The patch applies to the bare upstream pin.<br>**Finding:** F-0084.<br>**Fork tests:** `fork-tests-{base,after}.txt`, `fork-tests-new-and-touched.txt` |
+
+**What the fork commit changes** (fork `4 commits over pin`):
+- `dart/private/analyze_pkg_staging.bzl` (new aspect);
+- `project_staging.bzl`: `shared_external`, `shared_external_record`, the manifest, the docstring;
+- `analyze_targets.bzl`, `dart_analyze_aspect.bzl` (plumbing, `requires`);
+- `dart/guard/lib/directive_guard.dart`: `projectStagedRoots` reads the manifest, plus `joinStagedRelative`;
+- tests: `dart/tests/analyze_pkg_staging_test.bzl`, `dart/tests/shared_pkg_staging_fixture/`, `directive_guard_test.dart`.
+
+**PENDING (AC):** the timed A/B in one TL-confirmed exclusive window, using T-0083's `ab` mode in `tool/perf/run_matrix.py` (ABBA, before = `origin/main`, after = this branch).
+- B4 and B3: NR (null build after restart: "Load and analyze" and wall), N (warm null build, expected about unchanged, see F-0084), and C (clean).
+- B1: N, as a control.
+
+**Test integrity:**
+- No test deleted, skipped or weakened, and no `// ignore:`.
+- Two lint findings in my new fork test code were fixed in the code, not baselined.
+- The fork's pre-existing failures are recorded in `fork-tests-base.txt`, unchanged.
+
+**Follow-ups (for the TL's `pending-work.md`):**
+- (a) Codegen `pkg_roots` sharing, after T-0083 merges (plan in F-0084).
+- (b) Upstream: `dart_analyze` stages the full closure and declares `DartFix` for `no-dart-analyze` targets.
+- (c) Upstream: `external_package_placement` is dead code since `f7a0b7c1`.
+- (d) O4 with a disk cache needs `--remote_download_outputs=all`.
+- (e) F-0082 H3 wording (TL-owned file).
+
+**Queue numbering:** T-0083 also exports 0004. Whichever merges second rebases its fork commit onto the merged queue and re-exports (README rule).

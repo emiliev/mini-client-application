@@ -1,0 +1,9 @@
+base2 B4 NR used-heap-size-after-gc=546MB
+base2 B3 NR used-heap-size-after-gc=495MB
+base2 B1 NR used-heap-size-after-gc=302MB
+after3 B4 NR used-heap-size-after-gc=372MB
+after3 B3 NR used-heap-size-after-gc=354MB
+after3 B1 NR used-heap-size-after-gc=303MB
+# second pair (base/after output bases, B4 only history):
+base B4 after clean build 474MB; base B4 NR 467MB
+after B4 after clean build 269MB; after B4 NR 295MB
