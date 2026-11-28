@@ -26,12 +26,14 @@ _ROUTES = {
 
 _INIT = "lib/src/di/di_initializer.dart"
 
-_NAVIGATOR = "lib/src/navigators/trivia_quiz_navigator_impl.dart"
+_NAVIGATORS = [
+    "lib/src/navigators/trivia_quiz_navigator_impl.dart",
+]
 
 _DEPS = [
     "//app/wiring/app_core",
     "//feature/trivia/trivia_quiz",
-    "//utility/mc_api_auth",
+    "//utility/mc_api_auth",  # keep
     "//utility/mc_di",
     "//utility/mc_session",
     "@pub_deps//:flutter",
@@ -39,22 +41,6 @@ _DEPS = [
     "@pub_deps//:go_router",
     "@pub_deps//:injectable",
 ]
-
-# Generator input only: the files the generators resolve imports through.
-flutter_library(
-    name = "_stage",
-    package_name = _PKG,
-    srcs = [
-        "lib/src/routes/route_targets.dart",
-        "lib/src/routes/trivia_routes.dart",
-    ],
-    language_version = _LANG,
-    tags = [
-        "no-dart-analyze",
-        "no-dart-format",
-    ],
-    deps = _DEPS,
-)
 
 # --- go_router_builder (F-0007 workaround: sky_engine turns summaries off) ---
 [dart_codegen(
@@ -83,7 +69,7 @@ flutter_library(
 # --- injectable (fork patch 0002) -------------------------------------------
 injectable_package(
     name = "di_config",
-    srcs = [_NAVIGATOR],
+    srcs = _NAVIGATORS,
     init = _INIT,
     init_deps = ["//utility/mc_di"],
     language_version = _LANG,
@@ -120,6 +106,23 @@ _TEST_DEPS = _DEPS + [
     "@pub_deps//:flutter_test",
 ]
 
+# mcgen:keep build
+# Generator input only: the files the generators resolve imports through.
+flutter_library(
+    name = "_stage",
+    package_name = _PKG,
+    srcs = [
+        "lib/src/routes/route_targets.dart",
+        "lib/src/routes/trivia_routes.dart",
+    ],
+    language_version = _LANG,
+    tags = [
+        "no-dart-analyze",
+        "no-dart-format",
+    ],
+    deps = _DEPS,
+)
+
 [flutter_test(
     name = t,
     size = "small",
@@ -134,3 +137,4 @@ _TEST_DEPS = _DEPS + [
 ) for t in [
     "routes_test",
 ]]
+# mcgen:end build

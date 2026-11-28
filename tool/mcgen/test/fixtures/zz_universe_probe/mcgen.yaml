@@ -1,0 +1,187 @@
+# T-0079-AC2: zz_ld_probe (T-0069-AC3) as a module of the characters domain,
+# so `mcgen wire` adds it to the universe group, which the app had by hand
+# and its route spec (app/wiring/universe_wiring/routes.yaml) makes wire's.
+# tool/T-0079-AC2_group_probe.sh copies it to
+# feature/characters/zz_universe_probe in a temp copy of the checkout.
+schema: mcgen/1
+module: zz_universe_probe
+tier: feature
+archetype: list_detail
+ownership: mixed
+description: A throwaway list of comics with an in-flow preview (T-0069-AC3).
+
+entities:
+  - name: Comic
+    fields:
+      - {name: id, type: ComicId}
+      - {name: title, type: String}
+      - {name: cover, type: ApiImage}
+  - name: ComicDto
+    json: true
+    doc: A comic summary as `GET /v1/comics` sends it (CONTRACT.md of `mc_fixtures_comics`).
+    fields:
+      - {name: id, type: int}
+      - {name: title, type: String}
+      - {name: issueNumber, type: int}
+      - {name: seriesId, type: int}
+      - {name: releaseDate, type: String}
+      - {name: cover, type: CoverDto}
+  - name: CoverDto
+    json: true
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+
+endpoints:
+  - id: getComics
+    method: GET
+    path: v1/comics
+    returns: ApiPage<ComicDto>
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 20}
+
+navigator:
+  name: ZzUniverseProbeNavigator
+  doc: What zz_universe_probe needs from outside.
+  outbound: [openComic(ComicId)]
+
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: zzUniverseProbeTitle
+      description: Title of the comics list.
+      text: {en: Comics, de: Comics}
+    - key: zzUniverseProbeLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading comics, de: Comics werden geladen}
+    - key: zzUniverseProbeEmptyTitle
+      description: Title of the empty list.
+      text: {en: No comics yet, de: Noch keine Comics}
+    - key: zzUniverseProbeEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New comics will show up here., de: Neue Comics erscheinen hier.}
+    - key: zzUniverseProbeErrorTitle
+      description: Title when the first page fails.
+      text: {en: Comics could not be loaded, de: Comics konnten nicht geladen werden}
+    - key: zzUniverseProbeLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more comics., de: Weitere Comics konnten nicht geladen werden.}
+    - key: zzUniverseProbePreviewOpenDetails
+      description: Button on the preview that opens the comic's page.
+      text: {en: Open details, de: Details öffnen}
+    - key: zzUniverseProbeShown
+      description: How many comics the list holds (not shown yet; checks gen-l10n takes the plural).
+      placeholders: {count: {type: int}}
+      text:
+        en: "{count, plural, =0{No comics} =1{One comic} other{{count} comics}}"
+        de: "{count, plural, =0{Keine Comics} =1{Ein Comic} other{{count} Comics}}"
+    - key: zzUniverseProbeGreeting
+      description: A greeting (not shown yet; checks gen-l10n takes the placeholder).
+      placeholders: {name: {type: String}}
+      text: {en: "Hello {name}", de: "Hallo {name}"}
+
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a comic previews that comic.
+    examples:
+      - {tap: 'Amber Chronicles #1', expect: 'Amber Chronicles #1'}
+      - {tap: 'Amber Chronicles #2', expect: 'Amber Chronicles #2'}
+
+bdd:
+  - feature: zz_universe_probe
+    title: Browse comics
+    background: "Given the backend serves {'comics.default'}"
+    scenarios:
+      - id: MC-zz_universe_probe-01
+        title: The first page lists 20 comics in title order
+        steps:
+          - When I open the comics list
+          - "Then I see {'Comics'}"
+          - "And the backend received {'GET /v1/comics?offset=0&limit=20'}"
+          - And I see the first {20} comics in title order with their bundled art
+      - id: MC-zz_universe_probe-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the comics list
+          - And I scroll the comics list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/comics?offset=20&limit=20'}"
+          - And the comics list shows {40} comics
+      - id: MC-zz_universe_probe-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the comics list
+          - "And I tap {'Amber Chronicles #1'}"
+          - "Then I see the comic preview for {'Amber Chronicles #1'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open comic {'Amber Chronicles #1'}"
+      - id: MC-zz_universe_probe-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the comics list
+          - "And I scroll the comics list until I see {'Amber Crossing #1'}"
+          - "And I tap {'Amber Crossing #1'}"
+          - When I swipe back
+          - Then I don't see the comic preview
+          - And the comics list keeps its scroll position
+      - id: MC-zz_universe_probe-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/comics'} with {'server_error'}"
+          - When I open the comics list
+          - "Then I see {'Comics could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Amber Chronicles #1'}"
+      - id: MC-zz_universe_probe-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the comics list
+          - "And I tap {'Amber Chronicles #1'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-zz_universe_probe-08
+        rule: previewTitle
+        title: Tapping a comic previews that comic
+        steps:
+          - When I open the comics list
+          - And I tap {<tap>}
+          - Then I see the comic preview for {<expect>}
+  - feature: zz_universe_probe_empty
+    title: An empty catalogue
+    scenarios:
+      - id: MC-zz_universe_probe-07
+        title: An empty catalogue says so
+        steps:
+          - "Given the backend serves {'comics.empty'}"
+          - When I open the comics list
+          - "Then I see {'No comics yet'}"
+
+options:
+  item: comic
+  items: comics
+  ids:
+    - {name: ComicId, type: int}
+  list:
+    entity: Comic
+    endpoint: getComics
+    page_size: 20
+    title: title
+    image: cover
+  mappers:
+    - {dto: ComicDto, to: Comic}
+    - {dto: CoverDto, to: ApiImage, via: {variant: ImageVariant.fromWire}}
+  preview:
+    actions:
+      - {event: openDetails, calls: openComic, doc: '"Open details": hand over to the app.'}
+  tests:
+    fixture_sets: [comics.default]
+    record: {title: title, image: cover}
+    env:
+      fixture_packages: mc_fixtures_comics
+      fixture_set_lists: comicsFixtureSets
+      record_type: ComicRecord
+      records: ComicUniverse(42).byTitle
+      mock_domain: ComicsMockDomain

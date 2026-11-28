@@ -1,0 +1,3 @@
+$ fvm dart run tool/mcgen/bin/mcgen.dart check --all
+mcgen check: 11 module(s), 0 drift, 0 error(s)
+exit=0

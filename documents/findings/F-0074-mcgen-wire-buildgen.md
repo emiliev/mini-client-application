@@ -89,7 +89,7 @@ The app's own list of wirings moved to `app/mini_client/wirings.bzl` (`_WIRINGS 
 | `AppLocations` entries and drift tests | **for generated flows** | `GeneratedLocations` (app_core, new); each generated group's `test/routes_test.dart` checks each entry against its route. `AppLocations` stays hand-written (its entries belong to hand-written groups and carry their prose) |
 | a wiring's routes, `RouteTargets`, impl and DI | **for generated groups** | the whole `app/wiring/<group>_wiring/` package, marked by `.mcgen/wire.json` |
 | navigator implementation skeletons | **for generated groups**, written once | `openX(XId)` pushes `AppLocations.x(id.value)` when that method exists; otherwise an empty body for the engineer to map. Then the file is theirs: wire never rewrites it, and `--check` does not flag edits |
-| the 7 hand-written groups' routes, targets and navigators | **no** | Their features are exemplars or hand-written, with no route specs. The routes carry prose, typed query parameters (`?q=`), nested paths (`/characters/:id`, `/characters/search`), `$extra` pickers and result routes (`AppFlows`), and the navigators hold mapping logic (sign-in requests, flow results). Generating them byte for byte needs a `route:` spec section for each exemplar first. Until then, **a generated flow whose domain maps to a hand-written group is left unwired** (`tool/mcgen/mcgen.yaml` `wire.domains`): a warning, and a catalogue entry with the reason (§7) |
+| the 7 hand-written groups' routes, targets and navigators | **routes and targets: yes since T-0079 (§8); navigators: owned** | Their features are exemplars or hand-written, with no route specs. The routes carry prose, typed query parameters (`?q=`), nested paths (`/characters/:id`, `/characters/search`), `$extra` pickers and result routes (`AppFlows`), and the navigators hold mapping logic (sign-in requests, flow results). Generating them byte for byte needs a `route:` spec section for each exemplar first. Until then, **a generated flow whose domain maps to a hand-written group is left unwired** (`tool/mcgen/mcgen.yaml` `wire.domains`): a warning, and a catalogue entry with the reason (§7) |
 | `test/flow_scopes_test.dart` per wiring (plan 01 §4.5) | **no** | no hand-written group has one; each feature's `test/flow_scope_test.dart` resolves its flow's registrations |
 | the sandbox's wiring list (`universe_sandbox`) | **no** | one hand-written group and its own router; the catalogue does not need it |
 | root `BUILD.bazel` `dart_analysis_config` list | **no** | it has one options target, and nothing adds another |
@@ -153,6 +153,40 @@ The nits were small, so they are fixed too:
 
 Also: T-0072's probe script now has the exec bit (`git update-index --chmod=+x`).
 
+## 8. T-0079: route specs; the 7 hand-written groups; FW and DB flows (ADR-0018 Amendment 1)
+- **Each of the 7 groups has `app/wiring/<group>_wiring/routes.yaml`** (`mcgen-routes/1`). Wire regenerates from it:
+  - the group's route libraries, `RouteTargets` and its implementation, the barrel and both DI initializers;
+  - with `app/wiring/app_core/locations.yaml`, the whole of `AppLocations`.
+- **Byte for byte, except three declared normalisations, none of which changes behaviour:**
+  1. **The clock and seed functions moved** out of the chronicle and commerce DI initializers, which are wire's now, into `lib/src/di/chronicle_clock.dart` and `commerce_clock.dart`. They moved verbatim, stay hand-written, and the barrels export them as before.
+  2. **The sign-in route's build body** (go to `from` after a sign-in) is an ADR-0016 keep region: two marker comments.
+  3. **`AppLocations` is ordered by group:** the same 17 members, moved (checked member by member).
+
+  All 37 app and wiring tests pass with no test edit.
+- **The 7 BUILD files are buildgen's:**
+  - a mechanical variable rewrite (`_NAVIGATOR` becomes `_NAVIGATORS`; universe's string `_ROUTES` becomes the dict and its comprehensions);
+  - then `--adopt`: 5 `# keep` items, and the `_stage` that lists route libraries and the tests' `data` in hand regions.
+
+  `bazel query`'s four views are identical before and after ([T-0079-AC1_graph_neutral.md](../evidence/T-0079/T-0079-AC1_graph_neutral.md)).
+- **Prose carry-over in Dart** (`wire/dart_carry.dart`):
+  - **The placeholder is a `//` comment, not `///`.** The pinned formatter inserts a blank line before a member's `///` doc, so an empty doc placeholder would have left a stray blank line between undocumented fields.
+  - **A doc is matched by the line it sits above, or else by the name that line declares.** Matching by the exact line alone lost the barrel getter's doc while a generated flow had changed the getter's line, and the doc did not come back after the flow went (the T-0079-AC2 test caught it).
+- **A generated flow joins a spec-driven group without touching the group:**
+  - The universe route test implements `UniverseRouteTargets` with fakes and checks that every route of `universeRoutes` has a drift row. Adding the generated flow to either broke it (the first dry run).
+  - So generated flows get `<Group>GeneratedRouteTargets`, `<group>_generated_routes.dart` and `test/generated_routes_test.dart`. The group's DI initializer registers both targets, and the app's wiring list spreads both getters.
+- **A form-wizard skeleton needs a session.** Signed out, it ends at once with no result, so its route sits under `/me/<module>`, where the guard signs the user in first. The catalogue test expects the sign-in for it.
+  - It is a result route opened through `GeneratedFlows.<flow>(router)`, over the new public `AppFlows.open<T>`.
+  - Its generated test fakes the flow and proves that the route returns its result to the caller.
+- **A dashboard** gets its group's clock (`DateTime.now`) as an impl field.
+- **The navigator skeleton** now writes an async intent declared `-> Future<bool>` as `Future<bool>`, not `Future<Future<bool>>`. The dashboard probe's `requestSignIn` found the bug.
+- **Root imports:** a type the package declares itself (a repository) is never a root import, whatever annotation registers it.
+- **Still not covered, and why:**
+  - **The route tests** (`test/routes_test.dart` of each group) are hand-written behaviour tests: sign-in sheets, deep links, result futures.
+  - **The navigator implementations** are owned by design: they hold mapping logic.
+  - **The sandbox's router.**
+  - **`app_core`'s and the app's BUILD files**, beyond `WIRINGS`.
+  - **Route-spec lint** (a `call` that names no target is found by analysis, not by `mcgen spec lint`).
+
 ## Evidence
 - AC1:
   - `T-0074-AC1 *` in `tool/mcgen/test/buildgen_test.dart` (11, plus 4 from the review round);
@@ -172,3 +206,7 @@ Also: T-0072's probe script now has the exec bit (`git update-index --chmod=+x`)
   - (c) Remove the dead BUILD template from section-detail (and its `build.*` prose slots in the comics_details and characters_details specs), and the search skeleton's owned BUILD (ADR-0018 Decision 1).
   - (d) buildgen for utility packages, once an archetype covers one.
   - (e) The CI mcgen gate now also runs `wire --check` and `buildgen --check` (`tool/ci/ci.sh` gate 6).
+- T-0079:
+  - `T-0079-AC1 *` and `T-0079-AC2 *` in `tool/mcgen/test/route_spec_test.dart`;
+  - `T-0076-AC3 T-0079-AC2 …` in `dashboard_test.dart` and `T-0075-AC3 T-0079-AC2 …` in `form_wizard_test.dart`;
+  - [T-0079-AC1_graph_neutral.md](../evidence/T-0079/T-0079-AC1_graph_neutral.md), [T-0079-AC2_group_probe.md](../evidence/T-0079/T-0079-AC2_group_probe.md) and the `T-0079-AC3_*.log` files.

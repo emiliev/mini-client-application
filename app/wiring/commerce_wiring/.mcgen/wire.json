@@ -1,0 +1,18 @@
+{
+  "generator": "mcgen wire",
+  "group": "commerce",
+  "managed": [
+    ".mcgen/wire.json",
+    "BUILD.bazel",
+    "lib/commerce_wiring.dart",
+    "lib/src/di/commerce_wiring_di_initializer.dart",
+    "lib/src/di/di_initializer.dart",
+    "lib/src/routes/route_targets.dart",
+    "lib/src/routes/route_targets_impl.dart",
+    "lib/src/routes/store_routes.dart",
+    "pubspec.yaml"
+  ],
+  "modules": [],
+  "owned": {},
+  "spec": "routes.yaml"
+}

@@ -34,7 +34,12 @@ String appWirings(GroupPlan plan) {
     '/// Every wiring\'s routes, in group order. `buildAppRouter` nests them under',
     '/// home (`nestUnderHome`, T-0049).',
     'List<RouteBase> get wiringRoutes => [',
-    for (final g in plan.all) '  ...${g.routesGetter},',
+    for (final g in plan.all) ...[
+      '  ...${g.routesGetter},',
+      // A spec-driven group's generated flows (T-0079).
+      if (g.spec != null && g.flows.isNotEmpty)
+        '  ...${camel(g.name)}GeneratedRoutes,',
+    ],
     '];',
     '',
     '/// Every flow `mcgen wire` generated, for the `/catalogue` debug screen',
@@ -113,10 +118,36 @@ String workspaceMembers(String pubspec, List<String> dirs) {
 
 /// [pubspec] (the app's) with its `*_wiring` dependencies replaced by the
 /// groups', each `any`, in the block's sorted order.
-String appWiringDeps(String pubspec, GroupPlan plan) {
+String appWiringDeps(String pubspec, GroupPlan plan) => _withDeps(
+  pubspec,
+  appPubspecPath,
+  drop: (name) => name.endsWith('_wiring'),
+  add: [for (final g in plan.all) g.package],
+);
+
+/// A spec-driven group's pubspec with its generated flows' packages: the
+/// ones in [add] are dependencies (`any`), the ones in [remove] (what wire
+/// added before) are not, unless [add] names them again (T-0079).
+String groupDeps(
+  String pubspec, {
+  required List<String> add,
+  required List<String> remove,
+}) => _withDeps(
+  pubspec,
+  'pubspec.yaml',
+  drop: (name) => remove.contains(name) || add.contains(name),
+  add: add,
+);
+
+String _withDeps(
+  String pubspec,
+  String file, {
+  required bool Function(String name) drop,
+  required List<String> add,
+}) {
   final lines = pubspec.split('\n');
   final start = lines.indexOf('dependencies:');
-  if (start < 0) throw StateError('$appPubspecPath has no "dependencies:"');
+  if (start < 0) throw StateError('$file has no "dependencies:"');
   var end = start + 1;
   final entries = <(String, List<String>)>[];
   while (end < lines.length &&
@@ -124,7 +155,7 @@ String appWiringDeps(String pubspec, GroupPlan plan) {
     if (lines[end].trim().isEmpty) break;
     if (lines[end].trim().startsWith('#')) {
       throw StateError(
-        '$appPubspecPath: a comment inside "dependencies:" (line ${end + 1}); '
+        '$file: a comment inside "dependencies:" (line ${end + 1}); '
         'wire sorts the entries, so put comments above the block',
       );
     }
@@ -138,8 +169,8 @@ String appWiringDeps(String pubspec, GroupPlan plan) {
   }
   final out = [
     for (final e in entries)
-      if (!e.$1.endsWith('_wiring')) e,
-    for (final g in plan.all) (g.package, ['  ${g.package}: any']),
+      if (!drop(e.$1)) e,
+    for (final a in add) (a, ['  $a: any']),
   ]..sort((a, b) => a.$1.compareTo(b.$1));
   return [
     ...lines.sublist(0, start + 1),

@@ -4,8 +4,9 @@
 import 'package:commerce_wiring/src/routes/store_routes.dart';
 import 'package:go_router/go_router.dart';
 
+export 'package:commerce_wiring/src/di/commerce_clock.dart' show commerceClock;
 export 'package:commerce_wiring/src/di/commerce_wiring_di_initializer.dart'
-    show CommerceWiringDIInitializer, commerceClock;
+    show CommerceWiringDIInitializer;
 export 'package:commerce_wiring/src/di/di_initializer.dart'
     show CommerceNavigatorsDIInitializer;
 export 'package:commerce_wiring/src/flows/cart_placeholder_flow.dart'

@@ -1,0 +1,511 @@
+ci.sh: repo /Users/emililiev/projects/flutter/mini-client/.claude/worktrees/agent-a3c9c981faf666af8, logs /var/folders/fj/1dh73k217x5gx70k2qwdlzr80000gn/T/tmp.LGEPyRZRgT
+::group::[6/11] mcgen analyze, test, wire and buildgen --check
+===== [6/11] mcgen analyze, test, wire and buildgen --check =====
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 91.0.0 (111.0.0 available)
+  analyzer 8.4.1 (14.7.0 available)
+  coverage 1.16.1 (1.16.2 available)
+  package_config 2.2.0 (3.0.0 available)
+  test 1.31.1 (1.33.0 available)
+  test_api 0.7.12 (0.7.15 available)
+  test_core 0.6.18 (0.6.21 available)
+Got dependencies!
+7 packages have newer versions incompatible with dependency constraints.
+Try `dart pub outdated` for more information.
+Resolving dependencies...
+Downloading packages...
+Got dependencies!
+Analyzing mcgen...
+No issues found!
+00:00 +0: loading test/imports_test.dart
+00:00 +0: test/imports_test.dart: T-0065-AC5 the import resolver T-0065-AC5 imports exactly the libraries referenced, sorted, without itself
+00:00 +1: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:00 +2: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:00 +3: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:00 +4: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:00 +5: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:00 +6: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:00 +7: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:00 +8: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:00 +9: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:00 +10: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:01 +11: test/dashboard_test.dart: T-0076-AC1 the exemplar round-trips T-0076-AC1 mcgen gen store_home --check exits 0 against the exemplar
+00:01 +12: test/dashboard_test.dart: T-0076-AC1 the exemplar round-trips T-0076-AC1 mcgen gen store_home --check exits 0 against the exemplar
+00:01 +13: test/dashboard_test.dart: T-0076-AC1 the exemplar round-trips T-0076-AC1 mcgen gen store_home --check exits 0 against the exemplar
+00:01 +14: test/dashboard_test.dart: T-0076-AC1 the exemplar round-trips T-0076-AC1 mcgen gen store_home --check exits 0 against the exemplar
+00:01 +15: test/imports_test.dart: T-0065-AC5 generated Dart under mc_analysis and the format gate T-0065-AC5 control: the analysis really runs mc_analysis (an unused import is caught)
+00:01 +16: test/imports_test.dart: T-0065-AC5 generated Dart under mc_analysis and the format gate T-0065-AC5 control: the analysis really runs mc_analysis (an unused import is caught)
+00:01 +17: test/imports_test.dart: T-0065-AC5 generated Dart under mc_analysis and the format gate T-0065-AC5 control: the analysis really runs mc_analysis (an unused import is caught)
+00:01 +18: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:01 +19: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:01 +20: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:01 +21: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:01 +22: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:01 +23: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:01 +24: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:01 +25: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:01 +26: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:01 +27: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:01 +28: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:02 +29: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:02 +30: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:02 +31: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:02 +32: test/imports_test.dart: T-0065-AC5 generated Dart under mc_analysis and the format gate T-0065-AC5 removing the reference in the spec removes the import, and stays clean
+00:02 +33: test/imports_test.dart: T-0065-AC5 generated Dart under mc_analysis and the format gate T-0065-AC5 removing the reference in the spec removes the import, and stays clean
+00:02 +34: test/settings_test.dart: T-0077-AC1 settings_home round-trips T-0077-AC1 mcgen gen settings_home --check exits 0 against the merged exemplar
+00:02 +35: test/settings_test.dart: T-0077-AC1 settings_home round-trips T-0077-AC1 mcgen gen settings_home --check exits 0 against the merged exemplar
+00:02 +36: test/dashboard_test.dart: T-0076-AC1 the exemplar round-trips T-0076-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:02 +37: test/dashboard_test.dart: T-0076-AC1 the exemplar round-trips T-0076-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:02 +38: test/dashboard_test.dart: T-0076-AC1 the exemplar round-trips T-0076-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:02 +39: test/dashboard_test.dart: T-0076-AC1 the exemplar round-trips T-0076-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:02 +40: test/dashboard_test.dart: T-0076-AC1 the exemplar round-trips T-0076-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:02 +41: test/dashboard_test.dart: T-0076-AC1 the exemplar round-trips T-0076-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:02 +42: test/dashboard_test.dart: T-0076-AC1 the exemplar round-trips T-0076-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:02 +43: test/dashboard_test.dart: T-0076-AC1 the exemplar round-trips T-0076-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:02 +44: test/dashboard_test.dart: T-0076-AC1 the exemplar round-trips T-0076-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:02 +45: test/dashboard_test.dart: T-0076-AC1 the exemplar round-trips T-0076-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:02 +46: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 a changed spec field makes --check exit 1 and name the file
+00:02 +47: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 a changed spec field makes --check exit 1 and name the file
+00:03 +48: test/buildgen_test.dart: T-0074-AC1 buildgen agrees with every feature BUILD file T-0074-AC1 buildgen --check exits 0 on the repo: every feature BUILD file is up to date
+00:03 +49: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 a changed spec field makes --check exit 1 and name the file
+00:03 +50: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 a changed spec field makes --check exit 1 and name the file
+00:03 +51: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 a changed spec field makes --check exit 1 and name the file
+00:03 +52: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 a changed spec field makes --check exit 1 and name the file
+00:03 +53: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 a changed spec field makes --check exit 1 and name the file
+00:03 +54: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 a changed spec field makes --check exit 1 and name the file
+00:03 +55: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 a changed spec field makes --check exit 1 and name the file
+00:03 +56: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 a changed spec field makes --check exit 1 and name the file
+00:03 +57: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 a changed spec field makes --check exit 1 and name the file
+00:03 +58: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:03 +59: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:03 +60: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:03 +61: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:03 +62: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:04 +63: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:04 +64: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:04 +65: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:04 +66: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:04 +67: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:04 +68: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:04 +69: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:04 +70: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:04 +71: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:04 +72: test/review_round_test.dart: T-0065-AC2 a file that is no longer generated T-0065-AC2 with a filled keep region, gen refuses and names it; --force deletes and logs it
+00:04 +73: test/review_round_test.dart: T-0065-AC2 a file that is no longer generated T-0065-AC2 with a filled keep region, gen refuses and names it; --force deletes and logs it
+00:04 +74: test/review_round_test.dart: T-0065-AC2 a file that is no longer generated T-0065-AC2 with a filled keep region, gen refuses and names it; --force deletes and logs it
+00:04 +75: test/review_round_test.dart: T-0065-AC2 a file that is no longer generated T-0065-AC2 with a filled keep region, gen refuses and names it; --force deletes and logs it
+00:04 +76: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:04 +77: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:04 +78: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:05 +79: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:05 +80: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:05 +81: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:05 +82: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:05 +83: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:05 +84: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:05 +85: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:05 +86: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:05 +87: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:05 +88: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:05 +89: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:05 +90: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:05 +91: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:05 +92: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:05 +93: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:05 +94: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:05 +95: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:05 +96: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:05 +97: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:06 +98: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:06 +99: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:06 +100: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:06 +101: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:06 +102: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:06 +103: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:06 +104: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:06 +105: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:06 +106: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:06 +107: test/form_wizard_test.dart: T-0075-AC3 throwaway probes T-0075-AC3 both probe specs lint clean and render the same bytes in two roots
+00:06 +108: test/form_wizard_test.dart: T-0075-AC3 throwaway probes T-0075-AC3 both probe specs lint clean and render the same bytes in two roots
+00:06 +109: test/form_wizard_test.dart: T-0075-AC3 throwaway probes T-0075-AC3 both probe specs lint clean and render the same bytes in two roots
+00:06 +110: test/form_wizard_test.dart: T-0075-AC3 throwaway probes T-0075-AC3 both probe specs lint clean and render the same bytes in two roots
+00:06 +111: test/form_wizard_test.dart: T-0075-AC3 throwaway probes T-0075-AC3 both probe specs lint clean and render the same bytes in two roots
+00:06 +112: test/form_wizard_test.dart: T-0075-AC3 throwaway probes T-0075-AC3 both probe specs lint clean and render the same bytes in two roots
+00:06 +113: test/form_wizard_test.dart: T-0075-AC3 throwaway probes T-0075-AC3 both probe specs lint clean and render the same bytes in two roots
+00:06 +114: test/form_wizard_test.dart: T-0075-AC3 throwaway probes T-0075-AC3 both probe specs lint clean and render the same bytes in two roots
+00:07 +115: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 gen writes only the manifest into an exemplar, and the committed manifest is the one it writes
+00:07 +116: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 gen writes only the manifest into an exemplar, and the committed manifest is the one it writes
+00:07 +117: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 gen writes only the manifest into an exemplar, and the committed manifest is the one it writes
+00:07 +118: test/review_round_test.dart: T-0065-AC4 results do not depend on which modules are named T-0065-AC4 gen of one module sees a dependency that exists only as a spec
+00:07 +119: test/review_round_test.dart: T-0065-AC4 results do not depend on which modules are named T-0065-AC4 gen of one module sees a dependency that exists only as a spec
+00:07 +120: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +121: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +122: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +123: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +124: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +125: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +126: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +127: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +128: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +129: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +130: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +131: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +132: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +133: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +134: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +135: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +136: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +137: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +138: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +139: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +140: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:07 +141: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:08 +142: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:08 +143: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:08 +144: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:08 +145: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:08 +146: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:08 +147: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:08 +148: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:08 +149: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:08 +150: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +151: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +152: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +153: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +154: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +155: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +156: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +157: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +158: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +159: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +160: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +161: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +162: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +163: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +164: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +165: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +166: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +167: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +168: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +169: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +170: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:09 +171: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:10 +172: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:10 +173: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:10 +174: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:10 +175: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:10 +176: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:10 +177: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:10 +178: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:10 +179: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:10 +180: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:10 +181: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:10 +182: test/settings_test.dart: T-0077-AC3 review round: specs that lint clean and then break T-0077-AC3 zz_st_choices: the pubspec lists what the skeleton imports, and a hand edit of an owned file does not change it
+00:10 +183: test/settings_test.dart: T-0077-AC3 review round: specs that lint clean and then break T-0077-AC3 zz_st_choices: the pubspec lists what the skeleton imports, and a hand edit of an owned file does not change it
+00:10 +184: test/settings_test.dart: T-0077-AC3 review round: specs that lint clean and then break T-0077-AC3 zz_st_choices: the pubspec lists what the skeleton imports, and a hand edit of an owned file does not change it
+00:10 +185: test/dashboard_test.dart: T-0076-AC3 the probes are not the exemplar with names swapped T-0076-AC3 probe A has three sections and no detail page, flag or flags file; probe B has five, a flag and a paged detail page
+00:10 +186: test/dashboard_test.dart: T-0076-AC3 the probes are not the exemplar with names swapped T-0076-AC3 probe A has three sections and no detail page, flag or flags file; probe B has five, a flag and a paged detail page
+00:10 +187: test/gen_test.dart: T-0065-AC1 gen is byte-stable and idempotent T-0065-AC1 after a spec change, --check lists exactly the files that change
+00:10 +188: test/gen_test.dart: T-0065-AC1 gen is byte-stable and idempotent T-0065-AC1 after a spec change, --check lists exactly the files that change
+00:10 +189: test/determinism_test.dart: T-0065-AC3 a different seed salt re-rolls the seeded choice, and only that
+00:10 +190: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 mcgen gen trivia_quiz --check exits 0 against the exemplar
+00:10 +191: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 mcgen gen trivia_quiz --check exits 0 against the exemplar
+00:10 +192: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 mcgen gen trivia_quiz --check exits 0 against the exemplar
+00:10 +193: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 mcgen gen trivia_quiz --check exits 0 against the exemplar
+00:11 +194: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 mcgen gen trivia_quiz --check exits 0 against the exemplar
+00:11 +195: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 mcgen gen trivia_quiz --check exits 0 against the exemplar
+00:11 +196: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 mcgen gen trivia_quiz --check exits 0 against the exemplar
+00:11 +197: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 mcgen gen trivia_quiz --check exits 0 against the exemplar
+00:11 +198: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 mcgen gen trivia_quiz --check exits 0 against the exemplar
+00:11 +199: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 mcgen gen trivia_quiz --check exits 0 against the exemplar
+00:11 +200: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 mcgen gen trivia_quiz --check exits 0 against the exemplar
+00:11 +201: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 mcgen gen trivia_quiz --check exits 0 against the exemplar
+00:11 +202: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 mcgen gen trivia_quiz --check exits 0 against the exemplar
+00:11 +203: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 mcgen gen trivia_quiz --check exits 0 against the exemplar
+00:11 +204: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 mcgen gen trivia_quiz --check exits 0 against the exemplar
+00:11 +205: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 mcgen gen trivia_quiz --check exits 0 against the exemplar
+00:11 +206: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 mcgen gen trivia_quiz --check exits 0 against the exemplar
+00:11 +207: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 mcgen gen trivia_quiz --check exits 0 against the exemplar
+00:11 +208: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 mcgen gen characters_list --check exits 0 against the merged exemplar
+00:11 +209: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 mcgen gen characters_list --check exits 0 against the merged exemplar
+00:11 +210: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 mcgen gen characters_list --check exits 0 against the merged exemplar
+00:11 +211: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 mcgen gen characters_list --check exits 0 against the merged exemplar
+00:11 +212: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 mcgen gen characters_list --check exits 0 against the merged exemplar
+00:12 +213: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 mcgen gen characters_list --check exits 0 against the merged exemplar
+00:12 +214: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 mcgen gen characters_list --check exits 0 against the merged exemplar
+00:12 +215: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 mcgen gen characters_list --check exits 0 against the merged exemplar
+00:12 +216: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 mcgen gen characters_list --check exits 0 against the merged exemplar
+00:12 +217: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 mcgen gen characters_list --check exits 0 against the merged exemplar
+00:12 +218: test/settings_test.dart: T-0077-AC3 lint rejects what each role reads T-0077-AC3 pages: at least one, a name, a class, a file, no twins, a condition that is a bool field of the state
+00:12 +219: test/dashboard_test.dart: T-0076-AC3 wire and the dashboard (the T-0074 contract) T-0076-AC3 T-0079-AC2 wire routes a dashboard repo-wide: a plain route with the group's clock, a catalogue entry that opens it, and no warning
+00:12 +220: test/dashboard_test.dart: T-0076-AC3 wire and the dashboard (the T-0074 contract) T-0076-AC3 T-0079-AC2 wire routes a dashboard repo-wide: a plain route with the group's clock, a catalogue entry that opens it, and no warning
+00:12 +221: test/dashboard_test.dart: T-0076-AC3 wire and the dashboard (the T-0074 contract) T-0076-AC3 T-0079-AC2 wire routes a dashboard repo-wide: a plain route with the group's clock, a catalogue entry that opens it, and no warning
+00:12 +222: test/dashboard_test.dart: T-0076-AC3 wire and the dashboard (the T-0074 contract) T-0076-AC3 T-0079-AC2 wire routes a dashboard repo-wide: a plain route with the group's clock, a catalogue entry that opens it, and no warning
+00:12 +223: test/dashboard_test.dart: T-0076-AC3 wire and the dashboard (the T-0074 contract) T-0076-AC3 T-0079-AC2 wire routes a dashboard repo-wide: a plain route with the group's clock, a catalogue entry that opens it, and no warning
+00:12 +224: test/dashboard_test.dart: T-0076-AC3 wire and the dashboard (the T-0074 contract) T-0076-AC3 T-0079-AC2 wire routes a dashboard repo-wide: a plain route with the group's clock, a catalogue entry that opens it, and no warning
+00:12 +225: test/dashboard_test.dart: T-0076-AC3 wire and the dashboard (the T-0074 contract) T-0076-AC3 T-0079-AC2 wire routes a dashboard repo-wide: a plain route with the group's clock, a catalogue entry that opens it, and no warning
+00:12 +226: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 a changed spec field makes --check exit 1 and name the file
+00:12 +227: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 a changed spec field makes --check exit 1 and name the file
+00:12 +228: test/interactive_test.dart: T-0078-AC1 trivia_quiz round-trips T-0078-AC1 a changed spec field makes --check exit 1 and name the file
+00:12 +229: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +230: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:13 +231: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:13 +232: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:13 +233: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:13 +234: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:13 +235: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:13 +236: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:13 +237: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:13 +238: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:13 +239: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +240: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +241: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +242: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +243: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +244: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +245: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:14 +246: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:14 +247: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:14 +248: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:14 +249: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:14 +250: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:14 +251: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:14 +252: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:14 +253: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:14 +254: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:14 +255: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:14 +256: test/dashboard_test.dart: T-0076-AC3 wire and the dashboard (the T-0074 contract) T-0076-AC3 the dashboard pubspec has the packages wire's flow scope imports
+00:14 +257: test/dashboard_test.dart: T-0076-AC3 wire and the dashboard (the T-0074 contract) T-0076-AC3 the dashboard pubspec has the packages wire's flow scope imports
+00:14 +258: test/gen_test.dart: T-0065-AC2 ownership modes T-0065-AC2 ejected: nothing is written
+00:14 +259: test/gen_test.dart: T-0065-AC2 ownership modes T-0065-AC2 ejected: nothing is written
+00:14 +260: test/gen_test.dart: T-0065-AC2 ownership modes T-0065-AC2 ejected: nothing is written
+00:14 +261: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +262: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +263: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +264: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +265: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +266: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +267: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +268: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +269: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +270: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +271: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +272: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +273: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +274: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +275: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +276: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +277: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +278: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +279: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +280: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +281: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +282: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +283: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +284: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +285: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 a generated flow in a hand-written group is left unwired: a warning naming the group and F-0074, and a catalogue note, with no generated group and wire exiting 0
+00:15 +286: test/review_round_t0069_test.dart: T-0069-AC1 review round 4: ignored local files T-0069-AC1 a .DS_Store, an IDE folder and coverage output do not fail --check
+00:15 +287: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +288: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +289: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +290: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +291: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +292: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +293: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +294: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +295: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +296: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +297: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +298: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +299: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +300: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +301: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +302: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +303: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +304: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +305: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +306: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +307: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +308: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +309: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +310: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +311: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +312: test/form_wizard_test.dart: T-0075-AC3 wire and buildgen with a managed form/wizard module T-0075-AC3 T-0079-AC2 wire routes a form_wizard skeleton as a result route under /me (no warning); wire --check and buildgen --check stay clean, and the flow scope and BUILD come from wire and buildgen
+00:15 +313: test/wire_test.dart: T-0074-AC3 a new list-detail spec reaches the app through wire T-0074-AC3 gen, wire and buildgen: the flow scope, a generated group, the app lists and the catalogue entry, then all up to date
+00:15 +314: test/wire_test.dart: T-0074-AC3 a new list-detail spec reaches the app through wire T-0074-AC3 gen, wire and buildgen: the flow scope, a generated group, the app lists and the catalogue entry, then all up to date
+00:15 +315: test/wire_test.dart: T-0074-AC3 a new list-detail spec reaches the app through wire T-0074-AC3 gen, wire and buildgen: the flow scope, a generated group, the app lists and the catalogue entry, then all up to date
+00:16 +316: test/wire_test.dart: T-0074-AC3 a new list-detail spec reaches the app through wire T-0074-AC3 gen, wire and buildgen: the flow scope, a generated group, the app lists and the catalogue entry, then all up to date
+00:16 +317: test/wire_test.dart: T-0074-AC3 a new list-detail spec reaches the app through wire T-0074-AC3 gen, wire and buildgen: the flow scope, a generated group, the app lists and the catalogue entry, then all up to date
+00:16 +318: test/wire_test.dart: T-0074-AC3 a new list-detail spec reaches the app through wire T-0074-AC3 gen, wire and buildgen: the flow scope, a generated group, the app lists and the catalogue entry, then all up to date
+00:16 +319: test/wire_test.dart: T-0074-AC3 a new list-detail spec reaches the app through wire T-0074-AC3 gen, wire and buildgen: the flow scope, a generated group, the app lists and the catalogue entry, then all up to date
+00:16 +320: test/wire_test.dart: T-0074-AC3 a new list-detail spec reaches the app through wire T-0074-AC3 gen, wire and buildgen: the flow scope, a generated group, the app lists and the catalogue entry, then all up to date
+00:16 +321: test/wire_test.dart: T-0074-AC3 a new list-detail spec reaches the app through wire T-0074-AC3 gen, wire and buildgen: the flow scope, a generated group, the app lists and the catalogue entry, then all up to date
+00:16 +322: test/wire_test.dart: T-0074-AC3 a new list-detail spec reaches the app through wire T-0074-AC3 gen, wire and buildgen: the flow scope, a generated group, the app lists and the catalogue entry, then all up to date
+00:16 +323: test/interactive_test.dart: T-0078-AC3 two probes with other engines T-0078-AC3 each probe has a Scenario Outline driven by its rule's examples, with rows that differ between the engines
+00:16 +324: test/route_spec_test.dart: T-0079-AC1 wire owns the 7 groups the app had by hand T-0079-AC1 a spec change reaches the route library, the targets and AppLocations; the prose stays
+00:17 +325: test/gen_test.dart: T-0065-AC2 mcgen check reports each drift kind T-0065-AC2 keep-damage: an end marker removed, a region removed
+00:17 +326: test/wire_test.dart: T-0074-AC3 a new list-detail spec reaches the app through wire T-0074-AC3 the navigator skeleton is written once: an engineer's edit survives wire, and wire --check does not flag it
+00:17 +327: test/wire_test.dart: T-0074-AC3 a new list-detail spec reaches the app through wire T-0074-AC3 the navigator skeleton is written once: an engineer's edit survives wire, and wire --check does not flag it
+00:17 +328: test/wire_test.dart: T-0074-AC3 a new list-detail spec reaches the app through wire T-0074-AC3 the navigator skeleton is written once: an engineer's edit survives wire, and wire --check does not flag it
+00:17 +329: test/wire_test.dart: T-0074-AC3 a new list-detail spec reaches the app through wire T-0074-AC3 the navigator skeleton is written once: an engineer's edit survives wire, and wire --check does not flag it
+00:18 +330: test/route_spec_test.dart: T-0079-AC1 wire owns the 7 groups the app had by hand T-0079-AC1 a hand edit to a route library is drift: --check names the file, wire restores the code and keeps an edited doc
+00:18 +331: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +332: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +333: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +334: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +335: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +336: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +337: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +338: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +339: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +340: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +341: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +342: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +343: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +344: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +345: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +346: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +347: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +348: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +349: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +350: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +351: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +352: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +353: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +354: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +355: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +356: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +357: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +358: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +359: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +360: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +361: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +362: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +363: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +364: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +365: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +366: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +367: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +368: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +369: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +370: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +371: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +372: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +373: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +374: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +375: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +376: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +377: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +378: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +379: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +380: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +381: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +382: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +383: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +384: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:23 +385: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:23 +386: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:23 +387: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:29 +388: All tests passed!
+app/mini_client/lib/src/wirings.dart: up to date
+app/mini_client/pubspec.yaml: up to date
+app/mini_client/wirings.bzl: up to date
+app/wiring/account_wiring/.mcgen/wire.json: up to date
+app/wiring/account_wiring/lib/account_wiring.dart: up to date
+app/wiring/account_wiring/lib/src/di/account_wiring_di_initializer.dart: up to date
+app/wiring/account_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/account_wiring/lib/src/routes/auth_routes.dart: up to date
+app/wiring/account_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/account_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/account_wiring/lib/src/routes/settings_routes.dart: up to date
+app/wiring/account_wiring/pubspec.yaml: up to date
+app/wiring/app_core/lib/src/locations/app_locations.dart: up to date
+app/wiring/app_core/lib/src/locations/generated_locations.dart: up to date
+app/wiring/chronicle_wiring/.mcgen/wire.json: up to date
+app/wiring/chronicle_wiring/lib/chronicle_wiring.dart: up to date
+app/wiring/chronicle_wiring/lib/src/di/chronicle_wiring_di_initializer.dart: up to date
+app/wiring/chronicle_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/chronicle_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/chronicle_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/chronicle_wiring/lib/src/routes/trivia_routes.dart: up to date
+app/wiring/chronicle_wiring/pubspec.yaml: up to date
+app/wiring/commerce_wiring/.mcgen/wire.json: up to date
+app/wiring/commerce_wiring/lib/commerce_wiring.dart: up to date
+app/wiring/commerce_wiring/lib/src/di/commerce_wiring_di_initializer.dart: up to date
+app/wiring/commerce_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/commerce_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/commerce_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/commerce_wiring/lib/src/routes/store_routes.dart: up to date
+app/wiring/commerce_wiring/pubspec.yaml: up to date
+app/wiring/discovery_wiring/.mcgen/wire.json: up to date
+app/wiring/discovery_wiring/lib/discovery_wiring.dart: up to date
+app/wiring/discovery_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/discovery_wiring/lib/src/di/discovery_wiring_di_initializer.dart: up to date
+app/wiring/discovery_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/discovery_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/discovery_wiring/lib/src/routes/search_routes.dart: up to date
+app/wiring/discovery_wiring/pubspec.yaml: up to date
+app/wiring/library_wiring/.mcgen/wire.json: up to date
+app/wiring/library_wiring/lib/library_wiring.dart: up to date
+app/wiring/library_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/library_wiring/lib/src/di/library_wiring_di_initializer.dart: up to date
+app/wiring/library_wiring/lib/src/routes/reading_lists_routes.dart: up to date
+app/wiring/library_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/library_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/library_wiring/pubspec.yaml: up to date
+app/wiring/publishing_wiring/.mcgen/wire.json: up to date
+app/wiring/publishing_wiring/lib/publishing_wiring.dart: up to date
+app/wiring/publishing_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/publishing_wiring/lib/src/di/publishing_wiring_di_initializer.dart: up to date
+app/wiring/publishing_wiring/lib/src/routes/comics_routes.dart: up to date
+app/wiring/publishing_wiring/lib/src/routes/creators_routes.dart: up to date
+app/wiring/publishing_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/publishing_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/publishing_wiring/pubspec.yaml: up to date
+app/wiring/universe_wiring/.mcgen/wire.json: up to date
+app/wiring/universe_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/universe_wiring/lib/src/di/universe_wiring_di_initializer.dart: up to date
+app/wiring/universe_wiring/lib/src/routes/characters_routes.dart: up to date
+app/wiring/universe_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/universe_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/universe_wiring/lib/universe_wiring.dart: up to date
+app/wiring/universe_wiring/pubspec.yaml: up to date
+feature/auth/auth_signin/lib/src/di/flow_scope.dart: up to date
+feature/characters/characters_details/lib/src/di/flow_scope.dart: up to date
+feature/characters/characters_list/lib/src/di/flow_scope.dart: up to date
+feature/characters/characters_search/lib/src/di/flow_scope.dart: up to date
+feature/comics/comics_details/lib/src/di/flow_scope.dart: up to date
+feature/discovery/discovery_search/lib/src/di/flow_scope.dart: up to date
+feature/library/library_reading_list_editor/lib/src/di/flow_scope.dart: up to date
+feature/settings/settings_appearance/lib/src/di/flow_scope.dart: up to date
+feature/settings/settings_home/lib/src/di/flow_scope.dart: up to date
+feature/store/store_home/lib/src/di/flow_scope.dart: up to date
+feature/trivia/trivia_quiz/lib/src/di/flow_scope.dart: up to date
+pubspec.yaml: up to date
+mcgen wire: 75 file(s), 0 out of date
+app/wiring/account_wiring/BUILD.bazel: up to date
+app/wiring/chronicle_wiring/BUILD.bazel: up to date
+app/wiring/commerce_wiring/BUILD.bazel: up to date
+app/wiring/discovery_wiring/BUILD.bazel: up to date
+app/wiring/library_wiring/BUILD.bazel: up to date
+app/wiring/publishing_wiring/BUILD.bazel: up to date
+app/wiring/universe_wiring/BUILD.bazel: up to date
+feature/auth/auth_signin/BUILD.bazel: up to date
+feature/characters/characters_details/BUILD.bazel: up to date
+feature/characters/characters_list/BUILD.bazel: up to date
+feature/characters/characters_search/BUILD.bazel: up to date
+feature/comics/comics_details/BUILD.bazel: up to date
+feature/discovery/discovery_search/BUILD.bazel: up to date
+feature/library/library_reading_list_editor/BUILD.bazel: up to date
+feature/settings/settings_appearance/BUILD.bazel: up to date
+feature/settings/settings_home/BUILD.bazel: up to date
+feature/store/store_home/BUILD.bazel: up to date
+feature/trivia/trivia_quiz/BUILD.bazel: up to date
+mcgen buildgen: 18 BUILD file(s), 0 out of date
+::endgroup::
+===== PASS [6] mcgen analyze, test, wire and buildgen --check (37s) =====
+| # | Gate | Result | Seconds |
+|---|---|---|---|
+| 6 | mcgen analyze, test, wire and buildgen --check | PASS | 37 |
+| | total | PASS | 37 |

@@ -1,0 +1,18 @@
+{
+  "generator": "mcgen wire",
+  "group": "library",
+  "managed": [
+    ".mcgen/wire.json",
+    "BUILD.bazel",
+    "lib/library_wiring.dart",
+    "lib/src/di/di_initializer.dart",
+    "lib/src/di/library_wiring_di_initializer.dart",
+    "lib/src/routes/reading_lists_routes.dart",
+    "lib/src/routes/route_targets.dart",
+    "lib/src/routes/route_targets_impl.dart",
+    "pubspec.yaml"
+  ],
+  "modules": [],
+  "owned": {},
+  "spec": "routes.yaml"
+}
