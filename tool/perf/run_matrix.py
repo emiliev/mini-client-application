@@ -72,12 +72,24 @@ class SeriesFailure(Exception):
     pass
 
 
+def rm_tree(path):
+    """Delete a Bazel output base or disk cache: they hold read-only directories, which
+    shutil.rmtree(ignore_errors=True) silently leaves behind."""
+    if not path or not os.path.lexists(path):
+        return
+    if not os.path.realpath(path).startswith(("/private/tmp/mc-perf-T-0082-", "/tmp/mc-perf-T-0082-")) \
+            and not path.startswith(OB_PREFIX):
+        raise ValueError("refusing to delete %s (not a T-0082 scratch path)" % path)
+    subprocess.run(["/bin/chmod", "-R", "u+w", path], capture_output=True)
+    subprocess.run(["/bin/rm", "-rf", path], capture_output=True)
+
+
 def check_null(stats, what="warm-up null build"):
     """KD-8: a null build must execute 0 actions, otherwise the series fails."""
     n = stats.get("executed_spawns", 0)
     if n:
         raise SeriesFailure("%s executed %d spawns (must be 0): %s" % (
-            what, n, ", ".join("%s %s" % p for p in stats.get("pairs_executed", [])[:8])))
+            what, n, ", ".join("%s %s" % tuple(p) for p in stats.get("pairs_executed", [])[:8])))
     return True
 
 
@@ -373,6 +385,7 @@ class Run:
             with open(p) as f:
                 self.expected = json.load(f)
         self.results_path = os.path.join(self.dir, "results.jsonl")
+        self.smoke = False
 
     def record(self, rec):
         rec = dict(rec)
@@ -398,7 +411,8 @@ class Run:
                 "phase_peak_footprint", "family_peak_footprint", "phases_ms", "critical_path",
                 "executed_spawns", "spawn_cache_hits", "spawns", "exec_by_mnemonic",
                 "actions_executed", "action_cache_hits", "inputs_total", "max_inputs",
-                "exec_wall_s_by_mnemonic", "spawn_runners", "top_processes", "helper_cpu_s")
+                "exec_wall_s_by_mnemonic", "spawn_runners", "top_processes", "helper_cpu_s",
+                "pairs_executed")
         out = {k: s.get(k) for k in keep}
         b = s.get("bep", {})
         out["bep"] = {k: b.get(k) for k in ("by_mnemonic", "runners", "action_cache", "timing_ms",
@@ -427,7 +441,7 @@ def measured_edit(run, bz, build, arm, eid, k, perf_lock, label, max_attempts=3)
         if s["exit"] != 0:
             raise SeriesFailure("%s %s variant %d failed (exit %s), see %s" % (
                 build, eid, k - 1, s["exit"], os.path.join(d, "bazel.log")))
-        if not s["contaminated"]:
+        if not s["contaminated"] or run.smoke:  # smoke numbers are never reported
             return s, k, d
         run.record({"cell": label, "variant": k - 1, "discarded": "contaminated",
                     "contamination": s["contamination"]})
@@ -438,7 +452,7 @@ def run_series(run, build, arm, perf_lock, edit_ids=None, repeats=None, n_null=N
                n_nr=NR_REPEATS):
     """Warm-server series (KD-8): clean (unmeasured), N, NR, then edits (warm-up + measured)."""
     ob = OB_PREFIX + "%s-%s-%s" % (run.id, build, arm)
-    shutil.rmtree(ob, ignore_errors=True)
+    rm_tree(ob)
     bz = Bazel(ob, run.repo, startup=ARMS[arm][0])
     edit_ids = SERIES_EDITS[build] if edit_ids is None else edit_ids
     try:
@@ -448,6 +462,7 @@ def run_series(run, build, arm, perf_lock, edit_ids=None, repeats=None, n_null=N
             raise SeriesFailure("warm clean build failed: see %s" % os.path.join(d, "bazel.log"))
         run.record({"cell": "%s-%s-warmclean" % (build, arm), "stats": run.lean(s),
                     "du_output_base_kb": du_kb(ob)})
+        buildstats.gzip_file(os.path.join(d, "exec.json"))
         for i in range(n_null):
             d = run.cell_dir(build + "-" + arm, "warm", "N", "r%d" % i)
             s = run_build(bz, build, arm, d, perf_lock, explain=True, classes=run.classes)
@@ -497,7 +512,7 @@ def run_series(run, build, arm, perf_lock, edit_ids=None, repeats=None, n_null=N
     finally:
         run.editor.revert_all()
         bz.shutdown()
-        shutil.rmtree(ob, ignore_errors=True)
+        rm_tree(ob)
 
 
 def run_e16(run, build, perf_lock, repeats=5, arm="D"):
@@ -506,7 +521,7 @@ def run_e16(run, build, perf_lock, repeats=5, arm="D"):
     ob = OB_PREFIX + "%s-%s-e16" % (run.id, build)
     dc = OB_PREFIX + "%s-%s-e16-disk" % (run.id, build)
     for p in (ob, dc):
-        shutil.rmtree(p, ignore_errors=True)
+        rm_tree(p)
     bz = Bazel(ob, run.repo, startup=ARMS[arm][0])
     try:
         d = run.cell_dir(build + "-E16", "clean")
@@ -527,8 +542,8 @@ def run_e16(run, build, perf_lock, repeats=5, arm="D"):
     finally:
         run.editor.revert_all()
         bz.shutdown()
-        shutil.rmtree(ob, ignore_errors=True)
-        shutil.rmtree(dc, ignore_errors=True)
+        rm_tree(ob)
+        rm_tree(dc)
 
 
 def du_kb(path):
@@ -594,7 +609,7 @@ def run_clean(run, build, arm, perf_lock, repeats=CLEAN_REPEATS, keep_manifest=F
     for i in range(repeats):
         load = cooldown()
         ob = OB_PREFIX + "%s-%s-%s-%s-r%d" % (run.id, build, arm, tag, i)
-        shutil.rmtree(ob, ignore_errors=True)
+        rm_tree(ob)
         bz = Bazel(ob, repo, batch=True, startup=ARMS[arm][0], env=env)
         d = run.cell_dir(build + "-" + arm, tag, "r%d" % i)
         try:
@@ -609,7 +624,7 @@ def run_clean(run, build, arm, perf_lock, repeats=CLEAN_REPEATS, keep_manifest=F
                                                                "bundles"))
             run.record(rec)
         finally:
-            shutil.rmtree(ob, ignore_errors=True)
+            rm_tree(ob)
         buildstats.gzip_file(os.path.join(d, "exec.json"))
 
 
@@ -623,7 +638,7 @@ def run_o1(run, perf_lock):
     b = "/private" + root + "/b/with/a/much/longer/path/than/clone/a"  # other path, other length
     dc = OB_PREFIX + "%s-o1-disk" % run.id
     for p in (root, dc):
-        shutil.rmtree(p, ignore_errors=True)
+        rm_tree(p)
     for p in (a, b):
         os.makedirs(os.path.dirname(p), exist_ok=True)
         subprocess.run(["git", "clone", "-q", "--no-hardlinks", run.repo, p], check=True)
@@ -640,9 +655,9 @@ def run_o1(run, perf_lock):
                           tag=tag)
         run.record({"cell": "O1-disk-cache", "du_kb": du_kb(dc), "commit": sha})
     finally:
-        shutil.rmtree(root, ignore_errors=True)
-        shutil.rmtree(dc, ignore_errors=True)
-        shutil.rmtree(tmp_b, ignore_errors=True)
+        rm_tree(root)
+        rm_tree(dc)
+        rm_tree(tmp_b)
 
 
 def calibrate():
@@ -708,21 +723,48 @@ def resolve(run_id, repo=REPO):
         return out
     finally:
         bz.shutdown()
-        shutil.rmtree(bz.output_base, ignore_errors=True)
+        rm_tree(bz.output_base)
 
 
 # --- CLI -----------------------------------------------------------------------------------------
+class SmokeLock:
+    """Smoke runs (untimed, never reported): no exclusive lock and no refusal, but intruders are
+    still recorded so the contamination path is exercised."""
+
+    def __init__(self, own_output_bases=()):
+        self.own_output_bases = list(own_output_bases)
+        self.own_server_pids = ()
+        self.events = []
+        self.contaminated = False
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def check(self):
+        own = self.own_server_pids() if callable(self.own_server_pids) else self.own_server_pids
+        found = lockmod.find_intruders(lockmod.list_processes(), own, (), self.own_output_bases)
+        if found:
+            self.contaminated = True
+            self.events.append({"t": time.time(), "intruders": found})
+        return found
+
+
 def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, n_nr=NR_REPEATS,
-              clean_repeats=CLEAN_REPEATS):
+              clean_repeats=CLEAN_REPEATS, smoke=False):
     run = Run(run_id)
+    run.smoke = smoke
     if not os.path.exists(os.path.join(run.dir, "env.json")):
         env = envmod.capture(REPO, profile="U", bazel=os.path.join(REPO, "tool", "bazelw"))
         env["bench_version"] = BENCH_VERSION
         env["calibration"] = calibrate()
+        env["smoke"] = smoke
         with open(os.path.join(run.dir, "env.json"), "w") as f:
             json.dump(env, f, indent=2)
     own = []
-    with lockmod.PerfLock(own_output_bases=own) as lk:
+    with (SmokeLock(own) if smoke else lockmod.PerfLock(own_output_bases=own)) as lk:
         lk.own_output_bases = own  # series add their output bases as they start
         own_bases = own
 
@@ -783,6 +825,8 @@ def main(argv=None):
     r.add_argument("--n-null", type=int, default=N_REPEATS)
     r.add_argument("--n-nr", type=int, default=NR_REPEATS)
     r.add_argument("--clean-repeats", type=int, default=CLEAN_REPEATS)
+    r.add_argument("--smoke", action="store_true",
+                   help="untimed smoke: no exclusive lock; numbers are never reported")
     sub.add_parser("revert-all")
     a = ap.parse_args(argv)
     if a.cmd == "resolve":
@@ -792,7 +836,8 @@ def main(argv=None):
         return 0
     if a.cmd == "run":
         try:
-            return run_cells(a.run_id, a.cells, a.repeats, a.edits, a.n_null, a.n_nr, a.clean_repeats)
+            return run_cells(a.run_id, a.cells, a.repeats, a.edits, a.n_null, a.n_nr, a.clean_repeats,
+                             a.smoke)
         except lockmod.LockBusy as e:
             print("REFUSED: %s" % e, file=sys.stderr)
             return 2

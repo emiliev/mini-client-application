@@ -1,0 +1,443 @@
+"""Run summary (T-0082; plan 04 §11.1-11.2): results.jsonl -> documents/perf/runs/<id>.{md,json}.
+
+  python3 -I tool/perf/report.py RUN_DIR --out documents/perf/runs [--o1] [--o4] [--classify]
+
+Only uncontaminated, non-smoke repeats are aggregated (discarded repeats are counted, never averaged).
+Minimality (K4) intersects the resolved bounds with the actions the build kind demanded in the series'
+own clean build, so an action the build never requests (e.g. analyzer summaries under B1) is not
+counted as missing.
+"""
+import argparse
+import collections
+import hashlib
+import json
+import os
+import statistics
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import buildstats  # noqa: E402
+import oracles  # noqa: E402
+import run_matrix as rm  # noqa: E402
+
+GiB = float(1 << 30)
+MiB = float(1 << 20)
+
+# Plan 04 §4 / §5.1 provisional S2 targets (seconds unless noted).
+TARGETS = {
+    ("B1", "C"): 480, ("B2", "C"): 600, ("B3", "C"): 720, ("B4", "C"): 480,
+    ("B1", "N"): 1.0, ("B1", "NR"): 30, ("B2", "E01"): 180, ("B3", "E01"): 15, ("B4", "E01"): 5,
+    ("B1", "E01"): 4, ("B1", "E02"): 6, ("B1", "E03"): 6, ("B1", "E04"): 60, ("B1", "E07"): 12,
+    ("B1", "E09"): 5, ("B1", "E11"): 4, ("B3", "E13"): 15,
+}
+for b in ("B2", "B3", "B4"):
+    TARGETS[(b, "N")] = 1.0
+    TARGETS[(b, "NR")] = 30
+
+
+def load(run_dir):
+    recs = []
+    with open(os.path.join(run_dir, "results.jsonl")) as f:
+        for ln in f:
+            ln = ln.strip()
+            if ln:
+                recs.append(json.loads(ln))
+    with open(os.path.join(run_dir, "env.json")) as f:
+        env = json.load(f)
+    exp = None
+    p = os.path.join(run_dir, "expected.json")
+    if os.path.exists(p):
+        with open(p) as f:
+            exp = json.load(f)
+    return recs, env, exp
+
+
+def split_cell(cell):
+    """'B1-D-E01' -> ('B1', 'D', 'E01')."""
+    parts = cell.split("-")
+    if len(parts) >= 3 and parts[0] in rm.BUILDS:
+        return parts[0], parts[1], "-".join(parts[2:])
+    return None, None, cell
+
+
+def med(vals):
+    v = [x for x in vals if x is not None]
+    return statistics.median(v) if v else None
+
+
+def fmt_s(v):
+    if v is None:
+        return "n/a"
+    return "%.1f" % v if v >= 10 else "%.2f" % v
+
+
+def fmt_gib(v):
+    return "n/a" if v is None else "%.2f" % (v / GiB)
+
+
+def cells_of(recs):
+    """(build, arm, state) -> list of stats of kept repeats; plus discarded counts."""
+    cells = collections.OrderedDict()
+    discarded = collections.Counter()
+    extra = collections.defaultdict(list)
+    for r in recs:
+        b, arm, state = split_cell(r.get("cell", ""))
+        if not b:
+            continue
+        if r.get("discarded"):
+            discarded[(b, arm, state)] += 1
+            continue
+        if "stats" not in r:
+            extra[(b, arm, state)].append(r)
+            continue
+        st = r["stats"]
+        if st.get("contaminated"):
+            discarded[(b, arm, state)] += 1
+            continue
+        cells.setdefault((b, arm, state), []).append(r)
+    return cells, discarded, extra
+
+
+def agg(rs, key):
+    return rm.summarize_repeats([r["stats"].get(key) for r in rs])
+
+
+def cache_hits(st):
+    return (st.get("action_cache_hits") or 0) + (st.get("spawn_cache_hits") or 0)
+
+
+def demanded(run_dir, build):
+    p = os.path.join(run_dir, build + "-D", "warm", "clean", "stats.json")
+    if not os.path.exists(p):
+        return None
+    with open(p) as f:
+        return {tuple(x) for x in json.load(f).get("pairs_executed", [])}
+
+
+def minimality_demanded(pairs_executed, exp, dem):
+    lo = [p for p in exp["lo"] if dem is None or tuple(p) in dem]
+    hi = [p for p in exp["hi"] if dem is None or tuple(p) in dem]
+    return rm.minimality(pairs_executed, {"lo": lo, "hi": hi})
+
+
+def classify_over(run_dir, build, eid, over, edited_path):
+    """For each over-rebuilt (mnemonic, label): which inputs changed against the series' clean build."""
+    cell = os.path.join(run_dir, build + "-D", "warm", eid)
+    vs = sorted(d for d in os.listdir(cell) if d.startswith("v")) if os.path.isdir(cell) else []
+    if not vs or not over:
+        return {}
+    want = {tuple(p) for p in over}
+    cur = {}
+    log = os.path.join(cell, vs[0], "exec.json")
+    for sp in buildstats.iter_spawns(log):
+        k = (sp.get("mnemonic"), sp.get("targetLabel"))
+        if k in want and not sp.get("cacheHit"):
+            cur[k] = oracles._detail(sp)["inputs"]
+    clean = os.path.join(run_dir, build + "-D", "warm", "clean", "exec.json.gz")
+    if not os.path.exists(clean):
+        clean = clean[:-3]
+    base = {}
+    for sp in buildstats.iter_spawns(clean):
+        k = (sp.get("mnemonic"), sp.get("targetLabel"))
+        if k in cur:
+            base[k] = oracles._detail(sp)["inputs"]
+    out = {}
+    for k, ins in cur.items():
+        b = base.get(k, {})
+        changed = sorted(p for p in ins if b.get(p) != ins[p])
+        if not changed:
+            why = "spurious (no input differs from the clean build)"
+        elif any(p.endswith(edited_path) for p in changed):
+            why = "reads the edited file directly"
+        else:
+            exts = sorted({os.path.basename(p).split(".", 1)[-1] for p in changed})
+            why = "generated inputs changed: " + ", ".join(exts[:6])
+        out["%s %s" % k] = {"why": why, "changed": [c.split("/bin/")[-1] for c in changed[:6]]}
+    return out
+
+
+def build_report(run_dir, do_o1=False, do_o4=False, do_classify=False):
+    recs, env, exp = load(run_dir)
+    cells, discarded, extra = cells_of(recs)
+    out = {"schema": "mc-perf-run/1", "run_id": os.path.basename(run_dir.rstrip("/")),
+           "bench_version": env.get("bench_version"), "env": env,
+           "calibration": env.get("calibration"), "cells": [], "oracles": {}, "growth": {},
+           "gates": [], "discarded": {"%s-%s-%s" % k: v for k, v in discarded.items()}}
+    failures = [r for r in recs if r.get("cell", "").startswith("FAILED")]
+    out["series_failures"] = failures
+    dem_cache = {}
+    for (b, arm, state), rs in cells.items():
+        c = {"build": b, "arm": arm, "state": state, "profile": "U", "n": len(rs)}
+        for key in ("wall_s", "cpu_s", "tree_peak_footprint", "tree_peak_rss", "executed_spawns",
+                    "actions_executed"):
+            c[key] = agg(rs, key)
+        c["cache_hits"] = rm.summarize_repeats([cache_hits(r["stats"]) for r in rs])
+        c["cv"] = {k: rm.cv([r["stats"].get(k) for r in rs])
+                   for k in ("wall_s", "cpu_s", "tree_peak_footprint")}
+        last = rs[len(rs) // 2]["stats"]
+        c["critical_path"] = last.get("critical_path")
+        c["phases_ms"] = last.get("phases_ms")
+        c["class_peak_footprint"] = {
+            k: max(r["stats"].get("class_peak_footprint", {}).get(k, 0) for r in rs)
+            for k in set().union(*[r["stats"].get("class_peak_footprint", {}).keys() for r in rs])}
+        c["class_sum_peak_footprint"] = {
+            k: max(r["stats"].get("class_sum_peak_footprint", {}).get(k, 0) for r in rs)
+            for k in set().union(*[r["stats"].get("class_sum_peak_footprint", {}).keys() for r in rs])}
+        c["phase_peak_footprint"] = last.get("phase_peak_footprint")
+        c["family_peak_footprint"] = last.get("family_peak_footprint")
+        c["at_peak_by_class"] = last.get("at_peak_by_class")
+        c["exec_by_mnemonic"] = last.get("exec_by_mnemonic")
+        c["exec_wall_s_by_mnemonic"] = last.get("exec_wall_s_by_mnemonic")
+        c["workers"] = (last.get("bep") or {}).get("workers")
+        c["worker_pools"] = (last.get("bep") or {}).get("worker_pools")
+        c["tests"] = (last.get("bep") or {}).get("tests")
+        c["inputs_total"] = last.get("inputs_total")
+        c["max_inputs"] = last.get("max_inputs")
+        c["du_output_base_kb"] = med([r.get("du_output_base_kb") for r in rs])
+        if state == "NR":
+            heaps = [r.get("heap", {}) for r in rs]
+            c["heap_after_gc_mb"] = med([_mb(h.get("used-heap-size-after-gc")) for h in heaps])
+            c["peak_heap_mb"] = med([_mb(h.get("peak-heap-size")) for h in heaps])
+        if state.startswith("E") and exp and state in exp.get("edits", {}) and b in exp["edits"][state]:
+            if b not in dem_cache:
+                dem_cache[b] = demanded(run_dir, b)
+            ms = [minimality_demanded(r["stats"].get("pairs_executed") or [], exp["edits"][state][b],
+                                      dem_cache[b]) for r in rs if "pairs_executed" in r["stats"]]
+            if not ms:
+                ms = [r["minimality"] for r in rs if r.get("minimality")]
+            if ms:
+                c["minimality"] = {"precision": min(m["precision"] for m in ms),
+                                   "recall": min(m["recall"] for m in ms),
+                                   "O": med([m["O"] for m in ms]), "E_lo": ms[0]["E_lo"],
+                                   "E_hi": ms[0]["E_hi"], "over": ms[0]["over"][:40],
+                                   "n_over": len(ms[0]["over"]), "missing": ms[0]["missing"][:40],
+                                   "n_missing": len(ms[0]["missing"]),
+                                   "over_by_mnemonic": dict(collections.Counter(
+                                       x[0] for x in ms[0]["over"]))}
+                if do_classify:
+                    import edits as editsmod
+                    c["minimality"]["over_classified"] = classify_over(
+                        run_dir, b, state, ms[0]["over"], editsmod.EDITS[state].path)
+        if state == "E16":
+            c["e16_pass"] = all(r.get("e16_pass") for r in rs)
+        c["targets_s"] = TARGETS.get((b, state))
+        out["cells"].append(c)
+    for (b, arm, state), rs in extra.items():
+        if state.endswith("-du"):
+            r = rs[0]
+            out.setdefault("disk_growth", {})["%s %s" % (b, state[:-3])] = {
+                "kb_per_build": round((r["du_after_kb"] - r["du_before_kb"]) / max(r["builds"], 1), 1)}
+    # Noise cell (P4-06 AC1): CV per KPI and the gate thresholds.
+    nc = [c for c in out["cells"] if (c["build"], c["state"], c["arm"]) == ("B1", "E01", "D")]
+    if nc:
+        c = nc[0]
+        out["noise"] = {"cell": "B1 E01 D", "n": c["n"],
+                        "cv": c["cv"], "gate_threshold": {k: rm.gate_threshold(v)
+                                                          for k, v in c["cv"].items()}}
+        for k, v in c["cv"].items():
+            out["gates"].append({"kpi": k, "series": "B1 E01", "threshold": rm.gate_threshold(v),
+                                 "rule": "max(5 %, 3 x CV)"})
+    if do_o1:
+        out["oracles"]["O1"] = o1_result(run_dir)
+    if do_o4:
+        out["oracles"]["O4"] = o4_result(run_dir)
+    return out
+
+
+def _mb(s):
+    if not s:
+        return None
+    try:
+        return float(str(s).rstrip("MB"))
+    except ValueError:
+        return None
+
+
+def o1_result(run_dir):
+    res = {}
+    for b in ("B1", "B3"):
+        a = os.path.join(run_dir, b + "-D", "O1a", "r0", "exec.json.gz")
+        bb = os.path.join(run_dir, b + "-D", "O1b", "r0", "exec.json.gz")
+        if os.path.exists(a) and os.path.exists(bb):
+            res[b] = oracles.o1(a, bb, roots=[("<clone-a>", rm.OB_PREFIX), ("<clone-b>", "/private" +
+                                                                            rm.OB_PREFIX)])
+    return res
+
+
+def o4_result(run_dir):
+    res = {}
+    for b in ("B1", "B2"):
+        d1 = os.path.join(run_dir, b + "-D", "C", "r0")
+        d2 = os.path.join(run_dir, b + "-D", "C", "r1")
+        m1, m2 = os.path.join(d1, "manifest.json"), os.path.join(d2, "manifest.json")
+        if not (os.path.exists(m1) and os.path.exists(m2)):
+            continue
+        with open(m1) as f:
+            a = json.load(f)
+        with open(m2) as f:
+            c = json.load(f)
+        bd1, bd2 = os.path.join(d1, "bundles"), os.path.join(d2, "bundles")
+        b1 = [os.path.join(bd1, x) for x in os.listdir(bd1)] if os.path.isdir(bd1) else []
+        b2 = [os.path.join(bd2, x) for x in os.listdir(bd2)] if os.path.isdir(bd2) else []
+        res[b] = oracles.o4(a, c, b1, b2)
+    return res
+
+
+def archive_sha(run_dir):
+    """SHA-256 over every raw file of the run (path + content), the KD-9 summary hash."""
+    h = hashlib.sha256()
+    n = 0
+    for dp, dns, fns in sorted(os.walk(run_dir)):
+        dns.sort()
+        for fn in sorted(fns):
+            p = os.path.join(dp, fn)
+            if os.path.islink(p):
+                continue
+            h.update(os.path.relpath(p, run_dir).encode() + b"\0")
+            with open(p, "rb") as f:
+                for blk in iter(lambda: f.read(1 << 20), b""):
+                    h.update(blk)
+            n += 1
+    return h.hexdigest(), n
+
+
+def md(rep):
+    L = []
+    e = rep["env"]
+    L.append("# Perf run %s" % rep["run_id"])
+    L.append("")
+    L.append("_Generated by `tool/perf/report.py` (T-0082). Schema `%s`, bench v%s._" % (
+        rep["schema"], rep["bench_version"]))
+    L.append("")
+    L.append("Series: bench v%s · machine `%s` · rung ~S0 (69 packages, 11 features) · profile U · arms D/T" % (
+        rep["bench_version"], e.get("machine_id")))
+    L.append("Env: repo `%s` · %s · %s · %s · macOS %s · power %s · thermal %s · calibration %s" % (
+        (e.get("repo_sha") or "")[:10], e.get("bazel"), e.get("flutter"), e.get("xcode"), e.get("macos"),
+        e.get("power_source"), e.get("thermal_state"), json.dumps(e.get("calibration"))))
+    if rep.get("archive"):
+        L.append("Raw data: `tool/perf/perf-out/%s/` (git-ignored), %d files, SHA-256 `%s`" % (
+            rep["run_id"], rep["archive"]["files"], rep["archive"]["sha256"]))
+    L.append("")
+    L.append("## Scenarios")
+    L.append("")
+    L.append("| Build | State | Arm | n | Wall s median [min-max] | CPU s | Peak Σfootprint GiB | ΣRSS GiB | "
+             "Spawns executed | Cache hits | Critical path (top component) | Target s |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
+    for c in rep["cells"]:
+        w = c["wall_s"] or {}
+        cp = (c.get("critical_path") or {}).get("components") or [["", 0]]
+        L.append("| %s | %s | %s | %d | %s [%s-%s] | %s | %s | %s | %s | %s | %s (%.1f s of %.1f s) | %s |" % (
+            c["build"], c["state"], c["arm"], c["n"], fmt_s(w.get("median")), fmt_s(w.get("min")),
+            fmt_s(w.get("max")), fmt_s((c["cpu_s"] or {}).get("median")),
+            fmt_gib((c["tree_peak_footprint"] or {}).get("median")),
+            fmt_gib((c["tree_peak_rss"] or {}).get("median")),
+            _i((c["executed_spawns"] or {}).get("median")), _i((c["cache_hits"] or {}).get("median")),
+            cp[0][0].replace("|", "/")[:70], cp[0][1] / 1000.0,
+            ((c.get("critical_path") or {}).get("total_ms") or 0) / 1000.0,
+            c.get("targets_s") if c.get("targets_s") is not None else ""))
+    if rep.get("noise"):
+        n = rep["noise"]
+        L.append("")
+        L.append("## Noise floor (%s, n = %d)" % (n["cell"], n["n"]))
+        L.append("")
+        L.append("| KPI | CV | Gate threshold max(5 %, 3 × CV) |")
+        L.append("|---|---|---|")
+        for k, v in n["cv"].items():
+            t = n["gate_threshold"][k]
+            L.append("| %s | %s | %s |" % (k, "n/a" if v is None else "%.2f %%" % (100 * v),
+                                          "n/a" if t is None else "%.1f %%" % (100 * t)))
+    L.append("")
+    L.append("## Minimality (K4)")
+    L.append("")
+    L.append("| Build | Edit | O | E lo / hi (demanded) | Precision | Recall | Over-rebuilt (first 4) | Missing (first 3) |")
+    L.append("|---|---|---|---|---|---|---|---|")
+    for c in rep["cells"]:
+        m = c.get("minimality")
+        if not m:
+            continue
+        L.append("| %s | %s | %s | %d / %d | %.2f | %.2f | %s | %s |" % (
+            c["build"], c["state"], _i(m["O"]), m["E_lo"], m["E_hi"], m["precision"], m["recall"],
+            "; ".join("%s %s" % (x[0], x[1]) for x in m["over"][:4]) + (" (+%d)" % (m["n_over"] - 4)
+                                                                     if m["n_over"] > 4 else ""),
+            "; ".join("%s %s" % (x[0], x[1]) for x in m["missing"][:3])))
+    L.append("")
+    L.append("## Memory (max over repeats, MiB)")
+    L.append("")
+    L.append("| Build | State | Arm | Tree peak | Largest single process per class | Σ per class |")
+    L.append("|---|---|---|---|---|---|")
+    for c in rep["cells"]:
+        if c["state"] not in ("C", "E01", "E03", "E04", "NR"):
+            continue
+        cl = c.get("class_peak_footprint") or {}
+        cs = c.get("class_sum_peak_footprint") or {}
+        L.append("| %s | %s | %s | %s | %s | %s |" % (
+            c["build"], c["state"], c["arm"], _mib((c["tree_peak_footprint"] or {}).get("max")),
+            ", ".join("%s %s" % (k, _mib(v)) for k, v in sorted(cl.items(), key=lambda x: -x[1])[:6]),
+            ", ".join("%s %s" % (k, _mib(v)) for k, v in sorted(cs.items(), key=lambda x: -x[1])[:6])))
+    L.append("")
+    L.append("## Cache & determinism")
+    L.append("")
+    for name, res in rep.get("oracles", {}).items():
+        for b, r in res.items():
+            if name == "O1":
+                L.append("- **O1 %s:** hit rate %s (%s of %s cacheable spawns in clone B); misses by root cause: %s" % (
+                    b, r["hit_rate"], r["hits_b"], r["cacheable_b"], json.dumps(r["root_causes"])))
+            else:
+                L.append("- **O4 %s:** %d first-party files compared, %d differ raw, %d unexplained after "
+                         "signature stripping; identical: %s" % (b, r["compared"], r["differing"],
+                                                                 len(r["differing_unexplained"]),
+                                                                 r["identical"]))
+    if rep.get("discarded"):
+        L.append("")
+        L.append("Discarded (contaminated) repeats, never averaged: %s" % json.dumps(rep["discarded"]))
+    if rep.get("series_failures"):
+        L.append("")
+        L.append("Series failures: %s" % "; ".join(r.get("error", "")[:200] for r in rep["series_failures"]))
+    L.append("")
+    return "\n".join(L)
+
+
+def _i(v):
+    return "n/a" if v is None else "%d" % round(v)
+
+
+def _mib(v):
+    return "n/a" if v is None else "%d" % round(v / MiB)
+
+
+def scrub_obj(o):
+    """No personal paths in committed summaries."""
+    home = os.path.expanduser("~")
+    s = json.dumps(o, sort_keys=True)
+    s = s.replace(home, "$HOME")
+    return json.loads(s)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="report.py")
+    ap.add_argument("run_dir")
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--o1", action="store_true")
+    ap.add_argument("--o4", action="store_true")
+    ap.add_argument("--classify", action="store_true")
+    ap.add_argument("--archive", action="store_true", help="hash the raw data (slow on big runs)")
+    a = ap.parse_args(argv)
+    rep = build_report(a.run_dir, a.o1, a.o4, a.classify)
+    if a.archive:
+        sha, n = archive_sha(a.run_dir)
+        rep["archive"] = {"sha256": sha, "files": n}
+    rep = scrub_obj(rep)
+    text = md(rep)
+    if a.out:
+        os.makedirs(a.out, exist_ok=True)
+        with open(os.path.join(a.out, rep["run_id"] + ".json"), "w") as f:
+            json.dump(rep, f, indent=1, sort_keys=True)
+        with open(os.path.join(a.out, rep["run_id"] + ".md"), "w") as f:
+            f.write(text)
+    print(text)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
