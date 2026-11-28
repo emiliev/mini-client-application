@@ -15,7 +15,6 @@ import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
 import 'support/analyze_support.dart';
-import 'support/support.dart';
 
 /// (round, case, fixture, edit, what lint says).
 final _lintCatches =

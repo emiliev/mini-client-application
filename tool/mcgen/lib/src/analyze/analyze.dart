@@ -131,7 +131,9 @@ List<AnalyzeIssue> analyzeModules(
   if (!canAnalyze(root)) return _analyze(root, requests, dart, stats);
   // The overlays under `.dart_tool/mcgen_analyze` are shared (the dependency
   // overlays, the compiled build script): one analysis at a time per root.
-  final lock = File(p.join(root, '.dart_tool', 'mcgen_analyze.lock'));
+  Directory(p.join(root, '.dart_tool', 'mcgen_analyze'))
+      .createSync(recursive: true);
+  final lock = File(p.join(root, '.dart_tool', 'mcgen_analyze', '.lock'));
   _acquire(lock);
   try {
     return _analyze(root, requests, dart, stats);
@@ -182,7 +184,12 @@ List<AnalyzeIssue> _analyze(
     p.join(root, '.dart_tool', 'package_graph.json'),
   );
   final tool = _generatorToolchain(root, exe);
-  final base = p.join(root, '.dart_tool', 'mcgen_analyze');
+  // Resolved: the analyzer reports the real paths of what it reads.
+  Directory(p.join(root, '.dart_tool', 'mcgen_analyze'))
+      .createSync(recursive: true);
+  final base = Directory(
+    p.join(root, '.dart_tool', 'mcgen_analyze'),
+  ).resolveSymbolicLinksSync();
   final dirs = <String>[];
   final needGen = <(AnalyzeRequest, String)>[];
   final setup = <String, double>{};

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress |
+| Status | In Review |
 | Owner | crew: Engineer (Sonnet), reusing the T-0072/T-0077 engineer |
 | Verification | ADR-0015: `/code-review`, one fix round, TL merge gates |
 | Branch | `fleet/T-0080-mcgen-analyze-on-gen` |
@@ -31,3 +31,14 @@ Batch specs will reach generator paths no review has seen. Give a lint gap a saf
 
 ## Log
 - 2026-11-28: Created and dispatched (TL).
+- 2026-11-28: Built `tool/mcgen/lib/src/analyze/` and the `gen` step (on by default, `--no-analyze`, not under `--check`, exemplars/ejected skipped). Corpus and tests written; gates run on the merge of origin/main (T-0078, T-0079). Finding: [F-0080](../findings/F-0080-mcgen-analyze-on-gen.md).
+
+## Outcome
+| AC | Evidence |
+|---|---|
+| T-0080-AC1 | Three archetypes, lint switched off by `UnlintedArchetype`: `analyze_sc_test.dart` (`T-0080-AC1 section_detail: a navigator without requestSignIn ...`: `undefined_method` in `ticket_favourite_bloc.dart:<line>`, `[spec: options...]`), `analyze_st_test.dart` (`T-0080-AC1 settings: ...` x2: `missing_required_argument` in the flow; `undefined_getter` on the l10n class), `analyze_fw_test.dart` (`T-0080-AC1 form_wizard: ...`: `generator_failed` on the flow state file). Each message names module, file, line, spec role, then the module's spec. Lint-on counterparts in each file. |
+| T-0080-AC2 | All 6 probe scripts exit 0 with analysis on (ld 24 s, sc 114 s, sr 47 s, fw 134 s, db 104 s, st 18 s; `T-0077-AC3_st_probe.sh` made executable). Fixtures of every archetype, incl. `zz_ix_timed`/`zz_ix_untimed`, analyse clean. `analyze_sc_test.dart`: `T-0080-AC2 --no-analyze skips the analysis`, `T-0080-AC2 gen --check does not analyse unless asked ...`. `gen --check` on all 11 modules exit 0 ([mcgen_checks.log](../evidence/T-0080/mcgen_checks.log)). |
+| T-0080-AC3 | `corpus_test.dart`: 7 `T-0080-AC3 corpus: lint catches ...` cases (T-0072, T-0075, T-0077), plus the unlinted cases above, `roleOf` and gen-l10n stand-in unit tests. Timings in F-0080: unchanged 3-4 s, changed 14-17 s, new module 16-35 s, first run 35-43 s. |
+| T-0080-AC4 | [T-0065-AC5_gates.md](../evidence/T-0080/T-0065-AC5_gates.md) (407 mcgen tests, analyze clean, format gate, lockfiles equal origin/main); `mcgen_checks.log` (11 `gen --check`, `wire --check` 75 files, `buildgen --check` 18 files, `check --all`, `spec lint --all`, all 0); `T-0080-test.log` (247 of 247, `--lockfile_mode=error`), `T-0080-lint.log`, `T-0080-arch.log`, `T-0080-rules_fork.log`, `T-0080-lockfiles.log`. F-0080 written. No test deleted, skipped or weakened. |
+
+Not done: a 20-run flake check of new targets (no Bazel targets added; the mcgen tests are not Bazel targets). The analyze tests run 20-30 s each (generators), within the 407-test suite of about 3.5 min.

@@ -1,12 +1,13 @@
 // Shared by the tests that run `mcgen gen` with its analysis on (T-0080,
-// P-129): a throwaway module is written under the repo's `feature/zz_probe/`
-// (the analysis needs the resolved workspace, which only the repo has) and
-// removed again with its overlay.
+// P-129): a throwaway module is written in a temp root that borrows the
+// repo's resolved workspace, and removed again with its overlay.
 
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:mcgen/mcgen.dart';
 import 'package:path/path.dart' as p;
+
 import 'package:test/test.dart';
 
 import 'support.dart';
@@ -58,51 +59,69 @@ class GenInRepo {
   String toString() => 'exit $code\n--- out\n$out--- err\n$err';
 }
 
-/// Writes [spec] as `feature/zz_probe/<module>/mcgen.yaml` in the repo and
+/// Writes [spec] as `feature/zz_probe/<module>/mcgen.yaml` in a temp root and
 /// runs `mcgen gen <module> [extra]` there, with the registry's archetypes or
-/// [unlinted] ones. The module and its analysis overlay are removed after the
-/// test.
+/// [unlinted] ones. The temp root borrows what the analysis needs from the
+/// repo (its resolved workspace, with absolute paths; `utility/`; the
+/// generator toolchain; the shared overlay cache), so that nothing is written
+/// where the tests that scan the repo can see it. The module's overlay is
+/// removed after the test.
 GenInRepo genInRepo(
   String module,
   String spec, {
   bool unlinted = false,
   List<String> extra = const [],
 }) {
-  final dir = Directory(p.join(repoRoot, 'feature', 'zz_probe', module));
-  final overlay = Directory(
-    p.join(repoRoot, '.dart_tool', 'mcgen_analyze', module),
-  );
-  // `mcgen gen` scans the tree, and the test files run in parallel: one
-  // throwaway module at a time, across processes.
-  final lock = File(p.join(repoRoot, '.dart_tool', 'mcgen_test.lock'));
-  while (true) {
-    try {
-      lock.createSync(exclusive: true);
-      break;
-    } on FileSystemException {
-      sleep(const Duration(milliseconds: 100));
+  final root = tempRoot('an-$module');
+  final cache = Directory(p.join(repoRoot, '.dart_tool', 'mcgen_analyze'))
+    ..createSync(recursive: true);
+  addTearDown(() {
+    root.deleteSync(recursive: true);
+    final overlay = Directory(p.join(cache.path, module));
+    if (overlay.existsSync()) overlay.deleteSync(recursive: true);
+  });
+  final repoTool = p.join(repoRoot, '.dart_tool');
+  final tool = Directory(p.join(root.path, '.dart_tool'))..createSync();
+  final config = jsonDecode(
+    File(p.join(repoTool, 'package_config.json')).readAsStringSync(),
+  ) as Map<String, Object?>;
+  // `utility/` is linked into the temp root, so its packages stay relative
+  // (first-party to the analysis); the rest points at the repo.
+  for (final pkg
+      in (config['packages']! as List).cast<Map<String, Object?>>()) {
+    final abs = p.normalize(
+      p.join(repoTool, Uri.parse(pkg['rootUri']! as String).toFilePath()),
+    );
+    if (!p.isWithin(p.join(repoRoot, 'utility'), abs)) {
+      pkg['rootUri'] = p.toUri(abs).toString();
     }
   }
-  try {
-    dir.createSync(recursive: true);
-    File(p.join(dir.path, 'mcgen.yaml')).writeAsStringSync(spec);
-    final out = StringBuffer();
-    final err = StringBuffer();
-    final code = runMcgen(
-      ['gen', '--root', repoRoot, ...extra, module],
-      out: out,
-      err: err,
-      cwd: repoRoot,
-      archetypes: unlinted ? unlintedArchetypes : null,
-    );
-    return GenInRepo(code, '$out', '$err');
-  } finally {
-    if (dir.existsSync()) dir.deleteSync(recursive: true);
-    if (overlay.existsSync()) overlay.deleteSync(recursive: true);
-    final parent = dir.parent;
-    if (parent.existsSync() && parent.listSync().isEmpty) parent.deleteSync();
-    if (lock.existsSync()) lock.deleteSync();
-  }
+  File(p.join(tool.path, 'package_config.json'))
+      .writeAsStringSync(jsonEncode(config));
+  File(p.join(repoTool, 'package_graph.json'))
+      .copySync(p.join(tool.path, 'package_graph.json'));
+  Link(p.join(tool.path, 'mcgen_analyze')).createSync(cache.path);
+  Link(p.join(root.path, 'utility')).createSync(p.join(repoRoot, 'utility'));
+  Directory(p.join(root.path, 'tool')).createSync();
+  Link(p.join(root.path, 'tool', 'build_runner_overlay')).createSync(
+    p.join(repoRoot, 'tool', 'build_runner_overlay'),
+  );
+  File(p.join(root.path, 'analysis_options.yaml')).writeAsStringSync(
+    File(p.join(repoRoot, 'analysis_options.yaml')).readAsStringSync(),
+  );
+  final dir = Directory(p.join(root.path, 'feature', 'zz_probe', module))
+    ..createSync(recursive: true);
+  File(p.join(dir.path, 'mcgen.yaml')).writeAsStringSync(spec);
+  final out = StringBuffer();
+  final err = StringBuffer();
+  final code = runMcgen(
+    ['gen', '--root', root.path, ...extra, module],
+    out: out,
+    err: err,
+    cwd: root.path,
+    archetypes: unlinted ? unlintedArchetypes : null,
+  );
+  return GenInRepo(code, '$out', '$err');
 }
 
 /// Whether the repo has what the analysis needs (a resolved workspace).
