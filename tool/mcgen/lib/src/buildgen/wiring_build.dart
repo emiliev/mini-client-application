@@ -183,10 +183,9 @@ String wiringBuild(
   // only the others (a generated flow's drift test), each a target of its
   // own. A group wire generated has its tests in one comprehension.
   final hand = existing?.hand ?? '';
-  final defined = {
-    for (final s in [...?existing?.statements, ...?existing?.handStatements])
-      s.key,
-  };
+  // Only the hand region's statements are the file's own: everything above
+  // it is buildgen's, so a test target buildgen wrote is written again.
+  final defined = {...?existing?.handKeys};
   final tests = pkg.tests;
   final mine = [
     for (final t in tests)
