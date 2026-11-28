@@ -26,6 +26,7 @@ import shutil
 import statistics
 import subprocess
 import sys
+import threading
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -297,17 +298,24 @@ def run_build(bz, build, arm, d, perf_lock=None, explain=False, disk_cache=None,
     t0 = time.time()
     p = subprocess.Popen(argv, cwd=bz.repo, stdout=log, stderr=subprocess.STDOUT, env=bz.env)
     client["pid"] = p.pid
-    ru = None
-    while True:
-        pid, status, ru = os.wait4(p.pid, os.WNOHANG)
-        if pid:
-            p.returncode = os.waitstatus_to_exitcode(status)
-            break
+    # The client is reaped by a blocking wait4 in its own thread, so its exit is timed exactly
+    # (a poll loop quantised the wall time to the poll interval).
+    done = {}
+
+    def waiter():
+        _pid, status, rus = os.wait4(p.pid, 0)
+        done.update(t=time.time(), status=status, ru=rus)
+
+    th = threading.Thread(target=waiter, daemon=True)
+    th.start()
+    while th.is_alive():
         if perf_lock:
             perf_lock.check()
         watch.poll()
-        time.sleep(poll)
-    wall = time.time() - t0
+        th.join(timeout=poll)
+    p.returncode = os.waitstatus_to_exitcode(done["status"])
+    ru = done["ru"]
+    wall = done["t"] - t0
     log.close()
     srv_after = bz.server_pid()
     cpu_srv = (tree_cpu(srv_after) - cpu_srv0) if srv_after else 0.0

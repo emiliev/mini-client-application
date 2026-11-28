@@ -124,6 +124,9 @@ def phases(trace):
     ev = trace["traceEvents"]
     start_ms = (trace.get("otherData") or {}).get("profile_start_ts")
     totals = traceprof.phase_totals(trace)
+    for e in ev:  # client launch (server start-up on a cold server) is an X marker before ts 0
+        if e.get("cat") == "build phase marker" and e.get("ph") == "X" and e.get("name") == "Launch Blaze":
+            totals["Launch Blaze"] = round(e.get("dur", 0) / 1000.0, 3)
     markers = sorted((e["ts"], e["name"]) for e in ev
                      if e.get("cat") == "build phase marker" and e.get("ph") == "i")
     end = max((e.get("ts", 0) + e.get("dur", 0)) for e in ev if e.get("ph") in ("X", "i"))
