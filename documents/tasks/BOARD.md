@@ -5,6 +5,9 @@ _Owned by Tech Lead. Last updated 2026-11-24._ Status values and lifecycle: [fle
 ## Active and recent
 | ID | Title | Status | Owner | Depends on | Branch |
 |---|---|---|---|---|---|
+| [T-0085](T-0085-codegen-worker-memory.md) | Optimise: codegen and kernel worker memory (H2, H8, H9; U-0002) | **In Progress** | Engineer (Sonnet) / ADR-0015 | T-0082 | `fleet/T-0085-codegen-worker-memory` |
+| [T-0084](T-0084-symlink-staging.md) | Optimise: per-file symlink staging (H3; U-0003) | **In Progress** | Engineer (Opus) / ADR-0015 + Verifier (rules patch) | T-0082 | `fleet/T-0084-symlink-staging` |
+| [T-0083](T-0083-codegen-inputs.md) | Optimise: codegen re-runs only when its real inputs change (H1, H5; U-0001) | **In Progress** | Engineer (Opus) / ADR-0015 + Verifier (rules patch) | T-0082 | `fleet/T-0083-codegen-inputs` |
 | [T-0082](T-0082-bazel-profiling-baseline.md) | Bazel profiling, campaign 1: baseline of the current tree | **Partial**: merged `2fa2517c`; timed clean cells pending AC power | Engineer (Opus) / ADR-0015 | T-0016 | `fleet/T-0082-bazel-profiling-baseline` |
 | [T-0081](T-0081-ci-warm-speed.md) | CI: profile a warm run and cut its fixed overhead (P-123) | **Paused** (PO: profiling first) | Engineer (Sonnet) / ADR-0015 | T-0068 | `fleet/T-0081-ci-warm-speed` |
 | [T-0080](T-0080-mcgen-analyze-on-gen.md) | `mcgen gen` analyses what it generates (P-129) | Done (`e7c74188`) | Engineer (Sonnet) / ADR-0015 | T-0077 | `fleet/T-0080-mcgen-analyze-on-gen` |
