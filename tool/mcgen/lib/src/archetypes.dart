@@ -6,6 +6,7 @@ import 'package:mcgen/src/emit/feature_dashboard/dashboard.dart';
 import 'package:mcgen/src/emit/feature_form_wizard/form_wizard.dart';
 import 'package:mcgen/src/emit/feature_list_detail/list_detail.dart';
 import 'package:mcgen/src/emit/feature_search/search.dart';
+import 'package:mcgen/src/emit/feature_settings/settings.dart';
 import 'package:mcgen/src/emit/feature_section_detail/section_detail.dart';
 import 'package:mcgen/src/emit/utility_hello/utility_hello.dart';
 
@@ -14,6 +15,7 @@ const Map<String, Archetype> archetypes = {
   'form_wizard': FormWizardArchetype(),
   'list_detail': ListDetailArchetype(),
   'search': SearchArchetype(),
+  'settings': SettingsArchetype(),
   'section_detail': SectionDetailArchetype(),
   'utility_hello': UtilityHelloArchetype(),
 };
