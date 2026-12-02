@@ -1,0 +1,62 @@
+{
+ "B1": {
+  "compared": 2867,
+  "differing": 0,
+  "differing_files": [],
+  "only_in_1": [],
+  "only_in_2": [],
+  "bundle_sets_match": true,
+  "bundles": {},
+  "differing_unexplained": [],
+  "identical": true,
+  "new_by_design": 260,
+  "params_differing_raw": 130,
+  "new_flag_lines_removed": 349,
+  "outputs_excluding_params": {
+   "compared": 2582,
+   "differing": 0,
+   "identical": true
+  },
+  "base": "39a43963d0719f913eee4e1102fce59ff9f60c8c"
+ },
+ "B2": {
+  "compared": 1292,
+  "differing": 0,
+  "differing_files": [],
+  "only_in_1": [],
+  "only_in_2": [],
+  "bundle_sets_match": true,
+  "bundles": {},
+  "differing_unexplained": [],
+  "identical": true,
+  "new_by_design": 260,
+  "params_differing_raw": 130,
+  "new_flag_lines_removed": 286,
+  "outputs_excluding_params": {
+   "compared": 1074,
+   "differing": 0,
+   "identical": true
+  },
+  "base": "39a43963d0719f913eee4e1102fce59ff9f60c8c"
+ },
+ "B4": {
+  "compared": 18903,
+  "differing": 0,
+  "differing_files": [],
+  "only_in_1": [],
+  "only_in_2": [],
+  "bundle_sets_match": true,
+  "bundles": {},
+  "differing_unexplained": [],
+  "identical": true,
+  "new_by_design": 270,
+  "params_differing_raw": 135,
+  "new_flag_lines_removed": 625,
+  "outputs_excluding_params": {
+   "compared": 17355,
+   "differing": 0,
+   "identical": true
+  },
+  "base": "39a43963d0719f913eee4e1102fce59ff9f60c8c"
+ }
+}
