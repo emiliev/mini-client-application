@@ -105,6 +105,46 @@ class StagingAbTest(unittest.TestCase):
             json.dump(a, f)
         self.assertEqual(0, staging_ab.main(["o4", m1, m2]))
 
+    def test_T_0084_AC3_manifest_refuses_a_missing_or_empty_tree(self):
+        with self.assertRaises(staging_ab.EmptyTreeError):
+            staging_ab.manifest(os.path.join(self.tmp, "no-such-output-base"))
+        ob = self._ob("empty", {"tool/x/x.kmod": "outside app, feature and utility"})
+        with self.assertRaises(staging_ab.EmptyTreeError):
+            staging_ab.manifest(ob)
+        self.assertEqual(1, staging_ab.main(["manifest", ob]))
+
+    def test_T_0084_AC3_o4_fails_when_nothing_was_compared(self):
+        m = os.path.join(self.tmp, "empty.json")
+        with open(m, "w") as f:
+            json.dump({}, f)
+        self.assertEqual(1, staging_ab.main(["o4", m, m]))
+        res = staging_ab.compare({}, {})
+        self.assertFalse(res["identical"])
+        self.assertEqual("nothing compared", res["error"])
+
+    def test_T_0084_AC3_diagnostics_keep_the_package_name_and_numbers(self):
+        def norm(line):
+            return staging_ab.diagnostics([line])[0]
+
+        a = norm("error - bazel-out/c/bin/p/t.dart_analyze.extpkgs/intl/lib/a.dart:1:2 - x - y")
+        b = norm("error - bazel-out/c/bin/external/r/intl.dart_analyze_pkg/intl/lib/a.dart:1:2 - x - y")
+        other = norm("error - bazel-out/c/bin/external/r/dio.dart_analyze_pkg/dio/lib/a.dart:1:2 - x - y")
+        self.assertEqual("error - <pkg:intl>/lib/a.dart:1:2 - x - y", a)
+        self.assertEqual(a, b)
+        self.assertNotEqual(a, other)
+        # A number that is part of a diagnostic is compared, not erased.
+        self.assertNotEqual(norm("info - a.dart:1:1 - Expected 2s - r"), norm("info - a.dart:1:1 - Expected 3s - r"))
+        # Only the formatter's timing line loses its time.
+        self.assertEqual(
+            norm("Formatted 1 file (1 changed) in 0.19 seconds."),
+            norm("Formatted 1 file (1 changed) in 0.33 seconds."),
+        )
+        # A sandbox path is an exec-root path.
+        self.assertEqual(
+            norm("x /p/sandbox/darwin-sandbox/12/execroot/_main/a.dart"),
+            norm("x /p/execroot/_main/a.dart"),
+        )
+
     def test_T_0084_AC3_diagnostics_equal_across_layouts_but_not_across_findings(self):
         base = [
             "INFO: Analyzed 2 targets (0 packages loaded).\n",

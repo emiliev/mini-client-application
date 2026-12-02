@@ -373,7 +373,7 @@ index 6fe12b64..df94d1b8 100644
          "_config": attr.label(
              doc = "Analysis configuration (options files and language versions) every analyze, fix and format action reads. Defaults to `//dart:analysis_config`.",
 diff --git a/dart/private/project_staging.bzl b/dart/private/project_staging.bzl
-index cf56bb32..e0839bbc 100644
+index cf56bb32..59ace712 100644
 --- a/dart/private/project_staging.bzl
 +++ b/dart/private/project_staging.bzl
 @@ -9,7 +9,8 @@ declared artifacts — no `mktemp`, no shell — as sibling outputs:
@@ -573,7 +573,7 @@ index cf56bb32..e0839bbc 100644
  
      Returns:
        struct(
-@@ -744,16 +809,31 @@ def stage_dart_project(
+@@ -744,16 +809,30 @@ def stage_dart_project(
      if all_packages_named:
          _stage_name_unstaged_external(ext_pkgs, ext_staged, copy_external)
  
@@ -590,13 +590,12 @@ index cf56bb32..e0839bbc 100644
 +            content = "".join([p + "\n" for p in sorted(ext.manifest_entries)]),
          )
          inputs.append(extpkgs_manifest)
-+    if not copy_external and shared_external and ext_files_by_pkg:
-+        # Written, even empty, whenever sharing was offered for a project that
-+        # stages external files, so that a later build of the same project
-+        # rewrites it rather than finding an earlier build's roots in the exec
-+        # root. A project with no external files (an own-files-only summary or
-+        # format project) reaches no copy and gets no manifest, which keeps its
-+        # inputs and its action count what they were.
++    if not copy_external:
++        # Declared, even empty, for every exec-root project, whether or not
++        # sharing was offered or any external file is staged: the file is then
++        # rewritten by every build of the project, so a manifest an earlier
++        # build left in the exec root (unsandboxed workers, local strategy) can
++        # never name a stale root for the staged-directive guard.
 +        # Project-relative, so a runner resolves it against the project path it
 +        # was given, however that is spelled (exec root, sandbox, worker).
 +        shared_manifest = ctx.actions.declare_file(name + ".proj/.dart_tool/shared_pkgs_manifest.txt")
@@ -608,7 +607,7 @@ index cf56bb32..e0839bbc 100644
  
      _stage_write_config(
          ctx,
-@@ -761,6 +841,7 @@ def stage_dart_project(
+@@ -761,6 +840,7 @@ def stage_dart_project(
              name = name,
              packages = packages,
              ext_staged = ext_staged,
@@ -617,10 +616,10 @@ index cf56bb32..e0839bbc 100644
              main_roots = main_roots,
              link_ext_under_proj = link_ext_under_proj,
 diff --git a/dart/private/tools/directive_guard_test.dart b/dart/private/tools/directive_guard_test.dart
-index 004fdd9e..b0982b79 100644
+index 004fdd9e..0921a25e 100644
 --- a/dart/private/tools/directive_guard_test.dart
 +++ b/dart/private/tools/directive_guard_test.dart
-@@ -445,6 +445,83 @@ void main(List<String> args) {
+@@ -445,6 +445,120 @@ void main(List<String> args) {
      test('other roots scan alone', () {
        expect(projectStagedRoots('/r/other'), ['/r/other']);
      });
@@ -679,6 +678,43 @@ index 004fdd9e..b0982b79 100644
 +    });
 +  });
 +
++  group('shared copies across builds', () {
++    test('a rewritten, empty manifest no longer trusts the old copies', () {
++      final project = '${tmp.path}/out/pkg/t.proj';
++      Directory('$project/src').createSync(recursive: true);
++      Directory('$project/.dart_tool').createSync(recursive: true);
++      File('$project/src/a.dart')
++          .writeAsStringSync("import '../../../ext/foo/lib/foo.dart';\n");
++      final lib = Directory('${tmp.path}/out/ext/foo/lib')
++        ..createSync(recursive: true);
++      File('${lib.path}/foo.dart').writeAsStringSync('');
++      final manifest = File('$project/.dart_tool/shared_pkgs_manifest.txt');
++
++      // The earlier build reached the copy: the guard accepts it.
++      manifest.writeAsStringSync('../../ext/foo\n');
++      expect(
++        findStagedDirectiveViolations(
++          projectStagedRoots(project),
++          tool: 'guard-test',
++        ),
++        isEmpty,
++      );
++
++      // The later build stages no external package and rewrites the
++      // manifest empty: the copy left on disk is a host file again.
++      manifest.writeAsStringSync('');
++      expect(
++        findStagedDirectiveViolations(
++          projectStagedRoots(project),
++          tool: 'guard-test',
++        ),
++        [
++          "guard-test: $project/src/a.dart import '../../../ext/foo/lib/foo.dart' is not a declared input.",
++        ],
++      );
++    });
++  });
++
 +  group('joinStagedRelative', () {
 +    test('climbs lexically from a relative base', () {
 +      expect(
@@ -727,10 +763,10 @@ index 24dac4f6..779c7e3e 100644
  yaml_subset_test_suite(name = "yaml_subset_test")
 diff --git a/dart/tests/analyze_pkg_staging_test.bzl b/dart/tests/analyze_pkg_staging_test.bzl
 new file mode 100644
-index 00000000..5f8632e2
+index 00000000..0c851f9d
 --- /dev/null
 +++ b/dart/tests/analyze_pkg_staging_test.bzl
-@@ -0,0 +1,204 @@
+@@ -0,0 +1,226 @@
 +"""Tests for the shared staging of external packages (`analyze_pkg_staging.bzl`).
 +
 +The `dart_analyze` aspect used to link every file of every external package into
@@ -872,7 +908,7 @@ index 00000000..5f8632e2
 +        files,
 +        staging = struct(extra_proj_files = {}, name = ctx.label.name, sdk_version = ""),
 +        copy_external = False,
-+        shared_external = {ctx.attr.package: [record]},
++        shared_external = {ctx.attr.package: [record]} if ctx.attr.offer_shared else {},
 +    )
 +    return [DefaultInfo()]
 +
@@ -882,6 +918,7 @@ index 00000000..5f8632e2
 +        "dep": attr.label(mandatory = True, providers = [DartInfo]),
 +        "package": attr.string(mandatory = True),
 +        "drop_one": attr.bool(default = False),
++        "offer_shared": attr.bool(default = True),
 +    },
 +    toolchains = COPY_TO_DIRECTORY_TOOLCHAINS,
 +)
@@ -933,17 +970,38 @@ index 00000000..5f8632e2
 +    },
 +)
 +
++def _manifest_always_declared_test_impl(ctx):
++    # The transition "had shared copies -> has none": a project that stages no
++    # external package (and is offered no sharing) still declares the guard
++    # manifest, empty, so every build rewrites it and a manifest an earlier
++    # build left in the exec root can never name a stale root.
++    env = analysistest.begin(ctx)
++    actions = analysistest.target_actions(env)
++    manifests = _write_content(actions, ".proj/.dart_tool/shared_pkgs_manifest.txt")
++    asserts.equals(env, [""], manifests, "expected one empty shared_pkgs_manifest.txt")
++    links = [
++        o.path
++        for a in actions
++        if a.mnemonic == "Symlink"
++        for o in a.outputs.to_list()
++        if ".extpkgs/" in o.path
++    ]
++    asserts.equals(env, [], links, "a project with no external package links none")
++    return analysistest.end(env)
++
++manifest_always_declared_test = analysistest.make(_manifest_always_declared_test_impl)
++
 +def analyze_pkg_staging_test_suite(name):
 +    small_unittest_suite(name, _exact_match_test, _subset_superset_test, _picks_matching_record_test)
 diff --git a/dart/tests/shared_pkg_staging_fixture/BUILD.bazel b/dart/tests/shared_pkg_staging_fixture/BUILD.bazel
 new file mode 100644
-index 00000000..e3554d8d
+index 00000000..6281219a
 --- /dev/null
 +++ b/dart/tests/shared_pkg_staging_fixture/BUILD.bazel
-@@ -0,0 +1,106 @@
+@@ -0,0 +1,128 @@
 +load("@bazel_skylib//rules:build_test.bzl", "build_test")
 +load("//dart:defs.bzl", "dart_fix", "dart_library")
-+load("//dart/tests:analyze_pkg_staging_test.bzl", "shared_records_test", "staging_probe", "staging_probe_test")
++load("//dart/tests:analyze_pkg_staging_test.bzl", "manifest_always_declared_test", "shared_records_test", "staging_probe", "staging_probe_test")
 +load("//dart/tests:analyze_test.bzl", "analyzed_test", "formatted_test")
 +
 +# Two libraries over the same pub package. Each analyzed target's project reaches
@@ -1018,6 +1076,28 @@ index 00000000..e3554d8d
 +    target_under_test = ":probe_missing_file",
 +)
 +
++# A library whose closure holds no external package.
++dart_library(
++    name = "c",
++    srcs = ["lib/c.dart"],
++    package_name = "shared_stage_c",
++)
++
++# "Had shared copies -> has none": the manifest is still declared, empty.
++staging_probe(
++    name = "probe_no_external",
++    dep = ":c",
++    offer_shared = False,
++    package = "path",
++    tags = ["manual"],
++)
++
++manifest_always_declared_test(
++    name = "probe_no_external_test",
++    size = "small",
++    target_under_test = ":probe_no_external",
++)
++
 +# Executed, not only declared: analysis, format, and `dart fix` over the full
 +# staged project (the action that reads the shared copies) all succeed.
 +analyzed_test(
@@ -1071,3 +1151,11 @@ index 00000000..fc59715d
 +  final String? first = paths.firstOrNull;
 +  return first == null ? null : p.basename(first);
 +}
+diff --git a/dart/tests/shared_pkg_staging_fixture/lib/c.dart b/dart/tests/shared_pkg_staging_fixture/lib/c.dart
+new file mode 100644
+index 00000000..fb2b782f
+--- /dev/null
++++ b/dart/tests/shared_pkg_staging_fixture/lib/c.dart
+@@ -0,0 +1,2 @@
++/// A library with no external dependency.
++int answer() => 42;

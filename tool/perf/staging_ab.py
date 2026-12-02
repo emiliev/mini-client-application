@@ -5,10 +5,12 @@ Python 3.9 stdlib; run as `python3 -I`. Two subcommands:
     staging_ab.py manifest <output_base> > m.json
         path -> SHA-256 of every first-party regular file under
         bazel-out/*/bin/{app,feature,utility}, like run_matrix's O4 manifest,
-        except the staged analysis projects (see STAGING_EXCLUDES).
+        except the staged analysis projects (see STAGING_EXCLUDES). Exits 1
+        when the output base holds no such file (nothing to compare).
 
     staging_ab.py o4 <m1.json> <m2.json>
-        oracles.o4 over two manifests (identical bytes and identical file sets).
+        oracles.o4 over two manifests (identical bytes and identical file sets);
+        exits 1 unless identical, and when nothing was compared.
 
     staging_ab.py diagnostics <log> [<checkout root>...] > d.txt
         The diagnostics of a `bazel build --keep_going` log, normalised so two
@@ -57,11 +59,16 @@ def excluded(rel):
     return any(p.search(rel) for p in STAGING_EXCLUDES)
 
 
+class EmptyTreeError(Exception):
+    """The output base holds no first-party outputs: there is nothing to compare."""
+
+
 def manifest(output_base, subdirs=("app", "feature", "utility")):
+    """path -> SHA-256 of the first-party outputs; raises EmptyTreeError if there are none."""
     execroot = os.path.join(output_base, "execroot", "_main", "bazel-out")
     out = {}
     if not os.path.isdir(execroot):
-        return out
+        raise EmptyTreeError("no bazel-out under %s" % output_base)
     for cfg in sorted(os.listdir(execroot)):
         for sub in subdirs:
             base = os.path.join(execroot, cfg, "bin", sub)
@@ -77,7 +84,18 @@ def manifest(output_base, subdirs=("app", "feature", "utility")):
                         for b in iter(lambda: f.read(1 << 20), b""):
                             h.update(b)
                     out[rel] = h.hexdigest()
+    if not out:
+        raise EmptyTreeError("no first-party outputs under %s (%s)" % (execroot, ", ".join(subdirs)))
     return out
+
+
+def compare(m1, m2):
+    """oracles.o4, which in addition fails when nothing was compared."""
+    res = oracles.o4(m1, m2)
+    if res["compared"] == 0:
+        res["identical"] = False
+        res["error"] = "nothing compared"
+    return res
 
 
 _DROP = re.compile(
@@ -86,20 +104,22 @@ _DROP = re.compile(
     r"Extracting Bazel installation|WARNING: Build options|ERROR: Build did NOT complete)"
 )
 _REWRITES = (
-    # Output base, exec root and sandbox prefixes.
+    # Output base and exec root prefixes (a sandbox path ends in the same
+    # `/execroot/_main/`, so this one rule covers both).
     (re.compile(r"/[^\s:'\"]*?/execroot/_main/"), "<execroot>/"),
-    (re.compile(r"/[^\s:'\"]*?/sandbox/[^/\s]+/\d+/execroot/_main/"), "<execroot>/"),
     # The configuration hash in bazel-out paths.
     (re.compile(r"bazel-out/[^/\s]+/bin/"), "bazel-out/<cfg>/bin/"),
     # A staged project file is the workspace file it stages.
     (re.compile(r"bazel-out/<cfg>/bin/\S*?\.dart_analyze(\.[^/\s]+)?\.proj/src/"), ""),
-    (re.compile(r"\S*?\.dart_analyze(\.[^/\s]+)?\.extpkgs/[^/\s]+/"), "<pkg>/"),
-    (re.compile(r"\S*?\.dart_analyze_pkg/[^/\s]+/"), "<pkg>/"),
+    # A staged external package file is that package's file: the package
+    # name stays, only the staging directory (per target or shared) goes.
+    (re.compile(r"\S*?\.dart_analyze(\.[^/\s]+)?\.extpkgs/([^/\s]+)/"), r"<pkg:\2>/"),
+    (re.compile(r"\S*?\.dart_analyze_pkg/([^/\s]+)/"), r"<pkg:\1>/"),
     # The aspect list (the change adds a required aspect).
     (re.compile(r"\(from aspects \[[^\]]*\]"), "(from aspects [<aspects>]"),
-    # Timings that vary run to run.
-    (re.compile(r"\b\d+(\.\d+)? seconds\b"), "<t> seconds"),
-    (re.compile(r"\b\d+(\.\d+)?s\b"), "<t>"),
+    # The formatter's own timing line, and nothing else: a number in a
+    # diagnostic is part of what is compared.
+    (re.compile(r"^(Formatted \d+ files? \(\d+ changed\) in )\d+(\.\d+)?( seconds\.)$"), r"\1<t>\3"),
 )
 
 
@@ -125,7 +145,12 @@ def main(argv=None):
         return 2
     cmd, rest = argv[0], argv[1:]
     if cmd == "manifest" and len(rest) == 1:
-        json.dump(manifest(rest[0]), sys.stdout, indent=0, sort_keys=True)
+        try:
+            m = manifest(rest[0])
+        except EmptyTreeError as e:
+            sys.stderr.write("staging_ab: %s\n" % e)
+            return 1
+        json.dump(m, sys.stdout, indent=0, sort_keys=True)
         sys.stdout.write("\n")
         return 0
     if cmd == "o4" and len(rest) == 2:
@@ -133,7 +158,7 @@ def main(argv=None):
             m1 = json.load(f)
         with open(rest[1]) as f:
             m2 = json.load(f)
-        res = oracles.o4(m1, m2)
+        res = compare(m1, m2)
         json.dump(res, sys.stdout, indent=1)
         sys.stdout.write("\n")
         return 0 if res["identical"] else 1
