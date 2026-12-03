@@ -1,4 +1,5 @@
 import 'package:mc_fixtures_editorial/src/domain.dart';
+import 'package:mc_fixtures_editorial/src/generated/generated.dart';
 import 'package:mc_mocked_backend/mc_mocked_backend.dart';
 
 MockDomain _default() => const TriviaMockDomain();
@@ -12,4 +13,5 @@ const Map<String, MockDomain Function()> editorialFixtureSets = {
   'trivia.default': _default,
   'trivia.empty': _empty,
   'trivia.server_error': _serverError,
+  ...editorialGeneratedFixtureSets,
 };

@@ -1,9 +1,16 @@
 import 'package:mc_fixtures_identity/src/data/users.dart';
+import 'package:mc_fixtures_identity/src/generated/favourite_kinds.dart';
 import 'package:mc_fixtures_identity/src/handlers/tokens.dart';
 import 'package:mc_mocked_backend/mc_mocked_backend.dart';
 
 /// Favourite kinds the API accepts.
-const Set<String> favouriteKinds = {'character', 'comic', 'event', 'series'};
+const Set<String> favouriteKinds = {
+  'character',
+  'comic',
+  'event',
+  'series',
+  ...generatedFavouriteKinds,
+};
 
 const int _accessSeconds = 900;
 

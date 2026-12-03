@@ -17,6 +17,7 @@ import 'package:mcgen/src/core/format.dart';
 import 'package:mcgen/src/core/naming.dart';
 import 'package:mcgen/src/core/rng.dart';
 import 'package:mcgen/src/fixtures/adopt.dart';
+import 'package:mcgen/src/fixtures/new_package.dart';
 import 'package:path/path.dart' as p;
 
 const _header =
@@ -63,13 +64,28 @@ Map<String, String> renderFixtures(
     other['utility/$pkg/fixtures/generated_routes.json'] = _routesJson(
       resources,
     );
-    other.addAll(adoptPackage(root, pkg, resources));
+    if (isGeneratedPackage(root, pkg)) {
+      final (d, o) = newPackageFiles(catalogue, pkg, resources);
+      dart.addAll(d);
+      other.addAll(o);
+    } else {
+      other.addAll(adoptPackage(root, pkg, resources));
+    }
   }
   final identity = adoptFavouriteKinds(root);
   other[identity.key] = identity.value;
   final kinds = {
     for (final r in catalogue.resources.values)
-      if (r.favouriteKind != null) r.favouriteKind!,
+      // The handler's own four are in its set already, and a const set may
+      // not hold an element twice.
+      if (r.favouriteKind != null &&
+          !const {
+            'character',
+            'comic',
+            'event',
+            'series',
+          }.contains(r.favouriteKind))
+        r.favouriteKind!,
   }.toList()..sort();
   dart['utility/mc_fixtures_identity/lib/src/generated/favourite_kinds.dart'] =
       '''
@@ -163,9 +179,9 @@ String _packageBarrel(String pkg, List<Resource> resources) {
   final short = pkg.replaceFirst('mc_fixtures_', '');
   return '''
 $_header
-${lines.join('\n')}
-
 ${imports.join('\n')}
+
+${lines.join('\n')}
 
 /// The fixture sets of every generated domain of this package, which its own
 /// `${camelCase(short)}FixtureSets` includes.
@@ -194,7 +210,7 @@ class FixtureNames {
   String get records => '${camelCase(r.item.replaceAll(' ', '_'))}Records';
   String get domain => '${pascalCase(r.name)}MockDomain';
   String get find => 'find$itemPascal';
-  String get sets => '${itemsCamel}FixtureSets';
+  String get sets => '${itemsCamel}DomainSets';
   String get prefixParam => '${r.title}StartsWith';
 
   /// `mc_fixtures_characters` -> `characters`: the fixture sets' prefix.
@@ -289,8 +305,8 @@ MockResponse _create(MockRequest request, MockContext context) {
       'A valid bearer token is required',
     );
   }
-  final body = request.body;
-  if (body is! Map) {
+  final payload = request.body;
+  if (payload is! Map) {
     return MockResponse.error(
       400,
       'invalid_body',
@@ -299,8 +315,10 @@ MockResponse _create(MockRequest request, MockContext context) {
     );
   }
 ${[for (final f in create.fields) '''
-  final ${f.name} = body['${f.name}'];
-  if (${f.name} is! String || ${f.name}.trim().isEmpty || ${f.name}.trim().length > ${f.max}) {
+  final ${f.name}Value = payload['${f.name}'];
+  if (${f.name}Value is! String ||
+      ${f.name}Value.trim().isEmpty ||
+      ${f.name}Value.trim().length > ${f.max}) {
     return MockResponse.error(
       400,
       'invalid_${snakeCase(f.name)}',
@@ -308,7 +326,7 @@ ${[for (final f in create.fields) '''
       extra: {'parameter': '${f.name}'},
     );
   }'''].join('\n')}
-  final wanted = (body['${create.fields.first.name}'] as String).trim().toLowerCase();
+  final wanted = (payload['${create.fields.first.name}'] as String).trim().toLowerCase();
   for (final record in ${n.records}) {
     if (record.$t.toLowerCase() == wanted) {
       return MockResponse.error(

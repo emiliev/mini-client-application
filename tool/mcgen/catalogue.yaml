@@ -161,6 +161,49 @@ resources:
         - {name: subject, label: Subject, label_de: Betreff, max: 60, example: My downloads stopped}
         - {name: message, label: Message, label_de: Nachricht, max: 400, example: The reader stops after page three.}
 
+  - name: events
+    package: mc_fixtures_events
+    doc: An invented crossover event, with its year and how many issues it ran.
+    item: event
+    items: events
+    item_de: Ereignis
+    items_de: Ereignisse
+    title: name
+    id_base: 340000
+    image: banner
+    favourite_kind: event
+    words:
+      - [Amber, Cobalt, Gilded, Hollow, Lantern, Marble, Velvet, Willow]
+      - [Accord, Convergence, Drift, Harvest, Long Night, Turning, Undertow, Unraveling]
+    fields:
+      - {name: year, type: int, min: 1981, max: 2025}
+      - {name: issues, type: int, min: 4, max: 24}
+      - {name: tieIns, type: int, min: 0, max: 40}
+      - {name: concluded, type: bool}
+  - name: reviews
+    package: mc_fixtures_community
+    doc: A reader's review of a comic, with its rating and how many found it helpful.
+    item: review
+    items: reviews
+    item_de: Rezension
+    items_de: Rezensionen
+    title: headline
+    id_base: 350000
+    image: avatar
+    words:
+      - [A bold, A gripping, A quiet, A restless, A tender, An odd, Another fine, Such a clever]
+      - [debut, finale, first issue, page turner, return, run, second act, start]
+    fields:
+      - {name: rating, type: int, min: 1, max: 5}
+      - {name: helpful, type: int, min: 0, max: 80}
+      - {name: spoiler, type: bool}
+      - {name: author, type: String, values: [amber_reader, night_owl, panel_hopper, quiet_collector, inkwell, longbox_lou]}
+    create:
+      id_prefix: rv
+      fields:
+        - {name: headline, label: Headline, label_de: Überschrift, max: 80, example: A slow burn that pays off}
+        - {name: body, label: Review, label_de: Rezension, max: 600, example: The last page changes how the whole run reads.}
+
 modules:
   - id: U01
     path: utility/mc_analysis

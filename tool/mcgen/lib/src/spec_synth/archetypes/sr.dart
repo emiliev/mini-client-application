@@ -332,7 +332,7 @@ SynthResult synthSearch(SynthContext c) {
         'records': f.records,
         'fixture_package': r.package,
         'domain': f.domain,
-        'fixture_sets': f.sets,
+        'fixture_sets': f.packageSets,
         'fixture_set': f.defaultSet,
         'example_query': query,
         'example_title': first,

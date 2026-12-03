@@ -233,7 +233,7 @@ SynthResult synthSectionDetail(SynthContext c) {
         'fixture_sets': [f.defaultSet],
         'env': {
           'fixture_packages': r.package,
-          'fixture_set_lists': f.sets,
+          'fixture_set_lists': f.packageSets,
           'sample_id': '$id',
         },
       },

@@ -255,3 +255,21 @@ Named sets for feature tests (plan 05 §3.4), exported as `editorialFixtureSets`
 ## Snapshots
 
 `test/contract/snapshots/*.json` pin one request each (`request`, `requestBody`, `status`, `body`), run on a fresh default backend. A diff there is a contract change: regenerate with `fvm dart run utility/mc_fixtures_editorial/tool/update_snapshots.dart`, review it, and update this file.
+
+<!-- mcgen fixtures: generated domains (T-0087). Do not edit by hand; edit tool/mcgen/catalogue.yaml. -->
+## Generated domains
+
+`mcgen fixtures` writes these domains from `tool/mcgen/catalogue.yaml` (`lib/src/generated/`, `fixtures/generated_routes.json`). Every list is paged (`offset`, `limit` 1 to 100, default 20), filtered by `<title>StartsWith` (case-insensitive) and ordered by `orderBy` (`<title>` or `-<title>`, default `<title>`); a detail is `404` `<item>_not_found` for an unknown id. The data is the same in every run: no backend seed reaches it.
+
+### `tickets` (`TicketsMockDomain`)
+
+A support ticket a reader opened with the help centre. 32 records, ids 330000 to 330031 in `subject` order, from `Account feedback` to `Trivia request`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/tickets` | the page envelope of `TicketRecord.toJson()` |
+| `GET /v1/tickets/:id` | one `TicketRecord.toJson()` |
+| `POST /v1/me/tickets` | `201` `{id}` (`tk-1`, ...); `401` without a bearer; `400` `invalid_<field>` or `duplicate_subject` with the `parameter` |
+
+Scenarios: `tickets.empty`, `tickets.server_error`. Fixture sets: `editorial.tickets`, `editorial.tickets_empty`.
+<!-- mcgen fixtures: end -->

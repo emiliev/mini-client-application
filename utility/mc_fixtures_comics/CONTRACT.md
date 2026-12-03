@@ -118,3 +118,20 @@ Named sets for feature tests (plan 05 §3.4), exported as `comicsFixtureSets`. A
 ## Snapshots
 
 `test/contract/snapshots/*.json` pin one request each (`request`, `status`, `body`). A diff there is a contract change: regenerate with `fvm dart run utility/mc_fixtures_comics/tool/update_snapshots.dart`, review it, and update this file.
+
+<!-- mcgen fixtures: generated domains (T-0087). Do not edit by hand; edit tool/mcgen/catalogue.yaml. -->
+## Generated domains
+
+`mcgen fixtures` writes these domains from `tool/mcgen/catalogue.yaml` (`lib/src/generated/`, `fixtures/generated_routes.json`). Every list is paged (`offset`, `limit` 1 to 100, default 20), filtered by `<title>StartsWith` (case-insensitive) and ordered by `orderBy` (`<title>` or `-<title>`, default `<title>`); a detail is `404` `<item>_not_found` for an unknown id. The data is the same in every run: no backend seed reaches it.
+
+### `creators` (`CreatorsMockDomain`)
+
+An invented writer or artist, with the role they are best known for. 192 records, ids 320000 to 320191 in `name` order, from `Ada Ashdown` to `Hugo Rowntree`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/creators` | the page envelope of `CreatorRecord.toJson()` |
+| `GET /v1/creators/:id` | one `CreatorRecord.toJson()` |
+
+Scenarios: `creators.empty`, `creators.server_error`. Fixture sets: `comics.creators`, `comics.creators_empty`.
+<!-- mcgen fixtures: end -->

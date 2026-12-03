@@ -61,7 +61,7 @@ Map<String, String> adoptPackage(
   out[sets] = text;
 
   final contract = 'utility/$pkg/CONTRACT.md';
-  out[contract] = _withSection(read(contract), _contractSection(resources));
+  out[contract] = _withSection(read(contract), adoptedContract(resources));
   return out;
 }
 
@@ -134,7 +134,8 @@ String _withSection(String text, String section) {
   return '${text.substring(0, begin)}$section${after.startsWith('\n') ? after.substring(1) : after}';
 }
 
-String _contractSection(List<Resource> resources) {
+/// The generated section of a CONTRACT.md for [resources], with its markers.
+String adoptedContract(List<Resource> resources) {
   final b = StringBuffer()
     ..writeln(contractBegin)
     ..writeln('## Generated domains')

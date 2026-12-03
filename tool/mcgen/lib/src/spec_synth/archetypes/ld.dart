@@ -281,7 +281,7 @@ SynthResult synthListDetail(SynthContext c) {
         'record': {'title': r.title, 'image': r.image},
         'env': {
           'fixture_packages': r.package,
-          'fixture_set_lists': f.sets,
+          'fixture_set_lists': f.packageSets,
           'record_type': f.record,
           'records': f.records,
           'mock_domain': f.domain,

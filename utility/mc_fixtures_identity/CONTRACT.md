@@ -74,7 +74,7 @@ Needs `Authorization: Bearer <access token>`. Response `200`: `{id, email, displ
 
 ### `/v1/me/favourites/:kind/:id`
 
-`kind` is `character`, `comic`, `event` or `series`; anything else is `400` `invalid_parameter` with `parameter: "kind"`. `id` is any string. All three methods need the bearer (`401` `unauthenticated` otherwise).
+`kind` is `character`, `comic`, `event`, `series`, or one of the catalogue resources' `favourite_kind`s (`lib/src/generated/favourite_kinds.dart`, written by `mcgen fixtures` from `tool/mcgen/catalogue.yaml`, T-0087); anything else is `400` `invalid_parameter` with `parameter: "kind"`, whose message lists them all. `id` is any string. All three methods need the bearer (`401` `unauthenticated` otherwise).
 
 | Method | Result |
 |---|---|
