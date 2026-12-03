@@ -1,0 +1,147 @@
+// A package's BDD tests: one `<stem>_test.dart` per `test/feature/*.feature`
+// and one `test/feature/bdd_test_main.dart` that runs them all (one test
+// target per package, plan 05 KD6). This is what the retired Bazel macro
+// `mc_bdd_tests` (tool/bazel/defs.bzl) and rules_dart's `bdd_feature_test` /
+// `bdd_suite_main` did (patch 0003), with the same inputs and options, so the
+// bytes are the same.
+
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:path/path.dart' as p;
+
+import '../workspace.dart';
+import 'bdd_generator.dart';
+
+/// The shared step library: its `lib/src/<group>/**` files are steps
+/// (helpers directly in `lib/src/` are not), imported through its barrel.
+const stepLibrary = 'mc_test_steps';
+
+/// Every scenario runs as `mcTestWidgets`, which moves `T-XXXX-ACn` /
+/// `MC-...` tags into the test name (plan 05 KD4).
+const bddConfig = <String, Object?>{
+  'testMethodName': 'mcTestWidgets',
+  'customHeaders': [
+    "import 'package:flutter_test/flutter_test.dart';",
+    "import 'package:mc_test_utils/mc_test_utils.dart';",
+  ],
+  'dataTableImport': 'package:mc_test_steps/mc_test_steps.dart',
+};
+
+/// The step index of [stepLibraryDir] (root-relative): file name -> URI.
+Map<String, String> sharedSteps(String root, String stepLibraryDir) {
+  final src = p.join(root, stepLibraryDir, 'lib', 'src');
+  final names = <String>{};
+  for (final f in listFiles(src)) {
+    if (f.contains('/') && f.endsWith('.dart')) names.add(p.posix.basename(f));
+  }
+  return {
+    for (final n in names.toList()..sort())
+      n: 'package:$stepLibrary/$stepLibrary.dart',
+  };
+}
+
+/// Generates [pkg]'s BDD tests; returns path inside the package -> bytes.
+Map<String, List<int>> generateBdd({
+  required String root,
+  required Package pkg,
+  required Map<String, String> shared,
+}) {
+  final dir = p.join(root, pkg.dir);
+  final features = [
+    for (final f in listFiles(p.join(dir, 'test', 'feature')))
+      if (!f.contains('/') && f.endsWith('.feature')) 'test/feature/$f',
+  ];
+  // The step files the macro staged: test/feature/step/**, test/feature/util/*.
+  final steps = [
+    for (final f in listFiles(p.join(dir, 'test', 'feature')))
+      if (f.endsWith('.dart') &&
+          (f.startsWith('step/') ||
+              (f.startsWith('util/') && !f.substring(5).contains('/'))))
+        'test/feature/$f',
+  ];
+  final out = <String, List<int>>{};
+  final tests = <String>[];
+  final errors = <String>[];
+  for (final feature in features) {
+    final test = '${feature.substring(0, feature.length - '.feature'.length)}_test.dart';
+    try {
+      out[test] = utf8.encode(generateFeatureTest(
+        input: File(p.join(dir, feature)).readAsStringSync(),
+        inputAsset: feature,
+        package: pkg.name,
+        localSteps: steps,
+        sharedSteps: shared,
+        config: bddConfig,
+        languageVersion: pkg.languageVersion,
+      ));
+      tests.add(test);
+    } on BddGenerationError catch (e) {
+      errors.add('${pkg.dir}/${e.message}');
+    }
+  }
+  if (errors.isNotEmpty) {
+    throw BddGenerationError(errors.join('\n'));
+  }
+  out['test/feature/bdd_test_main.dart'] = utf8.encode(suiteMain(
+    label: '@@//${pkg.dir}:bdd_test_main',
+    outDir: 'test/feature',
+    tests: tests,
+    setup: setupFile(dir),
+  ));
+  return out;
+}
+
+/// The one file under `test/feature/util/` that defines `bddSetUpAll`
+/// (fixture registration), or null.
+String? setupFile(String pkgDir) {
+  final found = <String>[
+    for (final f in listFiles(p.join(pkgDir, 'test', 'feature', 'util')))
+      if (!f.contains('/') &&
+          f.endsWith('.dart') &&
+          RegExp(r'\bvoid\s+bddSetUpAll\s*\(').hasMatch(
+            File(p.join(pkgDir, 'test', 'feature', 'util', f)).readAsStringSync(),
+          ))
+        'test/feature/util/$f',
+  ];
+  if (found.length > 1) {
+    throw BddGenerationError(
+      '$pkgDir: ${found.join(' and ')} both define bddSetUpAll; keep one',
+    );
+  }
+  return found.firstOrNull;
+}
+
+/// The suite entry file, as `bdd_suite_main` wrote it. [tests] and [setup]
+/// are paths inside the package; imports are relative to [outDir].
+String suiteMain({
+  required String label,
+  required String outDir,
+  required List<String> tests,
+  String? setup,
+  String setupFunction = 'bddSetUpAll',
+}) {
+  String relTo(String path) => p.posix.relative(path, from: outDir);
+  String stem(String path) {
+    var s = p.posix.basenameWithoutExtension(path);
+    if (s.endsWith('_test')) s = s.substring(0, s.length - '_test'.length);
+    return s;
+  }
+
+  final sorted = [...tests]..sort();
+  final lines = <String>[
+    '// GENERATED CODE - DO NOT MODIFY BY HAND (bdd_suite_main $label)',
+    '// ignore_for_file: type=lint',
+    "import 'package:flutter_test/flutter_test.dart';",
+    if (setup != null) "import '${relTo(setup)}' as bdd_setup;",
+    for (var i = 0; i < sorted.length; i++)
+      "import '${relTo(sorted[i])}' as t$i;",
+    '',
+    'void main() {',
+    if (setup != null) '  setUpAll(bdd_setup.$setupFunction);',
+    for (var i = 0; i < sorted.length; i++)
+      "  group('${stem(sorted[i])}', t$i.main);",
+    '}',
+  ];
+  return '${lines.join('\n')}\n';
+}
