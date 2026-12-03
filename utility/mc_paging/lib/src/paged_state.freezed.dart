@@ -33,14 +33,14 @@ $PagedStateCopyWith<T, PagedState<T>> get copyWith => _$PagedStateCopyWithImpl<T
 @override
 bool operator ==(Object other) {
   final _this = this as PagedState<T>;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PagedState<T>&&const DeepCollectionEquality().equals(other.items, _this.items)&&const DeepCollectionEquality().equals(other.request, _this.request)&&(identical(other.hasReachedEnd, _this.hasReachedEnd) || other.hasReachedEnd == _this.hasReachedEnd)&&(identical(other.isLoadingMore, _this.isLoadingMore) || other.isLoadingMore == _this.isLoadingMore)&&(identical(other.failure, _this.failure) || other.failure == _this.failure)&&(identical(other.total, _this.total) || other.total == _this.total));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PagedState<T>&&const DeepCollectionEquality().equals(other.items, _this.items)&&(identical(other.request, _this.request) || other.request == _this.request)&&(identical(other.hasReachedEnd, _this.hasReachedEnd) || other.hasReachedEnd == _this.hasReachedEnd)&&(identical(other.isLoadingMore, _this.isLoadingMore) || other.isLoadingMore == _this.isLoadingMore)&&(identical(other.failure, _this.failure) || other.failure == _this.failure)&&(identical(other.total, _this.total) || other.total == _this.total));
 }
 
 
 @override
 int get hashCode {
   final _this = this as PagedState<T>;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.items),const DeepCollectionEquality().hash(_this.request),_this.hasReachedEnd,_this.isLoadingMore,_this.failure,_this.total);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.items),_this.request,_this.hasReachedEnd,_this.isLoadingMore,_this.failure,_this.total);
 }
 
 @override
@@ -74,10 +74,10 @@ class _$PagedStateCopyWithImpl<T,$Res>
 
 /// Create a copy of PagedState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? items = null,Object? request = freezed,Object? hasReachedEnd = null,Object? isLoadingMore = null,Object? failure = freezed,Object? total = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? items = null,Object? request = null,Object? hasReachedEnd = null,Object? isLoadingMore = null,Object? failure = freezed,Object? total = freezed,}) {
   return _then(PagedState(
 items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
-as List<T>,request: freezed == request ? _self.request : request // ignore: cast_nullable_to_non_nullable
+as List<T>,request: null == request ? _self.request : request // ignore: cast_nullable_to_non_nullable
 as PageRequest,hasReachedEnd: null == hasReachedEnd ? _self.hasReachedEnd : hasReachedEnd // ignore: cast_nullable_to_non_nullable
 as bool,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : isLoadingMore // ignore: cast_nullable_to_non_nullable
 as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
@@ -256,13 +256,13 @@ _$PagedStateCopyWith<T, _PagedState<T>> get copyWith => __$PagedStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PagedState<T>&&const DeepCollectionEquality().equals(other.items, _items)&&const DeepCollectionEquality().equals(other.request, request)&&(identical(other.hasReachedEnd, hasReachedEnd) || other.hasReachedEnd == hasReachedEnd)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.total, total) || other.total == total));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PagedState<T>&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.request, request) || other.request == request)&&(identical(other.hasReachedEnd, hasReachedEnd) || other.hasReachedEnd == hasReachedEnd)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.total, total) || other.total == total));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),const DeepCollectionEquality().hash(request),hasReachedEnd,isLoadingMore,failure,total);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),request,hasReachedEnd,isLoadingMore,failure,total);
 }
 
 @override
@@ -295,10 +295,10 @@ class __$PagedStateCopyWithImpl<T,$Res>
 
 /// Create a copy of PagedState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? items = null,Object? request = freezed,Object? hasReachedEnd = null,Object? isLoadingMore = null,Object? failure = freezed,Object? total = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? items = null,Object? request = null,Object? hasReachedEnd = null,Object? isLoadingMore = null,Object? failure = freezed,Object? total = freezed,}) {
   return _then(_PagedState<T>(
 items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
-as List<T>,request: freezed == request ? _self.request : request // ignore: cast_nullable_to_non_nullable
+as List<T>,request: null == request ? _self.request : request // ignore: cast_nullable_to_non_nullable
 as PageRequest,hasReachedEnd: null == hasReachedEnd ? _self.hasReachedEnd : hasReachedEnd // ignore: cast_nullable_to_non_nullable
 as bool,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : isLoadingMore // ignore: cast_nullable_to_non_nullable
 as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
