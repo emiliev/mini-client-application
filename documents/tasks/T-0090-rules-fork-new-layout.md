@@ -34,3 +34,19 @@
 
 ## Log
 - 2026-12-04: Created and dispatched (TL).
+- 2026-12-04 (Engineer, paused by the PO):
+  - **AC1 baseline captured on `origin/main` `d2b2606e`** (scratch, `/tmp/mc-T-0090-eng/before/`, to be copied into `documents/evidence/T-0090/`):
+    - `check`: 1 patch strict on `e7163aab`; flutter queue empty;
+    - `status`;
+    - `checkout ai_rules_dart`: 1 patch applied, fork tree `bd837674…`, `.bazelrc.user` written and then deleted.
+  - **WIP, committed untested** (`bash -n` only): `tool/rules_fork.sh` gets:
+    - `override_block` and `load_pin`, which read `git_override(commit, remote, strip_prefix?)` and `archive_override(...)` with one in-block comment, `# rules_fork: remote=<url> commit=<40-hex> subdir=<dir>`;
+    - `git am --directory=<subdir>` in `checkout` and `check`;
+    - the override pointing at `<fork>/<subdir>`;
+    - `export` with `format-patch --relative=<subdir>`, refusing changes outside the subdir;
+    - `status` printing a `form:` line only for the new layouts, so `main`'s output stays byte-identical.
+  - **Next step:**
+    1. Run `tool/test/rules_fork_test.sh` (the T-0024 suite) to confirm AC1, and re-run `check`, `status` and `checkout` on `main` and diff them against the baseline.
+    2. Add the T-0090-AC2 and AC3 fixture tests to `tool/test/rules_fork_test.sh`: a monorepo fixture with `rules_x/`, in `git_override(strip_prefix)` and `archive_override` (a `file://` tarball) forms; an empty-queue check, a good patch, a bad patch named, an export round trip; plus one Bazel build per form proving the patches apply after `strip_prefix`.
+    3. Update the README section "To move the pin", run `tool/checks/tl_merge_gates.sh`, and hand off.
+  - No Bazel server was started for T-0090. No newer upstream tags were inspected yet for T-0091 (the TL names `rules_dart-v0.38.0` / `rules_flutter-v0.42.0`; not checked).

@@ -8,10 +8,19 @@
 #   tool/rules_fork.sh check [<repo>]         verify every queued patch applies strictly on the pin
 #                                             (git am, no fuzz). Run before merging any queue change.
 #
-# <repo> is ai_rules_dart or ai_rules_flutter. The pin (commit + remote) is read from the
-# git_override in MODULE.bazel. Fork dirs live outside the repo (a Bazel package inside it
-# would be picked up by //...): $MC_FORK_DIR, default ~/.cache/mc-bazel/forks/<worktree>-<hash>/<repo>.
-# Patches are `git format-patch` files in third_party/rules_patches/<repo>/ (patch_strip = 1).
+# <repo> is ai_rules_dart or ai_rules_flutter. The pin is read from that module's override in
+# MODULE.bazel, in either form (T-0090, plan 06 M1):
+#   git_override(module_name, commit, remote, strip_prefix?)   the module is <strip_prefix>/ of the
+#                                                               repository at <commit>, or its root
+#   archive_override(module_name, urls, integrity, strip_prefix) plus one structured comment inside
+#     the block, because an archive names no repository:
+#       # rules_fork: remote=<git url> commit=<40-hex sha> subdir=<module dir in that repo>
+#     (subdir is optional; without it the module is the repository root)
+# Fork dirs live outside the repo (a Bazel package inside it would be picked up by //...):
+# $MC_FORK_DIR, default ~/.cache/mc-bazel/forks/<worktree>-<hash>/<repo>. A fork dir is the whole
+# repository; with a subdir, the override and the patches point at <fork>/<subdir>.
+# Patches are `git format-patch` files in third_party/rules_patches/<repo>/ (patch_strip = 1),
+# with paths relative to the module directory: Bazel applies them after strip_prefix.
 # Export refuses: binary changes in any commit, merge commits, an unfinished `git am`/rebase,
 # a fork HEAD that is not on branch `fork`, and (without --force) fewer patches than the queue has.
 # The final MODULE.bazel must list the exported files in `patches`.
@@ -33,15 +42,53 @@ check_repo() {
   esac
 }
 
-# pin_field <repo> <commit|remote>: value inside the git_override block of that module.
-pin_field() {
-  awk -v mod="$1" -v key="$2" '
-    /git_override\(/ { inb = 1; found = 0; val = "" }
-    inb && $0 ~ "module_name *= *\"" mod "\"" { found = 1 }
-    inb && $0 ~ "^[ \t]*" key " *= *\"" { v = $0; sub(/^[^"]*"/, "", v); sub(/".*/, "", v); val = v }
-    inb && /^\)/ { if (found && val != "") { print val; exit } inb = 0 }
+# override_block <repo>: the git_override(...) or archive_override(...) block of that module, first
+# line included. Blocks start at column 0 and end at a line that starts with `)`.
+override_block() {
+  awk -v mod="$1" '
+    /^(git_override|archive_override)\(/ { inb = 1; buf = ""; found = 0 }
+    inb { buf = buf $0 "\n"; if ($0 ~ "module_name *= *\"" mod "\"") found = 1 }
+    inb && /^\)/ { if (found) { printf "%s", buf; exit } inb = 0 }
   ' "$MODULE"
 }
+
+# PIN_FORM, PIN_COMMIT, PIN_REMOTE, PIN_SUBDIR, PIN_STRIP for <repo>; dies on a malformed pin.
+load_pin() {
+  local repo="$1" block attr
+  block="$(override_block "$repo")"
+  [[ -n "$block" ]] || die "no git_override or archive_override for $repo in MODULE.bazel"
+  # attr <key>: the string value of `key = "..."` in the block (not in a comment).
+  attr() { printf '%s\n' "$block" | sed -n "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*\"\\([^\"]*\\)\".*/\\1/p" | head -1; }
+  PIN_FORM="${block%%(*}"
+  PIN_STRIP="$(attr strip_prefix)"
+  if [[ "$PIN_FORM" == git_override ]]; then
+    PIN_COMMIT="$(attr commit)"; PIN_REMOTE="$(attr remote)"; PIN_SUBDIR="$PIN_STRIP"
+    [[ -n "$PIN_COMMIT" && -n "$PIN_REMOTE" ]] || die "git_override($repo) needs commit and remote in MODULE.bazel"
+  else
+    local meta n
+    n="$(printf '%s\n' "$block" | grep -c '^[[:space:]]*# rules_fork:' || true)"
+    [[ "$n" == 1 ]] || die "archive_override($repo) needs exactly one comment line inside the block:
+    # rules_fork: remote=<git url> commit=<40-hex sha> subdir=<module dir>   (found $n)"
+    meta="$(printf '%s\n' "$block" | sed -n 's/^[[:space:]]*# rules_fork:[[:space:]]*//p')"
+    PIN_COMMIT=""; PIN_REMOTE=""; PIN_SUBDIR=""
+    local kv
+    for kv in $meta; do
+      case "$kv" in
+        remote=*) PIN_REMOTE="${kv#remote=}" ;;
+        commit=*) PIN_COMMIT="${kv#commit=}" ;;
+        subdir=*) PIN_SUBDIR="${kv#subdir=}" ;;
+        *) die "archive_override($repo): unknown rules_fork key '$kv' (want remote=, commit=, subdir=)" ;;
+      esac
+    done
+    [[ -n "$PIN_REMOTE" ]] || die "archive_override($repo): the rules_fork comment has no remote="
+    [[ "$PIN_COMMIT" =~ ^[0-9a-f]{40}$ ]] || die "archive_override($repo): the rules_fork comment needs commit=<40-hex sha>"
+  fi
+  [[ "$PIN_SUBDIR" != /* && "$PIN_SUBDIR" != *..* ]] || die "$repo: module subdir '$PIN_SUBDIR' must be relative"
+  PIN_SUBDIR="${PIN_SUBDIR%/}"
+}
+
+# am_dir_args: `git am` options that re-root a module-relative patch into the repository.
+am_dir_args() { [[ -n "$PIN_SUBDIR" ]] && printf -- '--directory=%s\n' "$PIN_SUBDIR"; return 0; }
 
 fork_dir() {
   if [[ -n "${MC_FORK_DIR:-}" ]]; then echo "$MC_FORK_DIR/$1"; return; fi
@@ -84,23 +131,26 @@ write_override() {  # repo, abs path
 cmd_checkout() {
   local repo="${1:-}"; check_repo "$repo"
   local commit remote dir
-  commit="$(pin_field "$repo" commit)"; remote="$(pin_field "$repo" remote)"
-  [[ -n "$commit" && -n "$remote" ]] || die "no git_override pin for $repo in MODULE.bazel"
-  remote="${MC_FORK_REMOTE:-$remote}"
+  load_pin "$repo"
+  commit="$PIN_COMMIT"; remote="${MC_FORK_REMOTE:-$PIN_REMOTE}"
   dir="$(fork_dir "$repo")"
   [[ ! -e "$dir" ]] || die "$dir already exists; remove it first (or run 'export' to keep its commits)"
   mkdir -p "$(dirname "$dir")"
   git clone --quiet "$remote" "$dir"
   git -C "$dir" checkout --quiet -b fork "$commit"
+  if [[ -n "$PIN_SUBDIR" && ! -d "$dir/$PIN_SUBDIR" ]]; then
+    die "module subdir '$PIN_SUBDIR' does not exist at $commit (fork left in $dir)"
+  fi
   local p
   load_queue "$repo"
   for p in ${QUEUE[@]+"${QUEUE[@]}"}; do
-    git -C "$dir" -c user.name=fork -c user.email=fork@localhost am --quiet "$p" \
+    git -C "$dir" -c user.name=fork -c user.email=fork@localhost am --quiet $(am_dir_args) "$p" \
       || die "queued patch $(basename "$p") does not apply to $commit (fork left in $dir)"
   done
   dir="$(cd "$dir" && pwd -P)"
-  write_override "$repo" "$dir"
+  write_override "$repo" "$dir${PIN_SUBDIR:+/$PIN_SUBDIR}"
   echo "fork: $dir (branch 'fork', pin $commit, ${#QUEUE[@]} queued patch(es) applied)"
+  [[ -z "$PIN_SUBDIR" ]] || echo "module: $dir/$PIN_SUBDIR ($PIN_FORM, subdir '$PIN_SUBDIR')"
   echo "wrote $RC_USER (absolute --override_module)"
 }
 
@@ -109,7 +159,8 @@ cmd_export() {
   if [[ "${1:-}" == "--force" ]]; then force=1; shift; fi
   local repo="${1:-}"; check_repo "$repo"
   local commit dir
-  commit="$(pin_field "$repo" commit)"; dir="$(fork_dir "$repo")"
+  load_pin "$repo"
+  commit="$PIN_COMMIT"; dir="$(fork_dir "$repo")"
   [[ -d "$dir/.git" ]] || die "no fork checkout at $dir (run: tool/rules_fork.sh checkout $repo)"
   local g
   for g in rebase-apply rebase-merge; do
@@ -133,6 +184,19 @@ $merges"
     echo "$bin" | sed 's/^/  /' >&2
     exit 1
   fi
+  # With a module subdir, a patch is relative to it (format-patch --relative), so a change outside
+  # it could not be expressed and would be dropped silently: refuse it, naming the files.
+  local rel=()
+  if [[ -n "$PIN_SUBDIR" ]]; then
+    local outside
+    outside="$(git -C "$dir" log --name-only --format= "$commit..HEAD" | grep -v -e '^$' -e "^$PIN_SUBDIR/" | sort -u || true)"
+    if [[ -n "$outside" ]]; then
+      echo "rules_fork: refusing to export, change(s) outside the module subdir '$PIN_SUBDIR/':" >&2
+      echo "$outside" | sed 's/^/  /' >&2
+      exit 1
+    fi
+    rel=("--relative=$PIN_SUBDIR")
+  fi
   local count
   count="$(git -C "$dir" rev-list --count "$commit..HEAD")"
   load_queue "$repo"
@@ -141,7 +205,7 @@ $merges"
   fi
   local out; out="$(mktemp -d)"
   trap 'rm -rf "${out:-}"' EXIT
-  git -C "$dir" format-patch --quiet --no-signature --zero-commit --no-stat --no-binary -o "$out" "$commit..HEAD"
+  git -C "$dir" format-patch --quiet --no-signature --zero-commit --no-stat --no-binary ${rel[@]+"${rel[@]}"} -o "$out" "$commit..HEAD"
   if grep -lE '^Binary files |^GIT binary patch' "$out"/*.patch >/dev/null 2>&1; then
     die "export produced a binary hunk; refusing"
   fi
@@ -162,8 +226,8 @@ $merges"
 # merging any queue change. Uses the fork dir or the pin cache when it has the pin; else fetches.
 cmd_check_one() {
   local repo="$1" commit remote src work p n=0
-  commit="$(pin_field "$repo" commit)"; remote="${MC_FORK_REMOTE:-$(pin_field "$repo" remote)}"
-  [[ -n "$commit" ]] || die "no git_override pin for $repo in MODULE.bazel"
+  load_pin "$repo"
+  commit="$PIN_COMMIT"; remote="${MC_FORK_REMOTE:-$PIN_REMOTE}"
   load_queue "$repo"
   if [[ ${#QUEUE[@]} -eq 0 ]]; then echo "check $repo: queue empty, OK"; return 0; fi
   src="$(fork_dir "$repo")"
@@ -176,8 +240,12 @@ cmd_check_one() {
   work="$(mktemp -d)"
   git clone --quiet --shared --no-checkout "$src" "$work/w"
   git -C "$work/w" checkout --quiet -b check "$commit"
+  if [[ -n "$PIN_SUBDIR" && ! -d "$work/w/$PIN_SUBDIR" ]]; then
+    echo "rules_fork: module subdir '$PIN_SUBDIR' does not exist at pin ${commit:0:12} ($repo)" >&2
+    rm -rf "$work"; return 1
+  fi
   for p in "${QUEUE[@]}"; do
-    if ! git -C "$work/w" -c user.name=check -c user.email=check@localhost am --quiet "$p" >"$work/log" 2>&1; then
+    if ! git -C "$work/w" -c user.name=check -c user.email=check@localhost am --quiet $(am_dir_args) "$p" >"$work/log" 2>&1; then
       echo "rules_fork: patch $(basename "$p") does not apply strictly on pin ${commit:0:12} ($repo):" >&2
       sed 's/^/  /' "$work/log" >&2
       rm -rf "$work"; return 1
@@ -199,13 +267,18 @@ cmd_status() {
   local repo rc=0
   for repo in ai_rules_dart ai_rules_flutter; do
     local commit dir f queued listed
-    commit="$(pin_field "$repo" commit)"; dir="$(fork_dir "$repo")"
+    load_pin "$repo"
+    commit="$PIN_COMMIT"; dir="$(fork_dir "$repo")"
     load_queue "$repo"
     queued=""
     for f in ${QUEUE[@]+"${QUEUE[@]}"}; do queued="$queued$(basename "$f")"$'\n'; done
     listed="$(listed_patches "$repo")"$'\n'
     [[ "$listed" == $'\n' ]] && listed=""
     echo "$repo: pin ${commit:0:12}, queue ${#QUEUE[@]} patch(es)"
+    # Printed only for the new layouts, so a plain git_override reports exactly what it did before.
+    if [[ "$PIN_FORM" != git_override || -n "$PIN_SUBDIR" ]]; then
+      echo "  form: $PIN_FORM, remote $PIN_REMOTE, module subdir '${PIN_SUBDIR:-.}'${PIN_STRIP:+, strip_prefix '$PIN_STRIP'}"
+    fi
     if [[ "$queued" == "$listed" ]]; then
       echo "  MODULE.bazel: patches match the queue (names and order)"
     else
