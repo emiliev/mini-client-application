@@ -68,3 +68,29 @@ The codegen class is gone: it was 8.2 to 9.9 GiB in campaign 1. `kernel_worker` 
 - The first critical-path lever for B1 and B4 is the single 23 to 26 s pub-closure kernel module compile.
 - Campaign 1's incremental findings H1, H4 and H5 no longer apply to this tree; they remain upstream material (U-0001).
 - If the rules migration goes ahead (plan 06), these numbers are the "before" for its M0 step: the new rules change the kernel compiler, so every figure here will move.
+
+
+## Growth point 1: after generation wave 1 (2026-12-03)
+The same cells on `origin/main` at `0b96f075`, after T-0087 wave 1 added 9 generated feature modules (run `20261203T1435-S0-N-0b96f07`, summary `documents/perf/runs/20261203T1435-S0-N-0b96f07.md`). Three repeats per cell, AC power, an exclusive window, none contaminated.
+
+| | 71 packages, 11 features | 80 packages, 20 features | Change |
+|---|---|---|---|
+| Tests in `//...` | 249 | 280 | +12 % |
+| `source` hand + scaffold LOC | 41,931 | 47,580 | +13 % |
+| Committed generated LOC | about 36,100 | about 47,500 | +32 % |
+
+| Build | Wall, before → after | Peak Σfootprint | Spawns | CPU s |
+|---|---|---|---|---|
+| B1 sim app, arm D | 43.9 → 45.2 s (+3 %) | 4.1 → 4.0 GiB | 453 → 480 | 349 → 355 |
+| B1 null build, warm | 0.20 → 0.22 s | 4.0 → 3.9 GiB | 0 | |
+| B2 device `App.framework` | 17.4 → 18.5 s (+6 %) | 2.1 → 2.2 GiB | 170 → 188 | 51 → 53 |
+| B3 host tests, arm D | 116.4 → 117.0 s (+1 %) | 10.9 → 10.9 GiB | 2,416 → 2,698 | 908 → 989 |
+| B3 host tests, arm T | 130.5 → 138.8 s (+6 %) | 5.1 → 4.9 GiB | 2,416 → 2,698 | 670 → 822 |
+| B4 lint, arm D | 61.5 → 71.2 s (**+16 %**) | 10.7 → 10.3 GiB | 2,401 → 2,674 | 520 → 631 |
+
+Reading it, with one caution: two sizes cannot fit an exponent (K10 needs at least three).
+- **Memory is flat.** Peaks are set by the worker pools and the largest single compile, not by the number of packages, at this size.
+- **App builds grow slowly:** +3 % and +6 % wall time for 13 % more source. Their critical path is still one pub-closure kernel module (B1) and the whole-program kernel compile (B2).
+- **Lint grows fastest:** +16 % wall time and +21 % CPU for 11 % more spawns. Analysis work per target is the suspect (F-0084, P-134 c: it grows with targets × closure size). Watch this cell in the next waves.
+- **The test build's wall time is flat** on arm D because its critical path is one long BDD target (39 s); CPU grows 9 %. On arm T, with capped workers, the extra work shows as +6 % wall time.
+- The null build stays at 0.2 s.
