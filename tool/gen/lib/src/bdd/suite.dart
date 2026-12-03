@@ -97,18 +97,58 @@ Map<String, List<int>> generateBdd({
   return out;
 }
 
-/// The one file under `test/feature/util/` that defines `bddSetUpAll`
-/// (fixture registration), or null.
+/// `bddSetUpAll` as the suite main may call it: `void`, `Future<void>` or
+/// `FutureOr<void>` (`setUpAll` takes any of them).
+final setupFunctionRe = RegExp(
+  r'(^|[\s;}])(void|Future<void>|FutureOr<void>)\s+bddSetUpAll\s*\(',
+  multiLine: true,
+);
+
+/// The setup file the suite main calls `bddSetUpAll` of, as a path inside
+/// the package, or null.
+///
+/// The package's BUILD file decides, so the main and the Bazel target agree
+/// by construction: the `setup` of its `mc_bdd_tests(...)` (none: no
+/// setup). Without a BUILD file that calls `mc_bdd_tests` (a module `mcgen
+/// gen` has just written, before `mcgen buildgen`), the one file under
+/// `test/feature/` that defines `bddSetUpAll`.
 String? setupFile(String pkgDir) {
+  final build = File(p.join(pkgDir, 'BUILD.bazel'));
+  final text = build.existsSync() ? build.readAsStringSync() : '';
+  final call = RegExp(
+    r'^mc_bdd_tests\((.*?)^\)',
+    multiLine: true,
+    dotAll: true,
+  ).firstMatch(text);
+  if (call != null) {
+    final declared = RegExp(
+      r'''^\s*setup\s*=\s*"([^"]+)"''',
+      multiLine: true,
+    ).firstMatch(call[1]!)?[1];
+    if (declared == null) return null;
+    final f = File(p.join(pkgDir, declared));
+    if (!declared.startsWith('test/feature/') || !f.existsSync()) {
+      throw BddGenerationError(
+        '$pkgDir/BUILD.bazel: mc_bdd_tests(setup = "$declared") is not a file '
+        'under test/feature/',
+      );
+    }
+    if (!setupFunctionRe.hasMatch(f.readAsStringSync())) {
+      throw BddGenerationError(
+        '$pkgDir/$declared: mc_bdd_tests names it as setup, but it defines no '
+        '`void`, `Future<void>` or `FutureOr<void>` bddSetUpAll()',
+      );
+    }
+    return declared;
+  }
   final found = <String>[
-    for (final f in listFiles(p.join(pkgDir, 'test', 'feature', 'util')))
-      if (!f.contains('/') &&
-          f.endsWith('.dart') &&
-          RegExp(r'\bvoid\s+bddSetUpAll\s*\(').hasMatch(
-            File(p.join(pkgDir, 'test', 'feature', 'util', f))
-                .readAsStringSync(),
+    for (final f in listFiles(p.join(pkgDir, 'test', 'feature')))
+      if (f.endsWith('.dart') &&
+          !isGenerated('test/feature/$f') &&
+          setupFunctionRe.hasMatch(
+            File(p.join(pkgDir, 'test', 'feature', f)).readAsStringSync(),
           ))
-        'test/feature/util/$f',
+        'test/feature/$f',
   ];
   if (found.length > 1) {
     throw BddGenerationError(

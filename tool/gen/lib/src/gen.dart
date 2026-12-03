@@ -105,6 +105,24 @@ Map<String, List<int>> committedOutputs(String pkgDir) => {
     if (isGenerated(f)) f: File(p.join(pkgDir, f)).readAsBytesSync(),
 };
 
+/// Whether the root resolution at [root] is missing or older than the root
+/// `pubspec.yaml`, `pubspec.lock` or the `pubspec.yaml` of a member in
+/// [memberDirs] (root-relative).
+bool rootConfigStale(String root, Iterable<String> memberDirs) {
+  final cfg = File(p.join(root, '.dart_tool', 'package_config.json'));
+  if (!cfg.existsSync()) return true;
+  final resolved = cfg.lastModifiedSync();
+  for (final rel in [
+    'pubspec.yaml',
+    'pubspec.lock',
+    for (final d in memberDirs) '$d/pubspec.yaml',
+  ]) {
+    final f = File(p.join(root, rel));
+    if (f.existsSync() && f.lastModifiedSync().isAfter(resolved)) return true;
+  }
+  return false;
+}
+
 /// Runs `tool/gen.sh`; returns the exit code.
 Future<int> runGen(GenOptions o, {IOSink? log, IOSink? errors}) async {
   final out = log ?? stdout;
@@ -127,6 +145,22 @@ Future<int> runGen(GenOptions o, {IOSink? log, IOSink? errors}) async {
       : [
           for (final d in dirs) all.firstWhere((x) => x.dir == d),
         ];
+  // `mcgen wire` adds members and first-party deps by editing pubspec.yaml
+  // files, not the lock: the root resolution is refreshed whenever any of
+  // them is newer than it (P-131 (a)).
+  if (rootConfigStale(o.root, [for (final x in all) x.dir])) {
+    final r = await Process.run(o.dart, [
+      'pub',
+      'get',
+      '--offline',
+    ], workingDirectory: o.root);
+    if (r.exitCode != 0) {
+      err.writeln(
+        'gen: `dart pub get --offline` at the root failed (exit ${r.exitCode}):\n${r.stdout}${r.stderr}',
+      );
+      return 1;
+    }
+  }
   if (!o.check) {
     return await _generate(o.root, selected, o, out, err) ? 0 : 1;
   }
@@ -183,7 +217,7 @@ Future<int> runGen(GenOptions o, {IOSink? log, IOSink? errors}) async {
 }
 
 /// What `--check` copies: the root's pubspec and resolution, and each
-/// member's pubspec, l10n.gen.yaml, lib/ and test/ (every generator input
+/// member's pubspec, l10n.gen.yaml, BUILD.bazel, lib/ and test/ (every generator input
 /// and output; nothing else is read).
 void _copyTree(String from, String to, List<Package> all) {
   void copy(String rel) {
@@ -199,6 +233,8 @@ void _copyTree(String from, String to, List<Package> all) {
   for (final pkg in all) {
     copy('${pkg.dir}/pubspec.yaml');
     copy('${pkg.dir}/l10n.gen.yaml');
+    // The BDD suite's setup is the BUILD file's (bdd/suite.dart).
+    copy('${pkg.dir}/BUILD.bazel');
     for (final sub in ['lib', 'test']) {
       for (final f in listFiles(p.join(from, pkg.dir, sub))) {
         // Goldens and fixtures are no generator's input.
@@ -258,7 +294,25 @@ Future<bool> _generate(
         ok = false;
         continue;
       }
-      final line = _apply(p.join(root, pkg.dir), res.outputs!);
+      final pkgDir = p.join(root, pkg.dir);
+      final unowned = [
+        for (final path in committedOutputs(pkgDir).keys)
+          if (!res.outputs!.containsKey(path) &&
+              !provablyGenerated(pkgDir, path))
+            path,
+      ];
+      if (unowned.isNotEmpty) {
+        // Never deleted: a hand-written file that merely matches a pattern.
+        for (final path in unowned) {
+          err.writeln(
+            'UNOWNED ${pkg.dir}/$path: looks generated (MC_GENERATED_DART) '
+            'but no generator owns it; rename it or move it',
+          );
+        }
+        ok = false;
+        continue;
+      }
+      final line = _apply(pkgDir, res.outputs!);
       if (!quiet) out.writeln('GEN ${pkg.dir}: $line');
     }
     if (!ok) return false;
@@ -401,13 +455,26 @@ Future<_Result> _generatePackage(_Context ctx, Package pkg) async {
         entrypointCache: ctx.cache,
         label: pkg.dir,
       );
+      final rejected = <String>[];
       for (final sub in const ['lib', 'test']) {
         for (final f in listFiles(p.join(o, sub))) {
           final rel = '$sub/$f';
-          if (isGenerated(rel) && !view.containsKey(rel) && keep(rel)) {
+          if (view.containsKey(rel)) continue;
+          if (isGenerated(rel) && keep(rel)) {
             outputs[rel] = File(p.join(o, rel)).readAsBytesSync();
+          } else if (rel.endsWith('.dart')) {
+            // A generator wrote it, but no pattern places it (an
+            // @InjectableInit outside lib/src/di/): never dropped silently.
+            rejected.add(rel);
           }
         }
+      }
+      if (rejected.isNotEmpty) {
+        throw GenError(
+          '${pkg.dir}: ${tool.name} generated ${rejected.join(', ')}, outside '
+          'the generated-file patterns (MC_GENERATED_DART); move its input '
+          '(for injectable, the @InjectableInit file belongs in lib/src/di/)',
+        );
       }
     }
     if (needs.bdd) {

@@ -39,6 +39,9 @@ Directory _workspace() {
     'pkg/greeting/test/feature/util/greeting_env.dart',
     'void bddSetUpAll() {}\n',
   );
+  // The resolution is newer than every pubspec (no pub get in the tests).
+  File(p.join(root.path, '.dart_tool/package_config.json'))
+      .setLastModifiedSync(DateTime.now().add(const Duration(hours: 1)));
   return root;
 }
 
@@ -134,7 +137,7 @@ void main() {
             .writeAsStringSync('// edited\n');
         File(file('test/feature/bdd_test_main.dart')).deleteSync();
         File(file('test/feature/old_test.dart'))
-            .writeAsStringSync('// left over\n');
+            .writeAsStringSync('$generatedHeader\n// left over\n');
         final (code, out) = await _gen(root, check: true);
         expect(code, 1);
         expect(
@@ -191,6 +194,171 @@ void main() {
           '"the app is running" -> test/feature/step/the_app_is_running.dart',
         ),
       );
+    });
+  });
+
+  group('review round: never delete what no generator owns', () {
+    late Directory root;
+    setUp(() => root = _workspace());
+    tearDown(() => root.deleteSync(recursive: true));
+    String file(String rel) => p.join(root.path, 'pkg/greeting', rel);
+
+    for (final (name, rel) in [
+      (
+        'a hand-written test/feature test',
+        'test/feature/manual_widget_test.dart',
+      ),
+      ('an l10n look-alike', 'lib/src/l10n/foo_l10n_ext.dart'),
+      ('a .g.dart no part names', 'lib/src/notes.g.dart'),
+    ]) {
+      test(
+        'T-0086-AC1_unowned: $name is an error naming it, never deleted',
+        () async {
+          expect((await _gen(root)).$1, 0);
+          File(file(rel))
+            ..parent.createSync(recursive: true)
+            ..writeAsStringSync('// hand-written\nvoid f() {}\n');
+          final want = 'UNOWNED pkg/greeting/$rel: looks generated';
+          // Write mode refuses and keeps the file.
+          final e1 = _Sink();
+          final (w, _) = await _gen(root, errors: e1);
+          expect(w, 1);
+          expect(e1.text, contains(want));
+          expect(File(file(rel)).existsSync(), isTrue);
+          // --check reports it, exits non-zero, and gives no advice to
+          // regenerate (which would delete it).
+          final e2 = _Sink();
+          final (c, out) = await _gen(root, check: true, errors: e2);
+          expect(c, 1);
+          expect(e2.text, contains(want));
+          expect('$out${e2.text}', isNot(contains('Run tool/gen.sh')));
+          expect(File(file(rel)).existsSync(), isTrue);
+        },
+      );
+    }
+
+    test(
+      'T-0086-AC1_provably_generated: header, part, feature or l10n options',
+      () {
+        final pkg = p.join(root.path, 'pkg/greeting');
+        void write(String rel, String text) => File(p.join(pkg, rel))
+          ..parent.createSync(recursive: true)
+          ..writeAsStringSync(text);
+        write('lib/src/a.g.dart', '$generatedHeader\n');
+        write('lib/src/b.dart', "part 'b.freezed.dart';\n");
+        write('lib/src/b.freezed.dart', 'x\n');
+        write('lib/src/c.freezed.dart', 'x\n');
+        write('test/feature/greeting_test.dart', 'x\n');
+        write('test/feature/other_test.dart', 'x\n');
+        write('lib/src/l10n/g_l10n_de.dart', 'x\n');
+        expect(provablyGenerated(pkg, 'lib/src/a.g.dart'), isTrue);
+        expect(provablyGenerated(pkg, 'lib/src/b.freezed.dart'), isTrue);
+        expect(provablyGenerated(pkg, 'lib/src/c.freezed.dart'), isFalse);
+        expect(
+          provablyGenerated(pkg, 'test/feature/greeting_test.dart'),
+          isTrue,
+        );
+        expect(provablyGenerated(pkg, 'test/feature/other_test.dart'), isFalse);
+        expect(
+          provablyGenerated(pkg, 'test/feature/bdd_test_main.dart'),
+          isTrue,
+        );
+        expect(provablyGenerated(pkg, 'lib/src/l10n/g_l10n_de.dart'), isFalse);
+        write(
+          'l10n.gen.yaml',
+          'arb-dir: lib/src/l10n\noutput-dir: lib/src/l10n\noutput-localization-file: g_l10n.dart\n',
+        );
+        expect(provablyGenerated(pkg, 'lib/src/l10n/g_l10n_de.dart'), isTrue);
+      },
+    );
+  });
+
+  group('review round: the BUILD file decides the BDD setup', () {
+    late Directory root;
+    setUp(() => root = _workspace());
+    tearDown(() => root.deleteSync(recursive: true));
+    String file(String rel) => p.join(root.path, 'pkg/greeting', rel);
+    void build(String setup) => File(file('BUILD.bazel')).writeAsStringSync(
+      'mc_bdd_tests(\n    name = "bdd_test",\n'
+      '    features = glob(["test/feature/*.feature"]),\n$setup)\n',
+    );
+
+    test(
+      'T-0086-AC1_setup_declared: an async setup anywhere under test/feature/',
+      () async {
+        File(file('test/feature/util/greeting_env.dart')).deleteSync();
+        File(file('test/feature/fixtures/sets.dart'))
+          ..parent.createSync(recursive: true)
+          ..writeAsStringSync('Future<void> bddSetUpAll() async {}\n');
+        build('    setup = "test/feature/fixtures/sets.dart",\n');
+        expect((await _gen(root)).$1, 0);
+        final main = File(file('test/feature/bdd_test_main.dart'))
+            .readAsStringSync();
+        expect(main, contains("import 'fixtures/sets.dart' as bdd_setup;"));
+        expect(main, contains('setUpAll(bdd_setup.bddSetUpAll);'));
+      },
+    );
+
+    test(
+      'T-0086-AC1_setup_found: without a BUILD file, FutureOr<void> counts',
+      () async {
+        File(file('test/feature/util/greeting_env.dart')).writeAsStringSync(
+          "import 'dart:async';\n\nFutureOr<void> bddSetUpAll() {}\n",
+        );
+        expect((await _gen(root)).$1, 0);
+        expect(
+          File(file('test/feature/bdd_test_main.dart')).readAsStringSync(),
+          contains('setUpAll(bdd_setup.bddSetUpAll);'),
+        );
+      },
+    );
+
+    test('T-0086-AC1_setup_none: a BUILD without setup gets a main without setUpAll', () async {
+      build('');
+      expect((await _gen(root)).$1, 0);
+      expect(
+        File(file('test/feature/bdd_test_main.dart')).readAsStringSync(),
+        isNot(contains('setUpAll')),
+      );
+    });
+
+    test('T-0086-AC1_setup_mismatch: a declared setup without bddSetUpAll fails', () async {
+      File(file('test/feature/util/other.dart'))
+          .writeAsStringSync('void x() {}\n');
+      build('    setup = "test/feature/util/other.dart",\n');
+      final errors = _Sink();
+      expect((await _gen(root, errors: errors)).$1, 1);
+      expect(
+        errors.text,
+        contains(
+          'defines no `void`, `Future<void>` or `FutureOr<void>` bddSetUpAll()',
+        ),
+      );
+    });
+
+    test('T-0086-AC1_setup_check: --check sees a main the BUILD file disagrees with', () async {
+      build('    setup = "test/feature/util/greeting_env.dart",\n');
+      expect((await _gen(root)).$1, 0);
+      build('');
+      final (code, out) = await _gen(root, check: true);
+      expect(code, 1);
+      expect(
+        out,
+        contains('STALE pkg/greeting/test/feature/bdd_test_main.dart'),
+      );
+    });
+  });
+
+  group('review round: the root resolution', () {
+    test('T-0086-AC1_stale_root_config: a member pubspec newer than the resolution', () {
+      final root = _workspace();
+      addTearDown(() => root.deleteSync(recursive: true));
+      expect(rootConfigStale(root.path, ['pkg/greeting']), isFalse);
+      File(p.join(root.path, 'pkg/greeting/pubspec.yaml'))
+          .setLastModifiedSync(DateTime.now().add(const Duration(hours: 2)));
+      expect(rootConfigStale(root.path, ['pkg/greeting']), isTrue);
+      File(p.join(root.path, '.dart_tool/package_config.json')).deleteSync();
+      expect(rootConfigStale(root.path, const []), isTrue);
     });
   });
 

@@ -56,6 +56,57 @@ final _generatedRes = [
 /// Whether [rel] (a path inside a package) is a generator output.
 bool isGenerated(String rel) => _generatedRes.any((r) => r.hasMatch(rel));
 
+/// The first line every generator but gen-l10n writes.
+const generatedHeader = '// GENERATED CODE - DO NOT MODIFY BY HAND';
+
+/// Whether the file [rel] of the package at [pkgDir], which matches the
+/// generated patterns, is provably a generator's: it carries the generated
+/// header, or an input of its generator names it (a `part` directive, a
+/// sibling `.feature`, the package's gen-l10n options). A hand-written file
+/// that merely matches a pattern is not, and is never deleted.
+bool provablyGenerated(String pkgDir, String rel) {
+  final f = File(p.join(pkgDir, rel));
+  if (f.existsSync()) {
+    final raf = f.openSync();
+    final head = String.fromCharCodes(raf.readSync(generatedHeader.length));
+    raf.closeSync();
+    if (head == generatedHeader) return true;
+  }
+  final base = p.posix.basename(rel);
+  final dir = p.posix.dirname(rel);
+  final part = RegExp(r'^(.*)\.(g|freezed)\.dart$').firstMatch(base);
+  if (part != null) {
+    final host = File(p.join(pkgDir, dir, '${part[1]}.dart'));
+    return host.existsSync() &&
+        RegExp(
+          '''^part\\s+['"]${RegExp.escape(base)}['"];''',
+          multiLine: true,
+        ).hasMatch(host.readAsStringSync());
+  }
+  if (dir == 'test/feature') {
+    if (base == 'bdd_test_main.dart') {
+      return Directory(p.join(pkgDir, dir))
+          .listSync()
+          .any((e) => e.path.endsWith('.feature'));
+    }
+    final stem = base.substring(0, base.length - '_test.dart'.length);
+    return File(p.join(pkgDir, dir, '$stem.feature')).existsSync();
+  }
+  if (dir == 'lib/src/l10n') {
+    final opts = File(p.join(pkgDir, 'l10n.gen.yaml'));
+    if (!opts.existsSync()) return false;
+    final y = loadYaml(opts.readAsStringSync());
+    if (y is! YamlMap) return false;
+    final out = '${y['output-dir'] ?? y['arb-dir'] ?? ''}';
+    final file = '${y['output-localization-file'] ?? ''}';
+    if (out != dir || !file.endsWith('.dart')) return false;
+    final stem = file.substring(0, file.length - '.dart'.length);
+    return base == file ||
+        (base.startsWith('${stem}_') && base.endsWith('.dart'));
+  }
+  return false;
+}
+
 /// `/`-separated path of [path] relative to [from].
 String rel(String path, String from) =>
     p.posix.joinAll(p.split(p.relative(path, from: from)));

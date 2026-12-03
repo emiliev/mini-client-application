@@ -172,11 +172,12 @@ class FeaturePackage {
       if (f.path.startsWith('test/feature/step/')) f,
   ];
 
-  /// The env BDD runs once (`void bddSetUpAll()`), if any.
+  /// The env BDD runs once (`void`, `Future<void>` or `FutureOr<void>` `bddSetUpAll()`, as tool/gen.sh accepts), if any.
   String? get env {
     for (final f in util) {
       if (f.path == 'test/feature/util/${name}_env.dart' ||
-          RegExp(r'\bvoid bddSetUpAll\(').hasMatch(f.text)) {
+          RegExp(r'\b(void|Future<void>|FutureOr<void>)\s+bddSetUpAll\s*\(')
+              .hasMatch(f.text)) {
         return f.path;
       }
     }

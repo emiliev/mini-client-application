@@ -44,15 +44,18 @@ def mc_bdd_tests(
     `flutter_test` named `name` over them; no generator runs in the build.
 
     Args:
-        name: The test target, by convention `bdd_test`.
+        name: The test target; must be `bdd_test`.
         lib: The package's library target.
         package_name: The Dart package name.
-        features: The `.feature` files (`glob(["test/feature/*.feature"])`);
-            each needs its committed `<stem>_test.dart`.
+        features: The `.feature` files, all directly under `test/feature/`
+            (`glob(["test/feature/*.feature"])`); each needs its committed
+            `<stem>_test.dart`.
         steps: Hand-written step and util files (`test/feature/step/*.dart`,
             `test/feature/util/*.dart`).
-        setup: Optional Dart file under `test/feature/` with
-            `void bddSetUpAll()`, run once in `setUpAll` (fixture sets).
+        setup: Optional Dart file under `test/feature/` with a `void`,
+            `Future<void>` or `FutureOr<void>` `bddSetUpAll()`, run once in
+            `setUpAll` (fixture sets). tool/gen.sh reads it from this call, so
+            the committed suite main imports exactly this file.
         deps: Extra deps of the step files.
         data: Extra runfiles (fixture assets). The DS fonts are always added.
         language_version: The package's language version.
@@ -61,16 +64,23 @@ def mc_bdd_tests(
         tags: Extra test tags; `bdd` is always added.
         **kwargs: Passed to `flutter_test`.
     """
+    if name != "bdd_test":
+        fail(("mc_bdd_tests(name = %r): the target must be named \"bdd_test\": " +
+              "tool/gen.sh writes the suite main for :bdd_test only.") % name)
     if not features:
         fail("mc_bdd_tests(name = %r): `features` is empty; a package without " % name +
              "`.feature` files has no BDD test target.")
     generated = []
     for feature in features:
-        if not feature.endswith(".feature"):
-            fail("mc_bdd_tests: %s is not a .feature file" % feature)
+        if not feature.startswith("test/feature/") or "/" in feature[len("test/feature/"):] or \
+           not feature.endswith(".feature"):
+            fail(("mc_bdd_tests: %s is not a .feature file directly under test/feature/, " +
+                  "the only place tool/gen.sh generates tests from.") % feature)
         generated.append(feature[:-len(".feature")] + "_test.dart")
-    main_dir = features[0].rpartition("/")[0]
-    main = ("%s/bdd_test_main.dart" % main_dir) if main_dir else "bdd_test_main.dart"
+    if setup and not setup.startswith("test/feature/"):
+        fail(("mc_bdd_tests: setup %s is not under test/feature/; tool/gen.sh's suite " +
+              "main imports the setup from there.") % setup)
+    main = "test/feature/bdd_test_main.dart"
     committed = native.glob(generated + [main], allow_empty = True)
     missing = [f for f in generated + [main] if f not in committed]
     if missing:
