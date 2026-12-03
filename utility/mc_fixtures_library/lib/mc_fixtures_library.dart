@@ -14,3 +14,4 @@ export 'package:mc_fixtures_library/src/domain.dart'
         libraryRouteManifest;
 export 'package:mc_fixtures_library/src/fixture_sets.dart'
     show libraryFixtureSets;
+export 'package:mc_fixtures_library/src/generated/generated.dart';

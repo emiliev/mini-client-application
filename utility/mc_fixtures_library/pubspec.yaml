@@ -12,6 +12,7 @@ dependencies:
   characters: ^1.4.0
   mc_fixtures_comics: any
   mc_fixtures_identity: any
+  mc_media: any
   mc_mocked_backend: any
 
 dev_dependencies:
@@ -19,4 +20,3 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   mc_fixtures_media: any
-  mc_media: any

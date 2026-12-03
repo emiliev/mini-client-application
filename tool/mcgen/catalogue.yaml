@@ -389,6 +389,88 @@ resources:
       - {name: minutes, type: int, min: 2, max: 18}
       - {name: featured, type: bool}
 
+  - name: favourites
+    package: mc_fixtures_library
+    doc: Something a reader marked as a favourite, with what kind of thing it is.
+    item: favourite
+    items: favourites
+    item_de: Favorit
+    items_de: Favoriten
+    title: title
+    id_base: 460000
+    image: cover
+    words:
+      - [Amber, Brass, Cinder, Copper, Dusk, Ember, Frost, Harbor]
+      - [Ballad, Chronicle, Crossing, Legend, Promise, Signal, Vigil, Voyage]
+    fields:
+      - {name: kind, type: String, values: [comic, character, event, series, creator]}
+      - {name: addedDaysAgo, type: int, min: 0, max: 400}
+  - name: shelves
+    package: mc_fixtures_library
+    doc: A reading list (a shelf) of a reader, with how many comics it holds.
+    item: shelf
+    items: shelves
+    item_de: Regal
+    items_de: Regale
+    title: name
+    id_base: 470000
+    image: cover
+    words:
+      - [Bedtime, Commute, Holiday, Rainy day, Sunday, Weekday, Weekend, Winter]
+      - [classics, favourites, finds, picks, reads, rereads, stack, queue]
+    fields:
+      - {name: comics, type: int, min: 0, max: 60}
+      - {name: public, type: bool}
+  - name: volumes
+    package: mc_fixtures_library
+    doc: A comic a reader owns, with its condition and whether it is on the device.
+    item: volume
+    items: volumes
+    item_de: Band
+    items_de: Bände
+    title: title
+    id_base: 480000
+    image: cover
+    words:
+      - [Ashgrove, Brindle, Copperline, Driftwood, Everfall, Ironbark, Northwind, Oakhaven]
+      - ["Vol. 1", "Vol. 2", "Vol. 3", "Vol. 4", "Vol. 5", "Vol. 6", "Vol. 7", "Vol. 8"]
+    fields:
+      - {name: condition, type: String, values: [mint, near mint, fine, good, worn]}
+      - {name: offline, type: bool}
+      - {name: valueCents, type: int, min: 199, max: 25000}
+  - name: visits
+    package: mc_fixtures_library
+    doc: Something a reader viewed recently, with how long ago.
+    item: visit
+    items: visits
+    item_de: Besuch
+    items_de: Besuche
+    title: title
+    id_base: 490000
+    image: picture
+    words:
+      - [Cloudgate, Duskline, Emberfall, Foxglove, Glasswing, Hollowmere, Lanterngate, Quillstone]
+      - [page 1, page 2, page 3, page 4, page 5, page 6, page 7, page 8]
+    fields:
+      - {name: minutesAgo, type: int, min: 1, max: 10000}
+      - {name: finished, type: bool}
+  - name: downloads
+    package: mc_fixtures_library
+    doc: A comic downloaded for offline reading, with its size on the device.
+    item: download
+    items: downloads
+    item_de: Download
+    items_de: Downloads
+    title: title
+    id_base: 500000
+    image: cover
+    words:
+      - [Lanternfall, Lanternmoor, Northwind, Oakhaven, Ravenhollow, Silverbrook, Stormvale, Thornbury]
+      - ["#1", "#2", "#3", "#4", "#5", "#6", "#7", "#8"]
+    fields:
+      - {name: sizeMb, type: int, min: 12, max: 480}
+      - {name: expiresInDays, type: int, min: 1, max: 30}
+
 modules:
   - id: U01
     path: utility/mc_analysis
@@ -1553,6 +1635,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
+    synth: {resource: favourites, title: {en: Favourites, de: Favoriten}}
   - id: F065
     path: feature/library/library_reading_lists
     layer: feature
@@ -1563,6 +1646,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
+    synth: {resource: shelves, title: {en: Reading lists, de: Leselisten}}
   - id: F066
     path: feature/library/library_reading_list_editor
     layer: feature
@@ -1583,6 +1667,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
+    synth: {resource: volumes, title: {en: My collection, de: Meine Sammlung}}
   - id: F068
     path: feature/library/library_collection_stats
     layer: feature
@@ -1593,6 +1678,12 @@ modules:
     size: M
     hand_loc: 5600
     test_loc: 2800
+    synth:
+      title: {en: Collection stats, de: Sammlungsstatistik}
+      sections:
+        - {name: owned, resource: volumes, label: Owned volumes, de: Eigene Bände}
+        - {name: shelves, resource: shelves, label: Reading lists, de: Leselisten}
+        - {name: favourites, resource: favourites, label: Favourites, de: Favoriten}
   - id: F069
     path: feature/library/library_history
     layer: feature
@@ -1603,6 +1694,7 @@ modules:
     size: S
     hand_loc: 4200
     test_loc: 2400
+    synth: {resource: visits, title: {en: Recently viewed, de: Zuletzt angesehen}}
   - id: F070
     path: feature/discovery/discovery_home
     layer: feature
@@ -1871,6 +1963,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
+    synth: {resource: downloads, title: {en: Downloads, de: Downloads}}
   - id: F096
     path: feature/insights/insights_reading_stats
     layer: feature
@@ -1881,6 +1974,12 @@ modules:
     size: M
     hand_loc: 5600
     test_loc: 2800
+    synth:
+      title: {en: Reading stats, de: Lesestatistik}
+      sections:
+        - {name: recent, resource: visits, label: Recently read, de: Zuletzt gelesen}
+        - {name: downloads, resource: downloads, label: Downloads, de: Downloads}
+        - {name: collection, resource: volumes, label: My collection, de: Meine Sammlung}
   - id: F097
     path: feature/help/help_center
     layer: feature

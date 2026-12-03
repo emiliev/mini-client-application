@@ -1,4 +1,5 @@
 import 'package:mc_fixtures_library/src/domain.dart';
+import 'package:mc_fixtures_library/src/generated/generated.dart';
 import 'package:mc_mocked_backend/mc_mocked_backend.dart';
 
 MockDomain _default() => const LibraryMockDomain();
@@ -12,4 +13,5 @@ const Map<String, MockDomain Function()> libraryFixtureSets = {
   'library.default': _default,
   'library.empty': _empty,
   'library.server_error': _serverError,
+  ...libraryGeneratedFixtureSets,
 };
