@@ -1,0 +1,11 @@
+{
+  "@@locale": "de",
+  "charactersAppearancesTitle": "Auftritte",
+  "charactersAppearancesLoading": "Auftritte werden geladen",
+  "charactersAppearancesEmptyTitle": "Noch keine Auftritte",
+  "charactersAppearancesEmptyMessage": "Neue Auftritte erscheinen hier.",
+  "charactersAppearancesErrorTitle": "Auftritte konnten nicht geladen werden",
+  "charactersAppearancesLoadMoreFailed": "Weitere Auftritte konnten nicht geladen werden.",
+  "charactersAppearancesPreviewOpenDetails": "Details öffnen",
+  "charactersAppearancesShown": "{count, plural, =0{Keine Auftritte} =1{1 Auftritt} other{{count} Auftritte}}"
+}

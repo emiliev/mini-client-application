@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "teamsListTitle": "Teams",
+  "teamsListLoading": "Teams werden geladen",
+  "teamsListEmptyTitle": "Noch keine Teams",
+  "teamsListEmptyMessage": "Neue Teams erscheinen hier.",
+  "teamsListErrorTitle": "Teams konnten nicht geladen werden",
+  "teamsListLoadMoreFailed": "Weitere Teams konnten nicht geladen werden.",
+  "teamsListPreviewOpenDetails": "Details öffnen"
+}

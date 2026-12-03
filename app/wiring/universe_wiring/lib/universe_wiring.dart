@@ -11,6 +11,20 @@ export 'package:universe_wiring/src/routes/characters_routes.dart'
     show CharacterDetailsRoute, CharactersRoute, CharactersSearchRoute;
 export 'package:universe_wiring/src/routes/route_targets.dart'
     show UniverseRouteTargets;
+export 'package:universe_wiring/src/routes/universe_generated_routes.dart'
+    show
+        CharactersAppearancesRoute,
+        CharactersPowersRoute,
+        CharactersTimelineRoute,
+        LocationsDetailsRoute,
+        LocationsListRoute,
+        TeamsBuilderRoute,
+        TeamsDetailsRoute,
+        TeamsListRoute,
+        TeamsRosterRoute,
+        universeGeneratedRoutes;
+export 'package:universe_wiring/src/routes/universe_generated_targets.dart'
+    show UniverseGeneratedRouteTargets;
 
 /// The universe group's routes (characters; teams and locations later).
 List<RouteBase> get universeRoutes => <RouteBase>[...charactersRoutes];

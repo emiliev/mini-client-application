@@ -1,0 +1,145 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F004: Powers and abilities breakdown with stat bars
+# Archetype SC/M, the shape of zz_sc_plain: a page by id and its favourite.
+# Seed 0x0626f1ac28ec01a5. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: characters_powers
+tier: feature
+archetype: section_detail
+ownership: mixed
+size_class: M
+description: "Powers and abilities breakdown with stat bars (synthesised from the catalogue, resource powers)."
+dev_deps: [mc_mocked_backend]
+entities:
+  - name: Power
+    doc: A power as this page shows it.
+    fields:
+      - {name: id, type: PowerId}
+      - {name: name, type: String}
+      - {name: category, type: String}
+      - {name: rank, type: int}
+      - {name: rare, type: bool}
+  - name: PowerDto
+    json: true
+    doc: "One power as `GET /v1/powers/:id` sends it (`mcgen fixtures`, resource powers), as the page reads it."
+    fields:
+      - {name: id, type: int}
+      - {name: name, type: String}
+      - {name: category, type: String}
+      - {name: rank, type: int}
+      - {name: rare, type: bool}
+navigator:
+  name: CharactersPowersNavigator
+  doc: What characters_powers needs from outside.
+  outbound: ["requestSignIn() -> bool"]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: charactersPowersTitle
+      description: Title of the power page before the power has loaded.
+      text: {en: Power, de: Kraft}
+    - key: charactersPowersLoading
+      description: Screen-reader label while the power loads.
+      text: {en: Loading the power, de: "Kraft: wird geladen"}
+    - key: charactersPowersErrorTitle
+      description: "Title when the power fails to load; the reason and Retry follow."
+      text: {en: The power could not be loaded, de: Kraft konnte nicht geladen werden}
+    - key: charactersPowersNotFoundTitle
+      description: Title when no power has the requested id.
+      text: {en: Power not found, de: Kraft nicht gefunden}
+    - key: charactersPowersNotFoundMessage
+      description: Message below the not-found title.
+      text: {en: This power does not exist., de: Das gibt es nicht.}
+    - key: charactersPowersFavouriteAdd
+      description: Favourite toggle while the power is not a favourite.
+      text: {en: Add to favourites, de: "Zu Favoriten hinzufügen"}
+    - key: charactersPowersFavouriteRemove
+      description: Favourite toggle while the power is a favourite.
+      text: {en: Remove from favourites, de: Aus Favoriten entfernen}
+    - key: charactersPowersFavouriteSaveFailed
+      description: Inline error below the toggle after a failed write.
+      text:
+        en: Your favourites could not be updated.
+        de: Deine Favoriten konnten nicht aktualisiert werden.
+    - key: charactersPowersFavouriteLoadFailed
+      description: Inline error below the toggle when reading the favourite failed.
+      text: {en: Your favourites could not be checked., de: "Deine Favoriten konnten nicht geprüft werden."}
+bdd:
+  - feature: characters_powers
+    title: A power's page
+    description: |-
+      Powers and abilities breakdown with stat bars. Fans open one power, see it
+      and favourite it.
+    background:
+      - "Given the backend serves {'characters.powers'}"
+      - "And the backend serves {'identity.default'}"
+    scenarios:
+      - id: MC-characters_powers-01
+        title: The page loads the power
+        tags: [smoke]
+        steps:
+          - "When I open power {360008}"
+          - "Then the backend received {'GET /v1/powers/360008'}"
+          - "And I see {'Ember Bending'}"
+          - "And I see {'Add to favourites'}"
+      - id: MC-characters_powers-02
+        title: An unknown power says so
+        steps: ["When I open power {364679}", "Then I see {'Power not found'}"]
+      - id: MC-characters_powers-03
+        title: A failed load offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/powers/360008'} with {'server_error'}"
+          - "When I open power {360008}"
+          - "Then I see {'The power could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Ember Bending'}"
+      - id: MC-characters_powers-04
+        title: A signed-in reader favourites the power
+        steps:
+          - "Given I am signed in as {'reader@mini-client.test'}"
+          - "When I open power {360008}"
+          - "And I tap {'Add to favourites'}"
+          - "Then I see {'Remove from favourites'}"
+          - "And the favourite toggle shows {'Remove from favourites'} enabled and on"
+          - "And power {360008} is a favourite of {'reader@mini-client.test'}"
+          - "And the app announced {1} change to {'favourites'}"
+      - id: MC-characters_powers-05
+        title: Backing out of sign-in changes nothing and sends nothing
+        steps:
+          - "When I open power {360008}"
+          - "And I tap {'Add to favourites'}"
+          - And signing in is cancelled
+          - "Then I see {'Add to favourites'}"
+          - "And the app was asked to sign in {1} time"
+          - "And the backend received {0} requests for {'* /v1/me/favourites/:kind/:id'}"
+      - id: MC-characters_powers-06
+        title: In German the toggle comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - "When I open power {360008}"
+          - "Then I see {'Zu Favoriten hinzufügen'}"
+      - id: MC-characters_powers-07
+        title: Two pages of the same power agree on the favourite
+        steps:
+          - "Given I am signed in as {'reader@mini-client.test'}"
+          - "When I open power {360008} on two pages"
+          - "And I tap {'Add to favourites'} on page {1}"
+          - "Then page {2} shows {'Remove from favourites'}"
+options:
+  item: power
+  items: powers
+  prefix: CharactersPowers
+  ids:
+    - {name: PowerId, type: int}
+  entity: Power
+  title: name
+  item_path: "v1/powers/{id}"
+  favourite_kind: power
+  tests:
+    fixture_sets: [characters.powers]
+    env:
+      fixture_packages: mc_fixtures_characters
+      fixture_set_lists: charactersFixtureSets
+      sample_id: "360008"

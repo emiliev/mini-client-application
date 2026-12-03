@@ -121,7 +121,16 @@ if [[ -n "$GROUP" ]]; then
     cat "$LOG/catalogue.err" >&2
     exit 64
   fi
-  while read -r m _; do MODULES+=("$m"); done < "$LOG/group.txt"
+  # A group's interactive features need their hand-written engines first
+  # (F-0078): the wave skips them and lists them. Name one to synthesise its
+  # spec skeleton.
+  SKIPPED=()
+  while read -r m a _; do
+    if [[ "$a" == IX ]]; then SKIPPED+=("$m"); else MODULES+=("$m"); fi
+  done < "$LOG/group.txt"
+  if [[ ${#SKIPPED[@]} -gt 0 ]]; then
+    report "- skipped, interactive (a hand-written engine first, F-0078): ${SKIPPED[*]}"
+  fi
 fi
 for m in ${MODULES[@]+"${MODULES[@]}"}; do
   if [[ -z "$(get "$m" arch)" ]]; then
@@ -147,6 +156,9 @@ if [[ "$PLAN" == 1 ]]; then
   cat "$REPORT"
   exit 0
 fi
+
+# The tree's size before the wave (tool/loc), for the report.
+(cd "$REPO/tool/loc" && "${DART[@]}" pub get --offline > /dev/null 2>&1 && "${DART[@]}" run bin/loc.dart "$ROOT" --include-untracked --json "$LOG/loc_before.json" > "$LOG/loc_before.log" 2>&1)
 
 step "mcgen fixtures" fixtures mcg fixtures
 
@@ -275,30 +287,43 @@ done
 
 # The wave's size, for the profiling campaign: packages and LOC by class of
 # the whole tree after the wave (tool/loc), so waves can be compared.
-python3 -I - "$LOG/loc.json" "$ROOT" >> "$REPORT" <<'PY'
-import json, os, sys
-try:
-    d = json.load(open(sys.argv[1]))
-except Exception:
-    print('\n## The tree after the wave\n\n(tool/loc did not run)'); sys.exit()
-mods = d.get('modules', [])
-if isinstance(mods, dict):
-    mods = list(mods.values())
-real = [m for m in mods if not m.get('synthetic')]
-tiers = {}
-for m in real:
-    tiers[m.get('tier', '?')] = tiers.get(m.get('tier', '?'), 0) + 1
-t = d.get('totals', {})
-print('\n## The tree after the wave (tool/loc)\n')
-print('- packages: %d (%s)' % (len(real), ', '.join('%s %d' % kv for kv in sorted(tiers.items()))))
-def flat(prefix, v):
-    if isinstance(v, dict):
-        for k, x in sorted(v.items()):
-            yield from flat(prefix + [k], x)
-    elif isinstance(v, int):
-        yield ('.'.join(prefix), v)
-for k, v in flat([], t):
-    print('- %s: %d' % (k, v))
+python3 -I - "$LOG/loc_before.json" "$LOG/loc.json" >> "$REPORT" <<'PY'
+import json, sys
+def load(path):
+    try:
+        d = json.load(open(path))
+    except Exception:
+        return None
+    mods = d.get('modules', [])
+    if isinstance(mods, dict):
+        mods = list(mods.values())
+    real = [m for m in mods if not m.get('synthetic')]
+    tiers = {}
+    for m in real:
+        tiers[m.get('tier', '?')] = tiers.get(m.get('tier', '?'), 0) + 1
+    rows = {'packages': len(real)}
+    for t, n in tiers.items():
+        rows['packages.' + t] = n
+    def flat(prefix, v):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                yield from flat(prefix + [k], x)
+        elif isinstance(v, int):
+            yield ('.'.join(prefix), v)
+    for k, v in flat([], d.get('totals', {})):
+        if k != 'packages':
+            rows[k] = v
+    return rows
+b, a = load(sys.argv[1]), load(sys.argv[2])
+print('\n## The tree before and after the wave (tool/loc)\n')
+if a is None:
+    print('(tool/loc did not run)'); sys.exit()
+b = b or {}
+print('| class | before | after | change |')
+print('|---|---|---|---|')
+for k in sorted(set(a) | set(b)):
+    x, y = b.get(k, 0), a.get(k, 0)
+    print('| %s | %d | %d | %+d |' % (k, x, y, y - x))
 PY
 
 if [[ ${#PATTERNS[@]} -gt 0 && -f "$LOG/test.log" ]]; then

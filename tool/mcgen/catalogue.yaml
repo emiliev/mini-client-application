@@ -105,6 +105,11 @@ resources:
       - {name: founded, type: int, min: 1961, max: 2025}
       - {name: memberCount, type: int, min: 3, max: 12}
       - {name: active, type: bool}
+    create:
+      id_prefix: tm
+      fields:
+        - {name: name, label: Team name, label_de: Teamname, max: 40, example: Harbor Lights}
+        - {name: motto, label: Motto, label_de: Motto, max: 120, example: We keep the night watch.}
   - name: locations
     package: mc_fixtures_characters
     doc: A place of the invented universe, with its region and how many live there.
@@ -204,6 +209,58 @@ resources:
       fields:
         - {name: headline, label: Headline, label_de: Überschrift, max: 80, example: A slow burn that pays off}
         - {name: body, label: Review, label_de: Rezension, max: 600, example: The last page changes how the whole run reads.}
+
+  - name: powers
+    package: mc_fixtures_characters
+    doc: A power of the invented cast, with its category and its rank from 1 to 10.
+    item: power
+    items: powers
+    item_de: Kraft
+    items_de: Kräfte
+    title: name
+    id_base: 360000
+    favourite_kind: power
+    words:
+      - [Echo, Ember, Frost, Gravity, Iron, Light, Phase, Static]
+      - [Bending, Burst, Shield, Sight, Step, Touch, Weave, Whisper]
+    fields:
+      - {name: category, type: String, values: [physical, mental, energy, cosmic, mystic]}
+      - {name: rank, type: int, min: 1, max: 10}
+      - {name: rare, type: bool}
+  - name: moments
+    package: mc_fixtures_characters
+    doc: A key moment in a character's history, with the year and the issue it happened in.
+    item: moment
+    items: moments
+    item_de: Moment
+    items_de: Momente
+    title: name
+    id_base: 370000
+    favourite_kind: moment
+    words:
+      - [The Bridge, The Long, The Quiet, The Rooftop, The Second, The Storm, The Twelfth, The Winter]
+      - [Bargain, Betrayal, Farewell, Homecoming, Oath, Rescue, Return, Reunion]
+    fields:
+      - {name: year, type: int, min: 1962, max: 2025}
+      - {name: issue, type: int, min: 1, max: 300}
+      - {name: era, type: String, values: [golden, silver, bronze, modern]}
+  - name: appearances
+    package: mc_fixtures_characters
+    doc: An issue a character appears in, with the part they play and the pages they are on.
+    item: appearance
+    items: appearances
+    item_de: Auftritt
+    items_de: Auftritte
+    title: title
+    id_base: 380000
+    image: cover
+    words:
+      - [Ashfall, Brightwater, Cloudgate, Duskline, Emberfall, Foxglove, Glasswing, Hollowmere]
+      - ["#1", "#2", "#3", "#4", "#5", "#6", "#7", "#8"]
+    fields:
+      - {name: role, type: String, values: [lead, supporting, cameo, villain]}
+      - {name: year, type: int, min: 1962, max: 2025}
+      - {name: pages, type: int, min: 1, max: 40}
 
 modules:
   - id: U01
@@ -714,6 +771,7 @@ modules:
     size: M
     hand_loc: 3600
     test_loc: 2000
+    synth: {resource: powers, title: {en: Power, de: Kraft}}
   - id: F005
     path: feature/characters/characters_appearances
     layer: feature
@@ -724,6 +782,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
+    synth: {resource: appearances, title: {en: Appearances, de: Auftritte}}
   - id: F006
     path: feature/characters/characters_relationships
     layer: feature
@@ -764,6 +823,7 @@ modules:
     size: M
     hand_loc: 3600
     test_loc: 2000
+    synth: {resource: moments, title: {en: Key moment, de: Schlüsselmoment}}
   - id: F010
     path: feature/comics/comics_list
     layer: feature
@@ -1090,6 +1150,7 @@ modules:
     size: L
     hand_loc: 6800
     test_loc: 4200
+    synth: {resource: teams, title: {en: Build a team, de: Team gründen}, fields: [name, motto]}
   - id: F042
     path: feature/locations/locations_list
     layer: feature

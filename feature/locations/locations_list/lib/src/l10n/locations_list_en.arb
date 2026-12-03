@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "locationsListTitle": "Locations",
+  "@locationsListTitle": {"description": "Title of the locations list."},
+  "locationsListLoading": "Loading locations",
+  "@locationsListLoading": {"description": "Screen-reader label while the first page loads."},
+  "locationsListEmptyTitle": "No locations yet",
+  "@locationsListEmptyTitle": {"description": "Title of the empty list."},
+  "locationsListEmptyMessage": "New locations will show up here.",
+  "@locationsListEmptyMessage": {"description": "Message below the empty-list title."},
+  "locationsListErrorTitle": "Locations could not be loaded",
+  "@locationsListErrorTitle": {"description": "Title when the first page fails."},
+  "locationsListLoadMoreFailed": "Could not load more locations.",
+  "@locationsListLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "locationsListPreviewOpenDetails": "Open details",
+  "@locationsListPreviewOpenDetails": {"description": "Button on the preview that opens the location's page."}
+}

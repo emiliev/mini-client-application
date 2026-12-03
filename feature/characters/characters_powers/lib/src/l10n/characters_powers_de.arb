@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "charactersPowersTitle": "Kraft",
+  "charactersPowersLoading": "Kraft: wird geladen",
+  "charactersPowersErrorTitle": "Kraft konnte nicht geladen werden",
+  "charactersPowersNotFoundTitle": "Kraft nicht gefunden",
+  "charactersPowersNotFoundMessage": "Das gibt es nicht.",
+  "charactersPowersFavouriteAdd": "Zu Favoriten hinzufügen",
+  "charactersPowersFavouriteRemove": "Aus Favoriten entfernen",
+  "charactersPowersFavouriteSaveFailed": "Deine Favoriten konnten nicht aktualisiert werden.",
+  "charactersPowersFavouriteLoadFailed": "Deine Favoriten konnten nicht geprüft werden."
+}

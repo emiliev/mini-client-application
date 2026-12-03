@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "locationsListTitle": "Orte",
+  "locationsListLoading": "Orte werden geladen",
+  "locationsListEmptyTitle": "Noch keine Orte",
+  "locationsListEmptyMessage": "Neue Orte erscheinen hier.",
+  "locationsListErrorTitle": "Orte konnten nicht geladen werden",
+  "locationsListLoadMoreFailed": "Weitere Orte konnten nicht geladen werden.",
+  "locationsListPreviewOpenDetails": "Details öffnen"
+}

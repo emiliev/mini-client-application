@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "teamsRosterTitle": "Roster",
+  "@teamsRosterTitle": {"description": "Title of the team page before the team has loaded."},
+  "teamsRosterLoading": "Loading the team",
+  "@teamsRosterLoading": {"description": "Screen-reader label while the team loads."},
+  "teamsRosterErrorTitle": "The team could not be loaded",
+  "@teamsRosterErrorTitle": {"description": "Title when the team fails to load; the reason and Retry follow."},
+  "teamsRosterNotFoundTitle": "Team not found",
+  "@teamsRosterNotFoundTitle": {"description": "Title when no team has the requested id."},
+  "teamsRosterNotFoundMessage": "This team does not exist.",
+  "@teamsRosterNotFoundMessage": {"description": "Message below the not-found title."},
+  "teamsRosterFavouriteAdd": "Add to favourites",
+  "@teamsRosterFavouriteAdd": {"description": "Favourite toggle while the team is not a favourite."},
+  "teamsRosterFavouriteRemove": "Remove from favourites",
+  "@teamsRosterFavouriteRemove": {"description": "Favourite toggle while the team is a favourite."},
+  "teamsRosterFavouriteSaveFailed": "Your favourites could not be updated.",
+  "@teamsRosterFavouriteSaveFailed": {"description": "Inline error below the toggle after a failed write."},
+  "teamsRosterFavouriteLoadFailed": "Your favourites could not be checked.",
+  "@teamsRosterFavouriteLoadFailed": {"description": "Inline error below the toggle when reading the favourite failed."}
+}

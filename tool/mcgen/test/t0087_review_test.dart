@@ -147,6 +147,26 @@ void main() {
       expect(r.out, contains('teams_list (LD): synth, gen'));
     });
 
+    test('T-0087-AC4 wave --plan --group universe skips the interactive features and lists them', () {
+      final r = _bash([
+        'tool/mcgen/tool/wave.sh',
+        '--plan',
+        '--group',
+        'universe',
+      ]);
+      expect(r.code, 0, reason: '$r');
+      expect(r.out, contains('skipped, interactive'));
+      for (final m in [
+        'characters_relationships',
+        'characters_gallery',
+        'characters_compare',
+        'locations_map',
+      ]) {
+        expect(r.out, contains(m));
+        expect(r.out, isNot(contains('$m (IX)')), reason: '$m is not planned');
+      }
+    });
+
     test('T-0087-AC3 the wave reads the hand-work state from the archetype, not from a synth log', () {
       final text = File(p.join(repoRoot, 'tool/mcgen/tool/wave.sh'))
           .readAsStringSync();
@@ -314,7 +334,7 @@ void main() {
         }
         expect(mcgen(['fixtures', '--root', root.path]).code, 0);
         const orphan =
-            'utility/mc_fixtures_characters/lib/src/generated/powers.dart';
+            'utility/mc_fixtures_characters/lib/src/generated/sidekicks.dart';
         writeFile(root, orphan, '// a resource the catalogue renamed\n');
         final check = mcgen(['fixtures', '--check', '--root', root.path]);
         expect(check.code, 1, reason: '$check');

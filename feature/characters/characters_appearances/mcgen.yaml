@@ -1,0 +1,180 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F005: A character's comics/series/events appearances (refs only)
+# Archetype LD/M, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0x1ed8e64afef674a0. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: characters_appearances
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: M
+description: "A character's comics/series/events appearances (refs only) (synthesised from the catalogue, resource appearances)."
+entities:
+  - name: Appearance
+    fields:
+      - {name: id, type: AppearanceId}
+      - {name: title, type: String}
+      - {name: cover, type: ApiImage}
+  - name: AppearanceDto
+    json: true
+    doc: "One appearance as `GET /v1/appearances` sends it (`mcgen fixtures`, resource appearances)."
+    fields:
+      - {name: id, type: int}
+      - {name: title, type: String}
+      - {name: cover, type: AppearanceCoverDto}
+      - {name: role, type: String}
+      - {name: year, type: int}
+      - {name: pages, type: int}
+  - name: AppearanceCoverDto
+    json: true
+    doc: The cover as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getAppearances
+    method: GET
+    path: v1/appearances
+    returns: "ApiPage<AppearanceDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 20}
+navigator:
+  name: CharactersAppearancesNavigator
+  doc: What characters_appearances needs from outside.
+  outbound: [openAppearance(AppearanceId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: charactersAppearancesTitle
+      description: Title of the appearances list.
+      text: {en: Appearances, de: Auftritte}
+    - key: charactersAppearancesLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading appearances, de: Auftritte werden geladen}
+    - key: charactersAppearancesEmptyTitle
+      description: Title of the empty list.
+      text: {en: No appearances yet, de: Noch keine Auftritte}
+    - key: charactersAppearancesEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New appearances will show up here., de: Neue Auftritte erscheinen hier.}
+    - key: charactersAppearancesErrorTitle
+      description: Title when the first page fails.
+      text: {en: Appearances could not be loaded, de: Auftritte konnten nicht geladen werden}
+    - key: charactersAppearancesLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more appearances., de: Weitere Auftritte konnten nicht geladen werden.}
+    - key: charactersAppearancesPreviewOpenDetails
+      description: Button on the preview that opens the appearance's page.
+      text: {en: Open details, de: "Details öffnen"}
+    - key: charactersAppearancesShown
+      description: "How many appearances the list holds (not shown yet; checks gen-l10n takes the plural)."
+      placeholders:
+        count: {type: int}
+      text:
+        en: "{count, plural, =0{No appearances} =1{One appearance} other{{count} appearances}}"
+        de: "{count, plural, =0{Keine Auftritte} =1{1 Auftritt} other{{count} Auftritte}}"
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a appearance previews that appearance.
+    examples:
+      - {tap: "Ashfall #3", expect: "Ashfall #3"}
+      - {tap: "Ashfall #1", expect: "Ashfall #1"}
+bdd:
+  - feature: characters_appearances
+    title: Browse appearances
+    description: |-
+      A character's comics/series/events appearances (refs only). Fans page
+      through the appearances, preview one and open it.
+    background: "Given the backend serves {'characters.appearances'}"
+    scenarios:
+      - id: MC-characters_appearances-01
+        title: The first page lists 20 appearances in title order
+        tags: [smoke]
+        steps:
+          - When I open the appearances list
+          - "Then I see {'Appearances'}"
+          - "And the backend received {'GET /v1/appearances?offset=0&limit=20'}"
+          - "And I see the first {20} appearances in title order with their bundled art"
+      - id: MC-characters_appearances-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the appearances list
+          - And I scroll the appearances list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/appearances?offset=20&limit=20'}"
+          - "And the appearances list shows {40} appearances"
+      - id: MC-characters_appearances-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the appearances list
+          - "And I tap {'Ashfall #4'}"
+          - "Then I see the appearance preview for {'Ashfall #4'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open appearance {'Ashfall #4'}"
+      - id: MC-characters_appearances-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the appearances list
+          - "And I scroll the appearances list until I see {'Duskline #5'}"
+          - "And I tap {'Duskline #5'}"
+          - When I swipe back
+          - Then I don't see the appearance preview
+          - And the appearances list keeps its scroll position
+      - id: MC-characters_appearances-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/appearances'} with {'server_error'}"
+          - When I open the appearances list
+          - "Then I see {'Appearances could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Ashfall #1'}"
+      - id: MC-characters_appearances-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the appearances list
+          - "And I tap {'Ashfall #4'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-characters_appearances-08
+        rule: previewTitle
+        title: Tapping a appearance previews that appearance
+        steps:
+          - When I open the appearances list
+          - "And I tap {<tap>}"
+          - "Then I see the appearance preview for {<expect>}"
+  - feature: characters_appearances_empty
+    title: No appearances
+    scenarios:
+      - id: MC-characters_appearances-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'characters.appearances_empty'}"
+          - When I open the appearances list
+          - "Then I see {'No appearances yet'}"
+options:
+  item: appearance
+  items: appearances
+  ids:
+    - {name: AppearanceId, type: int}
+  list: {entity: Appearance, endpoint: getAppearances, page_size: 20, title: title, image: cover}
+  mappers:
+    - {dto: AppearanceDto, to: Appearance}
+    - dto: AppearanceCoverDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openAppearance, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [characters.appearances]
+    record: {title: title, image: cover}
+    env:
+      fixture_packages: mc_fixtures_characters
+      fixture_set_lists: charactersFixtureSets
+      record_type: AppearanceRecord
+      records: appearanceRecords
+      mock_domain: AppearancesMockDomain

@@ -119,3 +119,14 @@ Of 100 features, 11 are built; 89 are not.
   | test build | 116 s, 10.9 GiB | 157 s, 21.2 GiB |
 
   `wave.sh` records each wave's package count and LOC by class (`tool/loc`), so profiling campaign 2 can relate them.
+
+## 8. Wave 1: universe
+- **9 of 13 modules generated** ([report](../evidence/T-0087/wave1_universe.md)): characters_powers, characters_appearances, characters_timeline, teams_list, teams_details, teams_roster, teams_builder, locations_list and locations_details. All lint clean and pass their tests (30 targets). The 4 interactive features (characters_relationships, characters_gallery, characters_compare, locations_map) are skipped: their engines are hand work.
+- **New resources:** powers, moments and appearances (`mc_fixtures_characters`), plus a create request on teams.
+- **The tree, before and after (tool/loc):**
+  - packages: 71 → 80;
+  - source: scaffold 5,133 → 10,304, hand 36,798 → 37,276;
+  - test scaffold: 2,269 → 5,739;
+  - generated: freezed +7,293, l10n +1,263, BDD +1,002, retrofit +894, injectable +476, json +218, go_router +216.
+- **The generator got nothing wrong.** One test had to change: the T-0079 join test assumed the repo's universe group had no generated flows. Its root now brings the repo's generated universe flows along, and its barrel check matches the probe's route among them.
+- **Flake check:** 32 of 32 new targets pass 20 uncached runs each ([wave1_flake_20.log](../evidence/T-0087/wave1_flake_20.log)).

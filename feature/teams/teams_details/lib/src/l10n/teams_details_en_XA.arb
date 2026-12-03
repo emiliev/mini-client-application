@@ -1,0 +1,12 @@
+{
+  "@@locale": "en_XA",
+  "teamsDetailsTitle": "[Ţéàɱ ~~]",
+  "teamsDetailsLoading": "[Ļóàðíñĝ ţĥé ţéàɱ ~~~~~~~]",
+  "teamsDetailsErrorTitle": "[Ţĥé ţéàɱ çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~~]",
+  "teamsDetailsNotFoundTitle": "[Ţéàɱ ñóţ fóúñð ~~~~~~]",
+  "teamsDetailsNotFoundMessage": "[Ţĥíš ţéàɱ ðóéš ñóţ éẋíšţ. ~~~~~~~~~~]",
+  "teamsDetailsFavouriteAdd": "[Àðð ţó fàṽóúŕíţéš ~~~~~~~]",
+  "teamsDetailsFavouriteRemove": "[Réɱóṽé fŕóɱ fàṽóúŕíţéš ~~~~~~~~~]",
+  "teamsDetailsFavouriteSaveFailed": "[Ýóúŕ fàṽóúŕíţéš çóúļð ñóţ ƀé úþðàţéð. ~~~~~~~~~~~~~~~]",
+  "teamsDetailsFavouriteLoadFailed": "[Ýóúŕ fàṽóúŕíţéš çóúļð ñóţ ƀé çĥéçķéð. ~~~~~~~~~~~~~~~]"
+}

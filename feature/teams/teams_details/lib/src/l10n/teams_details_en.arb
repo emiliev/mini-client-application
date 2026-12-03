@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "teamsDetailsTitle": "Team",
+  "@teamsDetailsTitle": {"description": "Title of the team page before the team has loaded."},
+  "teamsDetailsLoading": "Loading the team",
+  "@teamsDetailsLoading": {"description": "Screen-reader label while the team loads."},
+  "teamsDetailsErrorTitle": "The team could not be loaded",
+  "@teamsDetailsErrorTitle": {"description": "Title when the team fails to load; the reason and Retry follow."},
+  "teamsDetailsNotFoundTitle": "Team not found",
+  "@teamsDetailsNotFoundTitle": {"description": "Title when no team has the requested id."},
+  "teamsDetailsNotFoundMessage": "This team does not exist.",
+  "@teamsDetailsNotFoundMessage": {"description": "Message below the not-found title."},
+  "teamsDetailsFavouriteAdd": "Add to favourites",
+  "@teamsDetailsFavouriteAdd": {"description": "Favourite toggle while the team is not a favourite."},
+  "teamsDetailsFavouriteRemove": "Remove from favourites",
+  "@teamsDetailsFavouriteRemove": {"description": "Favourite toggle while the team is a favourite."},
+  "teamsDetailsFavouriteSaveFailed": "Your favourites could not be updated.",
+  "@teamsDetailsFavouriteSaveFailed": {"description": "Inline error below the toggle after a failed write."},
+  "teamsDetailsFavouriteLoadFailed": "Your favourites could not be checked.",
+  "@teamsDetailsFavouriteLoadFailed": {"description": "Inline error below the toggle when reading the favourite failed."}
+}

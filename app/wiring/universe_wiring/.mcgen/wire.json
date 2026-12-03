@@ -9,10 +9,44 @@
     "lib/src/routes/characters_routes.dart",
     "lib/src/routes/route_targets.dart",
     "lib/src/routes/route_targets_impl.dart",
+    "lib/src/routes/universe_generated_routes.dart",
+    "lib/src/routes/universe_generated_targets.dart",
     "lib/universe_wiring.dart",
-    "pubspec.yaml"
+    "pubspec.yaml",
+    "test/generated_routes_test.dart"
   ],
-  "modules": [],
-  "owned": {},
+  "modules": [
+    "characters_appearances",
+    "characters_powers",
+    "characters_timeline",
+    "locations_details",
+    "locations_list",
+    "teams_builder",
+    "teams_details",
+    "teams_list",
+    "teams_roster"
+  ],
+  "owned": {
+    "lib/src/navigators/characters_appearances_navigator_impl.dart": "55ebe58370d4f243b02697f93d095699972876280cca297f4846ca8eb31868f7",
+    "lib/src/navigators/characters_powers_navigator_impl.dart": "4035d0186a494da91121d6995f599a7825fe8abb21179309edda6df17cc50677",
+    "lib/src/navigators/characters_timeline_navigator_impl.dart": "04692802c9445fb5793b53fc3d2bab88ecb99aca475cdc396bab89b4428406f1",
+    "lib/src/navigators/locations_details_navigator_impl.dart": "4c3e59a9220349ae564c9de6133d2a1013008d6a1d4c9e696fed572d3d4cb159",
+    "lib/src/navigators/locations_list_navigator_impl.dart": "d67b0aa0456aee45c939c6e1cfd58d32fb033c8c2e6b635c83c73a97cdc197f7",
+    "lib/src/navigators/teams_builder_navigator_impl.dart": "16a6f8ee4ad1e4e0ba0797e9eba0b38108802b81b590f7cf8662c24f1c8cfa76",
+    "lib/src/navigators/teams_details_navigator_impl.dart": "38c2958ff128a96e99db398ffb8ca967539459661052225aa39346cf6f072d53",
+    "lib/src/navigators/teams_list_navigator_impl.dart": "afcda0953b62208097104709fcaa571c9a481e4f043943a702dfbe6fab4abeba",
+    "lib/src/navigators/teams_roster_navigator_impl.dart": "1ef7d334ee9253d2bde97a0941560f7a4e2400f694b48b80bd4f103830642a01"
+  },
+  "deps": [
+    "characters_appearances",
+    "characters_powers",
+    "characters_timeline",
+    "locations_details",
+    "locations_list",
+    "teams_builder",
+    "teams_details",
+    "teams_list",
+    "teams_roster"
+  ],
   "spec": "routes.yaml"
 }

@@ -1,0 +1,12 @@
+{
+  "@@locale": "en_XA",
+  "teamsRosterTitle": "[Róšţéŕ ~~~]",
+  "teamsRosterLoading": "[Ļóàðíñĝ ţĥé ţéàɱ ~~~~~~~]",
+  "teamsRosterErrorTitle": "[Ţĥé ţéàɱ çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~~]",
+  "teamsRosterNotFoundTitle": "[Ţéàɱ ñóţ fóúñð ~~~~~~]",
+  "teamsRosterNotFoundMessage": "[Ţĥíš ţéàɱ ðóéš ñóţ éẋíšţ. ~~~~~~~~~~]",
+  "teamsRosterFavouriteAdd": "[Àðð ţó fàṽóúŕíţéš ~~~~~~~]",
+  "teamsRosterFavouriteRemove": "[Réɱóṽé fŕóɱ fàṽóúŕíţéš ~~~~~~~~~]",
+  "teamsRosterFavouriteSaveFailed": "[Ýóúŕ fàṽóúŕíţéš çóúļð ñóţ ƀé úþðàţéð. ~~~~~~~~~~~~~~~]",
+  "teamsRosterFavouriteLoadFailed": "[Ýóúŕ fàṽóúŕíţéš çóúļð ñóţ ƀé çĥéçķéð. ~~~~~~~~~~~~~~~]"
+}

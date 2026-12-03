@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "locationsDetailsTitle": "Ort",
+  "locationsDetailsLoading": "Ort: wird geladen",
+  "locationsDetailsErrorTitle": "Ort konnte nicht geladen werden",
+  "locationsDetailsNotFoundTitle": "Ort nicht gefunden",
+  "locationsDetailsNotFoundMessage": "Das gibt es nicht.",
+  "locationsDetailsFavouriteAdd": "Zu Favoriten hinzufügen",
+  "locationsDetailsFavouriteRemove": "Aus Favoriten entfernen",
+  "locationsDetailsFavouriteSaveFailed": "Deine Favoriten konnten nicht aktualisiert werden.",
+  "locationsDetailsFavouriteLoadFailed": "Deine Favoriten konnten nicht geprüft werden."
+}

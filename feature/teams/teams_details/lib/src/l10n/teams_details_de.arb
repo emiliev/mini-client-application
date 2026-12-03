@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "teamsDetailsTitle": "Team",
+  "teamsDetailsLoading": "Team: wird geladen",
+  "teamsDetailsErrorTitle": "Team konnte nicht geladen werden",
+  "teamsDetailsNotFoundTitle": "Team nicht gefunden",
+  "teamsDetailsNotFoundMessage": "Das gibt es nicht.",
+  "teamsDetailsFavouriteAdd": "Zu Favoriten hinzufügen",
+  "teamsDetailsFavouriteRemove": "Aus Favoriten entfernen",
+  "teamsDetailsFavouriteSaveFailed": "Deine Favoriten konnten nicht aktualisiert werden.",
+  "teamsDetailsFavouriteLoadFailed": "Deine Favoriten konnten nicht geprüft werden."
+}

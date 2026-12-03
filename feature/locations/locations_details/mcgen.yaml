@@ -1,0 +1,145 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F043: Location overview and residents
+# Archetype SC/S, the shape of zz_sc_plain: a page by id and its favourite.
+# Seed 0x17c7df963b87cd9b. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: locations_details
+tier: feature
+archetype: section_detail
+ownership: mixed
+size_class: S
+description: "Location overview and residents (synthesised from the catalogue, resource locations)."
+dev_deps: [mc_mocked_backend]
+entities:
+  - name: Location
+    doc: A location as this page shows it.
+    fields:
+      - {name: id, type: LocationId}
+      - {name: name, type: String}
+      - {name: region, type: String}
+      - {name: residents, type: int}
+      - {name: hidden, type: bool}
+  - name: LocationDto
+    json: true
+    doc: "One location as `GET /v1/locations/:id` sends it (`mcgen fixtures`, resource locations), as the page reads it."
+    fields:
+      - {name: id, type: int}
+      - {name: name, type: String}
+      - {name: region, type: String}
+      - {name: residents, type: int}
+      - {name: hidden, type: bool}
+navigator:
+  name: LocationsDetailsNavigator
+  doc: What locations_details needs from outside.
+  outbound: ["requestSignIn() -> bool"]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: locationsDetailsTitle
+      description: Title of the location page before the location has loaded.
+      text: {en: Location, de: Ort}
+    - key: locationsDetailsLoading
+      description: Screen-reader label while the location loads.
+      text: {en: Loading the location, de: "Ort: wird geladen"}
+    - key: locationsDetailsErrorTitle
+      description: "Title when the location fails to load; the reason and Retry follow."
+      text: {en: The location could not be loaded, de: Ort konnte nicht geladen werden}
+    - key: locationsDetailsNotFoundTitle
+      description: Title when no location has the requested id.
+      text: {en: Location not found, de: Ort nicht gefunden}
+    - key: locationsDetailsNotFoundMessage
+      description: Message below the not-found title.
+      text: {en: This location does not exist., de: Das gibt es nicht.}
+    - key: locationsDetailsFavouriteAdd
+      description: Favourite toggle while the location is not a favourite.
+      text: {en: Add to favourites, de: "Zu Favoriten hinzufügen"}
+    - key: locationsDetailsFavouriteRemove
+      description: Favourite toggle while the location is a favourite.
+      text: {en: Remove from favourites, de: Aus Favoriten entfernen}
+    - key: locationsDetailsFavouriteSaveFailed
+      description: Inline error below the toggle after a failed write.
+      text:
+        en: Your favourites could not be updated.
+        de: Deine Favoriten konnten nicht aktualisiert werden.
+    - key: locationsDetailsFavouriteLoadFailed
+      description: Inline error below the toggle when reading the favourite failed.
+      text: {en: Your favourites could not be checked., de: "Deine Favoriten konnten nicht geprüft werden."}
+bdd:
+  - feature: locations_details
+    title: A location's page
+    description: |-
+      Location overview and residents. Fans open one location, see it and
+      favourite it.
+    background:
+      - "Given the backend serves {'characters.locations'}"
+      - "And the backend serves {'identity.default'}"
+    scenarios:
+      - id: MC-locations_details-01
+        title: The page loads the location
+        tags: [smoke]
+        steps:
+          - "When I open location {310026}"
+          - "Then the backend received {'GET /v1/locations/310026'}"
+          - "And I see {'Hollow Crossing'}"
+          - "And I see {'Add to favourites'}"
+      - id: MC-locations_details-02
+        title: An unknown location says so
+        steps: ["When I open location {313643}", "Then I see {'Location not found'}"]
+      - id: MC-locations_details-03
+        title: A failed load offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/locations/310026'} with {'server_error'}"
+          - "When I open location {310026}"
+          - "Then I see {'The location could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Hollow Crossing'}"
+      - id: MC-locations_details-04
+        title: A signed-in reader favourites the location
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open location {310026}"
+          - "And I tap {'Add to favourites'}"
+          - "Then I see {'Remove from favourites'}"
+          - "And the favourite toggle shows {'Remove from favourites'} enabled and on"
+          - "And location {310026} is a favourite of {'collector@mini-client.test'}"
+          - "And the app announced {1} change to {'favourites'}"
+      - id: MC-locations_details-05
+        title: Backing out of sign-in changes nothing and sends nothing
+        steps:
+          - "When I open location {310026}"
+          - "And I tap {'Add to favourites'}"
+          - And signing in is cancelled
+          - "Then I see {'Add to favourites'}"
+          - "And the app was asked to sign in {1} time"
+          - "And the backend received {0} requests for {'* /v1/me/favourites/:kind/:id'}"
+      - id: MC-locations_details-06
+        title: In German the toggle comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - "When I open location {310026}"
+          - "Then I see {'Zu Favoriten hinzufügen'}"
+      - id: MC-locations_details-07
+        title: Two pages of the same location agree on the favourite
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open location {310026} on two pages"
+          - "And I tap {'Add to favourites'} on page {1}"
+          - "Then page {2} shows {'Remove from favourites'}"
+options:
+  item: location
+  items: locations
+  prefix: LocationsDetails
+  ids:
+    - {name: LocationId, type: int}
+  entity: Location
+  title: name
+  item_path: "v1/locations/{id}"
+  favourite_kind: location
+  tests:
+    fixture_sets: [characters.locations]
+    env:
+      fixture_packages: mc_fixtures_characters
+      fixture_set_lists: charactersFixtureSets
+      sample_id: "310026"

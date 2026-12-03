@@ -1,0 +1,155 @@
+{
+  "archetype": "section_detail",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "61d3e787fa94b299549522bc12362ea420169c2a3401fee6f7994d0afd511949",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "9f63dd7660a6d63d8a7e27a5db7148210b77486eb6b332c17e7e6820bca597fd",
+      "ownership": "managed"
+    },
+    "lib/src/domain/api/teams_details_api.dart": {
+      "hash": "2c1fa621bbfd81b8d9e96d6dc877ec11b36ffa870863da566da83b70d348b0e6",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/team.dart": {
+      "hash": "c86da196bf14e38c2ca2eba73aa733e081a2811a63ae9808afecc56700eb0bd3",
+      "ownership": "owned"
+    },
+    "lib/src/domain/model/team_dto.dart": {
+      "hash": "13a27e8dd9c54026527e7397fc1ce7a7f542c76bc2500adcae37bef445cef2d6",
+      "ownership": "owned"
+    },
+    "lib/src/domain/model/team_id.dart": {
+      "hash": "82a04d5c65a174bb4c1560d42bfcbc5c12554bce808d704c0c41bdd370236f27",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/team_mapper.dart": {
+      "hash": "bb22ea005ec521f1e18d4c84887cc66b1691643b88d75155994b339281e944ec",
+      "ownership": "owned"
+    },
+    "lib/src/domain/repository/teams_details_repository.dart": {
+      "hash": "13f7c2a85ff00f5811a8364e8966f33c1df4e4d552e3ed3e3609a10088b2e4cd",
+      "ownership": "managed"
+    },
+    "lib/src/flow/teams_details_flow.dart": {
+      "hash": "14ec3da8858e4916abdec767892350e06e1961ca24c0d54796df389f1853e893",
+      "ownership": "managed"
+    },
+    "lib/src/flow/teams_details_flow_state.dart": {
+      "hash": "5064f70413233d8b5627ad21902dcb32ac13876ccdfe43cffb8e8e57a2013eb9",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/teams_details_de.arb": {
+      "hash": "3d59e1d79b117e9ebe2e23180c944108d36245d0c74086c1074b77bbe5775211",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/teams_details_en.arb": {
+      "hash": "bbce34a14dcb16df85e6531d7a827255b270e36939daa85c0e02b604b8b5c264",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/teams_details_en_XA.arb": {
+      "hash": "85ae360a6ea1559fa047741952b9e68ceb4dd644973d8129910d8d356578c2a2",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/teams_details_navigator.dart": {
+      "hash": "ce113d3919cea9842950de329a2a2bdd8c48e89b1d45694b749bb777a9b0350e",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/team_details_bloc.dart": {
+      "hash": "ff387e45dc9b807b15ab950e746e847f026a5e291335cdebb225d8911b9635a9",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/team_details_event.dart": {
+      "hash": "9d3e463fd1d1150e5e13fa9aeecc2895b51fe065b1533c9051d2e3669d56e77d",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/team_details_state.dart": {
+      "hash": "bce0b2cdbb1730ddcfc368f3478682572cc6b3b1dc141369c9837806e4c24a01",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/team_favourite_bloc.dart": {
+      "hash": "9606f3413cda67927d76ce595e6a87d0ae8dadbcc999d9df4502d63ede39de0b",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/team_favourite_event.dart": {
+      "hash": "56d519623e6f89f16f6ae3434a4702088797865919375dcd11ad83d2c329e432",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/team_favourite_state.dart": {
+      "hash": "fa04fac77d2bc8dfaf359ff373185be8ac82140b579453075439e0c1b7661d25",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/team_details_page.dart": {
+      "hash": "5151a6a3dbc07762da1c71b0cb0bc49adb6648f3bc8d4646d6fc693d967a7103",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/widget/failure_message.dart": {
+      "hash": "55a9263276146b080e393607892b65eb5b5f87272c11915809ad49a7e260ee1d",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/favourite_toggle.dart": {
+      "hash": "f5cdc170323fd49d36d03114922c04327a0ba55a233e8f8184911e48a2331c61",
+      "ownership": "managed"
+    },
+    "lib/teams_details.dart": {
+      "hash": "d9b1aef503cea6bafeb7f8ce5f73813501596fac3164ecf1a4645aeccb5a1338",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "ca88fc2f38f32b8a449d33a3b4e772ab3e5246d14d964f37792fc1f1e7b7429b",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "a3373d87ac58cf19860379ffd78844456ac5fc4f517edb8db7f43c0f7340b3f4",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_team.dart": {
+      "hash": "c1adf6f974815fd702be84181aeaffe09cf17e8e89de1c79484d0923d822aa74",
+      "ownership": "managed"
+    },
+    "test/feature/step/signing_in_is_cancelled.dart": {
+      "hash": "62c399ed5f3a19eb19e51017f782fd956a47f3a3f7e4cbc5f870b265d690df44",
+      "ownership": "managed"
+    },
+    "test/feature/step/team_is_a_favourite_of.dart": {
+      "hash": "d2fee7012a8d0674eacd4d480e2b41c55600271cef49d1f4d49d0625d5e8921f",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_announced_change_to.dart": {
+      "hash": "9be92d0e58db7ea006c9669e9c3c3164248fa83018011cb1137bac4834f54a13",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_was_asked_to_sign_in_time.dart": {
+      "hash": "96e54c4235310d2e52a840111e1e6336eb80df31ead7e4111e052c127e1de25d",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_favourite_toggle_shows_enabled_and_on.dart": {
+      "hash": "a6868b2c6fbada851a7b05aac4c7ff3769124d9501695b18506a9bf3e5b2c494",
+      "ownership": "managed"
+    },
+    "test/feature/teams_details.feature": {
+      "hash": "9e88b737d2f7f9287d852c268ca901e1981e175bf8f90df92ce4365c3527f810",
+      "ownership": "managed"
+    },
+    "test/feature/util/favourites_probe.dart": {
+      "hash": "a76f1ec3965149dc87e80fd9674d1cb61bf2cbd424501ee1f93cf11422a0a400",
+      "ownership": "managed"
+    },
+    "test/feature/util/teams_details_env.dart": {
+      "hash": "c934e11c6c99caf1097c5b1d4b1f2817ca31c74a1ec2b0f095d0b2eff838913b",
+      "ownership": "owned"
+    },
+    "test/flow_scope_test.dart": {
+      "hash": "220cc555e951d07a7722fe33bf92fb98232bdd3de3275a65c0c3bdbea73dc294",
+      "ownership": "owned"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "teams_details",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0x34399790a3df98d5",
+  "spec_hash": "ccee19e5084baefbb76a7f5b7fcf482b3a168c5b04d84f7e9e48c54a03797b2b"
+}

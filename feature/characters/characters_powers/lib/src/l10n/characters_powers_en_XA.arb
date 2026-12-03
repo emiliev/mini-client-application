@@ -1,0 +1,12 @@
+{
+  "@@locale": "en_XA",
+  "charactersPowersTitle": "[Póŵéŕ ~~]",
+  "charactersPowersLoading": "[Ļóàðíñĝ ţĥé þóŵéŕ ~~~~~~~]",
+  "charactersPowersErrorTitle": "[Ţĥé þóŵéŕ çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~~]",
+  "charactersPowersNotFoundTitle": "[Póŵéŕ ñóţ fóúñð ~~~~~~]",
+  "charactersPowersNotFoundMessage": "[Ţĥíš þóŵéŕ ðóéš ñóţ éẋíšţ. ~~~~~~~~~~~]",
+  "charactersPowersFavouriteAdd": "[Àðð ţó fàṽóúŕíţéš ~~~~~~~]",
+  "charactersPowersFavouriteRemove": "[Réɱóṽé fŕóɱ fàṽóúŕíţéš ~~~~~~~~~]",
+  "charactersPowersFavouriteSaveFailed": "[Ýóúŕ fàṽóúŕíţéš çóúļð ñóţ ƀé úþðàţéð. ~~~~~~~~~~~~~~~]",
+  "charactersPowersFavouriteLoadFailed": "[Ýóúŕ fàṽóúŕíţéš çóúļð ñóţ ƀé çĥéçķéð. ~~~~~~~~~~~~~~~]"
+}

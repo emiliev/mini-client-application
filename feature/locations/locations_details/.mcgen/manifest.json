@@ -1,0 +1,167 @@
+{
+  "archetype": "section_detail",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "d29c5482bdf7c0636b41916975cb22cf72c4bd9609e7dec954d93f38e617ae49",
+      "ownership": "managed"
+    },
+    "lib/locations_details.dart": {
+      "hash": "56304ed0332bb440dd657db32dc7f68f4e301b08cb472bbbf9c2063624776fbf",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "2faf267ccd764ddfd52c10764c88277987f8ff202fb4e8d4cdba98b5fc85e260",
+      "ownership": "managed"
+    },
+    "lib/src/domain/api/locations_details_api.dart": {
+      "hash": "5415d13524985e479c7176ccf850d50b1bacd174a846674bfeee88e7ca32fa33",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/location.dart": {
+      "hash": "eed8201bd0f2c35b21759058d3e6fdb9e4d9643fc1f7a2db54e6c48f5360c5b9",
+      "ownership": "owned"
+    },
+    "lib/src/domain/model/location_dto.dart": {
+      "hash": "310cd5acd3f92844c69b387bc6d44ef181f28f397cc733f5119d44ce21ffff1a",
+      "ownership": "owned"
+    },
+    "lib/src/domain/model/location_id.dart": {
+      "hash": "bed90fc9f2feeb85ff1db5c2fce4d981e2fba76cff1021860cbbc1fa2dd86b9a",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/location_mapper.dart": {
+      "hash": "68a832ff672a1157c990a267b1346f37377ceb278d41c8685e1f920cd9887b83",
+      "ownership": "owned"
+    },
+    "lib/src/domain/repository/locations_details_repository.dart": {
+      "hash": "c329040b6befb8d69adfbe3721379c46a3cea3ff17bfe9223d234f71dfaa0d17",
+      "ownership": "managed"
+    },
+    "lib/src/flow/locations_details_flow.dart": {
+      "hash": "ed8df019abca605ab028a9875f8fad98bf2a8300d0beb601a25ca5f65dfd7ad9",
+      "ownership": "managed"
+    },
+    "lib/src/flow/locations_details_flow_state.dart": {
+      "hash": "61cb4fad223ea0b9517fd7b124e7f348a789425f7799c410cf65a1e9e5f57770",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/locations_details_de.arb": {
+      "hash": "115fff544b6d143ed629209d8353cc42af0a335f0e9454f6b96b9e9882be29ae",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/locations_details_en.arb": {
+      "hash": "3c14709cbe6756f0e119dbd5bd6e50a7fdd9f1dd3d947338b3e16778e7ca4dd7",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/locations_details_en_XA.arb": {
+      "hash": "7ac55250dfb1a1cc7e4dd2cde22c5252fa0703e7b4b0ddcad0ef401ef98be7ca",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/locations_details_navigator.dart": {
+      "hash": "48229ec09c36f531ac0926fefb98da204ffa7dbba0d8ae8b25b6a569864ce3be",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/location_details_bloc.dart": {
+      "hash": "6c57573e6572bf1f83f12513e881332f71ce440451a7e910846bbaf8b0e02ef0",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/location_details_event.dart": {
+      "hash": "4757b255a5d6dd222bcd1d9800c69c023ba93bdb1c14de29c60b8b50aa9b7fb7",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/location_details_state.dart": {
+      "hash": "0ae7721abf3e698d108b353e7e1cbd0ba16713080c6c3606178168a7c1ee93a5",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/location_favourite_bloc.dart": {
+      "hash": "f425be3edebd51e8a01233f40e955580b9a53fbcf2041e96aff7b2d60e7c3efc",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/location_favourite_event.dart": {
+      "hash": "70b58b3d9684bf085f1129bef72a308597e6e14818bb99ab28643ed5482795bf",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/location_favourite_state.dart": {
+      "hash": "a8516174124d172420e0db8c746100d345b4f273cdbf724b417fe2bd32346c04",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/location_details_page.dart": {
+      "hash": "96621a4db7293b5d5dad01b585b9332b70e0701fa1428d2391d0cc74629485f3",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/widget/failure_message.dart": {
+      "hash": "55a9263276146b080e393607892b65eb5b5f87272c11915809ad49a7e260ee1d",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/favourite_toggle.dart": {
+      "hash": "d8ec034c1e3bc461e80a232984e437fa5c1389fa6437c1a63cb19979ad5bc978",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "10c8d596a4668d8a64a9c15fdfc6acb74312787a50012bac0cbb27f8c13d1653",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "053dfb73ba21c2db8ebae38fcf8173add20d0f911e01b2973eb32f466028743d",
+      "ownership": "managed"
+    },
+    "test/feature/locations_details.feature": {
+      "hash": "2814a0c4f93cf67420a5096816919383e22449e6221c2cb7cddeb61f07d02978",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_location.dart": {
+      "hash": "6aeeac8ccd4914ee7115bd5dce2ffbdef09738d08ff198e456f1776818d9a9c5",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_location_on_two_pages.dart": {
+      "hash": "5507e072b7c5a765eec5675b24997f86e1d302eb9b6c465a0121ffe20207b158",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_tap_on_page.dart": {
+      "hash": "5b221e548c2f9a4aa73327ffd90f03e8b55cec42fe2371262f8d391a106818e1",
+      "ownership": "managed"
+    },
+    "test/feature/step/location_is_a_favourite_of.dart": {
+      "hash": "e17f88328089b403320625d69b5e4edcae2b44b416d17f9cf649e0dca7242e33",
+      "ownership": "managed"
+    },
+    "test/feature/step/page_shows.dart": {
+      "hash": "55fe7186d8b75c4028ead914178c16779288dc7ec8d8de0bb429f1f2c2fa1153",
+      "ownership": "managed"
+    },
+    "test/feature/step/signing_in_is_cancelled.dart": {
+      "hash": "d142d045d7e27decc8ff1ae211d868613806a44e49b5350e401b8739e13c9b0c",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_announced_change_to.dart": {
+      "hash": "a1f80e159f346410ec4039c90a880e79d55046e085955b95e757d3907f322f9b",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_was_asked_to_sign_in_time.dart": {
+      "hash": "ca7253a33603ab668f4abd687db4395ecf505720c5a0cad3348d87fdb3e17777",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_favourite_toggle_shows_enabled_and_on.dart": {
+      "hash": "a6868b2c6fbada851a7b05aac4c7ff3769124d9501695b18506a9bf3e5b2c494",
+      "ownership": "managed"
+    },
+    "test/feature/util/favourites_probe.dart": {
+      "hash": "457a8d0421275c94211349860f322a2954d1988c440dc93f51510968cc108fb2",
+      "ownership": "managed"
+    },
+    "test/feature/util/locations_details_env.dart": {
+      "hash": "debb97d91617c5c662a40490e332919d414a7d25a280bea76c6007e679d45e14",
+      "ownership": "owned"
+    },
+    "test/flow_scope_test.dart": {
+      "hash": "cdf3281436369b2cea3b56e0ec65d898dcd34dd097c2e966a3fce7db3a20a308",
+      "ownership": "owned"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "locations_details",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0x17c7df963b87cd9b",
+  "spec_hash": "cd84f64f26bd26093d6056ea432055719257b646f44a12240c65833dc26822e0"
+}

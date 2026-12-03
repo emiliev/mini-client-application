@@ -1,0 +1,173 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F042: Locations directory
+# Archetype LD/S, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0xf52b7eefbd894475. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: locations_list
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: S
+description: "Locations directory (synthesised from the catalogue, resource locations)."
+entities:
+  - name: Location
+    fields:
+      - {name: id, type: LocationId}
+      - {name: name, type: String}
+      - {name: picture, type: ApiImage}
+  - name: LocationDto
+    json: true
+    doc: "One location as `GET /v1/locations` sends it (`mcgen fixtures`, resource locations)."
+    fields:
+      - {name: id, type: int}
+      - {name: name, type: String}
+      - {name: picture, type: LocationPictureDto}
+      - {name: region, type: String}
+      - {name: residents, type: int}
+      - {name: hidden, type: bool}
+  - name: LocationPictureDto
+    json: true
+    doc: The picture as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getLocations
+    method: GET
+    path: v1/locations
+    returns: "ApiPage<LocationDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 24}
+navigator:
+  name: LocationsListNavigator
+  doc: What locations_list needs from outside.
+  outbound: [openLocation(LocationId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: locationsListTitle
+      description: Title of the locations list.
+      text: {en: Locations, de: Orte}
+    - key: locationsListLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading locations, de: Orte werden geladen}
+    - key: locationsListEmptyTitle
+      description: Title of the empty list.
+      text: {en: No locations yet, de: Noch keine Orte}
+    - key: locationsListEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New locations will show up here., de: Neue Orte erscheinen hier.}
+    - key: locationsListErrorTitle
+      description: Title when the first page fails.
+      text: {en: Locations could not be loaded, de: Orte konnten nicht geladen werden}
+    - key: locationsListLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more locations., de: Weitere Orte konnten nicht geladen werden.}
+    - key: locationsListPreviewOpenDetails
+      description: Button on the preview that opens the location's page.
+      text: {en: Open details, de: "Details öffnen"}
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a location previews that location.
+    examples:
+      - {tap: Ashen Heights, expect: Ashen Heights}
+      - {tap: Ashen Bay, expect: Ashen Bay}
+bdd:
+  - feature: locations_list
+    title: Browse locations
+    description: |-
+      Locations directory. Fans page through the locations, preview one and open
+      it.
+    background: "Given the backend serves {'characters.locations'}"
+    scenarios:
+      - id: MC-locations_list-01
+        title: The first page lists 24 locations in name order
+        tags: [smoke]
+        steps:
+          - When I open the locations list
+          - "Then I see {'Locations'}"
+          - "And the backend received {'GET /v1/locations?offset=0&limit=24'}"
+          - "And I see the first {24} locations in name order with their bundled art"
+      - id: MC-locations_list-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the locations list
+          - And I scroll the locations list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/locations?offset=24&limit=24'}"
+          - "And the locations list shows {48} locations"
+      - id: MC-locations_list-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the locations list
+          - "And I tap {'Ashen Bay'}"
+          - "Then I see the location preview for {'Ashen Bay'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open location {'Ashen Bay'}"
+      - id: MC-locations_list-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the locations list
+          - "And I scroll the locations list until I see {'Hollow Crossing'}"
+          - "And I tap {'Hollow Crossing'}"
+          - When I swipe back
+          - Then I don't see the location preview
+          - And the locations list keeps its scroll position
+      - id: MC-locations_list-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/locations'} with {'server_error'}"
+          - When I open the locations list
+          - "Then I see {'Locations could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Ashen Bay'}"
+      - id: MC-locations_list-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the locations list
+          - "And I tap {'Ashen Bay'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-locations_list-08
+        rule: previewTitle
+        title: Tapping a location previews that location
+        steps:
+          - When I open the locations list
+          - "And I tap {<tap>}"
+          - "Then I see the location preview for {<expect>}"
+  - feature: locations_list_empty
+    title: No locations
+    scenarios:
+      - id: MC-locations_list-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'characters.locations_empty'}"
+          - When I open the locations list
+          - "Then I see {'No locations yet'}"
+options:
+  item: location
+  items: locations
+  ids:
+    - {name: LocationId, type: int}
+  list: {entity: Location, endpoint: getLocations, page_size: 24, title: name, image: picture}
+  mappers:
+    - {dto: LocationDto, to: Location}
+    - dto: LocationPictureDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openLocation, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [characters.locations]
+    record: {title: name, image: picture}
+    env:
+      fixture_packages: mc_fixtures_characters
+      fixture_set_lists: charactersFixtureSets
+      record_type: LocationRecord
+      records: locationRecords
+      mock_domain: LocationsMockDomain

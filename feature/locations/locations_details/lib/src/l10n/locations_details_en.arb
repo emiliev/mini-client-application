@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "locationsDetailsTitle": "Location",
+  "@locationsDetailsTitle": {"description": "Title of the location page before the location has loaded."},
+  "locationsDetailsLoading": "Loading the location",
+  "@locationsDetailsLoading": {"description": "Screen-reader label while the location loads."},
+  "locationsDetailsErrorTitle": "The location could not be loaded",
+  "@locationsDetailsErrorTitle": {"description": "Title when the location fails to load; the reason and Retry follow."},
+  "locationsDetailsNotFoundTitle": "Location not found",
+  "@locationsDetailsNotFoundTitle": {"description": "Title when no location has the requested id."},
+  "locationsDetailsNotFoundMessage": "This location does not exist.",
+  "@locationsDetailsNotFoundMessage": {"description": "Message below the not-found title."},
+  "locationsDetailsFavouriteAdd": "Add to favourites",
+  "@locationsDetailsFavouriteAdd": {"description": "Favourite toggle while the location is not a favourite."},
+  "locationsDetailsFavouriteRemove": "Remove from favourites",
+  "@locationsDetailsFavouriteRemove": {"description": "Favourite toggle while the location is a favourite."},
+  "locationsDetailsFavouriteSaveFailed": "Your favourites could not be updated.",
+  "@locationsDetailsFavouriteSaveFailed": {"description": "Inline error below the toggle after a failed write."},
+  "locationsDetailsFavouriteLoadFailed": "Your favourites could not be checked.",
+  "@locationsDetailsFavouriteLoadFailed": {"description": "Inline error below the toggle when reading the favourite failed."}
+}

@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "teamsRosterTitle": "Kader",
+  "teamsRosterLoading": "Team: wird geladen",
+  "teamsRosterErrorTitle": "Team konnte nicht geladen werden",
+  "teamsRosterNotFoundTitle": "Team nicht gefunden",
+  "teamsRosterNotFoundMessage": "Das gibt es nicht.",
+  "teamsRosterFavouriteAdd": "Zu Favoriten hinzufügen",
+  "teamsRosterFavouriteRemove": "Aus Favoriten entfernen",
+  "teamsRosterFavouriteSaveFailed": "Deine Favoriten konnten nicht aktualisiert werden.",
+  "teamsRosterFavouriteLoadFailed": "Deine Favoriten konnten nicht geprüft werden."
+}
