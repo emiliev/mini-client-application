@@ -7,6 +7,18 @@ export 'package:library_wiring/src/di/di_initializer.dart'
     show LibraryNavigatorsDIInitializer;
 export 'package:library_wiring/src/di/library_wiring_di_initializer.dart'
     show LibraryWiringDIInitializer;
+export 'package:library_wiring/src/routes/library_generated_routes.dart'
+    show
+        InsightsReadingStatsRoute,
+        LibraryCollectionStatsRoute,
+        LibraryCollectionsRoute,
+        LibraryFavouritesRoute,
+        LibraryHistoryRoute,
+        LibraryReadingListsRoute,
+        OfflineDownloadsRoute,
+        libraryGeneratedRoutes;
+export 'package:library_wiring/src/routes/library_generated_targets.dart'
+    show LibraryGeneratedRouteTargets;
 export 'package:library_wiring/src/routes/reading_lists_routes.dart'
     show EditReadingListRoute, NewReadingListRoute;
 export 'package:library_wiring/src/routes/route_targets.dart'

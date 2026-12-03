@@ -132,6 +132,27 @@ abstract final class GeneratedLocations {
 
   /// news_feed's flow, in chronicle_wiring.
   static const String newsFeed = '/news-feed';
+
+  /// insights_reading_stats's flow, in library_wiring.
+  static const String insightsReadingStats = '/insights-reading-stats';
+
+  /// library_collection_stats's flow, in library_wiring.
+  static const String libraryCollectionStats = '/library-collection-stats';
+
+  /// library_collections's flow, in library_wiring.
+  static const String libraryCollections = '/library-collections';
+
+  /// library_favourites's flow, in library_wiring.
+  static const String libraryFavourites = '/library-favourites';
+
+  /// library_history's flow, in library_wiring.
+  static const String libraryHistory = '/library-history';
+
+  /// library_reading_lists's flow, in library_wiring.
+  static const String libraryReadingLists = '/library-reading-lists';
+
+  /// offline_downloads's flow, in library_wiring.
+  static const String offlineDownloads = '/offline-downloads';
 }
 
 /// The generated result routes (plan 01 §4.3), each pushed and awaited as

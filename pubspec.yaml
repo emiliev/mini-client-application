@@ -43,11 +43,18 @@ workspace:
   - feature/events/events_list
   - feature/events/events_participants
   - feature/events/events_search
+  - feature/insights/insights_reading_stats
+  - feature/library/library_collection_stats
+  - feature/library/library_collections
+  - feature/library/library_favourites
+  - feature/library/library_history
   - feature/library/library_reading_list_editor
+  - feature/library/library_reading_lists
   - feature/locations/locations_details
   - feature/locations/locations_list
   - feature/news/news_article
   - feature/news/news_feed
+  - feature/offline/offline_downloads
   - feature/series/series_details
   - feature/series/series_issues
   - feature/series/series_list
