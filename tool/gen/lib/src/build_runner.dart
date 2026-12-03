@@ -28,7 +28,10 @@ PackageConfig loadPackageConfig(String path) {
       jsonDecode(File(path).readAsStringSync()) as Map<String, Object?>;
   return {
     for (final e in (json['packages']! as List).cast<Map<String, Object?>>())
-      e['name']! as String: {...e, 'rootUri': _absolute(e['rootUri']! as String, base)},
+      e['name']! as String: {
+        ...e,
+        'rootUri': _absolute(e['rootUri']! as String, base),
+      },
   };
 }
 
@@ -137,7 +140,8 @@ void writeOverlay({
         for (final x in Directory(e.path).listSync()) {
           if (p.basename(x.path) == 'build') {
             for (final y in Directory(x.path).listSync()) {
-              if (p.basename(y.path) != 'entrypoint') y.deleteSync(recursive: true);
+              if (p.basename(y.path) != 'entrypoint')
+                y.deleteSync(recursive: true);
             }
           } else {
             x.deleteSync(recursive: true);
@@ -159,7 +163,9 @@ void writeOverlay({
   );
   final devDeps = ['build_runner', ...tool.generators];
   File(p.join(dir, 'pubspec.yaml')).writeAsStringSync(
-    (spec.contains('\ndev_dependencies:\n') ? spec : '$spec\ndev_dependencies:\n')
+    (spec.contains('\ndev_dependencies:\n')
+            ? spec
+            : '$spec\ndev_dependencies:\n')
         .replaceFirst(
           '\ndev_dependencies:\n',
           '\ndev_dependencies:\n${devDeps.map((g) => '  $g: any\n').join()}',

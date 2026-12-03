@@ -86,10 +86,15 @@ Future<Map<String, List<int>>> generateL10n({
       f.copySync(p.join(dir, arbDir, p.basename(f.path)));
     }
   }
-  final r = await Process.run(flutter, [
-    'gen-l10n',
-    ...l10nFlags(y, origin),
-  ], workingDirectory: dir, environment: {'CI': 'true'});
+  final r = await Process.run(
+    flutter,
+    [
+      'gen-l10n',
+      ...l10nFlags(y, origin),
+    ],
+    workingDirectory: dir,
+    environment: {'CI': 'true'},
+  );
   if (r.exitCode != 0) {
     throw GenError(
       '${pkg.dir}: flutter gen-l10n failed (exit ${r.exitCode}):\n${r.stdout}${r.stderr}',

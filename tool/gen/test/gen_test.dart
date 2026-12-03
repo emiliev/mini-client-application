@@ -67,16 +67,34 @@ void main() {
     final a = utf8.encode('a');
     final b = utf8.encode('b');
     test('T-0086-AC1_stale: a generated file whose bytes differ is STALE', () {
-      expect(compare('x', {'lib/a.g.dart': a}, {'lib/a.g.dart': b}).join(), 'STALE x/lib/a.g.dart');
+      expect(
+        compare('x', {'lib/a.g.dart': a}, {'lib/a.g.dart': b}).join(),
+        'STALE x/lib/a.g.dart',
+      );
     });
     test('T-0086-AC1_missing: a generated file the tree lacks is MISSING', () {
-      expect(compare('x', {'lib/a.g.dart': a}, {}).join(), 'MISSING x/lib/a.g.dart');
+      expect(
+        compare('x', {'lib/a.g.dart': a}, {}).join(),
+        'MISSING x/lib/a.g.dart',
+      );
     });
     test('T-0086-AC1_orphan: a generated file nothing produces is ORPHAN', () {
-      expect(compare('x', {}, {'lib/a.g.dart': a}).join(), 'ORPHAN x/lib/a.g.dart');
+      expect(
+        compare('x', {}, {'lib/a.g.dart': a}).join(),
+        'ORPHAN x/lib/a.g.dart',
+      );
     });
     test('equal bytes are no finding', () {
-      expect(compare('x', {'lib/a.g.dart': a}, {'lib/a.g.dart': [...a]}), isEmpty);
+      expect(
+        compare(
+          'x',
+          {'lib/a.g.dart': a},
+          {
+            'lib/a.g.dart': [...a],
+          },
+        ),
+        isEmpty,
+      );
     });
   });
 
@@ -89,52 +107,78 @@ void main() {
     test('T-0086-AC1_deterministic: generates, then a second run and --check change nothing', () async {
       final (code, out) = await _gen(root);
       expect(code, 0, reason: out);
-      expect(out, contains('GEN pkg/greeting: wrote 2, unchanged 0, removed 0'));
-      final first = File(file('test/feature/greeting_test.dart')).readAsStringSync();
+      expect(
+        out,
+        contains('GEN pkg/greeting: wrote 2, unchanged 0, removed 0'),
+      );
+      final first = File(file('test/feature/greeting_test.dart'))
+          .readAsStringSync();
       expect(first, contains("'''Hello'''"));
       final (code2, out2) = await _gen(root);
       expect(code2, 0);
       expect(out2, contains('wrote 0, unchanged 2, removed 0'));
-      expect(File(file('test/feature/greeting_test.dart')).readAsStringSync(), first);
+      expect(
+        File(file('test/feature/greeting_test.dart')).readAsStringSync(),
+        first,
+      );
       final (code3, out3) = await _gen(root, check: true);
       expect(code3, 0, reason: out3);
       expect(out3, contains('GEN_CHECK ok packages=1'));
     });
 
-    test('T-0086-AC1_stale_missing_orphan: --check names each and writes nothing', () async {
-      expect((await _gen(root)).$1, 0);
-      File(file('test/feature/greeting_test.dart')).writeAsStringSync('// edited\n');
-      File(file('test/feature/bdd_test_main.dart')).deleteSync();
-      File(file('test/feature/old_test.dart')).writeAsStringSync('// left over\n');
-      final (code, out) = await _gen(root, check: true);
-      expect(code, 1);
-      expect(
-        out,
-        allOf(
-          contains('STALE pkg/greeting/test/feature/greeting_test.dart'),
-          contains('MISSING pkg/greeting/test/feature/bdd_test_main.dart'),
-          contains('ORPHAN pkg/greeting/test/feature/old_test.dart'),
-          contains('GEN_CHECK FAILED packages=1 stale=1 missing=1 orphaned=1'),
-        ),
-      );
-      // --check writes nothing.
-      expect(File(file('test/feature/greeting_test.dart')).readAsStringSync(), '// edited\n');
-      expect(File(file('test/feature/bdd_test_main.dart')).existsSync(), isFalse);
-      // A regeneration fixes all three.
-      final (code2, out2) = await _gen(root);
-      expect(code2, 0);
-      expect(out2, contains('wrote 2, unchanged 0, removed 1'));
-      expect((await _gen(root, check: true)).$1, 0);
-    });
+    test(
+      'T-0086-AC1_stale_missing_orphan: --check names each and writes nothing',
+      () async {
+        expect((await _gen(root)).$1, 0);
+        File(file('test/feature/greeting_test.dart'))
+            .writeAsStringSync('// edited\n');
+        File(file('test/feature/bdd_test_main.dart')).deleteSync();
+        File(file('test/feature/old_test.dart'))
+            .writeAsStringSync('// left over\n');
+        final (code, out) = await _gen(root, check: true);
+        expect(code, 1);
+        expect(
+          out,
+          allOf(
+            contains('STALE pkg/greeting/test/feature/greeting_test.dart'),
+            contains('MISSING pkg/greeting/test/feature/bdd_test_main.dart'),
+            contains('ORPHAN pkg/greeting/test/feature/old_test.dart'),
+            contains(
+              'GEN_CHECK FAILED packages=1 stale=1 missing=1 orphaned=1',
+            ),
+          ),
+        );
+        // --check writes nothing.
+        expect(
+          File(file('test/feature/greeting_test.dart')).readAsStringSync(),
+          '// edited\n',
+        );
+        expect(
+          File(file('test/feature/bdd_test_main.dart')).existsSync(),
+          isFalse,
+        );
+        // A regeneration fixes all three.
+        final (code2, out2) = await _gen(root);
+        expect(code2, 0);
+        expect(out2, contains('wrote 2, unchanged 0, removed 1'));
+        expect((await _gen(root, check: true)).$1, 0);
+      },
+    );
 
-    test('T-0086-AC1_stale_input: an edited .feature makes its test STALE', () async {
-      expect((await _gen(root)).$1, 0);
-      final f = File(file('test/feature/greeting.feature'));
-      f.writeAsStringSync(f.readAsStringSync().replaceFirst('Hello', 'Hi'));
-      final (code, out) = await _gen(root, check: true);
-      expect(code, 1);
-      expect(out, contains('STALE pkg/greeting/test/feature/greeting_test.dart'));
-    });
+    test(
+      'T-0086-AC1_stale_input: an edited .feature makes its test STALE',
+      () async {
+        expect((await _gen(root)).$1, 0);
+        final f = File(file('test/feature/greeting.feature'));
+        f.writeAsStringSync(f.readAsStringSync().replaceFirst('Hello', 'Hi'));
+        final (code, out) = await _gen(root, check: true);
+        expect(code, 1);
+        expect(
+          out,
+          contains('STALE pkg/greeting/test/feature/greeting_test.dart'),
+        );
+      },
+    );
 
     test('a missing step fails generation, naming it', () async {
       File(file('test/feature/step/the_app_is_running.dart')).deleteSync();
@@ -143,7 +187,9 @@ void main() {
       expect(code, 1);
       expect(
         errors.text,
-        contains('"the app is running" -> test/feature/step/the_app_is_running.dart'),
+        contains(
+          '"the app is running" -> test/feature/step/the_app_is_running.dart',
+        ),
       );
     });
   });
@@ -209,4 +255,3 @@ class _Sink implements IOSink {
   @override
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
 }
-

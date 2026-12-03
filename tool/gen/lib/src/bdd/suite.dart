@@ -64,17 +64,20 @@ Map<String, List<int>> generateBdd({
   final tests = <String>[];
   final errors = <String>[];
   for (final feature in features) {
-    final test = '${feature.substring(0, feature.length - '.feature'.length)}_test.dart';
+    final test =
+        '${feature.substring(0, feature.length - '.feature'.length)}_test.dart';
     try {
-      out[test] = utf8.encode(generateFeatureTest(
-        input: File(p.join(dir, feature)).readAsStringSync(),
-        inputAsset: feature,
-        package: pkg.name,
-        localSteps: steps,
-        sharedSteps: shared,
-        config: bddConfig,
-        languageVersion: pkg.languageVersion,
-      ));
+      out[test] = utf8.encode(
+        generateFeatureTest(
+          input: File(p.join(dir, feature)).readAsStringSync(),
+          inputAsset: feature,
+          package: pkg.name,
+          localSteps: steps,
+          sharedSteps: shared,
+          config: bddConfig,
+          languageVersion: pkg.languageVersion,
+        ),
+      );
       tests.add(test);
     } on BddGenerationError catch (e) {
       errors.add('${pkg.dir}/${e.message}');
@@ -83,12 +86,14 @@ Map<String, List<int>> generateBdd({
   if (errors.isNotEmpty) {
     throw BddGenerationError(errors.join('\n'));
   }
-  out['test/feature/bdd_test_main.dart'] = utf8.encode(suiteMain(
-    label: '@@//${pkg.dir}:bdd_test_main',
-    outDir: 'test/feature',
-    tests: tests,
-    setup: setupFile(dir),
-  ));
+  out['test/feature/bdd_test_main.dart'] = utf8.encode(
+    suiteMain(
+      label: '@@//${pkg.dir}:bdd_test_main',
+      outDir: 'test/feature',
+      tests: tests,
+      setup: setupFile(dir),
+    ),
+  );
   return out;
 }
 
@@ -100,7 +105,8 @@ String? setupFile(String pkgDir) {
       if (!f.contains('/') &&
           f.endsWith('.dart') &&
           RegExp(r'\bvoid\s+bddSetUpAll\s*\(').hasMatch(
-            File(p.join(pkgDir, 'test', 'feature', 'util', f)).readAsStringSync(),
+            File(p.join(pkgDir, 'test', 'feature', 'util', f))
+                .readAsStringSync(),
           ))
         'test/feature/util/$f',
   ];

@@ -76,7 +76,11 @@ Future<void> main(List<String> args) async {
   final dart = Platform.resolvedExecutable;
   final flutter =
       Platform.environment['MC_GEN_FLUTTER'] ??
-      p.join(p.dirname(p.dirname(p.dirname(p.dirname(p.dirname(dart))))), 'bin', 'flutter');
+      p.join(
+        p.dirname(p.dirname(p.dirname(p.dirname(p.dirname(dart))))),
+        'bin',
+        'flutter',
+      );
   exitCode = await runGen(
     GenOptions(
       root: root,
@@ -99,9 +103,13 @@ int _scaffold(String root, List<String> dirs) {
   }
   final ws = loadWorkspace(root);
   final steps = ws.where((x) => x.name == stepLibrary).firstOrNull;
-  final shared = steps == null ? <String, String>{} : sharedSteps(root, steps.dir);
+  final shared = steps == null
+      ? <String, String>{}
+      : sharedSteps(root, steps.dir);
   for (final d in dirs) {
-    final dir = d.replaceFirst(RegExp(r'^//'), '').replaceFirst(RegExp(r'/+$'), '');
+    final dir = d
+        .replaceFirst(RegExp(r'^//'), '')
+        .replaceFirst(RegExp(r'/+$'), '');
     final pkg = ws.where((x) => x.dir == dir).firstOrNull;
     if (pkg == null) {
       stderr.writeln('gen: $d is not a workspace member');

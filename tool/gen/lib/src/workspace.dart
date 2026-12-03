@@ -62,8 +62,9 @@ String rel(String path, String from) =>
 
 /// The workspace members under [root], from the root `pubspec.yaml`.
 List<Package> loadWorkspace(String root) {
-  final rootSpec =
-      loadYaml(File(p.join(root, 'pubspec.yaml')).readAsStringSync()) as YamlMap;
+  final rootSpec = loadYaml(
+    File(p.join(root, 'pubspec.yaml')).readAsStringSync(),
+  ) as YamlMap;
   final members = ((rootSpec['workspace'] as YamlList?) ?? YamlList())
       .cast<String>();
   final specs = <String, YamlMap>{};
@@ -207,6 +208,8 @@ Needs needsOf(String pkgDir) {
     l10n: File(p.join(pkgDir, 'l10n.gen.yaml')).existsSync(),
     bdd:
         features.existsSync() &&
-        features.listSync().any((e) => e is File && e.path.endsWith('.feature')),
+        features.listSync().any(
+          (e) => e is File && e.path.endsWith('.feature'),
+        ),
   );
 }

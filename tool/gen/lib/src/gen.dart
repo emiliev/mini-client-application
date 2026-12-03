@@ -116,10 +116,14 @@ Future<int> runGen(GenOptions o, {IOSink? log, IOSink? errors}) async {
   } else {
     selected = [];
     for (final d in o.packages) {
-      final dir = d.replaceFirst(RegExp(r'^//'), '').replaceFirst(RegExp(r'/+$'), '');
+      final dir = d
+          .replaceFirst(RegExp(r'^//'), '')
+          .replaceFirst(RegExp(r'/+$'), '');
       final pkg = all.where((x) => x.dir == dir).firstOrNull;
       if (pkg == null) {
-        err.writeln('gen: $d is not a workspace member (root pubspec.yaml `workspace:`)');
+        err.writeln(
+          'gen: $d is not a workspace member (root pubspec.yaml `workspace:`)',
+        );
         return 2;
       }
       selected.add(pkg);
@@ -131,7 +135,8 @@ Future<int> runGen(GenOptions o, {IOSink? log, IOSink? errors}) async {
   final tmp = Directory.systemTemp.createTempSync('mc-gen-check-');
   try {
     _copyTree(o.root, tmp.path, all);
-    if (!await _generate(tmp.path, selected, o, out, err, quiet: true)) return 1;
+    if (!await _generate(tmp.path, selected, o, out, err, quiet: true))
+      return 1;
     final findings = <Finding>[];
     for (final pkg in selected) {
       findings.addAll(
@@ -166,7 +171,9 @@ Future<int> runGen(GenOptions o, {IOSink? log, IOSink? errors}) async {
         'missing=${findings.where((f) => f.kind == 'MISSING').length} '
         'orphaned=${findings.where((f) => f.kind == 'ORPHAN').length}',
       )
-      ..writeln('Run tool/gen.sh ${o.all ? '--all' : o.packages.join(' ')} and commit the result.');
+      ..writeln(
+        'Run tool/gen.sh ${o.all ? '--all' : o.packages.join(' ')} and commit the result.',
+      );
     return 1;
   } finally {
     if (o.keepWork) {
@@ -212,14 +219,18 @@ Future<bool> _generate(
 }) async {
   final cfg = p.join(root, '.dart_tool', 'package_config.json');
   if (!File(cfg).existsSync()) {
-    err.writeln('gen: $root has no .dart_tool/package_config.json (run `fvm dart pub get --offline` at the root; tool/gen.sh does)');
+    err.writeln(
+      'gen: $root has no .dart_tool/package_config.json (run `fvm dart pub get --offline` at the root; tool/gen.sh does)',
+    );
     return false;
   }
   final ctx = _Context(
     root: root,
     options: o,
     rootConfig: loadPackageConfig(cfg),
-    rootGraph: loadPackageGraph(p.join(root, '.dart_tool', 'package_graph.json')),
+    rootGraph: loadPackageGraph(
+      p.join(root, '.dart_tool', 'package_graph.json'),
+    ),
     work: p.join(root, '.dart_tool', 'mc_gen'),
     cache: p.join(o.root, '.dart_tool', 'mc_gen_cache'),
   );
@@ -234,7 +245,11 @@ Future<bool> _generate(
   ];
   var ok = true;
   for (final level in levels(work)) {
-    final results = await _runPool(level, o.jobs, (pkg) => _generatePackage(ctx, pkg));
+    final results = await _runPool(
+      level,
+      o.jobs,
+      (pkg) => _generatePackage(ctx, pkg),
+    );
     for (final (pkg, res) in results) {
       if (res.error != null) {
         err.writeln('gen: ${res.error}');
@@ -275,7 +290,12 @@ class _Context {
     'main',
     p.join(_repo, 'tool', 'build_runner_overlay'),
     'mc_build_runner_overlay',
-    const ['freezed', 'go_router_builder', 'json_serializable', 'retrofit_generator'],
+    const [
+      'freezed',
+      'go_router_builder',
+      'json_serializable',
+      'retrofit_generator',
+    ],
   );
 
   Toolchain get injectable => _injectable ??= Toolchain.load(
@@ -342,8 +362,16 @@ Future<_Result> _generatePackage(_Context ctx, Package pkg) async {
     };
     final pubspec = File(p.join(dir, 'pubspec.yaml')).readAsStringSync();
     for (final (wanted, toolchain, keep) in [
-      (needs.buildRunner, () => ctx.main, (String f) => !f.endsWith('.config.dart')),
-      (needs.injectable, () => ctx.injectable, (String f) => f.endsWith('.config.dart')),
+      (
+        needs.buildRunner,
+        () => ctx.main,
+        (String f) => !f.endsWith('.config.dart'),
+      ),
+      (
+        needs.injectable,
+        () => ctx.injectable,
+        (String f) => f.endsWith('.config.dart'),
+      ),
     ]) {
       if (!wanted) continue;
       final tool = toolchain();
@@ -352,7 +380,8 @@ Future<_Result> _generatePackage(_Context ctx, Package pkg) async {
       // the package's config.
       final view = {
         for (final e in sourceView().entries)
-          if (tool != ctx.injectable || e.key.startsWith('lib/')) e.key: e.value,
+          if (tool != ctx.injectable || e.key.startsWith('lib/'))
+            e.key: e.value,
       };
       writeOverlay(
         dir: o,
