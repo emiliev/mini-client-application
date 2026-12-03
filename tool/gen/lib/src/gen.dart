@@ -160,6 +160,11 @@ Future<int> runGen(GenOptions o, {IOSink? log, IOSink? errors}) async {
       );
       return 1;
     }
+    // pub leaves an unchanged resolution's file as it was: mark it fresh,
+    // or every run would resolve again.
+    File(
+      p.join(o.root, '.dart_tool', 'package_config.json'),
+    ).setLastModifiedSync(DateTime.now());
   }
   if (!o.check) {
     return await _generate(o.root, selected, o, out, err) ? 0 : 1;
