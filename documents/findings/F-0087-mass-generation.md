@@ -176,3 +176,61 @@ Of 100 features, 11 are built; 89 are not.
   - Wave 1's "before" (36,798) is likewise after its own fixtures commit.
   - **For the growth series, use the "after" of each wave:** after wave 1 37,276, after wave 2 43,119.
   - `tool/loc` counts `mcgen fixtures` output as hand-written, because it has no manifest. Follow-up: a manifest, or a generated class for it.
+
+## 11. Wave 3: chronicle and library
+- **Growth point 2** (TL, clean builds, three repeats each, AC power, quiet machine), going from 71 to 80 to 100 packages:
+
+  | Build | Time | Peak memory |
+  |---|---|---|
+  | sim app | 43.9 → 45.2 → 50.8 s | 4.1 → 4.0 → 4.0 GiB |
+  | device framework | 17.4 → 18.5 → 19.8 s | |
+  | tests | 116.4 → 117.0 → 143.9 s | 10.9 GiB throughout |
+  | lint | 61.5 → 71.2 → 90.2 s | about 10.4 GiB throughout |
+
+  Lint and the capped test build grow about linearly with the package count, the app builds much more slowly, and memory stays flat.
+- **14 modules generated, all green.** Chronicle has 7: events ×5, news ×2; `events_crossover_map`, `trivia_daily` and `timelines_explorer` (IX) are skipped. Library has 7: library ×5, offline ×1, insights ×1.
+- **Reports:**
+  - [wave3a_chronicle.md](../evidence/T-0087/wave3a_chronicle.md);
+  - [wave3b_library.md](../evidence/T-0087/wave3b_library.md), the first run, with the two failures below;
+  - [wave3b_library_rerun.md](../evidence/T-0087/wave3b_library_rerun.md);
+  - [wave3_verify.md](../evidence/T-0087/wave3_verify.md): all 14 modules on the committed tree, every step passing, with the wall-clock time of each step.
+- **New resources:** articles in `mc_fixtures_editorial`; favourites, shelves, volumes, visits and downloads in `mc_fixtures_library`. Both packages now depend on `mc_media` for the records' images (pubspec and BUILD). The events resource got first words with a common start, for the search.
+- **Intent targets (P-139 d):**
+  - every events list and search opens `events_details`, and `news_feed` opens `news_article`;
+  - the library lists have no details modules, so they open the labelled placeholder.
+- **tool/loc (P-139 b):** a file whose first line is the `mcgen fixtures` header counts as generated (`generated.fixtures`), not as hand-written source. Test: `T-0087 a file with the mcgen fixtures header …` in `tool/loc/test/loc_test.dart`.
+- **The tree, before and after wave 3** (`tool/loc` with the new class; "before" is `origin/main` `241eaadc`):
+
+  | class | before | after |
+  |---|---|---|
+  | packages | 100 (40 features) | 114 (54 features) |
+  | source hand / scaffold | 31,867 / 22,505 | 33,646 / 30,290 |
+  | test hand / scaffold | 63,344 / 13,786 | 64,450 / 19,363 |
+  | generated freezed | 41,484 | 52,313 |
+  | generated BDD | 14,523 | 16,171 |
+  | generated fixtures | 11,626 | 15,340 |
+  | generated l10n | 7,667 | 9,614 |
+  | generated retrofit | 3,695 | 4,686 |
+  | generated injectable | 2,329 | 3,086 |
+  | generated json | 1,441 | 1,738 |
+  | generated go_router | 1,200 | 1,526 |
+
+  With the new class, the source hand-written number at `origin/main` is 31,867, against 43,119 counted the old way after wave 2. The difference is the generated fixtures, plus their generated tests, which now count as generated.
+- **Where a wave spends its time** (wall clock, not a quiet machine; the 14-module verification run):
+
+  | step | seconds |
+  |---|---|
+  | `spec synth` | 13 |
+  | `gen` with analysis | 160 |
+  | `wire` | 2 |
+  | `buildgen` | 2 |
+  | `tool/gen.sh` on 21 packages | 87 |
+  | Bazel lint, tests, sim app, `//app/...` | 13 (warm cache) |
+  | `tool/gen.sh --check` on the wave's packages | 206 |
+  | `tool/gen.sh --check --all` | 620 |
+
+  In the generation runs, `gen` took 137 to 138 s and `tool/gen.sh` 147 s for 7 modules, and `--check --all` took 568 to 624 s. The checks of committed generated code dominate a wave.
+- **What the generator got wrong (fixed, small and local):**
+  1. **The DB owned first writes** (from `spec synth`) imported the module after the `mc_*` packages when its name sorts before `mc_` (`library_collection_stats`, `insights_reading_stats`). This is the same bug the managed templates had in §3.1. The owned writes are now sorted too. Test: `T-0087-AC2 DB: the owned first writes …`.
+  2. **The generated intent test** imported `dart:async` in a group whose navigators only open things (`library_wiring`), and `unawaited` was unused there. Test: `T-0087-AC4 a group whose generated navigators only open things …`.
+- **Flake check:** 65 of 65 new and affected targets pass 20 uncached runs each ([wave3_flake_20.log](../evidence/T-0087/wave3_flake_20.log)).
