@@ -63,3 +63,10 @@ Go from 69 packages to the catalogue's size quickly. One command turns a catalog
     - `cli_test`'s "not built yet" map drops `spec synth`, which now exists;
     - the fixture-set tests of characters, comics and editorial expect the generated sets after their own;
     - the identity snapshot `favourite_invalid_kind.json` is regenerated, because its message lists the new kinds.
+- 2026-12-03 (Engineer, review round): every finding of the part 1 review has a test in `tool/mcgen/test/t0087_review_test.dart` that failed before its fix.
+  - A1 to A8: `catalogue list`, `wave.sh --plan` and the archetype-based IX state, the SR query, FW fields, LD image, synth write order, fixture orphans and DB `min_pure`.
+  - B9 to B11 (in T-0086's area, kept small):
+    - `wire`: the FW route test's import, settings routes, unique unwired notes;
+    - the dashboard emitter: import order.
+  - The AC3 probe now includes both settings kinds and exits 0. 7 modules lint clean, with 20 of 20 test targets; the sim app builds; 41 of 41 `//app/...` tests pass; every `--check` is clean.
+  - One existing test expectation changed: `wire_test`'s ejected-module note now names the module.
