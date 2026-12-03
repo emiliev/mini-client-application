@@ -105,6 +105,53 @@ Map<String, List<int>> committedOutputs(String pkgDir) => {
     if (isGenerated(f)) f: File(p.join(pkgDir, f)).readAsBytesSync(),
 };
 
+/// Takes [lock] for this process: waits while a live process holds it (a
+/// note on [err] once), takes it over from a dead one.
+bool _acquire(File lock, IOSink err) {
+  lock.parent.createSync(recursive: true);
+  var told = false;
+  while (true) {
+    try {
+      lock.createSync(exclusive: true);
+      lock.writeAsStringSync('$pid');
+      return true;
+    } on FileSystemException catch (e) {
+      if (e.osError?.errorCode != 17) {
+        err.writeln('gen: cannot take ${lock.path}: $e');
+        return false;
+      }
+      final owner = int.tryParse(
+        (() {
+          try {
+            return lock.readAsStringSync().trim();
+          } on FileSystemException {
+            return '';
+          }
+        })(),
+      );
+      final alive =
+          owner != null &&
+          Process.runSync('kill', ['-0', '$owner']).exitCode == 0;
+      if (!alive) {
+        try {
+          lock.deleteSync();
+        } on FileSystemException {
+          // Someone else took it over.
+        }
+        continue;
+      }
+      if (!told) {
+        told = true;
+        err.writeln(
+          'gen: waiting for another tool/gen.sh (pid $owner) writing this '
+          'checkout; if none runs, delete ${lock.path}',
+        );
+      }
+      sleep(const Duration(milliseconds: 200));
+    }
+  }
+}
+
 /// Whether the root resolution at [root] is missing or older than the root
 /// `pubspec.yaml`, `pubspec.lock` or the `pubspec.yaml` of a member in
 /// [memberDirs] (root-relative).
@@ -167,7 +214,14 @@ Future<int> runGen(GenOptions o, {IOSink? log, IOSink? errors}) async {
     ).setLastModifiedSync(DateTime.now());
   }
   if (!o.check) {
-    return await _generate(o.root, selected, o, out, err) ? 0 : 1;
+    // One write run per checkout: two would share .dart_tool/mc_gen/.
+    final lock = File(p.join(o.root, '.dart_tool', 'mc_gen.lock'));
+    if (!_acquire(lock, err)) return 1;
+    try {
+      return await _generate(o.root, selected, o, out, err) ? 0 : 1;
+    } finally {
+      if (lock.existsSync()) lock.deleteSync();
+    }
   }
   final tmp = Directory.systemTemp.createTempSync('mc-gen-check-');
   try {
@@ -211,6 +265,18 @@ Future<int> runGen(GenOptions o, {IOSink? log, IOSink? errors}) async {
       ..writeln(
         'Run tool/gen.sh ${o.all ? '--all' : o.packages.join(' ')} and commit the result.',
       );
+    // Name what that run deletes, so nobody is surprised (a file with the
+    // generated header counts as the tool's, whoever wrote it).
+    final doomed = [
+      for (final f in findings)
+        if (f.kind == 'ORPHAN') f.path,
+    ];
+    if (doomed.isNotEmpty) {
+      out.writeln('That run deletes ${doomed.length} file(s):');
+      for (final d in doomed) {
+        out.writeln('  $d');
+      }
+    }
     return 1;
   } finally {
     if (o.keepWork) {
@@ -287,7 +353,9 @@ Future<bool> _generate(
         pkg,
   ];
   var ok = true;
-  for (final level in levels(work)) {
+  // Ordered over the whole workspace (a chain through a package with
+  // nothing to generate still orders its ends), then filtered to [work].
+  for (final level in levels(all, work)) {
     final results = await _runPool(
       level,
       o.jobs,

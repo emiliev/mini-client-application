@@ -2,6 +2,7 @@
 // dependencies, what each one generates, and which committed files are
 // generated (ADR-0019, T-0086).
 
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
@@ -13,6 +14,7 @@ class Package {
     required this.name,
     required this.dir,
     required this.deps,
+    this.devDeps = const {},
     required this.languageVersion,
   });
 
@@ -21,8 +23,11 @@ class Package {
   /// Root-relative, `/`-separated (`feature/characters/characters_list`).
   final String dir;
 
-  /// First-party `dependencies` (not dev): what the generators read.
+  /// First-party `dependencies`: what the generators of `lib/` read.
   final Set<String> deps;
+
+  /// First-party `dev_dependencies`: what a test's generated code reads.
+  final Set<String> devDeps;
 
   /// `<major>.<minor>` of the `sdk:` lower bound (F-0011: the generators
   /// format at it).
@@ -92,19 +97,81 @@ bool provablyGenerated(String pkgDir, String rel) {
     final stem = base.substring(0, base.length - '_test.dart'.length);
     return File(p.join(pkgDir, dir, '$stem.feature')).existsSync();
   }
-  if (dir == 'lib/src/l10n') {
-    final opts = File(p.join(pkgDir, 'l10n.gen.yaml'));
-    if (!opts.existsSync()) return false;
-    final y = loadYaml(opts.readAsStringSync());
-    if (y is! YamlMap) return false;
-    final out = '${y['output-dir'] ?? y['arb-dir'] ?? ''}';
-    final file = '${y['output-localization-file'] ?? ''}';
-    if (out != dir || !file.endsWith('.dart')) return false;
-    final stem = file.substring(0, file.length - '.dart'.length);
-    return base == file ||
-        (base.startsWith('${stem}_') && base.endsWith('.dart'));
+  final l10n = l10nOwnership(pkgDir);
+  if (l10n != null && dir == l10n.outDir) {
+    if (l10n.outputs.contains(rel)) return true;
+    // A locale file whose ARB was removed is still gen-l10n's: the language
+    // file name, and the exact shape gen-l10n writes (the import of the
+    // main file, its doc line, `class <Class><Lang> extends <Class>`). A
+    // hand-written `<stem>_ext.dart` has neither.
+    final m = RegExp(
+      '^${RegExp.escape(l10n.stem)}_([a-z]{2,3})\\.dart\$',
+    ).firstMatch(base);
+    if (m == null || !f.existsSync()) return false;
+    final lang = m[1]!;
+    final cls =
+        '${l10n.outputClass}${lang[0].toUpperCase()}${lang.substring(1)}';
+    final text = f.readAsStringSync();
+    return text.contains("\nimport '${l10n.stem}.dart';\n") &&
+        text.contains('\n/// The translations for ') &&
+        RegExp(
+          '^class ${RegExp.escape(cls)} extends ${RegExp.escape(l10n.outputClass)} \\{',
+          multiLine: true,
+        ).hasMatch(text);
   }
   return false;
+}
+
+/// What gen-l10n writes for a package, from its `l10n.gen.yaml` and its ARB
+/// files: `<stem>.dart` and one `<stem>_<language>.dart` per language of the
+/// ARBs (gen-l10n files a locale with a region under its language, F-0023).
+/// Null without options.
+({String outDir, String stem, String outputClass, Set<String> outputs})?
+l10nOwnership(String pkgDir) {
+  final opts = File(p.join(pkgDir, 'l10n.gen.yaml'));
+  if (!opts.existsSync()) return null;
+  final y = loadYaml(opts.readAsStringSync());
+  if (y is! YamlMap) return null;
+  final arbDir = '${y['arb-dir'] ?? 'lib/l10n'}';
+  final outDir = '${y['output-dir'] ?? arbDir}';
+  final file = '${y['output-localization-file'] ?? 'app_localizations.dart'}';
+  if (!file.endsWith('.dart')) return null;
+  final stem = file.substring(0, file.length - '.dart'.length);
+  final template = '${y['template-arb-file'] ?? 'app_en.arb'}';
+  final prefix = template.contains('_')
+      ? template.substring(0, template.lastIndexOf('_') + 1)
+      : '';
+  final langs = <String>{};
+  final arbs = Directory(p.join(pkgDir, arbDir));
+  if (arbs.existsSync()) {
+    for (final a in arbs.listSync().whereType<File>()) {
+      final name = p.basename(a.path);
+      if (!name.endsWith('.arb')) continue;
+      String? locale;
+      try {
+        final j = jsonDecode(a.readAsStringSync());
+        if (j is Map && j['@@locale'] is String)
+          locale = j['@@locale'] as String;
+      } on FormatException {
+        // gen-l10n would fail on it; the file name decides here.
+      }
+      locale ??= name.startsWith(prefix)
+          ? name.substring(prefix.length, name.length - '.arb'.length)
+          : null;
+      if (locale != null && locale.isNotEmpty) {
+        langs.add(locale.split(RegExp('[_-]')).first.toLowerCase());
+      }
+    }
+  }
+  return (
+    outDir: outDir,
+    stem: stem,
+    outputClass: '${y['output-class'] ?? 'AppLocalizations'}',
+    outputs: {
+      '$outDir/$file',
+      for (final l in langs) '$outDir/${stem}_$l.dart',
+    },
+  );
 }
 
 /// `/`-separated path of [path] relative to [from].
@@ -143,6 +210,11 @@ List<Package> loadWorkspace(String root, {Iterable<String> extra = const []}) {
           for (final d in ((y['dependencies'] as YamlMap?)?.keys ?? const []))
             if (names.containsKey(d)) d as String,
         },
+        devDeps: {
+          for (final d
+              in ((y['dev_dependencies'] as YamlMap?)?.keys ?? const []))
+            if (names.containsKey(d)) d as String,
+        },
         languageVersion: languageVersionOf(y),
       ),
   ];
@@ -155,41 +227,72 @@ String languageVersionOf(YamlMap pubspec) {
   return m == null ? '3.0' : '${m[1]}.${m[2]}';
 }
 
-/// [packages] in dependency order (a package after every first-party
-/// package it depends on), grouped in levels that can run in parallel.
-List<List<Package>> levels(List<Package> packages) {
-  final byName = {for (final x in packages) x.name: x};
-  final depth = <String, int>{};
-  int depthOf(Package x, Set<String> stack) {
-    final known = depth[x.name];
-    if (known != null) return known;
-    if (!stack.add(x.name)) {
-      throw StateError('dependency cycle through ${x.name}');
+/// [work] (packages of [all]) in dependency order, grouped in levels that can
+/// run in parallel: a package comes after every first-party package it
+/// depends on, through any chain in [all], including packages that generate
+/// nothing (a chain x -> y -> z with nothing to do in y still orders z before
+/// x).
+///
+/// `dependencies` are hard edges (pub forbids cycles there). A
+/// `dev_dependencies` edge (a test's generated code reads that package) is
+/// added when it closes no cycle, in a fixed order (by package, then by
+/// dependency name), so the result never depends on iteration order; dev
+/// cycles are common (a test kit dev-depends on what depends on it).
+List<List<Package>> levels(List<Package> all, [Iterable<Package>? work]) {
+  final byName = {for (final x in all) x.name: x};
+  final edges = <String, Set<String>>{
+    for (final x in all)
+      x.name: {
+        for (final d in x.deps)
+          if (byName.containsKey(d) && d != x.name) d,
+      },
+  };
+  bool reaches(String from, String to) {
+    final seen = <String>{};
+    final stack = [from];
+    while (stack.isNotEmpty) {
+      final n = stack.removeLast();
+      if (n == to) return true;
+      if (!seen.add(n)) continue;
+      stack.addAll(edges[n] ?? const {});
     }
-    var d = 0;
-    for (final dep in x.deps) {
-      final y = byName[dep];
-      if (y != null) d = d > depthOf(y, stack) + 1 ? d : depthOf(y, stack) + 1;
-    }
-    stack.remove(x.name);
-    return depth[x.name] = d;
+    return false;
   }
 
-  for (final x in packages) {
-    depthOf(x, {});
-  }
-  final out = <List<Package>>[];
-  for (final x in packages) {
-    final d = depth[x.name]!;
-    while (out.length <= d) {
-      out.add([]);
+  for (final x in [...all]..sort((a, b) => a.name.compareTo(b.name))) {
+    for (final d in x.devDeps.toList()..sort()) {
+      if (!byName.containsKey(d) || d == x.name) continue;
+      if (edges[x.name]!.contains(d)) continue;
+      if (!reaches(d, x.name)) edges[x.name]!.add(d);
     }
-    out[d].add(x);
   }
-  for (final l in out) {
-    l.sort((a, b) => a.dir.compareTo(b.dir));
+  final depth = <String, int>{};
+  int depthOf(String n, Set<String> stack) {
+    final known = depth[n];
+    if (known != null) return known;
+    if (!stack.add(n)) throw StateError('dependency cycle through $n');
+    var d = 0;
+    for (final dep in edges[n]!) {
+      final k = depthOf(dep, stack) + 1;
+      if (k > d) d = k;
+    }
+    stack.remove(n);
+    return depth[n] = d;
   }
-  return out.where((l) => l.isNotEmpty).toList();
+
+  for (final x in all) {
+    depthOf(x.name, {});
+  }
+  final selected = (work ?? all).toList();
+  final byDepth = <int, List<Package>>{};
+  for (final x in selected) {
+    final d = depth[x.name] ?? 0;
+    byDepth.putIfAbsent(d, () => []).add(x);
+  }
+  return [
+    for (final d in byDepth.keys.toList()..sort())
+      byDepth[d]!..sort((a, b) => a.dir.compareTo(b.dir)),
+  ];
 }
 
 /// The files under [dir] (recursively), `/`-separated and relative to it,

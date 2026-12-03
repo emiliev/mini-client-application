@@ -266,9 +266,14 @@ void main() {
         expect(provablyGenerated(pkg, 'lib/src/l10n/g_l10n_de.dart'), isFalse);
         write(
           'l10n.gen.yaml',
-          'arb-dir: lib/src/l10n\noutput-dir: lib/src/l10n\noutput-localization-file: g_l10n.dart\n',
+          'arb-dir: lib/src/l10n\noutput-dir: lib/src/l10n\noutput-localization-file: g_l10n.dart\n'
+              'template-arb-file: g_en.arb\n',
         );
+        // Options alone prove nothing (Verifier D1): an ARB of the language does.
+        expect(provablyGenerated(pkg, 'lib/src/l10n/g_l10n_de.dart'), isFalse);
+        write('lib/src/l10n/g_de.arb', '{"@@locale": "de"}');
         expect(provablyGenerated(pkg, 'lib/src/l10n/g_l10n_de.dart'), isTrue);
+        expect(provablyGenerated(pkg, 'lib/src/l10n/g_l10n_ext.dart'), isFalse);
       },
     );
   });
