@@ -1,4 +1,5 @@
 import 'package:mc_fixtures_platform/src/domain.dart';
+import 'package:mc_fixtures_platform/src/generated/generated.dart';
 import 'package:mc_mocked_backend/mc_mocked_backend.dart';
 
 MockDomain _default() => const PlatformMockDomain();
@@ -14,4 +15,5 @@ const Map<String, MockDomain Function()> platformFixtureSets = {
   'platform.empty': _empty,
   'platform.flags_malformed': _malformed,
   'platform.server_error': _serverError,
+  ...platformGeneratedFixtureSets,
 };

@@ -8,11 +8,15 @@ dart_library(
     srcs = glob(["lib/**/*.dart"]),
     language_version = "3.13",
     visibility = ["//visibility:public"],
-    deps = ["//utility/mc_mocked_backend"],
+    deps = [
+        "//utility/mc_media",
+        "//utility/mc_mocked_backend",
+    ],
 )
 
 _TEST_DEPS = [
     ":mc_fixtures_identity",
+    "//utility/mc_media",
     "//utility/mc_mocked_backend",
     "@pub_deps//:dio",
     "@pub_deps//:test",

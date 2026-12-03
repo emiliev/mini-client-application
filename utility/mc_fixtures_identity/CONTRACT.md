@@ -147,3 +147,31 @@ Named sets for feature tests (plan 05 §3.4), exported as `identityFixtureSets`.
 ## Snapshots
 
 `test/contract/snapshots/*.json` pin one request each (`request`, `status`, `body`). A diff there is a contract change: regenerate with `fvm dart run utility/mc_fixtures_identity/tool/update_snapshots.dart`, review it, and update this file.
+
+<!-- mcgen fixtures: generated domains (T-0087). Do not edit by hand; edit tool/mcgen/catalogue.yaml. -->
+## Generated domains
+
+`mcgen fixtures` writes these domains from `tool/mcgen/catalogue.yaml` (`lib/src/generated/`, `fixtures/generated_routes.json`). Every list is paged (`offset`, `limit` 1 to 100, default 20), filtered by `<title>StartsWith` (case-insensitive) and ordered by `orderBy` (`<title>` or `-<title>`, default `<title>`); a detail is `404` `<item>_not_found` for an unknown id. The data is the same in every run: no backend seed reaches it.
+
+### `achievements` (`AchievementsMockDomain`)
+
+A badge a reader can earn, with how many readers have it. 64 records, ids 510000 to 510063 in `name` order, from `Bronze Archivist` to `Silver Trivia Ace`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/achievements` | the page envelope of `AchievementRecord.toJson()` |
+| `GET /v1/achievements/:id` | one `AchievementRecord.toJson()` |
+
+Scenarios: `achievements.empty`, `achievements.server_error`. Fixture sets: `identity.achievements`, `identity.achievements_empty`.
+
+### `avatars` (`AvatarsMockDomain`)
+
+A picture a reader can use as their avatar, from the bundled art. 64 records, ids 520000 to 520063 in `name` order, from `Amber Comet` to `Violet Wolf`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/avatars` | the page envelope of `AvatarRecord.toJson()` |
+| `GET /v1/avatars/:id` | one `AvatarRecord.toJson()` |
+
+Scenarios: `avatars.empty`, `avatars.server_error`. Fixture sets: `identity.avatars`, `identity.avatars_empty`.
+<!-- mcgen fixtures: end -->

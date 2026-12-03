@@ -10,6 +10,7 @@ environment:
 
 dependencies:
   mc_fixtures_identity: any
+  mc_media: any
   mc_mocked_backend: any
 
 dev_dependencies:

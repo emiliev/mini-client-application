@@ -471,6 +471,55 @@ resources:
       - {name: sizeMb, type: int, min: 12, max: 480}
       - {name: expiresInDays, type: int, min: 1, max: 30}
 
+  - name: achievements
+    package: mc_fixtures_identity
+    doc: A badge a reader can earn, with how many readers have it.
+    item: achievement
+    items: achievements
+    item_de: Abzeichen
+    items_de: Abzeichen
+    title: name
+    id_base: 510000
+    image: badge
+    words:
+      - [Bronze, Copper, Crystal, Golden, Iron, Jade, Ruby, Silver]
+      - [Archivist, Binge Reader, Collector, Completionist, Early Bird, Night Owl, Scout, Trivia Ace]
+    fields:
+      - {name: earnedBy, type: int, min: 1, max: 9000}
+      - {name: secret, type: bool}
+  - name: avatars
+    package: mc_fixtures_identity
+    doc: A picture a reader can use as their avatar, from the bundled art.
+    item: avatar
+    items: avatars
+    item_de: Avatar
+    items_de: Avatare
+    title: name
+    id_base: 520000
+    image: picture
+    favourite_kind: avatar
+    words:
+      - [Amber, Cobalt, Crimson, Jade, Marble, Onyx, Silver, Violet]
+      - [Comet, Falcon, Fox, Lantern, Moth, Owl, Raven, Wolf]
+    fields:
+      - {name: animated, type: bool}
+  - name: requests
+    package: mc_fixtures_platform
+    doc: A request the mocked backend answered, as the network inspector lists it.
+    item: request
+    items: requests
+    item_de: Anfrage
+    items_de: Anfragen
+    title: name
+    id_base: 530000
+    image: icon
+    words:
+      - [DELETE, GET, PATCH, POST, PUT, HEAD, OPTIONS, TRACE]
+      - [/v1/characters, /v1/comics, /v1/events, /v1/me, /v1/me/cart, /v1/search, /v1/store/deals, /v1/teams]
+    fields:
+      - {name: status, type: int, min: 200, max: 503}
+      - {name: millis, type: int, min: 1, max: 1800}
+
 modules:
   - id: U01
     path: utility/mc_analysis
@@ -1517,6 +1566,7 @@ modules:
     size: S
     hand_loc: 2900
     test_loc: 1600
+    synth: {resource: avatars, title: {en: Avatar, de: Avatar}}
   - id: F054
     path: feature/profile/profile_achievements
     layer: feature
@@ -1527,6 +1577,7 @@ modules:
     size: S
     hand_loc: 4200
     test_loc: 2400
+    synth: {resource: achievements, title: {en: Achievements, de: Abzeichen}}
   - id: F055
     path: feature/settings/settings_home
     layer: feature
@@ -1568,6 +1619,13 @@ modules:
     size: M
     hand_loc: 3000
     test_loc: 1800
+    synth:
+      kind: index
+      title: {en: Notifications, de: Benachrichtigungen}
+      rows:
+        - {key: new_issues, label: New issues, de: Neue Ausgaben}
+        - {key: events, label: Event news, de: Ereignis-News}
+        - {key: quiet_hours, label: Quiet hours, de: Ruhezeiten}
   - id: F059
     path: feature/settings/settings_language
     layer: feature
@@ -1578,6 +1636,12 @@ modules:
     size: S
     hand_loc: 2400
     test_loc: 1400
+    synth:
+      kind: index
+      title: {en: Language, de: Sprache}
+      rows:
+        - {key: english, label: English, de: Englisch}
+        - {key: german, label: German, de: Deutsch}
   - id: F060
     path: feature/settings/settings_privacy
     layer: feature
@@ -1605,6 +1669,13 @@ modules:
     size: M
     hand_loc: 3000
     test_loc: 1800
+    synth:
+      kind: index
+      title: {en: Developer menu, de: Entwicklermenü}
+      rows:
+        - {key: latency, label: Backend latency, de: Backend-Latenz}
+        - {key: failures, label: Injected failures, de: Eingespeiste Fehler}
+        - {key: scenarios, label: Scenarios, de: Szenarien}
   - id: F062
     path: feature/developer/developer_feature_flags
     layer: feature
@@ -1615,6 +1686,12 @@ modules:
     size: M
     hand_loc: 3000
     test_loc: 1800
+    synth:
+      kind: index
+      title: {en: Feature flags, de: Feature-Flags}
+      rows:
+        - {key: remote, label: Remote flags, de: Entfernte Flags}
+        - {key: overrides, label: Local overrides, de: Lokale Überschreibungen}
   - id: F063
     path: feature/developer/developer_network_inspector
     layer: feature
@@ -1625,6 +1702,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
+    synth: {resource: requests, title: {en: Network inspector, de: Netzwerkinspektor}}
   - id: F064
     path: feature/library/library_favourites
     layer: feature

@@ -9,6 +9,7 @@ environment:
   sdk: ^3.13.0
 
 dependencies:
+  mc_media: any
   mc_mocked_backend: any
 
 dev_dependencies:

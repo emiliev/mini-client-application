@@ -5,6 +5,7 @@
 /// `PUT /v1/me/favourites/:kind/:id` accepts besides its own four.
 const Set<String> generatedFavouriteKinds = {
   'article',
+  'avatar',
   'creator',
   'issue',
   'location',

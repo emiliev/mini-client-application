@@ -14,3 +14,4 @@ export 'package:mc_fixtures_platform/src/domain.dart'
         platformRouteManifest;
 export 'package:mc_fixtures_platform/src/fixture_sets.dart'
     show platformFixtureSets;
+export 'package:mc_fixtures_platform/src/generated/generated.dart';

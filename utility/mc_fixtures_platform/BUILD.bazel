@@ -15,6 +15,7 @@ dart_library(
     language_version = _LANG,
     deps = [
         "//utility/mc_fixtures_identity",
+        "//utility/mc_media",
         "//utility/mc_mocked_backend",
     ],
 )
@@ -22,6 +23,7 @@ dart_library(
 _TEST_DEPS = [
     ":mc_fixtures_platform",
     "//utility/mc_fixtures_identity",
+    "//utility/mc_media",
     "//utility/mc_mocked_backend",
     "@pub_deps//:dio",
     "@pub_deps//:test",

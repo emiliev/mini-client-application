@@ -82,7 +82,15 @@ void main() {
         ], manifest['routes']);
         expect(PlatformMockDomain.routeManifest, manifest['routes']);
         expect(backend.scenarioNames.toList()..sort(), manifest['scenarios']);
-        expect(platformFixtureSets.keys.toList()..sort(), manifest['sets']);
+        // T-0087: the generated domains' sets are in
+        // fixtures/generated_routes.json (`mcgen fixtures`), not here.
+        expect(
+          [
+            for (final k in platformFixtureSets.keys)
+              if (!platformGeneratedFixtureSets.containsKey(k)) k,
+          ]..sort(),
+          manifest['sets'],
+        );
       },
     );
 

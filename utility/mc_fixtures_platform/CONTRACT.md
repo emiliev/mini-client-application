@@ -86,3 +86,20 @@ Named sets for feature tests (plan 05 §3.4), exported as `platformFixtureSets`.
 ## Snapshots
 
 `test/contract/snapshots/*.json` pin one request each (`request`, `status`, `body`), run on a fresh backend. A diff there is a contract change: regenerate with `fvm dart run utility/mc_fixtures_platform/tool/update_snapshots.dart`, review it, and update this file.
+
+<!-- mcgen fixtures: generated domains (T-0087). Do not edit by hand; edit tool/mcgen/catalogue.yaml. -->
+## Generated domains
+
+`mcgen fixtures` writes these domains from `tool/mcgen/catalogue.yaml` (`lib/src/generated/`, `fixtures/generated_routes.json`). Every list is paged (`offset`, `limit` 1 to 100, default 20), filtered by `<title>StartsWith` (case-insensitive) and ordered by `orderBy` (`<title>` or `-<title>`, default `<title>`); a detail is `404` `<item>_not_found` for an unknown id. The data is the same in every run: no backend seed reaches it.
+
+### `requests` (`RequestsMockDomain`)
+
+A request the mocked backend answered, as the network inspector lists it. 64 records, ids 530000 to 530063 in `name` order, from `DELETE /v1/characters` to `TRACE /v1/teams`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/requests` | the page envelope of `RequestRecord.toJson()` |
+| `GET /v1/requests/:id` | one `RequestRecord.toJson()` |
+
+Scenarios: `requests.empty`, `requests.server_error`. Fixture sets: `platform.requests`, `platform.requests_empty`.
+<!-- mcgen fixtures: end -->
