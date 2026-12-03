@@ -12,7 +12,7 @@ _Last updated: 2026-12-04 by Tech Lead_
 | **Verification** | Lean since 2026-11-27 ([ADR-0015](adr/0015-lean-verification.md)): no feature goldens, no mutation testing; it compiles and the tests pass |
 | **CI** | GitHub Actions (`.github/workflows/ci.yml`, `tool/ci/ci.sh`, 11 gates) on `main`, `fleet/**`, PRs and on demand; cold 44 min, warm 25 min (T-0068) |
 | **Merge gate** | TL `/code-review` (one fix round, important findings only), then the TL merge gates on the merge result ([ADR-0015](adr/0015-lean-verification.md)) |
-| **Active crew** | T-0087 (Opus): wave 5 (`commerce`, `discovery`). T-0090 (Opus): `rules_fork.sh` for the new rules layout. Queued: T-0091 (the migration), then T-0089 (campaign 2) |
+| **Active crew** | **Paused at the PO's request (2026-12-04, night).** To resume: T-0087 wave 5 (`commerce`, `discovery`; in progress on its branch) and T-0090 (`rules_fork.sh` for the new rules layout; just started). Queued: T-0091 (the rules migration), then T-0089 (campaign 2) |
 
 ## Now
 - Foundation wave done: T-0017 to T-0026 merged.
