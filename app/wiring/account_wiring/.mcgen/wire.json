@@ -7,13 +7,50 @@
     "lib/account_wiring.dart",
     "lib/src/di/account_wiring_di_initializer.dart",
     "lib/src/di/di_initializer.dart",
+    "lib/src/routes/account_generated_routes.dart",
+    "lib/src/routes/account_generated_targets.dart",
     "lib/src/routes/auth_routes.dart",
     "lib/src/routes/route_targets.dart",
     "lib/src/routes/route_targets_impl.dart",
     "lib/src/routes/settings_routes.dart",
-    "pubspec.yaml"
+    "pubspec.yaml",
+    "test/generated_routes_test.dart"
   ],
-  "modules": [],
-  "owned": {},
+  "modules": [
+    "developer_feature_flags",
+    "developer_menu",
+    "developer_network_inspector",
+    "profile_achievements",
+    "profile_avatar_picker",
+    "profile_overview",
+    "settings_accessibility",
+    "settings_language",
+    "settings_notifications",
+    "settings_privacy"
+  ],
+  "owned": {
+    "lib/src/navigators/developer_feature_flags_navigator_impl.dart": "58e18a8f5c072ad50b0709efbb5c798482b32865f9db09b49c53951fc82f62d6",
+    "lib/src/navigators/developer_menu_navigator_impl.dart": "4b21712f93127e9b4850e374a469affab86f2b36a13504ecc7eeaed49acb631c",
+    "lib/src/navigators/developer_network_inspector_navigator_impl.dart": "89dab86c39f81bb6f0639321b838cdbbb4167ce2fd2fee3c02654233f3f4666d",
+    "lib/src/navigators/profile_achievements_navigator_impl.dart": "9421d9d50349cb22d62c9b60a4d4e89c4e356dcb02a59f3ffad0dda237a7a1d9",
+    "lib/src/navigators/profile_avatar_picker_navigator_impl.dart": "cd9f618d736f6cf9186737555e78f3a5c321b4ec2c0804e955e698355cf3b10d",
+    "lib/src/navigators/profile_overview_navigator_impl.dart": "79b40861eea7d5e56ab47705749f6bf9d2684a60a23302bb699dda8fc66abc54",
+    "lib/src/navigators/settings_accessibility_navigator_impl.dart": "ac50dbba934dd632a8a22e382d829b2637777307c0b0f8bcba106e24ee1a7c7e",
+    "lib/src/navigators/settings_language_navigator_impl.dart": "24e123bac5e66def801b2c24d7a633fbafc659de1ec892e2e7a65d4cd86b7415",
+    "lib/src/navigators/settings_notifications_navigator_impl.dart": "91f3ed7ba154537962f47271e48b7e5c478e3a37486c99f6a3758b2e8915afcb",
+    "lib/src/navigators/settings_privacy_navigator_impl.dart": "a9ca9e0784d3040285486f698c8fafd1a7486adc3e5969564e12269484489c32"
+  },
+  "deps": [
+    "developer_feature_flags",
+    "developer_menu",
+    "developer_network_inspector",
+    "profile_achievements",
+    "profile_avatar_picker",
+    "profile_overview",
+    "settings_accessibility",
+    "settings_language",
+    "settings_notifications",
+    "settings_privacy"
+  ],
   "spec": "routes.yaml"
 }

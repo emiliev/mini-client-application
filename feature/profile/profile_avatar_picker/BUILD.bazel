@@ -1,0 +1,152 @@
+# profile_avatar_picker: a feature package. Written by `mcgen buildgen` from the package's files
+# (T-0074, ADR-0018); regenerate it, never edit it by hand. Comments above
+# a statement, items marked `# keep` and the `# mcgen:keep build` region at
+# the end are yours; everything else is buildgen's.
+# No per-package analysis_options.yaml: the root file applies (F-0021).
+load("@rules_dart//dart:defs.bzl", "dart_library", "dart_test")
+load("@rules_flutter//flutter:defs.bzl", "flutter_library", "flutter_test")
+load("//tool/bazel:defs.bzl", "MC_GENERATED_DART", "mc_bdd_tests")
+
+package(default_visibility = ["//visibility:private"])
+
+_PKG = "profile_avatar_picker"
+
+_LANG = "3.13"  # the pubspec floor (F-0011)
+
+# Pure-Dart deps of the Flutter-free files and their generated parts.
+_PURE_DEPS = [
+    "//utility/mc_api_auth",
+    "//utility/mc_api_client",
+    "//utility/mc_api_errors",
+    "//utility/mc_bloc_kit",
+    "//utility/mc_di",
+    "//utility/mc_event_bus",
+    "//utility/mc_monitoring",
+    "//utility/mc_prelude",
+    "//utility/mc_session",
+    "@pub_deps//:bloc",
+    "@pub_deps//:dio",
+    "@pub_deps//:freezed_annotation",
+    "@pub_deps//:get_it",
+    "@pub_deps//:injectable",
+    "@pub_deps//:json_annotation",
+    "@pub_deps//:retrofit",
+]
+
+# The Flutter-free hand-written files: domain, navigator, flow state, blocs and
+# the root-import list. Pages, widgets, the flow widget and l10n are Flutter.
+_PURE_SRCS = glob(
+    [
+        "lib/src/di/flow_scope.dart",
+        "lib/src/domain/**/*.dart",
+        "lib/src/flow/profile_avatar_picker_flow_state.dart",
+        "lib/src/navigator/**/*.dart",
+        "lib/src/presentation/bloc/**/*.dart",
+    ],
+    exclude = MC_GENERATED_DART,
+)
+
+# lib/src/l10n/*_l10n*.dart is gen-l10n output, committed (tool/gen.sh with
+# l10n.gen.yaml, ADR-0019).
+filegroup(
+    name = "arbs",
+    srcs = glob(["lib/src/l10n/*.arb"]),
+    visibility = ["//tool/l10n_check:__pkg__"],
+)
+
+# --- the package library ----------------------------------------------------
+_FLUTTER_DEPS = [
+    "//utility/mc_ds_buttons",
+    "//utility/mc_ds_feedback",
+    "//utility/mc_ds_layout",
+    "//utility/mc_ds_navigation",
+    "//utility/mc_ds_theme",
+    "//utility/mc_feature_flow",
+    "//utility/mc_l10n_core",
+    "@pub_deps//:flutter",
+    "@pub_deps//:flutter_bloc",
+    "@pub_deps//:flutter_localizations",
+    "@pub_deps//:intl",
+]
+
+flutter_library(
+    name = "profile_avatar_picker",
+    srcs = glob(["lib/**/*.dart"]),
+    language_version = _LANG,
+    package_name = _PKG,
+    # The committed gen-l10n output is unformatted (F-0023, F-0086);
+    # tool/checks/lib/format_gate.sh checks the hand-written files.
+    tags = ["no-dart-format"],
+    visibility = ["//visibility:public"],
+    deps = _PURE_DEPS + _FLUTTER_DEPS,
+)
+
+# --- tests (ADR-0015: BDD + contract + unit tests for pure logic; no goldens) ---
+_TEST_DEPS = [
+    "//utility/mc_di",
+    "//utility/mc_ds_media",
+    "//utility/mc_event_bus",
+    "//utility/mc_fixtures_identity",
+    "//utility/mc_fixtures_media",
+    "@pub_deps//:dio",
+    "@pub_deps//:mocktail",
+]
+
+mc_bdd_tests(
+    name = "bdd_test",
+    data = ["//utility/mc_fixtures_media:asset_files"],
+    features = glob(["test/feature/*.feature"]),
+    language_version = _LANG,
+    lib = ":profile_avatar_picker",
+    package_name = _PKG,
+    setup = "test/feature/util/profile_avatar_picker_env.dart",
+    steps = glob([
+        "test/feature/step/**/*.dart",
+        "test/feature/util/*.dart",
+    ]),
+    deps = _TEST_DEPS,
+)
+
+# R17: the root imports resolve every registration of the flow.
+flutter_test(
+    name = "flow_scope_test",
+    size = "small",
+    srcs = glob(["test/feature/util/*.dart"]),
+    data = [
+        "//utility/mc_ds_theme:fonts",
+        "//utility/mc_fixtures_media:asset_files",
+    ],
+    language_version = _LANG,
+    main = "test/flow_scope_test.dart",
+    package_name = _PKG,
+    deps = _TEST_DEPS + [
+        ":profile_avatar_picker",
+        "//utility/mc_ds_navigation",
+        "//utility/mc_feature_flow",
+        "//utility/mc_monitoring",
+        "//utility/mc_test_utils",
+        "@pub_deps//:flutter",
+        "@pub_deps//:flutter_test",
+    ],
+)
+
+# R4 conformance: the Flutter-free hand-written files, written from the same
+# glob the test reads, so the list cannot drift.
+genrule(
+    name = "_pure_srcs_list",
+    outs = ["test/architecture/pure_srcs.txt"],
+    cmd = "cat > $@ <<'EOF'\n" + "\n".join(_PURE_SRCS) + "\nEOF",
+)
+
+dart_test(
+    name = "architecture_test",
+    size = "small",
+    data = [
+        "lib/profile_avatar_picker.dart",
+        ":_pure_srcs_list",
+    ] + _PURE_SRCS,
+    language_version = _LANG,
+    main = "test/architecture/architecture_test.dart",
+    package_name = _PKG,
+    deps = ["@pub_deps//:test"],
+)
