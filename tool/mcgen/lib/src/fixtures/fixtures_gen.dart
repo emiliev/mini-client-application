@@ -16,6 +16,7 @@ import 'package:mcgen/src/catalogue/catalogue.dart';
 import 'package:mcgen/src/core/format.dart';
 import 'package:mcgen/src/core/naming.dart';
 import 'package:mcgen/src/core/rng.dart';
+import 'package:mcgen/src/fixtures/adopt.dart';
 import 'package:path/path.dart' as p;
 
 const _header =
@@ -60,7 +61,10 @@ Map<String, String> renderFixtures(
       resources,
     );
     other['utility/$pkg/fixtures/generated_routes.json'] = _routesJson(resources);
+    other.addAll(adoptPackage(root, pkg, resources));
   }
+  final identity = adoptFavouriteKinds(root);
+  other[identity.key] = identity.value;
   final kinds = {
     for (final r in catalogue.resources.values)
       if (r.favouriteKind != null) r.favouriteKind!,
@@ -129,7 +133,7 @@ String _routesJson(List<Resource> resources) {
           'domain': r.name,
           'routes': routesOf(r),
           'scenarios': ['${r.name}.empty', '${r.name}.server_error'],
-          'fixture_sets': ['${r.name}.default', '${r.name}.empty'],
+          'fixture_sets': [FixtureNames(r).defaultSet, FixtureNames(r).emptySet],
         },
     ],
   };
@@ -142,7 +146,24 @@ String _packageBarrel(String pkg, List<Resource> resources) {
       "export 'package:$pkg/src/generated/${r.name}.dart'\n"
           '    show ${namesOf(r).join(', ')};',
   ];
-  return '$_header\n${lines.join('\n')}\n';
+  final imports = [
+    "import 'package:mc_mocked_backend/mc_mocked_backend.dart';",
+    for (final r in resources)
+      "import 'package:$pkg/src/generated/${r.name}.dart';",
+  ]..sort();
+  final short = pkg.replaceFirst('mc_fixtures_', '');
+  return '''
+$_header
+${lines.join('\n')}
+
+${imports.join('\n')}
+
+/// The fixture sets of every generated domain of this package, which its own
+/// `${camelCase(short)}FixtureSets` includes.
+const Map<String, MockDomain Function()> ${camelCase(short)}GeneratedFixtureSets = {
+${[for (final r in resources) '  ...${FixtureNames(r).sets},'].join('\n')}
+};
+''';
 }
 
 /// The Dart names a resource's library exports.
@@ -166,6 +187,15 @@ class FixtureNames {
   String get find => 'find$itemPascal';
   String get sets => '${itemsCamel}FixtureSets';
   String get prefixParam => '${r.title}StartsWith';
+
+  /// `mc_fixtures_characters` -> `characters`: the fixture sets' prefix.
+  String get packageShort => r.package.replaceFirst('mc_fixtures_', '');
+
+  /// The package's own fixture-set map, which includes this domain's.
+  String get packageSets => '${camelCase(packageShort)}FixtureSets';
+
+  String get defaultSet => '$packageShort.${r.name}';
+  String get emptySet => '$packageShort.${r.name}_empty';
 }
 
 /// The value of [f] for the record at [index] of [r].
@@ -288,7 +318,7 @@ const String _createdKey = '${r.name}.created';
 $_header
 ${hasImage ? "import 'package:mc_media/mc_media.dart';\n" : ''}import 'package:mc_mocked_backend/mc_mocked_backend.dart';
 
-/// ${r.doc} One record of `GET $path`.
+${_doc('${r.doc} One record of `GET $path`.')}
 final class ${n.record} {
   const ${n.record}({
 $ctor
@@ -315,11 +345,11 @@ ${n.record}? ${n.find}(int id) {
   return null;
 }
 
-/// The ${r.items} domain: `GET $path`, `GET $path/:id`${create == null ? '' : ' and\n/// `POST /v1/me/${r.path}`'}. [empty] serves a list with no ${r.items}.
+${_doc('The ${r.items} domain: `GET $path`, `GET $path/:id`${create == null ? '' : ' and `POST /v1/me/${r.path}`'}. [empty] serves a list with no ${r.items}.')}
 final class ${n.domain} implements MockDomain {
   const ${n.domain}({this.empty = false});
 
-  /// Lists nothing (the `${r.name}.empty` fixture set).
+  /// Lists nothing (the `${n.emptySet}` fixture set).
   final bool empty;
 
   /// The routes this domain serves, as `"METHOD /pattern"`.
@@ -354,10 +384,11 @@ MockDomain _default() => const ${n.domain}();
 MockDomain _empty() => const ${n.domain}(empty: true);
 
 /// The named fixture sets of this domain (plan 05 §3.4): a scenario switches
-/// one on with `the backend serves {'${r.name}.default'}`.
+/// one on with `the backend serves {'${n.defaultSet}'}`. They are part of the
+/// package's own fixture sets (`${n.packageSets}`).
 const Map<String, MockDomain Function()> ${n.sets} = {
-  '${r.name}.default': _default,
-  '${r.name}.empty': _empty,
+  '${n.defaultSet}': _default,
+  '${n.emptySet}': _empty,
 };
 
 const int _defaultLimit = 20;
@@ -446,3 +477,18 @@ MockResponse _invalid(String parameter, String rule) => MockResponse.error(
 }
 
 const _maxLimitText = '100';
+
+/// [text] as `///` lines of at most 80 columns.
+String _doc(String text) {
+  final out = <String>[];
+  var line = '///';
+  for (final w in text.split(' ')) {
+    if (line.length + 1 + w.length > 80 && line != '///') {
+      out.add(line);
+      line = '///';
+    }
+    line = '$line $w';
+  }
+  out.add(line);
+  return out.join('\n');
+}

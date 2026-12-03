@@ -146,7 +146,7 @@ SynthResult synthSectionDetail(SynthContext c) {
         'title': "A ${n.item}'s page",
         'description': Block(wrap('${c.m.purpose}. Fans open one ${n.item}, see it and favourite it.')),
         'background': [
-          "Given the backend serves ${q('${r.name}.default')}",
+          "Given the backend serves ${q(f.defaultSet)}",
           "And the backend serves ${q('identity.default')}",
         ],
         'scenarios': scenarios,
@@ -164,7 +164,7 @@ SynthResult synthSectionDetail(SynthContext c) {
       'item_path': 'v1/${r.path}/{id}',
       'favourite_kind': r.favouriteKind,
       'tests': {
-        'fixture_sets': ['${r.name}.default'],
+        'fixture_sets': [f.defaultSet],
         'env': {
           'fixture_packages': r.package,
           'fixture_set_lists': f.sets,

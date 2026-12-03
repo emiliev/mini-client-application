@@ -179,7 +179,7 @@ SynthResult synthSearch(SynthContext c) {
         'feature': c.module,
         'title': 'Search ${n.items} by $t',
         'description': Block(wrap('${c.m.purpose}. Fans type the start of a $t and see the ${n.items} that match, in $t order, page by page, and open one.')),
-        'background': "Given the backend serves ${q('${r.name}.default')}",
+        'background': "Given the backend serves ${q(f.defaultSet)}",
         'scenarios': scenarios,
       },
     ],
@@ -232,7 +232,7 @@ SynthResult synthSearch(SynthContext c) {
         'fixture_package': r.package,
         'domain': f.domain,
         'fixture_sets': f.sets,
-        'fixture_set': '${r.name}.default',
+        'fixture_set': f.defaultSet,
         'example_query': query,
         'example_title': first,
         'sorts': [

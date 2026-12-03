@@ -161,7 +161,7 @@ SynthResult synthListDetail(SynthContext c) {
         'feature': c.module,
         'title': 'Browse ${n.items}',
         'description': Block(wrap('${c.m.purpose}. Fans page through the ${n.items}, preview one and open it.')),
-        'background': "Given the backend serves ${q('${r.name}.default')}",
+        'background': "Given the backend serves ${q(f.defaultSet)}",
         'scenarios': scenarios,
         'outlines': [
           {
@@ -180,7 +180,7 @@ SynthResult synthListDetail(SynthContext c) {
             'id': 'MC-${c.module}-07',
             'title': 'An empty list says so',
             'steps': [
-              "Given the backend serves ${q('${r.name}.empty')}",
+              "Given the backend serves ${q(f.emptySet)}",
               openStep,
               'Then I see ${q('No ${n.items} yet')}',
             ],
@@ -211,7 +211,7 @@ SynthResult synthListDetail(SynthContext c) {
         ],
       },
       'tests': {
-        'fixture_sets': ['${r.name}.default'],
+        'fixture_sets': [f.defaultSet],
         'record': {'title': r.title, 'image': r.image},
         'env': {
           'fixture_packages': r.package,
