@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress |
+| Status | Done (merged 2026-12-03 `429ee4f0`; Verifier FAIL on one defect, fixed and reproduced by the TL) |
 | Owner | crew: Engineer (Opus, worktree) |
 | Verification | ADR-0015 **exception (build rules and codegen)**: `/code-review`, one fix round, a narrow Verifier (byte identity, staleness guard), then the TL merge gates |
 | Branch | `fleet/T-0086-committed-generated-code` |
@@ -130,3 +130,42 @@ Done; handed off for `/code-review` and the narrow Verifier (ADR-0015 exception:
 - Replace the T-0080 analyze overlay by "`tool/gen.sh` on the rendered modules, then `dart analyze` in place" once modules are workspace members when `mcgen gen` runs.
 - Retire or rewrite the historical codegen check scripts listed above; add a `tool/gen.sh` step to the wire and group probes.
 - `third_party/rules_patches/README.md` still describes stacking on `dart/ext/pubspec.lock`; nothing in the queue touches it now.
+
+## Merge (TL)
+- 2026-12-03: `/code-review` (medium) on `origin/main...4602d902` found 5 important issues, all in `tool/gen`:
+  - it deleted hand-written files whose names match the generated patterns;
+  - the BDD setup was guessed instead of read from the BUILD file;
+  - `mcgen gen` skipped codegen after an earlier failure;
+  - a stale root `package_config`;
+  - generator outputs outside the patterns were dropped silently.
+
+  One fix round (`75ee6307`) fixed these plus four smaller items; all seven archetype probes were re-run.
+- **Narrow Verifier: FAIL** (`de1336a7`, `documents/evidence/T-0086/verifier/verification-report.md`) on one defect, D1: a hand-written `lib/src/l10n/<stem>_*.dart` was still treated as generated and deleted in write mode.
+  - Everything else passed with the Verifier's own builds:
+    - no generator is left in B1, B3 or B4;
+    - 188 of 189 committed files are byte-identical to main's Bazel outputs, and `paged_state.freezed.dart` is semantically equivalent;
+    - with that file swapped back, 20,097 first-party files were compared and no kernel, app binary or test result differs;
+    - all staleness edits were caught;
+    - 247/247 pass uncached with the same target set;
+    - `ci.sh` runs no generator.
+- The fix (`4748bf6f`):
+  - gen-l10n owns only `<stem>.dart` and `<stem>_<language>.dart` for the package's ARB languages;
+  - ordering is computed over the whole workspace, including dev dependencies (D3);
+  - `--check` names what a regeneration deletes (D2);
+  - write runs take a lock.
+- **Re-verification by the TL instead of a second Verifier run** (recorded as a deviation; the defect was narrow): on the merge candidate, a hand-written `feature/store/store_home/lib/src/l10n/store_home_l10n_ext.dart` gives `UNOWNED` and exit 1 in `--check` and in write mode, and the file stays on disk. A second `tool/gen.sh --all` writes nothing.
+- Integrity checks passed:
+  - the queue holds only `0004`;
+  - `pubspec.lock` is unchanged, and `MODULE.bazel.lock` changed with the queue, as expected;
+  - no `l10n.yaml` is left (19 `l10n.gen.yaml`);
+  - `ci.sh` runs no generator;
+  - no Bazel test target was removed; the three `tool/loc` tests that asserted "committed generated code fails" were replaced, as declared.
+- The TL merged `--no-ff` (`429ee4f0`). Gates on the merge result:
+  - `rules_fork.sh check` and `tool/gen.sh --check --all` (78 packages) pass;
+  - 247/247 with `--lockfile_mode=error`, lint, `mc_arch_check`, the sim build, the format gate and provenance pass;
+  - `T-0065-AC5_gates.sh` passes (mcgen 421 tests, `tool/gen` 44), and `tool/perf` unit tests pass;
+  - `wire`, `buildgen`, `check --all`, `spec lint --all` and `gen --check` for 11 modules are clean;
+  - the tree is clean.
+- TL edits at merge: the three retired patch files under `documents/upstream/U-D-*/` got a neutral author line. `CLAUDE.md` and `protocol.md` now carry the `tool/gen.sh --check --all` gate (engineer and merge gate, not CI).
+- ADR-0019's open design points are settled as the Outcome describes: generated files are exempt from lint and format and guarded by `--check`; libraries glob their sources; `tool/ide_sync` is reduced; the analyze overlay stays for now; l10n options live in `l10n.gen.yaml`.
+- Follow-ups: P-138.

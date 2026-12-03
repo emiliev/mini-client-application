@@ -1,5 +1,5 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: Emil Iliev <emil_iliev1994@yahoo.com>
+From: mini-client fleet <noreply@example.invalid>
 Date: Tue, 24 Nov 2026 14:57:42 +0200
 Subject: [PATCH] feat(ext): add a retrofit_generator shim and
  `retrofit_library` macro

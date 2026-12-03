@@ -17,12 +17,13 @@ This repo is run as a **fleet**: a Tech Lead session orchestrates crew-member ag
 ## Verification (ADR-0006 as amended by ADR-0015, PO 2026-11-27)
 - Every acceptance criterion `T-XXXX-ACn` needs a test whose name contains that ID, or a screenshot checkpoint if it's purely visual. Every test cited in a handoff must exist.
 - Engineers run the gates (and the e2e script for feature tasks) before handing off.
-- **Verification = it compiles and the tests pass.** The TL reviews the diff (`/code-review`), sends back one fix round, then runs the merge gates on the merge result: build, `test --lockfile_mode=error //...`, lint, `mc_arch_check`, `rules_fork.sh check`, the format gate, and a 20-run uncached flake check on new targets. Green means merge. There is no separate Verifier agent; the TL calls one only for the exceptions listed in ADR-0015.
+- **Verification = it compiles and the tests pass.** The TL reviews the diff (`/code-review`), sends back one fix round, then runs the merge gates on the merge result: build, `test --lockfile_mode=error //...`, lint, `mc_arch_check`, `rules_fork.sh check`, the format gate, `tool/gen.sh --check --all`, and a 20-run uncached flake check on new targets. Green means merge. There is no separate Verifier agent; the TL calls one only for the exceptions listed in ADR-0015.
 - Never delete, skip or weaken tests, or add `// ignore:`, without saying so in the handoff. Never retry a flaky test until it passes; root-cause it.
 - E2E agents create their own simulator (`mc-<task>-<role>`) and always delete it. Never touch the shared simulators.
 - Evidence (gate logs, e2e logs and screenshots of at most 1200 px) goes in `documents/evidence/T-XXXX/`.
 
 ## Toolchain
+- **Generated code is committed (ADR-0019).** After changing a generator input (a freezed, json, retrofit, injectable or go_router source, an ARB file, a `.feature`, a step file name), run `tool/gen.sh <package dir>` and commit the result. Never edit a generated file by hand. `tool/gen.sh --check --all` must pass before handoff and at merge; CI does not run it.
 - **iOS first:** Android is deferred by the PO (Q-009). Don't build or verify Android unless a task says so.
 - Flutter/Dart via FVM. Always run `fvm flutter …` / `fvm dart …`. The bare `flutter` alias only exists in interactive zsh (see F-0001).
 
