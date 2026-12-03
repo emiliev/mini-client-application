@@ -1,0 +1,2 @@
+format gate: no .dart_tool/package_config.json; running 'fvm dart pub get --offline'
+Formatted 1560 files (0 changed) in 5.02 seconds.

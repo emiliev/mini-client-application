@@ -27,6 +27,7 @@ An ADR captures **one** significant decision: the context, the options weighed, 
 | [0016](0016-mcgen-spec-manifest-and-determinism.md) | mcgen's contracts: the `mcgen/1` spec, the manifest, keep regions and seed derivation | Accepted | 2026-11-27 |
 | [0017](0017-mcgen-exemplars-and-list-detail-spec.md) | mcgen exemplars, the additive `mcgen/1` extensions, and the list-detail spec model | Accepted | 2026-11-28 |
 | [0018](0018-mcgen-wire-owned-files-and-canonical-build.md) | mcgen's wire-owned files and the canonical BUILD form | Accepted | 2026-11-28 |
+| [0019](0019-committed-generated-code.md) | Generated code is committed; Bazel runs no code generators (PO) | Accepted | 2026-12-03 |
 
 ## Expected upcoming ADRs
 | Topic | Comes from |

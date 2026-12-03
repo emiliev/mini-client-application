@@ -1,0 +1,13 @@
+diff --git a/dart/private/project_staging.bzl b/dart/private/project_staging.bzl
+index 59ace712..b47e7c40 100644
+--- a/dart/private/project_staging.bzl
++++ b/dart/private/project_staging.bzl
+@@ -614,7 +614,7 @@ def shared_external_record(records, files):
+         return None
+     paths = tuple(sorted({f.path: True for f in files}.keys()))
+     for rec in records:
+-        if rec.paths == paths:
++        if all([p in rec.paths for p in paths]):
+             return rec
+     return None
+ 

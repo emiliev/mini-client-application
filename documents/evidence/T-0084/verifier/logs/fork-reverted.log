@@ -1,0 +1,129 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 27 targets (0 packages loaded, 0 targets configured)
+Analyzing: 27 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 27 targets (0 packages loaded, 0 targets configured).
+[1,808 / 1,986] 18 / 23 tests; Compiling Dart kernel @@//dart/private/tools:compile_wrapper [for tool]; 1s darwin-sandbox ... (2 actions, 1 running)
+[1,809 / 1,986] 18 / 23 tests; Compiling Dart aot-snapshot @@//dart/private/tools:compile_wrapper [for tool]; 1s darwin-sandbox ... (2 actions running)
+[1,851 / 1,988] 20 / 23 tests; Compiling Dart kernel @@//dart/private/tools:analyzer_summary [for tool]; 0s darwin-sandbox ... (5 actions running)
+[1,858 / 1,988] 20 / 23 tests; Compiling Dart kernel @@//dart/private/tools:analyzer_summary [for tool]; 1s darwin-sandbox ... (3 actions running)
+[1,917 / 1,988] 20 / 23 tests; Compiling Dart kernel @@//dart/private/tools:analyzer_summary [for tool]; 2s darwin-sandbox ... (3 actions running)
+[1,918 / 1,988] 20 / 23 tests; Compiling Dart kernel @@//dart/private/tools:analyzer_summary [for tool]; 4s darwin-sandbox ... (3 actions, 2 running)
+[1,919 / 1,989] 21 / 23 tests; Compiling Dart kernel @@//dart/private/tools:analyzer_summary [for tool]; 5s darwin-sandbox ... (3 actions running)
+[1,920 / 1,989] 21 / 23 tests; Compiling Dart kernel @@//dart/private/tools:analyzer_summary [for tool]; 6s darwin-sandbox ... (2 actions running)
+[1,921 / 1,989] 21 / 23 tests; Compiling Dart kernel @@//dart/private/tools:analyzer_summary [for tool]; 11s darwin-sandbox ... (2 actions, 1 running)
+[1,922 / 1,989] 21 / 23 tests; Compiling Dart aot-snapshot @@//dart/private/tools:analyzer_summary [for tool]; 1s darwin-sandbox ... (2 actions running)
+[1,923 / 1,989] 21 / 23 tests; Compiling Dart aot-snapshot @@//dart/private/tools:analyzer_summary [for tool]; 10s darwin-sandbox ... (2 actions, 1 running)
+[1,927 / 1,989] 21 / 23 tests; Summarizing the Dart SDK for analysis; 1s darwin-sandbox ... (5 actions, 1 running)
+[1,973 / 1,991] 23 / 23 tests; Summarizing Dart library @@+pub+ext_pub_deps__web//:web; 0s worker ... (7 actions, 4 running)
+[1,987 / 1,991] 23 / 23 tests; Summarizing Dart library @@+pub+ext_pub_deps__analyzer//:analyzer; 1s worker
+INFO: From Analyzing Dart sources of //dart/private/tools:directive_guard_test against summaries:
+
+   info - dart/guard/lib/directive_guard.dart:590:9 - Unnecessary type name in a constructor. Try removing the type name. - unnecessary_type_name_in_constructor - baselined (6/6)
+   info - dart/guard/lib/directive_guard.dart:605:9 - Unnecessary type name in a constructor. Try removing the type name. - unnecessary_type_name_in_constructor - baselined (6/6)
+   info - dart/guard/lib/directive_guard.dart:628:9 - Unnecessary type name in a constructor. Try removing the type name. - unnecessary_type_name_in_constructor - baselined (6/6)
+   info - dart/guard/lib/directive_guard.dart:637:9 - Unnecessary type name in a constructor. Try removing the type name. - unnecessary_type_name_in_constructor - baselined (6/6)
+   info - dart/guard/lib/directive_guard.dart:684:19 - Use a raw string to avoid using escapes. Try making the string a raw string and removing the escapes. - use_raw_strings - baselined (3/3)
+   info - dart/guard/lib/directive_guard.dart:689:15 - Use a raw string to avoid using escapes. Try making the string a raw string and removing the escapes. - use_raw_strings - baselined (3/3)
+   info - dart/guard/lib/directive_guard.dart:702:24 - Invalid assignment to the parameter 'i'. Try using a local variable in place of the parameter. - parameter_assignments - baselined (3/3)
+   info - dart/guard/lib/directive_guard.dart:758:3 - Unnecessary type name in a constructor. Try removing the type name. - unnecessary_type_name_in_constructor - baselined (6/6)
+   info - dart/guard/lib/directive_guard.dart:871:30 - Use a raw string to avoid using escapes. Try making the string a raw string and removing the escapes. - use_raw_strings - baselined (3/3)
+   info - dart/guard/lib/directive_guard.dart:932:7 - Invalid assignment to the parameter 'at'. Try using a local variable in place of the parameter. - parameter_assignments - baselined (3/3)
+   info - dart/guard/lib/directive_guard.dart:938:7 - Invalid assignment to the parameter 'at'. Try using a local variable in place of the parameter. - parameter_assignments - baselined (3/3)
+   info - dart/guard/lib/directive_guard.dart:947:3 - Unnecessary type name in a constructor. Try removing the type name. - unnecessary_type_name_in_constructor - baselined (6/6)
+   info - dart/guard/lib/directive_guard.dart:1520:14 - The referenced name isn't visible in scope. Try adding an import for the referenced name. - comment_references - baselined (2/2)
+   info - dart/guard/lib/directive_guard.dart:1523:63 - The referenced name isn't visible in scope. Try adding an import for the referenced name. - comment_references - baselined (2/2)
+   info - dart/private/tools/directive_guard_test.dart:7:8 - Can't use a relative path to import a library in 'lib'. Try fixing the relative path or changing the import to a 'package:' import. - avoid_relative_lib_imports - baselined (1/1)
+   info - dart/private/tools/directive_guard_test.dart:397:11 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:399:11 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:401:11 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:403:11 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:416:11 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:432:11 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:669:46 - Use a function declaration rather than a variable assignment to bind a function to a name. Try rewriting the closure assignment as a function declaration. - prefer_function_declarations_over_variables - baselined (2/2)
+   info - dart/private/tools/directive_guard_test.dart:672:9 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:674:9 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:676:9 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:678:9 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:680:9 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:683:9 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:686:9 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:688:9 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:690:9 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:692:9 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:694:9 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:696:9 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:698:9 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:700:9 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:702:9 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:704:9 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:761:48 - Use a function declaration rather than a variable assignment to bind a function to a name. Try rewriting the closure assignment as a function declaration. - prefer_function_declarations_over_variables - baselined (2/2)
+   info - dart/private/tools/directive_guard_test.dart:764:11 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:766:11 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:768:11 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:770:11 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:772:11 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:774:11 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:776:11 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:778:11 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:780:11 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:782:11 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:784:11 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:841:7 - Don't use adjacent strings in a list literal. Try adding a comma between the strings. - no_adjacent_strings_in_list - baselined (34/34)
+   info - dart/private/tools/directive_guard_test.dart:890:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:891:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:892:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:893:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:894:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:895:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:896:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:897:13 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:902:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:906:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:907:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:908:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:909:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:912:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:913:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:914:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:915:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:917:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:918:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:919:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:920:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:922:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:923:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+   info - dart/private/tools/directive_guard_test.dart:928:9 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes - baselined (24/24)
+
+75 issues found.
+INFO: Found 4 targets and 23 test targets...
+INFO: Elapsed time: 30.241s, Critical Path: 29.15s
+INFO: 87 processes: 92 action cache hit, 6 internal, 19 darwin-sandbox, 62 worker.
+INFO: Build completed successfully, 87 total actions
+//dart/tests:analyze_pkg_staging_test_test_0                    (cached) PASSED in 0.7s
+//dart/tests:analyze_pkg_staging_test_test_1                    (cached) PASSED in 0.4s
+//dart/tests:analyze_pkg_staging_test_test_2                    (cached) PASSED in 0.3s
+//dart/tests:project_staging_test_test_0                        (cached) PASSED in 0.8s
+//dart/tests:project_staging_test_test_1                        (cached) PASSED in 1.2s
+//dart/tests:project_staging_test_test_2                        (cached) PASSED in 0.3s
+//dart/tests:project_staging_test_test_3                        (cached) PASSED in 1.7s
+//dart/tests:project_staging_test_test_4                        (cached) PASSED in 1.8s
+//dart/tests:project_staging_test_test_5                        (cached) PASSED in 0.4s
+//dart/tests:project_staging_test_test_6                        (cached) PASSED in 1.0s
+//dart/tests:project_staging_test_test_7                        (cached) PASSED in 1.3s
+//dart/tests:project_staging_test_test_8                        (cached) PASSED in 2.1s
+//dart/tests:project_staging_test_test_9                        (cached) PASSED in 0.5s
+//dart/tests/shared_pkg_staging_fixture:a_records_test          (cached) PASSED in 2.0s
+//dart/tests/shared_pkg_staging_fixture:analyze_a               (cached) PASSED in 0.1s
+//dart/tests/shared_pkg_staging_fixture:analyze_b               (cached) PASSED in 0.1s
+//dart/tests/shared_pkg_staging_fixture:b_records_test          (cached) PASSED in 2.0s
+//dart/tests/shared_pkg_staging_fixture:fix_b_builds_test       (cached) PASSED in 0.4s
+//dart/tests/shared_pkg_staging_fixture:format_b                (cached) PASSED in 0.4s
+//dart/tests/shared_pkg_staging_fixture:probe_exact_test        (cached) PASSED in 1.9s
+//dart/tests/shared_pkg_staging_fixture:probe_missing_file_test (cached) PASSED in 0.3s
+//dart/tests/shared_pkg_staging_fixture:probe_no_external_test  (cached) PASSED in 0.4s
+//dart/private/tools:directive_guard_test                                PASSED in 1.1s
+
+Executed 1 out of 23 tests: 23 tests pass.

@@ -1,0 +1,74 @@
+[
+ {
+  "kind": "B4",
+  "side": "base2",
+  "actionsCreated": "728120",
+  "actionsExecuted": "110919",
+  "outputArtifactCount": 732392,
+  "postInvocationSkyframeNodeCount": 227487,
+  "outputArtifactsSeen": null
+ },
+ {
+  "kind": "B4",
+  "side": "after3",
+  "actionsCreated": "167947",
+  "actionsExecuted": "110919",
+  "outputArtifactCount": 172219,
+  "postInvocationSkyframeNodeCount": 229109,
+  "outputArtifactsSeen": null
+ },
+ {
+  "kind": "B1",
+  "side": "base2",
+  "actionsCreated": "92466",
+  "actionsExecuted": "87837",
+  "outputArtifactCount": 94233,
+  "postInvocationSkyframeNodeCount": 201854,
+  "outputArtifactsSeen": null
+ },
+ {
+  "kind": "B1",
+  "side": "after3",
+  "actionsCreated": "92466",
+  "actionsExecuted": "87837",
+  "outputArtifactCount": 94233,
+  "postInvocationSkyframeNodeCount": 201911,
+  "outputArtifactsSeen": null
+ },
+ {
+  "kind": "B3",
+  "side": "base2",
+  "actionsCreated": "604258",
+  "actionsExecuted": "248",
+  "outputArtifactCount": 608536,
+  "postInvocationSkyframeNodeCount": 229814,
+  "outputArtifactsSeen": null
+ },
+ {
+  "kind": "B3",
+  "side": "after3",
+  "actionsCreated": "148059",
+  "actionsExecuted": "248",
+  "outputArtifactCount": 152337,
+  "postInvocationSkyframeNodeCount": 230608,
+  "outputArtifactsSeen": null
+ },
+ {
+  "kind": "B2",
+  "side": "base2",
+  "actionsCreated": "86657",
+  "actionsExecuted": "84838",
+  "outputArtifactCount": 87579,
+  "postInvocationSkyframeNodeCount": 195096,
+  "outputArtifactsSeen": null
+ },
+ {
+  "kind": "B2",
+  "side": "after3",
+  "actionsCreated": "86657",
+  "actionsExecuted": "84838",
+  "outputArtifactCount": 87579,
+  "postInvocationSkyframeNodeCount": 195143,
+  "outputArtifactsSeen": null
+ }
+]

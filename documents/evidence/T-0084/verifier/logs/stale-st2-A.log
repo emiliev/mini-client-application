@@ -1,0 +1,19 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //zz_verify/st2:zzv_st2 (1 packages loaded, 0 targets configured)
+Analyzing: target //zz_verify/st2:zzv_st2 (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //zz_verify/st2:zzv_st2 (1 packages loaded, 2 targets configured, 3 aspect applications).
+ERROR: /private/tmp/mc-verify-T-0084-probe-after/zz_verify/st2/BUILD.bazel:3:13: Analyzing Dart sources of //zz_verify/st2:zzv_st2 against summaries failed: (Exit 1): dartaotruntime failed: error executing DartAnalyze command (from aspects [@@ai_rules_dart+//dart/private:analyze_pkg_staging.bzl%dart_analyze_package_staging, @@ai_rules_dart+//dart/private:dart_analyzer_summary.bzl%dart_analyzer_summary, @@ai_rules_dart+//dart/private:dart_analyze_aspect.bzl%dart_analyze] on dart_library rule target //zz_verify/st2:zzv_st2) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dartaotruntime bazel-out/darwin_arm64-opt-exec/bin/external/ai_rules_dart+/dart/private/tools/analyzer_summary.aot ... (remaining 1 argument skipped)
+
+  error - zz_verify/st2/lib/zzv_st2.dart:1:8 - Target of URI doesn't exist: '../../../../../../../external/+local_repository+zzv_ext/vbar.dart_analyze_pkg/vbar/lib/secret.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist. - uri_does_not_exist
+   info - zz_verify/st2/lib/zzv_st2.dart:1:8 - Use 'package:' imports for files in the 'lib' directory. Try converting the URI to a 'package:' URI. - always_use_package_imports
+
+2 issues found.
+INFO: Found 1 target...
+Aspect @@ai_rules_dart+//dart/private:dart_analyze_aspect.bzl%dart_analyze of //zz_verify/st2:zzv_st2 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 0.984s, Critical Path: 0.83s
+INFO: 27 processes: 25 internal, 2 local.
+ERROR: Build did NOT complete successfully

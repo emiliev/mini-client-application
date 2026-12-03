@@ -1,0 +1,277 @@
+{
+ "actions": 700436,
+ "by_mnemonic": {
+  "Symlink": 700436
+ },
+ "label": "B4-base",
+ "symlink_by_family": {
+  "analyze.extpkgs": 560691,
+  "analyze.proj.src": 46648,
+  "codegen.pkg_roots": 89153,
+  "kmod.stage": 2551,
+  "other": 165,
+  "summary_root": 1228
+ },
+ "targets_per_family": {
+  "analyze.extpkgs": 353,
+  "analyze.proj.src": 358,
+  "codegen.pkg_roots": 163,
+  "kmod.stage": 236,
+  "other": 165,
+  "summary_root": 108
+ },
+ "top_targets_per_family": {
+  "analyze.extpkgs": [
+   [
+    "//app/mini_client:analytics_screens_test",
+    2280
+   ],
+   [
+    "//app/mini_client:app_test",
+    2280
+   ],
+   [
+    "//app/mini_client:bdd_test",
+    2280
+   ],
+   [
+    "//app/mini_client:catalogue_test",
+    2280
+   ],
+   [
+    "//app/mini_client:characters_search_route_test",
+    2280
+   ],
+   [
+    "//app/mini_client:comic_route_test",
+    2280
+   ],
+   [
+    "//app/mini_client:deep_link_back_stack_test",
+    2280
+   ],
+   [
+    "//app/mini_client:links_after_flow_test",
+    2280
+   ],
+   [
+    "//app/mini_client:not_found_test",
+    2280
+   ],
+   [
+    "//app/mini_client:reading_list_route_test",
+    2280
+   ]
+  ],
+  "analyze.proj.src": [
+   [
+    "//app/mini_client:bdd_test",
+    805
+   ],
+   [
+    "//app/mini_client:mini_client_lib",
+    744
+   ],
+   [
+    "//app/mini_client:analytics_screens_test",
+    740
+   ],
+   [
+    "//app/mini_client:catalogue_test",
+    740
+   ],
+   [
+    "//app/mini_client:characters_search_route_test",
+    740
+   ],
+   [
+    "//app/mini_client:comic_route_test",
+    740
+   ],
+   [
+    "//app/mini_client:deep_link_back_stack_test",
+    740
+   ],
+   [
+    "//app/mini_client:links_after_flow_test",
+    740
+   ],
+   [
+    "//app/mini_client:not_found_test",
+    740
+   ],
+   [
+    "//app/mini_client:reading_list_route_test",
+    740
+   ]
+  ],
+  "codegen.pkg_roots": [
+   [
+    "//app/wiring/universe_wiring:_characters_routes_go_router_part",
+    2412
+   ],
+   [
+    "//app/wiring/universe_wiring:_di_config_src_navigators_character_details_navigator_impl_inj",
+    2412
+   ],
+   [
+    "//app/wiring/universe_wiring:_di_config_src_navigators_characters_list_navigator_impl_inj",
+    2412
+   ],
+   [
+    "//app/wiring/universe_wiring:_di_config_src_navigators_characters_search_navigator_impl_inj",
+    2412
+   ],
+   [
+    "//app/wiring/account_wiring:_auth_routes_go_router_part",
+    2357
+   ],
+   [
+    "//app/wiring/account_wiring:_di_config_src_navigators_auth_signin_navigator_impl_inj",
+    2357
+   ],
+   [
+    "//app/wiring/account_wiring:_di_config_src_navigators_settings_appearance_navigator_impl_inj",
+    2357
+   ],
+   [
+    "//app/wiring/account_wiring:_di_config_src_navigators_settings_home_navigator_impl_inj",
+    2357
+   ],
+   [
+    "//app/wiring/account_wiring:_settings_routes_go_router_part",
+    2357
+   ],
+   [
+    "//app/wiring/commerce_wiring:_di_config_src_navigators_store_home_navigator_impl_inj",
+    2347
+   ]
+  ],
+  "kmod.stage": [
+   [
+    "//feature/store/store_home:store_home",
+    120
+   ],
+   [
+    "//utility/mc_test_steps:mc_test_steps",
+    110
+   ],
+   [
+    "//feature/trivia/trivia_quiz:trivia_quiz",
+    96
+   ],
+   [
+    "//feature/comics/comics_details:comics_details",
+    78
+   ],
+   [
+    "//feature/characters/characters_details:characters_details",
+    76
+   ],
+   [
+    "//feature/library/library_reading_list_editor:library_reading_list_editor",
+    76
+   ],
+   [
+    "//feature/characters/characters_list:characters_list",
+    74
+   ],
+   [
+    "//feature/characters/characters_search:characters_search",
+    68
+   ],
+   [
+    "//feature/discovery/discovery_search:discovery_search",
+    64
+   ],
+   [
+    "//feature/trivia/trivia_quiz:bdd_test",
+    59
+   ]
+  ],
+  "other": [
+   [
+    "//app/mini_client:analytics_screens_test",
+    1
+   ],
+   [
+    "//app/mini_client:app_test",
+    1
+   ],
+   [
+    "//app/mini_client:bdd_test",
+    1
+   ],
+   [
+    "//app/mini_client:catalogue_test",
+    1
+   ],
+   [
+    "//app/mini_client:characters_search_route_test",
+    1
+   ],
+   [
+    "//app/mini_client:comic_route_test",
+    1
+   ],
+   [
+    "//app/mini_client:deep_link_back_stack_test",
+    1
+   ],
+   [
+    "//app/mini_client:links_after_flow_test",
+    1
+   ],
+   [
+    "//app/mini_client:not_found_test",
+    1
+   ],
+   [
+    "//app/mini_client:reading_list_route_test",
+    1
+   ]
+  ],
+  "summary_root": [
+   [
+    "//feature/store/store_home:store_home",
+    60
+   ],
+   [
+    "//utility/mc_test_steps:mc_test_steps",
+    55
+   ],
+   [
+    "//feature/trivia/trivia_quiz:_stage",
+    48
+   ],
+   [
+    "//feature/trivia/trivia_quiz:trivia_quiz",
+    48
+   ],
+   [
+    "//feature/comics/comics_details:comics_details",
+    39
+   ],
+   [
+    "//feature/characters/characters_details:characters_details",
+    38
+   ],
+   [
+    "//feature/library/library_reading_list_editor:library_reading_list_editor",
+    38
+   ],
+   [
+    "//feature/characters/characters_list:characters_list",
+    37
+   ],
+   [
+    "//feature/characters/characters_search:characters_search",
+    34
+   ],
+   [
+    "//feature/store/store_home:_stage",
+    33
+   ]
+  ]
+ }
+}

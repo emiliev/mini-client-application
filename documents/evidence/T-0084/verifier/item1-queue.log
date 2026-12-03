@@ -1,0 +1,83 @@
+# item1 at a975c3c191f29a090374785b9f17a74be5ff1547
+$ tool/rules_fork.sh check
+check ai_rules_dart: 4 patch(es) apply strictly on pin e7163aab8f91
+check ai_rules_flutter: queue empty, OK
+exit=0
+$ ls third_party/rules_patches/*/*.patch
+third_party/rules_patches/ai_rules_dart/0001-feat-ext-add-a-retrofit_generator-shim-and-retrofit_.patch
+third_party/rules_patches/ai_rules_dart/0002-ext-injectable-two-stage.patch
+third_party/rules_patches/ai_rules_dart/0003-ext-bdd-generator.patch
+third_party/rules_patches/ai_rules_dart/0004-perf-analyze-stage-each-external-package-once-shared.patch
+$ patches listed in MODULE.bazel
+//third_party/rules_patches/ai_rules_dart:0001-feat-ext-add-a-retrofit_generator-shim-and-retrofit_.patch
+//third_party/rules_patches/ai_rules_dart:0002-ext-injectable-two-stage.patch
+//third_party/rules_patches/ai_rules_dart:0003-ext-bdd-generator.patch
+//third_party/rules_patches/ai_rules_dart:0004-perf-analyze-stage-each-external-package-once-shared.patch
+$ ls -la .bazelrc.user
+ls: .bazelrc.user: No such file or directory
+$ git ls-files .bazelrc.user (expect empty)
+$ blob sha of third_party/rules_patches/ai_rules_dart/0001-feat-ext-add-a-retrofit_generator-shim-and-retrofit_.patch: HEAD vs origin/main
+HEAD=5acfe1e6d8e69d6589f5049582c62deba02d9578 main=5acfe1e6d8e69d6589f5049582c62deba02d9578
+byte-identical
+$ blob sha of third_party/rules_patches/ai_rules_dart/0002-ext-injectable-two-stage.patch: HEAD vs origin/main
+HEAD=77f3984cf39554619ab73231e68d410b767e0727 main=77f3984cf39554619ab73231e68d410b767e0727
+byte-identical
+$ blob sha of third_party/rules_patches/ai_rules_dart/0003-ext-bdd-generator.patch: HEAD vs origin/main
+HEAD=594dfa0349c9bc809b3be5ac84c39a80f4055ac9 main=594dfa0349c9bc809b3be5ac84c39a80f4055ac9
+byte-identical
+$ git diff --stat origin/main -- third_party/rules_patches/ai_rules_flutter (expect empty)
+$ git diff origin/main -- MODULE.bazel
+diff --git a/MODULE.bazel b/MODULE.bazel
+index 2be823f6..6ef86631 100644
+--- a/MODULE.bazel
++++ b/MODULE.bazel
+@@ -25,6 +25,8 @@ git_override(
+         "//third_party/rules_patches/ai_rules_dart:0002-ext-injectable-two-stage.patch",
+         # U-D-bdd (T-0029): dart/ext/bdd hermetic bdd_widget_test generator.
+         "//third_party/rules_patches/ai_rules_dart:0003-ext-bdd-generator.patch",
++        # U-0003 (T-0084): stage each external package once for dart_analyze, not per analyzed target.
++        "//third_party/rules_patches/ai_rules_dart:0004-perf-analyze-stage-each-external-package-once-shared.patch",
+     ],
+ )
+ 
+$ git diff --stat origin/main...HEAD
+ MODULE.bazel                                       |    2 +
+ documents/evidence/T-0084/T_0084_AC3_o4_B1-B4.json |   11 +
+ documents/evidence/T-0084/T_0084_AC3_runs.sh       |   17 +
+ documents/evidence/T-0084/T_0084_AC3_seed.sh       |   72 ++
+ .../evidence/T-0084/T_0084_AC3_seed_outputs_o4.txt |    2 +
+ documents/evidence/T-0084/T_0084_AC3_seed_run.sh   |   14 +
+ .../T-0084/T_0084_AC3_seed_source_after.diag       |   21 +
+ .../T-0084/T_0084_AC3_seed_source_base.diag        |   21 +
+ .../T-0084/T_0084_AC3_seed_summary_after.diag      |   20 +
+ .../T-0084/T_0084_AC3_seed_summary_base.diag       |   20 +
+ .../T-0084/T_0084_AC4_bep_clean_counts.json        |   74 ++
+ documents/evidence/T-0084/T_0084_AC4_heap.txt      |    9 +
+ documents/evidence/T-0084/T_0084_AC4_nr_heap.sh    |   21 +
+ .../T-0084/aquery-B3-tests-after-summary.txt       |   30 +
+ .../T-0084/aquery-B3-tests-base-summary.txt        |   29 +
+ .../evidence/T-0084/aquery-B4-after-summary.txt    |   41 +
+ .../T-0084/aquery-B4-after-symlink-families.json   |  233 ++++
+ .../evidence/T-0084/aquery-B4-base-summary.txt     |   40 +
+ .../T-0084/aquery-B4-base-symlink-families.json    |  277 +++++
+ documents/evidence/T-0084/fork-tests-after.txt     |   11 +
+ documents/evidence/T-0084/fork-tests-base.txt      |    9 +
+ .../evidence/T-0084/fork-tests-new-and-touched.txt |   25 +
+ documents/evidence/T-0084/gates/gate-1.log         |    2 +
+ documents/evidence/T-0084/gates/gate-2.log         |  271 +++++
+ documents/evidence/T-0084/gates/gate-3.log         |   13 +
+ documents/evidence/T-0084/gates/gate-4.log         |   15 +
+ documents/evidence/T-0084/gates/gate-5.log         |    2 +
+ documents/evidence/T-0084/perf-unittest.log        |    3 +
+ documents/evidence/T-0084/repro-u0003.txt          |   13 +
+ .../findings/F-0084-symlink-staging-root-cause.md  |  114 ++
+ documents/tasks/T-0084-symlink-staging.md          |   45 +
+ .../U-0003-per-target-symlink-staging/README.md    |   11 +-
+ .../U-0003-per-target-symlink-staging/evidence.md  |   30 +
+ .../U-0003-per-target-symlink-staging/issue.md     |  108 +-
+ .../U-0003-per-target-symlink-staging/repro/run.sh |  138 +++
+ ...e-stage-each-external-package-once-shared.patch | 1161 ++++++++++++++++++++
+ tool/perf/staging_ab.py                            |  175 +++
+ tool/perf/symlink_families.py                      |  112 ++
+ tool/perf/tests/test_t0084_staging.py              |  169 +++
+ 39 files changed, 3342 insertions(+), 39 deletions(-)

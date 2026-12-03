@@ -1,55 +1,93 @@
 <!-- U-0003 · repo: Mivr/ai_rules_dart · kind: perf · severity: S3 -->
-# Per-target, per-file staging symlinks are 97.6 % of all actions; a null build spends 3 to 4 s on them
+# `dart_analyze` links every external package file once per analysed target: 80 % of a large graph
 
 ## Summary
-In a 69-package Flutter app, `Symlink` actions are **97.6 % of every created action**: 90,221 of
-92,333 in a simulator debug build and **709,739 of 727,495** in `build --config=lint //...`. Most come
-from two kinds of per-target staging:
-- the `dart_analyze` aspect's project for each analysed target, which links each external package
-  file one by one into `<target>.dart_analyze.extpkgs/<pkg>/…`. One test target gets 2,244 links:
-  `flutter` 731, `flutter_localizations` 357, `sky_engine` 290, `intl` 290, `vector_math` 73, and so on;
-- `dart_codegen`'s `pkg_roots` tree when the closure reaches Flutter: about 2,400 links per action.
-
-A null build on a warm server has nothing to run, yet spends **3.2 to 3.8 s** in its execution phase
-walking these actions; analysis takes 0.02 s. After a restart the null build is 7 to 13.5 s, and the
-server retains 188 to 469 MB of heap after GC. The count grows as targets × closure files.
+In a 69-package Flutter app, `build --aspects=…dart_analyze --output_groups=+dart_analyze,+dart_format //...` creates **727,495 actions, 709,739 of them `Symlink`**.
+- **The largest family is `dart_analyze`'s external-package staging:** each analysed target links every file of every external package in its closure into `<target>.dart_analyze.extpkgs/<pkg>/…`, one action per file. That is 560,691 links for 86 packages with only 4,721 distinct files. One Flutter test carries 2,280.
+- **These actions are created even when they never run.** In summary mode (the default) the only consumer of the full-closure project is `DartFix`.
+- **They inflate the analysis graph and the server heap:**
+  - 546 MB used after GC, against 372 MB without them;
+  - analysis after a server restart (8.1 s in our measurements).
+- **The count grows as analysed targets × closure files.**
 
 ## Versions
 ai_rules_dart v0.28.3 (`e7163aab8f9171f54693cd1b99feb7d3cee9602d`), ai_rules_flutter v0.30.2
 (`876e263d65ca3eb33e4b05f9b0dc55affc5b3887`), Bazel 9.3.0, Flutter 3.47.7 / Dart 3.13,
-Xcode 26.2, macOS 26.x, Apple M4 Pro (14 cores, 48 GB)
+macOS 26 on Apple silicon.
 
 ## Reproduction
-`bazel aquery --output=summary --output_groups=+dart_analyze 'set(//...)'` on any workspace with a
-few Flutter test targets shows the `Symlink` share; `aquery 'mnemonic("Symlink", //pkg:some_test)'`
-lists the `…dart_analyze.extpkgs/<pkg>/…` outputs. A standalone repro is still to be written.
+`repro/run.sh` writes a workspace pinned to the tags above with N Flutter libraries over `flutter` and `intl`. For each N it prints the analysis-time action graph:
+
+| N | actions | `Symlink` | extpkgs links |
+|---|---|---|---|
+| 1 | 1,502 | 1,483 | 1,480 |
+| 2 | 3,004 | 2,966 | 2,960 |
+| 4 | 6,008 | 5,932 | 5,920 |
+| 8 | 12,016 | 11,864 | 11,840 |
+
+With the patch below (`PATCH=…`), the extpkgs links are 0 at every N, and N = 8 creates 192 actions.
 
 ## Expected and actual
 | Flow | Metric | Expected | Actual |
 |---|---|---|---|
-| lint `//...`, 69 packages, 247 test targets | created actions | about 18k (everything except the links) | 727,495 (709,739 `Symlink`) |
-| one Flutter test target, analysis | staged links | 0 for packages that sit in one directory (the docstring's "direct" mode) | 2,244 |
-| null build, warm server | wall | ≤ 1 s | 3.3 to 4.0 s, 0 spawns |
-
-## Evidence
-`evidence.md`.
+| N analysed Flutter libraries over the same pub closure | extpkgs links | one staging of each package, whatever N is (the `project_staging.bzl` docstring: "nothing is copied per analyzed target") | 1,480 × N |
+| lint `//...`, 69 packages | created actions | about 170k | 727,495 |
 
 ## Analysis
-- `dart/private/project_staging.bzl:571-587` (`_stage_external_links`) declares one `ctx.actions.symlink`
-  per file of an external package. It is reached from `_stage_external` (`:589-619`) when a package
-  is not copied as a tree and is not referenced in place.
-- The module docstring (`:18-38`) says the `dart_analyze` aspect uses direct mode, where "nothing is
-  copied per analyzed target". So the observed links mean `external_package_placement` (`:416-446`)
-  treats these packages as split across directories. This needs confirming. Plain pub packages such as
-  `intl`, `dio` and `async` are among them, which suggests rules_flutter's pub spokes (or its `flutter`
-  package assembled from the SDK) place files in two directories.
+- **Where the links are declared.** `dart/private/project_staging.bzl` `_stage_external_links` declares one `ctx.actions.symlink` per file of an external package. The call chain is:
+  - `_stage_external`;
+  - `stage_dart_project(copy_external = False)`;
+  - `analyze_targets.bzl` `stage_config_project`;
+  - `dart_analyze_aspect.bzl` `_analyze_stage_all`.
+
+  `_analyze_stage_all` stages the full closure for every analysed target, including targets tagged `no-dart-analyze`, because `DartFix` reads it.
+- **Why they are per target.**
+  - An aspect may declare outputs only in its own target's package, and the project is named for the target.
+  - Since `f7a0b7c1` ("stage all from-source and uncovered dependency package roots"), no `package_config.json` rootUri may point at `external/<repo>`, so that an unsandboxed action cannot read undeclared files there.
+  - Each target therefore links its own copy of every file.
+  - `external_package_placement`, which decided when a package could be referenced in place, is now called only by its unit tests. The module docstring's "direct" mode describes code that no longer exists.
+- **No package counts as "split".** Plain pub packages (`intl`, `dio`, `async`) are linked like every other package, because nothing is referenced in place any more.
+- **What it costs.**
+  - In summary mode only the `DartFix` action reads the full project, and neither `--output_groups=+dart_analyze,+dart_format` nor `bazel test` requests fixes. So these links are pure analysis cost: graph size, heap, and analysis after a restart.
+  - The warm null build is barely affected, because Bazel re-checks only executed actions.
+- **The executed hot spot is a sibling family:** `dart_codegen`'s `pkg_roots` (`common.bzl` `synth_package_config`, one link per file per codegen action). It is 86,850 of the 110,919 actions a clean lint build executes in the same app.
 
 ## Proposed change
-Changelog: the analyzer no longer stages a per-file copy of external packages for each analysed target
+Changelog: the analyzer stages each external package once per build instead of once per analysed target
 
-Reference packages that sit in one directory in place, as the docstring describes, and stage split
-packages once per package (a shared tree artifact), not once per analysed target.
+- **A new aspect, `dart_analyze_package_staging`** (`dart/private/analyze_pkg_staging.bzl`):
+  - required by `dart_analyze`;
+  - propagates along `deps`, `library` and `_sky_engine`, as `dart_analyzer_summary` does;
+  - on each external library, copies the files of each package it owns into one tree artifact, `<library>.dart_analyze_pkg/<pkg>`, with `assemble_source_dir` and the same repo-relative layout as `copy_external = True`;
+  - returns the records (package, tree, root, sorted exec paths) as a depset.
+- **`stage_dart_project(…, shared_external = {...})`** reaches a package through a shared copy **only when the copy holds exactly the files the target would have linked**: the same exec paths, none missing, none extra (`shared_external_record`). Any other package is linked per file as before. A target therefore sees exactly the same files either way.
+- **The staged-directive guard still scans the copies.** The copies' paths are written, project-relative, to `.dart_tool/shared_pkgs_manifest.txt` for a project that stages external files. `projectStagedRoots` (`dart/guard/lib/directive_guard.dart`) adds them to the scanned roots, as `<name>.extpkgs` is today.
+- **Unchanged:** `dart_format` for `bazel run` (copy mode, read from runfiles) and `dart_web_application` (`link_ext_under_proj`).
+- **Tests:**
+  - `//dart/tests:analyze_pkg_staging_test`: exact-match rule;
+  - `//dart/tests/shared_pkg_staging_fixture:all`: the copy is the owner's and holds exactly its files; no copy exists for a package outside the closure; an exact copy replaces the links and a copy missing one file is ignored; analysis, format and `dart fix` run over the shared copies;
+  - four `directive_guard_test` cases.
+- **Docs:** the `project_staging.bzl` docstring now says what the code does.
+
+**Follow-up, not in this PR:** let `synth_package_config` reuse the same copies for `pkg_roots`.
+- `dart_codegen`, `dart_aggregate_codegen` and `dart_sqlcodegen` attach the staging aspect to `deps`.
+- A package whose staged `lib/` files equal a record's paths gets the record's root instead of per-file links.
+- The digest directory is not needed for a tree artifact.
 
 ## Validation
-Not yet run: the action count and null-build time before and after (ABBA), with `dart_analyze` results
-identical on every target.
+In the 69-package app (Bazel 9.3.0, macOS, shared disk cache, separate fresh output bases):
+
+| | Before | After |
+|---|---|---|
+| lint `//...` created actions (BEP) | 728,120 | 167,947 |
+| lint `//...` `Symlink` actions (aquery `set(//...)`) | 700,436 | 139,745 |
+| `test //...` test targets' `Symlink` actions | 493,587 | 37,037 |
+| executed actions, lint / sim app / device App.framework | 110,919 / 87,837 / 84,838 | the same |
+| `used-heap-size-after-gc` after restart + null build, lint / test | 546 / 495 MB | 372 / 354 MB |
+
+- **Same output bytes and diagnostics:**
+  - first-party outputs of the sim app, the device App.framework, `test //...` and lint `//...` are byte-identical (18,160 files, `.ipa` and `App.framework` included);
+  - on a seeded-error tree, the diagnostics and `dart fix` outputs are identical, in summary mode and in source mode;
+  - a package outside a target's closure still fails with `uri_does_not_exist`, although its shared copy exists in the same build.
+- **Fork suite:** `//dart/...` fails the same 6 targets before and after (pre-existing, environment and corpus), and passes the 11 new ones.
+- **Not yet run:** a timed ABBA A/B of analysis after restart and of the warm null build.

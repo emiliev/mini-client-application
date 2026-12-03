@@ -1,0 +1,50 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 27 targets (3 packages loaded, 0 targets configured)
+Analyzing: 27 targets (3 packages loaded, 0 targets configured)
+
+DEBUG: /private/tmp/mc-ob-T-0084-verifier-fork/external/bazel_skylib+/lib/unittest.bzl:465:10: In test _picks_matching_record_test_impl from //dart/tests:analyze_pkg_staging_test.bzl: Expected "struct(package_name = "foo", paths = ("external/foo/lib/a.dart",), root = "out/foo.dart_analyze_pkg/foo", tree = struct(path = "out/foo.dart_analyze_pkg/foo"))", but got "struct(package_name = "foo", paths = ("external/foo/lib/a.dart", "external/foo/lib/b.dart"), root = "out/foo.dart_analyze_pkg/foo", tree = struct(path = "out/foo.dart_analyze_pkg/foo"))"
+DEBUG: /private/tmp/mc-ob-T-0084-verifier-fork/external/bazel_skylib+/lib/unittest.bzl:465:10: In test _subset_superset_test_impl from //dart/tests:analyze_pkg_staging_test.bzl: Expected "None", but got "struct(package_name = "foo", paths = ("external/foo/lib/a.dart", "external/foo/lib/b.dart"), root = "out/foo.dart_analyze_pkg/foo", tree = struct(path = "out/foo.dart_analyze_pkg/foo"))"
+INFO: Analyzed 27 targets (69 packages loaded, 2435 targets configured, 569 aspect applications).
+FAIL: //dart/tests:analyze_pkg_staging_test_test_2 (Exit 1) (see /private/tmp/mc-ob-T-0084-verifier-fork/execroot/_main/bazel-out/darwin_arm64-fastbuild/testlogs/dart/tests/analyze_pkg_staging_test_test_2/test.log)
+INFO: From Testing //dart/tests:analyze_pkg_staging_test_test_2:
+==================== Test output for //dart/tests:analyze_pkg_staging_test_test_2:
+In test _picks_matching_record_test_impl from //dart/tests:analyze_pkg_staging_test.bzl: Expected "struct(package_name = "foo", paths = ("external/foo/lib/a.dart",), root = "out/foo.dart_analyze_pkg/foo", tree = struct(path = "out/foo.dart_analyze_pkg/foo"))", but got "struct(package_name = "foo", paths = ("external/foo/lib/a.dart", "external/foo/lib/b.dart"), root = "out/foo.dart_analyze_pkg/foo", tree = struct(path = "out/foo.dart_analyze_pkg/foo"))"
+================================================================================
+FAIL: //dart/tests:analyze_pkg_staging_test_test_1 (Exit 1) (see /private/tmp/mc-ob-T-0084-verifier-fork/execroot/_main/bazel-out/darwin_arm64-fastbuild/testlogs/dart/tests/analyze_pkg_staging_test_test_1/test.log)
+INFO: From Testing //dart/tests:analyze_pkg_staging_test_test_1:
+==================== Test output for //dart/tests:analyze_pkg_staging_test_test_1:
+In test _subset_superset_test_impl from //dart/tests:analyze_pkg_staging_test.bzl: Expected "None", but got "struct(package_name = "foo", paths = ("external/foo/lib/a.dart", "external/foo/lib/b.dart"), root = "out/foo.dart_analyze_pkg/foo", tree = struct(path = "out/foo.dart_analyze_pkg/foo"))"
+================================================================================
+INFO: Found 4 targets and 23 test targets...
+INFO: Elapsed time: 1.238s, Critical Path: 0.67s
+INFO: 7 processes: 1984 action cache hit, 5 internal, 4 darwin-sandbox.
+INFO: Build completed, 2 tests FAILED, 7 total actions
+//dart/private/tools:directive_guard_test                       (cached) PASSED in 1.5s
+//dart/tests:analyze_pkg_staging_test_test_0                    (cached) PASSED in 0.7s
+//dart/tests:project_staging_test_test_0                        (cached) PASSED in 0.8s
+//dart/tests:project_staging_test_test_1                        (cached) PASSED in 1.2s
+//dart/tests:project_staging_test_test_2                        (cached) PASSED in 0.3s
+//dart/tests:project_staging_test_test_3                        (cached) PASSED in 1.7s
+//dart/tests:project_staging_test_test_4                        (cached) PASSED in 1.8s
+//dart/tests:project_staging_test_test_5                        (cached) PASSED in 0.4s
+//dart/tests:project_staging_test_test_6                        (cached) PASSED in 1.0s
+//dart/tests:project_staging_test_test_7                        (cached) PASSED in 1.3s
+//dart/tests:project_staging_test_test_8                        (cached) PASSED in 2.1s
+//dart/tests:project_staging_test_test_9                        (cached) PASSED in 0.5s
+//dart/tests/shared_pkg_staging_fixture:a_records_test          (cached) PASSED in 2.0s
+//dart/tests/shared_pkg_staging_fixture:analyze_a               (cached) PASSED in 0.1s
+//dart/tests/shared_pkg_staging_fixture:analyze_b               (cached) PASSED in 0.1s
+//dart/tests/shared_pkg_staging_fixture:b_records_test          (cached) PASSED in 2.0s
+//dart/tests/shared_pkg_staging_fixture:fix_b_builds_test       (cached) PASSED in 0.4s
+//dart/tests/shared_pkg_staging_fixture:format_b                (cached) PASSED in 0.4s
+//dart/tests/shared_pkg_staging_fixture:probe_exact_test        (cached) PASSED in 1.9s
+//dart/tests/shared_pkg_staging_fixture:probe_missing_file_test (cached) PASSED in 1.9s
+//dart/tests/shared_pkg_staging_fixture:probe_no_external_test  (cached) PASSED in 1.6s
+//dart/tests:analyze_pkg_staging_test_test_1                             FAILED in 0.6s
+  /private/tmp/mc-ob-T-0084-verifier-fork/execroot/_main/bazel-out/darwin_arm64-fastbuild/testlogs/dart/tests/analyze_pkg_staging_test_test_1/test.log
+//dart/tests:analyze_pkg_staging_test_test_2                             FAILED in 0.4s
+  /private/tmp/mc-ob-T-0084-verifier-fork/execroot/_main/bazel-out/darwin_arm64-fastbuild/testlogs/dart/tests/analyze_pkg_staging_test_test_2/test.log
+
+Executed 2 out of 23 tests: 21 tests pass and 2 fail locally.

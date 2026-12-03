@@ -1,0 +1,1161 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Emil Iliev <emil_iliev1994@yahoo.com>
+Date: Sat, 28 Nov 2026 21:50:15 +0200
+Subject: [PATCH 4/4] perf(analyze): stage each external package once, shared
+ by every analyzed target
+
+The dart_analyze aspect linked every file of every external package into each
+analyzed target's `<name>.dart_analyze.extpkgs/`, one Symlink action per file
+per target. In a 69-package Flutter app that was 560,691 of 727,495 created
+actions in `build --output_groups=+dart_analyze,+dart_format //...` (a Flutter
+test alone links about 2,200 files), and the action graph held them all.
+
+A new aspect, `dart_analyze_package_staging` (required by `dart_analyze`,
+propagating like `dart_analyzer_summary`), copies each external package once,
+as a tree artifact in the owning library's package
+(`<library>.dart_analyze_pkg/<pkg>`). `stage_dart_project` reaches a package
+through that copy only when the copy holds exactly the files the target would
+have linked (the same exec paths); any other package is linked per file as
+before. The staged project therefore sees the same files either way. The
+copies are listed, project-relative, in `.dart_tool/shared_pkgs_manifest.txt`,
+and `projectStagedRoots` adds them, so the staged-directive guard scans them
+as it scans `<name>.extpkgs`.
+
+`dart_format` (copy mode, read from runfiles) and `dart_web_application`
+(`link_ext_under_proj`) are unchanged.
+
+Changelog: the analyzer stages each external package once per build instead of once per analyzed target
+
+diff --git a/dart/guard/lib/directive_guard.dart b/dart/guard/lib/directive_guard.dart
+index 9702c756..7933a777 100644
+--- a/dart/guard/lib/directive_guard.dart
++++ b/dart/guard/lib/directive_guard.dart
+@@ -1359,9 +1359,17 @@ List<String> findDisallowedStagedDirectives(
+   );
+ }
+ 
+-/// The staged roots a `<name>.proj` project's guard scans: the project itself
+-/// plus its `<name>.extpkgs` sibling. Nonexistent roots scan as empty, so
+-/// callers pass both unconditionally.
++/// The project-relative manifest naming the shared staged package copies a
++/// `<name>.proj` project reaches (`analyze_pkg_staging.bzl` in rules_dart).
++const sharedPackagesManifest = '.dart_tool/shared_pkgs_manifest.txt';
++
++/// The staged roots a `<name>.proj` project's guard scans: the project itself,
++/// its `<name>.extpkgs` sibling, and every shared package copy its
++/// [sharedPackagesManifest] lists (one project-relative directory per line).
++/// A shared copy is staged once for every project that reaches the package,
++/// in place of the per-project links under `.extpkgs`, so its sources are
++/// scanned just as the links were. Nonexistent roots scan as empty, so
++/// callers pass them all unconditionally.
+ List<String> projectStagedRoots(String project) {
+   var trimmed = project;
+   while (trimmed.length > 1 &&
+@@ -1374,9 +1382,44 @@ List<String> projectStagedRoots(String project) {
+       '${trimmed.substring(0, trimmed.length - '.proj'.length)}.extpkgs',
+     );
+   }
++  final manifest = File('$trimmed/$sharedPackagesManifest');
++  if (manifest.existsSync()) {
++    for (final String raw in manifest.readAsLinesSync()) {
++      final String line = raw.trim();
++      if (line.isEmpty) continue;
++      roots.add(joinStagedRelative(trimmed, line));
++    }
++  }
+   return roots;
+ }
+ 
++/// [relative] (`/`-separated, possibly climbing with `..`) applied to the
++/// directory [base], lexically: `..` pops a segment of [base] and is kept
++/// only once [base] has none left, so a relative [base] yields a relative
++/// result in the same coordinates. An absolute [relative] is returned as is.
++String joinStagedRelative(String base, String relative) {
++  final String rel = relative.replaceAll(r'\', '/');
++  if (_isAbsoluteStagedPath(rel)) return rel;
++  final String slashed = base.replaceAll(r'\', '/');
++  final bool rooted = slashed.startsWith('/');
++  final parts = <String>[
++    for (final String part in slashed.split('/'))
++      if (part.isNotEmpty && part != '.') part,
++  ];
++  for (final String part in rel.split('/')) {
++    if (part.isEmpty || part == '.') continue;
++    if (part == '..' && parts.isNotEmpty && parts.last != '..') {
++      parts.removeLast();
++    } else if (part == '..' && rooted) {
++      continue;
++    } else {
++      parts.add(part);
++    }
++  }
++  final String joined = parts.join('/');
++  return rooted ? '/$joined' : (joined.isEmpty ? '.' : joined);
++}
++
+ /// Whether the absolute `/`-separated [target] is the staged [root] itself or
+ /// a file under it. Both sides are normalized first, so a root passed with a
+ /// trailing slash or backslashes still matches.
+diff --git a/dart/private/BUILD.bazel b/dart/private/BUILD.bazel
+index be6962bb..9f2751d6 100644
+--- a/dart/private/BUILD.bazel
++++ b/dart/private/BUILD.bazel
+@@ -84,6 +84,19 @@ config_setting(
+     visibility = ["//visibility:public"],
+ )
+ 
++bzl_library(
++    name = "analyze_pkg_staging",
++    srcs = ["analyze_pkg_staging.bzl"],
++    visibility = ["//visibility:public"],
++    deps = [
++        ":common",
++        ":dart_analyzer_summary",
++        ":project_staging",
++        ":source_set",
++        "//dart:providers",
++    ],
++)
++
+ bzl_library(
+     name = "analyze_targets",
+     srcs = ["analyze_targets.bzl"],
+@@ -159,6 +172,7 @@ bzl_library(
+     srcs = ["dart_analyze_aspect.bzl"],
+     visibility = ["//visibility:public"],
+     deps = [
++        ":analyze_pkg_staging",
+         ":analyze_targets",
+         ":common",
+         ":dart_analyze_summary_fallback",
+diff --git a/dart/private/analyze_pkg_staging.bzl b/dart/private/analyze_pkg_staging.bzl
+new file mode 100644
+index 00000000..fb27e2ec
+--- /dev/null
++++ b/dart/private/analyze_pkg_staging.bzl
+@@ -0,0 +1,120 @@
++"""One staged copy of each external package, shared by every analyzed target.
++
++The `dart_analyze` aspect stages a project per analyzed target, and the project
++must reach every package of the target's closure through a `package_config.json`
++rootUri that names declared inputs only (never `external/<repo>`, where the
++whole repository is visible to an unsandboxed action). Each external package was
++therefore staged per analyzed target, one `Symlink` action per file
++(`<target>.dart_analyze.extpkgs/<pkg>/...`): a Flutter test carries some 2,200 of
++them, the same ones every other Flutter test carries.
++
++This aspect stages each external package once instead, as a tree artifact
++(`<library>.dart_analyze_pkg/<pkg>`) declared by the library that owns the
++package, and hands it up the graph. `stage_dart_project` points a consuming
++project's rootUri at the shared tree only when the tree holds exactly the files
++the consumer would have linked (the same exec paths, no more, no fewer), so a
++target sees the same files either way. Any other package is linked per target
++as before.
++
++It propagates along the same attributes as `dart_analyzer_summary`, and
++`dart_analyze` requires it.
++"""
++
++load("//dart:providers.bzl", "DartInfo")
++load("//dart/private:common.bzl", "owned_package_records")
++load("//dart/private:dart_analyzer_summary.bzl", "closure_attrs")
++load("//dart/private:project_staging.bzl", "external_sub_path", "mangle_package_dir")
++load("//dart/private:source_set.bzl", "COPY_TO_DIRECTORY_TOOLCHAINS", "assemble_source_dir", "package_for_index", "package_index")
++
++visibility(["//dart/..."])
++
++DartSharedPackageStagingInfo = provider(
++    doc = "External packages of a closure staged once each, for `stage_dart_project`'s `shared_external`.",
++    fields = {
++        "packages": (
++            "depset[struct]: one record per staged package: `package_name`, " +
++            "`tree` (the tree artifact File), `root` (the exec-root-relative " +
++            "package root inside it) and `paths` (the sorted exec paths of the " +
++            "files it holds, a tuple)."
++        ),
++    },
++)
++
++def _own_package_files(target, records):
++    """Groups the target's own external files by the package that owns them.
++
++    Args:
++      target: The target under the aspect.
++      records: The target's own `DartPackageInfo` records.
++
++    Returns:
++      Dict of package_name -> list of Files, for the packages with any.
++    """
++    index = package_index(records)
++    by_pkg = {}
++    for f in target[DefaultInfo].files.to_list():
++        if not f.short_path.startswith("../"):
++            continue
++        owner = package_for_index(f.short_path, index)
++        if owner != None:
++            by_pkg.setdefault(owner, []).append(f)
++    return by_pkg
++
++def _dart_analyze_package_staging_impl(target, ctx):
++    transitive = [
++        d[DartSharedPackageStagingInfo].packages
++        for d in closure_attrs(ctx)
++        if DartSharedPackageStagingInfo in d
++    ]
++    direct = []
++
++    # Only external packages are staged here: a main-repo package is the
++    # analyzed code itself, and is staged under each project's `src/`.
++    if ctx.label.repo_name and DartInfo in target:
++        records = owned_package_records(target[DartInfo])
++        by_pkg = _own_package_files(target, records)
++        for rec in records:
++            files = by_pkg.get(rec.package_name)
++            if not files:
++                continue
++            tree = assemble_source_dir(
++                ctx,
++                "{}.dart_analyze_pkg/{}".format(ctx.label.name, mangle_package_dir(rec.package_name)),
++                files,
++                # Repo-relative paths, as the per-target copy lays them out, so
++                # the package root is `<tree>/<sub>`.
++                root_paths = [],
++                include_external_repositories = ["*"],
++            )
++            sub = external_sub_path(rec.lib_root)
++            direct.append(struct(
++                package_name = rec.package_name,
++                tree = tree,
++                root = tree.path + ("/" + sub if sub else ""),
++                paths = tuple(sorted({f.path: True for f in files}.keys())),
++            ))
++    return [DartSharedPackageStagingInfo(packages = depset(direct, transitive = transitive))]
++
++dart_analyze_package_staging = aspect(
++    implementation = _dart_analyze_package_staging_impl,
++    attr_aspects = ["deps", "library", "_sky_engine"],
++    toolchains = COPY_TO_DIRECTORY_TOOLCHAINS,
++    doc = "Stages each external package of an analyzed closure once, as a tree artifact the `dart_analyze` aspect's projects share.",
++)
++
++def shared_external_index(target):
++    """Returns the shared staged packages reachable from `target`, by name.
++
++    Args:
++      target: A target the `dart_analyze_package_staging` aspect has visited.
++
++    Returns:
++      Dict of package_name -> list of records (more than one only when two
++      libraries own a package of the same name).
++    """
++    if DartSharedPackageStagingInfo not in target:
++        return {}
++    index = {}
++    for rec in target[DartSharedPackageStagingInfo].packages.to_list():
++        index.setdefault(rec.package_name, []).append(rec)
++    return index
+diff --git a/dart/private/analyze_targets.bzl b/dart/private/analyze_targets.bzl
+index 294a9af9..67310c79 100644
+--- a/dart/private/analyze_targets.bzl
++++ b/dart/private/analyze_targets.bzl
+@@ -115,8 +115,8 @@ def stage_config_project(ctx, config, packages, files, own, name, sdk_version, o
+       name: Prefix for the staged paths.
+       sdk_version: The toolchain SDK's version, the staged SDK constraint of a
+         package that states no `language_version`.
+-      opts: `struct(copy_external, all_packages_named)` forwarded to
+-        `stage_dart_project`. The aspect's actions pass
++      opts: `struct(copy_external, all_packages_named[, shared_external])`
++        forwarded to `stage_dart_project`. The aspect's actions pass
+         `(False, ...)`; `dart_format` keeps the `(True, False)` default by
+         passing None, since its project is read from runfiles. The
+         summary-mode analysis passes `all_packages_named = True`, whose
+@@ -128,6 +128,7 @@ def stage_config_project(ctx, config, packages, files, own, name, sdk_version, o
+     """
+     copy_external = opts.copy_external if opts else True
+     all_packages_named = opts.all_packages_named if opts else False
++    shared_external = getattr(opts, "shared_external", {}) if opts else {}
+     packages = merge_package_records(packages + config.packages)
+     staged_files = files + config.files + config.options_files
+     own_paths = [f.short_path for f in own]
+@@ -146,6 +147,7 @@ def stage_config_project(ctx, config, packages, files, own, name, sdk_version, o
+         ),
+         copy_external = copy_external,
+         all_packages_named = all_packages_named,
++        shared_external = shared_external,
+     )
+ 
+     # Everything else under `src/` is there to resolve against, and excluded —
+diff --git a/dart/private/dart_analyze_aspect.bzl b/dart/private/dart_analyze_aspect.bzl
+index 6fe12b64..df94d1b8 100644
+--- a/dart/private/dart_analyze_aspect.bzl
++++ b/dart/private/dart_analyze_aspect.bzl
+@@ -78,6 +78,7 @@ vendored in `//third_party/dart_linter`, so they can drift from `dart analyze`
+ 
+ load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
+ load("//dart:providers.bzl", "DartAnalysisOptionsInfo", "DartAnalyzableInfo", "DartInfo")
++load("//dart/private:analyze_pkg_staging.bzl", "dart_analyze_package_staging", "shared_external_index")
+ load(
+     "//dart/private:analyze_targets.bzl",
+     "closure_summary_outputs",
+@@ -503,7 +504,7 @@ def _analyze_summary_or_source(ctx, info, srcs, opts):
+       srcs: `struct(name, staged, all_pkgs, own, generated, own_paths)`: the
+         staged full-closure project and the target's own files, built once by
+         `_dart_analyze_aspect_impl`.
+-      opts: `struct(sdk_inputs, sdk_version, config, is_leaf_own_only)`: the
++      opts: `struct(sdk_inputs, sdk_version, config, is_leaf_own_only, shared_external)`: the
+         SDK inputs, toolchain version, analysis config, and leaf shape flag.
+ 
+     Returns:
+@@ -554,7 +555,7 @@ def _analyze_summary_or_source(ctx, info, srcs, opts):
+             srcs.own.values(),
+             srcs.name + ".summary",
+             opts.sdk_version,
+-            struct(copy_external = False, all_packages_named = True),
++            struct(copy_external = False, all_packages_named = True, shared_external = opts.shared_external),
+         )
+     sdk_summary = _embedder_sdk_summary(ctx) or ctx.file._sdk_summary
+     return depset([analyze_summaries(
+@@ -598,7 +599,7 @@ def _analyze_format_checks(ctx, info, srcs, opts, summary_staged):
+             srcs.own.values(),
+             srcs.name + ".format",
+             opts.sdk_version,
+-            struct(copy_external = False, all_packages_named = False),
++            struct(copy_external = False, all_packages_named = False, shared_external = opts.shared_external),
+         )
+     return [
+         _format(
+@@ -644,7 +645,7 @@ def _analyze_fix_outputs(ctx, name, staged, own_paths, sdk_inputs, dart_sdk_info
+     )
+     return fixes, manifest
+ 
+-def _analyze_stage_all(ctx, info, entry, own, generated, name, sdk_version, config):
++def _analyze_stage_all(ctx, info, entry, own, generated, name, sdk_version, config, shared_external):
+     """Stages the full closure project. Returns (all_pkgs, is_leaf_own_only, staged)."""
+     all_pkgs = info.transitive_packages.to_list()
+     closure_files = info.transitive_srcs.to_list() + info.transitive_resources.to_list()
+@@ -660,7 +661,7 @@ def _analyze_stage_all(ctx, info, entry, own, generated, name, sdk_version, conf
+         own.values(),
+         name,
+         sdk_version,
+-        struct(copy_external = False, all_packages_named = is_leaf_own_only),
++        struct(copy_external = False, all_packages_named = is_leaf_own_only, shared_external = shared_external),
+     )
+     return all_pkgs, is_leaf_own_only, staged
+ 
+@@ -743,7 +744,10 @@ def _dart_analyze_aspect_impl(target, ctx):
+     name = ctx.label.name + ".dart_analyze"
+     config = ctx.attr._config[DartAnalysisConfigInfo]
+     sdk_version = ctx.toolchains[_TOOLCHAIN].dart_sdk_info.version
+-    all_pkgs, is_leaf_own_only, staged = _analyze_stage_all(ctx, info, entry, own, generated, name, sdk_version, config)
++    # External packages staged once for the whole build, where a shared copy
++    # holds exactly what this target would stage (`analyze_pkg_staging.bzl`).
++    shared_external = shared_external_index(target)
++    all_pkgs, is_leaf_own_only, staged = _analyze_stage_all(ctx, info, entry, own, generated, name, sdk_version, config, shared_external)
+ 
+     dart_sdk_info = ctx.toolchains[_TOOLCHAIN].dart_sdk_info
+ 
+@@ -777,6 +781,7 @@ def _dart_analyze_aspect_impl(target, ctx):
+         sdk_version = sdk_version,
+         config = config,
+         is_leaf_own_only = is_leaf_own_only,
++        shared_external = shared_external,
+     )
+     if NO_ANALYZE_TAG not in tags:
+         groups["dart_analyze"], summary_mode, summary_staged = _analyze_summary_or_source(
+@@ -822,7 +827,8 @@ def _dart_analyze_aspect_impl(target, ctx):
+ dart_analyze = aspect(
+     implementation = _dart_analyze_aspect_impl,
+     # The summaries of the target's dependencies, for the analyzer-summary mode.
+-    requires = [dart_analyzer_summary],
++    # The shared staged copies of external packages (`analyze_pkg_staging.bzl`).
++    requires = [dart_analyzer_summary, dart_analyze_package_staging],
+     attrs = {
+         "_config": attr.label(
+             doc = "Analysis configuration (options files and language versions) every analyze, fix and format action reads. Defaults to `//dart:analysis_config`.",
+diff --git a/dart/private/project_staging.bzl b/dart/private/project_staging.bzl
+index cf56bb32..59ace712 100644
+--- a/dart/private/project_staging.bzl
++++ b/dart/private/project_staging.bzl
+@@ -9,7 +9,8 @@ declared artifacts — no `mktemp`, no shell — as sibling outputs:
+     <name>.proj/src/...                          (tree artifact; workspace-relative paths)
+     <name>.proj/src/<lib_root>/pubspec.yaml      (stub, one per main-repo package)
+     <name>.proj/ext/<pkg>                        (symlink to the sibling tree; `link_ext_under_proj` only)
+-    <name>.extpkgs/<pkg>/...                     (external packages, copy mode only)
++    <name>.extpkgs/<pkg>/...                     (external packages staged per target)
++    <name>.proj/.dart_tool/shared_pkgs_manifest.txt (shared package copies; see below)
+ 
+ Main-repo sources (hand-written and generated) merge into one `src` tree at
+ their workspace-relative paths, so every main-repo package's `lib_root` is a
+@@ -27,15 +28,22 @@ outside the project dir in both.
+   from runfiles, where external repositories do not sit at the path a relative
+   rootUri into `external/` would name, so the staged config must carry the
+   files itself.
+-- Direct (`copy_external = False`). A pub package already sits in one real
+-  directory, its spoke repository at `external/<repo>[/<sub>]`. The config's
+-  rootUri is the relative path from `<name>.proj/.dart_tool` to that directory,
+-  and the package's files are declared as inputs of the consuming action
+-  instead of being copied. Nothing is copied per analyzed target: a test that
+-  depends on `package:test` would otherwise copy about 50 pub packages for each
+-  of its analysis, fix and compile actions. The `dart_analyze` aspect and
+-  `dart_web_application` use this mode. A package whose files do not all sit in
+-  one directory is copied even so; see `external_package_placement`.
++- Linked (`copy_external = False`). No rootUri may name `external/<repo>`
++  itself, where an unsandboxed action sees the whole repository rather than
++  the declared files, so each file of a package is linked into
++  `<name>.extpkgs/<pkg>/` by its own `Symlink` action, and the originals are
++  declared as inputs. Nothing is copied. The `dart_analyze` aspect and
++  `dart_web_application` use this mode; a package that arrives as a directory
++  is copied even so. (`external_package_placement` decides where a package
++  could be referenced in place; nothing stages in place today.)
++- Shared (`copy_external = False` with `shared_external`). Linking costs one
++  action per file per analyzed target, and every target of a closure links the
++  same files: a Flutter test links some 2,200. The `dart_analyze` aspect
++  therefore passes the copies `analyze_pkg_staging.bzl` stages once per
++  package, in the owning library's package, and a package whose files a copy
++  holds exactly (same exec paths) is reached through that copy instead. The
++  copy's tree path goes into `.dart_tool/shared_pkgs_manifest.txt`, so the
++  runners' staged-directive guard scans it as it scans `<name>.extpkgs`.
+ 
+ Each main-repo package root also receives a stub `pubspec.yaml`. Imports
+ resolve through `package_config.json` alone, but the analyzer attributes a
+@@ -72,7 +80,7 @@ def mangle_package_dir(name):
+         name = name.replace(ch, "_")
+     return name
+ 
+-def _external_sub_path(lib_root):
++def external_sub_path(lib_root):
+     """Returns the repo-relative directory of an external `lib_root`.
+ 
+     An external `lib_root` is `../<repo>[/<sub>]`; the copy stages
+@@ -148,7 +156,7 @@ def staged_package_config_content(
+                         proj_name,
+                         mangle_package_dir(pkg.package_name),
+                     )
+-                sub = _external_sub_path(pkg.lib_root)
++                sub = external_sub_path(pkg.lib_root)
+                 if sub:
+                     root_uri += "/" + sub
+         elif pkg.package_name in main_roots:
+@@ -586,12 +594,55 @@ def _stage_external_links(ctx, name, mangled, files, ext_manifest_entries):
+     links.extend(files)
+     return links
+ 
+-def _stage_external(ctx, name, ext_files_by_pkg, copy_external, link_ext_under_proj):
+-    """Stages every external package, copied or linked. Returns (ext_manifest_entries, inputs)."""
++def shared_external_record(records, files):
++    """Returns the shared staged copy holding exactly `files`, or None.
++
++    A shared copy (see `analyze_pkg_staging.bzl`) may stand in for the
++    per-target staging of a package only when it holds the very files the
++    target would stage: the same exec paths, none missing and none extra. A
++    target then sees the same package through the shared copy as through its
++    own links, so sharing cannot widen or narrow what it can read.
++
++    Args:
++      records: The shared records for one package name (possibly empty).
++      files: The package's Files in the consuming target's closure.
++
++    Returns:
++      The matching record, or None when no record matches.
++    """
++    if not records:
++        return None
++    paths = tuple(sorted({f.path: True for f in files}.keys()))
++    for rec in records:
++        if rec.paths == paths:
++            return rec
++    return None
++
++def _stage_external(ctx, name, ext_files_by_pkg, copy_external, link_ext_under_proj, shared_external):
++    """Stages every external package, shared, copied or linked.
++
++    Returns:
++      struct(manifest_entries, inputs, roots, shared_roots): the sibling
++      `.extpkgs` entries, the inputs, the rootUri directory of each package
++      staged through a shared copy, and those copies' tree paths.
++    """
+     ext_manifest_entries = []
+     inputs = []
++    roots = {}
++    shared_roots = []
+     for pkg_name, files in ext_files_by_pkg.items():
+         mangled = mangle_package_dir(pkg_name)
++        shared = None
++        if not copy_external and not link_ext_under_proj:
++            shared = shared_external_record(shared_external.get(pkg_name, []), files)
++        if shared != None:
++            # One tree for every target whose closure holds this package: no
++            # per-target links, and the originals are not inputs (the tree
++            # holds copies).
++            inputs.append(shared.tree)
++            roots[pkg_name] = shared.root
++            shared_roots.append(shared.tree.path)
++            continue
+         if copy_external or any([getattr(f, "is_directory", False) for f in files]):
+             tree = assemble_source_dir(
+                 ctx,
+@@ -616,15 +667,20 @@ def _stage_external(ctx, name, ext_files_by_pkg, copy_external, link_ext_under_p
+                 target_path = "../../{}.extpkgs/{}".format(name, mangled),
+             )
+             inputs.append(ext_link)
+-    return ext_manifest_entries, inputs
++    return struct(
++        manifest_entries = ext_manifest_entries,
++        inputs = inputs,
++        roots = roots,
++        shared_roots = sorted(shared_roots),
++    )
+ 
+ def _stage_write_config(ctx, cfg, out):
+     """Writes the staged package_config.json and appends it to the inputs.
+ 
+     Args:
+       ctx: The rule context.
+-      cfg: `struct(name, packages, ext_staged, config_dir, main_roots,
+-        link_ext_under_proj)` built once by `stage_dart_project`.
++      cfg: `struct(name, packages, ext_staged, ext_roots, config_dir,
++        main_roots, link_ext_under_proj)` built once by `stage_dart_project`.
+       out: `struct(package_config, inputs)`; the config file and the input
+         list it is appended to.
+     """
+@@ -634,7 +690,7 @@ def _stage_write_config(ctx, cfg, out):
+             cfg.packages,
+             cfg.ext_staged,
+             cfg.name,
+-            ext_roots = {},
++            ext_roots = cfg.ext_roots,
+             config_dir = cfg.config_dir,
+             main_roots = cfg.main_roots,
+             ext_under_proj = cfg.link_ext_under_proj,
+@@ -659,7 +715,8 @@ def stage_dart_project(
+         staging = None,
+         copy_external = True,
+         all_packages_named = False,
+-        link_ext_under_proj = False):
++        link_ext_under_proj = False,
++        shared_external = {}):
+     """Stages packages and sources into a hermetic Dart project layout.
+ 
+     Args:
+@@ -677,13 +734,13 @@ def stage_dart_project(
+         states no `language_version` (empty for the old default). None for all
+         three defaults.
+       copy_external: True copies each external package into its own
+-        `<name>.extpkgs/<pkg>` tree. False points the config at each external
+-        package's real directory in the exec root and declares its files as
+-        `inputs`, copying nothing, except a package whose files span more than
+-        one directory (see `external_package_placement`), which is copied as
+-        in True. Use False wherever the staged project is read from the exec
+-        root by an action, and True where it is read from runfiles (see the
+-        module docstring).
++        `<name>.extpkgs/<pkg>` tree. False links each file of an external
++        package into `<name>.extpkgs/<pkg>/` and declares the originals as
++        `inputs`, copying nothing (a package that arrives as a directory is
++        copied as in True), unless `shared_external` covers the package. Use
++        False wherever the staged project is read from the exec root by an
++        action, and True where it is read from runfiles (see the module
++        docstring).
+       all_packages_named: True names every external package in the
+         `package_config.json`, not only those with files staged. A package
+         with none is referenced at its exec-root directory, which holds no
+@@ -699,6 +756,14 @@ def stage_dart_project(
+         inputs inside the staged tree. Only for compilations: the analyzer
+         reads `external/` paths fine, and only `dart_web_application` sets
+         this today.
++      shared_external: Dict of package_name -> list of shared staged copies
++        (`shared_external_index` in `analyze_pkg_staging.bzl`). With
++        `copy_external = False` and no `link_ext_under_proj`, an external
++        package whose files a copy holds exactly is reached through that copy
++        instead of being linked per file under `<name>.extpkgs/`, and the copy's
++        tree path is listed in `.dart_tool/shared_pkgs_manifest.txt`, which the
++        runners' staged-directive guard scans as a staged root. Default `{}`:
++        every package is staged per target, as before.
+ 
+     Returns:
+       struct(
+@@ -744,16 +809,30 @@ def stage_dart_project(
+     if all_packages_named:
+         _stage_name_unstaged_external(ext_pkgs, ext_staged, copy_external)
+ 
+-    ext_manifest_entries, ext_inputs = _stage_external(ctx, name, ext_files_by_pkg, copy_external, link_ext_under_proj)
+-    inputs.extend(ext_inputs)
++    ext = _stage_external(ctx, name, ext_files_by_pkg, copy_external, link_ext_under_proj, shared_external)
++    inputs.extend(ext.inputs)
+ 
+     if not copy_external:
+         extpkgs_manifest = ctx.actions.declare_file(name + ".proj/.dart_tool/extpkgs_manifest.txt")
+         ctx.actions.write(
+             output = extpkgs_manifest,
+-            content = "".join([p + "\n" for p in sorted(ext_manifest_entries)]),
++            content = "".join([p + "\n" for p in sorted(ext.manifest_entries)]),
+         )
+         inputs.append(extpkgs_manifest)
++    if not copy_external:
++        # Declared, even empty, for every exec-root project, whether or not
++        # sharing was offered or any external file is staged: the file is then
++        # rewritten by every build of the project, so a manifest an earlier
++        # build left in the exec root (unsandboxed workers, local strategy) can
++        # never name a stale root for the staged-directive guard.
++        # Project-relative, so a runner resolves it against the project path it
++        # was given, however that is spelled (exec root, sandbox, worker).
++        shared_manifest = ctx.actions.declare_file(name + ".proj/.dart_tool/shared_pkgs_manifest.txt")
++        ctx.actions.write(
++            output = shared_manifest,
++            content = "".join([relative_path(proj_path, p) + "\n" for p in ext.shared_roots]),
++        )
++        inputs.append(shared_manifest)
+ 
+     _stage_write_config(
+         ctx,
+@@ -761,6 +840,7 @@ def stage_dart_project(
+             name = name,
+             packages = packages,
+             ext_staged = ext_staged,
++            ext_roots = ext.roots,
+             config_dir = config_dir,
+             main_roots = main_roots,
+             link_ext_under_proj = link_ext_under_proj,
+diff --git a/dart/private/tools/directive_guard_test.dart b/dart/private/tools/directive_guard_test.dart
+index 004fdd9e..0921a25e 100644
+--- a/dart/private/tools/directive_guard_test.dart
++++ b/dart/private/tools/directive_guard_test.dart
+@@ -445,6 +445,120 @@ void main(List<String> args) {
+     test('other roots scan alone', () {
+       expect(projectStagedRoots('/r/other'), ['/r/other']);
+     });
++
++    test('shared package copies the manifest lists are scanned too', () {
++      final proj = Directory('${tmp.path}/out/pkg/t.proj/.dart_tool')
++        ..createSync(recursive: true);
++      File('${proj.path}/shared_pkgs_manifest.txt').writeAsStringSync(
++        '../../../ext/repo/lib.dart_analyze_pkg/foo\n'
++        '\n'
++        '../../../ext/repo/lib.dart_analyze_pkg/bar/sub\n',
++      );
++      final project = '${tmp.path}/out/pkg/t.proj';
++      expect(projectStagedRoots(project), [
++        project,
++        '${tmp.path}/out/pkg/t.extpkgs',
++        '${tmp.path}/ext/repo/lib.dart_analyze_pkg/foo',
++        '${tmp.path}/ext/repo/lib.dart_analyze_pkg/bar/sub',
++      ]);
++    });
++
++    test('an empty or absent shared manifest adds no root', () {
++      Directory('${tmp.path}/t.proj/.dart_tool').createSync(recursive: true);
++      expect(projectStagedRoots('${tmp.path}/t.proj'), [
++        '${tmp.path}/t.proj',
++        '${tmp.path}/t.extpkgs',
++      ]);
++      File('${tmp.path}/t.proj/.dart_tool/shared_pkgs_manifest.txt')
++          .writeAsStringSync('');
++      expect(projectStagedRoots('${tmp.path}/t.proj'), [
++        '${tmp.path}/t.proj',
++        '${tmp.path}/t.extpkgs',
++      ]);
++    });
++
++    test('a disallowed directive in a shared copy is refused', () {
++      final proj = Directory('${tmp.path}/out/pkg/t.proj/src')
++        ..createSync(recursive: true);
++      File('${proj.path}/a.dart').writeAsStringSync("import 'b.dart';\n");
++      File('${proj.path}/b.dart').writeAsStringSync('');
++      Directory('${tmp.path}/out/pkg/t.proj/.dart_tool')
++          .createSync(recursive: true);
++      File('${tmp.path}/out/pkg/t.proj/.dart_tool/shared_pkgs_manifest.txt')
++          .writeAsStringSync('../../ext/foo\n');
++      final lib = Directory('${tmp.path}/out/ext/foo/lib')
++        ..createSync(recursive: true);
++      File('${lib.path}/foo.dart')
++          .writeAsStringSync("import 'file:///etc/hostname';\n");
++      final List<String> violations = findStagedDirectiveViolations(
++        projectStagedRoots('${tmp.path}/out/pkg/t.proj'),
++        tool: 'guard-test',
++      );
++      expect(violations, [
++        "guard-test: ${lib.path}/foo.dart import 'file:///etc/hostname' is not a declared input.",
++      ]);
++    });
++  });
++
++  group('shared copies across builds', () {
++    test('a rewritten, empty manifest no longer trusts the old copies', () {
++      final project = '${tmp.path}/out/pkg/t.proj';
++      Directory('$project/src').createSync(recursive: true);
++      Directory('$project/.dart_tool').createSync(recursive: true);
++      File('$project/src/a.dart')
++          .writeAsStringSync("import '../../../ext/foo/lib/foo.dart';\n");
++      final lib = Directory('${tmp.path}/out/ext/foo/lib')
++        ..createSync(recursive: true);
++      File('${lib.path}/foo.dart').writeAsStringSync('');
++      final manifest = File('$project/.dart_tool/shared_pkgs_manifest.txt');
++
++      // The earlier build reached the copy: the guard accepts it.
++      manifest.writeAsStringSync('../../ext/foo\n');
++      expect(
++        findStagedDirectiveViolations(
++          projectStagedRoots(project),
++          tool: 'guard-test',
++        ),
++        isEmpty,
++      );
++
++      // The later build stages no external package and rewrites the
++      // manifest empty: the copy left on disk is a host file again.
++      manifest.writeAsStringSync('');
++      expect(
++        findStagedDirectiveViolations(
++          projectStagedRoots(project),
++          tool: 'guard-test',
++        ),
++        [
++          "guard-test: $project/src/a.dart import '../../../ext/foo/lib/foo.dart' is not a declared input.",
++        ],
++      );
++    });
++  });
++
++  group('joinStagedRelative', () {
++    test('climbs lexically from a relative base', () {
++      expect(
++        joinStagedRelative('bazel-out/c/bin/a/t.proj', '../../../x/p'),
++        'bazel-out/c/x/p',
++      );
++      expect(joinStagedRelative('a/b', '../../../c'), '../c');
++      expect(joinStagedRelative('a', '..'), '.');
++    });
++
++    test('keeps an absolute base absolute and clamps at the root', () {
++      expect(joinStagedRelative('/r/a.proj', '../b'), '/r/b');
++      expect(joinStagedRelative('/r', '../../b'), '/b');
++    });
++
++    test('returns an absolute relative unchanged', () {
++      expect(joinStagedRelative('a/b', '/abs/p'), '/abs/p');
++    });
++
++    test('skips dot and empty segments', () {
++      expect(joinStagedRelative('a/./b/', './c//d'), 'a/b/c/d');
++    });
+   });
+ 
+   group('hasLineBreak', () {
+diff --git a/dart/tests/BUILD.bazel b/dart/tests/BUILD.bazel
+index 24dac4f6..779c7e3e 100644
+--- a/dart/tests/BUILD.bazel
++++ b/dart/tests/BUILD.bazel
+@@ -63,6 +63,7 @@ load(":mockito_library_direct_test.bzl", "mockito_library_direct_test_suite")
+ load(":modular_chain_test.bzl", "modular_chain_test_suite")
+ load(":native_assets_test.bzl", "native_assets_test_suite")
+ load(":pinned_sources_test.bzl", "pinned_sources_test_suite")
++load(":analyze_pkg_staging_test.bzl", "analyze_pkg_staging_test_suite")
+ load(":project_staging_test.bzl", "project_staging_test_suite")
+ load(":provider_shape_test.bzl", "provider_shape_probe")
+ load(":registry_test.bzl", "registry_test_suite")
+@@ -135,6 +136,8 @@ registry_test_suite(name = "registry_test")
+ 
+ project_staging_test_suite(name = "project_staging_test")
+ 
++analyze_pkg_staging_test_suite(name = "analyze_pkg_staging_test")
++
+ yaml_parser_test_suite(name = "yaml_parser_test")
+ 
+ yaml_subset_test_suite(name = "yaml_subset_test")
+diff --git a/dart/tests/analyze_pkg_staging_test.bzl b/dart/tests/analyze_pkg_staging_test.bzl
+new file mode 100644
+index 00000000..0c851f9d
+--- /dev/null
++++ b/dart/tests/analyze_pkg_staging_test.bzl
+@@ -0,0 +1,226 @@
++"""Tests for the shared staging of external packages (`analyze_pkg_staging.bzl`).
++
++The `dart_analyze` aspect used to link every file of every external package into
++each analyzed target's `<name>.dart_analyze.extpkgs/`. With the shared staging,
++each external package is copied once, by the library that owns it, and every
++project whose closure holds exactly those files reaches it there. These tests
++pin what must hold:
++
++- the copy is declared by the library that owns the package and holds exactly
++  that library's files, so every analyzed target reads the same one (it is
++  staged once, not per target), and a closure carries copies only of its own
++  packages (`shared_records_test`);
++- `stage_dart_project` reaches a package through a copy that holds exactly its
++  files, with no per-file link, a rootUri naming the copy and the copy listed
++  for the staged-directive guard; a copy missing a file is not used, and the
++  package is linked per file as before (`staging_probe_test`);
++- `shared_external_record` accepts only an exact match (unit tests).
++
++The analyzed, formatted and fixed fixtures in `shared_pkg_staging_fixture` run
++the actions that read the copies.
++"""
++
++load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts", "unittest")
++load("//dart:providers.bzl", "DartInfo")
++load("//dart/private:analyze_pkg_staging.bzl", "DartSharedPackageStagingInfo", "dart_analyze_package_staging")
++load("//dart/private:project_staging.bzl", "shared_external_record", "stage_dart_project")
++load("//dart/private:source_set.bzl", "COPY_TO_DIRECTORY_TOOLCHAINS")
++load(":small_suite.bzl", "small_unittest_suite")
++
++visibility(["//dart/..."])
++
++def _f(path):
++    return struct(path = path, short_path = path)
++
++def _rec(name, paths):
++    return struct(
++        package_name = name,
++        tree = struct(path = "out/" + name + ".dart_analyze_pkg/" + name),
++        root = "out/" + name + ".dart_analyze_pkg/" + name,
++        paths = tuple(sorted(paths)),
++    )
++
++def _exact_match_test_impl(ctx):
++    env = unittest.begin(ctx)
++    rec = _rec("foo", ["external/foo/lib/a.dart", "external/foo/lib/b.dart"])
++    files = [_f("external/foo/lib/b.dart"), _f("external/foo/lib/a.dart")]
++    asserts.equals(env, rec, shared_external_record([rec], files))
++
++    # The same file twice in a closure is still the same set.
++    asserts.equals(env, rec, shared_external_record([rec], files + [files[0]]))
++    return unittest.end(env)
++
++def _subset_superset_test_impl(ctx):
++    env = unittest.begin(ctx)
++    rec = _rec("foo", ["external/foo/lib/a.dart", "external/foo/lib/b.dart"])
++
++    # The copy holds a file the target would not see: sharing would widen it.
++    asserts.equals(env, None, shared_external_record([rec], [_f("external/foo/lib/a.dart")]))
++
++    # The target sees a file the copy lacks: sharing would hide it.
++    asserts.equals(env, None, shared_external_record([rec], [
++        _f("external/foo/lib/a.dart"),
++        _f("external/foo/lib/b.dart"),
++        _f("bazel-out/cfg/bin/external/foo/lib/c.g.dart"),
++    ]))
++
++    # Same short paths, another configuration's files: not the same inputs.
++    asserts.equals(env, None, shared_external_record([rec], [
++        _f("bazel-out/other/bin/external/foo/lib/a.dart"),
++        _f("external/foo/lib/b.dart"),
++    ]))
++    asserts.equals(env, None, shared_external_record([], [_f("external/foo/lib/a.dart")]))
++    return unittest.end(env)
++
++def _picks_matching_record_test_impl(ctx):
++    env = unittest.begin(ctx)
++    wide = _rec("foo", ["external/foo/lib/a.dart", "external/foo/lib/b.dart"])
++    narrow = _rec("foo", ["external/foo/lib/a.dart"])
++    asserts.equals(env, narrow, shared_external_record([wide, narrow], [_f("external/foo/lib/a.dart")]))
++    return unittest.end(env)
++
++_exact_match_test = unittest.make(_exact_match_test_impl)
++_subset_superset_test = unittest.make(_subset_superset_test_impl)
++_picks_matching_record_test = unittest.make(_picks_matching_record_test_impl)
++
++def _records_test_impl(ctx):
++    env = analysistest.begin(ctx)
++    target = analysistest.target_under_test(env)
++    records = target[DartSharedPackageStagingInfo].packages.to_list()
++    by_name = {}
++    for rec in records:
++        by_name.setdefault(rec.package_name, []).append(rec)
++    for owner, pkg in ctx.attr.expect_shared_owners.items():
++        recs = by_name.get(pkg, [])
++        asserts.equals(env, 1, len(recs), "expected one shared copy of %s: %s" % (pkg, recs))
++        if not recs:
++            continue
++        rec = recs[0]
++
++        # Declared in the owning library's package, not the consumer's: one
++        # copy for every target that reaches the package.
++        want = "/{}/{}.dart_analyze_pkg/{}".format(owner.label.workspace_name, owner.label.name, pkg)
++        asserts.true(env, rec.tree.path.endswith(want), "%s is not the owner's copy (want *%s)" % (rec.tree.path, want))
++        asserts.true(env, rec.tree.is_directory, "the shared copy must be a tree artifact")
++        asserts.equals(env, rec.tree.path, rec.root, "a pub spoke's package root is the tree itself")
++
++        # Exactly the owner's own files: what a consumer would otherwise link.
++        own = sorted([f.path for f in owner[DefaultInfo].files.to_list()])
++        asserts.equals(env, tuple(own), rec.paths)
++    for pkg in ctx.attr.expect_not_visible:
++        asserts.false(env, pkg in by_name, "%s is outside the closure, yet has a shared copy here" % pkg)
++    for name in by_name:
++        asserts.false(env, name.startswith("shared_stage_"), "a main-repo package was staged as shared: %s" % name)
++    return analysistest.end(env)
++
++shared_records_test = analysistest.make(
++    _records_test_impl,
++    attrs = {
++        "expect_shared_owners": attr.label_keyed_string_dict(doc = "Owning library -> package: the closure's shared copy must be the one that library declares."),
++        "expect_not_visible": attr.string_list(doc = "Packages outside the closure, staged for another target: never in its records."),
++    },
++    extra_target_under_test_aspects = [dart_analyze_package_staging],
++)
++
++def _staging_probe_impl(ctx):
++    dep = ctx.attr.dep
++    packages = dep[DartInfo].transitive_packages.to_list()
++    files = dep[DartInfo].transitive_srcs.to_list() + dep[DartInfo].transitive_resources.to_list()
++    tree = ctx.actions.declare_directory(ctx.label.name + ".fake_shared/" + ctx.attr.package)
++    ctx.actions.run_shell(outputs = [tree], command = "mkdir -p " + tree.path, toolchain = None)
++    paths = sorted({f.path: True for f in files if f.short_path.startswith("../")}.keys())
++    if ctx.attr.drop_one:
++        # A copy that lacks one of the consumer's files must not stand in.
++        paths = paths[1:]
++    record = struct(package_name = ctx.attr.package, tree = tree, root = tree.path, paths = tuple(paths))
++    stage_dart_project(
++        ctx,
++        packages,
++        files,
++        staging = struct(extra_proj_files = {}, name = ctx.label.name, sdk_version = ""),
++        copy_external = False,
++        shared_external = {ctx.attr.package: [record]} if ctx.attr.offer_shared else {},
++    )
++    return [DefaultInfo()]
++
++staging_probe = rule(
++    implementation = _staging_probe_impl,
++    attrs = {
++        "dep": attr.label(mandatory = True, providers = [DartInfo]),
++        "package": attr.string(mandatory = True),
++        "drop_one": attr.bool(default = False),
++        "offer_shared": attr.bool(default = True),
++    },
++    toolchains = COPY_TO_DIRECTORY_TOOLCHAINS,
++)
++
++def _write_content(actions, suffix):
++    return [
++        a.content
++        for a in actions
++        if a.mnemonic == "FileWrite" and a.outputs.to_list()[0].path.endswith(suffix)
++    ]
++
++def _probe_test_impl(ctx):
++    env = analysistest.begin(ctx)
++    target = analysistest.target_under_test(env)
++    actions = analysistest.target_actions(env)
++    pkg = ctx.attr.package
++    links = [
++        o.path
++        for a in actions
++        if a.mnemonic == "Symlink"
++        for o in a.outputs.to_list()
++        if ".extpkgs/" + pkg + "/" in o.path
++    ]
++    configs = _write_content(actions, ".proj/.dart_tool/package_config.json")
++    manifests = _write_content(actions, ".proj/.dart_tool/shared_pkgs_manifest.txt")
++    asserts.equals(env, 1, len(configs), "expected one package_config.json")
++    asserts.equals(env, 1, len(manifests), "expected one shared_pkgs_manifest.txt")
++    shared_dir = "{}.fake_shared/{}".format(target.label.name, pkg)
++    if ctx.attr.expect_shared:
++        asserts.equals(env, [], links, "a package the shared copy covers is still linked per file")
++        for content in configs:
++            asserts.true(env, (shared_dir + '"') in content, "the rootUri does not name the shared copy: %s" % content)
++        for content in manifests:
++            asserts.equals(env, "../" + shared_dir + "\n", content)
++    else:
++        asserts.true(env, len(links) > 0, "a copy that lacks a file must fall back to per-file links")
++        for content in configs:
++            asserts.false(env, shared_dir in content, "the rootUri names a copy that does not match: %s" % content)
++            asserts.true(env, ("../../%s.extpkgs/%s" % (target.label.name, pkg)) in content, content)
++        for content in manifests:
++            asserts.equals(env, "", content, "a copy that was not used is not a staged root")
++    return analysistest.end(env)
++
++staging_probe_test = analysistest.make(
++    _probe_test_impl,
++    attrs = {
++        "package": attr.string(mandatory = True),
++        "expect_shared": attr.bool(mandatory = True),
++    },
++)
++
++def _manifest_always_declared_test_impl(ctx):
++    # The transition "had shared copies -> has none": a project that stages no
++    # external package (and is offered no sharing) still declares the guard
++    # manifest, empty, so every build rewrites it and a manifest an earlier
++    # build left in the exec root can never name a stale root.
++    env = analysistest.begin(ctx)
++    actions = analysistest.target_actions(env)
++    manifests = _write_content(actions, ".proj/.dart_tool/shared_pkgs_manifest.txt")
++    asserts.equals(env, [""], manifests, "expected one empty shared_pkgs_manifest.txt")
++    links = [
++        o.path
++        for a in actions
++        if a.mnemonic == "Symlink"
++        for o in a.outputs.to_list()
++        if ".extpkgs/" in o.path
++    ]
++    asserts.equals(env, [], links, "a project with no external package links none")
++    return analysistest.end(env)
++
++manifest_always_declared_test = analysistest.make(_manifest_always_declared_test_impl)
++
++def analyze_pkg_staging_test_suite(name):
++    small_unittest_suite(name, _exact_match_test, _subset_superset_test, _picks_matching_record_test)
+diff --git a/dart/tests/shared_pkg_staging_fixture/BUILD.bazel b/dart/tests/shared_pkg_staging_fixture/BUILD.bazel
+new file mode 100644
+index 00000000..6281219a
+--- /dev/null
++++ b/dart/tests/shared_pkg_staging_fixture/BUILD.bazel
+@@ -0,0 +1,128 @@
++load("@bazel_skylib//rules:build_test.bzl", "build_test")
++load("//dart:defs.bzl", "dart_fix", "dart_library")
++load("//dart/tests:analyze_pkg_staging_test.bzl", "manifest_always_declared_test", "shared_records_test", "staging_probe", "staging_probe_test")
++load("//dart/tests:analyze_test.bzl", "analyzed_test", "formatted_test")
++
++# Two libraries over the same pub package. Each analyzed target's project reaches
++# `path` through the one copy `@ext_pub_deps//:path` declares, and `a`, whose
++# closure lacks `collection`, carries no copy of it.
++
++dart_library(
++    name = "a",
++    srcs = ["lib/a.dart"],
++    package_name = "shared_stage_a",
++    deps = ["@ext_pub_deps//:path"],
++)
++
++dart_library(
++    name = "b",
++    srcs = ["lib/b.dart"],
++    package_name = "shared_stage_b",
++    deps = [
++        "@ext_pub_deps//:collection",
++        "@ext_pub_deps//:path",
++    ],
++)
++
++shared_records_test(
++    name = "a_records_test",
++    size = "small",
++    expect_not_visible = ["collection"],
++    expect_shared_owners = {"@ext_pub_deps//:path": "path"},
++    target_under_test = ":a",
++)
++
++shared_records_test(
++    name = "b_records_test",
++    size = "small",
++    expect_shared_owners = {
++        "@ext_pub_deps//:collection": "collection",
++        "@ext_pub_deps//:path": "path",
++    },
++    target_under_test = ":b",
++)
++
++# `stage_dart_project` over a hand-made record: an exact copy replaces the
++# per-file links; a copy missing one file is ignored.
++staging_probe(
++    name = "probe_exact",
++    dep = "@ext_pub_deps//:path",
++    package = "path",
++    tags = ["manual"],
++)
++
++staging_probe(
++    name = "probe_missing_file",
++    dep = "@ext_pub_deps//:path",
++    drop_one = True,
++    package = "path",
++    tags = ["manual"],
++)
++
++staging_probe_test(
++    name = "probe_exact_test",
++    size = "small",
++    expect_shared = True,
++    package = "path",
++    target_under_test = ":probe_exact",
++)
++
++staging_probe_test(
++    name = "probe_missing_file_test",
++    size = "small",
++    expect_shared = False,
++    package = "path",
++    target_under_test = ":probe_missing_file",
++)
++
++# A library whose closure holds no external package.
++dart_library(
++    name = "c",
++    srcs = ["lib/c.dart"],
++    package_name = "shared_stage_c",
++)
++
++# "Had shared copies -> has none": the manifest is still declared, empty.
++staging_probe(
++    name = "probe_no_external",
++    dep = ":c",
++    offer_shared = False,
++    package = "path",
++    tags = ["manual"],
++)
++
++manifest_always_declared_test(
++    name = "probe_no_external_test",
++    size = "small",
++    target_under_test = ":probe_no_external",
++)
++
++# Executed, not only declared: analysis, format, and `dart fix` over the full
++# staged project (the action that reads the shared copies) all succeed.
++analyzed_test(
++    name = "analyze_a",
++    size = "small",
++    target = ":a",
++)
++
++analyzed_test(
++    name = "analyze_b",
++    size = "small",
++    target = ":b",
++)
++
++formatted_test(
++    name = "format_b",
++    size = "small",
++    target = ":b",
++)
++
++dart_fix(
++    name = "fix_b",
++    target = ":b",
++)
++
++build_test(
++    name = "fix_b_builds_test",
++    targets = [":fix_b"],
++)
+diff --git a/dart/tests/shared_pkg_staging_fixture/lib/a.dart b/dart/tests/shared_pkg_staging_fixture/lib/a.dart
+new file mode 100644
+index 00000000..e1dee46e
+--- /dev/null
++++ b/dart/tests/shared_pkg_staging_fixture/lib/a.dart
+@@ -0,0 +1,4 @@
++import 'package:path/path.dart' as p;
++
++/// Joins [parts] with the platform separator.
++String joinAll(List<String> parts) => p.joinAll(parts);
+diff --git a/dart/tests/shared_pkg_staging_fixture/lib/b.dart b/dart/tests/shared_pkg_staging_fixture/lib/b.dart
+new file mode 100644
+index 00000000..fc59715d
+--- /dev/null
++++ b/dart/tests/shared_pkg_staging_fixture/lib/b.dart
+@@ -0,0 +1,8 @@
++import 'package:collection/collection.dart';
++import 'package:path/path.dart' as p;
++
++/// The basename of the first of [paths], or null.
++String? firstBase(List<String> paths) {
++  final String? first = paths.firstOrNull;
++  return first == null ? null : p.basename(first);
++}
+diff --git a/dart/tests/shared_pkg_staging_fixture/lib/c.dart b/dart/tests/shared_pkg_staging_fixture/lib/c.dart
+new file mode 100644
+index 00000000..fb2b782f
+--- /dev/null
++++ b/dart/tests/shared_pkg_staging_fixture/lib/c.dart
+@@ -0,0 +1,2 @@
++/// A library with no external dependency.
++int answer() => 42;

@@ -1,0 +1,50 @@
+# T-0087: Mass-generate packages: catalogue, `mcgen spec synth`, and the first waves
+
+| Field | Value |
+|---|---|
+| Status | In Progress |
+| Owner | crew: Engineer (Opus, worktree) |
+| Verification | ADR-0015: `/code-review`, one fix round, TL merge gates |
+| Branch | `fleet/T-0087-mass-package-generation` |
+| Created | 2026-12-03 |
+| Depends on | T-0065 to T-0080 (the generator); **the generated waves need T-0086** (the new BUILD shape and `tool/gen.sh`) |
+| Related | plan 01 §6 (the 169-module catalogue); plan 02 KD2, §3 (shape profiles), §7 (batches), P2-09, P2-12; ADR-0009, ADR-0016 to ADR-0019; F-0069 to F-0080 |
+
+## PO decision (2026-12-03)
+"Fastly generate a lot of new packages, related to the project, and keep profiling Bazel." Speed and package count come first. Generated features may be plainer than the exemplars.
+
+## Goal
+Go from 69 packages to the catalogue's size quickly. One command turns a catalogue entry into a spec, and one more turns the spec into a module that builds and passes its tests.
+
+## Scope
+- **In, part 1 (tooling; start now, independent of T-0086):**
+  1. **`catalogue.yaml`.** Transcribe plan 01 §6.4 (169 modules: id, path, layer, purpose, dependencies, generators, archetype and size) into a machine-readable file, with a test that it matches the plan table and the packages that already exist.
+  2. **`mcgen spec synth <module>… | --group <domain group>`** (P2-09, lite). From a catalogue entry, the archetype's shape profile and a seed, write a complete `mcgen.yaml` that lints clean:
+     - entities, fields, endpoints, screens, routes, l10n strings, BDD scenarios with examples;
+     - names that come from the Marvel domain vocabulary of the catalogue's purpose text, never placeholder names;
+     - deterministic for a given seed.
+
+     The six feature archetypes (LD, SC, SR, FW, DB, ST) come first. IX needs an engine per module, so synthesise its spec skeleton and list those modules as needing hand work.
+  3. **Fixtures for new domains.** Synthesised specs need mocked endpoints. Generate the fixture data and route manifest per domain (`utility/mc_fixtures_<domain>`): extend the existing fixture packages, or create the missing ones in the catalogue (`mc_fixtures_events`, `mc_fixtures_community`).
+  4. **A wave driver:** a script that, for a list of modules, runs synth → `gen` (with analysis) → `wire` → `buildgen` → `tool/gen.sh` → build and test, and reports per module: generated, analysed, built, tests passed, LOC by class.
+  5. **Prove part 1 on today's `main`**, before T-0086 lands: synthesise one module per archetype in a throwaway copy, and show that each lints, generates, analyses, builds and passes its generated tests.
+- **In, part 2 (after T-0086 merges; the TL will tell you):**
+  6. **Wave 1:** the remaining `universe` group features (characters, teams, locations: 13 modules) as the pilot. Record what breaks.
+  7. **Waves 2+:** the remaining groups, one wave per domain group, each a separate commit series so the TL can merge wave by wave. Target for this task: at least 60 new feature modules, all building and passing their generated tests. Stop and report if a wave reveals a generator bug that needs design, rather than patching specs by hand.
+- **Quality bar (lean, ADR-0015):**
+  - every generated module builds, passes `spec lint`, the analyzer and its generated tests;
+  - the app still builds and boots; every new flow is reachable from the catalogue screen;
+  - no hand polish beyond what a module needs to compile and pass;
+  - hand-written depth is not a goal of this task.
+- **Out:** the utilities that are missing from the catalogue (list them for a follow-up), IX engines, the S4 synthetic workspaces (`mcgen synth`).
+
+## Acceptance criteria
+- **T-0087-AC1:** `catalogue.yaml` matches plan 01 §6.4 and the tree (test named `T-0087-AC1 …`).
+- **T-0087-AC2:** `spec synth` is deterministic per seed, and its output lints clean for the six archetypes (tests named `T-0087-AC2 …`, one per archetype).
+- **T-0087-AC3:** the part 1 proof: one synthesised module per archetype generates, analyses, builds and passes its tests in a throwaway copy; the log is in the evidence.
+- **T-0087-AC4:** wave 1 is on the branch: every module builds and passes; `wire --check`, `buildgen --check`, `check --all`, `gen --check` and `tool/gen.sh --check` pass; the app builds for the simulator.
+- **T-0087-AC5:** at least 60 new feature modules in total, with a per-wave table (modules, LOC by class, test targets, failures and their causes).
+- **T-0087-AC6:** the gates pass on each wave; a finding `F-0087-*.md` records the generator bugs found, the hand work each archetype still needs, and the LOC and package totals.
+
+## Log
+- 2026-12-03: Created and dispatched (TL). Part 1 starts now; part 2 waits for T-0086.

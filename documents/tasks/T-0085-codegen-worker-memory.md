@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress |
+| Status | Superseded by [ADR-0019](../adr/0019-committed-generated-code.md) (2026-12-03); parked |
 | Owner | crew: Engineer (Sonnet, worktree) |
 | Verification | ADR-0015: `/code-review`, one fix round, TL merge gates. If a rules patch results, the rules-patch exception applies (narrow Verifier) |
 | Branch | `fleet/T-0085-codegen-worker-memory` |
@@ -62,3 +62,4 @@ Feature work stays paused. First confirm the root causes behind F-0082, then fix
 
 ## Log
 - 2026-11-28: Created and dispatched (TL).
+- 2026-12-03 (TL): **Superseded.** The PO decided to commit generated code (ADR-0019), so Bazel will run no codegen workers and H2 and H8 no longer apply to our build. The engineer was stopped twice by usage limits and had two commits on the branch (`worker_sweep.py`, a memory-only sweep helper, and a generated-code byte-identity check) plus an uncommitted `.bazelrc` change and an `aot-shims.patch` draft in its worktree. The branch is kept, unmerged. What remains relevant, the `DartKernel` worker memory (H9) and the worker-cap flags, moves to profiling campaign 2, which re-measures memory after T-0086. U-0002 stays an upstream draft with the F-0082 evidence.
