@@ -1,0 +1,173 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F090: Editorial news feed
+# Archetype LD/M, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0x5c54985bbd40a3ba. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: news_feed
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: M
+description: "Editorial news feed (synthesised from the catalogue, resource articles)."
+entities:
+  - name: Article
+    fields:
+      - {name: id, type: ArticleId}
+      - {name: headline, type: String}
+      - {name: picture, type: ApiImage}
+  - name: ArticleDto
+    json: true
+    doc: "One article as `GET /v1/articles` sends it (`mcgen fixtures`, resource articles)."
+    fields:
+      - {name: id, type: int}
+      - {name: headline, type: String}
+      - {name: picture, type: ArticlePictureDto}
+      - {name: section, type: String}
+      - {name: minutes, type: int}
+      - {name: featured, type: bool}
+  - name: ArticlePictureDto
+    json: true
+    doc: The picture as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getArticles
+    method: GET
+    path: v1/articles
+    returns: "ApiPage<ArticleDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 20}
+navigator:
+  name: NewsFeedNavigator
+  doc: What news_feed needs from outside.
+  outbound: [openArticle(ArticleId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: newsFeedTitle
+      description: Title of the articles list.
+      text: {en: News, de: Neuigkeiten}
+    - key: newsFeedLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading articles, de: Artikel werden geladen}
+    - key: newsFeedEmptyTitle
+      description: Title of the empty list.
+      text: {en: No articles yet, de: Noch keine Artikel}
+    - key: newsFeedEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New articles will show up here., de: Neue Artikel erscheinen hier.}
+    - key: newsFeedErrorTitle
+      description: Title when the first page fails.
+      text: {en: Articles could not be loaded, de: Artikel konnten nicht geladen werden}
+    - key: newsFeedLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more articles., de: Weitere Artikel konnten nicht geladen werden.}
+    - key: newsFeedPreviewOpenDetails
+      description: Button on the preview that opens the article's page.
+      text: {en: Open details, de: "Details öffnen"}
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a article previews that article.
+    examples:
+      - {tap: Behind the Cobalt Quarter, expect: Behind the Cobalt Quarter}
+      - {tap: Behind the Frost Signal, expect: Behind the Frost Signal}
+bdd:
+  - feature: news_feed
+    title: Browse articles
+    description: |-
+      Editorial news feed. Fans page through the articles, preview one and open
+      it.
+    background: "Given the backend serves {'editorial.articles'}"
+    scenarios:
+      - id: MC-news_feed-01
+        title: The first page lists 20 articles in headline order
+        tags: [smoke]
+        steps:
+          - When I open the articles list
+          - "Then I see {'News'}"
+          - "And the backend received {'GET /v1/articles?offset=0&limit=20'}"
+          - "And I see the first {20} articles in headline order with their bundled art"
+      - id: MC-news_feed-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the articles list
+          - And I scroll the articles list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/articles?offset=20&limit=20'}"
+          - "And the articles list shows {40} articles"
+      - id: MC-news_feed-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the articles list
+          - "And I tap {'Behind the Brass Wardens'}"
+          - "Then I see the article preview for {'Behind the Brass Wardens'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open article {'Behind the Brass Wardens'}"
+      - id: MC-news_feed-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the articles list
+          - "And I scroll the articles list until I see {'Notes on the Gilded Spire'}"
+          - "And I tap {'Notes on the Gilded Spire'}"
+          - When I swipe back
+          - Then I don't see the article preview
+          - And the articles list keeps its scroll position
+      - id: MC-news_feed-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/articles'} with {'server_error'}"
+          - When I open the articles list
+          - "Then I see {'Articles could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Behind the Ashen Accord'}"
+      - id: MC-news_feed-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the articles list
+          - "And I tap {'Behind the Brass Wardens'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-news_feed-08
+        rule: previewTitle
+        title: Tapping a article previews that article
+        steps:
+          - When I open the articles list
+          - "And I tap {<tap>}"
+          - "Then I see the article preview for {<expect>}"
+  - feature: news_feed_empty
+    title: No articles
+    scenarios:
+      - id: MC-news_feed-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'editorial.articles_empty'}"
+          - When I open the articles list
+          - "Then I see {'No articles yet'}"
+options:
+  item: article
+  items: articles
+  ids:
+    - {name: ArticleId, type: int}
+  list: {entity: Article, endpoint: getArticles, page_size: 20, title: headline, image: picture}
+  mappers:
+    - {dto: ArticleDto, to: Article}
+    - dto: ArticlePictureDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openArticle, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [editorial.articles]
+    record: {title: headline, image: picture}
+    env:
+      fixture_packages: mc_fixtures_editorial
+      fixture_set_lists: editorialFixtureSets
+      record_type: ArticleRecord
+      records: articleRecords
+      mock_domain: ArticlesMockDomain

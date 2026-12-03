@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "newsArticleTitle": "Artikel",
+  "newsArticleLoading": "Artikel: wird geladen",
+  "newsArticleErrorTitle": "Artikel konnte nicht geladen werden",
+  "newsArticleNotFoundTitle": "Artikel nicht gefunden",
+  "newsArticleNotFoundMessage": "Das gibt es nicht.",
+  "newsArticleFavouriteAdd": "Zu Favoriten hinzufügen",
+  "newsArticleFavouriteRemove": "Aus Favoriten entfernen",
+  "newsArticleFavouriteSaveFailed": "Deine Favoriten konnten nicht aktualisiert werden.",
+  "newsArticleFavouriteLoadFailed": "Deine Favoriten konnten nicht geprüft werden."
+}

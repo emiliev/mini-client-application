@@ -1,0 +1,10 @@
+{
+  "@@locale": "en_XA",
+  "eventsChronologyTitle": "[Çĥŕóñóļóĝý ~~~~]",
+  "eventsChronologyLoading": "[Ļóàðíñĝ éṽéñţš ~~~~~~]",
+  "eventsChronologyEmptyTitle": "[Ñó éṽéñţš ýéţ ~~~~~~]",
+  "eventsChronologyEmptyMessage": "[Ñéŵ éṽéñţš ŵíļļ šĥóŵ úþ ĥéŕé. ~~~~~~~~~~~~]",
+  "eventsChronologyErrorTitle": "[Éṽéñţš çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~]",
+  "eventsChronologyLoadMoreFailed": "[Çóúļð ñóţ ļóàð ɱóŕé éṽéñţš. ~~~~~~~~~~~]",
+  "eventsChronologyPreviewOpenDetails": "[Óþéñ ðéţàíļš ~~~~~]"
+}

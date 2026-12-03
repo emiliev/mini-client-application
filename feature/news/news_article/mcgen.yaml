@@ -1,0 +1,145 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F091: Article reader (markup rendering)
+# Archetype SC/M, the shape of zz_sc_plain: a page by id and its favourite.
+# Seed 0x13a493deed5c1226. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: news_article
+tier: feature
+archetype: section_detail
+ownership: mixed
+size_class: M
+description: "Article reader (markup rendering) (synthesised from the catalogue, resource articles)."
+dev_deps: [mc_mocked_backend]
+entities:
+  - name: Article
+    doc: A article as this page shows it.
+    fields:
+      - {name: id, type: ArticleId}
+      - {name: headline, type: String}
+      - {name: section, type: String}
+      - {name: minutes, type: int}
+      - {name: featured, type: bool}
+  - name: ArticleDto
+    json: true
+    doc: "One article as `GET /v1/articles/:id` sends it (`mcgen fixtures`, resource articles), as the page reads it."
+    fields:
+      - {name: id, type: int}
+      - {name: headline, type: String}
+      - {name: section, type: String}
+      - {name: minutes, type: int}
+      - {name: featured, type: bool}
+navigator:
+  name: NewsArticleNavigator
+  doc: What news_article needs from outside.
+  outbound: ["requestSignIn() -> bool"]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: newsArticleTitle
+      description: Title of the article page before the article has loaded.
+      text: {en: Article, de: Artikel}
+    - key: newsArticleLoading
+      description: Screen-reader label while the article loads.
+      text: {en: Loading the article, de: "Artikel: wird geladen"}
+    - key: newsArticleErrorTitle
+      description: "Title when the article fails to load; the reason and Retry follow."
+      text: {en: The article could not be loaded, de: Artikel konnte nicht geladen werden}
+    - key: newsArticleNotFoundTitle
+      description: Title when no article has the requested id.
+      text: {en: Article not found, de: Artikel nicht gefunden}
+    - key: newsArticleNotFoundMessage
+      description: Message below the not-found title.
+      text: {en: This article does not exist., de: Das gibt es nicht.}
+    - key: newsArticleFavouriteAdd
+      description: Favourite toggle while the article is not a favourite.
+      text: {en: Add to favourites, de: "Zu Favoriten hinzufügen"}
+    - key: newsArticleFavouriteRemove
+      description: Favourite toggle while the article is a favourite.
+      text: {en: Remove from favourites, de: Aus Favoriten entfernen}
+    - key: newsArticleFavouriteSaveFailed
+      description: Inline error below the toggle after a failed write.
+      text:
+        en: Your favourites could not be updated.
+        de: Deine Favoriten konnten nicht aktualisiert werden.
+    - key: newsArticleFavouriteLoadFailed
+      description: Inline error below the toggle when reading the favourite failed.
+      text: {en: Your favourites could not be checked., de: "Deine Favoriten konnten nicht geprüft werden."}
+bdd:
+  - feature: news_article
+    title: A article's page
+    description: |-
+      Article reader (markup rendering). Fans open one article, see it and
+      favourite it.
+    background:
+      - "Given the backend serves {'editorial.articles'}"
+      - "And the backend serves {'identity.default'}"
+    scenarios:
+      - id: MC-news_article-01
+        title: The page loads the article
+        tags: [smoke]
+        steps:
+          - "When I open article {450054}"
+          - "Then the backend received {'GET /v1/articles/450054'}"
+          - "And I see {'Why we love the Gilded Spire'}"
+          - "And I see {'Add to favourites'}"
+      - id: MC-news_article-02
+        title: An unknown article says so
+        steps: ["When I open article {455038}", "Then I see {'Article not found'}"]
+      - id: MC-news_article-03
+        title: A failed load offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/articles/450054'} with {'server_error'}"
+          - "When I open article {450054}"
+          - "Then I see {'The article could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Why we love the Gilded Spire'}"
+      - id: MC-news_article-04
+        title: A signed-in reader favourites the article
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open article {450054}"
+          - "And I tap {'Add to favourites'}"
+          - "Then I see {'Remove from favourites'}"
+          - "And the favourite toggle shows {'Remove from favourites'} enabled and on"
+          - "And article {450054} is a favourite of {'collector@mini-client.test'}"
+          - "And the app announced {1} change to {'favourites'}"
+      - id: MC-news_article-05
+        title: Backing out of sign-in changes nothing and sends nothing
+        steps:
+          - "When I open article {450054}"
+          - "And I tap {'Add to favourites'}"
+          - And signing in is cancelled
+          - "Then I see {'Add to favourites'}"
+          - "And the app was asked to sign in {1} time"
+          - "And the backend received {0} requests for {'* /v1/me/favourites/:kind/:id'}"
+      - id: MC-news_article-06
+        title: In German the toggle comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - "When I open article {450054}"
+          - "Then I see {'Zu Favoriten hinzufügen'}"
+      - id: MC-news_article-07
+        title: Two pages of the same article agree on the favourite
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open article {450054} on two pages"
+          - "And I tap {'Add to favourites'} on page {1}"
+          - "Then page {2} shows {'Remove from favourites'}"
+options:
+  item: article
+  items: articles
+  prefix: NewsArticle
+  ids:
+    - {name: ArticleId, type: int}
+  entity: Article
+  title: headline
+  item_path: "v1/articles/{id}"
+  favourite_kind: article
+  tests:
+    fixture_sets: [editorial.articles]
+    env:
+      fixture_packages: mc_fixtures_editorial
+      fixture_set_lists: editorialFixtureSets
+      sample_id: "450054"

@@ -1,0 +1,19 @@
+{
+  "@@locale": "en_XA",
+  "eventsSearchTitle": "[Šéàŕçĥ éṽéñţš ~~~~~~]",
+  "eventsSearchFieldLabel": "[Šéàŕçĥ éṽéñţš ƀý ñàɱé ~~~~~~~~~]",
+  "eventsSearchClearQuery": "[Çļéàŕ šéàŕçĥ ~~~~~]",
+  "eventsSearchSortLabel": "[Šóŕţ ƀý ~~~]",
+  "eventsSearchSortNameAscending": "[Ñàɱé À–Ž ~~~~]",
+  "eventsSearchSortNameDescending": "[Ñàɱé Ž–À ~~~~]",
+  "eventsSearchSearching": "[Šéàŕçĥíñĝ ~~~~]",
+  "eventsSearchEmptyTitle": "[Ñó éṽéñţš fóúñð ~~~~~~]",
+  "eventsSearchEmptyMessage": "[Ñó éṽéñţ’š ñàɱé šţàŕţš ŵíţĥ “{query}”. Çĥéçķ ţĥé šþéļļíñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+  "eventsSearchErrorTitle": "[Ţĥé šéàŕçĥ fàíļéð ~~~~~~~]",
+  "eventsSearchLoadMoreFailed": "[Çóúļð ñóţ ļóàð ɱóŕé éṽéñţš. ~~~~~~~~~~~]",
+  "eventsSearchLoading": "[Ļóàðíñĝ éṽéñţš ~~~~~~]",
+  "eventsSearchRecent": "[Réçéñţ šéàŕçĥéš ~~~~~~]",
+  "eventsSearchClearRecent": "[Çļéàŕ ~~]",
+  "eventsSearchClearFailed": "[Ýóúŕ ŕéçéñţ šéàŕçĥéš çóúļð ñóţ ƀé çļéàŕéð. Pļéàšé ţŕý àĝàíñ. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+  "eventsSearchNoRecent": "[Šéàŕçĥ fóŕ éṽéñţš ƀý ţĥé šţàŕţ óf ţĥéíŕ ñàɱé. ~~~~~~~~~~~~~~~~~~]"
+}

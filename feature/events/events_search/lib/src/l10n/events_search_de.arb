@@ -1,0 +1,19 @@
+{
+  "@@locale": "de",
+  "eventsSearchTitle": "Ereignisse suchen",
+  "eventsSearchFieldLabel": "Ereignisse suchen",
+  "eventsSearchClearQuery": "Suche löschen",
+  "eventsSearchSortLabel": "Sortieren nach",
+  "eventsSearchSortNameAscending": "A–Z",
+  "eventsSearchSortNameDescending": "Z–A",
+  "eventsSearchSearching": "Suche läuft",
+  "eventsSearchEmptyTitle": "Keine Ereignisse gefunden",
+  "eventsSearchEmptyMessage": "Nichts beginnt mit „{query}“. Prüfe die Schreibweise.",
+  "eventsSearchErrorTitle": "Die Suche ist fehlgeschlagen",
+  "eventsSearchLoadMoreFailed": "Weitere Ereignisse konnten nicht geladen werden.",
+  "eventsSearchLoading": "Ereignisse werden geladen",
+  "eventsSearchRecent": "Letzte Suchen",
+  "eventsSearchClearRecent": "Löschen",
+  "eventsSearchClearFailed": "Deine letzten Suchen konnten nicht gelöscht werden. Bitte versuche es erneut.",
+  "eventsSearchNoRecent": "Suche Ereignisse nach dem Anfang des Namens."
+}

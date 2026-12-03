@@ -1,0 +1,12 @@
+{
+  "@@locale": "en_XA",
+  "newsArticleTitle": "[Àŕţíçļé ~~~]",
+  "newsArticleLoading": "[Ļóàðíñĝ ţĥé àŕţíçļé ~~~~~~~~]",
+  "newsArticleErrorTitle": "[Ţĥé àŕţíçļé çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~~~]",
+  "newsArticleNotFoundTitle": "[Àŕţíçļé ñóţ fóúñð ~~~~~~~]",
+  "newsArticleNotFoundMessage": "[Ţĥíš àŕţíçļé ðóéš ñóţ éẋíšţ. ~~~~~~~~~~~~]",
+  "newsArticleFavouriteAdd": "[Àðð ţó fàṽóúŕíţéš ~~~~~~~]",
+  "newsArticleFavouriteRemove": "[Réɱóṽé fŕóɱ fàṽóúŕíţéš ~~~~~~~~~]",
+  "newsArticleFavouriteSaveFailed": "[Ýóúŕ fàṽóúŕíţéš çóúļð ñóţ ƀé úþðàţéð. ~~~~~~~~~~~~~~~]",
+  "newsArticleFavouriteLoadFailed": "[Ýóúŕ fàṽóúŕíţéš çóúļð ñóţ ƀé çĥéçķéð. ~~~~~~~~~~~~~~~]"
+}

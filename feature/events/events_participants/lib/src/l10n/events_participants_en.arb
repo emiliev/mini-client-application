@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "eventsParticipantsTitle": "Participants",
+  "@eventsParticipantsTitle": {"description": "Title of the event page before the event has loaded."},
+  "eventsParticipantsLoading": "Loading the event",
+  "@eventsParticipantsLoading": {"description": "Screen-reader label while the event loads."},
+  "eventsParticipantsErrorTitle": "The event could not be loaded",
+  "@eventsParticipantsErrorTitle": {"description": "Title when the event fails to load; the reason and Retry follow."},
+  "eventsParticipantsNotFoundTitle": "Event not found",
+  "@eventsParticipantsNotFoundTitle": {"description": "Title when no event has the requested id."},
+  "eventsParticipantsNotFoundMessage": "This event does not exist.",
+  "@eventsParticipantsNotFoundMessage": {"description": "Message below the not-found title."},
+  "eventsParticipantsFavouriteAdd": "Add to favourites",
+  "@eventsParticipantsFavouriteAdd": {"description": "Favourite toggle while the event is not a favourite."},
+  "eventsParticipantsFavouriteRemove": "Remove from favourites",
+  "@eventsParticipantsFavouriteRemove": {"description": "Favourite toggle while the event is a favourite."},
+  "eventsParticipantsFavouriteSaveFailed": "Your favourites could not be updated.",
+  "@eventsParticipantsFavouriteSaveFailed": {"description": "Inline error below the toggle after a failed write."},
+  "eventsParticipantsFavouriteLoadFailed": "Your favourites could not be checked.",
+  "@eventsParticipantsFavouriteLoadFailed": {"description": "Inline error below the toggle when reading the favourite failed."}
+}

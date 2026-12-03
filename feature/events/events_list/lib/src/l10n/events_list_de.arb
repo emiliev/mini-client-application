@@ -1,0 +1,11 @@
+{
+  "@@locale": "de",
+  "eventsListTitle": "Ereignisse",
+  "eventsListLoading": "Ereignisse werden geladen",
+  "eventsListEmptyTitle": "Noch keine Ereignisse",
+  "eventsListEmptyMessage": "Neue Ereignisse erscheinen hier.",
+  "eventsListErrorTitle": "Ereignisse konnten nicht geladen werden",
+  "eventsListLoadMoreFailed": "Weitere Ereignisse konnten nicht geladen werden.",
+  "eventsListPreviewOpenDetails": "Details öffnen",
+  "eventsListShown": "{count, plural, =0{Keine Ereignisse} =1{1 Ereignis} other{{count} Ereignisse}}"
+}

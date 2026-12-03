@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "newsFeedTitle": "News",
+  "@newsFeedTitle": {"description": "Title of the articles list."},
+  "newsFeedLoading": "Loading articles",
+  "@newsFeedLoading": {"description": "Screen-reader label while the first page loads."},
+  "newsFeedEmptyTitle": "No articles yet",
+  "@newsFeedEmptyTitle": {"description": "Title of the empty list."},
+  "newsFeedEmptyMessage": "New articles will show up here.",
+  "@newsFeedEmptyMessage": {"description": "Message below the empty-list title."},
+  "newsFeedErrorTitle": "Articles could not be loaded",
+  "@newsFeedErrorTitle": {"description": "Title when the first page fails."},
+  "newsFeedLoadMoreFailed": "Could not load more articles.",
+  "@newsFeedLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "newsFeedPreviewOpenDetails": "Open details",
+  "@newsFeedPreviewOpenDetails": {"description": "Button on the preview that opens the article's page."}
+}
