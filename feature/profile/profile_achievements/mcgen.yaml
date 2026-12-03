@@ -1,0 +1,179 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F054: Badges and achievements
+# Archetype LD/S, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0x9821f20db90ae77a. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: profile_achievements
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: S
+description: "Badges and achievements (synthesised from the catalogue, resource achievements)."
+entities:
+  - name: Achievement
+    fields:
+      - {name: id, type: AchievementId}
+      - {name: name, type: String}
+      - {name: badge, type: ApiImage}
+  - name: AchievementDto
+    json: true
+    doc: "One achievement as `GET /v1/achievements` sends it (`mcgen fixtures`, resource achievements)."
+    fields:
+      - {name: id, type: int}
+      - {name: name, type: String}
+      - {name: badge, type: AchievementBadgeDto}
+      - {name: earnedBy, type: int}
+      - {name: secret, type: bool}
+  - name: AchievementBadgeDto
+    json: true
+    doc: The badge as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getAchievements
+    method: GET
+    path: v1/achievements
+    returns: "ApiPage<AchievementDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 24}
+navigator:
+  name: ProfileAchievementsNavigator
+  doc: What profile_achievements needs from outside.
+  outbound: [openAchievement(AchievementId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: profileAchievementsTitle
+      description: Title of the achievements list.
+      text: {en: Achievements, de: Abzeichen}
+    - key: profileAchievementsLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading achievements, de: Abzeichen werden geladen}
+    - key: profileAchievementsEmptyTitle
+      description: Title of the empty list.
+      text: {en: No achievements yet, de: Noch keine Abzeichen}
+    - key: profileAchievementsEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New achievements will show up here., de: Neue Abzeichen erscheinen hier.}
+    - key: profileAchievementsErrorTitle
+      description: Title when the first page fails.
+      text: {en: Achievements could not be loaded, de: Abzeichen konnten nicht geladen werden}
+    - key: profileAchievementsLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more achievements., de: Weitere Abzeichen konnten nicht geladen werden.}
+    - key: profileAchievementsPreviewOpenDetails
+      description: Button on the preview that opens the achievement's page.
+      text: {en: Open details, de: "Details öffnen"}
+    - key: profileAchievementsShown
+      description: "How many achievements the list holds (not shown yet; checks gen-l10n takes the plural)."
+      placeholders:
+        count: {type: int}
+      text:
+        en: "{count, plural, =0{No achievements} =1{One achievement} other{{count} achievements}}"
+        de: "{count, plural, =0{Keine Abzeichen} =1{1 Abzeichen} other{{count} Abzeichen}}"
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a achievement previews that achievement.
+    examples:
+      - {tap: Bronze Collector, expect: Bronze Collector}
+      - {tap: Bronze Binge Reader, expect: Bronze Binge Reader}
+bdd:
+  - feature: profile_achievements
+    title: Browse achievements
+    description: |-
+      Badges and achievements. Fans page through the achievements, preview one and
+      open it.
+    background: "Given the backend serves {'identity.achievements'}"
+    scenarios:
+      - id: MC-profile_achievements-01
+        title: The first page lists 24 achievements in name order
+        tags: [smoke]
+        steps:
+          - When I open the achievements list
+          - "Then I see {'Achievements'}"
+          - "And the backend received {'GET /v1/achievements?offset=0&limit=24'}"
+          - "And I see the first {24} achievements in name order with their bundled art"
+      - id: MC-profile_achievements-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the achievements list
+          - And I scroll the achievements list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/achievements?offset=24&limit=24'}"
+          - "And the achievements list shows {48} achievements"
+      - id: MC-profile_achievements-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the achievements list
+          - "And I tap {'Bronze Collector'}"
+          - "Then I see the achievement preview for {'Bronze Collector'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open achievement {'Bronze Collector'}"
+      - id: MC-profile_achievements-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the achievements list
+          - "And I scroll the achievements list until I see {'Iron Archivist'}"
+          - "And I tap {'Iron Archivist'}"
+          - When I swipe back
+          - Then I don't see the achievement preview
+          - And the achievements list keeps its scroll position
+      - id: MC-profile_achievements-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/achievements'} with {'server_error'}"
+          - When I open the achievements list
+          - "Then I see {'Achievements could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Bronze Archivist'}"
+      - id: MC-profile_achievements-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the achievements list
+          - "And I tap {'Bronze Collector'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-profile_achievements-08
+        rule: previewTitle
+        title: Tapping a achievement previews that achievement
+        steps:
+          - When I open the achievements list
+          - "And I tap {<tap>}"
+          - "Then I see the achievement preview for {<expect>}"
+  - feature: profile_achievements_empty
+    title: No achievements
+    scenarios:
+      - id: MC-profile_achievements-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'identity.achievements_empty'}"
+          - When I open the achievements list
+          - "Then I see {'No achievements yet'}"
+options:
+  item: achievement
+  items: achievements
+  ids:
+    - {name: AchievementId, type: int}
+  list: {entity: Achievement, endpoint: getAchievements, page_size: 24, title: name, image: badge}
+  mappers:
+    - {dto: AchievementDto, to: Achievement}
+    - dto: AchievementBadgeDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openAchievement, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [identity.achievements]
+    record: {title: name, image: badge}
+    env:
+      fixture_packages: mc_fixtures_identity
+      fixture_set_lists: identityFixtureSets
+      record_type: AchievementRecord
+      records: achievementRecords
+      mock_domain: AchievementsMockDomain

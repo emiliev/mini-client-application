@@ -1,0 +1,74 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F062: Inspect and override feature flags
+# Archetype ST/M, the shape of zz_st_index.
+# Seed 0x8b1ad2f519da4481. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: developer_feature_flags
+tier: feature
+archetype: settings
+ownership: mixed
+size_class: M
+description: "Inspect and override feature flags (synthesised from the catalogue, a index page)."
+dev_deps: [mc_mocked_backend]
+keep: []
+navigator:
+  name: DeveloperFeatureFlagsNavigator
+  doc: What developer_feature_flags needs from outside.
+  outbound: [openRemote(), openOverrides()]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: developerFeatureFlagsTitle
+      description: The page title.
+      text: {en: Feature flags, de: Feature-Flags}
+    - key: developerFeatureFlagsRowRemote
+      description: The remote flags row.
+      text: {en: Remote flags, de: Entfernte Flags}
+    - key: developerFeatureFlagsRowOverrides
+      description: The local overrides row.
+      text: {en: Local overrides, de: "Lokale Überschreibungen"}
+bdd:
+  - feature: developer_feature_flags
+    title: Feature flags
+    description: |-
+      Inspect and override feature flags. The index lists its rows; a tap on one
+      hands over to the app.
+    scenarios:
+      - id: MC-developer_feature_flags-01
+        title: The index shows its title and its rows
+        tags: [smoke]
+        steps:
+          - When I open the feature flags
+          - "Then I see {'Feature flags'}"
+          - "And I see {'Remote flags'}"
+          - "And I see {'Local overrides'}"
+      - id: MC-developer_feature_flags-02
+        title: A tap on a row asks the app to open it once
+        steps:
+          - When I open the feature flags
+          - "And I tap {'Local overrides'}"
+          - "Then the overrides page was opened {1} time"
+          - "And the remote page was opened {0} time"
+      - id: MC-developer_feature_flags-03
+        title: In German the rows come from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the feature flags
+          - "Then I see {'Feature-Flags'}"
+          - "And I see {'Entfernte Flags'}"
+options:
+  prefix: DeveloperFeatureFlags
+  body_key: indexBodyKey
+  open_step: I open the feature flags
+  pages:
+    - screen: developerFeatureFlagsScreen
+      screen_name: developer_feature_flags
+      widget: DeveloperFeatureFlagsPage
+      file: developer_feature_flags_page.dart
+  spacing: {extension: DeveloperFeatureFlagsSpacing, gap: sectionGap, word: section}
+  skeleton:
+    kind: index
+    rows:
+      - {key: remote, calls: openRemote, phrase: the remote page was opened}
+      - {key: overrides, calls: openOverrides, phrase: the overrides page was opened}

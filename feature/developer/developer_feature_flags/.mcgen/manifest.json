@@ -1,0 +1,99 @@
+{
+  "archetype": "settings",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "aa9d6456dd5a1a387384dd0addca747c82e42bf57898ee03fe1c0ca23ca0f4f5",
+      "ownership": "managed"
+    },
+    "lib/developer_feature_flags.dart": {
+      "hash": "1c3309f16f97fdf59b0e0b4323c70e5ea0a1598d05448c715e7e4216006f3a51",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "5b2c44ebdcb9863f5aad3a42838bc6782e79c379e3cc48fdbb36a45a02d9afcb",
+      "ownership": "managed"
+    },
+    "lib/src/domain/developer_feature_flags_analytics.dart": {
+      "hash": "a8680523342b80f3a68d26e3d359f455c4b2b0dfa44ed93010df8979fd9e345a",
+      "ownership": "owned"
+    },
+    "lib/src/flow/developer_feature_flags_flow.dart": {
+      "hash": "035d2110a58fd774466fb2b96d186ec24f30b0f218bffce3fee9d3a92615bb7f",
+      "ownership": "managed"
+    },
+    "lib/src/flow/developer_feature_flags_flow_state.dart": {
+      "hash": "13330628558d783cdfad37085335606fa9c95325a62cfc827417c3d3d3857e3a",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/developer_feature_flags_de.arb": {
+      "hash": "673e24abf53a06240f4a9a3f4b13a7f439b8dc174dbb86d75e710979ae58c826",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/developer_feature_flags_en.arb": {
+      "hash": "9053a757f1e0933bb77c3d5fa4eab9e8f265235292fc56e1d38301a26d52fe09",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/developer_feature_flags_en_XA.arb": {
+      "hash": "b6d1c59ef8ddcbc7655dc7784ff63dabd6e9be0dfa884e20d9200f75d9059b5f",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/developer_feature_flags_navigator.dart": {
+      "hash": "dff96a23555c8be9c608d8ef7eec616ce68101240619d8e7fe7b1533ecd67eb1",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/developer_feature_flags_bloc.dart": {
+      "hash": "2d62ee2d4a2fc778d0a51496f0326dd1b1ca74f63f4ec5dc19db8a1a3b1b025c",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/bloc/developer_feature_flags_event.dart": {
+      "hash": "1ffa8fc06026130bc0d1f82a15ce1734cc2dab1b5faa2ec049e2d07940bac21e",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/bloc/developer_feature_flags_state.dart": {
+      "hash": "9fcc8122ef9f8aa7b41ea0d2a172ec37a426e86c25e2b536547215322d1778e6",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/page/developer_feature_flags_page.dart": {
+      "hash": "b512f7846e091472577559153a804559219a7f564b98b5e385d51b64a56d9875",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/widget/settings_spacing.dart": {
+      "hash": "6085a6f62c504caba96cdfa59691b9facacc629a2841cfac18b36af9f7999e29",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "c46d6956ed9a94243a2857ce080ea439563f36cd03db9f2dcbfe78c8ec7d5c0a",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "6516791cd9fa650124234ee76734159d15a9edb38f5bb6f1ad3ed2622ce040c9",
+      "ownership": "owned"
+    },
+    "test/feature/developer_feature_flags.feature": {
+      "hash": "4ade75f53cbe5df4c8263e2248486f5969dda27d44832f29539976ded9fe8c3f",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_the_feature_flags.dart": {
+      "hash": "5c18711c144bcace93b6523d315e9aa1d97af877b33e211d08ccd4459d01f7c6",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_overrides_page_was_opened_time.dart": {
+      "hash": "52408ffc281f17516d4c3dc4cbb7dff3128005060d363149582fb9578232ea3c",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_remote_page_was_opened_time.dart": {
+      "hash": "d6ee11d56709cee3d4826b113dbb0d0ada07ada75fb73eadb7970c84cf3617c1",
+      "ownership": "owned"
+    },
+    "test/feature/util/developer_feature_flags_env.dart": {
+      "hash": "fec0ea6ccdecfacb6f3ed880ea3e331754f069d732055007084be73bb99598a4",
+      "ownership": "owned"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "developer_feature_flags",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0x8b1ad2f519da4481",
+  "spec_hash": "e26e47bd7c393f0baeb01a204ddf7f4b22c14caea9d4c44d7ee760ce40cd1217"
+}

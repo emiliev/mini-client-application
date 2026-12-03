@@ -1,0 +1,12 @@
+{
+  "@@locale": "en_XA",
+  "profileAvatarPickerTitle": "[Àṽàţàŕ ~~~]",
+  "profileAvatarPickerLoading": "[Ļóàðíñĝ ţĥé àṽàţàŕ ~~~~~~~~]",
+  "profileAvatarPickerErrorTitle": "[Ţĥé àṽàţàŕ çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~~]",
+  "profileAvatarPickerNotFoundTitle": "[Àṽàţàŕ ñóţ fóúñð ~~~~~~~]",
+  "profileAvatarPickerNotFoundMessage": "[Ţĥíš àṽàţàŕ ðóéš ñóţ éẋíšţ. ~~~~~~~~~~~]",
+  "profileAvatarPickerFavouriteAdd": "[Àðð ţó fàṽóúŕíţéš ~~~~~~~]",
+  "profileAvatarPickerFavouriteRemove": "[Réɱóṽé fŕóɱ fàṽóúŕíţéš ~~~~~~~~~]",
+  "profileAvatarPickerFavouriteSaveFailed": "[Ýóúŕ fàṽóúŕíţéš çóúļð ñóţ ƀé úþðàţéð. ~~~~~~~~~~~~~~~]",
+  "profileAvatarPickerFavouriteLoadFailed": "[Ýóúŕ fàṽóúŕíţéš çóúļð ñóţ ƀé çĥéçķéð. ~~~~~~~~~~~~~~~]"
+}

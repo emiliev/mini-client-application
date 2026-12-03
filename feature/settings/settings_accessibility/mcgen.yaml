@@ -1,0 +1,83 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F057: Text scale, reduce motion, high contrast
+# Archetype ST/M, the shape of zz_st_choices.
+# Seed 0x9cfbfaeecc3f9de2. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: settings_accessibility
+tier: feature
+archetype: settings
+ownership: mixed
+size_class: M
+description: "Text scale, reduce motion, high contrast (synthesised from the catalogue, a choices page)."
+dev_deps: [mc_mocked_backend]
+keep: []
+navigator:
+  name: SettingsAccessibilityNavigator
+  doc: What settings_accessibility needs from outside.
+  outbound: ["requestSignIn() -> bool"]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: settingsAccessibilityTitle
+      description: The page title.
+      text: {en: Accessibility, de: Barrierefreiheit}
+    - key: settingsAccessibilityDensityHeader
+      description: Header of the density choice.
+      text: {en: Density, de: Dichte}
+    - key: settingsAccessibilityDensityComfortable
+      description: Density - comfortable.
+      text: {en: Comfortable, de: "Großzügig"}
+    - key: settingsAccessibilityDensityCompact
+      description: Density - compact.
+      text: {en: Compact, de: Kompakt}
+    - key: settingsAccessibilityReduceMotionHeader
+      description: Header of the reduce motion choice.
+      text: {en: Motion, de: Bewegung}
+    - key: settingsAccessibilityReduceMotion
+      description: The reduce motion switch.
+      text: {en: Reduce motion, de: Bewegung reduzieren}
+bdd:
+  - feature: settings_accessibility
+    title: Accessibility
+    description: |-
+      Text scale, reduce motion, high contrast. Each choice applies app-wide at
+      once.
+    background: ["Given the backend serves {'identity.default'}"]
+    scenarios:
+      - id: MC-settings_accessibility-01
+        title: "With the defaults, nothing is changed and nobody was asked to sign in"
+        tags: [smoke]
+        steps:
+          - When I open the accessibility
+          - "Then I see {'Accessibility'}"
+          - "And the density is {'Comfortable'}"
+          - "And I see {'Reduce motion'}"
+          - "And the app was asked to sign in {0} time"
+      - id: MC-settings_accessibility-02
+        title: A choice applies app-wide and the page shows it
+        steps:
+          - When I open the accessibility
+          - "And I choose the density {'Compact'}"
+          - "Then the density is {'Compact'}"
+          - "And the app uses the density {'compact'}"
+      - id: MC-settings_accessibility-03
+        title: In German the labels come from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the accessibility
+          - "Then I see {'Barrierefreiheit'}"
+          - "And the density is {'Großzügig'}"
+options:
+  prefix: SettingsAccessibility
+  body_key: choicesBodyKey
+  open_step: I open the accessibility
+  pages:
+    - screen: settingsAccessibilityScreen
+      screen_name: settings_accessibility
+      widget: SettingsAccessibilityPage
+      file: settings_accessibility_page.dart
+  spacing: {extension: SettingsAccessibilitySpacing, gap: sectionGap, word: section}
+  skeleton:
+    kind: choices
+    choices: [density, reduce_motion]

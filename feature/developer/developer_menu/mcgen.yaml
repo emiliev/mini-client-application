@@ -1,0 +1,80 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F061: Dev menu: backend latency/failure knobs via `NetworkDiagnostics`
+# Archetype ST/M, the shape of zz_st_index.
+# Seed 0xf42a86f60d9d550c. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: developer_menu
+tier: feature
+archetype: settings
+ownership: mixed
+size_class: M
+description: "Dev menu, backend latency/failure knobs via `NetworkDiagnostics` (synthesised from the catalogue, a index page)."
+dev_deps: [mc_mocked_backend]
+keep: []
+navigator:
+  name: DeveloperMenuNavigator
+  doc: What developer_menu needs from outside.
+  outbound: [openLatency(), openFailures(), openScenarios()]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: developerMenuTitle
+      description: The page title.
+      text: {en: Developer menu, de: "Entwicklermenü"}
+    - key: developerMenuRowLatency
+      description: The backend latency row.
+      text: {en: Backend latency, de: Backend-Latenz}
+    - key: developerMenuRowFailures
+      description: The injected failures row.
+      text: {en: Injected failures, de: Eingespeiste Fehler}
+    - key: developerMenuRowScenarios
+      description: The scenarios row.
+      text: {en: Scenarios, de: Szenarien}
+bdd:
+  - feature: developer_menu
+    title: Developer menu
+    description: |-
+      Dev menu: backend latency/failure knobs via `NetworkDiagnostics`. The index
+      lists its rows; a tap on one hands over to the app.
+    scenarios:
+      - id: MC-developer_menu-01
+        title: The index shows its title and its rows
+        tags: [smoke]
+        steps:
+          - When I open the developer menu
+          - "Then I see {'Developer menu'}"
+          - "And I see {'Backend latency'}"
+          - "And I see {'Injected failures'}"
+          - "And I see {'Scenarios'}"
+      - id: MC-developer_menu-02
+        title: A tap on a row asks the app to open it once
+        steps:
+          - When I open the developer menu
+          - "And I tap {'Scenarios'}"
+          - "Then the scenarios page was opened {1} time"
+          - "And the latency page was opened {0} time"
+          - "And the failures page was opened {0} time"
+      - id: MC-developer_menu-03
+        title: In German the rows come from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the developer menu
+          - "Then I see {'Entwicklermenü'}"
+          - "And I see {'Backend-Latenz'}"
+options:
+  prefix: DeveloperMenu
+  body_key: indexBodyKey
+  open_step: I open the developer menu
+  pages:
+    - screen: developerMenuScreen
+      screen_name: developer_menu
+      widget: DeveloperMenuPage
+      file: developer_menu_page.dart
+  spacing: {extension: DeveloperMenuSpacing, gap: sectionGap, word: section}
+  skeleton:
+    kind: index
+    rows:
+      - {key: latency, calls: openLatency, phrase: the latency page was opened}
+      - {key: failures, calls: openFailures, phrase: the failures page was opened}
+      - {key: scenarios, calls: openScenarios, phrase: the scenarios page was opened}

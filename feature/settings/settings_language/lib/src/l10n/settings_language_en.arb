@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "settingsLanguageTitle": "Language",
+  "@settingsLanguageTitle": {
+    "description": "The page title."
+  },
+  "settingsLanguageRowEnglish": "English",
+  "@settingsLanguageRowEnglish": {
+    "description": "The english row."
+  },
+  "settingsLanguageRowGerman": "German",
+  "@settingsLanguageRowGerman": {
+    "description": "The german row."
+  }
+}

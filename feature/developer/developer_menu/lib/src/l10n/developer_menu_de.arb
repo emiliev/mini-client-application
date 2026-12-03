@@ -1,0 +1,7 @@
+{
+  "@@locale": "de",
+  "developerMenuTitle": "Entwicklermenü",
+  "developerMenuRowLatency": "Backend-Latenz",
+  "developerMenuRowFailures": "Eingespeiste Fehler",
+  "developerMenuRowScenarios": "Szenarien"
+}

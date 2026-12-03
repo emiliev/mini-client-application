@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "developerFeatureFlagsTitle": "Feature flags",
+  "@developerFeatureFlagsTitle": {
+    "description": "The page title."
+  },
+  "developerFeatureFlagsRowRemote": "Remote flags",
+  "@developerFeatureFlagsRowRemote": {
+    "description": "The remote flags row."
+  },
+  "developerFeatureFlagsRowOverrides": "Local overrides",
+  "@developerFeatureFlagsRowOverrides": {
+    "description": "The local overrides row."
+  }
+}

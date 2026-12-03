@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "developerMenuTitle": "Developer menu",
+  "@developerMenuTitle": {
+    "description": "The page title."
+  },
+  "developerMenuRowLatency": "Backend latency",
+  "@developerMenuRowLatency": {
+    "description": "The backend latency row."
+  },
+  "developerMenuRowFailures": "Injected failures",
+  "@developerMenuRowFailures": {
+    "description": "The injected failures row."
+  },
+  "developerMenuRowScenarios": "Scenarios",
+  "@developerMenuRowScenarios": {
+    "description": "The scenarios row."
+  }
+}

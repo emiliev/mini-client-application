@@ -1,0 +1,103 @@
+{
+  "archetype": "settings",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "49d69d8795d1ddd5b5225672c4a322b91c607f1f68ba11d8f63801b169a84716",
+      "ownership": "managed"
+    },
+    "lib/settings_privacy.dart": {
+      "hash": "090c5d6a1aab5cda4761bf4c49b1cb81a13939cc13248f1faad5be1e0c058a83",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "bd9b5cf0eeaf4e5d5b60a1315962ea56ca722f2cc96ea2017796388228c73ead",
+      "ownership": "managed"
+    },
+    "lib/src/domain/settings_privacy_analytics.dart": {
+      "hash": "bd03e079ee60f608167dc7dd933a6709ed667fe5115dd90e9118d11bee12ae50",
+      "ownership": "owned"
+    },
+    "lib/src/flow/settings_privacy_flow.dart": {
+      "hash": "f4ee147cd7a5ee7d2499e0a1818c4405206bc00cef2483c77e8920282ecaa897",
+      "ownership": "managed"
+    },
+    "lib/src/flow/settings_privacy_flow_state.dart": {
+      "hash": "00767654482bd72a96df5ea0ca479b3e96d63dd2d59c9d2e7ad55a2ed51cd742",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/settings_privacy_de.arb": {
+      "hash": "84d78c412c0894bc14eaf598cdc72df0f972ae65a3a9d157b37b41720a173e5f",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/settings_privacy_en.arb": {
+      "hash": "df2e44960e2afe880b849b559fc5f064eedcf19934f5ed03ef0cf6b48630f45a",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/settings_privacy_en_XA.arb": {
+      "hash": "fe6b4055d1c316b265377d26c92aa83257334825be8f44f5061fa74428024c01",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/settings_privacy_navigator.dart": {
+      "hash": "75036524a0dc21344c567f2f8695208c0d2640af71d22fede58c9eb75ca53c9c",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/settings_privacy_bloc.dart": {
+      "hash": "4dfaa2e7b40a5aba0fc35403d52f9c1681fa2e1803a3b687a58bfab63d275a86",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/bloc/settings_privacy_event.dart": {
+      "hash": "ce403694b447f4c32f46a05c813a8286bcb3bcaf842c6d9edde0d2611da3e4c9",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/bloc/settings_privacy_state.dart": {
+      "hash": "ed79e9c2fe3d703e5126034947fc4c6dd77fc70b4c7d40b508fbb6e17247407f",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/page/settings_privacy_page.dart": {
+      "hash": "c4e96f5be076d422df1f6c69de1550e44158b69a6ea76c2040439f5bf15e4aca",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/widget/settings_spacing.dart": {
+      "hash": "0b097c2e1d34887fd45c26cc262d553d246b4d91e56e5feee5ed471d540cbf6a",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "19da7373af5d6c0a1da0cdb5c1cb4c29f3d1119e841049ba430c38da6f3932d1",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "b2d3f446595599854a96ee15394cd9c3ea4d1fdfa9d9c01e99375f1dc3d60671",
+      "ownership": "owned"
+    },
+    "test/feature/settings_privacy.feature": {
+      "hash": "50c5a7bf539dbad53cdd3b854dbe0cd9c4266c985e479e99f06216708fd1a575",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_the_privacy.dart": {
+      "hash": "e5f284a2f558681db214bf8e7b4352a48b73bea638b0addbd7b80a4582d4a9b5",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_consent_page_was_opened_time.dart": {
+      "hash": "711dff6b6eb6cdf4c629f324c57164b9c2efb07d4f874ee5b7dbceac5fed33e0",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_deletion_page_was_opened_time.dart": {
+      "hash": "3e213bc13fe533f7a2e41e592e44ed10cd34df3c1b012f492584873d1a838791",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_export_page_was_opened_time.dart": {
+      "hash": "056fd8c2888bc9206f34fe898210b0b7843daa80db01013ea47154541d8e30aa",
+      "ownership": "owned"
+    },
+    "test/feature/util/settings_privacy_env.dart": {
+      "hash": "f1a48be2f73fb4c4cb6566b7635c143f9c3f0995a9823af442535bda59478775",
+      "ownership": "owned"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "settings_privacy",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0x816dbe31448fd9ea",
+  "spec_hash": "8a60fe5072b7e96cc08ad9fb4a5184230bdfd4eb0efaa6d2d74d51d26e4325c5"
+}

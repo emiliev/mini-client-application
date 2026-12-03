@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "settingsPrivacyTitle": "Privacy",
+  "@settingsPrivacyTitle": {
+    "description": "The page title."
+  },
+  "settingsPrivacyRowConsent": "Analytics consent",
+  "@settingsPrivacyRowConsent": {
+    "description": "The analytics consent row."
+  },
+  "settingsPrivacyRowExport": "Export my data",
+  "@settingsPrivacyRowExport": {
+    "description": "The export my data row."
+  },
+  "settingsPrivacyRowDeletion": "Delete my account",
+  "@settingsPrivacyRowDeletion": {
+    "description": "The delete my account row."
+  }
+}

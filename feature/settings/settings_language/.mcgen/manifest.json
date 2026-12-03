@@ -1,0 +1,99 @@
+{
+  "archetype": "settings",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "e21d165c4a81ea43d774633dcdd61019ccc5ad3ba3b5a83efbaab0f4aa50f3e3",
+      "ownership": "managed"
+    },
+    "lib/settings_language.dart": {
+      "hash": "9694b703a750e8e2070f413fcb29c17901d082ec1b99cf4a29da201d46122c61",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "d46abe6b5e2295775023bab7310a6d87b0ab36c3f41b2bb2057673fdfc3d8af3",
+      "ownership": "managed"
+    },
+    "lib/src/domain/settings_language_analytics.dart": {
+      "hash": "fd4bda7d72bab90f131aef485a290caad18cfa8354cf3b5141cd70431cf0ba90",
+      "ownership": "owned"
+    },
+    "lib/src/flow/settings_language_flow.dart": {
+      "hash": "019ef5f49c96801e85d7ff3bebc1434462f522c5238fcb48d30c23e3f1172f22",
+      "ownership": "managed"
+    },
+    "lib/src/flow/settings_language_flow_state.dart": {
+      "hash": "69adb3160eac739f78d2ec0124d2dbbffaea81a68254a835d653eff59c856ae6",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/settings_language_de.arb": {
+      "hash": "ce0229a120926351c7dd7ad0c2f227f373bff8e0047844ddef72e6ef46a04684",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/settings_language_en.arb": {
+      "hash": "5098eeba6e48d74f367840a5905ed8f053bb69e47502fee950d472cd9302b0d3",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/settings_language_en_XA.arb": {
+      "hash": "f664ee6ef4514df8c38d748a4e166b0c688090f11f7125522b7094109d58d086",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/settings_language_navigator.dart": {
+      "hash": "59838328af6332fffa824a943e98c8bf90b070f5ccc48efd8d0cdbbf60416755",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/settings_language_bloc.dart": {
+      "hash": "28b7cc61cf8a3d8fc6628233f83886cef1d89a44f56ce3b30f6bce9e8c730299",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/bloc/settings_language_event.dart": {
+      "hash": "534ecb6e4279a824e8d191ada2b9bfcf00c53e5761f9d78ecb23e4102abfce2c",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/bloc/settings_language_state.dart": {
+      "hash": "1cdec776862d6f70bb40fcec8561545d63ad7f7ed7335d7d0cbca9730685507d",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/page/settings_language_page.dart": {
+      "hash": "41d86cbad60aa9f62759f5a241e137bbeb91a04cf451056182c1ec3df1564c7f",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/widget/settings_spacing.dart": {
+      "hash": "5c9bb0af8879c13758191dee7049447248724a2f4c2c87e0dd8b84ef121ac55b",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "9fea7d37803b0e837d5935564f3277f6c45bfb583919879e934140b85feab3a8",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "b7b02680be412f2610e12259955102e679de6fc9cdcbee3d47dd4065fd9e5a60",
+      "ownership": "owned"
+    },
+    "test/feature/settings_language.feature": {
+      "hash": "035a53c4b5e83515ccb7e98b8c50fd118902dc9c77b0cfbd3ee8c0fcdd0e449e",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_the_language.dart": {
+      "hash": "cb5aecb53aee3f2eab575bb4e9dcc7e6e65b45c42733884a3007a58697f2cdbe",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_english_page_was_opened_time.dart": {
+      "hash": "e5da1c7796d342d9cf9c51fece49ce33a29cb35521b7852c50746dc0c1d1b4cc",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_german_page_was_opened_time.dart": {
+      "hash": "18a42a6ba826662bd518fd390338fd18fe7c10cde62ab616d5b35b631940971a",
+      "ownership": "owned"
+    },
+    "test/feature/util/settings_language_env.dart": {
+      "hash": "032082c650ab166deb2dc8fef9763d226be5312524c33fcfd4d018e20022c78c",
+      "ownership": "owned"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "settings_language",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0xf5f60e794c7c40e2",
+  "spec_hash": "9bde73829cfd96fde98e377c320812900aab8d5ae5eb4ff9a4759e76ba93c15e"
+}

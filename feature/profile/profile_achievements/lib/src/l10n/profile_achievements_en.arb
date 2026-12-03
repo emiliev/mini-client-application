@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "profileAchievementsTitle": "Achievements",
+  "@profileAchievementsTitle": {"description": "Title of the achievements list."},
+  "profileAchievementsLoading": "Loading achievements",
+  "@profileAchievementsLoading": {"description": "Screen-reader label while the first page loads."},
+  "profileAchievementsEmptyTitle": "No achievements yet",
+  "@profileAchievementsEmptyTitle": {"description": "Title of the empty list."},
+  "profileAchievementsEmptyMessage": "New achievements will show up here.",
+  "@profileAchievementsEmptyMessage": {"description": "Message below the empty-list title."},
+  "profileAchievementsErrorTitle": "Achievements could not be loaded",
+  "@profileAchievementsErrorTitle": {"description": "Title when the first page fails."},
+  "profileAchievementsLoadMoreFailed": "Could not load more achievements.",
+  "@profileAchievementsLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "profileAchievementsPreviewOpenDetails": "Open details",
+  "@profileAchievementsPreviewOpenDetails": {"description": "Button on the preview that opens the achievement's page."},
+  "profileAchievementsShown": "{count, plural, =0{No achievements} =1{One achievement} other{{count} achievements}}",
+  "@profileAchievementsShown": {"description": "How many achievements the list holds (not shown yet; checks gen-l10n takes the plural).", "placeholders": {"count":{"type":"int"}}}
+}

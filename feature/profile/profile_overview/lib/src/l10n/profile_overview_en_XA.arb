@@ -1,0 +1,14 @@
+{
+  "@@locale": "en_XA",
+  "profileOverviewTitle": "[Mý þŕófíļé ~~~~]",
+  "profileOverviewSectionLoading": "[Ļóàðíñĝ {section} ~~~~~~~]",
+  "profileOverviewTeams": "[Fàṽóúŕíţé ţéàɱš ~~~~~~]",
+  "profileOverviewTeamsError": "[Ţĥé ţéàɱš çóúļð ñóţ ƀé ļóàðéð. ~~~~~~~~~~~~]",
+  "profileOverviewTeamsEmpty": "[Ñó ţéàɱš ŕíĝĥţ ñóŵ. ~~~~~~~~]",
+  "profileOverviewPlaces": "[Pļàçéš ṽíšíţéð ~~~~~~]",
+  "profileOverviewPlacesError": "[Ţĥé ļóçàţíóñš çóúļð ñóţ ƀé ļóàðéð. ~~~~~~~~~~~~~~]",
+  "profileOverviewPlacesEmpty": "[Ñó ļóçàţíóñš ŕíĝĥţ ñóŵ. ~~~~~~~~~~]",
+  "profileOverviewCreators": "[Çŕéàţóŕš Í fóļļóŵ ~~~~~~~]",
+  "profileOverviewCreatorsError": "[Ţĥé çŕéàţóŕš çóúļð ñóţ ƀé ļóàðéð. ~~~~~~~~~~~~~~]",
+  "profileOverviewCreatorsEmpty": "[Ñó çŕéàţóŕš ŕíĝĥţ ñóŵ. ~~~~~~~~~]"
+}

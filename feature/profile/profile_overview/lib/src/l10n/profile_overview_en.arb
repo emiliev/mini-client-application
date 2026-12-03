@@ -1,0 +1,52 @@
+{
+  "@@locale": "en",
+  "profileOverviewTitle": "My profile",
+  "@profileOverviewTitle": {
+    "description": "The page title."
+  },
+  "profileOverviewSectionLoading": "Loading {section}",
+  "@profileOverviewSectionLoading": {
+    "description": "Screen-reader label of a section's skeleton while it loads.",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "profileOverviewTeams": "Favourite teams",
+  "@profileOverviewTeams": {
+    "description": "Header of the favourite teams section."
+  },
+  "profileOverviewTeamsError": "The teams could not be loaded.",
+  "@profileOverviewTeamsError": {
+    "description": "The favourite teams section's error card title."
+  },
+  "profileOverviewTeamsEmpty": "No teams right now.",
+  "@profileOverviewTeamsEmpty": {
+    "description": "The favourite teams section when there are none."
+  },
+  "profileOverviewPlaces": "Places visited",
+  "@profileOverviewPlaces": {
+    "description": "Header of the places visited section."
+  },
+  "profileOverviewPlacesError": "The locations could not be loaded.",
+  "@profileOverviewPlacesError": {
+    "description": "The places visited section's error card title."
+  },
+  "profileOverviewPlacesEmpty": "No locations right now.",
+  "@profileOverviewPlacesEmpty": {
+    "description": "The places visited section when there are none."
+  },
+  "profileOverviewCreators": "Creators I follow",
+  "@profileOverviewCreators": {
+    "description": "Header of the creators i follow section."
+  },
+  "profileOverviewCreatorsError": "The creators could not be loaded.",
+  "@profileOverviewCreatorsError": {
+    "description": "The creators i follow section's error card title."
+  },
+  "profileOverviewCreatorsEmpty": "No creators right now.",
+  "@profileOverviewCreatorsEmpty": {
+    "description": "The creators i follow section when there are none."
+  }
+}

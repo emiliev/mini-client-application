@@ -1,0 +1,103 @@
+{
+  "archetype": "settings",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "e57ecfb16093534259297f69ed0aec62ed418b63c3706fdfbbf107a41552341e",
+      "ownership": "managed"
+    },
+    "lib/settings_notifications.dart": {
+      "hash": "cb80d9fd67138988caf0cf5a52978034681c5ba321e19512f286690d955a4ff4",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "c29f70fed172dfda8e787abae4e393de8f024a0db187952a3c50ebfa231d7f50",
+      "ownership": "managed"
+    },
+    "lib/src/domain/settings_notifications_analytics.dart": {
+      "hash": "eeb196bdb83febac1f77ae6b5e8ad1641d3e1d5cc7d0d43b22e8cc59bdbd7957",
+      "ownership": "owned"
+    },
+    "lib/src/flow/settings_notifications_flow.dart": {
+      "hash": "c0e7310a57cf2e7f3fda40225ce87d93be8ae0d31ac17a21f1f4dc4dfa7c0d72",
+      "ownership": "managed"
+    },
+    "lib/src/flow/settings_notifications_flow_state.dart": {
+      "hash": "dd859174571ee5290af8e62f1f3f939b48d1dad239a64f6dbd43ce0831bb9bdb",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/settings_notifications_de.arb": {
+      "hash": "1eacc19005371f4dd83b685f20468fccde84a37467191d2e5420071ad2905e14",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/settings_notifications_en.arb": {
+      "hash": "b40efbd1ec2229b97126608a2c1e2a3f56257e8b5d91c198556877b32127eb71",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/settings_notifications_en_XA.arb": {
+      "hash": "d0a3b076e891b5fabc4f23166a5212355e9232e774c7c15f3fd3d03c59490a94",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/settings_notifications_navigator.dart": {
+      "hash": "d4acf000825b461e131a52b0e3fb15870eb9e7a40167029bb5d4dc00aab73d0d",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/settings_notifications_bloc.dart": {
+      "hash": "f26ec2278cb85817d4fbc0b9847f47a2967fa2a77ffc5e91bca92f94374bb208",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/bloc/settings_notifications_event.dart": {
+      "hash": "2a6b0fc94ccfe2caf620476115adb8f65a160b6c758671f02a7ecf7b6ce408bd",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/bloc/settings_notifications_state.dart": {
+      "hash": "e338feac08cfd7a4c4dc89f251f5866325f959001190081a226fa071f97551d0",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/page/settings_notifications_page.dart": {
+      "hash": "80249db25cb87cca3445e6c34df1fa5926c60df6435954c785e6bd5e75612b90",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/widget/settings_spacing.dart": {
+      "hash": "2036f640f7f9990b820466f74481ce7917e40026b52c765e389e1c6919da1f68",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "610baa597f079f6766ed9aeac37ec245318c143964cde306d28de868541338af",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "929a4a1dc20599cad911f282e1ff5592fa531ef51d0fc3723e15c4bc26157e4e",
+      "ownership": "owned"
+    },
+    "test/feature/settings_notifications.feature": {
+      "hash": "88d1f3177a446cab334b6fe4542a710db59c9dc5f97f7b533801d82979d9883d",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_the_notifications.dart": {
+      "hash": "f18cf700682b81e14b5c40222ffec62f9ede6374e5ce437217d4c3669db8f8d6",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_events_page_was_opened_time.dart": {
+      "hash": "0bbd6b039067b01b5cc2e73e48e04889dd079512af1b7c633ed537830e8e5af6",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_new_issues_page_was_opened_time.dart": {
+      "hash": "d6bce76f86936f397b7bc0adbf9306d123b8056b0712d65a17fe0ab51f0df2fb",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_quiet_hours_page_was_opened_time.dart": {
+      "hash": "afd53aa5cd733fa611ce0f53768d191fa1988c64407840a100e082725bb4d904",
+      "ownership": "owned"
+    },
+    "test/feature/util/settings_notifications_env.dart": {
+      "hash": "3c7f6b2352f1e6317ac7d995ff8789f02667922503e07609434385a5e1203c4a",
+      "ownership": "owned"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "settings_notifications",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0xbaae34caea35a9ba",
+  "spec_hash": "816098db7fed29a13b565849835508cde9deadb51eee5807d0a35190fc31e5d9"
+}

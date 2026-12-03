@@ -1,0 +1,179 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F063: Live request log from `NetworkDiagnostics`
+# Archetype LD/M, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0xe434ad4b1664b68f. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: developer_network_inspector
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: M
+description: "Live request log from `NetworkDiagnostics` (synthesised from the catalogue, resource requests)."
+entities:
+  - name: Request
+    fields:
+      - {name: id, type: RequestId}
+      - {name: name, type: String}
+      - {name: icon, type: ApiImage}
+  - name: RequestDto
+    json: true
+    doc: "One request as `GET /v1/requests` sends it (`mcgen fixtures`, resource requests)."
+    fields:
+      - {name: id, type: int}
+      - {name: name, type: String}
+      - {name: icon, type: RequestIconDto}
+      - {name: status, type: int}
+      - {name: millis, type: int}
+  - name: RequestIconDto
+    json: true
+    doc: The icon as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getRequests
+    method: GET
+    path: v1/requests
+    returns: "ApiPage<RequestDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 24}
+navigator:
+  name: DeveloperNetworkInspectorNavigator
+  doc: What developer_network_inspector needs from outside.
+  outbound: [openRequest(RequestId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: developerNetworkInspectorTitle
+      description: Title of the requests list.
+      text: {en: Network inspector, de: Netzwerkinspektor}
+    - key: developerNetworkInspectorLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading requests, de: Anfragen werden geladen}
+    - key: developerNetworkInspectorEmptyTitle
+      description: Title of the empty list.
+      text: {en: No requests yet, de: Noch keine Anfragen}
+    - key: developerNetworkInspectorEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New requests will show up here., de: Neue Anfragen erscheinen hier.}
+    - key: developerNetworkInspectorErrorTitle
+      description: Title when the first page fails.
+      text: {en: Requests could not be loaded, de: Anfragen konnten nicht geladen werden}
+    - key: developerNetworkInspectorLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more requests., de: Weitere Anfragen konnten nicht geladen werden.}
+    - key: developerNetworkInspectorPreviewOpenDetails
+      description: Button on the preview that opens the request's page.
+      text: {en: Open details, de: "Details öffnen"}
+    - key: developerNetworkInspectorShown
+      description: "How many requests the list holds (not shown yet; checks gen-l10n takes the plural)."
+      placeholders:
+        count: {type: int}
+      text:
+        en: "{count, plural, =0{No requests} =1{One request} other{{count} requests}}"
+        de: "{count, plural, =0{Keine Anfragen} =1{1 Anfrage} other{{count} Anfragen}}"
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a request previews that request.
+    examples:
+      - {tap: DELETE /v1/characters, expect: DELETE /v1/characters}
+      - {tap: DELETE /v1/events, expect: DELETE /v1/events}
+bdd:
+  - feature: developer_network_inspector
+    title: Browse requests
+    description: |-
+      Live request log from `NetworkDiagnostics`. Fans page through the requests,
+      preview one and open it.
+    background: "Given the backend serves {'platform.requests'}"
+    scenarios:
+      - id: MC-developer_network_inspector-01
+        title: The first page lists 24 requests in name order
+        tags: [smoke]
+        steps:
+          - When I open the requests list
+          - "Then I see {'Network inspector'}"
+          - "And the backend received {'GET /v1/requests?offset=0&limit=24'}"
+          - "And I see the first {24} requests in name order with their bundled art"
+      - id: MC-developer_network_inspector-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the requests list
+          - And I scroll the requests list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/requests?offset=24&limit=24'}"
+          - "And the requests list shows {48} requests"
+      - id: MC-developer_network_inspector-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the requests list
+          - "And I tap {'DELETE /v1/characters'}"
+          - "Then I see the request preview for {'DELETE /v1/characters'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open request {'DELETE /v1/characters'}"
+      - id: MC-developer_network_inspector-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the requests list
+          - "And I scroll the requests list until I see {'OPTIONS /v1/comics'}"
+          - "And I tap {'OPTIONS /v1/comics'}"
+          - When I swipe back
+          - Then I don't see the request preview
+          - And the requests list keeps its scroll position
+      - id: MC-developer_network_inspector-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/requests'} with {'server_error'}"
+          - When I open the requests list
+          - "Then I see {'Requests could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'DELETE /v1/characters'}"
+      - id: MC-developer_network_inspector-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the requests list
+          - "And I tap {'DELETE /v1/characters'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-developer_network_inspector-08
+        rule: previewTitle
+        title: Tapping a request previews that request
+        steps:
+          - When I open the requests list
+          - "And I tap {<tap>}"
+          - "Then I see the request preview for {<expect>}"
+  - feature: developer_network_inspector_empty
+    title: No requests
+    scenarios:
+      - id: MC-developer_network_inspector-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'platform.requests_empty'}"
+          - When I open the requests list
+          - "Then I see {'No requests yet'}"
+options:
+  item: request
+  items: requests
+  ids:
+    - {name: RequestId, type: int}
+  list: {entity: Request, endpoint: getRequests, page_size: 24, title: name, image: icon}
+  mappers:
+    - {dto: RequestDto, to: Request}
+    - dto: RequestIconDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openRequest, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [platform.requests]
+    record: {title: name, image: icon}
+    env:
+      fixture_packages: mc_fixtures_platform
+      fixture_set_lists: platformFixtureSets
+      record_type: RequestRecord
+      records: requestRecords
+      mock_domain: RequestsMockDomain

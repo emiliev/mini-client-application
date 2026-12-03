@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "profileAvatarPickerTitle": "Avatar",
+  "@profileAvatarPickerTitle": {"description": "Title of the avatar page before the avatar has loaded."},
+  "profileAvatarPickerLoading": "Loading the avatar",
+  "@profileAvatarPickerLoading": {"description": "Screen-reader label while the avatar loads."},
+  "profileAvatarPickerErrorTitle": "The avatar could not be loaded",
+  "@profileAvatarPickerErrorTitle": {"description": "Title when the avatar fails to load; the reason and Retry follow."},
+  "profileAvatarPickerNotFoundTitle": "Avatar not found",
+  "@profileAvatarPickerNotFoundTitle": {"description": "Title when no avatar has the requested id."},
+  "profileAvatarPickerNotFoundMessage": "This avatar does not exist.",
+  "@profileAvatarPickerNotFoundMessage": {"description": "Message below the not-found title."},
+  "profileAvatarPickerFavouriteAdd": "Add to favourites",
+  "@profileAvatarPickerFavouriteAdd": {"description": "Favourite toggle while the avatar is not a favourite."},
+  "profileAvatarPickerFavouriteRemove": "Remove from favourites",
+  "@profileAvatarPickerFavouriteRemove": {"description": "Favourite toggle while the avatar is a favourite."},
+  "profileAvatarPickerFavouriteSaveFailed": "Your favourites could not be updated.",
+  "@profileAvatarPickerFavouriteSaveFailed": {"description": "Inline error below the toggle after a failed write."},
+  "profileAvatarPickerFavouriteLoadFailed": "Your favourites could not be checked.",
+  "@profileAvatarPickerFavouriteLoadFailed": {"description": "Inline error below the toggle when reading the favourite failed."}
+}

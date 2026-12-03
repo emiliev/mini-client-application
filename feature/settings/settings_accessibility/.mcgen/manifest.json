@@ -1,0 +1,107 @@
+{
+  "archetype": "settings",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "0a1e871d8dd38864999c428253b3a139ea998d2c71aa74632b770f211b990f1b",
+      "ownership": "managed"
+    },
+    "lib/settings_accessibility.dart": {
+      "hash": "48a9de084827191d38d11410460c84b7a1125ff74393993427f4af954f117dc7",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "fe4e4d15873f7adfe4373d54895db212ca21ec44167150bef4693b28bfc81b0d",
+      "ownership": "managed"
+    },
+    "lib/src/domain/settings_accessibility_analytics.dart": {
+      "hash": "212caa3ceeb3e23be6dc98a8213c2efe73f0d0e6853c23146f6cff16a8ac45f0",
+      "ownership": "owned"
+    },
+    "lib/src/flow/settings_accessibility_flow.dart": {
+      "hash": "bac03c4e9768590bc9e51b82f0eff3b6bddcb557ec08792906eabc28b72001b1",
+      "ownership": "managed"
+    },
+    "lib/src/flow/settings_accessibility_flow_state.dart": {
+      "hash": "014a1cdce4552f2afdc03154b6f0a7f6964c071faff5b2f787730bef3a101bfe",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/settings_accessibility_de.arb": {
+      "hash": "42860ecb4f92ff7f926697d9c8e9c3de82e7685daf8f22b82cec8435c56f7f43",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/settings_accessibility_en.arb": {
+      "hash": "60f4bbab21863d352a08cfb1080dc56d1d2de2f8239ab208b0a04d165bd53c5c",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/settings_accessibility_en_XA.arb": {
+      "hash": "732e4ba1cbdbe92e8841f44777d179eedb7baeb5e2ed5de92f74be7035bd19c8",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/settings_accessibility_navigator.dart": {
+      "hash": "6f0a844b375dc72625d720efb2b16534a5c5bfbd81c7272f6cc46a7f25faa0e5",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/settings_accessibility_bloc.dart": {
+      "hash": "7a0baf3ddb6e401df53a0f0bf4b2bb48f86e03a4aaf089518255370ad3554460",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/bloc/settings_accessibility_event.dart": {
+      "hash": "3cde198a32196fa19a71cc31396a729aebfc5c9fd38d7086f58af588e5e8cc78",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/bloc/settings_accessibility_state.dart": {
+      "hash": "382a5c507801309a33893bf50b6f1ecdc51894356c50261ac0c66e61a99fc403",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/page/settings_accessibility_page.dart": {
+      "hash": "499ca646d82f45a4c4bae61b69e9a9b75b29fe6540e9d8666df2d0d4f3652010",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/widget/settings_spacing.dart": {
+      "hash": "a8d503650f764c8e96d9d01e2fb54b390f08da2670fcd1cafe5303cfde008b9f",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "2648c0874c3c5861faba1f549cc5997ab53a009a668b3278fb7b816436543b45",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "5e3ab76bd769fc8b0b5abe1c766a1342718e54737afa20a8d23e01af9b953216",
+      "ownership": "owned"
+    },
+    "test/feature/settings_accessibility.feature": {
+      "hash": "caf2c98be2ad5ea3c3c401276b84976c0111516d9138e807e40981ad51e57539",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_choose_the_density.dart": {
+      "hash": "cbb3f0a527bb545e81a7ebc76989bc1ebc51b97f1eaec4b5f7e59d3493186247",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_open_the_accessibility.dart": {
+      "hash": "85f294a3f906b571bd58592a8056ad5c73c58292017fd9e73d38f2dd73c1b565",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_uses_the_density.dart": {
+      "hash": "0b31f1ec321076e16e7be0a4faadfd7713e126d37d6b8a95b14595f3e1c0430e",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_app_was_asked_to_sign_in_time.dart": {
+      "hash": "7700769e0e0d8b55f98d095b707f47fddb354d771b369fe44080485f4800c3fd",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_density_is.dart": {
+      "hash": "e061958b19040009e398cfac62cb576f742012bc4b69e1370e65468fad1ac519",
+      "ownership": "owned"
+    },
+    "test/feature/util/settings_accessibility_env.dart": {
+      "hash": "75d8f1afc655d26714705cf35b5c6b15f9612c1ce5d705bf05329712d9632a10",
+      "ownership": "owned"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "settings_accessibility",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0x9cfbfaeecc3f9de2",
+  "spec_hash": "5364ada3b7f28983143084a18063ec2ce4641e7d6aa4b29b2695c702372cdb0c"
+}

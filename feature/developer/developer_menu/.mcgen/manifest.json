@@ -1,0 +1,103 @@
+{
+  "archetype": "settings",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "9c7711e9bc4af0e654529ac327f76ff01496234462413b50d63ef0665cd41e19",
+      "ownership": "managed"
+    },
+    "lib/developer_menu.dart": {
+      "hash": "fbac82d487e2b76909343c54cab01292f00ecca26fac4ac80a335a610123c77d",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "050f28553e68e12884ebae59a635bb5d5a7993d0ae7d610f4b6507fa0ed14937",
+      "ownership": "managed"
+    },
+    "lib/src/domain/developer_menu_analytics.dart": {
+      "hash": "ff668f5f6c260159e1d57698715ca2587a629f441e5654a354a78968a8e8b783",
+      "ownership": "owned"
+    },
+    "lib/src/flow/developer_menu_flow.dart": {
+      "hash": "959549ee6dc443811288c5d2db1bdee9f8007ad83befdad5c859c1d3a0dec0f0",
+      "ownership": "managed"
+    },
+    "lib/src/flow/developer_menu_flow_state.dart": {
+      "hash": "b87841d925d5fc160c9d594541e96acd26846a2f72aef428effdf7ff6b7a90b6",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/developer_menu_de.arb": {
+      "hash": "5e579e26ec267db76896f4acec95d5167c478ed9a9c08af6b9c3682464743f15",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/developer_menu_en.arb": {
+      "hash": "2f7446affdcfea9d2827be667291a8d0947ef2c8cece29d06f272d2395f5cf7c",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/developer_menu_en_XA.arb": {
+      "hash": "e16ddcf520d98f301dc48567cd738030b617767c3617f4f142c66af06990bce9",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/developer_menu_navigator.dart": {
+      "hash": "b14dc60e41b9c6e235561969422a9058440af9d2d513e6145f827a7f6eb554e4",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/developer_menu_bloc.dart": {
+      "hash": "d538e42789ae632e757e753819c65171c64ab2929f2441232ebbddd44bd12cc0",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/bloc/developer_menu_event.dart": {
+      "hash": "48684bdcb356ec02d2bfbec24ad8836c0e36d564b1eac8a448a6e9d78bcfd017",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/bloc/developer_menu_state.dart": {
+      "hash": "5910facbf24a0d15e6663b02d574a170b7861f411db325177f1cdb140f0609a4",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/page/developer_menu_page.dart": {
+      "hash": "e0b641b52a402e5466778984ba27c8c40e4f2ffbb4e5081bac4459eba4f14c2e",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/widget/settings_spacing.dart": {
+      "hash": "61a388ca8b77f87d7bcb8bc6cbb5bcaad4083c354b1424647ec72e0009b23d56",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "dfff10e6355d5b5dc0d2f56f295b5f342e316784d5fdc7d9912191227a5acca1",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "e1e492eb34f5abd4d85e1bf8a66a0236c0730930f50f845e7264a290024aab29",
+      "ownership": "owned"
+    },
+    "test/feature/developer_menu.feature": {
+      "hash": "a2041b76e9d19ee3731dec1066dff3da9ecd1c6fb29beff3273e632404c5839a",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_the_developer_menu.dart": {
+      "hash": "9e8b3726edd158dba8d2fc567f486dc09b6313c36afc0e8dc5797b805c2cb508",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_failures_page_was_opened_time.dart": {
+      "hash": "c8e8bf9f522f4b38511c66cbc6d4012e578e2cf6a187dc7cc9ec6fa975641be7",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_latency_page_was_opened_time.dart": {
+      "hash": "bf0fab637809f0c5f84c048771afd48115181fd516196954a7ba6d609896931c",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_scenarios_page_was_opened_time.dart": {
+      "hash": "51ad66e7ec6447a23e870f8d4a510e61269d8c4a6c8fe032cf30a987b95a95e1",
+      "ownership": "owned"
+    },
+    "test/feature/util/developer_menu_env.dart": {
+      "hash": "eb2358d9121c1d94f7ea27289561ae2dfb02fbd9df1e61d0979e60a203026e48",
+      "ownership": "owned"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "developer_menu",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0xf42a86f60d9d550c",
+  "spec_hash": "7c8522d09551ba504fd33a53f11a991a677ca9fe0a1446abc6ec950091d5a823"
+}

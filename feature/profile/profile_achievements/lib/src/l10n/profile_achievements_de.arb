@@ -1,0 +1,11 @@
+{
+  "@@locale": "de",
+  "profileAchievementsTitle": "Abzeichen",
+  "profileAchievementsLoading": "Abzeichen werden geladen",
+  "profileAchievementsEmptyTitle": "Noch keine Abzeichen",
+  "profileAchievementsEmptyMessage": "Neue Abzeichen erscheinen hier.",
+  "profileAchievementsErrorTitle": "Abzeichen konnten nicht geladen werden",
+  "profileAchievementsLoadMoreFailed": "Weitere Abzeichen konnten nicht geladen werden.",
+  "profileAchievementsPreviewOpenDetails": "Details öffnen",
+  "profileAchievementsShown": "{count, plural, =0{Keine Abzeichen} =1{1 Abzeichen} other{{count} Abzeichen}}"
+}

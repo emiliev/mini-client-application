@@ -1,0 +1,6 @@
+{
+  "@@locale": "de",
+  "developerFeatureFlagsTitle": "Feature-Flags",
+  "developerFeatureFlagsRowRemote": "Entfernte Flags",
+  "developerFeatureFlagsRowOverrides": "Lokale Überschreibungen"
+}

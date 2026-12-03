@@ -1,0 +1,167 @@
+{
+  "archetype": "section_detail",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "f1491380448c49416620c94645a803c176ed7459ea46dee9a7651c35d44db9f1",
+      "ownership": "managed"
+    },
+    "lib/profile_avatar_picker.dart": {
+      "hash": "5682b8ba254c1a1b544f65deac310ea8785a1d7023a59fc18fe0ef9ee0ffc95d",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "84ec06753042763e39c4cc29e144d5ab06099f2ae5503ccddb890e8000753bca",
+      "ownership": "managed"
+    },
+    "lib/src/domain/api/profile_avatar_picker_api.dart": {
+      "hash": "10b804fbbb84e5e1da515c2214e2eb18c59a4127ed7a73f735396798bb65765e",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/avatar.dart": {
+      "hash": "42342ccd79bdc0ca9313de65f9d8916bad61a8948b229393c5cc95066d8c452a",
+      "ownership": "owned"
+    },
+    "lib/src/domain/model/avatar_dto.dart": {
+      "hash": "961406b3ea5c00df145a4e5ab7aa0235a4c121469c22fe4c096593d603f084d9",
+      "ownership": "owned"
+    },
+    "lib/src/domain/model/avatar_id.dart": {
+      "hash": "1212fbadb58adb75fac9ab86b75acfca122f415f97d8136cd2524954fb836d78",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/avatar_mapper.dart": {
+      "hash": "c5c3d01b4ca9b7db91a46240dc8eacf5854717d8bd29c9583a16161a5a449306",
+      "ownership": "owned"
+    },
+    "lib/src/domain/repository/profile_avatar_picker_repository.dart": {
+      "hash": "2ccf51507ffe8cbe47855959e545cf5ce904b5a1df06a6d1552239755e2dff43",
+      "ownership": "managed"
+    },
+    "lib/src/flow/profile_avatar_picker_flow.dart": {
+      "hash": "d279e634606fe3fa1f2a0bd55723d7714374797cac1ad73f1563996b4347c8cd",
+      "ownership": "managed"
+    },
+    "lib/src/flow/profile_avatar_picker_flow_state.dart": {
+      "hash": "efca70bed1788518a37e85a972a29fa3be71da641ddd145b34e9980732b15096",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/profile_avatar_picker_de.arb": {
+      "hash": "8f3c8b6e35b8d1bf6ea5f3b5ae02282c7c453360e023e5b67a648dbe5e928857",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/profile_avatar_picker_en.arb": {
+      "hash": "340d9b58013f3afa8c1e4b3cb3b242a13e5adbcd3fbc0408976304d4ec2ac114",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/profile_avatar_picker_en_XA.arb": {
+      "hash": "cdc9bc00d95d618affdf81760ba2feb37047c5dc12c59c40db53fca976116621",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/profile_avatar_picker_navigator.dart": {
+      "hash": "73efaa5795bc56f188e07048643ff995e667f4d156658262601a935eb50a787d",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/avatar_details_bloc.dart": {
+      "hash": "2addc448f41f797e129402392c125ecc83d6a8cd091d8bb9945c5e9e1605ff75",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/avatar_details_event.dart": {
+      "hash": "21aec95fd98f5b7f110a6dcc8445ab8b1c210d7ce0b79491dc0b7cd182dc6477",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/avatar_details_state.dart": {
+      "hash": "8fd890cae6e286549f8e79b945287d58e429e0aed846c9afc3f3c33097905521",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/avatar_favourite_bloc.dart": {
+      "hash": "fa70194dac93355ab7e79a663b416afc286842404fc12fccdb9e0adf8ced1538",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/avatar_favourite_event.dart": {
+      "hash": "07235e94bc51dcb24c70d2975e040dc9029dfd9cfbcd4cd29afd0a2241c88b3a",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/avatar_favourite_state.dart": {
+      "hash": "436e5afcc03414f942485de23c16ce4ed025bc7e00230fe1ba58ce135ed96d0f",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/avatar_details_page.dart": {
+      "hash": "9fb16c1d30292c846d108c001aecc25553fd2f208d82f97fec7bdf82aa7d6e31",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/widget/failure_message.dart": {
+      "hash": "55a9263276146b080e393607892b65eb5b5f87272c11915809ad49a7e260ee1d",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/favourite_toggle.dart": {
+      "hash": "3c277a842dea3ab5a5f07548ea733a02cf3731a1a121a57d990e6c5613fb487e",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "6ef9f6e4a657ddd98344a15f3d3fea9b00f017d602bc9d459ca06aa7149e4d35",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "ef61507d146184fcab6a5a6c892353760bfddbca7d7ac3326991f3fd8f86d768",
+      "ownership": "managed"
+    },
+    "test/feature/profile_avatar_picker.feature": {
+      "hash": "32f09157f7c84a8be9aa8931eba73d104acdadb8229dfe02c18074d4e7ced7fa",
+      "ownership": "managed"
+    },
+    "test/feature/step/avatar_is_a_favourite_of.dart": {
+      "hash": "068f2d51ba112ba793e32e0c792f67432a1286f8dad2b81a8c61a6d49217cc95",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_avatar.dart": {
+      "hash": "1e49f17860f8c2a4a0e71fc966cd955795843d8f64ef618e8162cd0af03efe16",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_avatar_on_two_pages.dart": {
+      "hash": "7c1f18d337f1a5361d23c819f9c9a9006363f3e7e9e8dd54c68b378060bca220",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_tap_on_page.dart": {
+      "hash": "4c14e6b1a85b2ad8a45a753bcfcac34c961c1e5ccb2faa505be345a90be8a6a1",
+      "ownership": "managed"
+    },
+    "test/feature/step/page_shows.dart": {
+      "hash": "33098c39d189521b5b6dc58ad3db8b54cb9ed8238120aee837e4dd487ce92b2a",
+      "ownership": "managed"
+    },
+    "test/feature/step/signing_in_is_cancelled.dart": {
+      "hash": "c8bf2b2bee4532bc3a303df9dd0388c0fb9ae2be7fd07b5002fea69ca3f90a5c",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_announced_change_to.dart": {
+      "hash": "e7422b4c7de8205a16d3a52b0e520cbd58709acde7f1fb5c9774bf8cb0cf3d8f",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_was_asked_to_sign_in_time.dart": {
+      "hash": "6e7845225208f0c322f40448fdb5b3c9821fea1fa0420dc25fa76ee0d3dade96",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_favourite_toggle_shows_enabled_and_on.dart": {
+      "hash": "a6868b2c6fbada851a7b05aac4c7ff3769124d9501695b18506a9bf3e5b2c494",
+      "ownership": "managed"
+    },
+    "test/feature/util/favourites_probe.dart": {
+      "hash": "0ef5209e0f1e58cee7f8d70b4eb00cbdff6202133fd12a69e4b10b8faadb9168",
+      "ownership": "managed"
+    },
+    "test/feature/util/profile_avatar_picker_env.dart": {
+      "hash": "cb4274926d5f943000fe13ff34b38e9ce9d8ca80b5f7c8a8bfbd84b64f763ef1",
+      "ownership": "owned"
+    },
+    "test/flow_scope_test.dart": {
+      "hash": "6df9977d9c3e85e31bc3c8a01e8a8de31eef33f036cee18643939a48a19c7f0c",
+      "ownership": "owned"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "profile_avatar_picker",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0x80874191f46fe1f8",
+  "spec_hash": "eb17d539b7d47464030bc3c58ce383853eeb8de4f87d5e58cca5e74a999110ee"
+}
