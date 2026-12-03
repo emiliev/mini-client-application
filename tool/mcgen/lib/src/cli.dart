@@ -430,19 +430,22 @@ class _Session {
       return 1;
     }
     var dirty = false;
-    final written = <String>[];
+    // Codegen runs for every module of the call that is not ejected, clean
+    // or not: a clean module can still lack generated code (an earlier
+    // tool/gen.sh failed), and tool/gen.sh is a no-op when it is fresh.
+    final codegenDirs = <String>[];
     for (final (g, plan) in plans) {
       final dir = g.spec.moduleDir;
       for (final n in plan.notes) {
         out.writeln('$dir: $n');
       }
       if (plan.ejected) continue;
+      codegenDirs.add(dir);
       if (plan.clean) {
         out.writeln(check ? '$dir: up to date' : '$dir: no changes');
         continue;
       }
       dirty = true;
-      written.add(dir);
       final verb = check ? 'would ' : '';
       out.writeln(
         check
@@ -458,8 +461,8 @@ class _Session {
       }
       if (!check) applyPlan(plan, p.join(root, dir));
     }
-    if (!check && codegen && written.isNotEmpty) {
-      if (_codegen(written, out, err) != 0) return 1;
+    if (!check && codegen && codegenDirs.isNotEmpty) {
+      if (_codegen(codegenDirs, out, err) != 0) return 1;
     }
     if (analyze) {
       final failed = _analyze(gens, plans, out, err);
@@ -469,7 +472,7 @@ class _Session {
   }
 
   /// ADR-0019: the committed generated code (freezed, json, retrofit,
-  /// injectable, gen-l10n, BDD) of the modules gen wrote, through the repo's
+  /// injectable, gen-l10n, BDD) of the modules of the call, through the repo's
   /// one entry point, `tool/gen.sh`. A root without it (a test's temporary
   /// tree) has nothing to run.
   int _codegen(List<String> dirs, StringSink out, StringSink err) {
