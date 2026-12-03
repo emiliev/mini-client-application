@@ -94,3 +94,36 @@ Reading it, with one caution: two sizes cannot fit an exponent (K10 needs at lea
 - **Lint grows fastest:** +16 % wall time and +21 % CPU for 11 % more spawns. Analysis work per target is the suspect (F-0084, P-134 c: it grows with targets × closure size). Watch this cell in the next waves.
 - **The test build's wall time is flat** on arm D because its critical path is one long BDD target (39 s); CPU grows 9 %. On arm T, with capped workers, the extra work shows as +6 % wall time.
 - The null build stays at 0.2 s.
+
+
+## Growth point 2: after generation wave 2, and the first exponents (2026-12-03)
+The same cells on `origin/main` at `b97f93fe`, after T-0087 wave 2 added 20 more generated modules (run `20261203T1730-S0-N-b97f93f`, summary `documents/perf/runs/20261203T1730-S0-N-b97f93f.md`). Three repeats per cell, AC power, an exclusive window, none contaminated.
+
+| | Point 0 | Point 1 | Point 2 |
+|---|---|---|---|
+| Packages | 71 | 80 | 100 |
+| Features | 11 | 20 | 40 |
+| Tests in `//...` | 249 | 280 | 352 |
+| `source` hand + scaffold LOC | 41,931 | 47,580 | 65,536 |
+| Committed generated LOC | about 36,100 | about 47,500 | about 72,300 |
+
+| Build | Wall s (median) | Peak Σfootprint GiB | Spawns | CPU s | Exponent, wall against packages (R²) | Exponent, CPU against packages (R²) |
+|---|---|---|---|---|---|---|
+| B1 sim app, arm D | 43.9 / 45.2 / 50.8 | 4.1 / 4.0 / 4.0 | 453 / 480 / 540 | 349 / 355 / 382 | **0.44** (0.98) | 0.28 (0.96) |
+| B2 device `App.framework` | 17.4 / 18.5 / 19.8 | 2.1 / 2.2 / 2.3 | 170 / 188 / 228 | 51 / 53 / 58 | **0.36** (0.99) | 0.38 (1.00) |
+| B3 host tests, arm D | 116.4 / 117.0 / 143.9 | 10.9 / 10.9 / 10.9 | 2,416 / 2,698 / 3,314 | 908 / 989 / 1,229 | **0.66** (0.90) | 0.90 (0.99) |
+| B3 host tests, arm T | 130.5 / 138.8 / 182.9 | 5.1 / 4.9 / 5.0 | same | 670 / 822 / 982 | **1.02** (0.97) | 1.08 (0.96) |
+| B4 lint, arm D | 61.5 / 71.2 / 90.2 | 10.7 / 10.3 / 10.4 | 2,401 / 2,674 / 3,258 | 520 / 631 / 786 | **1.11** (1.00) | 1.18 (0.98) |
+| B1 null build, warm | 0.20 / 0.22 / 0.27 | | 0 | | | |
+
+Exponents are log-log least-squares fits over three points, with a 1.4× range in package count. They are a first reading, not a result: plan 04's K10 wants S0 to S4, and its ceiling is 1.3 for any metric (1.10 for clean CPU).
+
+What the three points say:
+- **Memory does not grow with package count at this size.** Every peak is within noise of its first value. The peaks are set by worker-pool sizes and the largest single compile.
+- **App builds grow well below linearly** (0.36 to 0.44). Most of their time is fixed cost: the pub-closure kernel module, the Flutter framework and the native glue. Added features are a small share.
+- **Lint grows slightly faster than linearly** (wall 1.11, CPU 1.18). It is the only cell near plan 04's CPU ceiling of 1.10, and above it. Each analysed target pays for its closure (F-0084, P-134 c).
+- **The test build grows about linearly in CPU** (0.90 on arm D, 1.08 on arm T). On arm D the wall time lags (0.66) because 14 cores absorb the extra test targets until the long BDD target stops being the critical path. With capped workers (arm T) the wall time follows the CPU.
+- **The cap's cost grows with size:** `budget16` cost 12 % of the test build's wall time at 71 packages and 27 % at 100.
+- The null build creeps from 0.20 to 0.27 s. That is still far under the 1 s target, but it is worth a look at 150 packages or more.
+
+**Projection, to be checked rather than trusted:** at the catalogue's 169 packages these exponents give about 64 s for the sim app, about 24 s for the device framework, about 160 s for lint and about 200 s (arm D) to 310 s (arm T) for the test build, with memory unchanged. All of that is inside plan 04's S2 time targets. The whole-repo memory target (8 GiB) still needs the kernel-worker caps.

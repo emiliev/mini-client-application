@@ -12,7 +12,7 @@ _Last updated: 2026-12-03 by Tech Lead_
 | **Verification** | Lean since 2026-11-27 ([ADR-0015](adr/0015-lean-verification.md)): no feature goldens, no mutation testing; it compiles and the tests pass |
 | **CI** | GitHub Actions (`.github/workflows/ci.yml`, `tool/ci/ci.sh`, 11 gates) on `main`, `fleet/**`, PRs and on demand; cold 44 min, warm 25 min (T-0068) |
 | **Merge gate** | TL `/code-review` (one fix round, important findings only), then the TL merge gates on the merge result ([ADR-0015](adr/0015-lean-verification.md)) |
-| **Active crew** | T-0087 (Opus): waves 1 and 2 merged; wave 3 (the `chronicle` group) starts after a TL perf window on the 100-package tree |
+| **Active crew** | T-0087 (Opus): waves 1 and 2 merged; wave 3 (the `chronicle` group, plus `library` if small) is running |
 
 ## Now
 - Foundation wave done: T-0017 to T-0026 merged.
@@ -30,6 +30,7 @@ _Last updated: 2026-12-03 by Tech Lead_
 - **T-0042 merged:** `tool/ide_sync` puts generated code in the checkout, so the IDE, `fvm flutter run`, the debugger and hot reload work (README "Developing").
 - **T-0041 merged: `comics_details`, the second exemplar (SC).** A comic's page with cover, facts (localised), creators, cast, and a favourite that asks you to sign in. It is reachable from the characters preview and by `miniclient://app/comics/<id>`.
 - **SR/FW prerequisites merged:** search fixtures (T-0043), DS inputs (T-0044), the forms and wizard kit (T-0045), library fixtures (T-0047).
+- **Growth so far ([F-0089](findings/F-0089-clean-builds-after-committed-codegen.md)):** clean builds at 71, 80 and 100 packages. Sim app 43.9 / 45.2 / 50.8 s; device framework 17.4 / 18.5 / 19.8 s; tests 116 / 117 / 144 s; lint 61.5 / 71.2 / 90.2 s. Peak memory is flat (4.0, 2.2, 10.9 and 10.4 GiB). First exponents against package count: app builds 0.36 to 0.44, tests 0.66 (1.02 with `budget16`), lint 1.11.
 - **T-0087 wave 2 merged: 20 publishing modules; the tree has 100 packages.** Generated navigators now navigate: the real sign-in flow, the matching details route, or the labelled placeholder. 60 features are unbuilt: 51 generatable and 9 interactive.
 - **T-0087 wave 1 merged: 9 universe modules.** The tree has 80 packages, 20 features and 280 tests. The generator got nothing wrong in this wave. 80 features are unbuilt: 71 generatable and 9 interactive ones that need hand-written engines.
 - **T-0087 part 1 merged: the mass-generation tooling.** `catalogue.yaml` (the plan's 172 rows), `mcgen spec synth`, `mcgen fixtures` (two new fixture packages), `wave.sh`, and `wire` routing for settings flows ([F-0087](findings/F-0087-mass-generation.md)). 89 features are unbuilt: LD 31, SC 19, FW 12, IX 9, DB 6, SR 6, ST 6. Wave 1 is running.
