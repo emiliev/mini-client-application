@@ -54,3 +54,63 @@ After this task no Bazel action runs a code generator. Every generated file is c
 
 ## Log
 - 2026-12-03: Created and dispatched (TL) on the PO's decision (ADR-0019).
+- 2026-12-03 (Engineer, Opus): branch from `origin/main` `39f22329`, fast-forwarded to `b3eca6eb` when T-0084 merged (queue patch `0004`); every baseline is `b3eca6eb`.
+  - `tool/gen.sh` (Dart package `tool/gen`): stock build_runner in an overlay per package (main and injectable toolchains), `flutter gen-l10n` with flags, the BDD generator moved from patch 0003. 188 of 189 outputs byte-identical to the Bazel actions on the first run; the exception is `paged_state.freezed.dart` (F-0086 §3).
+  - TL decision mid-task (from T-0088): no `l10n.yaml` in a package; the gen-l10n options moved to `l10n.gen.yaml` (12 packages, 7 bricks).
+  - Committed the 189 files with the Bazel bytes (`988fcfda`); switched the build layer by layer (utility, spike, features through `mcgen buildgen`, wiring, app), `test //...` green with every test a cache hit; removed patches `0001` to `0003`; reduced `tool/ide_sync`; proved B1 to B4 (F-0086 §2); then took `tool/gen.sh`'s own `paged_state.freezed.dart` (`b1edff25`).
+  - mcgen: `gen` runs `tool/gen.sh`; buildgen, the wiring emitter and the skeleton bricks emit the new shape; manifests regenerated; 420 mcgen tests, every `--check`, the LD probe.
+  - tool/loc counts committed generated code as its own class; the format gate skips it.
+
+## Outcome
+
+Done; handed off for `/code-review` and the narrow Verifier (ADR-0015 exception: build rules and codegen).
+
+### AC → evidence
+
+| AC | Evidence (all at the handoff commit; files under `documents/evidence/T-0086/`) |
+|---|---|
+| T-0086-AC1 | `tool/gen.sh`, `tool/gen/` (`bin/gen.dart`, `lib/src/{gen,workspace,build_runner,l10n}.dart`, `lib/src/bdd/`). Tests in `tool/gen/test/gen_test.dart`: `T-0086-AC1_stale`, `T-0086-AC1_missing`, `T-0086-AC1_orphan` (the comparison), `T-0086-AC1_deterministic` (generate; a second run writes nothing; `--check` passes), `T-0086-AC1_stale_missing_orphan` (end to end through `runGen --check`: one of each named, nothing written, a regeneration fixes all three), `T-0086-AC1_stale_input` (an edited `.feature`). `cd tool/gen && fvm dart test`: 25 pass. On the repo the second `--all` wrote 0 files; `T-0086-AC1_check_all.log` (`GEN_CHECK ok packages=78`) |
+| T-0086-AC2 | `T-0086-AC2_committed_vs_bazel.txt` (189 EQUAL: the files committed in `988fcfda` against the Bazel outputs of `b3eca6eb`, collected by `scripts/collect_ref.py`, compared by `scripts/cmp_ref.py`); `T-0086-AC2_gen_sh_vs_bazel.txt` (`tool/gen.sh --all`: 188 EQUAL, 1 DIFFER); `T-0086-AC2_paged_state_bazel_vs_gen.diff.txt` and F-0086 §3 explain the one difference; `bazel-codegen-outputs-base.txt` lists every codegen output of the base graph |
+| T-0086-AC3 | `T-0086-AC7_action_counts.md`: "Generator mnemonics left after: none" for B1 to B4. `MODULE.bazel` queues only `0004`; `tool/rules_fork.sh check` passes (`T-0086-AC7_ci_local.md`, gate 1). No `.bazelrc.user`; `test --lockfile_mode=error //...` passes |
+| T-0086-AC4 | `T-0086-AC4_o4_B1-B4.json` and `.txt` (16,850 compared, 31 differ, 0 only after; every base-only file classified by `scripts/o4_explain.py`), `T-0086-AC4_manifest_{base,after}.json.gz`, `T-0086-AC4_runs.txt`; F-0086 §2 explains the 31. Tests 247/247 before and after, same targets |
+| T-0086-AC5 | `T-0086-AC5_mcgen_checks.txt` (script `scripts/ac5_checks.sh`): `gen --check` for the 11 modules, `wire --check`, `buildgen --check`, `check --all`, `spec lint --all` all exit 0. `T-0086-AC5_ld_probe.md`: the throwaway `zz_ld_probe` generates, passes `tool/gen.sh --check`, lints and passes its four test targets under Bazel. `cd tool/mcgen && fvm dart test`: 420 pass |
+| T-0086-AC6 | `T-0086-AC6_seeded_edits.log` (script `scripts/ac6_seeded.sh`): the six edits make `--check --all` fail naming 7 stale files, each edit's output among them; after `tool/gen.sh` on the two packages it passes; the tree is restored |
+| T-0086-AC7 | `T-0086-AC7_gates.md`; finding [F-0086](../findings/F-0086-committed-generated-code.md) (counts and LOC); README "Developing", `tool/README.md`, `tool/loc/README.md`, the three upstream drafts. tool/loc tests `T-0086-AC7 committed generated files pass --strict, listed`, `T-0086-AC7 a fallback listing some files counts each file once`, `T-0086-AC7 l10n.gen.yaml configures the l10n rule as l10n.yaml did` |
+
+### Design decisions (ADR-0019's open points)
+1. **Lint and format.** Generated files are held to neither. `mc_analysis` already excludes them from analysis (the BDD suite mains carry `ignore_for_file: type=lint`), and the format gate skips `MC_GENERATED_DART` in the package trees; `tool/gen.sh --check` guards them instead. rules_dart's own format check has no per-file opt-out, and gen-l10n output and the suite mains are not formatter-stable (they are the Bazel bytes), so the 12 libraries with gen-l10n output and every `bdd_test` are tagged `no-dart-format`. Their hand-written files stay under the repo format gate.
+2. **Naming in BUILD files.** Generated sources are not named: a library is `glob(["lib/**/*.dart"])`, which picks up the committed parts and libraries. `MC_GENERATED_DART` (`//tool/bazel:defs.bzl`) stays as the one list of generated paths, used only where a glob must leave them out (the R4/R15 purity and architecture lists). A hand region that named a codegen target now names the file (`trivia_quiz`'s `_engine`).
+3. **`tool/ide_sync`.** Reduced to what `flutter run` still needs: the config asset (`--env`), the Xcode scaffolding and `pub get`; `--clean` removes them. `--watch`, `--link` and package arguments are gone and exit 2 pointing at `tool/gen.sh`. `tool/e2e/prepare_pub_project.sh` no longer runs Bazel.
+4. **The T-0080 analyze overlay is kept.** It analyses rendered code before it is written, works for `--out` and for modules that are not workspace members, and needs no generator for injectable and gen-l10n. It now treats every committed generated file as generated. Its replacement is proposed below.
+5. **gen-l10n configuration** is `l10n.gen.yaml` per package (TL decision), passed as flags with `--no-format --no-synthetic-package`. A bare `fvm flutter gen-l10n` needs the flags (README "Developing").
+6. **The BDD suite main** keeps the retired rule's header naming `@@//<pkg>:bdd_test_main` (byte identity); one `tool/gen.sh --all` can drop it later.
+
+### BUILD shape for new modules (T-0087)
+- No codegen rule: `dart_codegen`, `injectable_package`, `flutter_gen_l10n`, `bdd_*` and `_stage*` are gone (their loads no longer exist).
+- The library: `flutter_library(name = <pkg>, srcs = glob(["lib/**/*.dart"]), ...)`; with gen-l10n output, `tags = ["no-dart-format"]`. Deps are what the hand-written files import plus the runtimes generated code uses without an import in the source (`get_it` with injectable, `json_annotation` with a DTO, `flutter_localizations` and `intl` with gen-l10n). `mcgen buildgen` writes exactly this for features and generated wiring groups; the two skeleton bricks match it.
+- BDD: `mc_bdd_tests(name = "bdd_test", features = glob(["test/feature/*.feature"]), steps = glob(["test/feature/step/**/*.dart", "test/feature/util/*.dart"]), setup = "test/feature/util/<x>_env.dart", ...)`; it fails at load time if a feature has no committed `<stem>_test.dart`.
+- gen-l10n options in `l10n.gen.yaml` (never `l10n.yaml`), and an `arbs` filegroup for `//tool/l10n_check`.
+- Order: `mcgen gen` (it runs `tool/gen.sh`), `mcgen wire`, `mcgen buildgen`, then `tool/gen.sh <dir>` again (wire's flow scope can change the injectable config); commit the generated files with the module.
+
+### Test integrity
+- No Bazel test target was removed: 247 before and after.
+- Removed non-test targets: `//tool/bdd:scaffold` (now `tool/gen.sh --scaffold`); `spike/bdd_sample/test/negative` (two `manual` negative `bdd_feature_test` targets; missing and shadowed steps are covered by `tool/gen/test/gen_test.dart` "a missing step fails generation, naming it" and the moved `bdd_generator_test.dart`); `spike/di_sample`'s two `manual` negative `injectable_config` targets (they tested the retired shim); every `_stage*` and codegen target.
+- Tests changed because the rule they encoded changed (ADR-0019); each now asserts the new rule:
+  - `tool/mcgen/test/buildgen_test.dart` "comments above a statement ... are prose": the planted comment moved from `_stage` (gone) to `_PURE_SRCS`.
+  - `tool/mcgen/test/route_spec_test.dart` T-0079-AC2 and `section_detail_review_test.dart` T-0072-AC3: assert the glob and no `dart_codegen` instead of the `_ROUTES` / `_FREEZED` entries.
+  - `tool/loc/test/loc_test.dart`: four T-0015-AC2 tests (generated files now counted; the generated root adds only uncommitted files) and the T-0015-AC5 git ls-files test (asserts the committed list instead of D7 failures); the two D7 tests ("committed generated files fail", "a fallback listing only some files still fails the rest") became `T-0086-AC7` tests of the new rule.
+- Moved, not changed: `bdd_generator_test.dart` (15 tests) from patch 0003 to `tool/gen/test/`.
+- No `// ignore:` added (the moved generator's eight `implementation_imports` ignores were dropped; `tool/gen` enables no lint that needs them). No golden updated.
+- Historical per-task check scripts that drove the retired Bazel codegen or `tool/ide_sync`'s sync are left as they were and no longer run: T-0014-AC7, T-0025-AC4, T-0027-AC1 to AC4, T-0028-AC1 to AC4, T-0029-AC1 to AC5, T-0032-AC6 (4 scripts), T-0041-AC7 (4), T-0042-AC1 to AC5 and the AC5 script tests, T-0046-AC7 (4), T-0048-AC7 (4), T-0056-AC8 (5), T-0063-AC7 (5), T-0064-AC7 (5). Of the mcgen probe scripts only the LD probe was updated and run; SC, SR, FW, DB, ST, IX, wire and group were not re-run.
+- `T-0065-AC5_gates.sh` fails its last step by design: it asserts `MODULE.bazel.lock` equals `origin/main`'s, and removing patches `0001` to `0003` changes the lock (the generator pub deps of rules_dart's `dart/ext` leave it). `pubspec.lock` is unchanged.
+
+### Proposed wording (the TL edits these)
+- `CLAUDE.md`, Verification, merge-gate sentence: "... runs the merge gates on the merge result: build, `test --lockfile_mode=error //...`, lint, `mc_arch_check`, `rules_fork.sh check`, the format gate, **`tool/gen.sh --check --all`**, and a 20-run uncached flake check on new targets." Under Toolchain: "Generated code is committed (ADR-0019). After changing a generator input (a freezed/json/retrofit/injectable/go_router source, an ARB, a `.feature`, a step file name) run `tool/gen.sh <package dir>` and commit the result; never edit a generated file by hand. CI does not run it."
+- `documents/fleet/protocol.md`, Definition of Done, after the `tool/verify.sh` item: "- [ ] `tool/gen.sh --check --all` passes (ADR-0019: no stale, missing or orphaned generated file). It is a TL merge gate and an engineer gate, not a CI gate." In the sequence diagram's merge-gate list, add `gen --check`.
+
+### Follow-ups (for `pending-work.md`)
+- Replace the T-0080 analyze overlay by "`tool/gen.sh` on the rendered modules, then `dart analyze` in place" once modules are workspace members when `mcgen gen` runs.
+- Retire or rewrite the historical codegen check scripts listed above, and re-run the other mcgen probes with a `tool/gen.sh` step.
+- Decide whether `tool/gen`'s `dart analyze` and `dart test` join CI gate 6 next to `tool/mcgen`'s (they run generators only in temporary trees, not on the repo).
+- `T-0065-AC5_gates.sh`'s lock step compares against `origin/main`; after this merges it is green again.
+- `third_party/rules_patches/README.md` still describes stacking on `dart/ext/pubspec.lock`; nothing in the queue touches it now.
