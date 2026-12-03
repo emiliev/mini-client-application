@@ -1,0 +1,18 @@
+B1 base2: INFO: 87837 processes: 150 action cache hit, 668 disk cache hit, 87169 internal.
+B1 base2: INFO: Build completed successfully, 87837 total actions
+B1 after2: INFO: 3302 processes: 24 action cache hit, 443 disk cache hit, 2859 internal.
+B1 after2: INFO: Build completed successfully, 3302 total actions
+B2 base2: INFO: 84838 processes: 158 action cache hit, 384 disk cache hit, 84454 internal.
+B2 base2: INFO: Build completed successfully, 84838 total actions
+B2 after2: INFO: 173 processes: 26 action cache hit, 159 disk cache hit, 14 internal.
+B2 after2: INFO: Build completed successfully, 173 total actions
+B3 base2: INFO: 248 processes: 247 disk cache hit, 1 internal.
+B3 base2: INFO: Build completed successfully, 248 total actions
+B3 base2: Executed 0 out of 247 tests: 247 tests pass.
+B3 after2: INFO: 248 processes: 247 disk cache hit, 1 internal.
+B3 after2: INFO: Build completed successfully, 248 total actions
+B3 after2: Executed 0 out of 247 tests: 247 tests pass.
+B4 base2: INFO: 111290 processes: 2913 disk cache hit, 108377 internal.
+B4 base2: INFO: Build completed successfully, 111290 total actions
+B4 after2: INFO: 18779 processes: 2401 disk cache hit, 16378 internal.
+B4 after2: INFO: Build completed successfully, 18779 total actions
