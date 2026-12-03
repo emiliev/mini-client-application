@@ -156,3 +156,23 @@ Of 100 features, 11 are built; 89 are not.
   1. **A two-word DB section** (`continueReading`) is `continue_reading` in the managed analytics enum and in the section keys. The synthesised scenarios and test env named it in camel case, so `series_progress`'s steps found no section. `spec synth` now uses the wire name. Test: `T-0087-AC2 DB: a two-word section is named by its wire name …`.
   2. **`//app/mini_client:catalogue_test` assumed every entry fits on one screen.** With 29 entries the lazy list builds only those near the screen, so the off-screen tiles were missing. Each test now scrolls to its tile first (`showTile`); nothing it asserts changed.
 - **Flake check:** 77 of 77 new and affected targets pass 20 uncached runs each ([wave2_flake_20.log](../evidence/T-0087/wave2_flake_20.log)).
+
+## 10. Wave 2 review: navigators that work without hand work
+- **The defect:** `wire` wrote navigator skeletons once, for a human to fill in: `requestSignIn` threw, and `open*` had empty bodies. Mass-generated modules are never filled in, so they shipped as stubs in live routes. A signed-out user's favourite tap ended in an exception, and taps on list rows did nothing.
+- **The fix in `wire`** (`wire/groups.dart`; `mc_session` dependency in `wire/wire.dart`):
+  - `requestSignIn` calls `requestAppSignIn` with the `SessionReader` from DI, as the hand-written navigators do. The purpose is favourites for SC and appearance sync for ST.
+  - `open<X>(<X>Id)` pushes the location of a routed section-detail flow that opens by that id, preferring a `*_details` module (`intentTargets`). Otherwise it pushes an `AppLocations` route. Otherwise it pushes the placeholder labelled with the intent's name (`AppLocations.placeholder(id, label:)`, a new optional query parameter of the app's placeholder route).
+  - A navigator never has an empty body or a throw.
+  - Each wiring group's generated route test calls every intent of every generated navigator and checks where the router went (`T-0087-AC4 every intent of <module>'s navigator pushes a route`).
+- **Regeneration:** `mcgen wire --refresh-owned` rewrites an owned skeleton whose hash is still its first write's, and records the new hash. An edited one is left alone. All 29 generated navigator files of waves 1 and 2 were unedited and rewritten; the hand-written navigators of the exemplar groups are untouched.
+- **Targets:**
+  - `teams_list` opens `teams_details`, `creators_*` open `creators_details`, `series_*` open `series_details` (resource `runs`), and `stories_*` open `stories_details`.
+  - `comics_list`, `comics_search`, `series_issues` and `creators_bibliography` (resource `issues`) open `comics_cast`, the first SC module over issues, rather than the exemplar `comics_details`. The exemplar reads the hand-written comics domain, whose ids are not the generated issues' ids, so it would show "not found".
+  - Releases, arcs, appearances and every argument-less settings row open the labelled placeholder. So does `locations_list`, when no details module is wired with it.
+- **The SC favourite** of a generated module catches a failing `requestSignIn` (`_signIn`): it reports it with `addError`, which `McBloc.onError` sends to monitoring, and counts it as not signed in, so the toggle never stays in `signingIn`. The exemplars have the same unguarded call. Their hand-written navigators never throw (`requestAppSignIn` answers false when it cannot show the screen), so they are kept byte for byte through a `guard` flag that is off for exemplars.
+- **LOC series:** wave 1 ended at source hand 37,276, and wave 2 started at 41,660. Both are right.
+  - The +4,384 lines are the six generated fixture domains of wave 2's catalogue commit (`mc_fixtures_comics` 2,405 → 6,787 hand), plus 2 lines of the identity favourite kinds. The wave driver measures "before" when it starts, after that commit.
+  - Measured with `tool/loc` on `ffea5630`, `2f49ecff` and `a5324682`.
+  - Wave 1's "before" (36,798) is likewise after its own fixtures commit.
+  - **For the growth series, use the "after" of each wave:** after wave 1 37,276, after wave 2 43,119.
+  - `tool/loc` counts `mcgen fixtures` output as hand-written, because it has no manifest. Follow-up: a manifest, or a generated class for it.
