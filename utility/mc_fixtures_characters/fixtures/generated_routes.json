@@ -2,6 +2,21 @@
   "generated": "mcgen fixtures, from tool/mcgen/catalogue.yaml (T-0087)",
   "domains": [
     {
+      "domain": "appearances",
+      "routes": [
+        "GET /v1/appearances",
+        "GET /v1/appearances/:id"
+      ],
+      "scenarios": [
+        "appearances.empty",
+        "appearances.server_error"
+      ],
+      "fixture_sets": [
+        "characters.appearances",
+        "characters.appearances_empty"
+      ]
+    },
+    {
       "domain": "locations",
       "routes": [
         "GET /v1/locations",
@@ -17,10 +32,41 @@
       ]
     },
     {
+      "domain": "moments",
+      "routes": [
+        "GET /v1/moments",
+        "GET /v1/moments/:id"
+      ],
+      "scenarios": [
+        "moments.empty",
+        "moments.server_error"
+      ],
+      "fixture_sets": [
+        "characters.moments",
+        "characters.moments_empty"
+      ]
+    },
+    {
+      "domain": "powers",
+      "routes": [
+        "GET /v1/powers",
+        "GET /v1/powers/:id"
+      ],
+      "scenarios": [
+        "powers.empty",
+        "powers.server_error"
+      ],
+      "fixture_sets": [
+        "characters.powers",
+        "characters.powers_empty"
+      ]
+    },
+    {
       "domain": "teams",
       "routes": [
         "GET /v1/teams",
-        "GET /v1/teams/:id"
+        "GET /v1/teams/:id",
+        "POST /v1/me/teams"
       ],
       "scenarios": [
         "teams.empty",

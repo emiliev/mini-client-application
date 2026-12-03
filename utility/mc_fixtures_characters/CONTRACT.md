@@ -104,6 +104,17 @@ Named sets for feature tests (plan 05 §3.4), exported as `charactersFixtureSets
 
 `mcgen fixtures` writes these domains from `tool/mcgen/catalogue.yaml` (`lib/src/generated/`, `fixtures/generated_routes.json`). Every list is paged (`offset`, `limit` 1 to 100, default 20), filtered by `<title>StartsWith` (case-insensitive) and ordered by `orderBy` (`<title>` or `-<title>`, default `<title>`); a detail is `404` `<item>_not_found` for an unknown id. The data is the same in every run: no backend seed reaches it.
 
+### `appearances` (`AppearancesMockDomain`)
+
+An issue a character appears in, with the part they play and the pages they are on. 64 records, ids 380000 to 380063 in `title` order, from `Ashfall #1` to `Hollowmere #8`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/appearances` | the page envelope of `AppearanceRecord.toJson()` |
+| `GET /v1/appearances/:id` | one `AppearanceRecord.toJson()` |
+
+Scenarios: `appearances.empty`, `appearances.server_error`. Fixture sets: `characters.appearances`, `characters.appearances_empty`.
+
 ### `locations` (`LocationsMockDomain`)
 
 A place of the invented universe, with its region and how many live there. 64 records, ids 310000 to 310063 in `name` order, from `Ashen Bay` to `Silent Yards`.
@@ -115,6 +126,28 @@ A place of the invented universe, with its region and how many live there. 64 re
 
 Scenarios: `locations.empty`, `locations.server_error`. Fixture sets: `characters.locations`, `characters.locations_empty`.
 
+### `moments` (`MomentsMockDomain`)
+
+A key moment in a character's history, with the year and the issue it happened in. 64 records, ids 370000 to 370063 in `name` order, from `The Bridge Bargain` to `The Winter Reunion`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/moments` | the page envelope of `MomentRecord.toJson()` |
+| `GET /v1/moments/:id` | one `MomentRecord.toJson()` |
+
+Scenarios: `moments.empty`, `moments.server_error`. Fixture sets: `characters.moments`, `characters.moments_empty`.
+
+### `powers` (`PowersMockDomain`)
+
+A power of the invented cast, with its category and its rank from 1 to 10. 64 records, ids 360000 to 360063 in `name` order, from `Echo Bending` to `Static Whisper`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/powers` | the page envelope of `PowerRecord.toJson()` |
+| `GET /v1/powers/:id` | one `PowerRecord.toJson()` |
+
+Scenarios: `powers.empty`, `powers.server_error`. Fixture sets: `characters.powers`, `characters.powers_empty`.
+
 ### `teams` (`TeamsMockDomain`)
 
 A team of the invented cast, with its base and the year it formed. 64 records, ids 300000 to 300063 in `name` order, from `Amber Brigade` to `Harbor Watch`.
@@ -123,6 +156,7 @@ A team of the invented cast, with its base and the year it formed. 64 records, i
 |---|---|
 | `GET /v1/teams` | the page envelope of `TeamRecord.toJson()` |
 | `GET /v1/teams/:id` | one `TeamRecord.toJson()` |
+| `POST /v1/me/teams` | `201` `{id}` (`tm-1`, ...); `401` without a bearer; `400` `invalid_<field>` or `duplicate_name` with the `parameter` |
 
 Scenarios: `teams.empty`, `teams.server_error`. Fixture sets: `characters.teams`, `characters.teams_empty`.
 <!-- mcgen fixtures: end -->

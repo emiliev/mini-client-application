@@ -636,8 +636,8 @@ TeamRecord? findTeam(int id) {
   return null;
 }
 
-/// The teams domain: `GET /v1/teams`, `GET /v1/teams/:id`. [empty] serves a
-/// list with no teams.
+/// The teams domain: `GET /v1/teams`, `GET /v1/teams/:id` and `POST
+/// /v1/me/teams`. [empty] serves a list with no teams.
 final class TeamsMockDomain implements MockDomain {
   const TeamsMockDomain({this.empty = false});
 
@@ -648,6 +648,7 @@ final class TeamsMockDomain implements MockDomain {
   static const List<String> routeManifest = [
     'GET /v1/teams',
     'GET /v1/teams/:id',
+    'POST /v1/me/teams',
   ];
 
   @override
@@ -657,7 +658,8 @@ final class TeamsMockDomain implements MockDomain {
   void register(MockRouter router, MockDomainEnvironment environment) {
     router
       ..get('/v1/teams', empty ? _emptyList : _list)
-      ..get('/v1/teams/:id', _detail);
+      ..get('/v1/teams/:id', _detail)
+      ..post('/v1/me/teams', _create);
   }
 
   @override
@@ -746,6 +748,69 @@ MockResponse _detail(MockRequest request, MockContext context) {
   }
   return MockResponse.ok(record.toJson());
 }
+
+/// `POST /v1/me/teams` with `{name, motto}`: a signed-in
+/// user's new team. Every field is required and at most its length after
+/// trimming; a [name] that an existing team has
+/// (case-insensitive) is refused. Answers `201` `{id}`, the ids `tm-1`,
+/// `tm-2`, ... in the backend's store until `reset()`.
+MockResponse _create(MockRequest request, MockContext context) {
+  final bearer = request.headers['authorization'] ?? '';
+  if (!bearer.startsWith('Bearer ')) {
+    return MockResponse.error(
+      401,
+      'unauthenticated',
+      'A valid bearer token is required',
+    );
+  }
+  final payload = request.body;
+  if (payload is! Map) {
+    return MockResponse.error(
+      400,
+      'invalid_body',
+      'The body must be a JSON object',
+      extra: {'parameter': 'body'},
+    );
+  }
+  final nameValue = payload['name'];
+  if (nameValue is! String ||
+      nameValue.trim().isEmpty ||
+      nameValue.trim().length > 40) {
+    return MockResponse.error(
+      400,
+      'invalid_name',
+      'name must be 1 to 40 characters after trimming',
+      extra: {'parameter': 'name'},
+    );
+  }
+  final mottoValue = payload['motto'];
+  if (mottoValue is! String ||
+      mottoValue.trim().isEmpty ||
+      mottoValue.trim().length > 120) {
+    return MockResponse.error(
+      400,
+      'invalid_motto',
+      'motto must be 1 to 120 characters after trimming',
+      extra: {'parameter': 'motto'},
+    );
+  }
+  final wanted = (payload['name'] as String).trim().toLowerCase();
+  for (final record in teamRecords) {
+    if (record.name.toLowerCase() == wanted) {
+      return MockResponse.error(
+        400,
+        'duplicate_name',
+        'A team with this name exists',
+        extra: {'parameter': 'name', 'id': record.id},
+      );
+    }
+  }
+  final next = ((context.store[_createdKey] as int?) ?? 0) + 1;
+  context.store[_createdKey] = next;
+  return MockResponse(201, {'id': 'tm-$next'});
+}
+
+const String _createdKey = 'teams.created';
 
 /// The parsed int, [fallback] when absent, or null when invalid.
 int? _intParam(
