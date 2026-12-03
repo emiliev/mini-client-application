@@ -65,7 +65,9 @@ class Catalogue {
       }
       for (final s in m.synth?.sections ?? const <SynthSection>[]) {
         if (!resources.containsKey(s.resource)) {
-          throw CatalogueError('${m.id}: unknown section resource ${s.resource}');
+          throw CatalogueError(
+            '${m.id}: unknown section resource ${s.resource}',
+          );
         }
       }
     }
@@ -74,14 +76,16 @@ class Catalogue {
         Extra('${(e as YamlMap)['path']}', '${e['why']}'),
     ];
     final wiring = <String, String>{
-      for (final e in _map(doc, 'wiring_groups').entries) '${e.key}': '${e.value}',
+      for (final e in _map(doc, 'wiring_groups').entries)
+        '${e.key}': '${e.value}',
     };
     return Catalogue._(groups, modules, resources, extras, wiring);
   }
 
   /// Loads `catalogue.yaml` from [toolDir] (`tool/mcgen`).
-  factory Catalogue.load(String toolDir) =>
-      Catalogue.parse(File(p.join(toolDir, 'catalogue.yaml')).readAsStringSync());
+  factory Catalogue.load(String toolDir) => Catalogue.parse(
+    File(p.join(toolDir, 'catalogue.yaml')).readAsStringSync(),
+  );
 
   /// Domain group -> its domains (plan 01 section 6.2).
   final Map<String, List<String>> groups;
@@ -152,7 +156,8 @@ class CatalogueModule {
       for (final e in groups.entries) {
         if (e.value.contains(domain)) group = e.key;
       }
-      if (group == null) throw CatalogueError('$id: domain $domain has no group');
+      if (group == null)
+        throw CatalogueError('$id: domain $domain has no group');
     }
     final synth = m['synth'];
     return CatalogueModule._(
@@ -161,7 +166,9 @@ class CatalogueModule {
       layer: _str(m, 'layer'),
       purpose: _str(m, 'purpose'),
       dependsOn: _str(m, 'depends_on'),
-      generators: [for (final g in (m['generators'] as YamlList?) ?? const []) '$g'],
+      generators: [
+        for (final g in (m['generators'] as YamlList?) ?? const []) '$g',
+      ],
       archetype: _str(m, 'archetype'),
       size: m['size'] as String?,
       handLoc: m['hand_loc'] as int,
@@ -240,7 +247,10 @@ class SynthHints {
       resource: m['resource'] as String?,
       title: m['title'] == null
           ? null
-          : Bilingual('${(m['title'] as YamlMap)['en']}', '${(m['title'] as YamlMap)['de']}'),
+          : Bilingual(
+              '${(m['title'] as YamlMap)['en']}',
+              '${(m['title'] as YamlMap)['de']}',
+            ),
       kind: m['kind'] as String?,
       choices: [for (final c in (m['choices'] as YamlList?) ?? const []) '$c'],
       rows: [
@@ -337,7 +347,8 @@ class Resource {
       throw CatalogueError('resource name $name must be lower_snake');
     }
     final words = [
-      for (final w in m['words'] as YamlList) [for (final x in w as YamlList) '$x'],
+      for (final w in m['words'] as YamlList)
+        [for (final x in w as YamlList) '$x'],
     ];
     if (words.length != 2 || words.any((w) => w.isEmpty)) {
       throw CatalogueError('resource $name: words must be two non-empty lists');
@@ -421,14 +432,22 @@ class ResourceField {
     final name = _str(m, 'name');
     final type = _str(m, 'type');
     if (!const {'String', 'int', 'bool'}.contains(type)) {
-      throw CatalogueError('resource $resource.$name: type must be String, int or bool');
+      throw CatalogueError(
+        'resource $resource.$name: type must be String, int or bool',
+      );
     }
-    final values = [for (final v in (m['values'] as YamlList?) ?? const []) '$v'];
+    final values = [
+      for (final v in (m['values'] as YamlList?) ?? const []) '$v',
+    ];
     if (type == 'String' && values.isEmpty) {
-      throw CatalogueError('resource $resource.$name: a String field needs values');
+      throw CatalogueError(
+        'resource $resource.$name: a String field needs values',
+      );
     }
     if (type == 'int' && (m['min'] == null || m['max'] == null)) {
-      throw CatalogueError('resource $resource.$name: an int field needs min and max');
+      throw CatalogueError(
+        'resource $resource.$name: an int field needs min and max',
+      );
     }
     return ResourceField._(
       name,
@@ -475,7 +494,13 @@ class ResourceCreate {
 
 /// One text field of a create request.
 class CreateField {
-  const CreateField(this.name, this.label, this.labelDe, this.max, this.example);
+  const CreateField(
+    this.name,
+    this.label,
+    this.labelDe,
+    this.max,
+    this.example,
+  );
 
   final String name;
   final String label;

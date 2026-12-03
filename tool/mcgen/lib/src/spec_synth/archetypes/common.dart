@@ -29,7 +29,12 @@ class Nouns {
 }
 
 /// An l10n string map.
-Map<String, Object?> str(String key, String description, String en, String de) => {
+Map<String, Object?> str(
+  String key,
+  String description,
+  String en,
+  String de,
+) => {
   'key': key,
   'description': description,
   'text': {'en': en, 'de': de},
@@ -37,7 +42,12 @@ Map<String, Object?> str(String key, String description, String en, String de) =
 
 /// The DTO of [r]'s wire shape: every field `toJson` writes, in its order,
 /// so a contract test's round trip is byte for byte.
-Map<String, Object?> dtoEntity(Resource r, Nouns n, {required String doc, bool image = true}) => {
+Map<String, Object?> dtoEntity(
+  Resource r,
+  Nouns n, {
+  required String doc,
+  bool image = true,
+}) => {
   'name': n.dto,
   'json': true,
   'doc': doc,

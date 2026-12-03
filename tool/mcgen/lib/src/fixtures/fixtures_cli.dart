@@ -28,14 +28,18 @@ int runFixtures(
     return 64;
   }
   if (opts.rest.isNotEmpty) {
-    err.writeln('mcgen fixtures: takes no arguments besides --root and --check');
+    err.writeln(
+      'mcgen fixtures: takes no arguments besides --root and --check',
+    );
     return 64;
   }
   final root = opts.option('root') != null
       ? p.normalize(p.absolute(cwd, opts.option('root')))
       : findRepoRoot(cwd);
   if (root == null) {
-    err.writeln('mcgen fixtures: no root: pass --root, or run inside a git checkout');
+    err.writeln(
+      'mcgen fixtures: no root: pass --root, or run inside a git checkout',
+    );
     return 64;
   }
   final tool = toolDir == null ? ToolLayout.current() : ToolLayout(toolDir);

@@ -33,17 +33,24 @@ SynthResult synthDashboard(SynthContext c) {
   final hints = c.m.synth;
   final title = hints?.title;
   if (hints == null || title == null || hints.sections.length < 2) {
-    throw SynthError('${c.m.id}: a dashboard needs synth.title and two synth.sections or more');
+    throw SynthError(
+      '${c.m.id}: a dashboard needs synth.title and two synth.sections or more',
+    );
   }
   final sections = [
-    for (final s in hints.sections) _Section(s, c.catalogue.resources[s.resource]!),
+    for (final s in hints.sections)
+      _Section(s, c.catalogue.resources[s.resource]!),
   ];
   for (final x in sections) {
     if (x.s.label.contains(',') || x.s.de.contains(',')) {
-      throw SynthError('${c.m.id}: section ${x.s.name}: a label has a comma, which `the sections are {..}` splits on');
+      throw SynthError(
+        '${c.m.id}: section ${x.s.name}: a label has a comma, which `the sections are {..}` splits on',
+      );
     }
     if (x.r.image == null) {
-      throw SynthError('${c.m.id}: section ${x.s.name}: resource ${x.r.name} has no image; a section card shows one');
+      throw SynthError(
+        '${c.m.id}: section ${x.s.name}: resource ${x.r.name} has no image; a section card shows one',
+      );
     }
   }
   final items = {for (final x in sections) x.n.pascal};
@@ -64,14 +71,32 @@ SynthResult synthDashboard(SynthContext c) {
     str(c.key('Title'), 'The page title.', title.en, title.de),
     {
       'key': c.key('SectionLoading'),
-      'description': "Screen-reader label of a section's skeleton while it loads.",
-      'placeholders': {'section': {'type': 'String'}},
+      'description':
+          "Screen-reader label of a section's skeleton while it loads.",
+      'placeholders': {
+        'section': {'type': 'String'},
+      },
       'text': {'en': 'Loading {section}', 'de': 'Wird geladen: {section}'},
     },
     for (final x in sections) ...[
-      str(c.key(x.pascal), 'Header of the ${x.s.label.toLowerCase()} section.', x.s.label, x.s.de),
-      str(c.key('${x.pascal}Error'), "The ${x.s.label.toLowerCase()} section's error card title.", 'The ${x.r.items} could not be loaded.', '${x.r.itemsDe} konnten nicht geladen werden.'),
-      str(c.key('${x.pascal}Empty'), 'The ${x.s.label.toLowerCase()} section when there are none.', 'No ${x.r.items} right now.', 'Gerade keine ${x.r.itemsDe}.'),
+      str(
+        c.key(x.pascal),
+        'Header of the ${x.s.label.toLowerCase()} section.',
+        x.s.label,
+        x.s.de,
+      ),
+      str(
+        c.key('${x.pascal}Error'),
+        "The ${x.s.label.toLowerCase()} section's error card title.",
+        'The ${x.r.items} could not be loaded.',
+        '${x.r.itemsDe} konnten nicht geladen werden.',
+      ),
+      str(
+        c.key('${x.pascal}Empty'),
+        'The ${x.s.label.toLowerCase()} section when there are none.',
+        'No ${x.r.items} right now.',
+        'Gerade keine ${x.r.itemsDe}.',
+      ),
     ],
   ];
 
@@ -93,7 +118,8 @@ SynthResult synthDashboard(SynthContext c) {
     },
     {
       'id': 'MC-${c.module}-02',
-      'title': 'A failing section shows its own error and Retry recovers only it',
+      'title':
+          'A failing section shows its own error and Retry recovers only it',
       'steps': [
         'Given the backend runs the scenario ${q('${failing.r.name}.server_error')}',
         'When I open the $pageWords',
@@ -147,12 +173,27 @@ SynthResult synthDashboard(SynthContext c) {
   };
 
   final spec = {
-    ...c.head('dashboard', '${c.m.purpose} (synthesised from the catalogue, sections ${sections.map((x) => x.s.name).join(', ')}).'),
+    ...c.head(
+      'dashboard',
+      '${c.m.purpose} (synthesised from the catalogue, sections ${sections.map((x) => x.s.name).join(', ')}).',
+    ),
     'deps': [
-      'dio', 'mc_api_client', 'mc_api_errors', 'mc_ds_buttons', 'mc_ds_cards', 'mc_ds_layout', //
-      'mc_ds_navigation', 'mc_ds_theme', 'mc_ds_tokens', 'mc_l10n_core', 'mc_media', 'mc_prelude',
+      'dio',
+      'mc_api_client',
+      'mc_api_errors',
+      'mc_ds_buttons',
+      'mc_ds_cards',
+      'mc_ds_layout', //
+      'mc_ds_navigation',
+      'mc_ds_theme',
+      'mc_ds_tokens',
+      'mc_l10n_core',
+      'mc_media',
+      'mc_prelude',
     ],
-    'dev_deps': [...{...packages, 'mc_fixtures_media', 'mc_mocked_backend', 'mocktail'}]..sort(),
+    'dev_deps': [
+      ...{...packages, 'mc_fixtures_media', 'mc_mocked_backend', 'mocktail'},
+    ]..sort(),
     'owned': [
       'lib/src/domain/model/${snakeCase(prefix)}.dart',
       'lib/src/domain/repository/**',
@@ -162,17 +203,26 @@ SynthResult synthDashboard(SynthContext c) {
     'keep': [for (final x in sections) '${x.name}.open'],
     'navigator': {
       'name': '${c.pascal}Navigator',
-      'doc': 'What ${c.module} needs from outside: intents in the feature\'s own\nlanguage, never routes (plan 01 §4.1). Only blocs call it.',
+      'doc':
+          'What ${c.module} needs from outside: intents in the feature\'s own\nlanguage, never routes (plan 01 §4.1). Only blocs call it.',
       'outbound': [for (final x in sections) 'open${x.n.pascal}(${x.n.id})'],
     },
-    'l10n': {'locales': ['en', 'de', 'en_XA'], 'strings': strings},
+    'l10n': {
+      'locales': ['en', 'de', 'en_XA'],
+      'strings': strings,
+    },
     'bdd': [
       {
         'feature': c.module,
         'title': title.en,
-        'description': Block(wrap('${c.m.purpose}. Each section loads, fails and retries on its own, and a tap hands its item over to the app.')),
+        'description': Block(
+          wrap(
+            '${c.m.purpose}. Each section loads, fails and retries on its own, and a tap hands its item over to the app.',
+          ),
+        ),
         'background': [
-          for (final (i, x) in sections.indexed) '${i == 0 ? 'Given' : 'And'} ${serves(x)}',
+          for (final (i, x) in sections.indexed)
+            '${i == 0 ? 'Given' : 'And'} ${serves(x)}',
         ],
         'scenarios': scenarios,
       },
@@ -185,7 +235,11 @@ SynthResult synthDashboard(SynthContext c) {
       'screens': {'home': c.module},
       'ids': [
         for (final x in sections)
-          {'name': x.n.id, 'type': 'int', 'doc': "A ${x.r.item}'s id in this feature's own vocabulary."},
+          {
+            'name': x.n.id,
+            'type': 'int',
+            'doc': "A ${x.r.item}'s id in this feature's own vocabulary.",
+          },
       ],
       'sections': [
         for (final x in sections)
@@ -210,11 +264,20 @@ SynthResult synthDashboard(SynthContext c) {
       // The architecture test's bound on the pure files: an id, a bloc, its
       // event and state per section, plus the model, analytics, repository,
       // flow scope, flow state, navigator and section base (4 x N + 7).
-      'tests': {'page': page, 'tag_barrel': c.m.id, 'min_pure': '${4 * sections.length + 4}'},
+      'tests': {
+        'page': page,
+        'tag_barrel': c.m.id,
+        'min_pure': '${4 * sections.length + 4}',
+      },
     },
   };
   return SynthResult(
-    render(spec, c.header('${sections.length} list sections over the catalogue resources; owned first writes from zz_db_a\'s shape')),
+    render(
+      spec,
+      c.header(
+        '${sections.length} list sections over the catalogue resources; owned first writes from zz_db_a\'s shape',
+      ),
+    ),
     ownedFiles: _owned(c, sections, prefix, kc, packages),
   );
 }
@@ -234,12 +297,14 @@ Map<String, String> _owned(
   out['lib/src/domain/model/$modelFile.dart'] = [
     ...[
       "import 'package:mc_media/mc_media.dart';",
-      for (final x in sections) "import 'package:$mod/src/domain/model/${snakeCase(x.n.id)}.dart';",
+      for (final x in sections)
+        "import 'package:$mod/src/domain/model/${snakeCase(x.n.id)}.dart';",
     ]..sort(),
     '',
     '// What the sections show. Plain domain models: the wire shape is read',
     '// here, by hand (`fromJson`), so the module needs no JSON codegen.',
-    for (final x in sections) '''
+    for (final x in sections)
+      '''
 
 /// A ${x.r.item} as the ${x.name} section shows it.
 final class ${x.n.pascal} {
@@ -256,11 +321,13 @@ final class ${x.n.pascal} {
   final ${x.n.id} id;
   final String ${x.r.title};
   final ApiImage ${x.r.image};
-}'''.trimRight(),
+}'''
+          .trimRight(),
     '',
   ].join('\n');
 
-  out['lib/src/domain/repository/${mod}_repository.dart'] = '''
+  out['lib/src/domain/repository/${mod}_repository.dart'] =
+      '''
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:mc_api_client/mc_api_client.dart';
@@ -322,19 +389,20 @@ String failureMessage(ApiFailure failure, McL10nCoreL10n core) =>
       .replaceAll('<<L10n>>', l10nClass);
 
   for (final x in sections) {
-    out['lib/src/presentation/widget/${snakeCase(x.name)}_section.dart'] = _sectionWidget
-        .replaceAll('<<module>>', mod)
-        .replaceAll('<<Prefix>>', prefix)
-        .replaceAll('<<prefix_snake>>', modelFile)
-        .replaceAll('<<kc>>', kc)
-        .replaceAll('<<Name>>', x.pascal)
-        .replaceAll('<<name>>', x.name)
-        .replaceAll('<<name_snake>>', snakeCase(x.name))
-        .replaceAll('<<Item>>', x.n.pascal)
-        .replaceAll('<<item>>', x.n.camel)
-        .replaceAll('<<title>>', x.r.title)
-        .replaceAll('<<image>>', x.r.image!)
-        .replaceAll('<<camel>>', c.camel);
+    out['lib/src/presentation/widget/${snakeCase(x.name)}_section.dart'] =
+        _sectionWidget
+            .replaceAll('<<module>>', mod)
+            .replaceAll('<<Prefix>>', prefix)
+            .replaceAll('<<prefix_snake>>', modelFile)
+            .replaceAll('<<kc>>', kc)
+            .replaceAll('<<Name>>', x.pascal)
+            .replaceAll('<<name>>', x.name)
+            .replaceAll('<<name_snake>>', snakeCase(x.name))
+            .replaceAll('<<Item>>', x.n.pascal)
+            .replaceAll('<<item>>', x.n.camel)
+            .replaceAll('<<title>>', x.r.title)
+            .replaceAll('<<image>>', x.r.image!)
+            .replaceAll('<<camel>>', c.camel);
   }
 
   final fixtureImports = [
@@ -379,12 +447,14 @@ String failureMessage(ApiFailure failure, McL10nCoreL10n core) =>
       .replaceAll('<<sections>>', sections.map((x) => "'${x.name}'").join(', '))
       .replaceAll(
         '<<register>>',
-        [for (final s in sets) '  $s.forEach(McFixtureSets.register);'].join('\n'),
+        [for (final s in sets) '  $s.forEach(McFixtureSets.register);']
+            .join('\n'),
       );
 
   for (final x in sections) {
     final file = 'the_app_was_asked_to_open_${snakeCase(x.n.camel)}_times';
-    out['test/feature/step/$file.dart'] = '''
+    out['test/feature/step/$file.dart'] =
+        '''
 import 'package:flutter_test/flutter_test.dart';
 
 import '../util/${mod}_env.dart';

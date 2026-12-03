@@ -19,17 +19,21 @@ Directory fixtureRoot(String tag) {
     final name = p.basename(d.path);
     if (!name.startsWith('mc_fixtures_')) continue;
     for (final rel in listTree(d.path)) {
-      if (rel.startsWith('lib/src/generated/') || rel == 'fixtures/generated_routes.json') continue;
+      if (rel.startsWith('lib/src/generated/') ||
+          rel == 'fixtures/generated_routes.json')
+        continue;
       // Text only: the art is not what this test is about.
       if (!RegExp(r'\.(dart|md|json|yaml)$').hasMatch(rel)) continue;
-      final out = File(p.join(root.path, 'utility', name, rel))..parent.createSync(recursive: true);
+      final out = File(p.join(root.path, 'utility', name, rel))
+        ..parent.createSync(recursive: true);
       out.writeAsBytesSync(File(p.join(d.path, rel)).readAsBytesSync());
     }
   }
   return root;
 }
 
-String read(Directory root, String rel) => File(p.join(root.path, rel)).readAsStringSync();
+String read(Directory root, String rel) =>
+    File(p.join(root.path, rel)).readAsStringSync();
 
 void main() {
   test('T-0087 fixtures: a second run writes nothing and --check is clean', () {
@@ -58,39 +62,68 @@ void main() {
     const pkg = 'utility/mc_fixtures_characters';
     expect(
       read(root, '$pkg/lib/mc_fixtures_characters.dart'),
-      contains("export 'package:mc_fixtures_characters/src/generated/generated.dart';"),
+      contains(
+        "export 'package:mc_fixtures_characters/src/generated/generated.dart';",
+      ),
     );
-    expect(read(root, '$pkg/lib/src/fixture_sets.dart'), contains('...charactersGeneratedFixtureSets,'));
+    expect(
+      read(root, '$pkg/lib/src/fixture_sets.dart'),
+      contains('...charactersGeneratedFixtureSets,'),
+    );
     final contract = read(root, '$pkg/CONTRACT.md');
     expect(contract, contains('`characters.teams`'));
     expect(contract, contains('`characters.teams_empty`'));
     expect(
-      read(root, 'utility/mc_fixtures_identity/lib/src/handlers/identity_handlers.dart'),
+      read(
+        root,
+        'utility/mc_fixtures_identity/lib/src/handlers/identity_handlers.dart',
+      ),
       contains('...generatedFavouriteKinds,'),
     );
     final teams = read(root, '$pkg/lib/src/generated/teams.dart');
-    expect(teams, contains("name: 'Amber Brigade'"), reason: 'the first title of the catalogue words');
+    expect(
+      teams,
+      contains("name: 'Amber Brigade'"),
+      reason: 'the first title of the catalogue words',
+    );
     expect(teams, contains("'GET /v1/teams/:id'"));
   });
 
   test('T-0087 fixtures: --check names a file a hand edit changed', () {
     final root = fixtureRoot('check');
     expect(mcgen(['fixtures', '--root', root.path]).code, 0);
-    File(p.join(root.path, 'utility/mc_fixtures_characters/lib/src/generated/teams.dart'))
-        .writeAsStringSync('// edited\n');
+    File(
+      p.join(
+        root.path,
+        'utility/mc_fixtures_characters/lib/src/generated/teams.dart',
+      ),
+    ).writeAsStringSync('// edited\n');
     final r = mcgen(['fixtures', '--check', '--root', root.path]);
     expect(r.code, 1);
-    expect(r.out, contains('utility/mc_fixtures_characters/lib/src/generated/teams.dart: out of date'));
+    expect(
+      r.out,
+      contains(
+        'utility/mc_fixtures_characters/lib/src/generated/teams.dart: out of date',
+      ),
+    );
   });
 
   test('T-0087 fixtures: a resource never takes a route a hand-written domain serves', () {
     final root = fixtureRoot('collide');
-    final routes = File(p.join(root.path, 'utility/mc_fixtures_platform/fixtures/routes.json'));
+    final routes = File(
+      p.join(root.path, 'utility/mc_fixtures_platform/fixtures/routes.json'),
+    );
     routes.writeAsStringSync(
-      routes.readAsStringSync().replaceFirst('"GET /v1/flags"', '"GET /v1/flags", "GET /v1/teams/:teamId"'),
+      routes.readAsStringSync().replaceFirst(
+        '"GET /v1/flags"',
+        '"GET /v1/flags", "GET /v1/teams/:teamId"',
+      ),
     );
     final r = mcgen(['fixtures', '--root', root.path]);
     expect(r.code, 1);
-    expect(r.err, contains('GET /v1/teams/:id is already served by mc_fixtures_platform'));
+    expect(
+      r.err,
+      contains('GET /v1/teams/:id is already served by mc_fixtures_platform'),
+    );
   });
 }

@@ -17,7 +17,9 @@ SynthResult synthListDetail(SynthContext c) {
   final rng = c.rng.fork('ld');
   final pageSize = rng.pick(const [20, 24]);
   if (titles.length < pageSize * 2 + 2) {
-    throw SynthError('${c.m.id}: resource ${r.name} has ${titles.length} records; a list needs ${pageSize * 2 + 2}');
+    throw SynthError(
+      '${c.m.id}: resource ${r.name} has ${titles.length} records; a list needs ${pageSize * 2 + 2}',
+    );
   }
   final first = titles[0];
   final tapped = titles[rng.nextInt(4)];
@@ -29,20 +31,55 @@ SynthResult synthListDetail(SynthContext c) {
 
   final strings = [
     str(c.key('Title'), 'Title of the ${n.items} list.', title.en, title.de),
-    str(c.key('Loading'), 'Screen-reader label while the first page loads.', 'Loading ${n.items}', '${n.itemsDe} werden geladen'),
-    str(c.key('EmptyTitle'), 'Title of the empty list.', 'No ${n.items} yet', 'Noch keine ${n.itemsDe}'),
-    str(c.key('EmptyMessage'), 'Message below the empty-list title.', 'New ${n.items} will show up here.', 'Neue ${n.itemsDe} erscheinen hier.'),
-    str(c.key('ErrorTitle'), 'Title when the first page fails.', '${capitalise(n.items)} could not be loaded', '${n.itemsDe} konnten nicht geladen werden'),
-    str(c.key('LoadMoreFailed'), 'Footer text when a later page fails.', 'Could not load more ${n.items}.', 'Weitere ${n.itemsDe} konnten nicht geladen werden.'),
-    str(c.key('PreviewOpenDetails'), "Button on the preview that opens the ${n.item}'s page.", 'Open details', 'Details öffnen'),
+    str(
+      c.key('Loading'),
+      'Screen-reader label while the first page loads.',
+      'Loading ${n.items}',
+      '${n.itemsDe} werden geladen',
+    ),
+    str(
+      c.key('EmptyTitle'),
+      'Title of the empty list.',
+      'No ${n.items} yet',
+      'Noch keine ${n.itemsDe}',
+    ),
+    str(
+      c.key('EmptyMessage'),
+      'Message below the empty-list title.',
+      'New ${n.items} will show up here.',
+      'Neue ${n.itemsDe} erscheinen hier.',
+    ),
+    str(
+      c.key('ErrorTitle'),
+      'Title when the first page fails.',
+      '${capitalise(n.items)} could not be loaded',
+      '${n.itemsDe} konnten nicht geladen werden',
+    ),
+    str(
+      c.key('LoadMoreFailed'),
+      'Footer text when a later page fails.',
+      'Could not load more ${n.items}.',
+      'Weitere ${n.itemsDe} konnten nicht geladen werden.',
+    ),
+    str(
+      c.key('PreviewOpenDetails'),
+      "Button on the preview that opens the ${n.item}'s page.",
+      'Open details',
+      'Details öffnen',
+    ),
     if (rng.chance(0.5))
       {
         'key': c.key('Shown'),
-        'description': 'How many ${n.items} the list holds (not shown yet; checks gen-l10n takes the plural).',
-        'placeholders': {'count': {'type': 'int'}},
+        'description':
+            'How many ${n.items} the list holds (not shown yet; checks gen-l10n takes the plural).',
+        'placeholders': {
+          'count': {'type': 'int'},
+        },
         'text': {
-          'en': '{count, plural, =0{No ${n.items}} =1{One ${n.item}} other{{count} ${n.items}}}',
-          'de': '{count, plural, =0{Keine ${n.itemsDe}} =1{${n.oneDe}} other{{count} ${n.itemsDe}}}',
+          'en':
+              '{count, plural, =0{No ${n.items}} =1{One ${n.item}} other{{count} ${n.items}}}',
+          'de':
+              '{count, plural, =0{Keine ${n.itemsDe}} =1{${n.oneDe}} other{{count} ${n.itemsDe}}}',
         },
       },
   ];
@@ -117,7 +154,10 @@ SynthResult synthListDetail(SynthContext c) {
   ];
 
   final spec = {
-    ...c.head('list_detail', '${c.m.purpose} (synthesised from the catalogue, resource ${r.name}).'),
+    ...c.head(
+      'list_detail',
+      '${c.m.purpose} (synthesised from the catalogue, resource ${r.name}).',
+    ),
     'entities': [
       {
         'name': n.pascal,
@@ -127,7 +167,12 @@ SynthResult synthListDetail(SynthContext c) {
           {'name': r.image!, 'type': 'ApiImage'},
         ],
       },
-      dtoEntity(r, n, doc: 'One ${n.item} as `GET /v1/${r.path}` sends it (`mcgen fixtures`, resource ${r.name}).'),
+      dtoEntity(
+        r,
+        n,
+        doc:
+            'One ${n.item} as `GET /v1/${r.path}` sends it (`mcgen fixtures`, resource ${r.name}).',
+      ),
       imageDtoEntity(n, r),
     ],
     'endpoints': [
@@ -147,20 +192,29 @@ SynthResult synthListDetail(SynthContext c) {
       'doc': 'What ${c.module} needs from outside.',
       'outbound': ['open${n.pascal}(${n.id})'],
     },
-    'l10n': {'locales': ['en', 'de', 'en_XA'], 'strings': strings},
+    'l10n': {
+      'locales': ['en', 'de', 'en_XA'],
+      'strings': strings,
+    },
     'rules': [
       {
         'id': 'previewTitle',
         'kind': 'classifier',
         'doc': 'Tapping a ${n.item} previews that ${n.item}.',
-        'examples': [for (final t in outline) {'tap': t, 'expect': t}],
+        'examples': [
+          for (final t in outline) {'tap': t, 'expect': t},
+        ],
       },
     ],
     'bdd': [
       {
         'feature': c.module,
         'title': 'Browse ${n.items}',
-        'description': Block(wrap('${c.m.purpose}. Fans page through the ${n.items}, preview one and open it.')),
+        'description': Block(
+          wrap(
+            '${c.m.purpose}. Fans page through the ${n.items}, preview one and open it.',
+          ),
+        ),
         'background': "Given the backend serves ${q(f.defaultSet)}",
         'scenarios': scenarios,
         'outlines': [
@@ -168,7 +222,11 @@ SynthResult synthListDetail(SynthContext c) {
             'id': 'MC-${c.module}-08',
             'rule': 'previewTitle',
             'title': 'Tapping a ${n.item} previews that ${n.item}',
-            'steps': [openStep, 'And I tap {<tap>}', 'Then I see the ${n.item} preview for {<expect>}'],
+            'steps': [
+              openStep,
+              'And I tap {<tap>}',
+              'Then I see the ${n.item} preview for {<expect>}',
+            ],
           },
         ],
       },
@@ -203,11 +261,19 @@ SynthResult synthListDetail(SynthContext c) {
       },
       'mappers': [
         {'dto': n.dto, 'to': n.pascal},
-        {'dto': n.imageDto, 'to': 'ApiImage', 'via': {'variant': 'ImageVariant.fromWire'}},
+        {
+          'dto': n.imageDto,
+          'to': 'ApiImage',
+          'via': {'variant': 'ImageVariant.fromWire'},
+        },
       ],
       'preview': {
         'actions': [
-          {'event': 'openDetails', 'calls': 'open${n.pascal}', 'doc': '"Open details": hand over to the app.'},
+          {
+            'event': 'openDetails',
+            'calls': 'open${n.pascal}',
+            'doc': '"Open details": hand over to the app.',
+          },
         ],
       },
       'tests': {
@@ -223,7 +289,14 @@ SynthResult synthListDetail(SynthContext c) {
       },
     },
   };
-  return SynthResult(render(spec, c.header('the shape of the zz_ld_probe: a paged grid, a preview, one hand-over')));
+  return SynthResult(
+    render(
+      spec,
+      c.header(
+        'the shape of the zz_ld_probe: a paged grid, a preview, one hand-over',
+      ),
+    ),
+  );
 }
 
 Map<String, Object?> imageDtoEntity(Nouns n, Resource r) => {

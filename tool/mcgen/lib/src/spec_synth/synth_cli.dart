@@ -53,7 +53,9 @@ int runSpecSynth(
       ? p.normalize(p.absolute(cwd, opts.option('root')))
       : findRepoRoot(cwd);
   if (root == null) {
-    err.writeln('mcgen spec synth: no root: pass --root, or run inside a git checkout');
+    err.writeln(
+      'mcgen spec synth: no root: pass --root, or run inside a git checkout',
+    );
     return 64;
   }
   final tool = toolDir == null ? ToolLayout.current() : ToolLayout(toolDir);
@@ -94,7 +96,11 @@ int runSpecSynth(
   for (final m in targets) {
     final SynthResult result;
     try {
-      result = synthesise(catalogue, m, seed ?? defaultSeed(globalSeed, m.module));
+      result = synthesise(
+        catalogue,
+        m,
+        seed ?? defaultSeed(globalSeed, m.module),
+      );
     } on SynthError catch (x) {
       err.writeln('mcgen spec synth: $x');
       rc = 1;
@@ -107,7 +113,9 @@ int runSpecSynth(
     final dir = p.join(root, m.treePath);
     final spec = File(p.join(dir, 'mcgen.yaml'));
     if (spec.existsSync() && !opts.flag('force')) {
-      err.writeln('mcgen spec synth: ${m.treePath}/mcgen.yaml exists; pass --force to replace it');
+      err.writeln(
+        'mcgen spec synth: ${m.treePath}/mcgen.yaml exists; pass --force to replace it',
+      );
       rc = 1;
       continue;
     }

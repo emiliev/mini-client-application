@@ -25,19 +25,29 @@ SynthResult synthInteractive(SynthContext c) {
   };
   final itemPascal = pascalCase(item);
   final id = '${itemPascal}Id';
-  final title = c.m.synth?.title ?? Bilingual(_words(c.module), _words(c.module));
+  final title =
+      c.m.synth?.title ?? Bilingual(_words(c.module), _words(c.module));
   final stem = c.module;
   final spec = {
-    ...c.head('interactive', '${c.m.purpose} (synthesised from the catalogue; the engine is hand-written).'),
+    ...c.head(
+      'interactive',
+      '${c.m.purpose} (synthesised from the catalogue; the engine is hand-written).',
+    ),
     'navigator': {
       'name': '${p}Navigator',
-      'doc': "What ${c.module} needs from outside: intents in the feature's own language,\nnever routes (plan 01 section 4.1).",
+      'doc':
+          "What ${c.module} needs from outside: intents in the feature's own language,\nnever routes (plan 01 section 4.1).",
       'outbound': ['open$itemPascal($id)', 'requestSignIn() -> Future<bool>'],
     },
     'l10n': {
       'locales': ['en', 'de', 'en_XA'],
       'strings': [
-        str(c.key('SetupTitle'), "The setup page's app bar title.", title.en, title.de),
+        str(
+          c.key('SetupTitle'),
+          "The setup page's app bar title.",
+          title.en,
+          title.de,
+        ),
         str(c.key('Start'), 'Starts a round.', 'Start', 'Starten'),
       ],
     },
@@ -45,12 +55,20 @@ SynthResult synthInteractive(SynthContext c) {
       {
         'feature': c.module,
         'title': title.en,
-        'description': Block(wrap('${c.m.purpose}. The engine (hand-written) decides what a move does; the flow, the blocs and the hand-over are the archetype\'s.')),
+        'description': Block(
+          wrap(
+            '${c.m.purpose}. The engine (hand-written) decides what a move does; the flow, the blocs and the hand-over are the archetype\'s.',
+          ),
+        ),
         'scenarios': [
           {
             'id': 'MC-${c.module}-01',
             'title': 'A round starts from the setup page',
-            'steps': ['When I open the ${title.en.toLowerCase()}', "And I tap ${q('Start')}", 'Then the round has started'],
+            'steps': [
+              'When I open the ${title.en.toLowerCase()}',
+              "And I tap ${q('Start')}",
+              'Then the round has started',
+            ],
           },
         ],
       },
@@ -59,7 +77,11 @@ SynthResult synthInteractive(SynthContext c) {
       'prefix': p,
       'timed': false,
       'ids': [
-        {'name': id, 'type': 'int', 'doc': "A $item's id in this feature's own vocabulary."},
+        {
+          'name': id,
+          'type': 'int',
+          'doc': "A $item's id in this feature's own vocabulary.",
+        },
       ],
       'request': [
         {'name': 'mode', 'type': 'String'},
@@ -86,17 +108,36 @@ SynthResult synthInteractive(SynthContext c) {
       },
       'play': {
         'fetch': 'fetchRound',
-        'fetch_args': Block('mode: request.mode,\nseed: _seed ??= request.seed ?? _seeds.next(),'),
+        'fetch_args': Block(
+          'mode: request.mode,\nseed: _seed ??= request.seed ?? _seeds.next(),',
+        ),
         'answer': 'moveId',
-        'finished': Block('FinishedRound(\n  round: engine.round,\n  answers: engine.answers,\n  score: engine.score,\n  correct: engine.correct,\n)'),
+        'finished': Block(
+          'FinishedRound(\n  round: engine.round,\n  answers: engine.answers,\n  score: engine.score,\n  correct: engine.correct,\n)',
+        ),
         'view_setup': 'final revealed = engine.revealed;',
       },
       'view': [
-        {'name': 'number', 'type': 'int', 'from': 'engine.index + 1', 'doc': 'From 1.'},
-        {'name': 'answer', 'type': 'AnsweredMove?', 'from': 'revealed', 'doc': 'The judged move, once revealed; null before.'},
+        {
+          'name': 'number',
+          'type': 'int',
+          'from': 'engine.index + 1',
+          'doc': 'From 1.',
+        },
+        {
+          'name': 'answer',
+          'type': 'AnsweredMove?',
+          'from': 'revealed',
+          'doc': 'The judged move, once revealed; null before.',
+        },
         {'name': 'total', 'type': 'int', 'from': 'engine.total'},
         {'name': 'score', 'type': 'int', 'from': 'engine.score'},
-        {'name': 'confirmingQuit', 'type': 'bool', 'from': '_confirmingQuit', 'doc': 'The quit dialog should be open.'},
+        {
+          'name': 'confirmingQuit',
+          'type': 'bool',
+          'from': '_confirmingQuit',
+          'doc': 'The quit dialog should be open.',
+        },
         {'name': 'isLast', 'type': 'bool', 'from': 'engine.isLast'},
       ],
       'results': {
@@ -117,7 +158,12 @@ SynthResult synthInteractive(SynthContext c) {
     },
   };
   return SynthResult(
-    render(spec, c.header('a spec skeleton: the engine and its pages are hand work (F-0078)')),
+    render(
+      spec,
+      c.header(
+        'a spec skeleton: the engine and its pages are hand work (F-0078)',
+      ),
+    ),
     handWork: [
       'the engine ${p}Engine (lib/src/domain/engine/${stem}_engine.dart, ADR-0014: pure Dart, integer arithmetic)',
       'the domain: models, DTOs, API and repository (fetchRound, submit), RoundSeeds, the analytics file',
@@ -127,5 +173,4 @@ SynthResult synthInteractive(SynthContext c) {
   );
 }
 
-String _words(String module) =>
-    capitalise(module.split('_').skip(1).join(' '));
+String _words(String module) => capitalise(module.split('_').skip(1).join(' '));

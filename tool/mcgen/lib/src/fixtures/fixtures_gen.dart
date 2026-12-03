@@ -60,7 +60,9 @@ Map<String, String> renderFixtures(
       pkg,
       resources,
     );
-    other['utility/$pkg/fixtures/generated_routes.json'] = _routesJson(resources);
+    other['utility/$pkg/fixtures/generated_routes.json'] = _routesJson(
+      resources,
+    );
     other.addAll(adoptPackage(root, pkg, resources));
   }
   final identity = adoptFavouriteKinds(root);
@@ -81,7 +83,11 @@ const Set<String> generatedFavouriteKinds = {${kinds.map(dartString).join(', ')}
 }
 
 /// Writes (or with [check], compares) every file. Answers the stale paths.
-List<String> writeFixtures(Map<String, String> files, String root, {required bool check}) {
+List<String> writeFixtures(
+  Map<String, String> files,
+  String root, {
+  required bool check,
+}) {
   final stale = <String>[];
   final paths = files.keys.toList()..sort();
   for (final rel in paths) {
@@ -133,7 +139,10 @@ String _routesJson(List<Resource> resources) {
           'domain': r.name,
           'routes': routesOf(r),
           'scenarios': ['${r.name}.empty', '${r.name}.server_error'],
-          'fixture_sets': [FixtureNames(r).defaultSet, FixtureNames(r).emptySet],
+          'fixture_sets': [
+            FixtureNames(r).defaultSet,
+            FixtureNames(r).emptySet,
+          ],
         },
     ],
   };
@@ -210,7 +219,9 @@ Object fieldValue(Resource r, ResourceField f, int index) {
 
 /// The art of the record at [index]: one of the bundled pictures.
 String imagePath(Resource r, int index) {
-  final n = (splitMix64Mix(fnv1a64('${r.name}/$index/image')) & 0x7fffffff) % artCount;
+  final n =
+      (splitMix64Mix(fnv1a64('${r.name}/$index/image')) & 0x7fffffff) %
+      artCount;
   return 'mock-asset://characters/${'$n'.padLeft(3, '0')}';
 }
 
@@ -230,7 +241,8 @@ String _domainLibrary(Resource r) {
     if (hasImage) ('ApiImage', r.image!, 'The bundled art.'),
     for (final f in r.fields) (_dartType(f), f.name, null),
   ];
-  final ctor = [for (final f in fields) '    required this.${f.$2},'].join('\n');
+  final ctor = [for (final f in fields) '    required this.${f.$2},']
+      .join('\n');
   final decls = [
     for (final f in fields) ...[
       if (f.$3 != null) '  /// ${f.$3}',

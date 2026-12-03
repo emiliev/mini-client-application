@@ -80,10 +80,23 @@ int runMcgen(
   final command = args.first;
   // T-0087: `spec synth` and `fixtures` live in their own files.
   if (command == 'spec' && args.length > 1 && args[1] == 'synth') {
-    return runSpecSynth(args.sublist(2), out: o, err: e, cwd: workDir, toolDir: toolDir);
+    return runSpecSynth(
+      args.sublist(2),
+      out: o,
+      err: e,
+      cwd: workDir,
+      toolDir: toolDir,
+    );
   }
   if (command == 'fixtures') {
-    return runFixtures(args.sublist(1), out: o, err: e, cwd: workDir, dartExecutable: dartExecutable, toolDir: toolDir);
+    return runFixtures(
+      args.sublist(1),
+      out: o,
+      err: e,
+      cwd: workDir,
+      dartExecutable: dartExecutable,
+      toolDir: toolDir,
+    );
   }
   if (_notYet.containsKey(command)) {
     e.writeln('mcgen $command: not yet (${_notYet[command]})');

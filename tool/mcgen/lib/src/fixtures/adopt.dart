@@ -22,7 +22,11 @@ const contractEnd = '<!-- mcgen fixtures: end -->';
 /// Root-relative path -> the adopted content of each hand-written file of
 /// [pkg] that takes in [resources]. A file that is missing or has no place
 /// for the edit is a [CatalogueError].
-Map<String, String> adoptPackage(String root, String pkg, List<Resource> resources) {
+Map<String, String> adoptPackage(
+  String root,
+  String pkg,
+  List<Resource> resources,
+) {
   final short = pkg.replaceFirst('mc_fixtures_', '');
   final out = <String, String>{};
   String read(String rel) {
@@ -47,7 +51,9 @@ Map<String, String> adoptPackage(String root, String pkg, List<Resource> resourc
   final mapName = '${camelCase(short)}FixtureSets';
   final spread = '  ...${camelCase(short)}GeneratedFixtureSets,';
   if (!text.contains(spread)) {
-    final start = text.indexOf('const Map<String, MockDomain Function()> $mapName = {');
+    final start = text.indexOf(
+      'const Map<String, MockDomain Function()> $mapName = {',
+    );
     if (start < 0) throw CatalogueError('$sets declares no const map $mapName');
     final end = text.indexOf('\n};', start);
     text = '${text.substring(0, end)}\n$spread${text.substring(end)}';
@@ -61,18 +67,22 @@ Map<String, String> adoptPackage(String root, String pkg, List<Resource> resourc
 
 /// mc_fixtures_identity's handler with the generated kinds spread in.
 MapEntry<String, String> adoptFavouriteKinds(String root) {
-  const rel = 'utility/mc_fixtures_identity/lib/src/handlers/identity_handlers.dart';
+  const rel =
+      'utility/mc_fixtures_identity/lib/src/handlers/identity_handlers.dart';
   final f = File(p.join(root, rel));
   if (!f.existsSync()) throw CatalogueError('no $rel');
   var text = f.readAsStringSync();
-  const old = "const Set<String> favouriteKinds = {'character', 'comic', 'event', 'series'};";
+  const old =
+      "const Set<String> favouriteKinds = {'character', 'comic', 'event', 'series'};";
   if (text.contains(old)) {
     text = text.replaceFirst(
       old,
       "const Set<String> favouriteKinds = {\n  'character',\n  'comic',\n  'event',\n  'series',\n  ...generatedFavouriteKinds,\n};",
     );
   } else if (!text.contains('...generatedFavouriteKinds')) {
-    throw CatalogueError('$rel: favouriteKinds has a shape `mcgen fixtures` does not know');
+    throw CatalogueError(
+      '$rel: favouriteKinds has a shape `mcgen fixtures` does not know',
+    );
   }
   text = _withDirective(
     text,
@@ -92,10 +102,13 @@ String _withDirective(String text, String directive, String kind) {
   for (var i = 0; i < lines.length; i++) {
     if (lines[i].startsWith('$kind ')) starts.add(i);
   }
-  if (starts.isEmpty) throw StateError('no $kind directive to sort "$directive" among');
+  if (starts.isEmpty)
+    throw StateError('no $kind directive to sort "$directive" among');
   for (final i in starts) {
     final other = RegExp("'([^']+)'").firstMatch(lines[i])?.group(1);
-    if (other != null && other.startsWith('package:') && other.compareTo(uri) > 0) {
+    if (other != null &&
+        other.startsWith('package:') &&
+        other.compareTo(uri) > 0) {
       lines.insert(i, directive);
       return lines.join('\n');
     }
@@ -115,7 +128,8 @@ String _withSection(String text, String section) {
     return '${text.trimRight()}\n\n$section';
   }
   final end = text.indexOf(contractEnd, begin);
-  if (end < 0) throw CatalogueError('CONTRACT.md has "$contractBegin" but no end marker');
+  if (end < 0)
+    throw CatalogueError('CONTRACT.md has "$contractBegin" but no end marker');
   final after = text.substring(end + contractEnd.length);
   return '${text.substring(0, begin)}$section${after.startsWith('\n') ? after.substring(1) : after}';
 }
@@ -140,13 +154,17 @@ String _contractSection(List<Resource> resources) {
       ..writeln()
       ..writeln('### `${r.name}` (`${n.domain}`)')
       ..writeln()
-      ..writeln('${r.doc} ${r.titles.length} records, ids ${r.idBase} to '
-          '${r.idBase + r.titles.length - 1} in `${r.title}` order, from '
-          '`${r.titles.first}` to `${r.titles.last}`.')
+      ..writeln(
+        '${r.doc} ${r.titles.length} records, ids ${r.idBase} to '
+        '${r.idBase + r.titles.length - 1} in `${r.title}` order, from '
+        '`${r.titles.first}` to `${r.titles.last}`.',
+      )
       ..writeln()
       ..writeln('| Route | Answer |')
       ..writeln('|---|---|')
-      ..writeln('| `GET /v1/${r.path}` | the page envelope of `${n.record}.toJson()` |')
+      ..writeln(
+        '| `GET /v1/${r.path}` | the page envelope of `${n.record}.toJson()` |',
+      )
       ..writeln('| `GET /v1/${r.path}/:id` | one `${n.record}.toJson()` |');
     final create = r.create;
     if (create != null) {
@@ -158,8 +176,10 @@ String _contractSection(List<Resource> resources) {
     }
     b
       ..writeln()
-      ..writeln('Scenarios: `${r.name}.empty`, `${r.name}.server_error`. '
-          'Fixture sets: `${n.defaultSet}`, `${n.emptySet}`.');
+      ..writeln(
+        'Scenarios: `${r.name}.empty`, `${r.name}.server_error`. '
+        'Fixture sets: `${n.defaultSet}`, `${n.emptySet}`.',
+      );
   }
   b.writeln(contractEnd);
   return '$b';

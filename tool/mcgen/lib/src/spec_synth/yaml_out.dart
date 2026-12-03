@@ -26,7 +26,9 @@ String toYaml(Map<String, Object?> value, {List<String> comment = const []}) {
 
 const _width = 110;
 
-final _plain = RegExp(r"^[A-Za-z_][A-Za-z0-9 _.()/'’–!?-]*[A-Za-z0-9_.)’'!?]$|^[A-Za-z]$");
+final _plain = RegExp(
+  r"^[A-Za-z_][A-Za-z0-9 _.()/'’–!?-]*[A-Za-z0-9_.)’'!?]$|^[A-Za-z]$",
+);
 const _reserved = {
   'true', 'false', 'yes', 'no', 'on', 'off', 'null', 'y', 'n', //
   'True', 'False', 'Yes', 'No', 'On', 'Off', 'Null', 'Y', 'N',

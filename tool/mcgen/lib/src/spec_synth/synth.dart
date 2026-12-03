@@ -34,7 +34,11 @@ class SynthError implements Exception {
 
 /// One synthesised spec, plus what its module still needs by hand.
 class SynthResult {
-  SynthResult(this.text, {this.handWork = const [], this.ownedFiles = const {}});
+  SynthResult(
+    this.text, {
+    this.handWork = const [],
+    this.ownedFiles = const {},
+  });
 
   /// The `mcgen.yaml`.
   final String text;
@@ -55,9 +59,16 @@ int defaultSeed(int globalSeed, String module) =>
 /// Synthesises [m]'s spec with [seed].
 SynthResult synthesise(Catalogue catalogue, CatalogueModule m, int seed) {
   if (!m.isFeature) {
-    throw SynthError('${m.id} ${m.module}: only features are synthesised (layer ${m.layer})');
+    throw SynthError(
+      '${m.id} ${m.module}: only features are synthesised (layer ${m.layer})',
+    );
   }
-  final ctx = SynthContext(catalogue, m, Rng.seeded(seed, path: m.module), seed);
+  final ctx = SynthContext(
+    catalogue,
+    m,
+    Rng.seeded(seed, path: m.module),
+    seed,
+  );
   return switch (m.archetype) {
     'LD' => synthListDetail(ctx),
     'SC' => synthSectionDetail(ctx),
@@ -93,7 +104,9 @@ class SynthContext {
   Resource get resource {
     final name = m.synth?.resource;
     if (name == null) {
-      throw SynthError('${m.id} ${m.module}: catalogue.yaml gives no synth.resource');
+      throw SynthError(
+        '${m.id} ${m.module}: catalogue.yaml gives no synth.resource',
+      );
     }
     return catalogue.resources[name]!;
   }
@@ -127,10 +140,12 @@ class SynthContext {
   };
 }
 
-String capitalise(String s) => s.isEmpty ? s : '${s[0].toUpperCase()}${s.substring(1)}';
+String capitalise(String s) =>
+    s.isEmpty ? s : '${s[0].toUpperCase()}${s.substring(1)}';
 
 /// `Teams` -> `teams`, keeping acronyms.
-String lower(String s) => s.isEmpty ? s : '${s[0].toLowerCase()}${s.substring(1)}';
+String lower(String s) =>
+    s.isEmpty ? s : '${s[0].toLowerCase()}${s.substring(1)}';
 
 /// The YAML document of [spec] with [comment].
 String render(Map<String, Object?> spec, List<String> comment) =>

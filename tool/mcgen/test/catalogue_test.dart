@@ -41,7 +41,14 @@ int loc(String cell) => cell.endsWith('k')
 /// Every directory with a pubspec.yaml under the package roots.
 Set<String> treePackages() {
   final out = <String>{};
-  for (final top in ['app', 'feature', 'utility', 'tool', 'spike', 'third_party']) {
+  for (final top in [
+    'app',
+    'feature',
+    'utility',
+    'tool',
+    'spike',
+    'third_party',
+  ]) {
     final dir = Directory(p.join(repoRoot, top));
     if (!dir.existsSync()) continue;
     for (final f in dir.listSync(recursive: true)) {
@@ -49,9 +56,13 @@ Set<String> treePackages() {
       final rel = p.posix.joinAll(
         p.split(p.relative(p.dirname(f.path), from: repoRoot)),
       );
-      if (rel.split('/').any(
-        (s) => s.startsWith('.') || const {'build', 'test', 'fixtures'}.contains(s),
-      )) {
+      if (rel
+          .split('/')
+          .any(
+            (s) =>
+                s.startsWith('.') ||
+                const {'build', 'test', 'fixtures'}.contains(s),
+          )) {
         continue;
       }
       // mcgen's test fixtures and bricks are not packages of the app.
@@ -72,10 +83,13 @@ void main() {
   final rows = planRows();
 
   group('T-0087-AC1 catalogue.yaml matches plan 01 section 6.4', () {
-    test('T-0087-AC1 it has every row of the table, in order, and no other', () {
-      expect(rows.length, 172, reason: '169 modules and 3 tooling packages');
-      expect([for (final m in catalogue.modules) m.id], rows.keys.toList());
-    });
+    test(
+      'T-0087-AC1 it has every row of the table, in order, and no other',
+      () {
+        expect(rows.length, 172, reason: '169 modules and 3 tooling packages');
+        expect([for (final m in catalogue.modules) m.id], rows.keys.toList());
+      },
+    );
 
     test('T-0087-AC1 every column equals the table cell', () {
       for (final m in catalogue.modules) {
@@ -91,7 +105,11 @@ void main() {
           reason: '${m.id} generators',
         );
         expect(m.archetype, arch.first, reason: '${m.id} archetype');
-        expect(m.size, arch.length > 1 ? arch[1] : null, reason: '${m.id} size');
+        expect(
+          m.size,
+          arch.length > 1 ? arch[1] : null,
+          reason: '${m.id} size',
+        );
         expect(m.handLoc, loc(c[7]), reason: '${m.id} hand LOC');
         expect(m.testLoc, loc(c[8]), reason: '${m.id} test LOC');
       }
@@ -100,8 +118,14 @@ void main() {
     test('T-0087-AC1 the counts are the plan\'s: 100 features in 7 groups', () {
       final features = catalogue.modules.where((m) => m.isFeature).toList();
       expect(features, hasLength(100));
-      expect(catalogue.modules.where((m) => m.layer.startsWith('utility')), hasLength(52));
-      expect(catalogue.modules.where((m) => m.layer == 'app-lib'), hasLength(8));
+      expect(
+        catalogue.modules.where((m) => m.layer.startsWith('utility')),
+        hasLength(52),
+      );
+      expect(
+        catalogue.modules.where((m) => m.layer == 'app-lib'),
+        hasLength(8),
+      );
       expect(catalogue.modules.where((m) => m.layer == 'app'), hasLength(9));
       // Plan 01 section 6.2's "Features" column.
       final byGroup = <String, int>{};
@@ -122,7 +146,15 @@ void main() {
       for (final f in features) {
         byArch[f.archetype] = (byArch[f.archetype] ?? 0) + 1;
       }
-      expect(byArch, {'LD': 32, 'SC': 21, 'SR': 8, 'FW': 14, 'DB': 7, 'ST': 8, 'IX': 10});
+      expect(byArch, {
+        'LD': 32,
+        'SC': 21,
+        'SR': 8,
+        'FW': 14,
+        'DB': 7,
+        'ST': 8,
+        'IX': 10,
+      });
     });
   });
 
@@ -141,13 +173,16 @@ void main() {
       expect(extras.intersection(paths), isEmpty);
     });
 
-    test('T-0087-AC1 a renamed row exists at its tree path, never at the plan\'s', () {
-      for (final m in catalogue.modules.where((m) => m.tree != null)) {
-        expect(tree, contains(m.tree), reason: m.id);
-        expect(tree, isNot(contains(m.path)), reason: m.id);
-        expect(m.treeNote, isNotNull, reason: '${m.id} says why');
-      }
-    });
+    test(
+      'T-0087-AC1 a renamed row exists at its tree path, never at the plan\'s',
+      () {
+        for (final m in catalogue.modules.where((m) => m.tree != null)) {
+          expect(tree, contains(m.tree), reason: m.id);
+          expect(tree, isNot(contains(m.path)), reason: m.id);
+          expect(m.treeNote, isNotNull, reason: '${m.id} says why');
+        }
+      },
+    );
 
     test('T-0087-AC1 every built feature is in its group\'s domain folder', () {
       for (final m in catalogue.modules.where((m) => m.isFeature)) {
@@ -177,13 +212,24 @@ void main() {
       }
     });
 
-    test('T-0087-AC1 every resource names a fixture package of the catalogue', () {
-      for (final r in catalogue.resources.values) {
-        final m = catalogue.byModule(r.package);
-        expect(m, isNotNull, reason: r.name);
-        expect(m!.archetype, 'UM', reason: '${r.name}: ${r.package} is a fixture domain');
-        expect(r.titles.toSet(), hasLength(r.titles.length), reason: '${r.name} titles are unique');
-      }
-    });
+    test(
+      'T-0087-AC1 every resource names a fixture package of the catalogue',
+      () {
+        for (final r in catalogue.resources.values) {
+          final m = catalogue.byModule(r.package);
+          expect(m, isNotNull, reason: r.name);
+          expect(
+            m!.archetype,
+            'UM',
+            reason: '${r.name}: ${r.package} is a fixture domain',
+          );
+          expect(
+            r.titles.toSet(),
+            hasLength(r.titles.length),
+            reason: '${r.name} titles are unique',
+          );
+        }
+      },
+    );
   });
 }
