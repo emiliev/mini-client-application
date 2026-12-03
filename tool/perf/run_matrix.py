@@ -484,6 +484,7 @@ class Run:
         self.results_path = os.path.join(self.dir, "results.jsonl")
         self.smoke = False
         self.counts_only = False  # battery: counts, hit rates and bytes only, never timings
+        self.shared_machine = False  # counts on a machine other crew are using (no exclusivity)
 
     def record(self, rec):
         rec = dict(rec)
@@ -491,7 +492,9 @@ class Run:
         if self.counts_only:
             rec["counts_only"] = "battery: counts and bytes only, timings not reported"
         # Issue 1: explicit, so counts-only or smoke records can never be averaged with timed ones.
-        rec["timing_valid"] = not (self.counts_only or self.smoke)
+        rec["timing_valid"] = not (self.counts_only or self.smoke or self.shared_machine)
+        if self.shared_machine:
+            rec["shared_machine"] = "counts only on a shared machine: timings never reported"
         with open(self.results_path, "a") as f:
             f.write(json.dumps(rec, sort_keys=True) + "\n")
 
@@ -1087,10 +1090,15 @@ class SmokeLock:
 
 
 def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, n_nr=NR_REPEATS,
-              clean_repeats=CLEAN_REPEATS, smoke=False, counts_only=False, ab_opts=None):
+              clean_repeats=CLEAN_REPEATS, smoke=False, counts_only=False, ab_opts=None,
+              shared_machine=False):
     run = Run(run_id)
     run.smoke = smoke
     run.counts_only = counts_only
+    if shared_machine and not counts_only:
+        # Timed cells keep the exclusive-machine gate exactly as it is.
+        raise ValueError("--shared-machine is only accepted together with --counts-only")
+    run.shared_machine = shared_machine
     if not os.path.exists(os.path.join(run.dir, "env.json")):
         env = envmod.capture(REPO, profile="U", bazel=os.path.join(REPO, "tool", "bazelw"))
         env["bench_version"] = BENCH_VERSION
@@ -1106,11 +1114,13 @@ def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, 
         print("REFUSED: timed runs need AC power with Low Power Mode off: %s" % power_state(),
               file=sys.stderr)
         return 2
-    if not smoke:
+    if not smoke and not shared_machine:
         cooldown(min_s=0, max_extra_s=900)  # the lock refuses at load >= 2 (counts-only too)
     own = []
     failed = []
-    with (SmokeLock(own) if smoke else lockmod.PerfLock(own_output_bases=own)) as lk:
+    # On a shared machine (counts only) other crew's servers are expected: they are recorded
+    # (SmokeLock) but neither refuse the run nor discard repeats, since no timing is reported.
+    with (SmokeLock(own) if smoke or shared_machine else lockmod.PerfLock(own_output_bases=own)) as lk:
         lk.own_output_bases = own  # series add their output bases as they start
         own_bases = own
 
@@ -1192,6 +1202,9 @@ def main(argv=None):
     r.add_argument("--counts-only", action="store_true",
                    help="off AC power: counts, hit rates and byte identity only; every record is "
                         "flagged and its timings are never reported")
+    r.add_argument("--shared-machine", action="store_true",
+                   help="with --counts-only: skip the load wait and the exclusive-machine refusal "
+                        "(other crew may be building); every record is flagged timing-invalid")
     r.add_argument("--smoke", action="store_true",
                    help="untimed smoke: no exclusive lock; numbers are never reported")
     b = sub.add_parser("ab", help="ABBA A/B: --base (A) against this checkout's HEAD (B)")
@@ -1219,7 +1232,7 @@ def main(argv=None):
     if a.cmd == "run":
         try:
             return run_cells(a.run_id, a.cells, a.repeats, a.edits, a.n_null, a.n_nr, a.clean_repeats,
-                             a.smoke, a.counts_only)
+                             a.smoke, a.counts_only, shared_machine=a.shared_machine)
         except lockmod.LockBusy as e:
             print("REFUSED: %s" % e, file=sys.stderr)
             return 2
