@@ -6,7 +6,7 @@
 > the pin `e7163aa` after the drafts before it (the 0001, 0002, 0003 stack). The draft stays valid upstream material; nothing
 > in this repository exercises it any more.
 
-Upstream PR draft for [Mivr/ai_rules_dart](https://github.com/Mivr/ai_rules_dart), not filed yet: there is no GitHub access for upstream ([Q-013](../../open-questions.md#q-013)). The change itself is our patch [[`0003-ext-bdd-generator.patch`](0003-ext-bdd-generator.patch)](0003-ext-bdd-generator.patch), one commit on pin `e7163aa` (v0.28.3). Background: [F-0027](../../findings/F-0027-bdd-generator-under-bazel.md), [T-0029](../../tasks/T-0029-bdd-generator.md).
+Upstream PR draft for [Mivr/ai_rules_dart](https://github.com/Mivr/ai_rules_dart), not filed yet: there is no GitHub access for upstream ([Q-013](../../open-questions.md#q-013)). The change itself is our patch [`0003-ext-bdd-generator.patch`](0003-ext-bdd-generator.patch), one commit on pin `e7163aa` (v0.28.3). Background: [F-0027](../../findings/F-0027-bdd-generator-under-bazel.md), [T-0029](../../tasks/T-0029-bdd-generator.md).
 
 ## PR title
 ext: generate bdd_widget_test widget tests from `.feature` files (`dart/ext/bdd`)

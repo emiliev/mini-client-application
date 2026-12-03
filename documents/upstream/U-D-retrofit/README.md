@@ -10,7 +10,7 @@
 |---|---|
 | Upstream | [Mivr/ai_rules_dart](https://github.com/Mivr/ai_rules_dart) |
 | Base | `e7163aab8f9171f54693cd1b99feb7d3cee9602d` (v0.28.3) |
-| Patch | [[`0001-feat-ext-add-a-retrofit_generator-shim-and-retrofit_.patch`](0001-feat-ext-add-a-retrofit_generator-shim-and-retrofit_.patch)](0001-feat-ext-add-a-retrofit_generator-shim-and-retrofit_.patch) (one commit, `git am`-clean on the base) |
+| Patch | [`0001-feat-ext-add-a-retrofit_generator-shim-and-retrofit_.patch`](0001-feat-ext-add-a-retrofit_generator-shim-and-retrofit_.patch) (one commit, `git am`-clean on the base) |
 | Task / plan | T-0027, plan 03 §4.3 (U-D1), KD7 |
 | Status | **Draft, not sent.** Only the TL pushes or files anything (Q-013: no GitHub access yet) |
 
