@@ -64,6 +64,7 @@ extras:
   - {path: utility/mc_ds_testing, why: "Golden and widget-test helpers of the design system (T-0031)."}
   - {path: tool/build_runner_overlay, why: "The stock generators for mcgen's analysis overlay (T-0080)."}
   - {path: tool/l10n_check, why: "The l10n gate (T-0042)."}
+  - {path: tool/gen, why: "The one way to generate code, behind tool/gen.sh (ADR-0019, T-0086)."}
   - {path: spike/api_envelope, why: "Phase A spike."}
   - {path: spike/bdd_sample, why: "Phase A spike."}
   - {path: spike/di_sample, why: "Phase A spike."}

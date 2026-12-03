@@ -238,7 +238,7 @@ fi
 (cd "$REPO/tool/loc" && "${DART[@]}" pub get --offline > /dev/null 2>&1 && "${DART[@]}" run bin/loc.dart "$ROOT" --include-untracked --json "$LOG/loc.json" > "$LOG/loc.log" 2>&1)
 
 report "" "## Per module" "" \
-  "| module | archetype | synth | gen + analysis | lint | tests passed | source hand / scaffold | test hand / scaffold | generated |" \
+  "| module | archetype | synth | gen + analysis | lint | tests passed | source hand / scaffold | test hand / scaffold | generated (tool/loc counts it per tree, below) |" \
   "|---|---|---|---|---|---|---|---|---|"
 for m in "${MODULES[@]}"; do
   d="$(get "$m" dir)"
@@ -265,8 +265,8 @@ if m is None:
     print('- | - | -'); sys.exit()
 s, t = m.get('source', {}), m.get('test', {})
 g = m.get('generated', {})
-gen = sum(v for v in g.values() if isinstance(v, int)) if isinstance(g, dict) else g
-print(f"{s.get('hand', 0)} / {s.get('scaffold', 0)} | {t.get('hand', 0)} / {t.get('scaffold', 0)} | {gen or 0}")
+gen = (sum(v for v in g.values() if isinstance(v, int)) if isinstance(g, dict) else g) if 'generated' in m else '-'
+print(f"{s.get('hand', 0)} / {s.get('scaffold', 0)} | {t.get('hand', 0)} / {t.get('scaffold', 0)} | {gen}")
 PY
 )"
   arch="$(grep -m1 '^archetype:' "$ROOT/${d:-/nonexistent}/mcgen.yaml" 2>/dev/null | cut -d' ' -f2)"
