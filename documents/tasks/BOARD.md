@@ -5,6 +5,7 @@ _Owned by Tech Lead. Last updated 2026-11-24._ Status values and lifecycle: [fle
 ## Active and recent
 | ID | Title | Status | Owner | Depends on | Branch |
 |---|---|---|---|---|---|
+| [T-0089](T-0089-profiling-campaign-2.md) | Profiling campaign 2: build time and memory without Bazel codegen, app memory at run time, a dev session | **Started** (clean cells done by the TL, F-0089); the rest queued | TL windows + Engineer (Opus) / ADR-0015 | T-0086 | `fleet/T-0089-profiling-campaign-2` |
 | [T-0088](T-0088-rules-migration-plan.md) | Plan the migration to the new `ai_rules_dart` / `ai_rules_flutter` versions (plan and spike only) | Done (`df0acacb`; plan 06, ADR-0020 Proposed) | Engineer (Opus) / TL review | — | `fleet/T-0088-rules-migration-plan` |
 | [T-0087](T-0087-mass-package-generation.md) | Mass-generate packages: catalogue, `mcgen spec synth`, first waves | **In Progress** (part 1 fixed, rebasing onto T-0086; then the waves) | Engineer (Opus) / ADR-0015 | T-0086 for the waves | `fleet/T-0087-mass-package-generation` |
 | [T-0086](T-0086-committed-generated-code.md) | Commit generated code; no code generator in the Bazel build (ADR-0019) | Done (`429ee4f0`; Verifier FAIL on one defect, fixed) | Engineer (Opus) / ADR-0015 + Verifier | T-0084 | `fleet/T-0086-committed-generated-code` |

@@ -1,0 +1,48 @@
+# T-0089: Profiling campaign 2: build time and memory without Bazel codegen, app memory at run time, and a dev session
+
+| Field | Value |
+|---|---|
+| Status | Started by the TL (clean cells done, F-0089); the rest is **Queued**: it waits for the PO's decision on the rules migration (plan 06) and for a crew slot |
+| Owner | Tech Lead for the timed windows; crew: Engineer (Opus) for the harness changes and the runtime measurements |
+| Verification | ADR-0015: `/code-review`, TL merge gates (harness unit tests). The numbers are evidence |
+| Branch | `fleet/T-0089-profiling-campaign-2` (not created yet) |
+| Created | 2026-12-03 |
+| Depends on | T-0086 (merged); T-0082, T-0083 (the harness and its `ab` mode) |
+| Related | P-133, P-135, P-132; F-0082, F-0089; plan 04 §3 (B5), §4, §5, §7; plan 06 (M0, M4) |
+
+## PO request (2026-12-03)
+"Proceed with bazel profiling, especially around build time and RAM usage during the build and while the app is running."
+
+## Done so far (TL, 2026-12-03, run `20261203T1200-S0-N-6de62ee`)
+Clean builds ×3 for B1 (arms D and T), B2, B3 (arms D and T) and B4, plus the bare and instrumented null builds on B1. Results and the comparison with campaign 1 are in [F-0089](../findings/F-0089-clean-builds-after-committed-codegen.md).
+
+## Scope of the rest
+- **In:**
+  1. **Harness, first** (no timed window needed):
+     - fix the `ab` mode issues in P-135 before any A/B is trusted;
+     - teach the edit corpus the regeneration step: an edit to a generator input (E07 freezed field, E09 ARB string, E13 `.feature`) applies the source edit **and** runs `tool/gen.sh` for the package; the regeneration is timed separately from the build;
+     - rewrite the expected rebuilt sets for the tree without codegen, with P-132 (b)'s corrections;
+     - give B2 a body edit that survives AOT (P-132 c).
+  2. **Build cells** (TL-run, AC power, exclusive window): N and NR for B1 to B4; the edit series for B1, B3 and B4, and B2 with the AOT-surviving edit; B4 on arm T; the noise cell again.
+  3. **`DartKernel` worker memory (X-08):** a cap sweep (`--worker_max_multiplex_instances=DartKernel` at 2, 4 and 8, the total worker memory limit, shrink and quit-after-build), measured with the `ab` mode; propose which part of `budget16` becomes the default. This takes over what was left of T-0085.
+  4. **App memory at run time** (new): on a task-owned simulator `mc-T-0089-perf`, created and deleted by the task:
+     - the app process's `phys_footprint` at launch, after a scripted journey (home → characters → a detail page → search → settings → back) and after 60 s idle;
+     - debug (JIT) and profile builds, three launches each;
+     - the Dart heap alongside, from the VM service where the build mode allows it;
+     - the Simulator's own processes reported separately.
+  5. **A dev session** (plan 04 B5 and §7's resident load): with the Simulator and the app running, measure build peak memory and edit times for E01 and E03 on B1, against the same cells with nothing running. Report the total: Bazel tree plus Simulator plus app.
+  6. **Growth:** repeat the clean cells and the null build after each T-0087 wave, with the package count and LOC by class, and fit the exponents (K10) once there are at least three sizes.
+  7. **Report:** a run summary per window, and a finding that updates F-0089 with the edits, the runtime numbers and the worker sweep.
+- **Out:** L2 and L3 (a VM or a real 16 GB Mac), physical devices (Q-014), S4 synthetic workspaces.
+- **If the rules migration goes first** (plan 06): items 2, 3 and 6 run on the new rules; F-0089 is the "before".
+
+## Acceptance criteria
+- **T-0089-AC1:** the `ab` fixes and the regeneration step have unit tests named `test_T_0089_AC1_*`; the rebuilt-set bounds for the new tree are committed before the edit cells run.
+- **T-0089-AC2:** the build matrix is complete with no contaminated cell aggregated.
+- **T-0089-AC3:** the worker sweep table and the proposed `.bazelrc` change, with byte identity and all tests passing under it.
+- **T-0089-AC4:** app memory at launch, after the journey and at idle, for debug and profile builds, with the simulator created and deleted by the task (`simctl list` before and after in the evidence).
+- **T-0089-AC5:** the dev-session cells against their quiet twins.
+- **T-0089-AC6:** the finding and the run summaries; the gates pass.
+
+## Log
+- 2026-12-03: Created (TL). The clean cells were measured in a TL window right after T-0086 merged (F-0089).

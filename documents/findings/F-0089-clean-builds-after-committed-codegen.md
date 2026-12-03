@@ -1,0 +1,70 @@
+# F-0089: Clean builds after committing generated code (campaign 2, first result)
+
+- **Date:** 2026-12-03
+- **Author:** Tech Lead (measured directly with the T-0082 harness; no crew)
+- **Type:** Benchmark
+- **Related:** ADR-0019, T-0086, F-0082 (campaign 1, the "before"), F-0086, P-133, T-0089; run summaries `documents/perf/runs/20261128T1642-S0-N-d510bc9.md` (before) and `documents/perf/runs/20261203T1200-S0-N-6de62ee.md` (after)
+
+## Summary
+Removing every code generator from the Bazel build (T-0086) made clean builds 26 to 75 % faster and cut their peak memory by about half to five sixths. A warm null build went from 3.3 to 4.0 s down to 0.2 s. The dev-loop memory target (6 GiB) is now met by the app build. The whole-repo target (8 GiB) is still missed on the default flags (10.7 to 10.9 GiB) and met with `--config=budget16` on the test build (5.1 GiB). The largest remaining consumer is the `DartKernel` worker pool.
+
+## Method
+- Same machine, harness and protocol as campaign 1 (F-0082 §Method): Apple M4 Pro, 14 cores, 48 GB; a fresh output base and a fresh server per repeat; warm repository cache; no disk cache; AC power; an exclusive window (no other Bazel server, no Simulator; load below 2 before each build).
+- Tree: `origin/main` at `6de62ee4`: T-0086 merged, queue patch `0004` in place, the same 11 features. The rules pins are unchanged (v0.28.3 and v0.30.2).
+- Three repeats per cell. None was contaminated.
+- "Before" is campaign 1's run on `d510bc95`. It has three repeats for B1 (run `20261202T2330-S0-N-af8a78b`) and one fresh-server build for B2, B3 and B4.
+- Two things differ between the trees besides codegen: patch `0004` (analyzer staging), and the committed generated files being ordinary sources. The effect measured here is "the tree as it is now" against campaign 1, not codegen alone.
+
+## Results
+| Build | Arm | Wall, before | Wall, after (median, min to max) | Change | Peak Σfootprint, before | After | Spawns, before → after | CPU s, before → after |
+|---|---|---|---|---|---|---|---|---|
+| B1 sim app | D | 74.1 s (n = 3) | **43.9 s** (42.1 to 44.0) | −41 % | 13.9 GiB | **4.1 GiB** | 755 → 453 | about 770 → 349 |
+| B1 sim app | T (`budget16`) | not measured | 46.3 s (43.9 to 46.4) | | not measured | 3.0 GiB | 453 | 324 |
+| B2 device `App.framework` | D | 68.4 s (n = 1) | **17.4 s** (17.4 to 17.5) | −75 % | 12.7 GiB | **2.1 GiB** | → 170 | 514 → 51 |
+| B3 host tests | D | 157.3 s (n = 1) | **116.4 s** (109.0 to 116.6) | −26 % | 21.2 GiB | **10.9 GiB** | → 2,416 | 1,256 → 908 |
+| B3 host tests | T | not measured | 130.5 s (128.6 to 144.9) | | not measured | **5.1 GiB** | 2,416 | 670 |
+| B4 lint | D | 94.4 s (n = 1) | **61.5 s** (60.2 to 63.7) | −35 % | 22.2 GiB | **10.7 GiB** | → 2,401 | 945 → 520 |
+| B1 null build, warm | D | 3.35 s, 0 spawns | **0.20 s** bare, 0.17 s instrumented, 0 spawns | −94 % | 13.5 GiB resident | 4.0 GiB resident | 0 | |
+
+Instrumentation (profile, BEP, exec log) adds nothing measurable to a null build: 0.17 s against 0.20 s.
+
+### Where the memory is now (Σ per class at its own peak, MiB)
+| Cell | kernel_worker | bazel-server | analyzer | flutter_tester | native | dart_other |
+|---|---|---|---|---|---|---|
+| B1 D | 3,484 | 795 | | | 1,662 | 619 |
+| B1 T | 2,325 | 797 | | | 1,592 | 564 |
+| B2 D | 801 | 623 | | | | 530 (plus `frontend_server` 823) |
+| B3 D | 5,643 | 1,878 | 1,637 | 1,849 | | 2,029 |
+| B3 T | 1,973 | 1,263 | 1,348 | 1,051 | | 1,577 |
+| B4 D | 6,156 | 1,982 | 2,156 | | | 1,694 |
+
+The codegen class is gone: it was 8.2 to 9.9 GiB in campaign 1. `kernel_worker` (the `DartKernel` multiplex workers, F-0082 H9) is now more than half of every whole-repo peak.
+
+### Critical paths
+- **B1** (35 s of 44 s): one `DartKernel` module compile of a pub package closure, 23 s.
+- **B2:** the whole-program `FlutterKernelCompile`, 7.3 s of 14.9 s.
+- **B3:** `characters_search:bdd_test`, 38.8 s of 77 s. `TestRunner` is 418 s of spawn time, `DartKernel` 248 s.
+- **B4:** a kernel module compile, 25.8 s of 42 s.
+
+## What the caps cost
+`--config=budget16` halves the test build's peak (10.9 → 5.1 GiB) for 12 % more wall time (116 → 131 s) and less CPU. On the app build it saves 1.1 GiB for 2.4 s. The config still names the codegen mnemonics, which are now dead; plan 04 §7.2 should drop them.
+
+## Against plan 04's targets (S2 targets; this tree is about S0)
+| KPI | Now | Target | |
+|---|---|---|---|
+| K2.1 null build, warm | 0.2 s | ≤ 1 s | **met** (was the largest miss) |
+| K7 dev loop | B1 clean 4.1 GiB (arm D), 3.0 GiB (arm T) | ≤ 6 GiB | **met** for clean; edits not measured yet |
+| K7 whole repo | 10.7 to 10.9 GiB (arm D); 5.1 GiB (B3, arm T) | ≤ 8 GiB | missed on arm D, met on arm T for B3; B4 on arm T not measured |
+| K1 clean times | 17 to 116 s | 8 to 12 min | met, on a tree a fifth of the target size |
+
+## Not measured yet (T-0089)
+- Incremental edits. The edit corpus needs a regeneration step for edits to generator inputs (a freezed field, an ARB string, a `.feature`), and the expected rebuilt sets were written for the codegen tree.
+- B4 on arm T; B2 and B4 null builds; null builds after a restart.
+- The app's memory while it runs, and a build while the Simulator and the app are running.
+- The cost that moved out of the build: `tool/gen.sh --all` takes about 86 s by the T-0086 engineer's measurement, and `--check --all` took 209 to 336 s in the TL's merge gates on a shared machine. Neither is a timed measurement.
+
+## Implications
+- The 16 GB goal now depends on the `DartKernel` worker pool (X-08), not on codegen. The first experiment is a cap sweep on `--worker_max_multiplex_instances=DartKernel`, with a view to making part of `budget16` the default.
+- The first critical-path lever for B1 and B4 is the single 23 to 26 s pub-closure kernel module compile.
+- Campaign 1's incremental findings H1, H4 and H5 no longer apply to this tree; they remain upstream material (U-0001).
+- If the rules migration goes ahead (plan 06), these numbers are the "before" for its M0 step: the new rules change the kernel compiler, so every figure here will move.
