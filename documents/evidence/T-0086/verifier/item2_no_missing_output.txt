@@ -1,0 +1,19 @@
+{'part': 88, 'feature': 37, 'main': 0, 'arb': 12, 'init': 26, 'route': 17}
+MISSING injectable config tool/gen/lib/src/gen.config.dart (from tool/gen/lib/src/gen.dart)
+INIT outside lib/src/di: tool/gen/lib/src/gen.dart
+MISSING injectable config tool/gen/lib/src/workspace.config.dart (from tool/gen/lib/src/workspace.dart)
+INIT outside lib/src/di: tool/gen/lib/src/workspace.dart
+MISSING part tool/mcgen/lib/src/emit/feature_dashboard/<<file>>_bloc.freezed.dart (from tool/mcgen/lib/src/emit/feature_dashboard/blocs.dart)
+MISSING part tool/mcgen/lib/src/emit/feature_dashboard/<<file>>_bloc.freezed.dart (from tool/mcgen/lib/src/emit/feature_dashboard/blocs.dart)
+MISSING part tool/mcgen/lib/src/emit/feature_dashboard/<<file>>.freezed.dart (from tool/mcgen/lib/src/emit/feature_dashboard/blocs.dart)
+MISSING injectable config tool/mcgen/lib/src/emit/feature_dashboard/flow.config.dart (from tool/mcgen/lib/src/emit/feature_dashboard/flow.dart)
+INIT outside lib/src/di: tool/mcgen/lib/src/emit/feature_dashboard/flow.dart
+MISSING injectable config tool/mcgen/lib/src/emit/feature_interactive/flow.config.dart (from tool/mcgen/lib/src/emit/feature_interactive/flow.dart)
+INIT outside lib/src/di: tool/mcgen/lib/src/emit/feature_interactive/flow.dart
+MISSING injectable config tool/mcgen/lib/src/emit/feature_settings/flow.config.dart (from tool/mcgen/lib/src/emit/feature_settings/flow.dart)
+INIT outside lib/src/di: tool/mcgen/lib/src/emit/feature_settings/flow.dart
+MISSING injectable config tool/mcgen/lib/src/wire/groups.config.dart (from tool/mcgen/lib/src/wire/groups.dart)
+INIT outside lib/src/di: tool/mcgen/lib/src/wire/groups.dart
+MISSING injectable config tool/mcgen/lib/src/wire/spec_groups.config.dart (from tool/mcgen/lib/src/wire/spec_groups.dart)
+INIT outside lib/src/di: tool/mcgen/lib/src/wire/spec_groups.dart
+MISSING part tool/mcgen/test/a.freezed.dart (from tool/mcgen/test/imports_test.dart)

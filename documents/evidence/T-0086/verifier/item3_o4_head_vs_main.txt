@@ -1,0 +1,350 @@
+compared (in both): 20097
+identical raw bytes: 19416 differ raw: 681
+identical after path normalisation: 19666 differ: 431
+only base: 1321 only branch: 100
+
+== differing by class:
+      57 .dill
+      46 testlogs:test.xml
+      41 .yaml
+      23 .dart_analyzer_summary.sum
+      15 .format_manifest
+       1 .zip
+       1 .ipa
+
+== differing files:
+   darwin_arm64-fastbuild-ST-bdcb722b2755/bin/spike/di_sample/di_sample.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild-ST-bdcb722b2755/bin/utility/mc_paging/copywith_barrel_test.dart_analyze.format_manifest
+   darwin_arm64-fastbuild-ST-bdcb722b2755/bin/utility/mc_paging/copywith_barrel_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild-ST-bdcb722b2755/bin/utility/mc_paging/copywith_barrel_test.precompiled/utility/mc_paging/test/copywith_barrel_test.dart.vm_test.vm.app.dill
+   darwin_arm64-fastbuild-ST-bdcb722b2755/bin/utility/mc_paging/debounced_query_test.precompiled/utility/mc_paging/test/debounced_query_test.dart.vm_test.vm.app.dill
+   darwin_arm64-fastbuild-ST-bdcb722b2755/bin/utility/mc_paging/mc_paging.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild-ST-bdcb722b2755/bin/utility/mc_paging/mc_paging.kmod/1.dill
+   darwin_arm64-fastbuild-ST-bdcb722b2755/bin/utility/mc_paging/mc_paging.koutline/1.dill
+   darwin_arm64-fastbuild-ST-bdcb722b2755/bin/utility/mc_paging/paged_state_test.precompiled/utility/mc_paging/test/paged_state_test.dart.vm_test.vm.app.dill
+   darwin_arm64-fastbuild-ST-bdcb722b2755/bin/utility/mc_paging/paging_controller_test.precompiled/utility/mc_paging/test/paging_controller_test.dart.vm_test.vm.app.dill
+   darwin_arm64-fastbuild-ST-bdcb722b2755/bin/utility/mc_paging/search_history_test.precompiled/utility/mc_paging/test/search_history_test.dart.vm_test.vm.app.dill
+   darwin_arm64-fastbuild-ST-bdcb722b2755/testlogs/utility/mc_paging/copywith_barrel_test/test.xml
+   darwin_arm64-fastbuild-ST-bdcb722b2755/testlogs/utility/mc_paging/debounced_query_test/test.xml
+   darwin_arm64-fastbuild-ST-bdcb722b2755/testlogs/utility/mc_paging/paged_state_test/test.xml
+   darwin_arm64-fastbuild-ST-bdcb722b2755/testlogs/utility/mc_paging/paging_controller_test/test.xml
+   darwin_arm64-fastbuild-ST-bdcb722b2755/testlogs/utility/mc_paging/search_history_test/test.xml
+   darwin_arm64-fastbuild/bin/app/mini_client/analytics_screens_test.dill
+   darwin_arm64-fastbuild/bin/app/mini_client/app_test.dill
+   darwin_arm64-fastbuild/bin/app/mini_client/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/app/mini_client/bdd_test.dill
+   darwin_arm64-fastbuild/bin/app/mini_client/catalogue_test.dill
+   darwin_arm64-fastbuild/bin/app/mini_client/characters_search_route_test.dill
+   darwin_arm64-fastbuild/bin/app/mini_client/comic_route_test.dill
+   darwin_arm64-fastbuild/bin/app/mini_client/deep_link_back_stack_test.dill
+   darwin_arm64-fastbuild/bin/app/mini_client/links_after_flow_test.dill
+   darwin_arm64-fastbuild/bin/app/mini_client/mini_client_lib.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/app/mini_client/mini_client_lib.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/app/mini_client/not_found_test.dill
+   darwin_arm64-fastbuild/bin/app/mini_client/reading_list_route_test.dill
+   darwin_arm64-fastbuild/bin/app/mini_client/search_route_test.dill
+   darwin_arm64-fastbuild/bin/app/mini_client/settings_route_test.dill
+   darwin_arm64-fastbuild/bin/app/mini_client/sign_in_guard_app_test.dill
+   darwin_arm64-fastbuild/bin/app/mini_client/store_route_test.dill
+   darwin_arm64-fastbuild/bin/app/mini_client/trivia_route_test.dill
+   darwin_arm64-fastbuild/bin/app/sandbox/universe_sandbox/universe_sandbox_links_test.dill
+   darwin_arm64-fastbuild/bin/app/sandbox/universe_sandbox/universe_sandbox_router_test.dill
+   darwin_arm64-fastbuild/bin/app/wiring/account_wiring/account_wiring.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/app/wiring/account_wiring/account_wiring.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/app/wiring/account_wiring/account_wiring.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/app/wiring/chronicle_wiring/chronicle_wiring.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/app/wiring/chronicle_wiring/chronicle_wiring.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/app/wiring/chronicle_wiring/chronicle_wiring.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/app/wiring/commerce_wiring/commerce_wiring.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/app/wiring/commerce_wiring/commerce_wiring.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/app/wiring/commerce_wiring/commerce_wiring.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/app/wiring/commerce_wiring/routes_test.dill
+   darwin_arm64-fastbuild/bin/app/wiring/discovery_wiring/discovery_wiring.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/app/wiring/discovery_wiring/discovery_wiring.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/app/wiring/discovery_wiring/discovery_wiring.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/app/wiring/discovery_wiring/routes_test.dill
+   darwin_arm64-fastbuild/bin/app/wiring/library_wiring/library_wiring.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/app/wiring/library_wiring/library_wiring.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/app/wiring/library_wiring/library_wiring.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/app/wiring/library_wiring/routes_test.dill
+   darwin_arm64-fastbuild/bin/app/wiring/publishing_wiring/publishing_wiring.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/app/wiring/publishing_wiring/publishing_wiring.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/app/wiring/publishing_wiring/publishing_wiring.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/app/wiring/universe_wiring/routes_test.dill
+   darwin_arm64-fastbuild/bin/app/wiring/universe_wiring/universe_wiring.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/app/wiring/universe_wiring/universe_wiring.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/app/wiring/universe_wiring/universe_wiring.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/auth/auth_signin/auth_signin.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/auth/auth_signin/auth_signin.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/auth/auth_signin/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/characters/characters_details/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/characters/characters_details/characters_details.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/characters/characters_details/characters_details.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/characters/characters_list/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/characters/characters_list/bdd_test.dill
+   darwin_arm64-fastbuild/bin/feature/characters/characters_list/characters_list.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/characters/characters_list/characters_list.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/characters/characters_list/contract_test.dill
+   darwin_arm64-fastbuild/bin/feature/characters/characters_list/flow_scope_test.dill
+   darwin_arm64-fastbuild/bin/feature/characters/characters_list/golden_test.dill
+   darwin_arm64-fastbuild/bin/feature/characters/characters_search/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/characters/characters_search/bdd_test.dill
+   darwin_arm64-fastbuild/bin/feature/characters/characters_search/characters_search.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/characters/characters_search/characters_search.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/characters/characters_search/contract_test.dill
+   darwin_arm64-fastbuild/bin/feature/characters/characters_search/flow_scope_test.dill
+   darwin_arm64-fastbuild/bin/feature/comics/comics_details/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/comics/comics_details/comics_details.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/comics/comics_details/comics_details.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/discovery/discovery_search/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/discovery/discovery_search/bdd_test.dill
+   darwin_arm64-fastbuild/bin/feature/discovery/discovery_search/discovery_search.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/discovery/discovery_search/discovery_search.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/discovery/discovery_search/flow_scope_test.dill
+   darwin_arm64-fastbuild/bin/feature/discovery/discovery_search/golden_test.dill
+   darwin_arm64-fastbuild/bin/feature/library/library_reading_list_editor/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/library/library_reading_list_editor/bdd_test.dill
+   darwin_arm64-fastbuild/bin/feature/library/library_reading_list_editor/flow_scope_test.dill
+   darwin_arm64-fastbuild/bin/feature/library/library_reading_list_editor/golden_test.dill
+   darwin_arm64-fastbuild/bin/feature/library/library_reading_list_editor/library_reading_list_editor.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/library/library_reading_list_editor/library_reading_list_editor.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/settings/settings_appearance/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/settings/settings_appearance/settings_appearance.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/settings/settings_appearance/settings_appearance.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/settings/settings_home/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/settings/settings_home/settings_home.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/settings/settings_home/settings_home.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/store/store_home/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/store/store_home/bdd_test.dill
+   darwin_arm64-fastbuild/bin/feature/store/store_home/contract_test.dill
+   darwin_arm64-fastbuild/bin/feature/store/store_home/flow_scope_test.dill
+   darwin_arm64-fastbuild/bin/feature/store/store_home/golden_test.dill
+   darwin_arm64-fastbuild/bin/feature/store/store_home/store_home.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/store/store_home/store_home.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/trivia/trivia_quiz/_engine.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/trivia/trivia_quiz/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/trivia/trivia_quiz/trivia_quiz.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/trivia/trivia_quiz/trivia_quiz.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/spike/api_envelope/api_envelope.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/spike/api_envelope/api_envelope.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/spike/bdd_sample/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/spike/di_sample/di_sample.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/spike/di_sample/di_sample.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/spike/di_sample/di_sample.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/spike/hello/hello_lib.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/spike/hello/hello_lib.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/spike/retrofit_api/retrofit_api.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/spike/retrofit_api/retrofit_api.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/utility/mc_api_client/mc_api_client.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/utility/mc_api_client/mc_api_client.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/utility/mc_ds_lists/golden_test.dill
+   darwin_arm64-fastbuild/bin/utility/mc_ds_lists/paged_grid_test.dill
+   darwin_arm64-fastbuild/bin/utility/mc_ds_lists/paged_list_test.dill
+   darwin_arm64-fastbuild/bin/utility/mc_l10n_core/mc_l10n_core.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/utility/mc_l10n_core/mc_l10n_core.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/utility/mc_paging/mc_paging.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/utility/mc_paging/mc_paging.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/utility/mc_paging/mc_paging.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/utility/mc_paging/mc_paging.flutter.kmod/1.dill
+   darwin_arm64-fastbuild/bin/utility/mc_paging/mc_paging.flutter.koutline/1.dill
+   darwin_arm64-fastbuild/bin/utility/mc_paging/mc_paging.kmod/1.dill
+   darwin_arm64-fastbuild/bin/utility/mc_paging/mc_paging.koutline/1.dill
+   darwin_arm64-fastbuild/testlogs/app/mini_client/analytics_screens_test/test.xml
+   darwin_arm64-fastbuild/testlogs/app/mini_client/app_test/test.xml
+   darwin_arm64-fastbuild/testlogs/app/mini_client/bdd_test/test.xml
+   darwin_arm64-fastbuild/testlogs/app/mini_client/catalogue_test/test.xml
+   darwin_arm64-fastbuild/testlogs/app/mini_client/characters_search_route_test/test.xml
+   darwin_arm64-fastbuild/testlogs/app/mini_client/comic_route_test/test.xml
+   darwin_arm64-fastbuild/testlogs/app/mini_client/deep_link_back_stack_test/test.xml
+   darwin_arm64-fastbuild/testlogs/app/mini_client/links_after_flow_test/test.xml
+   darwin_arm64-fastbuild/testlogs/app/mini_client/not_found_test/test.xml
+   darwin_arm64-fastbuild/testlogs/app/mini_client/reading_list_route_test/test.xml
+   darwin_arm64-fastbuild/testlogs/app/mini_client/search_route_test/test.xml
+   darwin_arm64-fastbuild/testlogs/app/mini_client/settings_route_test/test.xml
+   darwin_arm64-fastbuild/testlogs/app/mini_client/sign_in_guard_app_test/test.xml
+   darwin_arm64-fastbuild/testlogs/app/mini_client/store_route_test/test.xml
+   darwin_arm64-fastbuild/testlogs/app/mini_client/trivia_route_test/test.xml
+   darwin_arm64-fastbuild/testlogs/app/sandbox/universe_sandbox/universe_sandbox_links_test/test.xml
+   darwin_arm64-fastbuild/testlogs/app/sandbox/universe_sandbox/universe_sandbox_router_test/test.xml
+   darwin_arm64-fastbuild/testlogs/app/wiring/commerce_wiring/routes_test/test.xml
+   darwin_arm64-fastbuild/testlogs/app/wiring/discovery_wiring/routes_test/test.xml
+   darwin_arm64-fastbuild/testlogs/app/wiring/library_wiring/routes_test/test.xml
+   darwin_arm64-fastbuild/testlogs/app/wiring/universe_wiring/routes_test/test.xml
+   darwin_arm64-fastbuild/testlogs/feature/characters/characters_list/bdd_test/test.xml
+   darwin_arm64-fastbuild/testlogs/feature/characters/characters_list/contract_test/test.xml
+   darwin_arm64-fastbuild/testlogs/feature/characters/characters_list/flow_scope_test/test.xml
+   darwin_arm64-fastbuild/testlogs/feature/characters/characters_list/golden_test/test.xml
+   darwin_arm64-fastbuild/testlogs/feature/characters/characters_search/bdd_test/test.xml
+   darwin_arm64-fastbuild/testlogs/feature/characters/characters_search/contract_test/test.xml
+   darwin_arm64-fastbuild/testlogs/feature/characters/characters_search/flow_scope_test/test.xml
+   darwin_arm64-fastbuild/testlogs/feature/discovery/discovery_search/bdd_test/test.xml
+   darwin_arm64-fastbuild/testlogs/feature/discovery/discovery_search/flow_scope_test/test.xml
+   darwin_arm64-fastbuild/testlogs/feature/discovery/discovery_search/golden_test/test.xml
+   darwin_arm64-fastbuild/testlogs/feature/library/library_reading_list_editor/bdd_test/test.xml
+   darwin_arm64-fastbuild/testlogs/feature/library/library_reading_list_editor/flow_scope_test/test.xml
+   darwin_arm64-fastbuild/testlogs/feature/library/library_reading_list_editor/golden_test/test.xml
+   darwin_arm64-fastbuild/testlogs/feature/store/store_home/bdd_test/test.xml
+   darwin_arm64-fastbuild/testlogs/feature/store/store_home/contract_test/test.xml
+   darwin_arm64-fastbuild/testlogs/feature/store/store_home/flow_scope_test/test.xml
+   darwin_arm64-fastbuild/testlogs/feature/store/store_home/golden_test/test.xml
+   darwin_arm64-fastbuild/testlogs/utility/mc_ds_lists/golden_test/test.xml
+   darwin_arm64-fastbuild/testlogs/utility/mc_ds_lists/paged_grid_test/test.xml
+   darwin_arm64-fastbuild/testlogs/utility/mc_ds_lists/paged_list_test/test.xml
+   ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e/bin/app/mini_client/mini_client_app.dill
+   ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e/bin/app/mini_client/mini_client_ios-intermediates/unprocessed_archive.zip
+   ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e/bin/app/mini_client/mini_client_ios.ipa
+   ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e/bin/utility/mc_paging/mc_paging.app_debug.flutter.kmod/1.dill
+   ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e/bin/utility/mc_paging/mc_paging.app_debug.flutter.koutline/1.dill
+   ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e/bin/utility/mc_paging/mc_paging.kmod/1.dill
+   ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e/bin/utility/mc_paging/mc_paging.koutline/1.dill
+
+== raw-only differences (normalised equal): 250
+
+== only base by class:
+     542 .json
+     329 .dart
+     138 .yaml
+     135 .txt
+      64 .part
+      47 .dart_analyzer_summary.sum
+      29 .format_manifest
+      29 .formatted
+       3 .analyzed
+       1 scaffold
+       1 .dill
+       1 .import_check
+       1 .repo_mapping
+       1 .runfiles_manifest
+
+== only branch:
+   darwin_arm64-fastbuild/bin/app/mini_client/analytics_screens_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/mini_client/analytics_screens_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/mini_client/app_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/mini_client/app_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/mini_client/bdd_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/mini_client/bdd_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/mini_client/catalogue_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/mini_client/catalogue_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/mini_client/characters_search_route_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/mini_client/characters_search_route_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/mini_client/comic_route_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/mini_client/comic_route_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/mini_client/deep_link_back_stack_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/mini_client/deep_link_back_stack_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/mini_client/links_after_flow_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/mini_client/links_after_flow_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/mini_client/mini_client_lib.flutter.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/mini_client/mini_client_lib.flutter.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/mini_client/not_found_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/mini_client/not_found_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/mini_client/reading_list_route_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/mini_client/reading_list_route_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/mini_client/search_route_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/mini_client/search_route_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/mini_client/settings_route_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/mini_client/settings_route_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/mini_client/sign_in_guard_app_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/mini_client/sign_in_guard_app_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/mini_client/store_route_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/mini_client/store_route_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/mini_client/trivia_route_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/mini_client/trivia_route_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/sandbox/universe_sandbox/universe_sandbox_lib.flutter.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/sandbox/universe_sandbox/universe_sandbox_lib.flutter.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/sandbox/universe_sandbox/universe_sandbox_links_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/sandbox/universe_sandbox/universe_sandbox_links_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/sandbox/universe_sandbox/universe_sandbox_router_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/sandbox/universe_sandbox/universe_sandbox_router_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/wiring/commerce_wiring/commerce_wiring.flutter.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/wiring/commerce_wiring/commerce_wiring.flutter.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/wiring/commerce_wiring/routes_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/wiring/commerce_wiring/routes_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/wiring/discovery_wiring/discovery_wiring.flutter.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/wiring/discovery_wiring/discovery_wiring.flutter.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/wiring/discovery_wiring/routes_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/wiring/discovery_wiring/routes_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/wiring/library_wiring/library_wiring.flutter.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/wiring/library_wiring/library_wiring.flutter.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/wiring/library_wiring/routes_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/wiring/library_wiring/routes_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/wiring/universe_wiring/routes_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/wiring/universe_wiring/routes_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/app/wiring/universe_wiring/universe_wiring.flutter.kmod-0.params
+   darwin_arm64-fastbuild/bin/app/wiring/universe_wiring/universe_wiring.flutter.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/feature/characters/characters_list/bdd_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/feature/characters/characters_list/bdd_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/feature/characters/characters_list/flow_scope_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/feature/characters/characters_list/flow_scope_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/feature/characters/characters_list/golden_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/feature/characters/characters_list/golden_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/feature/characters/characters_search/bdd_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/feature/characters/characters_search/bdd_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/feature/characters/characters_search/flow_scope_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/feature/characters/characters_search/flow_scope_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/feature/discovery/discovery_search/bdd_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/feature/discovery/discovery_search/bdd_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/feature/discovery/discovery_search/contract_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/feature/discovery/discovery_search/contract_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/feature/discovery/discovery_search/flow_scope_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/feature/discovery/discovery_search/flow_scope_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/feature/discovery/discovery_search/golden_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/feature/discovery/discovery_search/golden_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/feature/library/library_reading_list_editor/bdd_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/feature/library/library_reading_list_editor/bdd_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/feature/library/library_reading_list_editor/bloc_guards_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/feature/library/library_reading_list_editor/bloc_guards_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/feature/library/library_reading_list_editor/contract_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/feature/library/library_reading_list_editor/contract_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/feature/library/library_reading_list_editor/flow_scope_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/feature/library/library_reading_list_editor/flow_scope_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/feature/library/library_reading_list_editor/golden_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/feature/library/library_reading_list_editor/golden_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/feature/store/store_home/bdd_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/feature/store/store_home/bdd_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/feature/store/store_home/contract_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/feature/store/store_home/contract_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/feature/store/store_home/flow_scope_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/feature/store/store_home/flow_scope_test.flutter_entry.kmod.unused_inputs
+   darwin_arm64-fastbuild/bin/feature/store/store_home/golden_test.flutter_entry.kmod-0.params
+   darwin_arm64-fastbuild/bin/feature/store/store_home/golden_test.flutter_entry.kmod.unused_inputs
+   ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e/bin/app/mini_client/mini_client_app.flutter_entry.kmod-0.params
+   ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e/bin/app/mini_client/mini_client_app.flutter_entry.kmod.unused_inputs
+   ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e/bin/app/wiring/commerce_wiring/commerce_wiring.app_debug.flutter.kmod-0.params
+   ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e/bin/app/wiring/commerce_wiring/commerce_wiring.app_debug.flutter.kmod.unused_inputs
+   ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e/bin/app/wiring/discovery_wiring/discovery_wiring.app_debug.flutter.kmod-0.params
+   ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e/bin/app/wiring/discovery_wiring/discovery_wiring.app_debug.flutter.kmod.unused_inputs
+   ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e/bin/app/wiring/library_wiring/library_wiring.app_debug.flutter.kmod-0.params
+   ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e/bin/app/wiring/library_wiring/library_wiring.app_debug.flutter.kmod.unused_inputs
+   ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e/bin/app/wiring/universe_wiring/universe_wiring.app_debug.flutter.kmod-0.params
+   ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e/bin/app/wiring/universe_wiring/universe_wiring.app_debug.flutter.kmod.unused_inputs
+
+== class counts compared:
+    6914 .png
+    3764 .dill
+    2254 .json
+    1469 .txt
+    1303 .yaml
+     524 .ttf
+     334 .frag
+     331 .import_check
+     326 .analyzed
+     300 .format_manifest
+     300 .formatted
+     250 .repo_mapping
+     250 .runfiles_manifest
+     249 .dart
+     247 testlogs:test.log
+     247 testlogs:test.xml
+     167 .bin
+     167 .Z
+     134 .flutter_import_check
+     107 .dart_analyzer_summary.sum
+      82 .coverage_generated
+      82 .package_roots
+       9 .plist
+       8 .nib
+       3 .o
+       3 .swiftconstvalues
+       3 .zip
+       2 bin
+       2 .otf

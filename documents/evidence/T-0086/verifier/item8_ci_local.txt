@@ -1,0 +1,34 @@
+tool/ci/ci.sh (MC_BAZEL_STARTUP=--output_base=/tmp/mc-ob-T-0086-verifier-branch), gate table without the seconds column:
+| Check | Result | Required |
+| pub.dev archive | sha256 matches | sha256 matches |
+| lib/ vs archive | lib/ = archive + 0001-navigation-channel-and-popscope.patch (39 changed lines) | archive + the patch |
+| LICENSE vs archive | byte-equal | byte-equal |
+| BUILD / BUILD.bazel / *.bzl naming `pub_deps//:flow_builder` | none | none |
+| pubspec.yaml declaring flow_builder with a source | none | none |
+| flow_builder entries in pubspec.lock | 0 | 0 |
+| # | Gate | Result |
+| 1 | rules_fork.sh check | PASS |
+| 2 | bazel test //... | PASS |
+| 3 | bazel build lint //... | PASS |
+| 4 | mc_arch_check | PASS |
+| 5 | format gate | PASS |
+| 6 | mcgen analyze, test, wire and buildgen --check | PASS |
+| 7 | l10n_check | PASS |
+| 8 | flow_builder provenance | PASS |
+| 9 | no direct overlays | PASS |
+| 10 | sim app build | PASS |
+| 11 | app-tagged tests | PASS |
+| | total | PASS |
+ci exit=0
+
+Generator work dirs (.dart_tool/mc_gen) mtimes, newest three, before and after ci.sh (identical = tool/gen.sh never ran):
+1796286036 .dart_tool/mc_gen/settings_home
+1796286036 .dart_tool/mc_gen/store_home
+1796286036 .dart_tool/mc_gen/trivia_quiz
+--
+1796286036 .dart_tool/mc_gen/settings_home
+1796286036 .dart_tool/mc_gen/store_home
+1796286036 .dart_tool/mc_gen/trivia_quiz
+
+Gate logs naming tool/gen.sh, build_runner, gen-l10n or a codegen mnemonic:
+  none

@@ -1,0 +1,123 @@
+=== freezed: field added to Product (feature/store/store_home/lib/src/domain/model/store.dart)
+  --check exit=1
+    STALE feature/store/store_home/lib/src/domain/model/store.freezed.dart
+    GEN_CHECK FAILED packages=1 stale=1 missing=0 orphaned=0
+  regenerate exit=0
+    GEN feature/store/store_home: wrote 1, unchanged 19, removed 0
+  --check after regenerate exit=0
+    GEN_CHECK ok packages=1
+  restored: feature/store/store_home identical to the clean tree
+=== json_serializable: field added to ApiPage (utility/mc_api_client/lib/src/api_page.dart)
+  --check exit=1
+    STALE utility/mc_api_client/lib/src/api_page.g.dart
+    GEN_CHECK FAILED packages=1 stale=1 missing=0 orphaned=0
+  regenerate exit=0
+    GEN utility/mc_api_client: wrote 1, unchanged 0, removed 0
+  --check after regenerate exit=0
+    GEN_CHECK ok packages=1
+  restored: utility/mc_api_client identical to the clean tree
+=== retrofit: method added to ComicsDetailsApi (feature/comics/comics_details/lib/src/domain/api/comics_details_api.dart)
+  --check exit=1
+    STALE feature/comics/comics_details/lib/src/domain/api/comics_details_api.g.dart
+    GEN_CHECK FAILED packages=1 stale=1 missing=0 orphaned=0
+  regenerate exit=0
+    GEN feature/comics/comics_details: wrote 1, unchanged 13, removed 0
+  --check after regenerate exit=0
+    GEN_CHECK ok packages=1
+  restored: feature/comics/comics_details identical to the clean tree
+=== injectable: constructor parameter added to StoreHomeRepository
+  --check exit=1
+    STALE feature/store/store_home/lib/src/di/di_initializer.config.dart
+    GEN_CHECK FAILED packages=1 stale=1 missing=0 orphaned=0
+  regenerate exit=0
+    GEN feature/store/store_home: wrote 1, unchanged 19, removed 0
+  --check after regenerate exit=0
+    GEN_CHECK ok packages=1
+  restored: feature/store/store_home identical to the clean tree
+=== go_router_builder: query parameter added to PlaceholderRoute (app/mini_client/lib/src/router/app_routes.dart)
+  --check exit=1
+    STALE app/mini_client/lib/src/router/app_routes.g.dart
+    GEN_CHECK FAILED packages=1 stale=1 missing=0 orphaned=0
+  regenerate exit=0
+    GEN app/mini_client: wrote 1, unchanged 2, removed 0
+  --check after regenerate exit=0
+    GEN_CHECK ok packages=1
+  restored: app/mini_client identical to the clean tree
+=== gen-l10n: string added to store_home_en.arb
+  --check exit=1
+    STALE feature/store/store_home/lib/src/l10n/store_home_l10n.dart
+    STALE feature/store/store_home/lib/src/l10n/store_home_l10n_de.dart
+    STALE feature/store/store_home/lib/src/l10n/store_home_l10n_en.dart
+    GEN_CHECK FAILED packages=1 stale=3 missing=0 orphaned=0
+  regenerate exit=0
+    GEN feature/store/store_home: wrote 3, unchanged 17, removed 0
+  --check after regenerate exit=0
+    GEN_CHECK ok packages=1
+  restored: feature/store/store_home identical to the clean tree
+=== BDD: scenario added to store_home.feature
+  --check exit=1
+    STALE feature/store/store_home/test/feature/store_home_test.dart
+    GEN_CHECK FAILED packages=1 stale=1 missing=0 orphaned=0
+  regenerate exit=0
+    GEN feature/store/store_home: wrote 1, unchanged 19, removed 0
+  --check after regenerate exit=0
+    GEN_CHECK ok packages=1
+  restored: feature/store/store_home identical to the clean tree
+=== deleted generated file store.freezed.dart
+  --check exit=1
+    MISSING feature/store/store_home/lib/src/domain/model/store.freezed.dart
+    GEN_CHECK FAILED packages=1 stale=0 missing=1 orphaned=0
+  regenerate exit=0
+    GEN feature/store/store_home: wrote 1, unchanged 19, removed 0
+  --check after regenerate exit=0
+    GEN_CHECK ok packages=1
+  restored: feature/store/store_home identical to the clean tree
+=== deleted input store_home_l10n.feature (orphan store_home_l10n_test.dart)
+  --check exit=1
+    STALE feature/store/store_home/test/feature/bdd_test_main.dart
+    ORPHAN feature/store/store_home/test/feature/store_home_l10n_test.dart
+    GEN_CHECK FAILED packages=1 stale=1 missing=0 orphaned=1
+  regenerate exit=0
+    GEN feature/store/store_home: wrote 1, unchanged 18, removed 1
+  --check after regenerate exit=0
+    GEN_CHECK ok packages=1
+  restored: feature/store/store_home identical to the clean tree
+=== deleted input store_home_de.arb (orphan store_home_l10n_de.dart)
+  --check exit=1
+    STALE feature/store/store_home/lib/src/l10n/store_home_l10n.dart
+    ORPHAN feature/store/store_home/lib/src/l10n/store_home_l10n_de.dart
+    GEN_CHECK FAILED packages=1 stale=1 missing=0 orphaned=1
+  regenerate exit=0
+    GEN feature/store/store_home: wrote 1, unchanged 18, removed 1
+  --check after regenerate exit=0
+    GEN_CHECK ok packages=1
+  restored: feature/store/store_home identical to the clean tree
+
+##### attempts to fool the guard
+=== touch an input and its output (no content change): must pass
+  --check exit=0
+    GEN_CHECK ok packages=1
+  restored: feature/store/store_home identical to the clean tree
+=== whitespace-only change inside an input's freezed constructor
+  --check exit=0
+    GEN_CHECK ok packages=1
+  restored: feature/store/store_home identical to the clean tree
+=== whitespace-only change inside a .feature step line
+  --check exit=0
+    GEN_CHECK ok packages=1
+  restored: feature/store/store_home identical to the clean tree
+=== dependency change, --check of the dependent only (feature/store/store_home)
+  --check exit=1
+    STALE feature/store/store_home/lib/src/domain/api/store_home_api.g.dart
+    GEN_CHECK FAILED packages=1 stale=1 missing=0 orphaned=0
+=== dependency change, --check of the dependency only (utility/mc_api_client)
+  --check exit=1
+    gen: utility/mc_api_client: build_runner (main) failed (exit 1):
+=== dependency change, --check of both (utility/mc_api_client feature/store/store_home)
+  --check exit=1
+    gen: utility/mc_api_client: build_runner (main) failed (exit 1):
+=== dependency change, --check --all
+  --check exit=1
+    gen: utility/mc_api_client: build_runner (main) failed (exit 1):
+  restored: utility/mc_api_client identical to the clean tree
+=== done

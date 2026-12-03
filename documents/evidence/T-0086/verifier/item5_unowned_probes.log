@@ -1,0 +1,89 @@
+=== 1 hand-written test in test/feature (no sibling .feature): feature/store/store_home/test/feature/manual_widget_test.dart
+  --check feature/store/store_home -> exit=1, file kept
+      UNOWNED feature/store/store_home/test/feature/manual_widget_test.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  write feature/store/store_home -> exit=1, file kept
+      UNOWNED feature/store/store_home/test/feature/manual_widget_test.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  --check --all -> exit=1, file kept
+      UNOWNED feature/store/store_home/test/feature/manual_widget_test.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  write --all -> exit=1, file kept
+      UNOWNED feature/store/store_home/test/feature/manual_widget_test.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  restored: feature/store/store_home identical to the clean tree
+=== 2 l10n look-alike: feature/store/store_home/lib/src/l10n/foo_l10n_ext.dart
+  --check feature/store/store_home -> exit=1, file kept
+      UNOWNED feature/store/store_home/lib/src/l10n/foo_l10n_ext.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  write feature/store/store_home -> exit=1, file kept
+      UNOWNED feature/store/store_home/lib/src/l10n/foo_l10n_ext.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  --check --all -> exit=1, file kept
+      UNOWNED feature/store/store_home/lib/src/l10n/foo_l10n_ext.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  write --all -> exit=1, file kept
+      UNOWNED feature/store/store_home/lib/src/l10n/foo_l10n_ext.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  restored: feature/store/store_home identical to the clean tree
+=== 3 l10n extension named after the package's l10n file: feature/store/store_home/lib/src/l10n/store_home_l10n_ext.dart
+  --check feature/store/store_home -> exit=1, file kept
+      ORPHAN feature/store/store_home/lib/src/l10n/store_home_l10n_ext.dart
+      GEN_CHECK FAILED packages=1 stale=0 missing=0 orphaned=1
+      Run tool/gen.sh feature/store/store_home and commit the result.
+  write feature/store/store_home -> exit=0, file DELETED
+      GEN feature/store/store_home: wrote 0, unchanged 20, removed 1
+  --check --all -> exit=1, file kept
+      ORPHAN feature/store/store_home/lib/src/l10n/store_home_l10n_ext.dart
+      GEN_CHECK FAILED packages=78 stale=0 missing=0 orphaned=1
+      Run tool/gen.sh --all and commit the result.
+  write --all -> exit=0, file DELETED
+      GEN feature/store/store_home: wrote 0, unchanged 20, removed 1
+  restored: feature/store/store_home identical to the clean tree
+=== 4 stray .g.dart no part directive names: feature/store/store_home/lib/src/notes.g.dart
+  --check feature/store/store_home -> exit=1, file kept
+      UNOWNED feature/store/store_home/lib/src/notes.g.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  write feature/store/store_home -> exit=1, file kept
+      UNOWNED feature/store/store_home/lib/src/notes.g.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  --check --all -> exit=1, file kept
+      UNOWNED feature/store/store_home/lib/src/notes.g.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  write --all -> exit=1, file kept
+      UNOWNED feature/store/store_home/lib/src/notes.g.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  restored: feature/store/store_home identical to the clean tree
+=== 5 stray .g.dart in a package with no generator at all: utility/mc_prelude/lib/src/notes.g.dart
+  --check utility/mc_prelude -> exit=1, file kept
+      UNOWNED utility/mc_prelude/lib/src/notes.g.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  write utility/mc_prelude -> exit=1, file kept
+      UNOWNED utility/mc_prelude/lib/src/notes.g.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  --check --all -> exit=1, file kept
+      UNOWNED utility/mc_prelude/lib/src/notes.g.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  write --all -> exit=1, file kept
+      UNOWNED utility/mc_prelude/lib/src/notes.g.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  restored: utility/mc_prelude identical to the clean tree
+=== 6 hand-written file with a faked GENERATED CODE header: feature/store/store_home/lib/src/helpers.g.dart
+  --check feature/store/store_home -> exit=1, file kept
+      ORPHAN feature/store/store_home/lib/src/helpers.g.dart
+      GEN_CHECK FAILED packages=1 stale=0 missing=0 orphaned=1
+      Run tool/gen.sh feature/store/store_home and commit the result.
+  write feature/store/store_home -> exit=0, file DELETED
+      GEN feature/store/store_home: wrote 0, unchanged 20, removed 1
+  --check --all -> exit=1, file kept
+      ORPHAN feature/store/store_home/lib/src/helpers.g.dart
+      GEN_CHECK FAILED packages=78 stale=0 missing=0 orphaned=1
+      Run tool/gen.sh --all and commit the result.
+  write --all -> exit=0, file DELETED
+      GEN feature/store/store_home: wrote 0, unchanged 20, removed 1
+  restored: feature/store/store_home identical to the clean tree
+=== 7 hand-written injectable-looking config without @InjectableInit: feature/store/store_home/lib/src/di/manual.config.dart
+  --check feature/store/store_home -> exit=1, file kept
+      UNOWNED feature/store/store_home/lib/src/di/manual.config.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  write feature/store/store_home -> exit=1, file kept
+      UNOWNED feature/store/store_home/lib/src/di/manual.config.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  --check --all -> exit=1, file kept
+      UNOWNED feature/store/store_home/lib/src/di/manual.config.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  write --all -> exit=1, file kept
+      UNOWNED feature/store/store_home/lib/src/di/manual.config.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  restored: feature/store/store_home identical to the clean tree
+=== 8 hand-written bdd_test_main.dart in a package without .feature files: utility/mc_prelude/test/feature/bdd_test_main.dart
+  --check utility/mc_prelude -> exit=1, file kept
+      UNOWNED utility/mc_prelude/test/feature/bdd_test_main.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  write utility/mc_prelude -> exit=1, file kept
+      UNOWNED utility/mc_prelude/test/feature/bdd_test_main.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  --check --all -> exit=1, file kept
+      UNOWNED utility/mc_prelude/test/feature/bdd_test_main.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  write --all -> exit=1, file kept
+      UNOWNED utility/mc_prelude/test/feature/bdd_test_main.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+  restored: utility/mc_prelude identical to the clean tree
+=== done
