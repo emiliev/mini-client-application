@@ -1,0 +1,9 @@
+--check feature/store/store_home -> exit=1, file kept
+    UNOWNED feature/store/store_home/lib/src/l10n/store_home_l10n_ext.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+write feature/store/store_home -> exit=1, file kept
+    UNOWNED feature/store/store_home/lib/src/l10n/store_home_l10n_ext.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+--check --all -> exit=1, file kept
+    UNOWNED feature/store/store_home/lib/src/l10n/store_home_l10n_ext.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+write --all -> exit=1, file kept
+    UNOWNED feature/store/store_home/lib/src/l10n/store_home_l10n_ext.dart: looks generated (MC_GENERATED_DART) but no generator owns it; rename it or move it
+D1 PASS
