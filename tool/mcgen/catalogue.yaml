@@ -134,8 +134,8 @@ resources:
     image: portrait
     favourite_kind: creator
     words:
-      - [Ada, Bram, Cleo, Dario, Edda, Felix, Greta, Hugo]
-      - [Ashdown, Brightwater, Calloway, Everly, Fairweather, Grantham, Holloway, Merriweather]
+      - [Ada, Adele, Adrian, Bram, Bruno, Clara, Cleo, Dario, Edda, Elio, Felix, Fern, Greta, Gus, Hana, Hugo]
+      - [Ashdown, Brightwater, Calloway, Everly, Fairweather, Grantham, Holloway, Merriweather, Northcote, Penhaligon, Quill, Rowntree]
     fields:
       - {name: role, type: String, values: [writer, penciller, inker, colourist, letterer, cover artist]}
       - {name: firstCredit, type: int, min: 1962, max: 2025}
