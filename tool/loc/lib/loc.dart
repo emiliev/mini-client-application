@@ -468,7 +468,9 @@ LocResult runLoc(LocOptions o) {
     }
     if (base == 'bdd_test_main.dart' &&
         fileSet.any(
-          (x) => p.posix.dirname(x) == p.posix.dirname(f) && x.endsWith('.feature'),
+          (x) =>
+              p.posix.dirname(x) == p.posix.dirname(f) &&
+              x.endsWith('.feature'),
         )) {
       return 'bdd';
     }

@@ -157,12 +157,15 @@ void main() {
       expect(g['retrofit'], 2 + 3);
     });
 
-    test('T-0086-AC7 l10n.gen.yaml configures the l10n rule as l10n.yaml did', () {
-      final yaml = File(p.join(corpus, 'feature/a/l10n.yaml'));
-      yaml.renameSync(p.join(corpus, 'feature/a/l10n.gen.yaml'));
-      final g = m(m(run()['totals'])['generated']);
-      expect(g['l10n'], 3);
-    });
+    test(
+      'T-0086-AC7 l10n.gen.yaml configures the l10n rule as l10n.yaml did',
+      () {
+        final yaml = File(p.join(corpus, 'feature/a/l10n.yaml'));
+        yaml.renameSync(p.join(corpus, 'feature/a/l10n.gen.yaml'));
+        final g = m(m(run()['totals'])['generated']);
+        expect(g['l10n'], 3);
+      },
+    );
 
     test(
       'T-0015-AC2 l10n rule needs l10n.yaml and the configured output dir',
