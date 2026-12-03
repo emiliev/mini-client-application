@@ -76,7 +76,11 @@ step() {  # step <label> <log name> <command...>
     report "- PASS: $label"
     return 0
   fi
-  report "- **FAIL**: $label" '```' "$(plain "$LOG/$name.log" | tail -40)" '```'
+  # The errors first (an analyzer issue can sit far above the summary),
+  # then the end of the log.
+  report "- **FAIL**: $label" '```' \
+    "$(plain "$LOG/$name.log" | grep -E '^ERROR: |^ +(info|warning|error) - |FAILED' | grep -v 'Build did NOT complete' | head -20)" \
+    '...' "$(plain "$LOG/$name.log" | tail -15)" '```'
   rc=1
   return 1
 }

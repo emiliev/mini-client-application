@@ -14,7 +14,7 @@
 
   So a feature and its fixture agree by construction, and a scenario asserts titles written in its spec that the fixture's data table holds (plan 02 C8).
 - **`mcgen spec synth <module>… | --group <group>`** writes a complete `mcgen.yaml` for LD, SC, SR, FW, DB and ST features, and a spec skeleton for IX. Each archetype's synthesiser is the shape of that archetype's probe (`tool/mcgen/test/fixtures/zz_*`), which the archetype's templates and skeleton cover without a hand-written file. DB has no skeleton (F-0076 §5), so its synthesiser writes the owned first writes too.
-- **Proof (T-0087-AC3):** in a throwaway copy, one synthesised module per archetype generates, analyses, lints, builds and passes its tests, and the sim app builds ([evidence](../evidence/T-0087/T-0087-AC3_synth_probe.md)).
+- **Proof (T-0087-AC3):** in a throwaway copy, one synthesised module per archetype (LD, SC, SR, FW, DB, ST) generates, analyses, lints clean and passes its tests (18 of 18 targets). The sim app builds, and all 41 `//app/...` tests pass, `catalogue_test` included. The IX skeleton is reported as hand work. One analysis action fails: `wire`'s route test of `discovery_wiring` (§3.11). The `--check` steps (`gen`, `wire`, `buildgen`, `fixtures`) are clean ([evidence](../evidence/T-0087/T-0087-AC3_synth_probe.md)).
 
 ## 1. What a synthesised spec is, per archetype
 | Archetype | Module (proof) | Spec | Scenarios | What is real | What is plain |
@@ -46,12 +46,14 @@
 1. **DB templates misorder the module's own imports** when the module name sorts before `mc_` (`directives_ordering` in `di_initializer.dart` and `<prefix>_section_bloc.dart`). The exemplar and the probes (`store_home`, `zz_db_*`) all sort after `mc_`, so nothing caught it. It blocks 4 of the 6 unbuilt DB features: `library_collection_stats`, `discovery_home`, `discovery_explore` and `insights_reading_stats`. The fix is to sort the import list in `feature_dashboard`, which is a template change, not a design question. The proof therefore uses `profile_overview`.
 2. **The DB pubspec template writes `description:` unquoted.** A description with `: ` is then a YAML error in the module's pubspec. `spec synth` writes no `: ` or ` #` in any description.
 3. **The FW skeleton derives the fixture package from the fixture-set name.** `<p>.<set>` means `package:mc_fixtures_<p>` and `<p>FixtureSets`. Generated sets are therefore named `<package short>.<resource>` (`editorial.tickets`), and the package map includes them.
-4. **`wire` routes no settings and no interactive flow** (F-0074 §4, F-0077 §5). A synthesised ST module builds and passes its tests, but `/catalogue` does not list it. The quality bar "every new flow is reachable from the catalogue screen" holds for LD, SC, SR, FW and DB only, until `wire` routes settings.
+4. **`wire` routes no settings and no interactive flow** (F-0074 §4, F-0077 §5). A synthesised ST module builds and passes its tests, but `/catalogue` lists it as not wired and cannot open it. The quality bar "every new flow is reachable from the catalogue screen" holds for LD, SC, SR, FW and DB only, until `wire` routes settings.
 5. **An SR results page must fill the screen.** If it does not, the paging kit loads the next page by itself, and "scrolling loads the next page once" counts 2 requests. The synthesiser picks a two-letter query that several first words share and a page of 20 or 24, so the query matches more records than a page holds.
 6. **`gen` analyses only managed files and the files it wrote** (F-0080). The DB owned first writes come from `spec synth`, so `gen` does not analyse them. `spec synth` formats them, and the wave's `bazel build --config=lint` checks them.
 7. **An LD outline taps a record of the first row.** A later record is off screen and the tap misses.
 8. **The DB step `the sections are {..}` splits its argument on commas**, so a section label has none (`spec synth` refuses one).
 9. **The analysis in a copy of the tree** needs `.dart_tool/package_graph.json` as well as `package_config.json` (`canAnalyze`); without it, `gen` silently skips the analysis.
+10. **`//app/mini_client:catalogue_test` fails with two unwired flows of one archetype.** It finds an unwired entry's reason with `find.text(reason)` and `findsOneWidget`, and two settings modules share the reason (`not wired: wire cannot route a "settings" flow yet ...`). In a copy with `settings_accessibility` and `settings_privacy`, the test failed for both; every wired flow opened. The test should scope the reason to the entry's tile. This blocks a settings wave until the test or `wire` changes. The AC3 proof therefore has one settings module.
+11. **`wire`'s generated route test of a hand-written group fails the lint gate when the group has a form/wizard flow.** `app/wiring/discovery_wiring/test/generated_routes_test.dart` imports both the barrel and `src/routes/discovery_generated_routes.dart`, and the analyzer reports `unnecessary_import` (an info, which `--fatal-infos` fails). The universe and publishing groups (LD, SC, SR) do not have the problem. In the AC3 copy, all 41 `//app/...` tests pass and the sim app builds; only this analysis action fails. Every one of the 12 FW features joins a hand-written group (catalogue `wiring_groups`), so this blocks an FW wave until `wire` drops the import.
 
 ## 4. What each archetype still needs by hand
 - **LD, SC, SR, FW, ST:** nothing for a synthesised module: the archetype's templates and skeleton write every file.
@@ -66,7 +68,7 @@ Of 100 features, 11 are built; 89 are not.
 | LD | 31 | 31 | none; `comics_list` and `series_*` need resource paths that avoid the comics fixture's routes (`/v1/comics`, `/v1/series/:id`), or the hand-written comics domain as an `existing` resource (not built yet) |
 | SC | 19 | 19 | none (each needs a `favourite_kind`) |
 | SR | 6 | 6 | none (each resource needs first words that share a two-letter start, §3.5) |
-| FW | 12 | 12 | none for text-only forms; a choice, a picked list or edit mode is hand work (F-0075 §5) |
+| FW | 12 | 12 generate, lint and pass their tests | `wire`'s generated route test fails the lint gate (§3.11); a choice, a picked list or edit mode is hand work (F-0075 §5) |
 | DB | 6 | 2 (`series_progress`, `profile_overview`) | 4, by §3.1 |
 | ST | 6 | 6 build and pass their tests | not reachable from `/catalogue` (§3.4) |
 | IX | 9 | 0 | the engine (§4) |

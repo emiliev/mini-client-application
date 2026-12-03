@@ -53,7 +53,12 @@ Go from 69 packages to the catalogue's size quickly. One command turns a catalog
   - **`mcgen fixtures`:** the resources become mocked domains in their fixture packages, and the hand-written packages adopt them. On this branch there are six resources (teams, locations, creators, tickets, events, reviews), and `mc_fixtures_events` and `mc_fixtures_community` are generated whole.
   - **`mcgen spec synth`:** LD, SC, SR, FW, DB (with its owned first writes) and ST in full; IX as a skeleton. `T-0087-AC2 *` passes.
   - **The wave driver** `tool/mcgen/tool/wave.sh` and the proof `tool/mcgen/tool/T-0087-AC3_synth_probe.sh` (T-0087-AC3).
-  - **Generator bugs** (not patched: the emitters are T-0086's) are in F-0087 §3. The DB import-order bug blocks 4 DB features.
+  - **AC3 proof** ([evidence](../evidence/T-0087/T-0087-AC3_synth_probe.md)): 6 modules (one per archetype) lint clean and pass 18 of 18 test targets. The sim app builds and 41 of 41 `//app/...` tests pass. One analysis action fails: `wire`'s `discovery_wiring:generated_routes_test` has an `unnecessary_import` with a form/wizard flow (F-0087 §3.11). The `--check` steps are clean.
+  - **Generator bugs** (not patched: the emitters and `wire` are T-0086's) are in F-0087 §3:
+    - the DB import order blocks 4 DB features;
+    - `wire`'s FW route test blocks the FW waves;
+    - `catalogue_test` fails with two unwired settings flows;
+    - `wire` does not route ST or IX.
   - **Test changes, none weakened:**
     - `cli_test`'s "not built yet" map drops `spec synth`, which now exists;
     - the fixture-set tests of characters, comics and editorial expect the generated sets after their own;
