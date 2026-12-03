@@ -1,6 +1,6 @@
 # T-0076-AC3: two throwaway dashboard modules
 
-HEAD `b3a34689`
+HEAD `15a88ec8`
 
 ## zz_db_a
 - PASS: mcgen gen zz_db_a

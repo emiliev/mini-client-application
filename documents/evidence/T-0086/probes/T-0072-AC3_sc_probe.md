@@ -1,6 +1,6 @@
 # T-0072-AC3: a throwaway section-detail module
 
-HEAD `b3a34689`
+HEAD `15a88ec8`
 
 - PASS: mcgen gen zz_sc_probe
 - PASS: mcgen wire feature/zz_probe/zz_sc_probe (its flow scope)

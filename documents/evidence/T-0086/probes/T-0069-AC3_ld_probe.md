@@ -1,6 +1,6 @@
 # T-0069-AC3: a throwaway list-detail module
 
-HEAD `b3a34689`
+HEAD `15a88ec8`
 
 - PASS: mcgen gen zz_ld_probe
 - PASS: mcgen wire feature/zz_probe/zz_ld_probe (its flow scope)

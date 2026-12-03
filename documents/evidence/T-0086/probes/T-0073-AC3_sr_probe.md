@@ -1,6 +1,6 @@
 # T-0073-AC3: a throwaway search module
 
-HEAD `b3a34689`
+HEAD `15a88ec8`
 
 - PASS: mcgen gen zz_sr_probe
 - PASS: mcgen wire feature/zz_probe/zz_sr_probe (its flow scope)

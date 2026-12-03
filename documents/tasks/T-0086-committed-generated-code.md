@@ -70,6 +70,14 @@ After this task no Bazel action runs a code generator. Every generated file is c
   7. `tool/checks/T-0065-AC5_gates.sh` resolves, analyses and tests `tool/gen` (local only, not CI), and reports a `MODULE.bazel.lock` that changed with the patch queue as expected (PASS with a note) rather than drift.
   8. The nested links in `U-D-retrofit` and `U-D-bdd` are repaired.
   9. The SC, SR, FW, DB, ST and IX probe scripts got the same `tool/gen.sh` and `--check` steps as LD; all seven probes run (`documents/evidence/T-0086/probes/`, script `scripts/run_probes.sh`).
+- 2026-12-03 (Engineer, Verifier round on `75ee6307`, report `documents/evidence/T-0086/verifier/verification-report.md`, merged as `de1336a7`):
+  - **D1 (the FAIL).** gen-l10n owns only what it writes: `<stem>.dart` and `<stem>_<language>.dart` for the languages of the package's ARB files (`l10nOwnership`, `tool/gen/lib/src/workspace.dart`); a `<stem>_<language>.dart` of a removed ARB is still an orphan when it has gen-l10n's exact shape. Everything else there is `UNOWNED`, never deleted. Tests `T-0086-AC1_unowned_l10n_ownership`, `_unowned_l10n_verifier_repro` (the Verifier's case: `store_home_l10n_ext.dart`, `--check` and write mode, one package and `--all`), `_unowned_l10n_orphan`, `_unowned_l10n_lookalike` (`tool/gen/test/verifier_round_test.dart`); on the real tree `scripts/d1_repro.sh` → `T-0086-AC1_d1_repro.log` (4 runs: exit 1, `UNOWNED`, file kept).
+  - **D3.** Levels are computed over the whole workspace (`dependencies`, plus `dev_dependencies` that close no cycle, in a fixed order; this closes the filed dev-dependency nit), then filtered to the packages with work. Tests `T-0086-AC1_levels_chain`, `_levels_dev`.
+  - **D2.** `--check` lists every file the advised regeneration deletes; `tool/README.md` says the header marks a file as the tool's. Test `T-0086-AC1_check_names_deletions`.
+  - **Lock.** Write runs take `.dart_tool/mc_gen.lock` (a dead owner's lock is taken over); a small change. Test `T-0086-AC1_lock_dead_owner`.
+  - **D4.** F-0086 §2 records the Verifier's handoff-commit numbers.
+  - The new tests do not compile against the old `tool/gen` (new API: `l10nOwnership`, `devDeps`, `levels(all, work)`); `T-0086-AC1_unowned_l10n_verifier_repro` asserts the behaviour the Verifier reproduced as broken.
+  - Gates: `tool/gen` 44 tests, `tool/gen.sh --check --all` ok, `T-0065-AC5_gates.sh` PASS, the seven probes and `test --lockfile_mode=error //...` re-run (evidence below).
 
 ## Outcome
 
