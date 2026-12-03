@@ -1,6 +1,12 @@
 # U-D-bdd (plan U-D3): `ext: hermetic bdd_widget_test generator (dart/ext/bdd)`
 
-Upstream PR draft for [Mivr/ai_rules_dart](https://github.com/Mivr/ai_rules_dart), not filed yet: there is no GitHub access for upstream ([Q-013](../../open-questions.md#q-013)). The change itself is our patch [`third_party/rules_patches/ai_rules_dart/0003-ext-bdd-generator.patch`](../../../third_party/rules_patches/ai_rules_dart/0003-ext-bdd-generator.patch), one commit on pin `e7163aa` (v0.28.3). Background: [F-0027](../../findings/F-0027-bdd-generator-under-bazel.md), [T-0029](../../tasks/T-0029-bdd-generator.md).
+> **No longer in our queue (ADR-0019, T-0086, 2026-12-03).** The repository commits its generated
+> code and Bazel runs no code generator, so this patch left `third_party/rules_patches/`.
+> The patch file is kept here, unchanged: [`0003-ext-bdd-generator.patch`](0003-ext-bdd-generator.patch). It was the queue's 0003: it applies with `git am` on
+> the pin `e7163aa` after the drafts before it (the 0001, 0002, 0003 stack). The draft stays valid upstream material; nothing
+> in this repository exercises it any more.
+
+Upstream PR draft for [Mivr/ai_rules_dart](https://github.com/Mivr/ai_rules_dart), not filed yet: there is no GitHub access for upstream ([Q-013](../../open-questions.md#q-013)). The change itself is our patch [[`0003-ext-bdd-generator.patch`](0003-ext-bdd-generator.patch)](0003-ext-bdd-generator.patch), one commit on pin `e7163aa` (v0.28.3). Background: [F-0027](../../findings/F-0027-bdd-generator-under-bazel.md), [T-0029](../../tasks/T-0029-bdd-generator.md).
 
 ## PR title
 ext: generate bdd_widget_test widget tests from `.feature` files (`dart/ext/bdd`)

@@ -2,10 +2,11 @@
 # workspace: no `resolution: workspace`, and Bazel never reads it. It is the
 # only place where build_runner and stock generators may appear (R10).
 #
-# T-0014 uses it to produce reference outputs for the freezed and go_router
-# shims (AC6, AC7); T-0027 adds json_serializable and retrofit (AC1). The
-# generated files are never committed. P4-14 and the R28 fallback extend it
-# with injectable and BDD.
+# Since ADR-0019 (T-0086) it is the generator toolchain of tool/gen.sh, which
+# writes the committed generated code: freezed, json_serializable, retrofit
+# and go_router_builder run from this resolution (injectable from
+# ./injectable). bdd_widget_test is here for the T-0029-AC5 stock check; the
+# BDD generator itself is tool/gen's.
 name: mc_build_runner_overlay
 publish_to: none
 

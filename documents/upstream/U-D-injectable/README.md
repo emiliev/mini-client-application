@@ -1,9 +1,15 @@
 # U-D-injectable (plan U-D2): rules_dart, "ext: injectable two-stage support"
 
+> **No longer in our queue (ADR-0019, T-0086, 2026-12-03).** The repository commits its generated
+> code and Bazel runs no code generator, so this patch left `third_party/rules_patches/`.
+> The patch file is kept here, unchanged: [`0002-ext-injectable-two-stage.patch`](0002-ext-injectable-two-stage.patch). It was the queue's 0002: it applies with `git am` on
+> the pin `e7163aa` after the drafts before it (the 0001, 0002, 0003 stack). The draft stays valid upstream material; nothing
+> in this repository exercises it any more.
+
 | | |
 |---|---|
 | Target | https://github.com/Mivr/ai_rules_dart (pull request against `main`, based on v0.28.3 `e7163aa`) |
-| Patch | `third_party/rules_patches/ai_rules_dart/0002-ext-injectable-two-stage.patch` (one commit; `git am` applies it on the pin) |
+| Patch | [`0002-ext-injectable-two-stage.patch`](0002-ext-injectable-two-stage.patch) (one commit; `git am` applies it on the pin) |
 | Task | T-0028; finding F-0028 |
 | Status | Draft, not sent (Q-013: GitHub access for upstream) |
 

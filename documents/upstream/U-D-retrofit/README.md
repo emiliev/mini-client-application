@@ -1,10 +1,16 @@
 # U-D-retrofit: upstream PR draft for ai_rules_dart (rules patch 0001)
 
+> **No longer in our queue (ADR-0019, T-0086, 2026-12-03).** The repository commits its generated
+> code and Bazel runs no code generator, so this patch left `third_party/rules_patches/`.
+> The patch file is kept here, unchanged: [`0001-feat-ext-add-a-retrofit_generator-shim-and-retrofit_.patch`](0001-feat-ext-add-a-retrofit_generator-shim-and-retrofit_.patch). It was the queue's 0001: it applies with `git am` on
+> the pin `e7163aa` after the drafts before it (the 0001, 0002, 0003 stack). The draft stays valid upstream material; nothing
+> in this repository exercises it any more.
+
 | | |
 |---|---|
 | Upstream | [Mivr/ai_rules_dart](https://github.com/Mivr/ai_rules_dart) |
 | Base | `e7163aab8f9171f54693cd1b99feb7d3cee9602d` (v0.28.3) |
-| Patch | [`third_party/rules_patches/ai_rules_dart/0001-feat-ext-add-a-retrofit_generator-shim-and-retrofit_.patch`](../../../third_party/rules_patches/ai_rules_dart/0001-feat-ext-add-a-retrofit_generator-shim-and-retrofit_.patch) (one commit, `git am`-clean on the base) |
+| Patch | [[`0001-feat-ext-add-a-retrofit_generator-shim-and-retrofit_.patch`](0001-feat-ext-add-a-retrofit_generator-shim-and-retrofit_.patch)](0001-feat-ext-add-a-retrofit_generator-shim-and-retrofit_.patch) (one commit, `git am`-clean on the base) |
 | Task / plan | T-0027, plan 03 §4.3 (U-D1), KD7 |
 | Status | **Draft, not sent.** Only the TL pushes or files anything (Q-013: no GitHub access yet) |
 
