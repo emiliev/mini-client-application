@@ -864,7 +864,16 @@ void emitFlowExtras(
   g.files['$dir/test/$testFile'] = [
     wireHeader.trimRight(),
     '',
-    if (intentFlows.isNotEmpty) ...["import 'dart:async';", ''],
+    // `unawaited` only for a sign-in or a value-returning intent (wave 3:
+    // a group of plain `open*` intents has no use for dart:async).
+    if (intentFlows.any(
+      (f) => f.spec.navigator!.outbound.any(
+        (o) => o.name == 'requestSignIn' || o.returns != null,
+      ),
+    )) ...[
+      "import 'dart:async';",
+      '',
+    ],
     "import 'package:app_core/app_core.dart';",
     if (resultFlows.isNotEmpty || intentFlows.isNotEmpty)
       "import 'package:flutter/material.dart';",

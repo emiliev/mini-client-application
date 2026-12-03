@@ -8,7 +8,8 @@
 
 import 'package:mcgen/src/catalogue/catalogue.dart';
 import 'package:mcgen/src/core/naming.dart';
-import 'package:mcgen/src/emit/feature_dashboard/text.dart' show sortPackageImports;
+import 'package:mcgen/src/emit/feature_dashboard/text.dart'
+    show sortPackageImports;
 import 'package:mcgen/src/fixtures/fixtures_gen.dart';
 import 'package:mcgen/src/spec_synth/archetypes/common.dart';
 import 'package:mcgen/src/spec_synth/synth.dart';

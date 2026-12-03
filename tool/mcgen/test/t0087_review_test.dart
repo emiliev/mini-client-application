@@ -270,7 +270,9 @@ void main() {
     test('T-0087-AC2 DB: the owned first writes of a module that sorts before mc_ import in order (wave 3)', () {
       final c = Catalogue.load(mcgenDir);
       final r = synthesise(c, c.byModule('library_collection_stats')!, 7);
-      for (final e in r.ownedFiles.entries.where((e) => e.key.endsWith('.dart'))) {
+      for (final e in r.ownedFiles.entries.where(
+        (e) => e.key.endsWith('.dart'),
+      )) {
         final uris = [
           for (final l in e.value.split('\n'))
             if (l.startsWith("import 'package:")) l.split("'")[1],
@@ -516,6 +518,18 @@ void main() {
         contains('expect(at(), GeneratedLocations.teamsDetails(1));'),
       );
       expect(test, contains('unawaited(navigator.requestSignIn());'));
+    });
+
+    test('T-0087-AC4 a group whose generated navigators only open things imports no dart:async in its intent test (wave 3)', () {
+      final root = _wireRoot('navasync');
+      _synthInto(root, 'library_favourites');
+      expect(mcgen(['wire', '--root', root.path]).code, 0);
+      final test = readFile(
+        root,
+        'app/wiring/library_wiring/test/generated_routes_test.dart',
+      );
+      expect(test, contains('T-0087-AC4 every intent of library_favourites'));
+      expect(test, isNot(contains("import 'dart:async';")));
     });
 
     test('T-0087-AC4 wire --refresh-owned rewrites an unedited navigator skeleton and never an edited one', () {
