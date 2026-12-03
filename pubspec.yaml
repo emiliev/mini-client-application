@@ -19,15 +19,24 @@ workspace:
   - app/wiring/publishing_wiring
   - app/wiring/universe_wiring
   - feature/auth/auth_signin
+  - feature/characters/characters_appearances
   - feature/characters/characters_details
   - feature/characters/characters_list
+  - feature/characters/characters_powers
   - feature/characters/characters_search
+  - feature/characters/characters_timeline
   - feature/comics/comics_details
   - feature/discovery/discovery_search
   - feature/library/library_reading_list_editor
+  - feature/locations/locations_details
+  - feature/locations/locations_list
   - feature/settings/settings_appearance
   - feature/settings/settings_home
   - feature/store/store_home
+  - feature/teams/teams_builder
+  - feature/teams/teams_details
+  - feature/teams/teams_list
+  - feature/teams/teams_roster
   - feature/trivia/trivia_quiz
   - spike/api_envelope
   - spike/bdd_sample

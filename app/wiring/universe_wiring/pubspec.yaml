@@ -11,17 +11,26 @@ environment:
 
 dependencies:
   app_core: any
+  characters_appearances: any
   characters_details: any
   characters_list: any
+  characters_powers: any
   characters_search: any
+  characters_timeline: any
   flutter:
     sdk: flutter
   get_it: ^8.0.0
   go_router: 17.5.0
   injectable: 3.0.0
+  locations_details: any
+  locations_list: any
   mc_api_auth: any
   mc_di: any
   mc_session: any
+  teams_builder: any
+  teams_details: any
+  teams_list: any
+  teams_roster: any
 
 dev_dependencies:
   flutter_test:

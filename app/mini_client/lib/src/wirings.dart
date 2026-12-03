@@ -28,6 +28,7 @@ const List<McDIInitializer> wiringInitializers = [
 List<RouteBase> get wiringRoutes => [
   ...discoveryRoutes,
   ...universeRoutes,
+  ...universeGeneratedRoutes,
   ...publishingRoutes,
   ...chronicleRoutes,
   ...commerceRoutes,
@@ -38,4 +39,26 @@ List<RouteBase> get wiringRoutes => [
 /// Every flow `mcgen wire` generated, for the `/catalogue` debug screen
 /// (T-0074): each opens from there. A flow wire could not route is
 /// listed with the reason, and does not open.
-const List<CatalogueEntry> catalogueEntries = [];
+const List<CatalogueEntry> catalogueEntries = [
+  CatalogueEntry(
+    module: 'characters_appearances',
+    location: '/characters-appearances',
+  ),
+  CatalogueEntry(
+    module: 'characters_powers',
+    location: '/characters-powers/360008',
+  ),
+  CatalogueEntry(
+    module: 'characters_timeline',
+    location: '/characters-timeline/370000',
+  ),
+  CatalogueEntry(
+    module: 'locations_details',
+    location: '/locations-details/310026',
+  ),
+  CatalogueEntry(module: 'locations_list', location: '/locations-list'),
+  CatalogueEntry(module: 'teams_builder', location: '/me/teams-builder'),
+  CatalogueEntry(module: 'teams_details', location: '/teams-details/300014'),
+  CatalogueEntry(module: 'teams_list', location: '/teams-list'),
+  CatalogueEntry(module: 'teams_roster', location: '/teams-roster/300051'),
+];
