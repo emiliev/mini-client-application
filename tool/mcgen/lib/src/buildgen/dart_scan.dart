@@ -68,13 +68,16 @@ class DartFile {
   );
 }
 
-/// The generated files `tool/ide_sync` writes beside the sources
-/// (`MC_GENERATED_DART`, tool/bazel/defs.bzl), which are never sources.
+/// The committed generator outputs (`tool/gen.sh`, ADR-0019; the same list as
+/// `MC_GENERATED_DART` in tool/bazel/defs.bzl), which buildgen never reads as
+/// hand-written sources: their imports are the generators', not the package's.
 bool isGeneratedDart(String rel) =>
     rel.endsWith('.g.dart') ||
     rel.endsWith('.freezed.dart') ||
     RegExp(r'^lib/src/di/[^/]+\.config\.dart$').hasMatch(rel) ||
-    RegExp(r'^lib/src/l10n/[^/]*_l10n[^/]*\.dart$').hasMatch(rel);
+    RegExp(r'^lib/src/l10n/[^/]*_l10n[^/]*\.dart$').hasMatch(rel) ||
+    RegExp(r'^test/feature/[^/]+_test\.dart$').hasMatch(rel) ||
+    rel == 'test/feature/bdd_test_main.dart';
 
 /// Every hand-written (or mcgen-written) `.dart` file under [dir]/[sub], by
 /// package-relative path, sorted by code unit.

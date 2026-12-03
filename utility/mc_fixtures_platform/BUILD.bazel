@@ -11,7 +11,7 @@ _LANG = "3.13"
 dart_library(
     name = "mc_fixtures_platform",
     package_name = "mc_fixtures_platform",
-    srcs = glob(["lib/**/*.dart"], exclude = MC_GENERATED_DART),
+    srcs = glob(["lib/**/*.dart"]),
     language_version = _LANG,
     deps = [
         "//utility/mc_fixtures_identity",

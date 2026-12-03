@@ -12,7 +12,7 @@ _LANG = "3.13"
 dart_library(
     name = "mc_fixtures_commerce",
     package_name = "mc_fixtures_commerce",
-    srcs = glob(["lib/**/*.dart"], exclude = MC_GENERATED_DART),
+    srcs = glob(["lib/**/*.dart"]),
     language_version = _LANG,
     deps = [
         "//utility/mc_fixtures_comics",

@@ -1,35 +1,15 @@
 # T-0041: publishing_wiring, the publishing group's app layer (plan 01 §3.4),
 # shaped as universe_wiring (T-0033).
 #
-# Generators run as Bazel actions; nothing generated is committed:
-#   go_router_builder  src/routes/comics_routes.dart, creators_routes.dart
-#                      (F-0007 workaround)
-#   injectable         src/di/di_initializer.dart + the navigators' shard
-#
-# R15: the route files import only `route_targets.dart`; the generators read
-# `_stage` (the hand-written files they resolve imports through), never
-# `route_targets_impl.dart`.
-load("@rules_dart//dart:defs.bzl", "dart_codegen")
-load("@rules_dart//dart/ext/injectable:defs.bzl", "injectable_package")
+# The routes' go_router_builder parts and the injectable config are committed
+# (tool/gen.sh, ADR-0019); no rule here runs a generator.
 load("@rules_flutter//flutter:defs.bzl", "flutter_library", "flutter_test")
-load("//tool/bazel:defs.bzl", "MC_GENERATED_DART")
 
 package(default_visibility = ["//app:__subpackages__"])
 
 _PKG = "publishing_wiring"
 
 _LANG = "3.13"  # the pubspec floor (F-0011)
-
-_ROUTES = {
-    "comics": "lib/src/routes/comics_routes.dart",
-    "creators": "lib/src/routes/creators_routes.dart",
-}
-
-_INIT = "lib/src/di/di_initializer.dart"
-
-_NAVIGATORS = [
-    "lib/src/navigators/comics_details_navigator_impl.dart",
-]
 
 _DEPS = [
     "//app/wiring/app_core",
@@ -43,59 +23,10 @@ _DEPS = [
     "@pub_deps//:injectable",
 ]
 
-# --- go_router_builder (F-0007 workaround: sky_engine turns summaries off) ---
-[dart_codegen(
-    name = "_%s_routes_go_router_part" % name,
-    package_name = _PKG,
-    src = src,
-    generator_bin = "@rules_dart//dart/ext/go_router:shim",
-    language_version = _LANG,
-    output_suffixes = [".go_router.g.part"],
-    deps = [
-        ":_stage",
-        "@flutter_sky_engine//:sky_engine",
-    ] + _DEPS,
-) for name, src in _ROUTES.items()]
-
-[dart_codegen(
-    name = "_%s_routes_g" % name,
-    package_name = _PKG,
-    src = src,
-    generator_bin = "@rules_dart//dart/ext/_shared/combining_shim:bin",
-    language_version = _LANG,
-    output_suffixes = [".g.dart"],
-    parts = [":_%s_routes_go_router_part" % name],
-) for name, src in _ROUTES.items()]
-
-# --- injectable (fork patch 0002) -------------------------------------------
-injectable_package(
-    name = "di_config",
-    srcs = _NAVIGATORS,
-    init = _INIT,
-    init_deps = ["//utility/mc_di"],
-    language_version = _LANG,
-    package_name = _PKG,
-    shard_deps = [
-        ":_stage",
-        "@flutter_sky_engine//:sky_engine",
-    ] + _DEPS,
-)
-
-_CODEGEN = [
-    ":_comics_routes_g",
-    ":_creators_routes_g",
-    ":di_config",
-]
-
 flutter_library(
     name = "publishing_wiring",
     package_name = _PKG,
-    srcs = glob(
-        ["lib/**/*.dart"],
-        # `tool/ide_sync` writes the generated files beside their sources for
-        # the IDE; Bazel builds its own copies.
-        exclude = MC_GENERATED_DART,
-    ) + _CODEGEN,
+    srcs = glob(["lib/**/*.dart"]),
     language_version = _LANG,
     deps = _DEPS,
 )
@@ -109,23 +40,6 @@ _TEST_DEPS = _DEPS + [
 ]
 
 # mcgen:keep build
-# Generator input only: the files the generators resolve imports through.
-flutter_library(
-    name = "_stage",
-    package_name = _PKG,
-    srcs = [
-        "lib/src/flows/creator_details_placeholder_flow.dart",
-        "lib/src/routes/creators_routes.dart",
-        "lib/src/routes/route_targets.dart",
-    ],
-    language_version = _LANG,
-    tags = [
-        "no-dart-analyze",
-        "no-dart-format",
-    ],
-    deps = _DEPS,
-)
-
 [flutter_test(
     name = t,
     size = "small",

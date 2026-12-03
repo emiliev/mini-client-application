@@ -2,7 +2,6 @@
 # Layering: this package must never depend on //utility/mc_feature_flow;
 # T-0045-AC4 checks it with cquery (tool/checks/T-0045-AC4_layering.sh).
 load("@rules_flutter//flutter:defs.bzl", "flutter_library", "flutter_test")
-load("//tool/bazel:defs.bzl", "MC_GENERATED_DART")
 
 # Public until the P3-06 package_group exists (follow-up: restrict to layers).
 package(default_visibility = ["//visibility:public"])
@@ -21,7 +20,7 @@ _DEPS = [
 
 flutter_library(
     name = "mc_ds_forms",
-    srcs = glob(["lib/**/*.dart"], exclude = MC_GENERATED_DART),
+    srcs = glob(["lib/**/*.dart"]),
     language_version = _LANG,
     package_name = "mc_ds_forms",
     deps = _DEPS,

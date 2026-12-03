@@ -17,7 +17,7 @@ _DEPS = [
 dart_library(
     name = "mc_forms",
     package_name = _PKG,
-    srcs = glob(["lib/**/*.dart"], exclude = MC_GENERATED_DART),
+    srcs = glob(["lib/**/*.dart"]),
     language_version = _LANG,
     deps = _DEPS,
 )

@@ -1,8 +1,8 @@
 // The canonical BUILD.bazel of a feature package (T-0074, ADR-0018): every
-// statement follows from the package's files. Generators read only
-// Flutter-free libraries (R15), so the hand-written pure files form `_stage`;
-// a json DTO and the retrofit API get the narrow `_stage_dto` lane (F-0031
-// fact 4); every dep list is the packages the files of that target import,
+// statement follows from the package's files. Generated code is committed and
+// compiled as ordinary sources (ADR-0019, T-0086): the library globs `lib/`,
+// the BDD suite builds over the committed tests, and no rule runs a
+// generator. Every dep list is the packages the files of that target import,
 // plus the runtimes generated code uses without an import in the source.
 
 import 'dart:io';
@@ -61,7 +61,7 @@ class FeaturePackage {
   /// Reads the package at [dir] (absolute), named [name].
   factory FeaturePackage.read(String name, String dir) {
     final files = [...dartFiles(dir, 'lib'), ...dartFiles(dir, 'test')];
-    final l10nFile = File(p.join(dir, 'l10n.yaml'));
+    final l10nFile = File(p.join(dir, 'l10n.gen.yaml'));
     final arbs = Directory(p.join(dir, 'lib/src/l10n'));
     Map<String, String>? l10n;
     if (l10nFile.existsSync() &&
@@ -77,7 +77,7 @@ class FeaturePackage {
   final String dir;
   final List<DartFile> files;
 
-  /// l10n.yaml's settings, when the package has ARBs.
+  /// l10n.gen.yaml's settings, when the package has ARBs.
   final Map<String, String>? l10n;
 
   Iterable<DartFile> get lib => files.where((f) => f.path.startsWith('lib/'));
@@ -222,30 +222,13 @@ String featureBuild(
   };
 
   // --- loads, package, constants ---------------------------------------------
-  final usesCodegen =
-      pkg.freezed.isNotEmpty || pkg.dto != null || pkg.api != null;
-  final dartSyms = [
-    if (usesCodegen) 'dart_codegen',
-    'dart_library',
-    'dart_test',
-  ];
   w.add(
     'load:@rules_dart//dart:defs.bzl',
-    'load("@rules_dart//dart:defs.bzl", ${dartSyms.map((s) => '"$s"').join(', ')})\n',
+    // dart_library: for a hand region's own pure libraries (trivia's engine).
+    'load("@rules_dart//dart:defs.bzl", "dart_library", "dart_test")\n',
     lead: header,
   );
-  if (pkg.hasDi) {
-    w.add(
-      'load:@rules_dart//dart/ext/injectable:defs.bzl',
-      'load("@rules_dart//dart/ext/injectable:defs.bzl", "injectable_package")\n',
-      lead: '',
-    );
-  }
-  final flutterSyms = [
-    if (pkg.l10n != null) 'flutter_gen_l10n',
-    'flutter_library',
-    'flutter_test',
-  ];
+  final flutterSyms = ['flutter_library', 'flutter_test'];
   w.add(
     'load:@rules_flutter//flutter:defs.bzl',
     'load("@rules_flutter//flutter:defs.bzl", ${flutterSyms.map((s) => '"$s"').join(', ')})\n',
@@ -262,14 +245,9 @@ String featureBuild(
     'package(default_visibility = ["//visibility:private"])\n',
   );
   w.add('var:_PKG', '_PKG = "$name"\n');
-  w.add(
-    'var:_LANG',
-    '_LANG = "3.13"  # the pubspec floor; codegen equals build_runner only with it (F-0011)\n',
-  );
-  if (pkg.hasDi)
-    w.add('var:_INIT', '_INIT = "lib/src/di/di_initializer.dart"\n');
+  w.add('var:_LANG', '_LANG = "3.13"  # the pubspec floor (F-0011)\n');
 
-  // --- the generator-read lane -----------------------------------------------
+  // --- the Flutter-free lane -------------------------------------------------
   final pureDeps = w.kept('var:_PURE_DEPS', '_PURE_DEPS', {
     ...labels(packagesOf(pkg.pure)),
     // injectable's output uses get_it; json_serializable's json_annotation.
@@ -279,7 +257,7 @@ String featureBuild(
   w.add(
     'var:_PURE_DEPS',
     w.listVar('_PURE_DEPS', pureDeps, keptOf: 'var:_PURE_DEPS'),
-    lead: '\n# Pure-Dart deps of the hand-written, generator-read files.\n',
+    lead: '\n# Pure-Dart deps of the Flutter-free files and their generated parts.\n',
   );
   w.add(
     'var:_PURE_SRCS',
@@ -293,181 +271,8 @@ String featureBuild(
         '\n# The Flutter-free hand-written files: domain, navigator, flow state, blocs and\n'
         '# the root-import list. Pages, widgets, the flow widget and l10n are Flutter.\n',
   );
-  w.add(
-    'rule:_stage',
-    'dart_library(\n'
-        '    name = "_stage",\n'
-        '    package_name = _PKG,\n'
-        '    srcs = _PURE_SRCS,\n'
-        '    language_version = _LANG,\n'
-        '    tags = [\n'
-        '        "no-dart-analyze",\n'
-        '        "no-dart-format",\n'
-        '    ],\n'
-        '    deps = _PURE_DEPS,\n'
-        ')\n',
-    lead: '\n# Generator input only (V3-18): never a dep of the package library or a test.\n',
-  );
-
-  // --- freezed, json, retrofit -----------------------------------------------
-  // A freezed target keeps the name the BUILD file gave it; a new one is
-  // named after its file.
-  final oldNames = {
-    for (final (k, v)
-        in existing?['var:_FREEZED']?.stringPairs ?? const <(String, String)>[])
-      v: k,
-  };
-  final freezed = <(String, String)>[
-    for (final f in pkg.freezed)
-      (oldNames[f.path] ?? p.posix.basenameWithoutExtension(f.path), f.path),
-  ]..sort((a, b) => a.$1.compareTo(b.$1));
-  final dto = pkg.dto;
-  final dtoFreezed = dto == null
-      ? null
-      : [
-          for (final (n, s) in freezed)
-            if (s == dto.path) n,
-        ].firstOrNull;
-  final dtoStem = dto == null
-      ? null
-      : p.posix.basenameWithoutExtension(dto.path);
-  if (freezed.isNotEmpty) {
-    w.add(
-      'var:_FREEZED',
-      '_FREEZED = {\n'
-          '${[for (final (n, s) in freezed) '    "$n": "$s",\n'].join()}'
-          '}\n',
-      lead: '\n# --- freezed ${'-' * 64}\n',
-    );
-    final deps = dtoFreezed == null
-        ? '    deps = [":_stage"],\n'
-        : '    # The DTO imports only annotations, so its lane stays narrow.\n'
-              '    deps = [\n'
-              '        "@pub_deps//:freezed_annotation",\n'
-              '        "@pub_deps//:json_annotation",\n'
-              '    ] if name == "$dtoFreezed" else [":_stage"],\n';
-    w.add(
-      'rule:_%s_freezed',
-      '[dart_codegen(\n'
-          '    name = "_%s_freezed" % name,\n'
-          '    package_name = _PKG,\n'
-          '    src = src,\n'
-          '    generator_bin = "@rules_dart//dart/ext/freezed:shim",\n'
-          '    language_version = _LANG,\n'
-          '    output_suffixes = [".freezed.dart"],\n'
-          '$deps'
-          ') for name, src in _FREEZED.items()]\n',
-    );
-  }
-  if (dto != null) {
-    if (dtoFreezed == null) {
-      throw StateError('${pkg.name}: the json DTO ${dto.path} is not freezed');
-    }
-    w.add(
-      'rule:_stage_dto',
-      'dart_library(\n'
-          '    name = "_stage_dto",\n'
-          '    package_name = _PKG,\n'
-          '    srcs = [\n'
-          '        "${dto.path}",\n'
-          '        ":_${dtoFreezed}_freezed",\n'
-          '    ],\n'
-          '    language_version = _LANG,\n'
-          '    # The json part comes in the next stage, so this library doesn\'t analyze.\n'
-          '    tags = [\n'
-          '        "no-dart-analyze",\n'
-          '        "no-dart-format",\n'
-          '    ],\n'
-          '    deps = [\n'
-          '        "@pub_deps//:freezed_annotation",\n'
-          '        "@pub_deps//:json_annotation",\n'
-          '    ],\n'
-          ')\n',
-      lead: '\n${_rule('$dtoStem: json over the freezed output')}\n',
-    );
-    w.add(
-      'rule:_${dtoStem}_json_part',
-      'dart_codegen(\n'
-          '    name = "_${dtoStem}_json_part",\n'
-          '    package_name = _PKG,\n'
-          '    src = "${dto.path}",\n'
-          '    generator_bin = "@rules_dart//dart/ext/json_serializable:shim",\n'
-          '    language_version = _LANG,\n'
-          '    output_suffixes = [".json_serializable.g.part"],\n'
-          '    deps = [":_stage_dto"],\n'
-          ')\n',
-    );
-    w.add(
-      'rule:_${dtoStem}_g',
-      _combining('_${dtoStem}_g', '"${dto.path}"', '_${dtoStem}_json_part'),
-    );
-  }
-  final api = pkg.api;
-  final apiStem = api == null
-      ? null
-      : p.posix.basenameWithoutExtension(api.path);
-  if (api != null) {
-    final key = 'rule:_${apiStem}_retrofit_part';
-    final deps = w.kept(key, 'deps', {
-      if (dto != null) ':_stage_dto',
-      ...labels(
-        api.packages.difference({'freezed_annotation', 'json_annotation'}),
-      ),
-    });
-    w.add(
-      key,
-      'dart_codegen(\n'
-      '    name = "_${apiStem}_retrofit_part",\n'
-      '    package_name = _PKG,\n'
-      '    src = "${api.path}",\n'
-      '    generator_bin = "@rules_dart//dart/ext/retrofit:shim",\n'
-      '    language_version = _LANG,\n'
-      '    output_suffixes = [".retrofit.g.part"],\n'
-      '${w.listAttr('deps', deps, keptOf: key)}'
-      ')\n',
-      lead: '\n${_rule('$apiStem: retrofit (fork patch 0001)')}\n',
-    );
-    w.add(
-      'rule:_${apiStem}_g',
-      _combining('_${apiStem}_g', '"${api.path}"', '_${apiStem}_retrofit_part'),
-    );
-  }
-
-  // --- injectable, l10n ------------------------------------------------------
-  if (pkg.hasDi) {
-    w.add(
-      'rule:di_config',
-      'injectable_package(\n'
-          '    name = "di_config",\n'
-          '${w.listAttr('srcs', pkg.injectable)}'
-          '    init = _INIT,\n'
-          '    init_deps = ["//utility/mc_di"],\n'
-          '    language_version = _LANG,\n'
-          '    package_name = _PKG,\n'
-          '    shard_deps = [":_stage"],\n'
-          ')\n',
-      lead: '\n# --- injectable (fork patch 0002) ${'-' * 43}\n',
-    );
-  }
   final l10n = pkg.l10n;
   if (l10n != null) {
-    String need(String k) =>
-        l10n[k] ?? (throw StateError('${pkg.name}/l10n.yaml has no "$k"'));
-    w.add(
-      'rule:_l10n',
-      'flutter_gen_l10n(\n'
-          '    name = "_l10n",\n'
-          '    arbs = glob(["lib/src/l10n/*.arb"]),\n'
-          '    nullable_getter = ${l10n['nullable-getter'] == 'true' ? 'True' : 'False'},\n'
-          '    output_class = "${need('output-class')}",\n'
-          '    output_localization_file = "${need('output-localization-file')}",\n'
-          '    template_arb_file = "${need('template-arb-file')}",\n'
-          ')\n',
-      lead:
-          '\n# --- gen-l10n ${'-' * 63}\n'
-          '# Outputs land beside the ARBs; the rule ignores l10n.yaml, so these attributes\n'
-          '# mirror it (IDE / pub path: `flutter: generate: true`, F-0023).\n',
-    );
     w.add(
       'rule:arbs',
       'filegroup(\n'
@@ -475,24 +280,10 @@ String featureBuild(
           '    srcs = glob(["lib/src/l10n/*.arb"]),\n'
           '    visibility = ["//tool/l10n_check:__pkg__"],\n'
           ')\n',
+      lead:
+          '\n# lib/src/l10n/*_l10n*.dart is gen-l10n output, committed (tool/gen.sh with\n'
+          '# l10n.gen.yaml, ADR-0019).\n',
     );
-  }
-  final codegen =
-      <(String, String)>[
-        for (final (n, _) in freezed) (n, ':_${n}_freezed'),
-        if (dto != null) (dtoStem!, ':_${dtoStem}_g'),
-        if (api != null) (apiStem!, ':_${apiStem}_g'),
-      ]..sort((a, b) {
-        final c = a.$1.compareTo(b.$1);
-        return c != 0 ? c : a.$2.compareTo(b.$2);
-      });
-  final codegenTargets = [
-    for (final (_, t) in codegen) t,
-    if (pkg.hasDi) ':di_config',
-    if (l10n != null) ':_l10n',
-  ];
-  if (codegenTargets.isNotEmpty) {
-    w.add('var:_CODEGEN', w.listVar('_CODEGEN', codegenTargets));
   }
 
   // --- the package library ---------------------------------------------------
@@ -511,14 +302,12 @@ String featureBuild(
     'rule:$name',
     'flutter_library(\n'
         '    name = "$name",\n'
-        '    srcs = glob(\n'
-        '        ["lib/**/*.dart"],\n'
-        '        # `tool/ide_sync` and `fvm flutter pub get` write the generated files\n'
-        '        # beside their sources for the IDE; Bazel builds its own copies.\n'
-        '        exclude = MC_GENERATED_DART,\n'
-        '    )${codegenTargets.isEmpty ? '' : ' + _CODEGEN'},\n'
+        '    srcs = glob(["lib/**/*.dart"]),\n'
         '    language_version = _LANG,\n'
         '    package_name = _PKG,\n'
+        '${l10n == null ? '' : '    # The committed gen-l10n output is unformatted (F-0023, F-0086);\n'
+                  '    # tool/checks/lib/format_gate.sh checks the hand-written files.\n'
+                  '    tags = ["no-dart-format"],\n'}'
         '    visibility = ["//visibility:public"],\n'
         '    deps = _PURE_DEPS + _FLUTTER_DEPS,\n'
         ')\n',
@@ -743,8 +532,8 @@ String featureBuild(
           '    cmd = "cat > \$@ <<\'EOF\'\\n" + "\\n".join(_PURE_SRCS) + "\\nEOF",\n'
           ')\n',
       lead:
-          '\n# R4 and R15 conformance. The list of generator-read files is written from the\n'
-          '# same glob as :_stage, so the check cannot drift from the staging library.\n',
+          '\n# R4 conformance: the Flutter-free hand-written files, written from the same\n'
+          '# glob the test reads, so the list cannot drift.\n',
     );
     w.add(
       'rule:architecture_test',
@@ -764,17 +553,3 @@ String featureBuild(
   }
   return w.finish();
 }
-
-String _combining(String name, String src, String part) =>
-    'dart_codegen(\n'
-    '    name = "$name",\n'
-    '    package_name = _PKG,\n'
-    '    src = $src,\n'
-    '    generator_bin = "@rules_dart//dart/ext/_shared/combining_shim:bin",\n'
-    '    language_version = _LANG,\n'
-    '    output_suffixes = [".g.dart"],\n'
-    '    parts = [":$part"],\n'
-    ')\n';
-
-/// `# --- <title> ` padded with dashes to 78 columns.
-String _rule(String title) => '# --- $title '.padRight(78, '-');

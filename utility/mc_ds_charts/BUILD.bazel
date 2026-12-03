@@ -2,7 +2,6 @@
 # Layering: only //utility/mc_ds_{theme,layout,tokens} plus mc_ds_feedback for
 # McEmptyView (T-0059-AC5 checks the closure with cquery).
 load("@rules_flutter//flutter:defs.bzl", "flutter_library", "flutter_test")
-load("//tool/bazel:defs.bzl", "MC_GENERATED_DART")
 
 # Public until the P3-06 package_group exists (follow-up: restrict to layers).
 package(default_visibility = ["//visibility:public"])
@@ -19,7 +18,7 @@ _DEPS = [
 
 flutter_library(
     name = "mc_ds_charts",
-    srcs = glob(["lib/**/*.dart"], exclude = MC_GENERATED_DART),
+    srcs = glob(["lib/**/*.dart"]),
     language_version = _LANG,
     package_name = "mc_ds_charts",
     deps = _DEPS,
