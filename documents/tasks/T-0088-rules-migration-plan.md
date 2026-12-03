@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress |
+| Status | Handed off for TL review (2026-12-03) |
 | Owner | crew: Engineer (Opus, worktree); planning and a feasibility spike only |
 | Verification | TL review of the plan; no merge gates beyond docs, because nothing in the build changes |
 | Branch | `fleet/T-0088-rules-migration-plan` |
@@ -49,3 +49,36 @@
 
 ## Log
 - 2026-12-03: Created and dispatched (TL).
+- 2026-12-03 (Engineer):
+  - Cloned both upstreams read-only, without credentials. **Found the new version:** `Mivr/ai_rules_dart` became a monorepo on 2026-11-23, and both modules are released there on prefixed tag lines. The newest releases are `rules_dart-v0.36.0` and `rules_flutter-v0.41.0`, both from commit `e82c860a`. The bump branches are stale (2026-11-16).
+  - Merged `origin/main` `b3eca6eb`, which brings queue patch `0004` (TL message).
+  - Patch replay: none of `0001` to `0004` applies on the target. `0004` is obsolete through upstream `529a3827`.
+  - Spike on the pre-T-0086 tree:
+    - 3 module fixes, 2 throwaway package edits and a throwaway iOS app;
+    - 83 of 123 top-level targets build, and 41 of 42 tests pass;
+    - the simulator `.ipa` builds;
+    - the tree was then restored and checked (4 patches strict on the old pin; `build //...` 653 targets).
+  - Wrote plan 06 and the ADR-0020 draft.
+
+## Outcome
+- **Status:** Done (planning task; nothing in the build changed). `git diff origin/main -- . ':!documents'` is empty, and there is no `.bazelrc.user`.
+- **Deliverables:**
+  - [plan 06](../plan/06-rules-migration.md);
+  - [ADR-0020 (Proposed)](../adr/0020-rules-monorepo-release-pins.md), the next free number, which the TL may renumber;
+  - evidence in [`documents/evidence/T-0088/`](../evidence/T-0088/).
+
+| AC | Where | Evidence |
+|---|---|---|
+| T-0088-AC1 target named, with evidence | plan 06 §1 | `evidence/T-0088/target.txt` (tags with dates and commits, `release.json`, monorepo import commits, pairing check, both bump branches) |
+| T-0088-AC2 delta table | plan 06 §2 (22 rows) | `evidence/T-0088/upstream-breaking-commits.txt` (the 34 breaking commit bodies) |
+| T-0088-AC3 patch-queue table with real `rules_fork.sh` results | plan 06 §3 | `evidence/T-0088/patch-queue-replay.txt` (`rules_fork.sh check` as is; per-patch `git am` strict and `-3` on the target and the control on the old pin) |
+| T-0088-AC4 spike result; tree builds unchanged afterwards | plan 06 §4 | `evidence/T-0088/spike-logs.txt` (errors and counts per step, two `aquery` summaries, the restore check), `evidence/T-0088/spike-changes.diff` |
+| T-0088-AC5 plan and ADR draft | plan 06 §5 to §10; ADR-0020 | — |
+
+- **Tests:** none added or changed (documents-only task); no test was deleted, skipped or weakened.
+- **For the TL:**
+  - **D1 is urgent for T-0086.** Upstream generates l10n in Bazel for any workspace member with an `l10n.yaml`, and drops the committed copies from `srcs`, with no opt-out (plan 06 §5.1).
+  - Q-015 can probably be answered from the evidence. "The new version" is `rules_dart-v0.36.0` / `rules_flutter-v0.41.0`, so the PO only needs to confirm.
+  - Pending items:
+    - `--config=profile` fails on `main` with the `%workspace%` profile paths (2 errors, not a rules change);
+    - `buildgen` could drop `language_version` and `package_name` after the migration.
