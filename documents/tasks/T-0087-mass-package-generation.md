@@ -48,3 +48,13 @@ Go from 69 packages to the catalogue's size quickly. One command turns a catalog
 
 ## Log
 - 2026-12-03: Created and dispatched (TL). Part 1 starts now; part 2 waits for T-0086.
+- 2026-12-03 (Engineer, part 1):
+  - **Catalogue:** `tool/mcgen/catalogue.yaml` transcribes plan 01 §6.4 (172 rows) with `tree` renames, `extras`, the groups and their wiring groups, and `resources`. `T-0087-AC1 *` passes. `tool/mcgen/mcgen.yaml` `wire.domains` gains every domain of §6.2 whose group has another name.
+  - **`mcgen fixtures`:** the resources become mocked domains in their fixture packages, and the hand-written packages adopt them. On this branch there are six resources (teams, locations, creators, tickets, events, reviews), and `mc_fixtures_events` and `mc_fixtures_community` are generated whole.
+  - **`mcgen spec synth`:** LD, SC, SR, FW, DB (with its owned first writes) and ST in full; IX as a skeleton. `T-0087-AC2 *` passes.
+  - **The wave driver** `tool/mcgen/tool/wave.sh` and the proof `tool/mcgen/tool/T-0087-AC3_synth_probe.sh` (T-0087-AC3).
+  - **Generator bugs** (not patched: the emitters are T-0086's) are in F-0087 §3. The DB import-order bug blocks 4 DB features.
+  - **Test changes, none weakened:**
+    - `cli_test`'s "not built yet" map drops `spec synth`, which now exists;
+    - the fixture-set tests of characters, comics and editorial expect the generated sets after their own;
+    - the identity snapshot `favourite_invalid_kind.json` is regenerated, because its message lists the new kinds.
