@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress |
+| Status | Superseded by [ADR-0019](../adr/0019-committed-generated-code.md) (2026-12-03); wrapping up |
 | Owner | crew: Engineer (Opus, reusing the T-0082 engineer) |
 | Verification | ADR-0015 **exception (rules patch)**: `/code-review`, one fix round, then a narrow Verifier on the patch (cut-off correctness, byte identity), then the TL merge gates |
 | Branch | `fleet/T-0083-codegen-inputs` |
@@ -59,3 +59,4 @@ Feature work stays paused. First confirm the root causes behind F-0082, then fix
 
 ## Log
 - 2026-11-28: Created and dispatched (TL), after the PO chose to fix the profiled root causes before resuming features.
+- 2026-12-03 (TL): **Superseded.** The PO decided to commit generated code (ADR-0019), so the patch would change nothing in our build. The patch does **not** join the queue. The engineer wraps up: the harness work (the ABBA `ab` mode, a shared-machine option for counts-only runs) and the adversarial and byte-identity tooling merge as tooling; the patch, the per-builder root-cause write-up and the evidence so far (B1, B2 and B4 byte-identical) go to U-0001 and F-0083 as upstream material.

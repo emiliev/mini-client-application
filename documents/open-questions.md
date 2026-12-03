@@ -107,3 +107,9 @@ May we install a VM tool, and is a 16 GB machine available for final sign-off?
 **Apple Developer team.** Asked 2026-11-23. Running AOT builds on a physical iPhone needs a team and a provisioning profile.
 **Default:** device builds deferred; AOT is built and measured without installing.
 **Answer, 2026-11-23:** "We won't be running on physical devices yet; that's for a later stage, and I will explicitly call when needed." Simulator only. Device AOT is built for measurement only (no signing or install).
+
+### Q-015
+**Which "new version" of the Flutter and Dart rules?** Asked 2026-12-03. On GitHub (`Mivr/ai_rules_dart`, `Mivr/ai_rules_flutter`) the newest tags are still the ones we pin: v0.28.3 and v0.30.2. `ai_rules_dart`'s default branch has untagged commits past v0.28.3, `ai_rules_flutter`'s default branch is at our pin, and both have a `claude/rules-dart-bump-release-zxq0l8` branch that looks like a release in preparation. Neither module is in the Bazel Central Registry. Is the new version one of these, or is it published somewhere else (another repository, a registry, a version number)?
+**Default:** T-0088 plans against the release-bump branch if it carries a version number, otherwise against the untagged default branches.
+**Answer:** _pending_
+
