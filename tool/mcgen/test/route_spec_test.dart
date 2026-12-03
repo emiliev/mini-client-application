@@ -75,6 +75,18 @@ Directory _root(String tag, {List<String> features = const []}) {
 
 String _read(Directory root, String rel) => readFile(root, rel);
 
+/// The repo's generated (non-exemplar) feature packages of [domains].
+List<String> _generatedFeatures(String a, [String? b, String? c]) => [
+  for (final domain in [a, ?b, ?c])
+    if (Directory(p.join(repoRoot, 'feature', domain)).existsSync())
+      for (final d in Directory(p.join(repoRoot, 'feature', domain)).listSync())
+        if (File(p.join(d.path, 'mcgen.yaml')).existsSync() &&
+            !File(p.join(d.path, 'mcgen.yaml'))
+                .readAsStringSync()
+                .contains('exemplar: true'))
+          p.relative(d.path, from: repoRoot),
+]..sort();
+
 void main() {
   group('T-0079-AC1 wire owns the 7 groups the app had by hand', () {
     test('T-0079-AC1 wire --check exits 0 on the repo: every group\'s route '
@@ -250,7 +262,12 @@ class C {}
         'universe: its route library, targets member, impl field, DI '
         'registration, barrel routes, pubspec dep and drift test; removing it '
         'takes them away again', () {
-      final root = _root('join');
+      // The repo's generated universe flows come along (T-0087 wave 1), so
+      // removing the probe returns the group to the repo's own state.
+      final root = _root(
+        'join',
+        features: _generatedFeatures('characters', 'teams', 'locations'),
+      );
       writeFile(
         root,
         'feature/characters/zz_universe_probe/mcgen.yaml',
@@ -297,9 +314,17 @@ class C {}
       );
       // The group's own routes are untouched; the app lists the generated
       // ones next to them.
+      // (Next to the repo's generated universe routes, T-0087 wave 1.)
       expect(
-        _read(root, '$dir/lib/universe_wiring.dart'),
-        contains('show ZzUniverseProbeRoute, universeGeneratedRoutes;'),
+        _read(
+          root,
+          '$dir/lib/universe_wiring.dart',
+        ).replaceAll(RegExp(r'\s+'), ' '),
+        matches(
+          RegExp(
+            r'universe_generated_routes\.dart\x27 show [^;]*\bZzUniverseProbeRoute, universeGeneratedRoutes;',
+          ),
+        ),
       );
       expect(
         _read(root, appWiringsPath),
@@ -366,7 +391,14 @@ class C {}
             'lib/src/routes/universe_generated_routes.dart',
           ),
         ).existsSync(),
-        isFalse,
+        File(
+          p.join(
+            repoRoot,
+            dir,
+            'lib/src/routes/universe_generated_routes.dart',
+          ),
+        ).existsSync(),
+        reason: 'the generated routes are there exactly when the repo has generated universe flows',
       );
       expect(
         _read(root, '$dir/pubspec.yaml'),
