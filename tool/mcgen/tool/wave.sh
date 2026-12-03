@@ -79,15 +79,22 @@ rc=0
 # Per-module state in files: bash 3.2 (macOS /bin/bash) has no associative arrays.
 put() { printf '%s' "$3" > "$LOG/state.$1.$2"; }
 get() { cat "$LOG/state.$1.$2" 2>/dev/null || printf '%s' "${3:-}"; }
+# Wall-clock seconds per step (TL, wave 3): where a wave spends its time as
+# the tree grows. Not a quiet-machine measurement.
+timing() { printf '| %s | %s |\n' "$1" "$2" >> "$LOG/timings.md"; }
 step() {  # step <label> <log name> <command...>
   local label="$1" name="$2"; shift 2
+  local start=$SECONDS
   if "$@" > "$LOG/$name.log" 2>&1; then
-    report "- PASS: $label"
+    timing "$label" "$((SECONDS - start))"
+    report "- PASS: $label ($((SECONDS - start)) s)"
     return 0
   fi
+  timing "$label (failed)" "$((SECONDS - start))"
+
   # The errors first (an analyzer issue can sit far above the summary),
   # then the end of the log.
-  report "- **FAIL**: $label" '```' \
+  report "- **FAIL**: $label ($((SECONDS - start)) s)" '```' \
     "$(plain "$LOG/$name.log" | grep -E '^ERROR: |^ +(info|warning|error) - |FAILED' | grep -v 'Build did NOT complete' | head -20)" \
     '...' "$(plain "$LOG/$name.log" | tail -15)" '```'
   rc=1
@@ -162,6 +169,7 @@ fi
 
 step "mcgen fixtures" fixtures mcg fixtures
 
+synth_start=$SECONDS
 for m in "${MODULES[@]}"; do
   args=(spec synth)
   [[ -n "$SEED" ]] && args+=(--seed "$SEED")
@@ -184,6 +192,7 @@ for m in "${MODULES[@]}"; do
   fi
 done
 
+timing "mcgen spec synth (${#MODULES[@]} module(s))" "$((SECONDS - synth_start))"
 GENNED=()
 for m in "${MODULES[@]}"; do
   s="$(get "$m" synth no)"
@@ -249,6 +258,10 @@ fi
 # LOC by class (tool/loc), per module.
 (cd "$REPO/tool/loc" && "${DART[@]}" pub get --offline > /dev/null 2>&1 && "${DART[@]}" run bin/loc.dart "$ROOT" --include-untracked --json "$LOG/loc.json" > "$LOG/loc.log" 2>&1)
 
+if [[ -f "$LOG/timings.md" ]]; then
+  report "" "## Wall-clock time per step (seconds)" "" "| step | s |" "|---|---|"
+  cat "$LOG/timings.md" >> "$REPORT"
+fi
 report "" "## Per module" "" \
   "| module | archetype | synth | gen + analysis | lint | tests passed | source hand / scaffold | test hand / scaffold | generated (tool/loc counts it per tree, below) |" \
   "|---|---|---|---|---|---|---|---|---|"
