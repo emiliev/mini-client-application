@@ -50,8 +50,10 @@ void _barrel(Out ctx, DbModel m) {
   );
 }
 
-String _di(DbModel m) => tpl(
-  '''
+// T-0087: the module's own import sorted among the others.
+String _di(DbModel m) => sortPackageImports(
+  tpl(
+    '''
 import 'dart:async';
 
 import 'package:get_it/get_it.dart';
@@ -69,10 +71,11 @@ class <<DIInitializer>> extends McDIInitializer {
 FutureOr<GetIt> _init(GetIt getIt, String? environment) =>
     getIt.init(environment: environment);
 ''',
-  {
-    'config_uri': m.uri('di/di_initializer.config.dart'),
-    'DIInitializer': m.diInitializer,
-  },
+    {
+      'config_uri': m.uri('di/di_initializer.config.dart'),
+      'DIInitializer': m.diInitializer,
+    },
+  ),
 );
 
 String _navigator(DbModel m) {

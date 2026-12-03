@@ -29,6 +29,26 @@ SynthResult synthFormWizard(SynthContext c) {
       '${c.m.id}: synth.fields must start with ${create.fields.first.name}, the field the backend keeps unique',
     );
   }
+  // The backend requires every create field: a form that leaves one out
+  // could never submit.
+  final missing = [
+    for (final x in create.fields)
+      if (!fields.contains(x)) x.name,
+  ];
+  if (missing.isNotEmpty) {
+    throw SynthError(
+      '${c.m.id}: synth.fields leaves out ${missing.join(', ')}, which `POST /v1/me/${r.path}` requires',
+    );
+  }
+  final unknown = [
+    for (final w in wanted)
+      if (!create.fields.any((x) => x.name == w)) w,
+  ];
+  if (unknown.isNotEmpty) {
+    throw SynthError(
+      '${c.m.id}: synth.fields names ${unknown.join(', ')}, which resource ${r.name} cannot create',
+    );
+  }
   final rng = c.rng.fork('fw');
   final email = rng.pick(const [
     'reader@mini-client.test',

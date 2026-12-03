@@ -24,10 +24,19 @@ SynthResult synthSearch(SynthContext c) {
   // The query is a two-letter start shared by the most first words, so it
   // matches more records than a page holds: the first page fills the screen
   // and only a scroll loads the next.
+  // The start is taken from a first word's first token (`A bold` gives
+  // nothing: a query never holds a space), and needs two letters.
   final counts = <String, int>{};
   for (final w in r.words[0]) {
-    final k = w.substring(0, 2).toLowerCase();
+    final token = w.split(RegExp(r'\s+')).first;
+    if (token.length < 2) continue;
+    final k = token.substring(0, 2).toLowerCase();
     counts[k] = (counts[k] ?? 0) + 1;
+  }
+  if (counts.isEmpty) {
+    throw SynthError(
+      '${c.m.id}: resource ${r.name}: no first word starts with a token of two letters or more, so a search has no query',
+    );
   }
   final best = counts.values.reduce((a, b) => a > b ? a : b);
   final candidates = [

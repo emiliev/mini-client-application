@@ -496,7 +496,9 @@ abstract class ZzModule {
       );
       expect(
         readFile(root, appWiringsPath),
-        contains("note: 'not wired: ejected, and its package does not exist'"),
+        contains(
+          "note: 'zz_ld_probe is not wired: ejected, and its package does not exist'",
+        ),
       );
     });
 

@@ -116,7 +116,41 @@ List<String> writeFixtures(
       f.writeAsStringSync(files[rel]!);
     }
   }
+  // What an earlier run wrote for a resource the catalogue no longer has
+  // there (renamed, removed or moved to another package): deleted, so two
+  // packages never serve one route; reported by --check (T-0087 review).
+  for (final rel in orphanedFixtures(files, root)) {
+    stale.add('$rel (no resource renders it)');
+    if (!check) File(p.join(root, rel)).deleteSync();
+  }
   return stale;
+}
+
+/// The files under fixture packages' `lib/src/generated/` and their
+/// `fixtures/generated_routes.json` that [files] does not hold.
+List<String> orphanedFixtures(Map<String, String> files, String root) {
+  final out = <String>[];
+  final utility = Directory(p.join(root, 'utility'));
+  if (!utility.existsSync()) return out;
+  for (final d
+      in utility.listSync()..sort((a, b) => a.path.compareTo(b.path))) {
+    final pkg = p.basename(d.path);
+    if (d is! Directory || !pkg.startsWith('mc_fixtures_')) continue;
+    final candidates = <String>[
+      'utility/$pkg/fixtures/generated_routes.json',
+      if (Directory(p.join(d.path, 'lib', 'src', 'generated')).existsSync())
+        for (final f in Directory(
+          p.join(d.path, 'lib', 'src', 'generated'),
+        ).listSync())
+          if (f is File) 'utility/$pkg/lib/src/generated/${p.basename(f.path)}',
+    ]..sort();
+    for (final rel in candidates) {
+      if (!files.containsKey(rel) && File(p.join(root, rel)).existsSync()) {
+        out.add(rel);
+      }
+    }
+  }
+  return out;
 }
 
 /// The routes [r] serves, as `METHOD /pattern`.

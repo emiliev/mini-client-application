@@ -49,7 +49,9 @@ String appWirings(GroupPlan plan) {
     for (final f in plan.flows)
       "  CatalogueEntry(module: '${f.module}', location: '${f.catalogueLocation}'),",
     for (final u in plan.unwired)
-      "  CatalogueEntry(module: '${u.module}', note: ${dartString('not wired: ${u.reason}')}),",
+      // The module in the note, so two unwired flows with one reason are
+      // told apart on the screen (T-0087).
+      "  CatalogueEntry(module: '${u.module}', note: ${dartString('${u.module} is not wired: ${u.reason}')}),",
     '];',
     '',
   ].join('\n');

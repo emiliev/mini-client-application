@@ -13,6 +13,11 @@ SynthResult synthListDetail(SynthContext c) {
   final r = c.resource;
   final n = Nouns(r);
   final f = c.fixture;
+  if (r.image == null) {
+    throw SynthError(
+      '${c.m.id}: resource ${r.name} has no image; a list-detail grid shows one per item',
+    );
+  }
   final titles = r.titles;
   final rng = c.rng.fork('ld');
   final pageSize = rng.pick(const [20, 24]);

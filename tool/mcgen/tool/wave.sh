@@ -15,7 +15,10 @@
 # tests passed, and LOC by class (tool/loc). Counts only, no times.
 #
 #   tool/mcgen/tool/wave.sh [--copy] [--keep-copy] [--resynth] [--seed N] [--app]
-#       [--output-base DIR] [--out FILE] (<module>... | --group <group>)
+#       [--plan] [--output-base DIR] [--out FILE] (<module>... | --group <group>)
+#
+# --plan lists the modules and what the wave would do with each, and writes
+# nothing (the copy is not made).
 #
 # --copy works in a temp copy of every tracked and untracked (not ignored)
 # file, deleted afterwards (the copy's Bazel server is shut down), so the
@@ -27,13 +30,14 @@ REPO="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 cd "$REPO" || exit 2
 read -r -a DART <<< "${MC_DART:-fvm dart}"
 
-COPY=0; KEEP=0; RESYNTH=0; APP=0; SEED=""; OUT=""; GROUP=""; OB=""
+COPY=0; KEEP=0; RESYNTH=0; APP=0; PLAN=0; SEED=""; OUT=""; GROUP=""; OB=""
 MODULES=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --copy) COPY=1; shift ;;
     --keep-copy) KEEP=1; shift ;;
     --resynth) RESYNTH=1; shift ;;
+    --plan) PLAN=1; shift ;;
     --app) APP=1; shift ;;
     --seed) SEED="$2"; shift 2 ;;
     --out) OUT="$2"; shift 2 ;;
@@ -57,7 +61,9 @@ LOG="$(mktemp -d "/tmp/mc-wave-log-XXXXXX")"
 REPORT="$LOG/report.md"
 : > "$REPORT"
 cleanup() {
-  (cd "$ROOT" 2>/dev/null && "$REPO/tool/bazelw" --output_base="$OB" shutdown >/dev/null 2>&1)
+  if [[ -f "$LOG/bazel.used" ]]; then
+    (cd "$ROOT" 2>/dev/null && "$REPO/tool/bazelw" --output_base="$OB" shutdown >/dev/null 2>&1)
+  fi
   if [[ "$COPY" == 1 && "$KEEP" == 0 ]]; then rm -rf "$ROOT"; fi
   rm -rf "$LOG"
 }
@@ -65,7 +71,7 @@ trap cleanup EXIT
 report() { printf '%s\n' "$@" >> "$REPORT"; }
 plain() { tr '\r' '\n' < "$1"; }
 mcg() { (cd "$REPO/tool/mcgen" && "${DART[@]}" run bin/mcgen.dart "$@" --root "$ROOT"); }
-bz() { (cd "$ROOT" && "$REPO/tool/bazelw" --output_base="$OB" "$@"); }
+bz() { touch "$LOG/bazel.used"; (cd "$ROOT" && "$REPO/tool/bazelw" --output_base="$OB" "$@"); }
 rc=0
 # Per-module state in files: bash 3.2 (macOS /bin/bash) has no associative arrays.
 put() { printf '%s' "$3" > "$LOG/state.$1.$2"; }
@@ -99,31 +105,45 @@ if [[ "$COPY" == 1 ]]; then
   report "- the copy: $(find "$ROOT" -type f | wc -l | tr -d ' ') files"
 fi
 
-# The modules: named, or the group's features that are not built.
-if [[ -n "$GROUP" ]]; then
-  while IFS= read -r m; do MODULES+=("$m"); done < <(
-    python3 -I - "$REPO/tool/mcgen/catalogue.yaml" "$GROUP" "$ROOT" <<'PY'
-import os, re, sys
-text = open(sys.argv[1], encoding='utf-8').read()
-groups = {}
-for g, ds in re.findall(r'^  (\w+): \[([^\]]*)\]$', text.split('\nwiring_groups:')[0], re.M):
-    groups[g] = [d.strip() for d in ds.split(',')]
-domains = groups.get(sys.argv[2], [])
-for m in re.finditer(r'^  - id: (F\d+)\n    path: (\S+)\n(?:(?!  - id:).*\n)*?', text, re.M):
-    path = m.group(2)
-    tree = re.search(r'^    tree: (\S+)$', m.group(0), re.M)
-    path = tree.group(1) if tree else path
-    if path.split('/')[1] in domains and not os.path.exists(os.path.join(sys.argv[3], path, 'pubspec.yaml')):
-        print(os.path.basename(path))
-PY
-  )
+# The modules: named, or the group's features that are not built, and each
+# one's archetype, from `mcgen catalogue list` (which knows a renamed row by
+# its tree path, so `auth_signin` is built and `auth_sign_in` never listed).
+if ! mcg catalogue list > "$LOG/catalogue.txt" 2> "$LOG/catalogue.err"; then
+  cat "$LOG/catalogue.err" >&2
+  exit 1
 fi
+while read -r m a _; do put "$m" arch "$a"; done < "$LOG/catalogue.txt"
+if [[ -n "$GROUP" ]]; then
+  if ! mcg catalogue list --group "$GROUP" --unbuilt > "$LOG/group.txt" 2> "$LOG/catalogue.err"; then
+    cat "$LOG/catalogue.err" >&2
+    exit 64
+  fi
+  while read -r m _; do MODULES+=("$m"); done < "$LOG/group.txt"
+fi
+for m in ${MODULES[@]+"${MODULES[@]}"}; do
+  if [[ -z "$(get "$m" arch)" ]]; then
+    echo "wave.sh: $m is not a catalogue feature (mcgen catalogue list)" >&2
+    exit 64
+  fi
+done
 if [[ ${#MODULES[@]} -eq 0 ]]; then
   report "- no module to generate (every feature of the group is built)" "" "**PASS: wave**"
   cat "$REPORT"
   exit 0
 fi
 report "- modules (${#MODULES[@]}): ${MODULES[*]}" ""
+if [[ "$PLAN" == 1 ]]; then
+  # What the wave would do, without writing anything.
+  for m in "${MODULES[@]}"; do
+    if [[ "$(get "$m" arch)" == IX ]]; then
+      report "- $m (IX): spec skeleton only; hand work before it builds"
+    else
+      report "- $m ($(get "$m" arch)): synth, gen, wire, buildgen, Bazel"
+    fi
+  done
+  cat "$REPORT"
+  exit 0
+fi
 
 step "mcgen fixtures" fixtures mcg fixtures
 
@@ -140,9 +160,12 @@ for m in "${MODULES[@]}"; do
     report "- **FAIL**: spec synth $m" '```' "$(tail -5 "$LOG/synth-$m.log")" '```'
     rc=1
   fi
-  if grep -q "needs hand work" "$LOG/synth-$m.log"; then
+  # An interactive module is its engine (F-0078): whatever this run's synth
+  # said (a second run only sees "exists"), it is hand work, never generated.
+  if [[ "$(get "$m" arch)" == IX ]]; then
     put "$m" synth "$(get "$m" synth), hand work"
-    report "- $m needs hand work before it builds:" "$(grep "needs hand work" "$LOG/synth-$m.log" | sed 's/^.*needs hand work: /  - /')"
+    report "- $m (IX) needs hand work before it builds (the engine, its pages, the test env; F-0078)"
+    grep "needs hand work" "$LOG/synth-$m.log" | sed 's/^.*needs hand work: /  - /' >> "$REPORT"
   fi
 done
 

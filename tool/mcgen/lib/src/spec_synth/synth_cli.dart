@@ -24,6 +24,7 @@ int runSpecSynth(
   required StringSink err,
   required String cwd,
   String? toolDir,
+  String? dartExecutable,
 }) {
   final parser = ArgParser()
     ..addOption('root')
@@ -119,26 +120,47 @@ int runSpecSynth(
       rc = 1;
       continue;
     }
-    spec.parent.createSync(recursive: true);
-    spec.writeAsStringSync(result.text);
-    out.writeln('${m.treePath}/mcgen.yaml: written (${m.archetype})');
-    // Owned first writes are formatted like everything mcgen writes, so the
-    // format gate holds before a human touches them.
+    // Format the owned first writes before anything is written: a formatter
+    // failure must not leave a spec without its owned files, which the next
+    // run would keep as "exists" (T-0087 review). The spec comes last.
     final dart = {
       for (final e in result.ownedFiles.entries)
         if (e.key.endsWith('.dart')) e.key: e.value,
     };
-    final formatted = {
-      ...result.ownedFiles,
-      ...DartFormatter(tool.loadConfig()).formatAll(dart),
-    };
-    formatted.forEach((rel, text) {
-      final f = File(p.join(dir, rel));
-      if (f.existsSync()) return;
-      f.parent.createSync(recursive: true);
-      f.writeAsStringSync(text);
-      out.writeln('${m.treePath}/$rel: written (owned first write)');
-    });
+    final Map<String, String> formatted;
+    try {
+      formatted = {
+        ...result.ownedFiles,
+        ...DartFormatter(
+          tool.loadConfig(),
+          dartExecutable: dartExecutable,
+        ).formatAll(dart),
+      };
+      formatted.forEach((rel, text) {
+        final f = File(p.join(dir, rel));
+        if (f.existsSync()) return;
+        f.parent.createSync(recursive: true);
+        f.writeAsStringSync(text);
+        out.writeln('${m.treePath}/$rel: written (owned first write)');
+      });
+      spec.parent.createSync(recursive: true);
+      spec.writeAsStringSync(result.text);
+    } on FormatError catch (x) {
+      err.writeln('mcgen spec synth: ${m.treePath}: ${x.message}');
+      rc = 1;
+      continue;
+    } on ProcessException catch (x) {
+      err.writeln(
+        'mcgen spec synth: ${m.treePath}: cannot run dart format: ${x.message}',
+      );
+      rc = 1;
+      continue;
+    } on FileSystemException catch (x) {
+      err.writeln('mcgen spec synth: ${m.treePath}: ${x.message}: ${x.path}');
+      rc = 1;
+      continue;
+    }
+    out.writeln('${m.treePath}/mcgen.yaml: written (${m.archetype})');
     for (final h in result.handWork) {
       out.writeln('${m.treePath}: needs hand work: $h');
     }

@@ -16,6 +16,13 @@ import 'package:mcgen/src/spec_synth/yaml_out.dart';
 /// How many records a section shows.
 const sectionLimit = 8;
 
+/// The pure (Flutter-free) files of a synthesised dashboard with [sections]
+/// list sections, as its architecture test lists them: per section an id,
+/// a bloc, its event and its state; plus the model, the analytics file, the
+/// repository, the flow scope, the flow state, the navigator and the section
+/// base. `profile_overview` (3 sections) has 19.
+int dbPureFiles(int sections) => 4 * sections + 7;
+
 class _Section {
   _Section(this.s, this.r);
 
@@ -261,13 +268,13 @@ SynthResult synthDashboard(SynthContext c) {
             ),
           },
       ],
-      // The architecture test's bound on the pure files: an id, a bloc, its
-      // event and state per section, plus the model, analytics, repository,
-      // flow scope, flow state, navigator and section base (4 x N + 7).
+      // The architecture test checks there are more pure files than
+      // `min_pure`; the bound is the count less one, so a file that stops
+      // being pure fails it (dbPureFiles).
       'tests': {
         'page': page,
         'tag_barrel': c.m.id,
-        'min_pure': '${4 * sections.length + 4}',
+        'min_pure': '${dbPureFiles(sections.length) - 1}',
       },
     },
   };

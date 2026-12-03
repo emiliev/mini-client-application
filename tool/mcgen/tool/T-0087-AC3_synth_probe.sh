@@ -9,13 +9,11 @@
 #   tool/mcgen/tool/T-0087-AC3_synth_probe.sh [--out FILE]
 #
 #   LD teams_list, SC teams_details, SR creators_search, FW help_contact,
-#   DB profile_overview, ST settings_privacy; IX characters_compare (spec
-#   only). One settings module only: //app/mini_client:catalogue_test finds
-#   an unwired flow's reason by its text, and two unwired flows of one
-#   archetype share it (F-0087 section 3.10). settings_accessibility, the
-#   choices kind, is in T-0087-AC2 and F-0087's evidence.
+#   DB profile_overview, ST settings_privacy and settings_accessibility (the
+#   settings skeleton's two kinds, both routed since the review round); IX
+#   characters_compare (spec only).
 set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 exec "$DIR/wave.sh" --copy --app --output-base "${MC_OUTPUT_BASE:-/tmp/mc-ob-T-0087-ac3}" "$@" \
   teams_list teams_details creators_search help_contact profile_overview \
-  settings_privacy characters_compare
+  settings_privacy settings_accessibility characters_compare

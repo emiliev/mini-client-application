@@ -9,6 +9,7 @@ import 'package:args/args.dart';
 import 'package:mcgen/src/analyze/analyze.dart';
 import 'package:mcgen/src/archetypes.dart' as registry;
 import 'package:mcgen/src/buildgen/buildgen.dart';
+import 'package:mcgen/src/catalogue/catalogue_cli.dart';
 import 'package:mcgen/src/core/archetype.dart';
 import 'package:mcgen/src/core/brick.dart';
 import 'package:mcgen/src/core/check.dart';
@@ -49,6 +50,7 @@ usage: mcgen <command> [options]
   spec synth [--seed N] [--force] (<module>... | --group <group>)
                                            a spec from its catalogue entry (T-0087)
   fixtures [--check]                       the catalogue resources' mocked domains (T-0087)
+  catalogue list [--group <g>] [--unbuilt] the catalogue's features: module, archetype, tree path
 
   not yet: owners, new (P2-08), stats (P2-09), synth (P2-15)
 
@@ -82,6 +84,16 @@ int runMcgen(
   if (command == 'spec' && args.length > 1 && args[1] == 'synth') {
     return runSpecSynth(
       args.sublist(2),
+      out: o,
+      err: e,
+      cwd: workDir,
+      toolDir: toolDir,
+      dartExecutable: dartExecutable,
+    );
+  }
+  if (command == 'catalogue') {
+    return runCatalogue(
+      args.sublist(1),
       out: o,
       err: e,
       cwd: workDir,

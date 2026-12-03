@@ -13,6 +13,7 @@ import 'dart:io';
 import 'package:mcgen/src/core/repo.dart';
 import 'package:mcgen/src/core/spec/spec.dart';
 import 'package:mcgen/src/emit/feature_dashboard/model.dart';
+import 'package:mcgen/src/emit/feature_settings/model.dart';
 import 'package:mcgen/src/emit/feature_form_wizard/model.dart';
 import 'package:mcgen/src/emit/feature_section_detail/model.dart';
 import 'package:mcgen/src/wire/route_spec.dart';
@@ -89,6 +90,9 @@ const routedArchetypes = {
   'list_detail',
   'search',
   'section_detail',
+  // T-0087: a settings page is a plain route, built from its navigator
+  // alone, as a dashboard is (T-0079).
+  'settings',
 };
 
 /// An argument of a generated group's `RouteTargetsImpl` beyond the
@@ -132,6 +136,8 @@ class WiredFlow {
             ),
           ];
         }
+      case 'settings':
+        _flow = StModel.parse(spec).flow;
       default:
         _flow = '${pascal(spec.module)}Flow';
     }
@@ -768,7 +774,10 @@ void emitFlowExtras(
     // flow's test fakes.
     if (routesImport == null || resultFlows.isNotEmpty)
       "import 'package:$pkg/$pkg.dart';",
-    ?routesImport,
+    // A route-spec group's barrel exports its generated routes' getter too,
+    // so with the barrel imported the routes library is unnecessary_import
+    // (T-0087, F-0087 section 3.11).
+    if (resultFlows.isEmpty) ?routesImport,
     "import 'package:go_router/go_router.dart';",
     if (resultFlows.isNotEmpty) "import 'package:mc_di/mc_di.dart';",
     for (final f in resultFlows) imp(f),

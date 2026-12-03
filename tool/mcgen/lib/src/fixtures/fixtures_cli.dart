@@ -53,7 +53,10 @@ int runFixtures(
     final check = opts.flag('check');
     final stale = writeFixtures(files, root, check: check);
     for (final s in stale) {
-      out.writeln(check ? '$s: out of date' : '$s: written');
+      final orphan = s.endsWith('(no resource renders it)');
+      out.writeln(
+        check ? '$s: out of date' : (orphan ? '$s: deleted' : '$s: written'),
+      );
     }
     out.writeln(
       'mcgen fixtures: ${files.length} file(s), ${stale.length} '
