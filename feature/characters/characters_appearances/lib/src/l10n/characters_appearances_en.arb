@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "charactersAppearancesTitle": "Appearances",
+  "@charactersAppearancesTitle": {"description": "Title of the appearances list."},
+  "charactersAppearancesLoading": "Loading appearances",
+  "@charactersAppearancesLoading": {"description": "Screen-reader label while the first page loads."},
+  "charactersAppearancesEmptyTitle": "No appearances yet",
+  "@charactersAppearancesEmptyTitle": {"description": "Title of the empty list."},
+  "charactersAppearancesEmptyMessage": "New appearances will show up here.",
+  "@charactersAppearancesEmptyMessage": {"description": "Message below the empty-list title."},
+  "charactersAppearancesErrorTitle": "Appearances could not be loaded",
+  "@charactersAppearancesErrorTitle": {"description": "Title when the first page fails."},
+  "charactersAppearancesLoadMoreFailed": "Could not load more appearances.",
+  "@charactersAppearancesLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "charactersAppearancesPreviewOpenDetails": "Open details",
+  "@charactersAppearancesPreviewOpenDetails": {"description": "Button on the preview that opens the appearance's page."},
+  "charactersAppearancesShown": "{count, plural, =0{No appearances} =1{One appearance} other{{count} appearances}}",
+  "@charactersAppearancesShown": {"description": "How many appearances the list holds (not shown yet; checks gen-l10n takes the plural).", "placeholders": {"count":{"type":"int"}}}
+}

@@ -1,0 +1,145 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F009: Key moments of one character in chronological order
+# Archetype SC/M, the shape of zz_sc_plain: a page by id and its favourite.
+# Seed 0x8448ff7369b47250. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: characters_timeline
+tier: feature
+archetype: section_detail
+ownership: mixed
+size_class: M
+description: "Key moments of one character in chronological order (synthesised from the catalogue, resource moments)."
+dev_deps: [mc_mocked_backend]
+entities:
+  - name: Moment
+    doc: A moment as this page shows it.
+    fields:
+      - {name: id, type: MomentId}
+      - {name: name, type: String}
+      - {name: year, type: int}
+      - {name: issue, type: int}
+      - {name: era, type: String}
+  - name: MomentDto
+    json: true
+    doc: "One moment as `GET /v1/moments/:id` sends it (`mcgen fixtures`, resource moments), as the page reads it."
+    fields:
+      - {name: id, type: int}
+      - {name: name, type: String}
+      - {name: year, type: int}
+      - {name: issue, type: int}
+      - {name: era, type: String}
+navigator:
+  name: CharactersTimelineNavigator
+  doc: What characters_timeline needs from outside.
+  outbound: ["requestSignIn() -> bool"]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: charactersTimelineTitle
+      description: Title of the moment page before the moment has loaded.
+      text: {en: Key moment, de: "Schlüsselmoment"}
+    - key: charactersTimelineLoading
+      description: Screen-reader label while the moment loads.
+      text: {en: Loading the moment, de: "Moment: wird geladen"}
+    - key: charactersTimelineErrorTitle
+      description: "Title when the moment fails to load; the reason and Retry follow."
+      text: {en: The moment could not be loaded, de: Moment konnte nicht geladen werden}
+    - key: charactersTimelineNotFoundTitle
+      description: Title when no moment has the requested id.
+      text: {en: Moment not found, de: Moment nicht gefunden}
+    - key: charactersTimelineNotFoundMessage
+      description: Message below the not-found title.
+      text: {en: This moment does not exist., de: Das gibt es nicht.}
+    - key: charactersTimelineFavouriteAdd
+      description: Favourite toggle while the moment is not a favourite.
+      text: {en: Add to favourites, de: "Zu Favoriten hinzufügen"}
+    - key: charactersTimelineFavouriteRemove
+      description: Favourite toggle while the moment is a favourite.
+      text: {en: Remove from favourites, de: Aus Favoriten entfernen}
+    - key: charactersTimelineFavouriteSaveFailed
+      description: Inline error below the toggle after a failed write.
+      text:
+        en: Your favourites could not be updated.
+        de: Deine Favoriten konnten nicht aktualisiert werden.
+    - key: charactersTimelineFavouriteLoadFailed
+      description: Inline error below the toggle when reading the favourite failed.
+      text: {en: Your favourites could not be checked., de: "Deine Favoriten konnten nicht geprüft werden."}
+bdd:
+  - feature: characters_timeline
+    title: A moment's page
+    description: |-
+      Key moments of one character in chronological order. Fans open one moment,
+      see it and favourite it.
+    background:
+      - "Given the backend serves {'characters.moments'}"
+      - "And the backend serves {'identity.default'}"
+    scenarios:
+      - id: MC-characters_timeline-01
+        title: The page loads the moment
+        tags: [smoke]
+        steps:
+          - "When I open moment {370000}"
+          - "Then the backend received {'GET /v1/moments/370000'}"
+          - "And I see {'The Bridge Bargain'}"
+          - "And I see {'Add to favourites'}"
+      - id: MC-characters_timeline-02
+        title: An unknown moment says so
+        steps: ["When I open moment {379665}", "Then I see {'Moment not found'}"]
+      - id: MC-characters_timeline-03
+        title: A failed load offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/moments/370000'} with {'server_error'}"
+          - "When I open moment {370000}"
+          - "Then I see {'The moment could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'The Bridge Bargain'}"
+      - id: MC-characters_timeline-04
+        title: A signed-in reader favourites the moment
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open moment {370000}"
+          - "And I tap {'Add to favourites'}"
+          - "Then I see {'Remove from favourites'}"
+          - "And the favourite toggle shows {'Remove from favourites'} enabled and on"
+          - "And moment {370000} is a favourite of {'collector@mini-client.test'}"
+          - "And the app announced {1} change to {'favourites'}"
+      - id: MC-characters_timeline-05
+        title: Backing out of sign-in changes nothing and sends nothing
+        steps:
+          - "When I open moment {370000}"
+          - "And I tap {'Add to favourites'}"
+          - And signing in is cancelled
+          - "Then I see {'Add to favourites'}"
+          - "And the app was asked to sign in {1} time"
+          - "And the backend received {0} requests for {'* /v1/me/favourites/:kind/:id'}"
+      - id: MC-characters_timeline-06
+        title: In German the toggle comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - "When I open moment {370000}"
+          - "Then I see {'Zu Favoriten hinzufügen'}"
+      - id: MC-characters_timeline-07
+        title: Two pages of the same moment agree on the favourite
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open moment {370000} on two pages"
+          - "And I tap {'Add to favourites'} on page {1}"
+          - "Then page {2} shows {'Remove from favourites'}"
+options:
+  item: moment
+  items: moments
+  prefix: CharactersTimeline
+  ids:
+    - {name: MomentId, type: int}
+  entity: Moment
+  title: name
+  item_path: "v1/moments/{id}"
+  favourite_kind: moment
+  tests:
+    fixture_sets: [characters.moments]
+    env:
+      fixture_packages: mc_fixtures_characters
+      fixture_set_lists: charactersFixtureSets
+      sample_id: "370000"

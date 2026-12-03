@@ -1,0 +1,20 @@
+{
+  "@@locale": "en_XA",
+  "teamsBuilderTitle": "[Búíļð à ţéàɱ ~~~~~]",
+  "teamsBuilderStep": "[Šţéþ {step} óf {total} ~~~~~~~~~]",
+  "teamsBuilderBack": "[Bàçķ ~~]",
+  "teamsBuilderNext": "[Ñéẋţ ~~]",
+  "teamsBuilderCreate": "[Šéñð ţéàɱ ~~~~]",
+  "teamsBuilderBlockedHint": "[Fíļļ íñ ţĥé fóŕɱ ţó çóñţíñúé. ~~~~~~~~~~~~]",
+  "teamsBuilderSessionEndedTitle": "[Ýóú àŕé ñó ļóñĝéŕ šíĝñéð íñ àš ƀéfóŕé ~~~~~~~~~~~~~~~]",
+  "teamsBuilderSessionEndedMessage": "[Ţĥé àççóúñţ çĥàñĝéð, šó ñóţĥíñĝ ɱóŕé ŵàš šàṽéð. ~~~~~~~~~~~~~~~~~~~]",
+  "teamsBuilderSaving": "[Šàṽíñĝ ţĥé ţéàɱ ~~~~~~]",
+  "teamsBuilderNameLabel": "[Ţéàɱ ñàɱé ~~~~]",
+  "teamsBuilderNameRequired": "[Éñţéŕ à ţéàɱ ñàɱé. ~~~~~~~~]",
+  "teamsBuilderNameTooLong": "[Úšé àţ ɱóšţ {max} çĥàŕàçţéŕš. ~~~~~~~~~~~~]",
+  "teamsBuilderNameRefused": "[Ţĥíš ţéàɱ ñàɱé ŵàš ñóţ àççéþţéð. ~~~~~~~~~~~~~]",
+  "teamsBuilderMottoLabel": "[Móţţó ~~]",
+  "teamsBuilderMottoRequired": "[Éñţéŕ à ɱóţţó. ~~~~~~]",
+  "teamsBuilderMottoTooLong": "[Úšé àţ ɱóšţ {max} çĥàŕàçţéŕš. ~~~~~~~~~~~~]",
+  "teamsBuilderMottoRefused": "[Ţĥíš ɱóţţó ŵàš ñóţ àççéþţéð. ~~~~~~~~~~~~]"
+}

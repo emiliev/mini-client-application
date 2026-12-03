@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "charactersTimelineTitle": "Schlüsselmoment",
+  "charactersTimelineLoading": "Moment: wird geladen",
+  "charactersTimelineErrorTitle": "Moment konnte nicht geladen werden",
+  "charactersTimelineNotFoundTitle": "Moment nicht gefunden",
+  "charactersTimelineNotFoundMessage": "Das gibt es nicht.",
+  "charactersTimelineFavouriteAdd": "Zu Favoriten hinzufügen",
+  "charactersTimelineFavouriteRemove": "Aus Favoriten entfernen",
+  "charactersTimelineFavouriteSaveFailed": "Deine Favoriten konnten nicht aktualisiert werden.",
+  "charactersTimelineFavouriteLoadFailed": "Deine Favoriten konnten nicht geprüft werden."
+}

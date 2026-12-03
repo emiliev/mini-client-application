@@ -1,0 +1,10 @@
+{
+  "@@locale": "en_XA",
+  "locationsListTitle": "[Ļóçàţíóñš ~~~~]",
+  "locationsListLoading": "[Ļóàðíñĝ ļóçàţíóñš ~~~~~~~]",
+  "locationsListEmptyTitle": "[Ñó ļóçàţíóñš ýéţ ~~~~~~~]",
+  "locationsListEmptyMessage": "[Ñéŵ ļóçàţíóñš ŵíļļ šĥóŵ úþ ĥéŕé. ~~~~~~~~~~~~~]",
+  "locationsListErrorTitle": "[Ļóçàţíóñš çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~~]",
+  "locationsListLoadMoreFailed": "[Çóúļð ñóţ ļóàð ɱóŕé ļóçàţíóñš. ~~~~~~~~~~~~]",
+  "locationsListPreviewOpenDetails": "[Óþéñ ðéţàíļš ~~~~~]"
+}

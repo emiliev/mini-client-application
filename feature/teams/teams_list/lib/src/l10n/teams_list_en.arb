@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "teamsListTitle": "Teams",
+  "@teamsListTitle": {"description": "Title of the teams list."},
+  "teamsListLoading": "Loading teams",
+  "@teamsListLoading": {"description": "Screen-reader label while the first page loads."},
+  "teamsListEmptyTitle": "No teams yet",
+  "@teamsListEmptyTitle": {"description": "Title of the empty list."},
+  "teamsListEmptyMessage": "New teams will show up here.",
+  "@teamsListEmptyMessage": {"description": "Message below the empty-list title."},
+  "teamsListErrorTitle": "Teams could not be loaded",
+  "@teamsListErrorTitle": {"description": "Title when the first page fails."},
+  "teamsListLoadMoreFailed": "Could not load more teams.",
+  "@teamsListLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "teamsListPreviewOpenDetails": "Open details",
+  "@teamsListPreviewOpenDetails": {"description": "Button on the preview that opens the team's page."}
+}

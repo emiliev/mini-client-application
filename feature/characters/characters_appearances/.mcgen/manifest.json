@@ -1,0 +1,174 @@
+{
+  "archetype": "list_detail",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "28276941bb1bff1d55339d9af0d54fe01440474f28745835ca9ce3f2ede76bb9",
+      "ownership": "managed"
+    },
+    "lib/characters_appearances.dart": {
+      "hash": "1518239090f0979ee90c5d0d5e25561b4362367db61f7bed24e80fec8b24bd74",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "ba44531ba4caaa899488cb5431a713a39dace7a584a47a8abbac4931af31b6ef",
+      "ownership": "managed"
+    },
+    "lib/src/domain/api/characters_appearances_api.dart": {
+      "hash": "d19e9818c968fa521f2b056671b9022ef29d2d9dd861bbbb205db65a404b375c",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/appearance.dart": {
+      "hash": "c24ea1e8508434eee6e5cfab6bc9279acfe17e16107f2ffe1c4c7b88f20a5129",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/appearance_dto.dart": {
+      "hash": "34ad0a9b637b1a2b621a1c789213dc51c70e603c1c6abb5b0b474c451835eea8",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/appearance_id.dart": {
+      "hash": "c0b185336a913804757e57f92fca45c277a93a003f79396b11c3f85f575dc524",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/appearance_mapper.dart": {
+      "hash": "77998fd11b40eddd999f28750754765da5c2d21e8875925c37f98bf2f80749ee",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/appearances_query.dart": {
+      "hash": "fd457d06f5f8ff55aef613602a410d6a8de2c5b3fe76d71303ffb49af4097460",
+      "ownership": "managed"
+    },
+    "lib/src/domain/repository/characters_appearances_repository.dart": {
+      "hash": "ced73bee7ffae730e0e27f11f1f235422349ab975c776c3a2b6d78ace3ce1a6a",
+      "ownership": "managed"
+    },
+    "lib/src/flow/characters_appearances_flow.dart": {
+      "hash": "16ed8a95d0236dcee77a1e495c1e7ba351e00f3841ab677ed41d855fc9d6c930",
+      "ownership": "managed"
+    },
+    "lib/src/flow/characters_appearances_flow_state.dart": {
+      "hash": "7a33de1d1b4964dd1884686e350b1a7efee9c792055193cc23a1b836184d9f0d",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/characters_appearances_de.arb": {
+      "hash": "a80f8c893eb7db6f43b20a2837e13f7bbf62861558457616f7fca58437d8ea35",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/characters_appearances_en.arb": {
+      "hash": "a5fcef12cb88b9f5931186eb42de1241328bec9d9f1853cd12391a184dc57687",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/characters_appearances_en_XA.arb": {
+      "hash": "789398a7b0de14b48aa9c6e42f9dcc6b35ba7f5d04f06c341f176766d26bd80e",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/characters_appearances_navigator.dart": {
+      "hash": "0bf0350f9f1708ea980e3f3bcf1b7c88f4f839fb06d06ec801283d763b0af127",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/appearance_preview_bloc.dart": {
+      "hash": "0d5005593110feac2d632de3217063d92a53108ccf21432804471fa7f0af5278",
+      "keep": {
+        "preview.openDetails": "09d112e2f2bff9e17bfdda6f9d4ad1fd78cc4e96b9c68c45efb17468e510d1ec"
+      },
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/characters_appearances_bloc.dart": {
+      "hash": "03732f00a359ff086e87f979f1ba9bda3ed09d9fa38bee3e0465b1c870c3b14c",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/characters_appearances_event.dart": {
+      "hash": "956f44d2027f0b7c77acd54cddd51c8bb706aa42bd394452d14f9195e6a41ff4",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/characters_appearances_state.dart": {
+      "hash": "17608c8a3eff2eba27d81db8281c02df554a5b634d7ec6621e9129807a448848",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/appearance_preview_page.dart": {
+      "hash": "28e2c7b6a00d8b1f688b2c5e40ca1f176ecb992cf9d68fbb8c106ce2f83659e6",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/characters_appearances_page.dart": {
+      "hash": "cc2f35a628b09291b90e30fe3205ac570c7175c89b804417b0c5527f7e9a6b62",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/appearance_tile.dart": {
+      "hash": "9a2b4090df8af1222812620fd6affd5a6f58c7d01451ff618f56e506b631dbb0",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/failure_message.dart": {
+      "hash": "55a9263276146b080e393607892b65eb5b5f87272c11915809ad49a7e260ee1d",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "1ee060adf8c178a78750a547b1c706890ae9dcf4ac61ac03366c889e4741e361",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "8df5b08a3ce5cd44e293ddf3989541676a82e0c3113a4a09f692631f8d672cdc",
+      "ownership": "managed"
+    },
+    "test/contract/appearances_api_contract_test.dart": {
+      "hash": "45ba26d91ddbd4e5f59c2d7f55c389375495fd0ba4cdbc5f084c2de51febd79b",
+      "ownership": "owned"
+    },
+    "test/feature/characters_appearances.feature": {
+      "hash": "ffa8f1c953733661a4ae0e6ae4c7457710ebc20c20433d70d970b4ef8b41b96f",
+      "ownership": "managed"
+    },
+    "test/feature/characters_appearances_empty.feature": {
+      "hash": "447f4a0b8b55fd3eb665002c2772dc83a06d5d2f74e64bf50c64cebe99007dcf",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_dont_see_the_appearance_preview.dart": {
+      "hash": "f29d023a759a2427088ee55b3bb4bafd78665f9782a7b886336c314a5d8e2b4b",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_the_appearances_list.dart": {
+      "hash": "844d2dd4aec3ab21d68188e4330d8c9bbd68464454e36a5f7f701302928b48ad",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_scroll_the_appearances_list_until_i_see.dart": {
+      "hash": "6bd828e47c77b62a717bf54701f16be1663072788c297384b0644407e92408b7",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_scroll_the_appearances_list_until_the_next_page_loads.dart": {
+      "hash": "cbe53afe8afecc59c15bf137eae58eeb9411f886aad2c51532d488686816a507",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_see_the_appearance_preview_for.dart": {
+      "hash": "a93eb9f24b5d7e27607f4b019cdb001d72607ee32e7852f7bb35f5daf8c29133",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_see_the_first_appearances_in_title_order_with_their_bundled_art.dart": {
+      "hash": "7f41e51bf02a5871185cb05bbade54f887a644d2eda4211001786d1ec9ad62bf",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_was_asked_to_open_appearance.dart": {
+      "hash": "a68294a72c741a0a46be6b178b392133689cd40c2a4c53f12123eafbcfafbea7",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_appearances_list_keeps_its_scroll_position.dart": {
+      "hash": "436a4b7885fb88c028004569bec8737bf733e23f854b82ea1ca587e6076afb9e",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_appearances_list_shows_appearances.dart": {
+      "hash": "3b11c81d8de3064ed62f5d0ef0a0e45a000266fcd27e09620c11e74c069a5e62",
+      "ownership": "managed"
+    },
+    "test/feature/util/characters_appearances_env.dart": {
+      "hash": "3503225bd3f2df67f059697afeb65f1dd4f37ae131afbd0e240b68d30639a0cb",
+      "ownership": "owned"
+    },
+    "test/flow_scope_test.dart": {
+      "hash": "f4e5b76742a2853e72f20af5064a3c89b21985a3c8ff59a7b6d1b6999c921549",
+      "ownership": "managed"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "characters_appearances",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0x1ed8e64afef674a0",
+  "spec_hash": "6fba55b7c32f7f96f8b61543033b0e6c41247293fb62a3c459c100ba4adcaf95"
+}

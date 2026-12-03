@@ -1,0 +1,10 @@
+{
+  "@@locale": "en_XA",
+  "teamsListTitle": "[Ţéàɱš ~~]",
+  "teamsListLoading": "[Ļóàðíñĝ ţéàɱš ~~~~~~]",
+  "teamsListEmptyTitle": "[Ñó ţéàɱš ýéţ ~~~~~]",
+  "teamsListEmptyMessage": "[Ñéŵ ţéàɱš ŵíļļ šĥóŵ úþ ĥéŕé. ~~~~~~~~~~~~]",
+  "teamsListErrorTitle": "[Ţéàɱš çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~]",
+  "teamsListLoadMoreFailed": "[Çóúļð ñóţ ļóàð ɱóŕé ţéàɱš. ~~~~~~~~~~~]",
+  "teamsListPreviewOpenDetails": "[Óþéñ ðéţàíļš ~~~~~]"
+}

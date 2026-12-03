@@ -1,0 +1,214 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F041: Build-your-team wizard with roster rules and power budget
+# Archetype FW/L, the shape of zz_fw_probe: one step per field, a review, one POST.
+# Seed 0x9454d58df9744b5c. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: teams_builder
+tier: feature
+archetype: form_wizard
+ownership: mixed
+size_class: L
+description: "Build-your-team wizard with roster rules and power budget (synthesised from the catalogue, resource teams)."
+deps: [mc_api_client]
+dev_deps: [mc_fixtures_characters, mc_fixtures_identity, mc_mocked_backend]
+navigator:
+  name: TeamsBuilderNavigator
+  doc: |-
+    What teams_builder needs from outside. It has no outbound methods: the
+    flow ends with its result (`TeamsBuilderFlow.onComplete`).
+  outbound: []
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: teamsBuilderTitle
+      description: App bar title of the form.
+      text: {en: Build a team, de: "Team gründen"}
+    - key: teamsBuilderStep
+      description: The step indicator.
+      placeholders:
+        step: {type: int}
+        total: {type: int}
+      text: {en: "Step {step} of {total}", de: "Schritt {step} von {total}"}
+    - key: teamsBuilderBack
+      description: The Back button.
+      text: {en: Back, de: "Zurück"}
+    - key: teamsBuilderNext
+      description: The Next button.
+      text: {en: Next, de: Weiter}
+    - key: teamsBuilderCreate
+      description: The submit button.
+      text: {en: Send team, de: Team senden}
+    - key: teamsBuilderBlockedHint
+      description: Why the submit button is off.
+      text: {en: Fill in the form to continue., de: "Fülle das Formular aus, um fortzufahren."}
+    - key: teamsBuilderSessionEndedTitle
+      description: Title when the session ended while the form was open.
+      text: {en: You are no longer signed in as before, de: Du bist nicht mehr wie zuvor angemeldet}
+    - key: teamsBuilderSessionEndedMessage
+      description: Message below the session-ended title.
+      text:
+        en: "The account changed, so nothing more was saved."
+        de: "Das Konto hat sich geändert, deshalb wurde nichts mehr gespeichert."
+    - key: teamsBuilderSaving
+      description: Screen-reader label while the save runs.
+      text: {en: Saving the team, de: Team wird gespeichert}
+    - key: teamsBuilderNameLabel
+      description: Label of the team name field.
+      text: {en: Team name, de: Teamname}
+    - key: teamsBuilderNameRequired
+      description: Error under an empty team name.
+      text: {en: Enter a team name., de: Gib etwas ein.}
+    - key: teamsBuilderNameTooLong
+      description: Error under a team name that is too long.
+      placeholders:
+        max: {type: int}
+      text: {en: "Use at most {max} characters.", de: "Verwende höchstens {max} Zeichen."}
+    - key: teamsBuilderNameRefused
+      description: Error under a team name the backend refused.
+      text: {en: This team name was not accepted., de: Das wurde nicht akzeptiert.}
+    - key: teamsBuilderMottoLabel
+      description: Label of the motto field.
+      text: {en: Motto, de: Motto}
+    - key: teamsBuilderMottoRequired
+      description: Error under an empty motto.
+      text: {en: Enter a motto., de: Gib etwas ein.}
+    - key: teamsBuilderMottoTooLong
+      description: Error under a motto that is too long.
+      placeholders:
+        max: {type: int}
+      text: {en: "Use at most {max} characters.", de: "Verwende höchstens {max} Zeichen."}
+    - key: teamsBuilderMottoRefused
+      description: Error under a motto the backend refused.
+      text: {en: This motto was not accepted., de: Das wurde nicht akzeptiert.}
+bdd:
+  - feature: teams_builder
+    title: Create a team in 3 steps
+    description: |-
+      Build-your-team wizard with roster rules and power budget. A team is created
+      field by field and a review. The wizard keeps every value, sends one request
+      and ends with the new team's id.
+    background:
+      - "Given the backend serves {'identity.default'}"
+      - "And the backend serves {'characters.teams'}"
+      - "And I am signed in as {'reader@mini-client.test'}"
+    scenarios:
+      - id: MC-teams_builder-01
+        title: The first step opens with an empty team name
+        tags: [smoke]
+        steps:
+          - When I open the team flow
+          - "Then I am on step {1}"
+          - "And I see {'Build a team'}"
+          - "And the field {'Team name'} shows {''}"
+      - id: MC-teams_builder-02
+        title: An empty team name blocks the first step
+        steps:
+          - When I open the team flow
+          - "And I tap {'Next'}"
+          - "Then the error {'Enter a team name.'} shows under the field {'Team name'}"
+          - "And I am on step {1}"
+      - id: MC-teams_builder-03
+        title: Back keeps what was entered
+        steps:
+          - When I open the team flow
+          - "And I enter {'Harbor Lights'} in the field {'Team name'}"
+          - "And I tap {'Next'}"
+          - "Then I am on step {2}"
+          - "When I tap {'Back'}"
+          - "Then I am on step {1}"
+          - "And the field {'Team name'} shows {'Harbor Lights'}"
+      - id: MC-teams_builder-04
+        title: Finishing sends one request and ends with the new id
+        steps:
+          - When I open the team flow
+          - "And I enter {'Harbor Lights'} in the field {'Team name'}"
+          - "And I tap {'Next'}"
+          - "And I enter {'We keep the night watch.'} in the field {'Motto'}"
+          - "And I tap {'Next'}"
+          - "Then I am on step {3}"
+          - "And I see {'Team name: Harbor Lights'}"
+          - "When I tap {'Send team'}"
+          - "Then the backend received {1} requests for {'POST /v1/me/teams'}"
+          - "And the flow completed with {'tm-1'}"
+      - id: MC-teams_builder-05
+        title: A double tap on the last step sends one request
+        steps:
+          - When I open the team flow
+          - "And I enter {'Harbor Lights'} in the field {'Team name'}"
+          - "And I tap {'Next'}"
+          - "And I enter {'We keep the night watch.'} in the field {'Motto'}"
+          - "And I tap {'Next'}"
+          - "And I tap {'Send team'} twice in quick succession"
+          - "Then the backend received {1} requests for {'POST /v1/me/teams'}"
+          - "And the flow completed with {'tm-1'}"
+      - id: MC-teams_builder-06
+        title: A team name the backend refuses takes the wizard back to the first step
+        steps:
+          - When I open the team flow
+          - "And I enter {'Harbor League'} in the field {'Team name'}"
+          - "And I tap {'Next'}"
+          - "And I enter {'We keep the night watch.'} in the field {'Motto'}"
+          - "And I tap {'Next'}"
+          - "When I tap {'Send team'}"
+          - "Then the backend answered {'POST /v1/me/teams'} with {400}"
+          - "And I am on step {1}"
+          - "And the error {'This team name was not accepted.'} shows under the field {'Team name'}"
+          - And the flow has not completed
+      - id: MC-teams_builder-07
+        title: A too long team name is refused before a request is spent on it
+        steps:
+          - When I open the team flow
+          - "And I enter {'ddddddddddddddddddddddddddddddddddddddddddddddddd'} in the field {'Team name'}"
+          - "Then the error {'Use at most 40 characters.'} shows under the field {'Team name'}"
+      - id: MC-teams_builder-08
+        title: A session that ends while the save runs hands out no result
+        steps:
+          - When I open the team flow
+          - "And I enter {'Harbor Lights'} in the field {'Team name'}"
+          - "And I tap {'Next'}"
+          - "And I enter {'We keep the night watch.'} in the field {'Motto'}"
+          - "And I tap {'Next'}"
+          - "Given the backend holds {'POST /v1/me/teams'}"
+          - "And I tap {'Send team'}"
+          - "And the app sends {'POST /v1/me/teams'}"
+          - And the session ends elsewhere
+          - "And the backend releases {'POST /v1/me/teams'}"
+          - "Then I see {'You are no longer signed in as before'}"
+          - And the flow has not completed
+    outlines: []
+options:
+  pascal: TeamsBuilder
+  arb: block_placeholders
+  types:
+    TeamId: domain/model/team_id.dart
+    TeamsBuilderStepPage: presentation/page/teams_builder_step_page.dart
+  barrel: [TeamId]
+  flow:
+    result: {type: TeamId?, cast: result as TeamId?}
+    state: const TeamsBuilderFlowState()
+    pages:
+      - {name: name, widget: "TeamsBuilderStepPage(step: 0)", const: true}
+      - {name: motto, widget: "TeamsBuilderStepPage(step: 1)", const: true, when: "state.step >= 1"}
+      - {name: review, widget: "TeamsBuilderStepPage(step: 2)", const: true, when: "state.step >= 2"}
+  flow_state:
+    fields:
+      - name: step
+        type: int
+        default: "0"
+        doc: The deepest open step page (0 to 2). The bloc mirrors the wizard's step here.
+  architecture: {tag: F041, pure_files_over: 8}
+  skeleton:
+    noun: team
+    result: {name: TeamId, file: team_id.dart}
+    submit: {path: v1/me/teams}
+    signed_in: "reader@mini-client.test"
+    fixtures: [identity.default, characters.teams]
+    steps:
+      - id: name
+        fields:
+          - {name: name, label: Team name, required: true, max: 40, trim: true}
+      - id: motto
+        fields:
+          - {name: motto, label: Motto, required: true, max: 120, trim: true}
+      - {id: review}

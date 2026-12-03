@@ -1,0 +1,131 @@
+{
+  "archetype": "form_wizard",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "589f25efa518e7c9c84c938a0fbe53224dfeb3a01d009e6fc1da92525d8e2fef",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "d59c40fb3c3cc5411b6527c3372490e2835e00fa33861e1a69441ac04a949e72",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/team_id.dart": {
+      "hash": "70fbabf5a2af5871fb25de96da3d97c0b1ebf335d1752d62182a7f9b5abd0e60",
+      "ownership": "owned"
+    },
+    "lib/src/domain/repository/teams_builder_repository.dart": {
+      "hash": "a436e4eb071adc9c69561c2d0ba742847b79a552f325671dcdb4917ab5e742ff",
+      "ownership": "owned"
+    },
+    "lib/src/flow/teams_builder_flow.dart": {
+      "hash": "dc84a7c92117e027488a3a7ad73f4a1d1f8e68fb06ecdbf3ece6f0b4e152ec19",
+      "ownership": "managed"
+    },
+    "lib/src/flow/teams_builder_flow_state.dart": {
+      "hash": "88105e06adbda415adc66b1d9c497398c5e26884640c9b253635e8b7773d9abc",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/teams_builder_de.arb": {
+      "hash": "9f892b271a70a7b0ee4a4b8a8c7fd6a8a45cb4b61377fc536f53b52f790c69ba",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/teams_builder_en.arb": {
+      "hash": "66183ef3913079cb8b36f05268c4e535f2b6d6ab4ecd2f9dcab7c3fcfd736d1b",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/teams_builder_en_XA.arb": {
+      "hash": "f958d323ac5fdd2d89192cea4d40dad82a7a1cacd12bf1fe0e716c3872eac15b",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/teams_builder_navigator.dart": {
+      "hash": "ac1715a3870ab9ed5b9b2f7e0e8720adf97901858064555eca31953fead01bdc",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/teams_builder_bloc.dart": {
+      "hash": "303c6a3028b00a2c12cdc3067b6c7076ef733afd014d6614f332713e97589785",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/bloc/teams_builder_event.dart": {
+      "hash": "85b735416fd01b6e3a492b848e6de3503e6fa13cef290bf9fd8b3cd9fae93ed4",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/bloc/teams_builder_state.dart": {
+      "hash": "32ec9b0524f74e92f261b2a3a119fddbb847b1c84e5500a97f3fd60554a0e54a",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/form/teams_builder_form.dart": {
+      "hash": "be60a4965064cdb9500e62c63c6e8bc61122b605d76ab1fe3a24bd408909dae0",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/page/teams_builder_step_page.dart": {
+      "hash": "a940a10ed540e1149a125f99f4465d0267c63d8bc067d5221e7f7efb4a8e2bdc",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/widget/messages.dart": {
+      "hash": "865953fde3b85b5f0ee92939205c5d71e82e0041469be07694da8f944441859d",
+      "ownership": "owned"
+    },
+    "lib/teams_builder.dart": {
+      "hash": "d188c21afae219b23e4cbcd6360d553c209a4029055f11bd7179edc339d62964",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "ab62e5ffef1b6767fca6184e0f88d30739ff93e3cd7a5b9e6f45ca1dda32324c",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "d4bf752b3faa047de9eecf5eb4cdcc20820db079f9d8ee6f7cd2310dc31431a4",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_am_on_step.dart": {
+      "hash": "0ae0c83de4ee7f831650d3ad3afc226f75bce5a353ab31ea6e1c033ffcccd261",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_enter_in_the_field.dart": {
+      "hash": "27d867fde62c6d8922f8937b773ee8ca1aa62462652b77eaa16c949b5b11fdc3",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_open_the_team_flow.dart": {
+      "hash": "4e74552ed315c390787309d57e1e58408f2c998479ea605fa5cb17cd0472d8e6",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_error_shows_under_the_field.dart": {
+      "hash": "453e0348e3575e771ebe1d0d3ce83985a128d10bf47bb534f6a53861278b5e74",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_field_shows.dart": {
+      "hash": "92d1fa52db45ebe787a4fe3a00f313cb58f96027cbbfd809f072bc38101db11b",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_flow_completed_with.dart": {
+      "hash": "b1435f486955a477e79d799c4165e5acdd29b563259b66284ce3c91b52215ac3",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_flow_has_not_completed.dart": {
+      "hash": "4f6e17bf0576b4300cefa5a3555aaabd5f828b453d3b8a471faedcba3bfb17e1",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_session_ends_elsewhere.dart": {
+      "hash": "5448409fa6bdfa348eefd36f6338899315421a25df6c7803c087d9b684795f5c",
+      "ownership": "owned"
+    },
+    "test/feature/teams_builder.feature": {
+      "hash": "208f95fa9748254848e7ac054a464f555b06b90f210daf46843812512f421080",
+      "ownership": "managed"
+    },
+    "test/feature/util/teams_builder_env.dart": {
+      "hash": "7d3b386d918431ae7072336ca50858c558ded57d4bee0a3c2ed9a9f58e233be0",
+      "ownership": "owned"
+    },
+    "test/flow_scope_test.dart": {
+      "hash": "eb2c1e9f9097f87a2872da46eb68f6cd40f102d22c3fd204c75ebab397138743",
+      "ownership": "owned"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "teams_builder",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0x9454d58df9744b5c",
+  "spec_hash": "3740d73c2b6bc0acf7f284c0e466b25681ff0f0aade67f3d7e9a01b912a1c3e0"
+}

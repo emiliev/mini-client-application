@@ -1,0 +1,146 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F040: Current and past members
+# Archetype SC/S, the shape of zz_sc_plain: a page by id and its favourite.
+# Seed 0xc6f998f9564a1e20. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: teams_roster
+tier: feature
+archetype: section_detail
+ownership: mixed
+size_class: S
+description: "Current and past members (synthesised from the catalogue, resource teams)."
+dev_deps: [mc_mocked_backend]
+entities:
+  - name: Team
+    doc: A team as this page shows it.
+    fields:
+      - {name: id, type: TeamId}
+      - {name: name, type: String}
+      - {name: base, type: String}
+      - {name: founded, type: int}
+      - {name: memberCount, type: int}
+      - {name: active, type: bool}
+  - name: TeamDto
+    json: true
+    doc: "One team as `GET /v1/teams/:id` sends it (`mcgen fixtures`, resource teams), as the page reads it."
+    fields:
+      - {name: id, type: int}
+      - {name: name, type: String}
+      - {name: base, type: String}
+      - {name: founded, type: int}
+      - {name: memberCount, type: int}
+      - {name: active, type: bool}
+navigator:
+  name: TeamsRosterNavigator
+  doc: What teams_roster needs from outside.
+  outbound: ["requestSignIn() -> bool"]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: teamsRosterTitle
+      description: Title of the team page before the team has loaded.
+      text: {en: Roster, de: Kader}
+    - key: teamsRosterLoading
+      description: Screen-reader label while the team loads.
+      text: {en: Loading the team, de: "Team: wird geladen"}
+    - key: teamsRosterErrorTitle
+      description: "Title when the team fails to load; the reason and Retry follow."
+      text: {en: The team could not be loaded, de: Team konnte nicht geladen werden}
+    - key: teamsRosterNotFoundTitle
+      description: Title when no team has the requested id.
+      text: {en: Team not found, de: Team nicht gefunden}
+    - key: teamsRosterNotFoundMessage
+      description: Message below the not-found title.
+      text: {en: This team does not exist., de: Das gibt es nicht.}
+    - key: teamsRosterFavouriteAdd
+      description: Favourite toggle while the team is not a favourite.
+      text: {en: Add to favourites, de: "Zu Favoriten hinzufügen"}
+    - key: teamsRosterFavouriteRemove
+      description: Favourite toggle while the team is a favourite.
+      text: {en: Remove from favourites, de: Aus Favoriten entfernen}
+    - key: teamsRosterFavouriteSaveFailed
+      description: Inline error below the toggle after a failed write.
+      text:
+        en: Your favourites could not be updated.
+        de: Deine Favoriten konnten nicht aktualisiert werden.
+    - key: teamsRosterFavouriteLoadFailed
+      description: Inline error below the toggle when reading the favourite failed.
+      text: {en: Your favourites could not be checked., de: "Deine Favoriten konnten nicht geprüft werden."}
+bdd:
+  - feature: teams_roster
+    title: A team's page
+    description: |-
+      Current and past members. Fans open one team, see it and favourite it.
+    background:
+      - "Given the backend serves {'characters.teams'}"
+      - "And the backend serves {'identity.default'}"
+    scenarios:
+      - id: MC-teams_roster-01
+        title: The page loads the team
+        tags: [smoke]
+        steps:
+          - "When I open team {300051}"
+          - "Then the backend received {'GET /v1/teams/300051'}"
+          - "And I see {'Frost Guild'}"
+          - "And I see {'Add to favourites'}"
+      - id: MC-teams_roster-02
+        title: An unknown team says so
+        steps: ["When I open team {306088}", "Then I see {'Team not found'}"]
+      - id: MC-teams_roster-03
+        title: A failed load offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/teams/300051'} with {'server_error'}"
+          - "When I open team {300051}"
+          - "Then I see {'The team could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Frost Guild'}"
+      - id: MC-teams_roster-04
+        title: A signed-in reader favourites the team
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open team {300051}"
+          - "And I tap {'Add to favourites'}"
+          - "Then I see {'Remove from favourites'}"
+          - "And the favourite toggle shows {'Remove from favourites'} enabled and on"
+          - "And team {300051} is a favourite of {'collector@mini-client.test'}"
+          - "And the app announced {1} change to {'favourites'}"
+      - id: MC-teams_roster-05
+        title: Backing out of sign-in changes nothing and sends nothing
+        steps:
+          - "When I open team {300051}"
+          - "And I tap {'Add to favourites'}"
+          - And signing in is cancelled
+          - "Then I see {'Add to favourites'}"
+          - "And the app was asked to sign in {1} time"
+          - "And the backend received {0} requests for {'* /v1/me/favourites/:kind/:id'}"
+      - id: MC-teams_roster-06
+        title: In German the toggle comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - "When I open team {300051}"
+          - "Then I see {'Zu Favoriten hinzufügen'}"
+      - id: MC-teams_roster-07
+        title: Two pages of the same team agree on the favourite
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open team {300051} on two pages"
+          - "And I tap {'Add to favourites'} on page {1}"
+          - "Then page {2} shows {'Remove from favourites'}"
+options:
+  item: team
+  items: teams
+  prefix: TeamsRoster
+  ids:
+    - {name: TeamId, type: int}
+  entity: Team
+  title: name
+  item_path: "v1/teams/{id}"
+  favourite_kind: team
+  tests:
+    fixture_sets: [characters.teams]
+    env:
+      fixture_packages: mc_fixtures_characters
+      fixture_set_lists: charactersFixtureSets
+      sample_id: "300051"

@@ -1,0 +1,20 @@
+{
+  "@@locale": "de",
+  "teamsBuilderTitle": "Team gründen",
+  "teamsBuilderStep": "Schritt {step} von {total}",
+  "teamsBuilderBack": "Zurück",
+  "teamsBuilderNext": "Weiter",
+  "teamsBuilderCreate": "Team senden",
+  "teamsBuilderBlockedHint": "Fülle das Formular aus, um fortzufahren.",
+  "teamsBuilderSessionEndedTitle": "Du bist nicht mehr wie zuvor angemeldet",
+  "teamsBuilderSessionEndedMessage": "Das Konto hat sich geändert, deshalb wurde nichts mehr gespeichert.",
+  "teamsBuilderSaving": "Team wird gespeichert",
+  "teamsBuilderNameLabel": "Teamname",
+  "teamsBuilderNameRequired": "Gib etwas ein.",
+  "teamsBuilderNameTooLong": "Verwende höchstens {max} Zeichen.",
+  "teamsBuilderNameRefused": "Das wurde nicht akzeptiert.",
+  "teamsBuilderMottoLabel": "Motto",
+  "teamsBuilderMottoRequired": "Gib etwas ein.",
+  "teamsBuilderMottoTooLong": "Verwende höchstens {max} Zeichen.",
+  "teamsBuilderMottoRefused": "Das wurde nicht akzeptiert."
+}

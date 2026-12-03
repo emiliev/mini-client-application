@@ -1,0 +1,18 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mc_test_steps/mc_test_steps.dart';
+import 'package:mc_test_utils/mc_test_utils.dart';
+
+import './step/i_open_the_teams_list.dart';
+
+void main() {
+  group('''No teams''', () {
+    mcTestWidgets('''An empty list says so''', (tester) async {
+      await theBackendServes(tester, 'characters.teams_empty');
+      await iOpenTheTeamsList(tester);
+      await iSee(tester, 'No teams yet');
+    }, tags: ['MC-teams_list-07']);
+  });
+}

@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "charactersPowersTitle": "Power",
+  "@charactersPowersTitle": {"description": "Title of the power page before the power has loaded."},
+  "charactersPowersLoading": "Loading the power",
+  "@charactersPowersLoading": {"description": "Screen-reader label while the power loads."},
+  "charactersPowersErrorTitle": "The power could not be loaded",
+  "@charactersPowersErrorTitle": {"description": "Title when the power fails to load; the reason and Retry follow."},
+  "charactersPowersNotFoundTitle": "Power not found",
+  "@charactersPowersNotFoundTitle": {"description": "Title when no power has the requested id."},
+  "charactersPowersNotFoundMessage": "This power does not exist.",
+  "@charactersPowersNotFoundMessage": {"description": "Message below the not-found title."},
+  "charactersPowersFavouriteAdd": "Add to favourites",
+  "@charactersPowersFavouriteAdd": {"description": "Favourite toggle while the power is not a favourite."},
+  "charactersPowersFavouriteRemove": "Remove from favourites",
+  "@charactersPowersFavouriteRemove": {"description": "Favourite toggle while the power is a favourite."},
+  "charactersPowersFavouriteSaveFailed": "Your favourites could not be updated.",
+  "@charactersPowersFavouriteSaveFailed": {"description": "Inline error below the toggle after a failed write."},
+  "charactersPowersFavouriteLoadFailed": "Your favourites could not be checked.",
+  "@charactersPowersFavouriteLoadFailed": {"description": "Inline error below the toggle when reading the favourite failed."}
+}

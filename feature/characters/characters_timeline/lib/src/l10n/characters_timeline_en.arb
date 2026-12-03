@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "charactersTimelineTitle": "Key moment",
+  "@charactersTimelineTitle": {"description": "Title of the moment page before the moment has loaded."},
+  "charactersTimelineLoading": "Loading the moment",
+  "@charactersTimelineLoading": {"description": "Screen-reader label while the moment loads."},
+  "charactersTimelineErrorTitle": "The moment could not be loaded",
+  "@charactersTimelineErrorTitle": {"description": "Title when the moment fails to load; the reason and Retry follow."},
+  "charactersTimelineNotFoundTitle": "Moment not found",
+  "@charactersTimelineNotFoundTitle": {"description": "Title when no moment has the requested id."},
+  "charactersTimelineNotFoundMessage": "This moment does not exist.",
+  "@charactersTimelineNotFoundMessage": {"description": "Message below the not-found title."},
+  "charactersTimelineFavouriteAdd": "Add to favourites",
+  "@charactersTimelineFavouriteAdd": {"description": "Favourite toggle while the moment is not a favourite."},
+  "charactersTimelineFavouriteRemove": "Remove from favourites",
+  "@charactersTimelineFavouriteRemove": {"description": "Favourite toggle while the moment is a favourite."},
+  "charactersTimelineFavouriteSaveFailed": "Your favourites could not be updated.",
+  "@charactersTimelineFavouriteSaveFailed": {"description": "Inline error below the toggle after a failed write."},
+  "charactersTimelineFavouriteLoadFailed": "Your favourites could not be checked.",
+  "@charactersTimelineFavouriteLoadFailed": {"description": "Inline error below the toggle when reading the favourite failed."}
+}

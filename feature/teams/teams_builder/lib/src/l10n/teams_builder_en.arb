@@ -1,0 +1,46 @@
+{
+  "@@locale": "en",
+  "teamsBuilderTitle": "Build a team",
+  "@teamsBuilderTitle": {"description": "App bar title of the form."},
+  "teamsBuilderStep": "Step {step} of {total}",
+  "@teamsBuilderStep": {
+    "description": "The step indicator.",
+    "placeholders": {"step": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "teamsBuilderBack": "Back",
+  "@teamsBuilderBack": {"description": "The Back button."},
+  "teamsBuilderNext": "Next",
+  "@teamsBuilderNext": {"description": "The Next button."},
+  "teamsBuilderCreate": "Send team",
+  "@teamsBuilderCreate": {"description": "The submit button."},
+  "teamsBuilderBlockedHint": "Fill in the form to continue.",
+  "@teamsBuilderBlockedHint": {"description": "Why the submit button is off."},
+  "teamsBuilderSessionEndedTitle": "You are no longer signed in as before",
+  "@teamsBuilderSessionEndedTitle": {"description": "Title when the session ended while the form was open."},
+  "teamsBuilderSessionEndedMessage": "The account changed, so nothing more was saved.",
+  "@teamsBuilderSessionEndedMessage": {"description": "Message below the session-ended title."},
+  "teamsBuilderSaving": "Saving the team",
+  "@teamsBuilderSaving": {"description": "Screen-reader label while the save runs."},
+  "teamsBuilderNameLabel": "Team name",
+  "@teamsBuilderNameLabel": {"description": "Label of the team name field."},
+  "teamsBuilderNameRequired": "Enter a team name.",
+  "@teamsBuilderNameRequired": {"description": "Error under an empty team name."},
+  "teamsBuilderNameTooLong": "Use at most {max} characters.",
+  "@teamsBuilderNameTooLong": {
+    "description": "Error under a team name that is too long.",
+    "placeholders": {"max": {"type": "int"}}
+  },
+  "teamsBuilderNameRefused": "This team name was not accepted.",
+  "@teamsBuilderNameRefused": {"description": "Error under a team name the backend refused."},
+  "teamsBuilderMottoLabel": "Motto",
+  "@teamsBuilderMottoLabel": {"description": "Label of the motto field."},
+  "teamsBuilderMottoRequired": "Enter a motto.",
+  "@teamsBuilderMottoRequired": {"description": "Error under an empty motto."},
+  "teamsBuilderMottoTooLong": "Use at most {max} characters.",
+  "@teamsBuilderMottoTooLong": {
+    "description": "Error under a motto that is too long.",
+    "placeholders": {"max": {"type": "int"}}
+  },
+  "teamsBuilderMottoRefused": "This motto was not accepted.",
+  "@teamsBuilderMottoRefused": {"description": "Error under a motto the backend refused."}
+}
