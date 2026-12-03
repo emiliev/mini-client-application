@@ -6,13 +6,35 @@
 | Base | `e7163aab8f9171f54693cd1b99feb7d3cee9602d` (v0.28.3) |
 | Kind / severity | perf / S3 (an opportunity well above 20 % on core-body edits) |
 | Found by | T-0082 (K3.1 B1 E03, K4 precision), plan 04 X-10 |
-| Fixed by | T-0083: fork queue patch `third_party/rules_patches/ai_rules_dart/0004-perf-codegen-report-unread-dependency-sources-as-unu.patch` (it becomes `0005` once T-0084's patch merges first) |
-| Status | **validated** (byte identity, adversarial O3 edits, tests); the timing A/B is pending an exclusive window. Nothing is filed (D12, Q-013) |
+| Proposed fix | [`patch/0001-perf-codegen-report-unread-dependency-sources-as-unused-inputs.patch`](patch/0001-perf-codegen-report-unread-dependency-sources-as-unused-inputs.patch) (T-0083; `git am` on the base after our queue's ext patches; the author is neutralised) |
+| Status | **patched and validated for correctness; not in our queue.** ADR-0019 removed codegen from our Bazel build before the timing A/B, so the patch changes nothing for us. Nothing is filed (D12, Q-013) |
+
+**What the patch does.**
+- The builder shim records every file the analyzer and the Builders open (`dart/ext/lib/input_recorder.dart`: an `IOOverrides` zone over `File` and `Directory`, listings included).
+- It writes the dependency sources it never opened to the action's `unused_inputs_list`.
+- `dart_codegen` offers only dependency sources for pruning (`--dep` files, `asset_deps`, `library_dep_srcs`), behind `//dart:codegen_prune_unused_inputs` (default on), for builder-shim generators. The input, its parts, the package config, summaries, data and tools stay in the cache key.
+
+**What is proven** (downstream, 69 packages, Bazel 9.3.0; evidence in `documents/evidence/T-0083/` and F-0083):
+- **Byte identity with and without the patch:** B1 (2,582 build outputs), B2 (1,074), B3 (16,450, run as `test`) and B4 (17,355) are identical. The only differences are the codegen params files, by exactly the two new flags.
+- **Adversarial edits, 7/7 pass:** each must change a dependent's generated output, and the expected generator re-ran, the named outputs changed, and incremental == clean. The edits are:
+  - a body-only control;
+  - an enum value in another package (summary, Flutter-closure json, go_router);
+  - a route path;
+  - a same-package enum;
+  - a part file;
+  - `@freezed` removed from an embedded class;
+  - an injectable constructor.
+- **Rebuilt sets** (B1 and B3, E01, E03, E07, E09): codegen re-runs on a core body edit go from 108 to 21 (exactly the Flutter-closure actions), and E01 from 12 to 4. Recall is unchanged.
+- **Tests:** 247/247 uncached; the fork's `unused_inputs_test`, `builder_shim_test` and codegen analysis tests pass.
+
+**Not finished:**
+- the same-machine ABBA timing A/B (no AC power or exclusive window before ADR-0019);
+- a fork-side end-to-end Bazel test of the cut-off;
+- summary pruning;
+- the Flutter-closure (H4) part.
 
 Files:
-- [`issue.md`](issue.md): the issue text, data only;
-- [`pr.md`](pr.md): the commit message and PR body;
+- [`issue.md`](issue.md);
+- [`pr.md`](pr.md);
 - [`evidence.md`](evidence.md);
-- [`repro/run.sh`](repro/run.sh): self-contained, pinned to the upstream tags. `RULES_DART=<checkout>` runs it against a patched checkout.
-
-The patch is not copied here, because the queue file's `From:` header names a person. Send it with a neutral author (`git format-patch` from a fork commit that has no personal author).
+- [`repro/run.sh`](repro/run.sh) (`RULES_DART=<checkout>` runs it against a patched checkout).

@@ -25,9 +25,8 @@ git_override(
         "//third_party/rules_patches/ai_rules_dart:0002-ext-injectable-two-stage.patch",
         # U-D-bdd (T-0029): dart/ext/bdd hermetic bdd_widget_test generator.
         "//third_party/rules_patches/ai_rules_dart:0003-ext-bdd-generator.patch",
-        # U-0001 (T-0083): dart_codegen reports the dependency sources the builder shim never read
-        # as its unused_inputs_list (//dart:codegen_prune_unused_inputs, default on).
-        "//third_party/rules_patches/ai_rules_dart:0004-perf-codegen-report-unread-dependency-sources-as-unu.patch",
+        # U-0003 (T-0084): stage each external package once for dart_analyze, not per analyzed target.
+        "//third_party/rules_patches/ai_rules_dart:0004-perf-analyze-stage-each-external-package-once-shared.patch",
     ],
 )
 
