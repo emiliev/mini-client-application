@@ -139,12 +139,16 @@ Per package, in dependency order (a level of independent packages runs in parall
 
 - **Overlays.** build_runner runs in `.dart_tool/mc_gen/<package>/<toolchain>/`: a copy of the package's Dart sources and a `package_config.json` that maps the package to the copy, the other packages to the root workspace's resolution and the generators to the toolchain's (the T-0080 technique). No `pub get` runs and nothing is fetched; `tool/gen.sh` runs `dart pub get --offline` in the root, the two toolchains and `tool/gen` only when one is not resolved. The compiled build script is cached in `.dart_tool/mc_gen_cache/`.
 - **What counts as generated** (orphans, the BUILD globs, the format gate, `tool/loc`): `**/*.g.dart`, `**/*.freezed.dart`, `lib/src/di/*.config.dart`, `lib/src/l10n/*_l10n*.dart`, `test/feature/*_test.dart`, `test/feature/bdd_test_main.dart` (`MC_GENERATED_DART` in `tool/bazel/defs.bzl`, `generatedGlobs` in `tool/gen/lib/src/workspace.dart`).
-- **`--check`** copies the root resolution and every member's pubspec, `l10n.gen.yaml`, `lib/` and `test/` sources to a directory under the system temp dir, generates there and compares. It writes nothing in the checkout.
+- **`--check`** copies the root resolution and every member's pubspec, `l10n.gen.yaml`, `BUILD.bazel`, `lib/` and `test/` sources to a directory under the system temp dir, generates there and compares. It writes nothing in the checkout.
+- **Never deletes a hand-written file.** A file that matches the patterns but that no generator produced is deleted (or reported `ORPHAN`) only if it is provably generated: it starts with `// GENERATED CODE - DO NOT MODIFY BY HAND`, a `part` directive names it, it has a sibling `.feature`, or the package's `l10n.gen.yaml` names it. Anything else is `UNOWNED`: both modes fail naming it and leave it alone; rename or move it.
+- **Outputs outside the patterns fail.** A generator output the patterns do not place (an `@InjectableInit` outside `lib/src/di/` makes a `.config.dart` elsewhere) is an error naming it, never dropped.
+- **The BDD setup is the BUILD file's:** the suite main calls `bddSetUpAll` of the `setup` of `mc_bdd_tests(...)` (any file under `test/feature/`; `void`, `Future<void>` or `FutureOr<void>`); no `setup`, no `setUpAll`. Without a BUILD file (a new module before `mcgen buildgen`), the one file under `test/feature/` that defines it.
+- **The root resolution is refreshed** (`dart pub get --offline`, about 0.5 s) when the root `pubspec.yaml` or `pubspec.lock`, or any member's `pubspec.yaml`, is newer than `.dart_tool/package_config.json` (`mcgen wire` edits pubspecs, not the lock).
 - **Deterministic:** two `--all` runs give the same bytes; the second writes nothing.
 - A package directory that is not a workspace member yet (a module `mcgen gen` just wrote) is accepted; its first-party dependencies must be members.
 - Exit codes: `0` done or nothing stale, `1` a generator failed or `--check` found a difference, `2` bad usage.
-- Time on this Mac: `--all` about 100 s, one package about 20 s (each build_runner run starts a fresh analyzer).
-- Tests: `cd tool/gen && fvm dart test` (`T-0086-AC1_*` and the BDD generator's own tests). `tool/gen` is a standalone package like `tool/mcgen` (not a workspace member, not built by Bazel).
+- Time on this Mac: `--all` about 90 s, one package about 10 to 20 s (each build_runner run starts a fresh analyzer).
+- Tests: `cd tool/gen && fvm dart test` (`T-0086-AC1_*` and the BDD generator's own tests); `tool/checks/T-0065-AC5_gates.sh` runs them as a local gate. They run generators, so they are not in `tool/ci/ci.sh`. `tool/gen` is a standalone package like `tool/mcgen` (not a workspace member, not built by Bazel).
 
 ## `checks/lib/format_gate.sh`: the one `dart format` gate
 

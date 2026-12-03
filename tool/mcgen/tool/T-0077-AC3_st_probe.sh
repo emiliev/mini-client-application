@@ -46,6 +46,10 @@ for m in zz_st_choices zz_st_index; do
   # buildgen`'s (ADR-0018): the module's own only, not the app's glue.
   step "mcgen wire $P (its flow scope)" "${DART[@]}" run tool/mcgen/bin/mcgen.dart wire "$P"
   step "mcgen buildgen $P" "${DART[@]}" run tool/mcgen/bin/mcgen.dart buildgen "$P"
+  # T-0086 (ADR-0019): gen ran tool/gen.sh already; wire's flow scope came
+  # after it, so generate once more and prove the committed shape is fresh.
+  step "tool/gen.sh $P" tool/gen.sh "$P"
+  step "tool/gen.sh --check $P" tool/gen.sh --check "$P"
   report "  - $(find "$P" -type f | wc -l | tr -d ' ') files generated"
   step "mcgen gen --check $m (idempotent)" "${DART[@]}" run tool/mcgen/bin/mcgen.dart gen --check "$m"
   step "bazel build --config=lint //$P/... (mc_analysis, no issue)" bzw build --config=lint "//$P/..."

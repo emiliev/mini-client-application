@@ -44,6 +44,10 @@ for m in zz_sc_probe zz_sc_plain zz_sc_story; do
   # buildgen`'s (T-0074): the module's own only, not the app's glue.
   step "mcgen wire feature/zz_probe/$m (its flow scope)" "${DART[@]}" run tool/mcgen/bin/mcgen.dart wire "feature/zz_probe/$m"
   step "mcgen buildgen feature/zz_probe/$m" "${DART[@]}" run tool/mcgen/bin/mcgen.dart buildgen "feature/zz_probe/$m"
+  # T-0086 (ADR-0019): gen ran tool/gen.sh already; wire's flow scope came
+  # after it, so generate once more and prove the committed shape is fresh.
+  step "tool/gen.sh feature/zz_probe/$m" tool/gen.sh "feature/zz_probe/$m"
+  step "tool/gen.sh --check feature/zz_probe/$m" tool/gen.sh --check "feature/zz_probe/$m"
   report "  - $(find "feature/zz_probe/$m" -type f | wc -l | tr -d ' ') files generated"
   step "mcgen gen --check $m (idempotent)" "${DART[@]}" run tool/mcgen/bin/mcgen.dart gen --check "$m"
 done
