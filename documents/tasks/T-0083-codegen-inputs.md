@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Superseded by [ADR-0019](../adr/0019-committed-generated-code.md) (2026-12-03); wrapping up |
+| Status | Closed 2026-12-03: superseded by [ADR-0019](../adr/0019-committed-generated-code.md); the wrap-up is merged (`425c9c68`) |
 | Owner | crew: Engineer (Opus, reusing the T-0082 engineer) |
 | Verification | ADR-0015 **exception (rules patch)**: `/code-review`, one fix round, then a narrow Verifier on the patch (cut-off correctness, byte identity), then the TL merge gates |
 | Branch | `fleet/T-0083-codegen-inputs` |
@@ -59,4 +59,48 @@ Feature work stays paused. First confirm the root causes behind F-0082, then fix
 
 ## Log
 - 2026-11-28: Created and dispatched (TL), after the PO chose to fix the profiled root causes before resuming features.
+- 2026-11-28 (Engineer): root cause confirmed in the fork, written up per builder in F-0083 §Root cause.
+  - `dart_codegen.bzl:349-352` lists `library_dep_srcs` and every same-package `--dep` copy as inputs; summaries (`:310-315`) never changed the cache key.
+  - H5 is in the rules (same-package files always staged); no repo-side change is needed once reads are pruned.
+- 2026-11-28 (Engineer): fix as one fork commit: the shim records its reads (`IOOverrides`, `input_recorder.dart`) and writes `unused_inputs_list`; `dart_codegen` wires it for builder-shim generators under `//dart:codegen_prune_unused_inputs`.
+  - Exported as queue patch `0004` (it becomes `0005` after T-0084), listed in `MODULE.bazel`, no `.bazelrc.user`; `tool/rules_fork.sh check` passes.
+  - Fork tests pass: the new `//dart/ext:unused_inputs_test` and four analysis tests, plus `//dart/ext:builder_shim_test` and the codegen fixture tests.
+  - `test --lockfile_mode=error --disk_cache= //...`: 247/247 executed.
+- 2026-11-28 (Engineer): AC3.
+  - Adversarial suite (`tool/perf/t0083_checks.py adversarial`), 7/7 PASS: each case requires the expected re-run, named outputs that changed, and incremental == clean.
+  - Byte identity against `origin/main`: B1, B2 and B4 identical (only the codegen params files differ, by exactly the two new flags).
+  - `ab` mode added to `run_matrix.py`, with tests.
+- 2026-12-02 (Engineer): the counts run was killed by its 2 h background limit while B1's clean build ran on a saturated machine (load 139). It was started with `--smoke`, so no load gate was involved; the build itself ran 5,815 s. Added `--shared-machine` (counts only, no load wait or exclusivity, records flagged), with `test_T_0083_AC4_*`.
 - 2026-12-03 (TL): **Superseded.** The PO decided to commit generated code (ADR-0019), so the patch would change nothing in our build. The patch does **not** join the queue. The engineer wraps up: the harness work (the ABBA `ab` mode, a shared-machine option for counts-only runs) and the adversarial and byte-identity tooling merge as tooling; the patch, the per-builder root-cause write-up and the evidence so far (B1, B2 and B4 byte-identical) go to U-0001 and F-0083 as upstream material.
+- 2026-12-03 (Engineer): rebuilt-set counts done (B1 and B3; F-0083 §Rebuilt sets). B3 byte identity: identical. CI gate script on the branch: all 11 gates PASS. Then the PO's ADR-0019 superseded the patch, so the work was wrapped up as the TL directed.
+
+## Outcome
+**Status: superseded by ADR-0019** (the PO committed generated code and removed every code generator from the Bazel build, so the patch would change nothing in our build). The patch is **not** in the rules queue: `MODULE.bazel`, the lockfiles and `third_party/rules_patches/` equal `origin/main`, and there is no `.bazelrc.user`.
+
+| AC | Result | Evidence |
+|---|---|---|
+| T-0083-AC1 root cause per builder | done | F-0083 §Root cause per builder |
+| T-0083-AC2 queue patch | superseded: the patch applied strictly while queued (`rules_fork.sh check`) and is now stored as U-0001's proposed fix | `documents/upstream/U-0001-codegen-flutter-closure-reads-sources/patch/` |
+| T-0083-AC3 byte identity and adversarial edits | done | B1, B2, B3 and B4 identical against `origin/main` (`documents/evidence/T-0083/T_0083_AC3_byte_identity*.{log,json}`); adversarial 7/7 (`T_0083_AC3_adversarial.log`); checks in `tool/perf/t0083_checks.py` (`T_0083_AC3_*`) |
+| T-0083-AC4 rebuilt sets before and after | done | `documents/evidence/T-0083/T_0083_AC4_rebuilt_sets.md`, F-0083 §Rebuilt sets. Core body edit: 108 → 21 codegen re-runs (the 21 Flutter-closure actions); E01: 12 → 4 |
+| T-0083-AC5 A/B timing | superseded: not run (no AC power or exclusive window before ADR-0019); the `ab` mode exists | `tool/perf/run_matrix.py ab`, tests `test_T_0083_AC5_*` in `tool/perf/tests/test_t0083_ab.py` |
+| T-0083-AC6 gates | done for what remains: `tool/perf` unit tests (87 OK); CI gate script PASS on the branch with the patch; `test --lockfile_mode=error //...` after the merge; U-0001 updated; F-0083 written | `documents/evidence/T-0083/unittest.log`, `ci-summary.md` |
+
+**Kept for later campaigns:**
+- `run_matrix.py ab` (ABBA, two checkouts, paired geometric mean, ±5 % control rule);
+- `--shared-machine` for counts-only runs, with `test_T_0083_AC4_*`. The 2-hour stall was not the load gate: that run used `--smoke`, which has no gate, and Bazel itself ran 5,815 s on a machine at load 139. The option is still the right tool for counts while other crew build.
+- `tool/perf/t0083_checks.py o4 --base origin/main --builds B1 B2 B3 B4`: byte identity of every first-party build output of clean builds, a checkout of `--base` against this tree.
+
+## Merge (TL)
+- 2026-12-03: the wrap-up (`e514745a`) is merged `--no-ff` as `425c9c68`. Outside `documents/` it touches only `tool/perf/`: `MODULE.bazel`, the lockfiles, `.bazelrc` and the patch queue equal `origin/main`, so the Bazel gates were not re-run. `tool/perf` unit tests: 95 pass (one pre-existing skip). `rules_fork.sh check`: 4 patches apply strictly.
+- **What the task established before it was superseded:**
+  - the root cause per builder (F-0083);
+  - a patch that prunes unopened dependency sources through `unused_inputs_list`;
+  - byte identity for B1 to B4 against `origin/main`;
+  - 7 of 7 adversarial edits still re-running the right actions;
+  - codegen re-runs on a core body edit down from 108 to 21 (B1 E03), with every remaining re-run either a Flutter-closure target (H4) or a real import.
+
+  The patch lives in `documents/upstream/U-0001-codegen-flutter-closure-reads-sources/patch/` as the proposed upstream fix. The A/B was never run.
+- **Kept for later campaigns:** the ABBA `ab` mode, `--shared-machine` for counts-only runs, and `t0083_checks.py o4` (byte identity against a base ref).
+- **Deviation from the one-fix-round rule, recorded here:** `/code-review` (medium) found 5 important issues in the new `ab` mode and 4 smaller ones. Nothing uses that mode until campaign 2, and the engineer's context was too large to resume cheaply. So they are filed as **P-135, to be fixed before any A/B result is trusted**, inside the campaign 2 task.
+- One correction from the engineer: the two-hour stall on 2026-12-02 was not the load gate (that run used `--smoke`); the build itself ran 5,815 s at load 139 while two other crew were building.

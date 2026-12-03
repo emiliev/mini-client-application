@@ -1,0 +1,127 @@
+# T-0088 spike changes (never committed; reverted). Not shown: the throwaway app spike/t0088_ios (BUILD, lib/main.dart, a copy of spike/hello/ios) and MODULE.bazel.lock (26,268 lines on main, 1,600 on the target).
+diff --git a/MODULE.bazel b/MODULE.bazel
+index 6ef86631..62ba7035 100644
+--- a/MODULE.bazel
++++ b/MODULE.bazel
+@@ -14,26 +14,20 @@ bazel_dep(name = "bazel_skylib", version = "1.9.2")
+ # Pinned commits (KD1). The patch queue (KD2, P3-02, tool/rules_fork.sh) is in `patches`.
+ git_override(
+     module_name = "ai_rules_dart",
+-    commit = "e7163aab8f9171f54693cd1b99feb7d3cee9602d",  # v0.28.3
++    commit = "e82c860affa0112081d8c941e63a35be60d94f4c",  # SPIKE rules_dart-v0.36.0 (tree) / rules_flutter-v0.41.0
++    strip_prefix = "rules_dart",
+     remote = "https://github.com/Mivr/ai_rules_dart.git",
+     patch_strip = 1,
+     patches = [
+-        # tool/rules_fork.sh export prints the lines to paste here.
+-        # U-D-retrofit (T-0027): dart/ext/retrofit shim + retrofit_generator in the ext lock.
+-        "//third_party/rules_patches/ai_rules_dart:0001-feat-ext-add-a-retrofit_generator-shim-and-retrofit_.patch",
+-        # U-D-injectable (T-0028): dart/ext/injectable two-stage shim + vendored injectable_generator.
+-        "//third_party/rules_patches/ai_rules_dart:0002-ext-injectable-two-stage.patch",
+-        # U-D-bdd (T-0029): dart/ext/bdd hermetic bdd_widget_test generator.
+-        "//third_party/rules_patches/ai_rules_dart:0003-ext-bdd-generator.patch",
+-        # U-0003 (T-0084): stage each external package once for dart_analyze, not per analyzed target.
+-        "//third_party/rules_patches/ai_rules_dart:0004-perf-analyze-stage-each-external-package-once-shared.patch",
++        # SPIKE: no queue patch applies on the target (T-0088).
+     ],
+ )
+ 
+ git_override(
+     module_name = "ai_rules_flutter",
+-    commit = "876e263d65ca3eb33e4b05f9b0dc55affc5b3887",  # v0.30.2
+-    remote = "https://github.com/Mivr/ai_rules_flutter.git",
++    commit = "e82c860affa0112081d8c941e63a35be60d94f4c",  # SPIKE rules_flutter-v0.41.0
++    remote = "https://github.com/Mivr/ai_rules_dart.git",
++    strip_prefix = "rules_flutter",
+     patch_strip = 1,
+     patches = [
+         # tool/rules_fork.sh export prints the lines to paste here.
+@@ -47,9 +41,12 @@ flutter.pub(
+     # dio and dio_web_adapter depend on each other; without this, rules_flutter
+     # merges them into one Flutter target and pure-Dart closures reach
+     # sky_engine (F-0019).
+-    cycle_breaks = {"dio": ["dio_web_adapter"]},
+     lock = "//:pubspec.lock",  # no plugins, so no Podfile / SwiftPM inputs
+ )
+-use_repo(flutter, "flutter_ios_engine", "flutter_sky_engine", "flutter_toolchains", "pub_deps")
++use_repo(flutter, "flutter_material_fonts", "flutter_ios_engine", "flutter_sky_engine", "flutter_toolchains", "pub_deps")
+ 
+ register_toolchains("@flutter_toolchains//:all")
++
++# SPIKE (T-0088): required by rules_flutter v0.41.0 for pure-Dart workspace members with test/.
++pub = use_extension("@rules_dart//dart/pub:extensions.bzl", "pub")
++pub.project(lock = "//:pubspec.lock")
+diff --git a/utility/mc_ds_theme/BUILD.bazel b/utility/mc_ds_theme/BUILD.bazel
+index 5296e6f7..bc0f310a 100644
+--- a/utility/mc_ds_theme/BUILD.bazel
++++ b/utility/mc_ds_theme/BUILD.bazel
+@@ -1,4 +1,4 @@
+-load("@rules_flutter//flutter:defs.bzl", "flutter_font_family", "flutter_library", "flutter_test")
++load("@rules_flutter//flutter:defs.bzl", "flutter_library", "flutter_test")
+ 
+ # Public until the P3-06 package_group exists (follow-up: restrict to layers).
+ package(default_visibility = ["//visibility:public"])
+@@ -8,26 +8,16 @@ package(default_visibility = ["//visibility:public"])
+ # `data` so mcLoadFonts() finds the files in runfiles.
+ filegroup(
+     name = "fonts",
+-    srcs = glob(["assets/fonts/*"]) + ["@rules_flutter//flutter:material_icons"],
++    srcs = glob(["assets/fonts/*"]) + ["@flutter_material_fonts//:material-fonts/MaterialIcons-Regular.otf"],
+ )
+ 
+ # Inter, bundled as `packages/mc_ds_theme/Inter` in every app that depends on
+ # this library (the pubspec `flutter: fonts:` entry, for Bazel; P-031).
+-flutter_font_family(
+-    name = "inter",
+-    family = "Inter",
+-    fonts = [
+-        {"asset": "assets/fonts/Inter-Regular.ttf"},
+-        {"asset": "assets/fonts/Inter-Medium.ttf", "weight": 500},
+-        {"asset": "assets/fonts/Inter-SemiBold.ttf", "weight": 600},
+-        {"asset": "assets/fonts/Inter-Bold.ttf", "weight": 700},
+-    ],
+-)
+ 
+ flutter_library(
+     name = "mc_ds_theme",
+     srcs = glob(["lib/**/*.dart"]),
+-    fonts = [":inter"],
++    data = ["pubspec.yaml"] + glob(["assets/fonts/*"]),
+     language_version = "3.13",
+     package_name = "mc_ds_theme",
+     deps = [
+diff --git a/utility/mc_l10n_core/BUILD.bazel b/utility/mc_l10n_core/BUILD.bazel
+index 3501ee02..6426e495 100644
+--- a/utility/mc_l10n_core/BUILD.bazel
++++ b/utility/mc_l10n_core/BUILD.bazel
+@@ -1,4 +1,4 @@
+-load("@rules_flutter//flutter:defs.bzl", "flutter_gen_l10n", "flutter_library", "flutter_test")
++load("@rules_flutter//flutter:defs.bzl", "flutter_library", "flutter_test")
+ 
+ # Public until the P3-06 package_group exists (follow-up: restrict to layers).
+ package(default_visibility = ["//visibility:public"])
+@@ -8,15 +8,6 @@ package(default_visibility = ["//visibility:public"])
+ # IDE / pub path: `flutter: generate: true` in pubspec.yaml plus l10n.yaml make
+ # `fvm flutter pub get` write the same files into the source tree (gitignored,
+ # excluded from `srcs` below), so the barrel resolves without Bazel (F-0023).
+-flutter_gen_l10n(
+-    name = "_l10n",
+-    arbs = glob(["lib/src/l10n/*.arb"]),
+-    nullable_getter = False,
+-    output_class = "McL10nCoreL10n",
+-    output_localization_file = "mc_l10n_core_l10n.dart",
+-    template_arb_file = "mc_l10n_core_en.arb",
+-    visibility = ["//visibility:private"],
+-)
+ 
+ filegroup(
+     name = "arbs",
+@@ -36,7 +27,7 @@ flutter_library(
+         # `fvm flutter pub get` writes these beside the ARBs for the IDE; Bazel
+         # builds its own copies from :_l10n.
+         exclude = ["lib/src/l10n/*_l10n*.dart"],
+-    ) + [":_l10n"],
++    ),
+     language_version = "3.13",
+     package_name = "mc_l10n_core",
+     deps = _DEPS,
