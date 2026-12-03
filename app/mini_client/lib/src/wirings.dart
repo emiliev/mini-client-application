@@ -32,6 +32,7 @@ List<RouteBase> get wiringRoutes => [
   ...publishingRoutes,
   ...publishingGeneratedRoutes,
   ...chronicleRoutes,
+  ...chronicleGeneratedRoutes,
   ...commerceRoutes,
   ...libraryRoutes,
   ...accountRoutes,
@@ -100,4 +101,14 @@ const List<CatalogueEntry> catalogueEntries = [
   ),
   CatalogueEntry(module: 'stories_list', location: '/stories-list'),
   CatalogueEntry(module: 'stories_search', location: '/stories-search'),
+  CatalogueEntry(module: 'events_chronology', location: '/events-chronology'),
+  CatalogueEntry(module: 'events_details', location: '/events-details/340006'),
+  CatalogueEntry(module: 'events_list', location: '/events-list'),
+  CatalogueEntry(
+    module: 'events_participants',
+    location: '/events-participants/340039',
+  ),
+  CatalogueEntry(module: 'events_search', location: '/events-search'),
+  CatalogueEntry(module: 'news_article', location: '/news-article/450054'),
+  CatalogueEntry(module: 'news_feed', location: '/news-feed'),
 ];

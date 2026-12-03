@@ -7,12 +7,40 @@
     "lib/chronicle_wiring.dart",
     "lib/src/di/chronicle_wiring_di_initializer.dart",
     "lib/src/di/di_initializer.dart",
+    "lib/src/routes/chronicle_generated_routes.dart",
+    "lib/src/routes/chronicle_generated_targets.dart",
     "lib/src/routes/route_targets.dart",
     "lib/src/routes/route_targets_impl.dart",
     "lib/src/routes/trivia_routes.dart",
-    "pubspec.yaml"
+    "pubspec.yaml",
+    "test/generated_routes_test.dart"
   ],
-  "modules": [],
-  "owned": {},
+  "modules": [
+    "events_chronology",
+    "events_details",
+    "events_list",
+    "events_participants",
+    "events_search",
+    "news_article",
+    "news_feed"
+  ],
+  "owned": {
+    "lib/src/navigators/events_chronology_navigator_impl.dart": "cff5b5e49066a3872a67a1918ee219d8897baba6dd29bb85188f03c999487a39",
+    "lib/src/navigators/events_details_navigator_impl.dart": "911dd7a344129bbe69a7eda378a646cca10402bad89c2daa525376e417cb2eee",
+    "lib/src/navigators/events_list_navigator_impl.dart": "1e73c9a25debf9d2db20142c612ad2ba9d7dce8fbe66c8e78da1ed1dc0f86eee",
+    "lib/src/navigators/events_participants_navigator_impl.dart": "15ec933cfdfcb66f7a13c53235348dcf7028b8295d8d16319564550799167028",
+    "lib/src/navigators/events_search_navigator_impl.dart": "773eb3dcc8f4984d36c4d8ca026aa124b05fc26bbd0fcb65de514bf12dad4d5b",
+    "lib/src/navigators/news_article_navigator_impl.dart": "bc2e97bec50efabc1cd54038c6ec97270cfa7a49f5808056cd389a0ff79c27ad",
+    "lib/src/navigators/news_feed_navigator_impl.dart": "38173e38f6bafb0d6dc68db910f73a30ffd0549b3b566fba5cfe31cf4db7ebe1"
+  },
+  "deps": [
+    "events_chronology",
+    "events_details",
+    "events_list",
+    "events_participants",
+    "events_search",
+    "news_article",
+    "news_feed"
+  ],
   "spec": "routes.yaml"
 }

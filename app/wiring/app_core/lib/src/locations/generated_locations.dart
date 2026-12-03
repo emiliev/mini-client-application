@@ -108,6 +108,30 @@ abstract final class GeneratedLocations {
     path: '/stories-search',
     queryParameters: query == null ? null : {'q': query},
   ).toString();
+
+  /// events_chronology's flow, in chronicle_wiring.
+  static const String eventsChronology = '/events-chronology';
+
+  /// events_details's flow, in chronicle_wiring.
+  static String eventsDetails(int id) => '/events-details/$id';
+
+  /// events_list's flow, in chronicle_wiring.
+  static const String eventsList = '/events-list';
+
+  /// events_participants's flow, in chronicle_wiring.
+  static String eventsParticipants(int id) => '/events-participants/$id';
+
+  /// events_search's flow, in chronicle_wiring.
+  static String eventsSearch([String? query]) => Uri(
+    path: '/events-search',
+    queryParameters: query == null ? null : {'q': query},
+  ).toString();
+
+  /// news_article's flow, in chronicle_wiring.
+  static String newsArticle(int id) => '/news-article/$id';
+
+  /// news_feed's flow, in chronicle_wiring.
+  static const String newsFeed = '/news-feed';
 }
 
 /// The generated result routes (plan 01 §4.3), each pushed and awaited as

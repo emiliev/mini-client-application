@@ -12,6 +12,11 @@ environment:
 
 dependencies:
   app_core: any
+  events_chronology: any
+  events_details: any
+  events_list: any
+  events_participants: any
+  events_search: any
   flutter:
     sdk: flutter
   get_it: ^8.0.0
@@ -20,6 +25,8 @@ dependencies:
   mc_api_auth: any
   mc_di: any
   mc_session: any
+  news_article: any
+  news_feed: any
   trivia_quiz: any
 
 dev_dependencies:

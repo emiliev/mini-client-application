@@ -38,9 +38,16 @@ workspace:
   - feature/creators/creators_list
   - feature/creators/creators_search
   - feature/discovery/discovery_search
+  - feature/events/events_chronology
+  - feature/events/events_details
+  - feature/events/events_list
+  - feature/events/events_participants
+  - feature/events/events_search
   - feature/library/library_reading_list_editor
   - feature/locations/locations_details
   - feature/locations/locations_list
+  - feature/news/news_article
+  - feature/news/news_feed
   - feature/series/series_details
   - feature/series/series_issues
   - feature/series/series_list
