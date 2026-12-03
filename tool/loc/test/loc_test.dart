@@ -98,10 +98,20 @@ void main() {
   });
 
   group('T-0015-AC2 generated exclusion', () {
-    test('T-0015-AC2 generated suffixes, l10n and BDD are excluded', () {
+    test('T-0015-AC2 generated suffixes, l10n and BDD are excluded from '
+        'source and test (T-0086: and counted as generated)', () {
       final j = run();
       final t = m(j['totals']);
-      expect(m(t['generated']).values.every((v) => v == 0), isTrue);
+      expect(m(t['generated']), {
+        'freezed': 2,
+        'json': 2,
+        'retrofit': 2,
+        'injectable': 1,
+        'l10n': 3,
+        'bdd': 1,
+        'go_router': 3,
+        'other': 0,
+      });
       expect(j['excluded_committed_generated'], [
         'feature/a/lib/l10n/app_localizations.dart',
         'feature/a/lib/l10n/app_localizations_en.dart',
@@ -117,11 +127,14 @@ void main() {
       expect(m(t['test']), {'hand': 3, 'scaffold': 0});
     });
 
-    test('T-0015-AC2 generated bucket only with --generated-root', () {
+    // T-0086: the committed files count without --generated-root (14 lines);
+    // the generated root adds only what the tree does not commit.
+    test('T-0015-AC2 --generated-root adds the files the tree lacks', () {
       final g = m(m(run(gen: true)['totals'])['generated']);
-      expect(g['freezed'], 2);
-      expect(g['l10n'], 1);
-      expect(m(m(run()['totals'])['generated'])['freezed'], 0);
+      expect(g['freezed'], 2 + 2); // committed + genroot a.freezed.dart
+      // genroot's app_localizations.dart is committed too: counted once.
+      expect(g['l10n'], 3);
+      expect(m(m(run()['totals'])['generated'])['freezed'], 2);
     });
 
     test(
@@ -129,15 +142,26 @@ void main() {
       () {
         final g = m(m(run(gen: true)['totals'])['generated']);
         // genroot also holds external/x/y.freezed.dart (1 line) and a plain
-        // source copy (1 line): neither may be counted.
-        expect(g.values.fold<int>(0, (a, v) => a + (v as int)), 2 + 2 + 3 + 1);
+        // source copy (1 line): neither may be counted. 14 committed lines,
+        // then genroot's freezed 2, json 2 and retrofit 3 (its l10n file is
+        // the committed one).
+        expect(g.values.fold<int>(0, (a, v) => a + (v as int)), 14 + 2 + 2 + 3);
       },
     );
 
     test('T-0015-AC2 combined .g.dart is split by generator section', () {
       final g = m(m(run(gen: true)['totals'])['generated']);
-      expect(g['json'], 2); // preamble + _$BFromJson
-      expect(g['retrofit'], 3); // class _Api { int x = 1; }
+      // genroot's b.g.dart: preamble + _$BFromJson, class _Api { int x = 1; },
+      // on top of the committed item.g.dart and rest.g.dart (2 + 2).
+      expect(g['json'], 2 + 2);
+      expect(g['retrofit'], 2 + 3);
+    });
+
+    test('T-0086-AC7 l10n.gen.yaml configures the l10n rule as l10n.yaml did', () {
+      final yaml = File(p.join(corpus, 'feature/a/l10n.yaml'));
+      yaml.renameSync(p.join(corpus, 'feature/a/l10n.gen.yaml'));
+      final g = m(m(run()['totals'])['generated']);
+      expect(g['l10n'], 3);
     });
 
     test(
@@ -343,16 +367,19 @@ void main() {
         git(['init', '-q']);
         git(['add', '-A']);
         write('feature/a/lib/untracked.g.dart', 'int u = 1;\n');
+        // T-0086 (ADR-0019): committed generated files no longer fail
+        // --strict, so the file set shows in the committed-generated list.
         final tracked = runLoc(
           LocOptions(root: corpus, strict: true, commit: 't'),
         );
-        expect(tracked.failures, hasLength(8));
+        final trackedGen = tracked.json['excluded_committed_generated'] as List;
+        expect(trackedGen, hasLength(8));
         expect(
           tracked.warnings.any((w) => w.contains('not in a git work tree')),
           isFalse,
         );
         expect(
-          tracked.failures.any((w) => w.contains('untracked.g.dart')),
+          trackedGen.any((w) => '$w'.contains('untracked.g.dart')),
           isFalse,
         );
         final all = runLoc(
@@ -363,7 +390,7 @@ void main() {
             commit: 't',
           ),
         );
-        expect(all.failures, hasLength(9));
+        expect(all.json['excluded_committed_generated'] as List, hasLength(9));
       },
     );
 
@@ -372,16 +399,16 @@ void main() {
       expect(r.warnings.single, contains('not in a git work tree'));
     });
 
-    test('T-0015-AC5 committed generated files fail naming each file', () {
+    // T-0086 (ADR-0019 retires D7): committed generated files are the
+    // "generated, committed" class, listed and counted, never a failure.
+    test('T-0086-AC7 committed generated files pass --strict, listed', () {
       final r = runLoc(LocOptions(root: corpus, strict: true, commit: 't'));
-      expect(r.failures, hasLength(8));
+      expect(r.failures, isEmpty);
       expect(
-        r.failures,
-        contains(
-          'committed generated file (D7): feature/a/lib/src/model/item.g.dart',
-        ),
+        r.json['excluded_committed_generated'],
+        contains('feature/a/lib/src/model/item.g.dart'),
       );
-      expect(m(r.json['gates'])['pass'], isFalse);
+      expect(m(r.json['gates'])['pass'], isTrue);
     });
 
     test('T-0015-AC5 non-strict never fails', () {
@@ -421,14 +448,15 @@ void main() {
     });
 
     test(
-      'T-0015-AC5 a fallback listing only some files still fails the rest',
+      'T-0086-AC7 a fallback listing some files counts each file once',
       () {
         File(p.join(corpus, 'tool/build_runner_overlay/fallback.yaml'))
           ..parent.createSync(recursive: true)
           ..writeAsStringSync('- feature/a/lib/src/model/item.g.dart\n');
         final r = runLoc(LocOptions(root: corpus, strict: true, commit: 't'));
-        expect(r.failures, hasLength(7));
-        expect(r.failures.any((f) => f.contains('item.g.dart')), isFalse);
+        expect(r.failures, isEmpty);
+        expect(r.json['excluded_committed_generated'] as List, hasLength(7));
+        expect(m(m(r.json['totals'])['generated'])['json'], 2);
       },
     );
   });
