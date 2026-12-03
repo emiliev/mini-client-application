@@ -267,6 +267,18 @@ void main() {
       expect(env, isNot(contains("'continueReading'")));
     });
 
+    test('T-0087-AC2 DB: the owned first writes of a module that sorts before mc_ import in order (wave 3)', () {
+      final c = Catalogue.load(mcgenDir);
+      final r = synthesise(c, c.byModule('library_collection_stats')!, 7);
+      for (final e in r.ownedFiles.entries.where((e) => e.key.endsWith('.dart'))) {
+        final uris = [
+          for (final l in e.value.split('\n'))
+            if (l.startsWith("import 'package:")) l.split("'")[1],
+        ];
+        expect(uris, [...uris]..sort(), reason: e.key);
+      }
+    });
+
     test('T-0087-AC2 DB: min_pure is the pure-file count less one', () {
       final c = Catalogue.load(mcgenDir);
       final spec = loadYaml(
