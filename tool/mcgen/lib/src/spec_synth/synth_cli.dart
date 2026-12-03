@@ -13,6 +13,7 @@ import 'dart:io';
 import 'package:args/args.dart';
 import 'package:mcgen/src/catalogue/catalogue.dart';
 import 'package:mcgen/src/core/config.dart';
+import 'package:mcgen/src/core/format.dart';
 import 'package:mcgen/src/core/repo.dart';
 import 'package:mcgen/src/spec_synth/synth.dart';
 import 'package:path/path.dart' as p;
@@ -113,7 +114,17 @@ int runSpecSynth(
     spec.parent.createSync(recursive: true);
     spec.writeAsStringSync(result.text);
     out.writeln('${m.treePath}/mcgen.yaml: written (${m.archetype})');
-    result.ownedFiles.forEach((rel, text) {
+    // Owned first writes are formatted like everything mcgen writes, so the
+    // format gate holds before a human touches them.
+    final dart = {
+      for (final e in result.ownedFiles.entries)
+        if (e.key.endsWith('.dart')) e.key: e.value,
+    };
+    final formatted = {
+      ...result.ownedFiles,
+      ...DartFormatter(tool.loadConfig()).formatAll(dart),
+    };
+    formatted.forEach((rel, text) {
       final f = File(p.join(dir, rel));
       if (f.existsSync()) return;
       f.parent.createSync(recursive: true);

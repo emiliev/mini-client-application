@@ -1150,6 +1150,12 @@ modules:
     size: M
     hand_loc: 5600
     test_loc: 2800
+    synth:
+      title: {en: My profile, de: Mein Profil}
+      sections:
+        - {name: teams, resource: teams, label: Favourite teams, de: Lieblingsteams}
+        - {name: places, resource: locations, label: Places visited, de: Besuchte Orte}
+        - {name: creators, resource: creators, label: Creators I follow, de: Gefolgte Kreative}
   - id: F052
     path: feature/profile/profile_edit
     layer: feature
@@ -1358,6 +1364,12 @@ modules:
     size: M
     hand_loc: 5600
     test_loc: 2800
+    synth:
+      title: {en: Explore, de: Entdecken}
+      sections:
+        - {name: teams, resource: teams, label: Teams, de: Teams}
+        - {name: locations, resource: locations, label: Locations, de: Orte}
+        - {name: creators, resource: creators, label: Creators, de: Kreative}
   - id: F072
     path: feature/discovery/discovery_trending
     layer: feature

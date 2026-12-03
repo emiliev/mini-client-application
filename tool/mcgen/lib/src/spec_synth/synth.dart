@@ -121,7 +121,9 @@ class SynthContext {
     'archetype': archetype,
     'ownership': 'mixed',
     'size_class': m.size,
-    'description': description,
+    // Some templates write the description into a pubspec unquoted, so it
+    // has no `: ` and no ` #` (YAML would read a map or a comment).
+    'description': description.replaceAll(': ', ', ').replaceAll(' #', ' no. '),
   };
 }
 
