@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "comicsCreditsTitle": "Mitwirkende",
+  "comicsCreditsLoading": "Ausgabe: wird geladen",
+  "comicsCreditsErrorTitle": "Ausgabe konnte nicht geladen werden",
+  "comicsCreditsNotFoundTitle": "Ausgabe nicht gefunden",
+  "comicsCreditsNotFoundMessage": "Das gibt es nicht.",
+  "comicsCreditsFavouriteAdd": "Zu Favoriten hinzufügen",
+  "comicsCreditsFavouriteRemove": "Aus Favoriten entfernen",
+  "comicsCreditsFavouriteSaveFailed": "Deine Favoriten konnten nicht aktualisiert werden.",
+  "comicsCreditsFavouriteLoadFailed": "Deine Favoriten konnten nicht geprüft werden."
+}

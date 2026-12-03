@@ -1,0 +1,139 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F020: Series overview and status
+# Archetype SC/M, the shape of zz_sc_plain: a page by id and its favourite.
+# Seed 0x49355258ad557ce0. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: series_details
+tier: feature
+archetype: section_detail
+ownership: mixed
+size_class: M
+description: "Series overview and status (synthesised from the catalogue, resource runs)."
+dev_deps: [mc_mocked_backend]
+entities:
+  - name: Run
+    doc: A run as this page shows it.
+    fields:
+      - {name: id, type: RunId}
+      - {name: title, type: String}
+      - {name: status, type: String}
+      - {name: issueCount, type: int}
+      - {name: startYear, type: int}
+  - name: RunDto
+    json: true
+    doc: "One run as `GET /v1/runs/:id` sends it (`mcgen fixtures`, resource runs), as the page reads it."
+    fields:
+      - {name: id, type: int}
+      - {name: title, type: String}
+      - {name: status, type: String}
+      - {name: issueCount, type: int}
+      - {name: startYear, type: int}
+navigator:
+  name: SeriesDetailsNavigator
+  doc: What series_details needs from outside.
+  outbound: ["requestSignIn() -> bool"]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: seriesDetailsTitle
+      description: Title of the run page before the run has loaded.
+      text: {en: Series, de: Serie}
+    - key: seriesDetailsLoading
+      description: Screen-reader label while the run loads.
+      text: {en: Loading the run, de: "Reihe: wird geladen"}
+    - key: seriesDetailsErrorTitle
+      description: "Title when the run fails to load; the reason and Retry follow."
+      text: {en: The run could not be loaded, de: Reihe konnte nicht geladen werden}
+    - key: seriesDetailsNotFoundTitle
+      description: Title when no run has the requested id.
+      text: {en: Run not found, de: Reihe nicht gefunden}
+    - key: seriesDetailsNotFoundMessage
+      description: Message below the not-found title.
+      text: {en: This run does not exist., de: Das gibt es nicht.}
+    - key: seriesDetailsFavouriteAdd
+      description: Favourite toggle while the run is not a favourite.
+      text: {en: Add to favourites, de: "Zu Favoriten hinzufügen"}
+    - key: seriesDetailsFavouriteRemove
+      description: Favourite toggle while the run is a favourite.
+      text: {en: Remove from favourites, de: Aus Favoriten entfernen}
+    - key: seriesDetailsFavouriteSaveFailed
+      description: Inline error below the toggle after a failed write.
+      text:
+        en: Your favourites could not be updated.
+        de: Deine Favoriten konnten nicht aktualisiert werden.
+    - key: seriesDetailsFavouriteLoadFailed
+      description: Inline error below the toggle when reading the favourite failed.
+      text: {en: Your favourites could not be checked., de: "Deine Favoriten konnten nicht geprüft werden."}
+bdd:
+  - feature: series_details
+    title: A run's page
+    description: |-
+      Series overview and status. Fans open one run, see it and favourite it.
+    background: ["Given the backend serves {'comics.runs'}", "And the backend serves {'identity.default'}"]
+    scenarios:
+      - id: MC-series_details-01
+        title: The page loads the run
+        tags: [smoke]
+        steps:
+          - "When I open run {420037}"
+          - "Then the backend received {'GET /v1/runs/420037'}"
+          - "And I see {'Northwind Annals'}"
+          - "And I see {'Add to favourites'}"
+      - id: MC-series_details-02
+        title: An unknown run says so
+        steps: ["When I open run {429545}", "Then I see {'Run not found'}"]
+      - id: MC-series_details-03
+        title: A failed load offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/runs/420037'} with {'server_error'}"
+          - "When I open run {420037}"
+          - "Then I see {'The run could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Northwind Annals'}"
+      - id: MC-series_details-04
+        title: A signed-in reader favourites the run
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open run {420037}"
+          - "And I tap {'Add to favourites'}"
+          - "Then I see {'Remove from favourites'}"
+          - "And the favourite toggle shows {'Remove from favourites'} enabled and on"
+          - "And run {420037} is a favourite of {'collector@mini-client.test'}"
+          - "And the app announced {1} change to {'favourites'}"
+      - id: MC-series_details-05
+        title: Backing out of sign-in changes nothing and sends nothing
+        steps:
+          - "When I open run {420037}"
+          - "And I tap {'Add to favourites'}"
+          - And signing in is cancelled
+          - "Then I see {'Add to favourites'}"
+          - "And the app was asked to sign in {1} time"
+          - "And the backend received {0} requests for {'* /v1/me/favourites/:kind/:id'}"
+      - id: MC-series_details-06
+        title: In German the toggle comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - "When I open run {420037}"
+          - "Then I see {'Zu Favoriten hinzufügen'}"
+      - id: MC-series_details-07
+        title: Two pages of the same run agree on the favourite
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open run {420037} on two pages"
+          - "And I tap {'Add to favourites'} on page {1}"
+          - "Then page {2} shows {'Remove from favourites'}"
+options:
+  item: run
+  items: runs
+  prefix: SeriesDetails
+  ids:
+    - {name: RunId, type: int}
+  entity: Run
+  title: title
+  item_path: "v1/runs/{id}"
+  favourite_kind: series
+  tests:
+    fixture_sets: [comics.runs]
+    env: {fixture_packages: mc_fixtures_comics, fixture_set_lists: comicsFixtureSets, sample_id: "420037"}

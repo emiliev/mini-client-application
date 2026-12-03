@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "comicsReleaseCalendarTitle": "Release calendar",
+  "@comicsReleaseCalendarTitle": {"description": "Title of the releases list."},
+  "comicsReleaseCalendarLoading": "Loading releases",
+  "@comicsReleaseCalendarLoading": {"description": "Screen-reader label while the first page loads."},
+  "comicsReleaseCalendarEmptyTitle": "No releases yet",
+  "@comicsReleaseCalendarEmptyTitle": {"description": "Title of the empty list."},
+  "comicsReleaseCalendarEmptyMessage": "New releases will show up here.",
+  "@comicsReleaseCalendarEmptyMessage": {"description": "Message below the empty-list title."},
+  "comicsReleaseCalendarErrorTitle": "Releases could not be loaded",
+  "@comicsReleaseCalendarErrorTitle": {"description": "Title when the first page fails."},
+  "comicsReleaseCalendarLoadMoreFailed": "Could not load more releases.",
+  "@comicsReleaseCalendarLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "comicsReleaseCalendarPreviewOpenDetails": "Open details",
+  "@comicsReleaseCalendarPreviewOpenDetails": {"description": "Button on the preview that opens the release's page."}
+}

@@ -1,0 +1,132 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F035: Story summary and appearances
+# Archetype SC/S, the shape of zz_sc_plain: a page by id and its favourite.
+# Seed 0x52e6e8f949e52a46. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: stories_details
+tier: feature
+archetype: section_detail
+ownership: mixed
+size_class: S
+description: "Story summary and appearances (synthesised from the catalogue, resource stories)."
+dev_deps: [mc_mocked_backend]
+entities:
+  - name: Story
+    doc: A story as this page shows it.
+    fields:
+      - {name: id, type: StoryId}
+      - {name: title, type: String}
+      - {name: parts, type: int}
+      - {name: startIssue, type: int}
+      - {name: tone, type: String}
+  - name: StoryDto
+    json: true
+    doc: "One story as `GET /v1/stories/:id` sends it (`mcgen fixtures`, resource stories), as the page reads it."
+    fields:
+      - {name: id, type: int}
+      - {name: title, type: String}
+      - {name: parts, type: int}
+      - {name: startIssue, type: int}
+      - {name: tone, type: String}
+navigator:
+  name: StoriesDetailsNavigator
+  doc: What stories_details needs from outside.
+  outbound: ["requestSignIn() -> bool"]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: storiesDetailsTitle
+      description: Title of the story page before the story has loaded.
+      text: {en: Story, de: Geschichte}
+    - key: storiesDetailsLoading
+      description: Screen-reader label while the story loads.
+      text: {en: Loading the story, de: "Geschichte: wird geladen"}
+    - key: storiesDetailsErrorTitle
+      description: "Title when the story fails to load; the reason and Retry follow."
+      text: {en: The story could not be loaded, de: Geschichte konnte nicht geladen werden}
+    - key: storiesDetailsNotFoundTitle
+      description: Title when no story has the requested id.
+      text: {en: Story not found, de: Geschichte nicht gefunden}
+    - key: storiesDetailsNotFoundMessage
+      description: Message below the not-found title.
+      text: {en: This story does not exist., de: Das gibt es nicht.}
+    - key: storiesDetailsFavouriteAdd
+      description: Favourite toggle while the story is not a favourite.
+      text: {en: Add to favourites, de: "Zu Favoriten hinzufügen"}
+    - key: storiesDetailsFavouriteRemove
+      description: Favourite toggle while the story is a favourite.
+      text: {en: Remove from favourites, de: Aus Favoriten entfernen}
+    - key: storiesDetailsFavouriteSaveFailed
+      description: Inline error below the toggle after a failed write.
+      text:
+        en: Your favourites could not be updated.
+        de: Deine Favoriten konnten nicht aktualisiert werden.
+    - key: storiesDetailsFavouriteLoadFailed
+      description: Inline error below the toggle when reading the favourite failed.
+      text: {en: Your favourites could not be checked., de: "Deine Favoriten konnten nicht geprüft werden."}
+bdd:
+  - feature: stories_details
+    title: A story's page
+    description: |-
+      Story summary and appearances. Fans open one story, see it and favourite it.
+    background: ["Given the backend serves {'comics.stories'}", "And the backend serves {'identity.default'}"]
+    scenarios:
+      - id: MC-stories_details-01
+        title: The page loads the story
+        tags: [smoke]
+        steps:
+          - "When I open story {430027}"
+          - "Then the backend received {'GET /v1/stories/430027'}"
+          - "And I see {'Midnight Echo'}"
+          - "And I see {'Add to favourites'}"
+      - id: MC-stories_details-02
+        title: An unknown story says so
+        steps: ["When I open story {431838}", "Then I see {'Story not found'}"]
+      - id: MC-stories_details-03
+        title: A failed load offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/stories/430027'} with {'server_error'}"
+          - "When I open story {430027}"
+          - "Then I see {'The story could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Midnight Echo'}"
+      - id: MC-stories_details-04
+        title: A signed-in reader favourites the story
+        steps:
+          - "Given I am signed in as {'reader@mini-client.test'}"
+          - "When I open story {430027}"
+          - "And I tap {'Add to favourites'}"
+          - "Then I see {'Remove from favourites'}"
+          - "And the favourite toggle shows {'Remove from favourites'} enabled and on"
+          - "And story {430027} is a favourite of {'reader@mini-client.test'}"
+          - "And the app announced {1} change to {'favourites'}"
+      - id: MC-stories_details-05
+        title: Backing out of sign-in changes nothing and sends nothing
+        steps:
+          - "When I open story {430027}"
+          - "And I tap {'Add to favourites'}"
+          - And signing in is cancelled
+          - "Then I see {'Add to favourites'}"
+          - "And the app was asked to sign in {1} time"
+          - "And the backend received {0} requests for {'* /v1/me/favourites/:kind/:id'}"
+      - id: MC-stories_details-06
+        title: In German the toggle comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - "When I open story {430027}"
+          - "Then I see {'Zu Favoriten hinzufügen'}"
+options:
+  item: story
+  items: stories
+  prefix: StoriesDetails
+  ids:
+    - {name: StoryId, type: int}
+  entity: Story
+  title: title
+  item_path: "v1/stories/{id}"
+  favourite_kind: story
+  tests:
+    fixture_sets: [comics.stories]
+    env: {fixture_packages: mc_fixtures_comics, fixture_set_lists: comicsFixtureSets, sample_id: "430027"}

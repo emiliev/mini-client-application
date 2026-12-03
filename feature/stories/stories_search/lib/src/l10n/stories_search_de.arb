@@ -1,0 +1,19 @@
+{
+  "@@locale": "de",
+  "storiesSearchTitle": "Geschichten suchen",
+  "storiesSearchFieldLabel": "Geschichten suchen",
+  "storiesSearchClearQuery": "Suche löschen",
+  "storiesSearchSortLabel": "Sortieren nach",
+  "storiesSearchSortTitleAscending": "A–Z",
+  "storiesSearchSortTitleDescending": "Z–A",
+  "storiesSearchSearching": "Suche läuft",
+  "storiesSearchEmptyTitle": "Keine Geschichten gefunden",
+  "storiesSearchEmptyMessage": "Nichts beginnt mit „{query}“. Prüfe die Schreibweise.",
+  "storiesSearchErrorTitle": "Die Suche ist fehlgeschlagen",
+  "storiesSearchLoadMoreFailed": "Weitere Geschichten konnten nicht geladen werden.",
+  "storiesSearchLoading": "Geschichten werden geladen",
+  "storiesSearchRecent": "Letzte Suchen",
+  "storiesSearchClearRecent": "Löschen",
+  "storiesSearchClearFailed": "Deine letzten Suchen konnten nicht gelöscht werden. Bitte versuche es erneut.",
+  "storiesSearchNoRecent": "Suche Geschichten nach dem Anfang des Namens."
+}

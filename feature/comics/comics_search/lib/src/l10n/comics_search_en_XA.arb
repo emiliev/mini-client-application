@@ -1,0 +1,19 @@
+{
+  "@@locale": "en_XA",
+  "comicsSearchTitle": "[Šéàŕçĥ çóɱíçš ~~~~~~]",
+  "comicsSearchFieldLabel": "[Šéàŕçĥ íššúéš ƀý ţíţļé ~~~~~~~~~]",
+  "comicsSearchClearQuery": "[Çļéàŕ šéàŕçĥ ~~~~~]",
+  "comicsSearchSortLabel": "[Šóŕţ ƀý ~~~]",
+  "comicsSearchSortTitleAscending": "[Ţíţļé À–Ž ~~~~]",
+  "comicsSearchSortTitleDescending": "[Ţíţļé Ž–À ~~~~]",
+  "comicsSearchSearching": "[Šéàŕçĥíñĝ ~~~~]",
+  "comicsSearchEmptyTitle": "[Ñó íššúéš fóúñð ~~~~~~]",
+  "comicsSearchEmptyMessage": "[Ñó íššúé’š ţíţļé šţàŕţš ŵíţĥ “{query}”. Çĥéçķ ţĥé šþéļļíñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+  "comicsSearchErrorTitle": "[Ţĥé šéàŕçĥ fàíļéð ~~~~~~~]",
+  "comicsSearchLoadMoreFailed": "[Çóúļð ñóţ ļóàð ɱóŕé íššúéš. ~~~~~~~~~~~]",
+  "comicsSearchLoading": "[Ļóàðíñĝ íššúéš ~~~~~~]",
+  "comicsSearchRecent": "[Réçéñţ šéàŕçĥéš ~~~~~~]",
+  "comicsSearchClearRecent": "[Çļéàŕ ~~]",
+  "comicsSearchClearFailed": "[Ýóúŕ ŕéçéñţ šéàŕçĥéš çóúļð ñóţ ƀé çļéàŕéð. Pļéàšé ţŕý àĝàíñ. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+  "comicsSearchNoRecent": "[Šéàŕçĥ fóŕ íššúéš ƀý ţĥé šţàŕţ óf ţĥéíŕ ţíţļé. ~~~~~~~~~~~~~~~~~~~]"
+}

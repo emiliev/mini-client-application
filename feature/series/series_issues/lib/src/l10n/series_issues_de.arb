@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "seriesIssuesTitle": "Ausgaben",
+  "seriesIssuesLoading": "Ausgaben werden geladen",
+  "seriesIssuesEmptyTitle": "Noch keine Ausgaben",
+  "seriesIssuesEmptyMessage": "Neue Ausgaben erscheinen hier.",
+  "seriesIssuesErrorTitle": "Ausgaben konnten nicht geladen werden",
+  "seriesIssuesLoadMoreFailed": "Weitere Ausgaben konnten nicht geladen werden.",
+  "seriesIssuesPreviewOpenDetails": "Details öffnen"
+}

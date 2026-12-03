@@ -1,0 +1,19 @@
+{
+  "@@locale": "en_XA",
+  "storiesSearchTitle": "[Šéàŕçĥ šţóŕíéš ~~~~~~]",
+  "storiesSearchFieldLabel": "[Šéàŕçĥ šţóŕíéš ƀý ţíţļé ~~~~~~~~~~]",
+  "storiesSearchClearQuery": "[Çļéàŕ šéàŕçĥ ~~~~~]",
+  "storiesSearchSortLabel": "[Šóŕţ ƀý ~~~]",
+  "storiesSearchSortTitleAscending": "[Ţíţļé À–Ž ~~~~]",
+  "storiesSearchSortTitleDescending": "[Ţíţļé Ž–À ~~~~]",
+  "storiesSearchSearching": "[Šéàŕçĥíñĝ ~~~~]",
+  "storiesSearchEmptyTitle": "[Ñó šţóŕíéš fóúñð ~~~~~~~]",
+  "storiesSearchEmptyMessage": "[Ñó šţóŕý’š ţíţļé šţàŕţš ŵíţĥ “{query}”. Çĥéçķ ţĥé šþéļļíñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+  "storiesSearchErrorTitle": "[Ţĥé šéàŕçĥ fàíļéð ~~~~~~~]",
+  "storiesSearchLoadMoreFailed": "[Çóúļð ñóţ ļóàð ɱóŕé šţóŕíéš. ~~~~~~~~~~~~]",
+  "storiesSearchLoading": "[Ļóàðíñĝ šţóŕíéš ~~~~~~]",
+  "storiesSearchRecent": "[Réçéñţ šéàŕçĥéš ~~~~~~]",
+  "storiesSearchClearRecent": "[Çļéàŕ ~~]",
+  "storiesSearchClearFailed": "[Ýóúŕ ŕéçéñţ šéàŕçĥéš çóúļð ñóţ ƀé çļéàŕéð. Pļéàšé ţŕý àĝàíñ. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+  "storiesSearchNoRecent": "[Šéàŕçĥ fóŕ šţóŕíéš ƀý ţĥé šţàŕţ óf ţĥéíŕ ţíţļé. ~~~~~~~~~~~~~~~~~~~]"
+}

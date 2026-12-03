@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "seriesListTitle": "Serien",
+  "seriesListLoading": "Reihen werden geladen",
+  "seriesListEmptyTitle": "Noch keine Reihen",
+  "seriesListEmptyMessage": "Neue Reihen erscheinen hier.",
+  "seriesListErrorTitle": "Reihen konnten nicht geladen werden",
+  "seriesListLoadMoreFailed": "Weitere Reihen konnten nicht geladen werden.",
+  "seriesListPreviewOpenDetails": "Details öffnen"
+}

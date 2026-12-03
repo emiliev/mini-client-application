@@ -1,0 +1,155 @@
+{
+  "archetype": "section_detail",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "7a24a8382a418cae3047c69d146a067e2791b319a904bf433e4b2aa80fb872a7",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "4190ea65f4b87ea78ba0fa6ca7d9223dae1571fa7ff8135578546ee0cd28edfa",
+      "ownership": "managed"
+    },
+    "lib/src/domain/api/stories_details_api.dart": {
+      "hash": "5fd33e8cc112adff0dfa3d5a3388ce632302b6c72f7ad05c6f12fde125bc60d4",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/story.dart": {
+      "hash": "8cf7e711cb1cd303d169d6c51b7ba29876b8158c4dd55f863746bd812a9d2f6a",
+      "ownership": "owned"
+    },
+    "lib/src/domain/model/story_dto.dart": {
+      "hash": "eeb0a168e923e6f6f89694f2862aeeb5e67ccd257a41884939b7808df5dd8ebf",
+      "ownership": "owned"
+    },
+    "lib/src/domain/model/story_id.dart": {
+      "hash": "cea8c28c54afc92ebd5f221e962d0013d2ccee341ceb01aa3a4d0bc9f9c17852",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/story_mapper.dart": {
+      "hash": "7ca843d56f76cf38f4d57ed02bcc1a14727fc57e59e0e07f8afc5514ebbff3e7",
+      "ownership": "owned"
+    },
+    "lib/src/domain/repository/stories_details_repository.dart": {
+      "hash": "3d0c64ccd7d27178a89fd6f64f892334e3b7d1934753f61af21ffd663a5ba6c4",
+      "ownership": "managed"
+    },
+    "lib/src/flow/stories_details_flow.dart": {
+      "hash": "834c4c7d767268d3b41db589dfb07bea39e5d4e143bed8e7a76d7b2b21c87926",
+      "ownership": "managed"
+    },
+    "lib/src/flow/stories_details_flow_state.dart": {
+      "hash": "ab61de16c57bb1fa61f593444b88a75e594855cbdb1cd5ddcc7f0ed7295b5fd2",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/stories_details_de.arb": {
+      "hash": "d4c43e8cdb5bd91cfc519c8e3483a97507b7529b987618a334b9148d0fd5fcfd",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/stories_details_en.arb": {
+      "hash": "4f8e18393065a72d426b8c022db2d19f6aa6f5dad6b5a52e3750e7f4d77d609a",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/stories_details_en_XA.arb": {
+      "hash": "d338933aa5fb56a22537d38423931e61144ca2233e8937545729cebb40d0038d",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/stories_details_navigator.dart": {
+      "hash": "3073d5010e3192cd1e36b78c6c91f4c426c02af77b3ea90cdc5948a6ffddfb6f",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/story_details_bloc.dart": {
+      "hash": "979a097752e56b07115ec3872b0a8fff3d7b82681390315590a887ea5c636f0d",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/story_details_event.dart": {
+      "hash": "b190fba80e341dcb34af826adc03154001d2529b4413b18b977c7d7158d8d7bd",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/story_details_state.dart": {
+      "hash": "c9745cd87b75d2497698bbd99b0078d784134949814bf0add417d313dc510198",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/story_favourite_bloc.dart": {
+      "hash": "ad1effb29d41c819ed16bf768f8cadd108ee5f117bc2dea8209c9a20fc62734e",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/story_favourite_event.dart": {
+      "hash": "250af02bbc135427e0492ab9cc530adb6bb35bd74b164a1ac27cfaf562d03f2e",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/story_favourite_state.dart": {
+      "hash": "76ac6d35ed03147bfa6cbc65409e64db075c0c1eeaf071043eadb2eb1922c59b",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/story_details_page.dart": {
+      "hash": "ddb448d3af02c0da464404bc758b9042f476f6b3c51d289ec4d9b6946946451d",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/widget/failure_message.dart": {
+      "hash": "55a9263276146b080e393607892b65eb5b5f87272c11915809ad49a7e260ee1d",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/favourite_toggle.dart": {
+      "hash": "44b66bf9d48925546692860dfcf0d223b7ca9398d99a5ace3b5ec3c07e9dd216",
+      "ownership": "managed"
+    },
+    "lib/stories_details.dart": {
+      "hash": "181b03b0cd2be46319fa81d092c3205b5427b0e2fbc76be4eaec3654fc2c2cda",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "779a0c236652679a7a7106bd6c6f89ff91dc30a0e160b66ec10431ecf087b7cc",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "7d952d5f1b88977a8e967ccc6c5a23ba2b3b06529f4533d5ff07c16aebcc4c67",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_story.dart": {
+      "hash": "4101b33e74307da30154d9d46e1b489c6539738197f016955c22c809e6eaabf6",
+      "ownership": "managed"
+    },
+    "test/feature/step/signing_in_is_cancelled.dart": {
+      "hash": "c6a79b6fbb22c31e6f98b05794dea2771dcc9ed63ec8e08cc6ff29398eaddc71",
+      "ownership": "managed"
+    },
+    "test/feature/step/story_is_a_favourite_of.dart": {
+      "hash": "fd921fd1f06f40022e9fc7b33f7f27315772f2a157b11fa93de78a1abcdb95d0",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_announced_change_to.dart": {
+      "hash": "aa34a69bb4d8dc32c6d8d69ca176958fc7ec908f9ac319b71a320abcdf051520",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_was_asked_to_sign_in_time.dart": {
+      "hash": "04f466fc2378aa0bc8a9ae513b3c7138851eb3c73289f97af0a39cbf5de390f7",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_favourite_toggle_shows_enabled_and_on.dart": {
+      "hash": "a6868b2c6fbada851a7b05aac4c7ff3769124d9501695b18506a9bf3e5b2c494",
+      "ownership": "managed"
+    },
+    "test/feature/stories_details.feature": {
+      "hash": "df5b10ad3d2e1a2783ada0eb45cfb1ff24793e42bad40528da8aa6c7de7c755d",
+      "ownership": "managed"
+    },
+    "test/feature/util/favourites_probe.dart": {
+      "hash": "67d9be4ba6aca85816580d394707b4bc1c710edbdeff474a865e47b534d39597",
+      "ownership": "managed"
+    },
+    "test/feature/util/stories_details_env.dart": {
+      "hash": "c7dd6966601c60c71336a5e3997b06a3ba4dfbf7b5dce2fbe3a685892fd656e4",
+      "ownership": "owned"
+    },
+    "test/flow_scope_test.dart": {
+      "hash": "18c289436a2105b074457d62853ce7518535c8e5db8e85758592a07c616445c6",
+      "ownership": "owned"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "stories_details",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0x52e6e8f949e52a46",
+  "spec_hash": "4390e321d266f671469de40b47bdd438818518295268d25c5d62fe00d823a50b"
+}

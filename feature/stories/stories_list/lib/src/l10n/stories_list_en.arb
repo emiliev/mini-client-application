@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "storiesListTitle": "Stories",
+  "@storiesListTitle": {"description": "Title of the stories list."},
+  "storiesListLoading": "Loading stories",
+  "@storiesListLoading": {"description": "Screen-reader label while the first page loads."},
+  "storiesListEmptyTitle": "No stories yet",
+  "@storiesListEmptyTitle": {"description": "Title of the empty list."},
+  "storiesListEmptyMessage": "New stories will show up here.",
+  "@storiesListEmptyMessage": {"description": "Message below the empty-list title."},
+  "storiesListErrorTitle": "Stories could not be loaded",
+  "@storiesListErrorTitle": {"description": "Title when the first page fails."},
+  "storiesListLoadMoreFailed": "Could not load more stories.",
+  "@storiesListLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "storiesListPreviewOpenDetails": "Open details",
+  "@storiesListPreviewOpenDetails": {"description": "Button on the preview that opens the story's page."}
+}

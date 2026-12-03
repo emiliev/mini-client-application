@@ -1,0 +1,141 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F031: Creator profile and roles
+# Archetype SC/M, the shape of zz_sc_plain: a page by id and its favourite.
+# Seed 0xeab3d2d372bd46e4. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: creators_details
+tier: feature
+archetype: section_detail
+ownership: mixed
+size_class: M
+description: "Creator profile and roles (synthesised from the catalogue, resource creators)."
+dev_deps: [mc_mocked_backend]
+entities:
+  - name: Creator
+    doc: A creator as this page shows it.
+    fields:
+      - {name: id, type: CreatorId}
+      - {name: name, type: String}
+      - {name: role, type: String}
+      - {name: firstCredit, type: int}
+      - {name: works, type: int}
+  - name: CreatorDto
+    json: true
+    doc: "One creator as `GET /v1/creators/:id` sends it (`mcgen fixtures`, resource creators), as the page reads it."
+    fields:
+      - {name: id, type: int}
+      - {name: name, type: String}
+      - {name: role, type: String}
+      - {name: firstCredit, type: int}
+      - {name: works, type: int}
+navigator:
+  name: CreatorsDetailsNavigator
+  doc: What creators_details needs from outside.
+  outbound: ["requestSignIn() -> bool"]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: creatorsDetailsTitle
+      description: Title of the creator page before the creator has loaded.
+      text: {en: Creator, de: Kreativer}
+    - key: creatorsDetailsLoading
+      description: Screen-reader label while the creator loads.
+      text: {en: Loading the creator, de: "Kreativer: wird geladen"}
+    - key: creatorsDetailsErrorTitle
+      description: "Title when the creator fails to load; the reason and Retry follow."
+      text: {en: The creator could not be loaded, de: Kreativer konnte nicht geladen werden}
+    - key: creatorsDetailsNotFoundTitle
+      description: Title when no creator has the requested id.
+      text: {en: Creator not found, de: Kreativer nicht gefunden}
+    - key: creatorsDetailsNotFoundMessage
+      description: Message below the not-found title.
+      text: {en: This creator does not exist., de: Das gibt es nicht.}
+    - key: creatorsDetailsFavouriteAdd
+      description: Favourite toggle while the creator is not a favourite.
+      text: {en: Add to favourites, de: "Zu Favoriten hinzufügen"}
+    - key: creatorsDetailsFavouriteRemove
+      description: Favourite toggle while the creator is a favourite.
+      text: {en: Remove from favourites, de: Aus Favoriten entfernen}
+    - key: creatorsDetailsFavouriteSaveFailed
+      description: Inline error below the toggle after a failed write.
+      text:
+        en: Your favourites could not be updated.
+        de: Deine Favoriten konnten nicht aktualisiert werden.
+    - key: creatorsDetailsFavouriteLoadFailed
+      description: Inline error below the toggle when reading the favourite failed.
+      text: {en: Your favourites could not be checked., de: "Deine Favoriten konnten nicht geprüft werden."}
+bdd:
+  - feature: creators_details
+    title: A creator's page
+    description: |-
+      Creator profile and roles. Fans open one creator, see it and favourite it.
+    background:
+      - "Given the backend serves {'comics.creators'}"
+      - "And the backend serves {'identity.default'}"
+    scenarios:
+      - id: MC-creators_details-01
+        title: The page loads the creator
+        tags: [smoke]
+        steps:
+          - "When I open creator {320059}"
+          - "Then the backend received {'GET /v1/creators/320059'}"
+          - "And I see {'Bruno Rowntree'}"
+          - "And I see {'Add to favourites'}"
+      - id: MC-creators_details-02
+        title: An unknown creator says so
+        steps: ["When I open creator {326827}", "Then I see {'Creator not found'}"]
+      - id: MC-creators_details-03
+        title: A failed load offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/creators/320059'} with {'server_error'}"
+          - "When I open creator {320059}"
+          - "Then I see {'The creator could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Bruno Rowntree'}"
+      - id: MC-creators_details-04
+        title: A signed-in reader favourites the creator
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open creator {320059}"
+          - "And I tap {'Add to favourites'}"
+          - "Then I see {'Remove from favourites'}"
+          - "And the favourite toggle shows {'Remove from favourites'} enabled and on"
+          - "And creator {320059} is a favourite of {'collector@mini-client.test'}"
+          - "And the app announced {1} change to {'favourites'}"
+      - id: MC-creators_details-05
+        title: Backing out of sign-in changes nothing and sends nothing
+        steps:
+          - "When I open creator {320059}"
+          - "And I tap {'Add to favourites'}"
+          - And signing in is cancelled
+          - "Then I see {'Add to favourites'}"
+          - "And the app was asked to sign in {1} time"
+          - "And the backend received {0} requests for {'* /v1/me/favourites/:kind/:id'}"
+      - id: MC-creators_details-06
+        title: In German the toggle comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - "When I open creator {320059}"
+          - "Then I see {'Zu Favoriten hinzufügen'}"
+      - id: MC-creators_details-07
+        title: Two pages of the same creator agree on the favourite
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open creator {320059} on two pages"
+          - "And I tap {'Add to favourites'} on page {1}"
+          - "Then page {2} shows {'Remove from favourites'}"
+options:
+  item: creator
+  items: creators
+  prefix: CreatorsDetails
+  ids:
+    - {name: CreatorId, type: int}
+  entity: Creator
+  title: name
+  item_path: "v1/creators/{id}"
+  favourite_kind: creator
+  tests:
+    fixture_sets: [comics.creators]
+    env: {fixture_packages: mc_fixtures_comics, fixture_set_lists: comicsFixtureSets, sample_id: "320059"}

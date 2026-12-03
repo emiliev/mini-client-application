@@ -1,0 +1,188 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F023: Per-series reading progress dashboard
+# Archetype DB/M, 3 list sections over the catalogue resources; owned first writes from zz_db_a's shape.
+# Seed 0x676084b1894f230f. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: series_progress
+tier: feature
+archetype: dashboard
+ownership: mixed
+size_class: M
+description: "Per-series reading progress dashboard (synthesised from the catalogue, sections continueReading, following, creators)."
+deps:
+  - dio
+  - mc_api_client
+  - mc_api_errors
+  - mc_ds_buttons
+  - mc_ds_cards
+  - mc_ds_layout
+  - mc_ds_navigation
+  - mc_ds_theme
+  - mc_ds_tokens
+  - mc_l10n_core
+  - mc_media
+  - mc_prelude
+dev_deps: [mc_fixtures_comics, mc_fixtures_media, mc_mocked_backend, mocktail]
+owned:
+  - lib/src/domain/model/series_progress.dart
+  - "lib/src/domain/repository/**"
+  - "lib/src/presentation/widget/**"
+  - "test/feature/util/**"
+keep: [continueReading.open, following.open, creators.open]
+navigator:
+  name: SeriesProgressNavigator
+  doc: "What series_progress needs from outside: intents in the feature's own\nlanguage, never routes (plan 01 §4.1). Only blocs call it."
+  outbound: [openIssue(IssueId), openRun(RunId), openCreator(CreatorId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: seriesProgressTitle
+      description: The page title.
+      text: {en: Reading progress, de: Lesefortschritt}
+    - key: seriesProgressSectionLoading
+      description: Screen-reader label of a section's skeleton while it loads.
+      placeholders:
+        section: {type: String}
+      text: {en: "Loading {section}", de: "Wird geladen: {section}"}
+    - key: seriesProgressContinueReading
+      description: Header of the continue reading section.
+      text: {en: Continue reading, de: Weiterlesen}
+    - key: seriesProgressContinueReadingError
+      description: The continue reading section's error card title.
+      text: {en: The issues could not be loaded., de: Ausgaben konnten nicht geladen werden.}
+    - key: seriesProgressContinueReadingEmpty
+      description: The continue reading section when there are none.
+      text: {en: No issues right now., de: Gerade keine Ausgaben.}
+    - key: seriesProgressFollowing
+      description: Header of the series i follow section.
+      text: {en: Series I follow, de: Gefolgte Serien}
+    - key: seriesProgressFollowingError
+      description: The series i follow section's error card title.
+      text: {en: The runs could not be loaded., de: Reihen konnten nicht geladen werden.}
+    - key: seriesProgressFollowingEmpty
+      description: The series i follow section when there are none.
+      text: {en: No runs right now., de: Gerade keine Reihen.}
+    - key: seriesProgressCreators
+      description: Header of the creators section.
+      text: {en: Creators, de: Kreative}
+    - key: seriesProgressCreatorsError
+      description: The creators section's error card title.
+      text: {en: The creators could not be loaded., de: Kreative konnten nicht geladen werden.}
+    - key: seriesProgressCreatorsEmpty
+      description: The creators section when there are none.
+      text: {en: No creators right now., de: Gerade keine Kreative.}
+bdd:
+  - feature: series_progress
+    title: Reading progress
+    description: |-
+      Per-series reading progress dashboard. Each section loads, fails and retries
+      on its own, and a tap hands its item over to the app.
+    background:
+      - "Given the backend serves {'comics.issues'}"
+      - "And the backend serves {'comics.runs'}"
+      - "And the backend serves {'comics.creators'}"
+    scenarios:
+      - id: MC-series_progress-01
+        title: "The sections show in order, each from its own request"
+        tags: [smoke]
+        steps:
+          - When I open the reading progress
+          - "Then the sections are {'Continue reading, Series I follow, Creators'}"
+          - "And the {'continue_reading'} section is ready"
+          - "And the {'following'} section is ready"
+          - "And the {'creators'} section is ready"
+          - "And the backend received {1} requests for {'GET /v1/issues'}"
+          - "And the backend received {1} requests for {'GET /v1/runs'}"
+          - "And the backend received {1} requests for {'GET /v1/creators'}"
+      - id: MC-series_progress-02
+        title: A failing section shows its own error and Retry recovers only it
+        steps:
+          - "Given the backend runs the scenario {'runs.server_error'}"
+          - When I open the reading progress
+          - "Then only the {'following'} section shows an error"
+          - "And the section {'following'} was viewed {0} times"
+          - When the backend recovers
+          - "And I tap Retry in the {'following'} section"
+          - "Then the {'following'} section is ready"
+          - "And the section {'following'} was viewed {1} times"
+      - id: MC-series_progress-03
+        title: "A tap hands the issue over to the app, once"
+        steps:
+          - When I open the reading progress
+          - "And I tap {'Ashgrove #1'} in the {'continue_reading'} section twice in quick succession"
+          - "Then the app was asked to open issue {390000} {1} times"
+          - "And the series progress tap was tracked with section {'continue_reading'}, kind {'issue'} and id {'390000'}"
+      - id: MC-series_progress-04
+        title: In German the headers come from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the reading progress
+          - "Then the sections are {'Weiterlesen, Gefolgte Serien, Kreative'}"
+  - feature: series_progress_empty
+    title: A section with nothing to show
+    background:
+      - "Given the backend serves {'comics.issues_empty'}"
+      - "And the backend serves {'comics.runs'}"
+      - "And the backend serves {'comics.creators'}"
+    scenarios:
+      - id: MC-series_progress-05
+        title: An empty section says so and the others still show
+        steps:
+          - When I open the reading progress
+          - "Then the {'continue_reading'} section shows {'No issues right now.'}"
+          - "And the {'following'} section is ready"
+          - "And the {'creators'} section is ready"
+options:
+  prefix: SeriesProgress
+  barrel: [IssueId, RunId, CreatorId]
+  kinds: [issue, run, creator]
+  screens: {home: series_progress}
+  ids:
+    - {name: IssueId, type: int, doc: A issue's id in this feature's own vocabulary.}
+    - {name: RunId, type: int, doc: A run's id in this feature's own vocabulary.}
+    - {name: CreatorId, type: int, doc: A creator's id in this feature's own vocabulary.}
+  sections:
+    - name: continueReading
+      item: Issue
+      arg: issue
+      fetch: fetchContinueReading
+      uses: [navigator]
+      open: |-
+        if (startOpenGuard(issue.id.value)) {
+          tracker.itemTapped(
+            section,
+            SeriesProgressItemKind.issue,
+            '${issue.id.value}',
+          );
+          _navigator.openIssue(issue.id);
+        }
+    - name: following
+      item: Run
+      arg: run
+      fetch: fetchFollowing
+      uses: [navigator]
+      open: |-
+        if (startOpenGuard(run.id.value)) {
+          tracker.itemTapped(
+            section,
+            SeriesProgressItemKind.run,
+            '${run.id.value}',
+          );
+          _navigator.openRun(run.id);
+        }
+    - name: creators
+      item: Creator
+      arg: creator
+      fetch: fetchCreators
+      uses: [navigator]
+      open: |-
+        if (startOpenGuard(creator.id.value)) {
+          tracker.itemTapped(
+            section,
+            SeriesProgressItemKind.creator,
+            '${creator.id.value}',
+          );
+          _navigator.openCreator(creator.id);
+        }
+  tests: {page: reading_progress, tag_barrel: F023, min_pure: "18"}

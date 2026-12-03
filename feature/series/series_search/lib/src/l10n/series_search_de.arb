@@ -1,0 +1,19 @@
+{
+  "@@locale": "de",
+  "seriesSearchTitle": "Serien suchen",
+  "seriesSearchFieldLabel": "Reihen suchen",
+  "seriesSearchClearQuery": "Suche löschen",
+  "seriesSearchSortLabel": "Sortieren nach",
+  "seriesSearchSortTitleAscending": "A–Z",
+  "seriesSearchSortTitleDescending": "Z–A",
+  "seriesSearchSearching": "Suche läuft",
+  "seriesSearchEmptyTitle": "Keine Reihen gefunden",
+  "seriesSearchEmptyMessage": "Nichts beginnt mit „{query}“. Prüfe die Schreibweise.",
+  "seriesSearchErrorTitle": "Die Suche ist fehlgeschlagen",
+  "seriesSearchLoadMoreFailed": "Weitere Reihen konnten nicht geladen werden.",
+  "seriesSearchLoading": "Reihen werden geladen",
+  "seriesSearchRecent": "Letzte Suchen",
+  "seriesSearchClearRecent": "Löschen",
+  "seriesSearchClearFailed": "Deine letzten Suchen konnten nicht gelöscht werden. Bitte versuche es erneut.",
+  "seriesSearchNoRecent": "Suche Reihen nach dem Anfang des Namens."
+}

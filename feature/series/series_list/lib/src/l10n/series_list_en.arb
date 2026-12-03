@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "seriesListTitle": "Series",
+  "@seriesListTitle": {"description": "Title of the runs list."},
+  "seriesListLoading": "Loading runs",
+  "@seriesListLoading": {"description": "Screen-reader label while the first page loads."},
+  "seriesListEmptyTitle": "No runs yet",
+  "@seriesListEmptyTitle": {"description": "Title of the empty list."},
+  "seriesListEmptyMessage": "New runs will show up here.",
+  "@seriesListEmptyMessage": {"description": "Message below the empty-list title."},
+  "seriesListErrorTitle": "Runs could not be loaded",
+  "@seriesListErrorTitle": {"description": "Title when the first page fails."},
+  "seriesListLoadMoreFailed": "Could not load more runs.",
+  "@seriesListLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "seriesListPreviewOpenDetails": "Open details",
+  "@seriesListPreviewOpenDetails": {"description": "Button on the preview that opens the run's page."}
+}

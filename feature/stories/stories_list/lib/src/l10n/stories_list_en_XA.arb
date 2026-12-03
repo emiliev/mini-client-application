@@ -1,0 +1,10 @@
+{
+  "@@locale": "en_XA",
+  "storiesListTitle": "[Šţóŕíéš ~~~]",
+  "storiesListLoading": "[Ļóàðíñĝ šţóŕíéš ~~~~~~]",
+  "storiesListEmptyTitle": "[Ñó šţóŕíéš ýéţ ~~~~~~]",
+  "storiesListEmptyMessage": "[Ñéŵ šţóŕíéš ŵíļļ šĥóŵ úþ ĥéŕé. ~~~~~~~~~~~~]",
+  "storiesListErrorTitle": "[Šţóŕíéš çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~]",
+  "storiesListLoadMoreFailed": "[Çóúļð ñóţ ļóàð ɱóŕé šţóŕíéš. ~~~~~~~~~~~~]",
+  "storiesListPreviewOpenDetails": "[Óþéñ ðéţàíļš ~~~~~]"
+}

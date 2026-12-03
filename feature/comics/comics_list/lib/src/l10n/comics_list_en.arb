@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "comicsListTitle": "Comics",
+  "@comicsListTitle": {"description": "Title of the issues list."},
+  "comicsListLoading": "Loading issues",
+  "@comicsListLoading": {"description": "Screen-reader label while the first page loads."},
+  "comicsListEmptyTitle": "No issues yet",
+  "@comicsListEmptyTitle": {"description": "Title of the empty list."},
+  "comicsListEmptyMessage": "New issues will show up here.",
+  "@comicsListEmptyMessage": {"description": "Message below the empty-list title."},
+  "comicsListErrorTitle": "Issues could not be loaded",
+  "@comicsListErrorTitle": {"description": "Title when the first page fails."},
+  "comicsListLoadMoreFailed": "Could not load more issues.",
+  "@comicsListLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "comicsListPreviewOpenDetails": "Open details",
+  "@comicsListPreviewOpenDetails": {"description": "Button on the preview that opens the issue's page."},
+  "comicsListShown": "{count, plural, =0{No issues} =1{One issue} other{{count} issues}}",
+  "@comicsListShown": {"description": "How many issues the list holds (not shown yet; checks gen-l10n takes the plural).", "placeholders": {"count":{"type":"int"}}}
+}

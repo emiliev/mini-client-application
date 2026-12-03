@@ -1,0 +1,10 @@
+{
+  "@@locale": "en_XA",
+  "creatorsListTitle": "[Çŕéàţóŕš ~~~~]",
+  "creatorsListLoading": "[Ļóàðíñĝ çŕéàţóŕš ~~~~~~~]",
+  "creatorsListEmptyTitle": "[Ñó çŕéàţóŕš ýéţ ~~~~~~]",
+  "creatorsListEmptyMessage": "[Ñéŵ çŕéàţóŕš ŵíļļ šĥóŵ úþ ĥéŕé. ~~~~~~~~~~~~~]",
+  "creatorsListErrorTitle": "[Çŕéàţóŕš çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~~]",
+  "creatorsListLoadMoreFailed": "[Çóúļð ñóţ ļóàð ɱóŕé çŕéàţóŕš. ~~~~~~~~~~~~]",
+  "creatorsListPreviewOpenDetails": "[Óþéñ ðéţàíļš ~~~~~]"
+}

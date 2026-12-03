@@ -1,0 +1,14 @@
+{
+  "@@locale": "de",
+  "seriesProgressTitle": "Lesefortschritt",
+  "seriesProgressSectionLoading": "Wird geladen: {section}",
+  "seriesProgressContinueReading": "Weiterlesen",
+  "seriesProgressContinueReadingError": "Ausgaben konnten nicht geladen werden.",
+  "seriesProgressContinueReadingEmpty": "Gerade keine Ausgaben.",
+  "seriesProgressFollowing": "Gefolgte Serien",
+  "seriesProgressFollowingError": "Reihen konnten nicht geladen werden.",
+  "seriesProgressFollowingEmpty": "Gerade keine Reihen.",
+  "seriesProgressCreators": "Kreative",
+  "seriesProgressCreatorsError": "Kreative konnten nicht geladen werden.",
+  "seriesProgressCreatorsEmpty": "Gerade keine Kreative."
+}

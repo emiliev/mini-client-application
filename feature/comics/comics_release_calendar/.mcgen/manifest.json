@@ -1,0 +1,174 @@
+{
+  "archetype": "list_detail",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "07ac6352cc9813c6c461abab11e75fc9f33ca07e3f7ece38db5d4b9960837110",
+      "ownership": "managed"
+    },
+    "lib/comics_release_calendar.dart": {
+      "hash": "ad18b54c462dc8ed3ea3ada554997be443921bcbbbb1f385732d00138d93a094",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "d1fab0d27f0d67a76c5422835fc7ea3a9bbc5215bf8a926e9b5254845f8c1f2b",
+      "ownership": "managed"
+    },
+    "lib/src/domain/api/comics_release_calendar_api.dart": {
+      "hash": "8dca7eb6444d6ec46721e3d192600a72aa5ca437c8d7e0e10d1bd814f3bddda3",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/release.dart": {
+      "hash": "ec8c53c593cef64c4a675c456ecb80504ee0395e0390cbcdee51ed1c302c3e29",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/release_dto.dart": {
+      "hash": "71aa36844297e69282d0a0f64a538a92115e859e13972d9b2fe8b2673aa7a0ae",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/release_id.dart": {
+      "hash": "cb6447891ade489336cb2bd68da3972921627dc925aa3da85243b9c342119f3e",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/release_mapper.dart": {
+      "hash": "c80e68567dd8b96cb148e9072848f4aff67bedfd7eb609f120d4488945dcfe45",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/releases_query.dart": {
+      "hash": "355bdac18ac6f2d020ee6a0ea16ba4e7287d27ad38d5c195e6599b7ed87650e2",
+      "ownership": "managed"
+    },
+    "lib/src/domain/repository/comics_release_calendar_repository.dart": {
+      "hash": "bf813bf8528aa736300d29b5a7ceadfc189624b3ce8d9c23701d16981bff9cf6",
+      "ownership": "managed"
+    },
+    "lib/src/flow/comics_release_calendar_flow.dart": {
+      "hash": "f395e54a3a58c47c3da00bc03c4b44531c0e2ead6c6712f0df9987406b2b9f5c",
+      "ownership": "managed"
+    },
+    "lib/src/flow/comics_release_calendar_flow_state.dart": {
+      "hash": "35eee6109f77a7daeac53f8fdab5003fd9c0347846a1cf9484962063928ace1d",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/comics_release_calendar_de.arb": {
+      "hash": "97c531424a84a2a70aef12feeacda260c019d54e99dcde3f6d91a10e96cf7c28",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/comics_release_calendar_en.arb": {
+      "hash": "807eefd0f4e354e4e81022fe4a26075408fe8f5be896ad27bdd882b8868b2ade",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/comics_release_calendar_en_XA.arb": {
+      "hash": "ceff0284041af31d297ba77b600d2de66af2681be8ed21194cc208b42d5d5594",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/comics_release_calendar_navigator.dart": {
+      "hash": "fdad7178aca10f88bbf08f92ba123e26861bbf83634bd621053c61bd9a6c69bf",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/comics_release_calendar_bloc.dart": {
+      "hash": "baadebf84bbc06c2647181e849df2235c7d83772232d77663ccb917cfe06687d",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/comics_release_calendar_event.dart": {
+      "hash": "2ed465f0ece4ade8afbff5f72a2ea3aab904e3d1d05b358949dccb11ac5f9b60",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/comics_release_calendar_state.dart": {
+      "hash": "645bda468652c41a83bbf3f60b4e2631d46c9559663590012a3bdf6b7d894ab4",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/release_preview_bloc.dart": {
+      "hash": "6977774da56232b093b3785b008a2b597ab9075f6ea29f6620a54517089ff48e",
+      "keep": {
+        "preview.openDetails": "9180fbfd00d0e650269d9184804d55b2f0240f3ae17b7dfe0a8802f54fd8e52c"
+      },
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/comics_release_calendar_page.dart": {
+      "hash": "7819d9c2149394c72a9b7ee470cddad1cc9bf459847d1f6f51fd7b2a508bc3f2",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/release_preview_page.dart": {
+      "hash": "89949040712b906281d7909261afc9771a3ba7cb6621caefd948423c08bb205c",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/failure_message.dart": {
+      "hash": "55a9263276146b080e393607892b65eb5b5f87272c11915809ad49a7e260ee1d",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/release_tile.dart": {
+      "hash": "e70966712f65ef4262721f409d9d81387cdf6d9844338245352962177750d4e4",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "e50d0d42dfb268cc4ffd978fb84a19675da92365066f7d72e08d7805f51a8a37",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "7325845eaf3af86b41721757e545f446b52eed4e34710da9efb29f8810639fd7",
+      "ownership": "managed"
+    },
+    "test/contract/releases_api_contract_test.dart": {
+      "hash": "5ef0f9dc69ea7ac0f77833421c6a2e01d2a5ad069ea68608e0d5344d12e20b80",
+      "ownership": "owned"
+    },
+    "test/feature/comics_release_calendar.feature": {
+      "hash": "d8545efeabb0d139018911caa22a54d003870eaf31c50804fc990d41aeee7d3b",
+      "ownership": "managed"
+    },
+    "test/feature/comics_release_calendar_empty.feature": {
+      "hash": "8a3ccb1b086d05fb4c4441c069fba0647dd59edfb4bd6b222f06b4289899dcb2",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_dont_see_the_release_preview.dart": {
+      "hash": "32e31dcb8abab21a1641d2ee35795ab85bf446d60af97959869a9f8835fa5dc4",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_the_releases_list.dart": {
+      "hash": "830da8c2edf44f0ccf4bacd3e51a24cf012cd5f9cbb5d23035c3103714733304",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_scroll_the_releases_list_until_i_see.dart": {
+      "hash": "44070ea622c4c9392b254cbce88d9d013e14d946ee7441af2f56059e450bae1e",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_scroll_the_releases_list_until_the_next_page_loads.dart": {
+      "hash": "9b1a28155c462dbcc942e497ab7d8cbab4738b0a089cee447a2a553e1e5a42e3",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_see_the_first_releases_in_title_order_with_their_bundled_art.dart": {
+      "hash": "115b4d6a59072147107a92a3815d4408e3924ab5db270adb168834babae9ceca",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_see_the_release_preview_for.dart": {
+      "hash": "a1fbb9fa59c34ac0ccde3da4e06948f7f3ba7f24ad742db5eaeb70531d20869f",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_was_asked_to_open_release.dart": {
+      "hash": "a16050e779bb9ffb8f4e041aa5d30f5c0cc52a5e31df3c4fd4e7b554eec1e134",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_releases_list_keeps_its_scroll_position.dart": {
+      "hash": "77ea1a2cef46845ffbb9d3a3644f103d29081898e5d4f70b2116cb6aec5f1c09",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_releases_list_shows_releases.dart": {
+      "hash": "0b1c2bfa4b9dcc091bc3cb059232f71597730e809c45a57ccc8979e56c40ec16",
+      "ownership": "managed"
+    },
+    "test/feature/util/comics_release_calendar_env.dart": {
+      "hash": "592f48a5d1fd1d5df48a83c709f3c71d12d7b3e8fc69319ba4bcb9b2e6132b34",
+      "ownership": "owned"
+    },
+    "test/flow_scope_test.dart": {
+      "hash": "5e0970193c5a0f3b3f62d091857ebdf051020362331a24d6f5dfae1f337108d1",
+      "ownership": "managed"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "comics_release_calendar",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0x6ebf044105a9991d",
+  "spec_hash": "3f32dadf7d59286bb594007f41afe3192c5d7415aaab8a02574242f23f9911b7"
+}

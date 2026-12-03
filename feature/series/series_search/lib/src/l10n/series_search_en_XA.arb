@@ -1,0 +1,19 @@
+{
+  "@@locale": "en_XA",
+  "seriesSearchTitle": "[Šéàŕçĥ šéŕíéš ~~~~~~]",
+  "seriesSearchFieldLabel": "[Šéàŕçĥ ŕúñš ƀý ţíţļé ~~~~~~~~]",
+  "seriesSearchClearQuery": "[Çļéàŕ šéàŕçĥ ~~~~~]",
+  "seriesSearchSortLabel": "[Šóŕţ ƀý ~~~]",
+  "seriesSearchSortTitleAscending": "[Ţíţļé À–Ž ~~~~]",
+  "seriesSearchSortTitleDescending": "[Ţíţļé Ž–À ~~~~]",
+  "seriesSearchSearching": "[Šéàŕçĥíñĝ ~~~~]",
+  "seriesSearchEmptyTitle": "[Ñó ŕúñš fóúñð ~~~~~~]",
+  "seriesSearchEmptyMessage": "[Ñó ŕúñ’š ţíţļé šţàŕţš ŵíţĥ “{query}”. Çĥéçķ ţĥé šþéļļíñĝ. ~~~~~~~~~~~~~~~~~~~~~~~]",
+  "seriesSearchErrorTitle": "[Ţĥé šéàŕçĥ fàíļéð ~~~~~~~]",
+  "seriesSearchLoadMoreFailed": "[Çóúļð ñóţ ļóàð ɱóŕé ŕúñš. ~~~~~~~~~~]",
+  "seriesSearchLoading": "[Ļóàðíñĝ ŕúñš ~~~~~]",
+  "seriesSearchRecent": "[Réçéñţ šéàŕçĥéš ~~~~~~]",
+  "seriesSearchClearRecent": "[Çļéàŕ ~~]",
+  "seriesSearchClearFailed": "[Ýóúŕ ŕéçéñţ šéàŕçĥéš çóúļð ñóţ ƀé çļéàŕéð. Pļéàšé ţŕý àĝàíñ. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+  "seriesSearchNoRecent": "[Šéàŕçĥ fóŕ ŕúñš ƀý ţĥé šţàŕţ óf ţĥéíŕ ţíţļé. ~~~~~~~~~~~~~~~~~~]"
+}

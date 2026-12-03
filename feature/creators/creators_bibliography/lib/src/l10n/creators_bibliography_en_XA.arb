@@ -1,0 +1,11 @@
+{
+  "@@locale": "en_XA",
+  "creatorsBibliographyTitle": "[Bíƀļíóĝŕàþĥý ~~~~~]",
+  "creatorsBibliographyLoading": "[Ļóàðíñĝ íššúéš ~~~~~~]",
+  "creatorsBibliographyEmptyTitle": "[Ñó íššúéš ýéţ ~~~~~~]",
+  "creatorsBibliographyEmptyMessage": "[Ñéŵ íššúéš ŵíļļ šĥóŵ úþ ĥéŕé. ~~~~~~~~~~~~]",
+  "creatorsBibliographyErrorTitle": "[Íššúéš çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~]",
+  "creatorsBibliographyLoadMoreFailed": "[Çóúļð ñóţ ļóàð ɱóŕé íššúéš. ~~~~~~~~~~~]",
+  "creatorsBibliographyPreviewOpenDetails": "[Óþéñ ðéţàíļš ~~~~~]",
+  "creatorsBibliographyShown": "[{count, plural, =0{Ñó íššúéš} =1{Óñé íššúé} other{{count} íššúéš}} ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+}

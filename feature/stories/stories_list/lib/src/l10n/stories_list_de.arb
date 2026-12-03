@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "storiesListTitle": "Geschichten",
+  "storiesListLoading": "Geschichten werden geladen",
+  "storiesListEmptyTitle": "Noch keine Geschichten",
+  "storiesListEmptyMessage": "Neue Geschichten erscheinen hier.",
+  "storiesListErrorTitle": "Geschichten konnten nicht geladen werden",
+  "storiesListLoadMoreFailed": "Weitere Geschichten konnten nicht geladen werden.",
+  "storiesListPreviewOpenDetails": "Details öffnen"
+}

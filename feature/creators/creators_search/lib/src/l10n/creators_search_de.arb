@@ -1,0 +1,19 @@
+{
+  "@@locale": "de",
+  "creatorsSearchTitle": "Kreative suchen",
+  "creatorsSearchFieldLabel": "Kreative suchen",
+  "creatorsSearchClearQuery": "Suche löschen",
+  "creatorsSearchSortLabel": "Sortieren nach",
+  "creatorsSearchSortNameAscending": "A–Z",
+  "creatorsSearchSortNameDescending": "Z–A",
+  "creatorsSearchSearching": "Suche läuft",
+  "creatorsSearchEmptyTitle": "Keine Kreative gefunden",
+  "creatorsSearchEmptyMessage": "Nichts beginnt mit „{query}“. Prüfe die Schreibweise.",
+  "creatorsSearchErrorTitle": "Die Suche ist fehlgeschlagen",
+  "creatorsSearchLoadMoreFailed": "Weitere Kreative konnten nicht geladen werden.",
+  "creatorsSearchLoading": "Kreative werden geladen",
+  "creatorsSearchRecent": "Letzte Suchen",
+  "creatorsSearchClearRecent": "Löschen",
+  "creatorsSearchClearFailed": "Deine letzten Suchen konnten nicht gelöscht werden. Bitte versuche es erneut.",
+  "creatorsSearchNoRecent": "Suche Kreative nach dem Anfang des Namens."
+}

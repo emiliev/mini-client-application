@@ -1,0 +1,12 @@
+{
+  "@@locale": "en_XA",
+  "comicsCreditsTitle": "[Çŕéðíţš ~~~]",
+  "comicsCreditsLoading": "[Ļóàðíñĝ ţĥé íššúé ~~~~~~~]",
+  "comicsCreditsErrorTitle": "[Ţĥé íššúé çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~~]",
+  "comicsCreditsNotFoundTitle": "[Íššúé ñóţ fóúñð ~~~~~~]",
+  "comicsCreditsNotFoundMessage": "[Ţĥíš íššúé ðóéš ñóţ éẋíšţ. ~~~~~~~~~~~]",
+  "comicsCreditsFavouriteAdd": "[Àðð ţó fàṽóúŕíţéš ~~~~~~~]",
+  "comicsCreditsFavouriteRemove": "[Réɱóṽé fŕóɱ fàṽóúŕíţéš ~~~~~~~~~]",
+  "comicsCreditsFavouriteSaveFailed": "[Ýóúŕ fàṽóúŕíţéš çóúļð ñóţ ƀé úþðàţéð. ~~~~~~~~~~~~~~~]",
+  "comicsCreditsFavouriteLoadFailed": "[Ýóúŕ fàṽóúŕíţéš çóúļð ñóţ ƀé çĥéçķéð. ~~~~~~~~~~~~~~~]"
+}

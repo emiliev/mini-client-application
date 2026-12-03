@@ -1,0 +1,181 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F010: Paged comics catalogue; format/year filters via picker result
+# Archetype LD/L, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0x569aa48e590b3ae9. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: comics_list
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: L
+description: "Paged comics catalogue; format/year filters via picker result (synthesised from the catalogue, resource issues)."
+entities:
+  - name: Issue
+    fields:
+      - {name: id, type: IssueId}
+      - {name: title, type: String}
+      - {name: cover, type: ApiImage}
+  - name: IssueDto
+    json: true
+    doc: "One issue as `GET /v1/issues` sends it (`mcgen fixtures`, resource issues)."
+    fields:
+      - {name: id, type: int}
+      - {name: title, type: String}
+      - {name: cover, type: IssueCoverDto}
+      - {name: format, type: String}
+      - {name: pages, type: int}
+      - {name: year, type: int}
+      - {name: variantCovers, type: int}
+  - name: IssueCoverDto
+    json: true
+    doc: The cover as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getIssues
+    method: GET
+    path: v1/issues
+    returns: "ApiPage<IssueDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 20}
+navigator:
+  name: ComicsListNavigator
+  doc: What comics_list needs from outside.
+  outbound: [openIssue(IssueId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: comicsListTitle
+      description: Title of the issues list.
+      text: {en: Comics, de: Comics}
+    - key: comicsListLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading issues, de: Ausgaben werden geladen}
+    - key: comicsListEmptyTitle
+      description: Title of the empty list.
+      text: {en: No issues yet, de: Noch keine Ausgaben}
+    - key: comicsListEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New issues will show up here., de: Neue Ausgaben erscheinen hier.}
+    - key: comicsListErrorTitle
+      description: Title when the first page fails.
+      text: {en: Issues could not be loaded, de: Ausgaben konnten nicht geladen werden}
+    - key: comicsListLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more issues., de: Weitere Ausgaben konnten nicht geladen werden.}
+    - key: comicsListPreviewOpenDetails
+      description: Button on the preview that opens the issue's page.
+      text: {en: Open details, de: "Details öffnen"}
+    - key: comicsListShown
+      description: "How many issues the list holds (not shown yet; checks gen-l10n takes the plural)."
+      placeholders:
+        count: {type: int}
+      text:
+        en: "{count, plural, =0{No issues} =1{One issue} other{{count} issues}}"
+        de: "{count, plural, =0{Keine Ausgaben} =1{1 Ausgabe} other{{count} Ausgaben}}"
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a issue previews that issue.
+    examples:
+      - {tap: "Ashgrove #10", expect: "Ashgrove #10"}
+      - {tap: "Ashgrove #12", expect: "Ashgrove #12"}
+bdd:
+  - feature: comics_list
+    title: Browse issues
+    description: |-
+      Paged comics catalogue; format/year filters via picker result. Fans page
+      through the issues, preview one and open it.
+    background: "Given the backend serves {'comics.issues'}"
+    scenarios:
+      - id: MC-comics_list-01
+        title: The first page lists 20 issues in title order
+        tags: [smoke]
+        steps:
+          - When I open the issues list
+          - "Then I see {'Comics'}"
+          - "And the backend received {'GET /v1/issues?offset=0&limit=20'}"
+          - "And I see the first {20} issues in title order with their bundled art"
+      - id: MC-comics_list-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the issues list
+          - And I scroll the issues list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/issues?offset=20&limit=20'}"
+          - "And the issues list shows {40} issues"
+      - id: MC-comics_list-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the issues list
+          - "And I tap {'Ashgrove #11'}"
+          - "Then I see the issue preview for {'Ashgrove #11'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open issue {'Ashgrove #11'}"
+      - id: MC-comics_list-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the issues list
+          - "And I scroll the issues list until I see {'Ashvale #10'}"
+          - "And I tap {'Ashvale #10'}"
+          - When I swipe back
+          - Then I don't see the issue preview
+          - And the issues list keeps its scroll position
+      - id: MC-comics_list-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/issues'} with {'server_error'}"
+          - When I open the issues list
+          - "Then I see {'Issues could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Ashgrove #1'}"
+      - id: MC-comics_list-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the issues list
+          - "And I tap {'Ashgrove #11'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-comics_list-08
+        rule: previewTitle
+        title: Tapping a issue previews that issue
+        steps:
+          - When I open the issues list
+          - "And I tap {<tap>}"
+          - "Then I see the issue preview for {<expect>}"
+  - feature: comics_list_empty
+    title: No issues
+    scenarios:
+      - id: MC-comics_list-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'comics.issues_empty'}"
+          - When I open the issues list
+          - "Then I see {'No issues yet'}"
+options:
+  item: issue
+  items: issues
+  ids:
+    - {name: IssueId, type: int}
+  list: {entity: Issue, endpoint: getIssues, page_size: 20, title: title, image: cover}
+  mappers:
+    - {dto: IssueDto, to: Issue}
+    - dto: IssueCoverDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openIssue, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [comics.issues]
+    record: {title: title, image: cover}
+    env:
+      fixture_packages: mc_fixtures_comics
+      fixture_set_lists: comicsFixtureSets
+      record_type: IssueRecord
+      records: issueRecords
+      mock_domain: IssuesMockDomain

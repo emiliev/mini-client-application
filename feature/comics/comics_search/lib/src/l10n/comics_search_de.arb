@@ -1,0 +1,19 @@
+{
+  "@@locale": "de",
+  "comicsSearchTitle": "Comics suchen",
+  "comicsSearchFieldLabel": "Ausgaben suchen",
+  "comicsSearchClearQuery": "Suche löschen",
+  "comicsSearchSortLabel": "Sortieren nach",
+  "comicsSearchSortTitleAscending": "A–Z",
+  "comicsSearchSortTitleDescending": "Z–A",
+  "comicsSearchSearching": "Suche läuft",
+  "comicsSearchEmptyTitle": "Keine Ausgaben gefunden",
+  "comicsSearchEmptyMessage": "Nichts beginnt mit „{query}“. Prüfe die Schreibweise.",
+  "comicsSearchErrorTitle": "Die Suche ist fehlgeschlagen",
+  "comicsSearchLoadMoreFailed": "Weitere Ausgaben konnten nicht geladen werden.",
+  "comicsSearchLoading": "Ausgaben werden geladen",
+  "comicsSearchRecent": "Letzte Suchen",
+  "comicsSearchClearRecent": "Löschen",
+  "comicsSearchClearFailed": "Deine letzten Suchen konnten nicht gelöscht werden. Bitte versuche es erneut.",
+  "comicsSearchNoRecent": "Suche Ausgaben nach dem Anfang des Namens."
+}

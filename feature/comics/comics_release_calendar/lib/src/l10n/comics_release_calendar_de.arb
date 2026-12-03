@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "comicsReleaseCalendarTitle": "Erscheinungskalender",
+  "comicsReleaseCalendarLoading": "Neuerscheinungen werden geladen",
+  "comicsReleaseCalendarEmptyTitle": "Noch keine Neuerscheinungen",
+  "comicsReleaseCalendarEmptyMessage": "Neue Neuerscheinungen erscheinen hier.",
+  "comicsReleaseCalendarErrorTitle": "Neuerscheinungen konnten nicht geladen werden",
+  "comicsReleaseCalendarLoadMoreFailed": "Weitere Neuerscheinungen konnten nicht geladen werden.",
+  "comicsReleaseCalendarPreviewOpenDetails": "Details öffnen"
+}

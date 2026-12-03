@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "creatorsListTitle": "Creators",
+  "@creatorsListTitle": {"description": "Title of the creators list."},
+  "creatorsListLoading": "Loading creators",
+  "@creatorsListLoading": {"description": "Screen-reader label while the first page loads."},
+  "creatorsListEmptyTitle": "No creators yet",
+  "@creatorsListEmptyTitle": {"description": "Title of the empty list."},
+  "creatorsListEmptyMessage": "New creators will show up here.",
+  "@creatorsListEmptyMessage": {"description": "Message below the empty-list title."},
+  "creatorsListErrorTitle": "Creators could not be loaded",
+  "@creatorsListErrorTitle": {"description": "Title when the first page fails."},
+  "creatorsListLoadMoreFailed": "Could not load more creators.",
+  "@creatorsListLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "creatorsListPreviewOpenDetails": "Open details",
+  "@creatorsListPreviewOpenDetails": {"description": "Button on the preview that opens the creator's page."}
+}

@@ -1,0 +1,135 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F014: Creators credited on a comic, by role
+# Archetype SC/S, the shape of zz_sc_plain: a page by id and its favourite.
+# Seed 0x27545630854d48a3. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: comics_credits
+tier: feature
+archetype: section_detail
+ownership: mixed
+size_class: S
+description: "Creators credited on a comic, by role (synthesised from the catalogue, resource issues)."
+dev_deps: [mc_mocked_backend]
+entities:
+  - name: Issue
+    doc: A issue as this page shows it.
+    fields:
+      - {name: id, type: IssueId}
+      - {name: title, type: String}
+      - {name: format, type: String}
+      - {name: pages, type: int}
+      - {name: year, type: int}
+      - {name: variantCovers, type: int}
+  - name: IssueDto
+    json: true
+    doc: "One issue as `GET /v1/issues/:id` sends it (`mcgen fixtures`, resource issues), as the page reads it."
+    fields:
+      - {name: id, type: int}
+      - {name: title, type: String}
+      - {name: format, type: String}
+      - {name: pages, type: int}
+      - {name: year, type: int}
+      - {name: variantCovers, type: int}
+navigator:
+  name: ComicsCreditsNavigator
+  doc: What comics_credits needs from outside.
+  outbound: ["requestSignIn() -> bool"]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: comicsCreditsTitle
+      description: Title of the issue page before the issue has loaded.
+      text: {en: Credits, de: Mitwirkende}
+    - key: comicsCreditsLoading
+      description: Screen-reader label while the issue loads.
+      text: {en: Loading the issue, de: "Ausgabe: wird geladen"}
+    - key: comicsCreditsErrorTitle
+      description: "Title when the issue fails to load; the reason and Retry follow."
+      text: {en: The issue could not be loaded, de: Ausgabe konnte nicht geladen werden}
+    - key: comicsCreditsNotFoundTitle
+      description: Title when no issue has the requested id.
+      text: {en: Issue not found, de: Ausgabe nicht gefunden}
+    - key: comicsCreditsNotFoundMessage
+      description: Message below the not-found title.
+      text: {en: This issue does not exist., de: Das gibt es nicht.}
+    - key: comicsCreditsFavouriteAdd
+      description: Favourite toggle while the issue is not a favourite.
+      text: {en: Add to favourites, de: "Zu Favoriten hinzufügen"}
+    - key: comicsCreditsFavouriteRemove
+      description: Favourite toggle while the issue is a favourite.
+      text: {en: Remove from favourites, de: Aus Favoriten entfernen}
+    - key: comicsCreditsFavouriteSaveFailed
+      description: Inline error below the toggle after a failed write.
+      text:
+        en: Your favourites could not be updated.
+        de: Deine Favoriten konnten nicht aktualisiert werden.
+    - key: comicsCreditsFavouriteLoadFailed
+      description: Inline error below the toggle when reading the favourite failed.
+      text: {en: Your favourites could not be checked., de: "Deine Favoriten konnten nicht geprüft werden."}
+bdd:
+  - feature: comics_credits
+    title: A issue's page
+    description: |-
+      Creators credited on a comic, by role. Fans open one issue, see it and
+      favourite it.
+    background: ["Given the backend serves {'comics.issues'}", "And the backend serves {'identity.default'}"]
+    scenarios:
+      - id: MC-comics_credits-01
+        title: The page loads the issue
+        tags: [smoke]
+        steps:
+          - "When I open issue {390037}"
+          - "Then the backend received {'GET /v1/issues/390037'}"
+          - "And I see {'Brindle #10'}"
+          - "And I see {'Add to favourites'}"
+      - id: MC-comics_credits-02
+        title: An unknown issue says so
+        steps: ["When I open issue {399898}", "Then I see {'Issue not found'}"]
+      - id: MC-comics_credits-03
+        title: A failed load offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/issues/390037'} with {'server_error'}"
+          - "When I open issue {390037}"
+          - "Then I see {'The issue could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Brindle #10'}"
+      - id: MC-comics_credits-04
+        title: A signed-in reader favourites the issue
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open issue {390037}"
+          - "And I tap {'Add to favourites'}"
+          - "Then I see {'Remove from favourites'}"
+          - "And the favourite toggle shows {'Remove from favourites'} enabled and on"
+          - "And issue {390037} is a favourite of {'collector@mini-client.test'}"
+          - "And the app announced {1} change to {'favourites'}"
+      - id: MC-comics_credits-05
+        title: Backing out of sign-in changes nothing and sends nothing
+        steps:
+          - "When I open issue {390037}"
+          - "And I tap {'Add to favourites'}"
+          - And signing in is cancelled
+          - "Then I see {'Add to favourites'}"
+          - "And the app was asked to sign in {1} time"
+          - "And the backend received {0} requests for {'* /v1/me/favourites/:kind/:id'}"
+      - id: MC-comics_credits-06
+        title: In German the toggle comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - "When I open issue {390037}"
+          - "Then I see {'Zu Favoriten hinzufügen'}"
+options:
+  item: issue
+  items: issues
+  prefix: ComicsCredits
+  ids:
+    - {name: IssueId, type: int}
+  entity: Issue
+  title: title
+  item_path: "v1/issues/{id}"
+  favourite_kind: issue
+  tests:
+    fixture_sets: [comics.issues]
+    env: {fixture_packages: mc_fixtures_comics, fixture_set_lists: comicsFixtureSets, sample_id: "390037"}

@@ -1,0 +1,10 @@
+{
+  "@@locale": "en_XA",
+  "storiesArcsTitle": "[Šţóŕý àŕçš ~~~~]",
+  "storiesArcsLoading": "[Ļóàðíñĝ àŕçš ~~~~~]",
+  "storiesArcsEmptyTitle": "[Ñó àŕçš ýéţ ~~~~~]",
+  "storiesArcsEmptyMessage": "[Ñéŵ àŕçš ŵíļļ šĥóŵ úþ ĥéŕé. ~~~~~~~~~~~]",
+  "storiesArcsErrorTitle": "[Àŕçš çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~]",
+  "storiesArcsLoadMoreFailed": "[Çóúļð ñóţ ļóàð ɱóŕé àŕçš. ~~~~~~~~~~]",
+  "storiesArcsPreviewOpenDetails": "[Óþéñ ðéţàíļš ~~~~~]"
+}

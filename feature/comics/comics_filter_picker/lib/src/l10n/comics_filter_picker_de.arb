@@ -1,0 +1,20 @@
+{
+  "@@locale": "de",
+  "comicsFilterPickerTitle": "Comics filtern",
+  "comicsFilterPickerStep": "Schritt {step} von {total}",
+  "comicsFilterPickerBack": "Zurück",
+  "comicsFilterPickerNext": "Weiter",
+  "comicsFilterPickerCreate": "Filter senden",
+  "comicsFilterPickerBlockedHint": "Fülle das Formular aus, um fortzufahren.",
+  "comicsFilterPickerSessionEndedTitle": "Du bist nicht mehr wie zuvor angemeldet",
+  "comicsFilterPickerSessionEndedMessage": "Das Konto hat sich geändert, deshalb wurde nichts mehr gespeichert.",
+  "comicsFilterPickerSaving": "Filter wird gespeichert",
+  "comicsFilterPickerNameLabel": "Filtername",
+  "comicsFilterPickerNameRequired": "Gib etwas ein.",
+  "comicsFilterPickerNameTooLong": "Verwende höchstens {max} Zeichen.",
+  "comicsFilterPickerNameRefused": "Das wurde nicht akzeptiert.",
+  "comicsFilterPickerFormatLabel": "Format",
+  "comicsFilterPickerFormatRequired": "Gib etwas ein.",
+  "comicsFilterPickerFormatTooLong": "Verwende höchstens {max} Zeichen.",
+  "comicsFilterPickerFormatRefused": "Das wurde nicht akzeptiert."
+}

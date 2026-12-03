@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "comicsVariantsTitle": "Variant covers",
+  "@comicsVariantsTitle": {"description": "Title of the issue page before the issue has loaded."},
+  "comicsVariantsLoading": "Loading the issue",
+  "@comicsVariantsLoading": {"description": "Screen-reader label while the issue loads."},
+  "comicsVariantsErrorTitle": "The issue could not be loaded",
+  "@comicsVariantsErrorTitle": {"description": "Title when the issue fails to load; the reason and Retry follow."},
+  "comicsVariantsNotFoundTitle": "Issue not found",
+  "@comicsVariantsNotFoundTitle": {"description": "Title when no issue has the requested id."},
+  "comicsVariantsNotFoundMessage": "This issue does not exist.",
+  "@comicsVariantsNotFoundMessage": {"description": "Message below the not-found title."},
+  "comicsVariantsFavouriteAdd": "Add to favourites",
+  "@comicsVariantsFavouriteAdd": {"description": "Favourite toggle while the issue is not a favourite."},
+  "comicsVariantsFavouriteRemove": "Remove from favourites",
+  "@comicsVariantsFavouriteRemove": {"description": "Favourite toggle while the issue is a favourite."},
+  "comicsVariantsFavouriteSaveFailed": "Your favourites could not be updated.",
+  "@comicsVariantsFavouriteSaveFailed": {"description": "Inline error below the toggle after a failed write."},
+  "comicsVariantsFavouriteLoadFailed": "Your favourites could not be checked.",
+  "@comicsVariantsFavouriteLoadFailed": {"description": "Inline error below the toggle when reading the favourite failed."}
+}

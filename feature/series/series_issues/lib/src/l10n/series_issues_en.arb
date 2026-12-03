@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "seriesIssuesTitle": "Issues",
+  "@seriesIssuesTitle": {"description": "Title of the issues list."},
+  "seriesIssuesLoading": "Loading issues",
+  "@seriesIssuesLoading": {"description": "Screen-reader label while the first page loads."},
+  "seriesIssuesEmptyTitle": "No issues yet",
+  "@seriesIssuesEmptyTitle": {"description": "Title of the empty list."},
+  "seriesIssuesEmptyMessage": "New issues will show up here.",
+  "@seriesIssuesEmptyMessage": {"description": "Message below the empty-list title."},
+  "seriesIssuesErrorTitle": "Issues could not be loaded",
+  "@seriesIssuesErrorTitle": {"description": "Title when the first page fails."},
+  "seriesIssuesLoadMoreFailed": "Could not load more issues.",
+  "@seriesIssuesLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "seriesIssuesPreviewOpenDetails": "Open details",
+  "@seriesIssuesPreviewOpenDetails": {"description": "Button on the preview that opens the issue's page."}
+}

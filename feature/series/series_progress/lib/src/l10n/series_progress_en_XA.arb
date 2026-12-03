@@ -1,0 +1,14 @@
+{
+  "@@locale": "en_XA",
+  "seriesProgressTitle": "[Réàðíñĝ þŕóĝŕéšš ~~~~~~~]",
+  "seriesProgressSectionLoading": "[Ļóàðíñĝ {section} ~~~~~~~]",
+  "seriesProgressContinueReading": "[Çóñţíñúé ŕéàðíñĝ ~~~~~~~]",
+  "seriesProgressContinueReadingError": "[Ţĥé íššúéš çóúļð ñóţ ƀé ļóàðéð. ~~~~~~~~~~~~~]",
+  "seriesProgressContinueReadingEmpty": "[Ñó íššúéš ŕíĝĥţ ñóŵ. ~~~~~~~~]",
+  "seriesProgressFollowing": "[Šéŕíéš Í fóļļóŵ ~~~~~~]",
+  "seriesProgressFollowingError": "[Ţĥé ŕúñš çóúļð ñóţ ƀé ļóàðéð. ~~~~~~~~~~~~]",
+  "seriesProgressFollowingEmpty": "[Ñó ŕúñš ŕíĝĥţ ñóŵ. ~~~~~~~~]",
+  "seriesProgressCreators": "[Çŕéàţóŕš ~~~~]",
+  "seriesProgressCreatorsError": "[Ţĥé çŕéàţóŕš çóúļð ñóţ ƀé ļóàðéð. ~~~~~~~~~~~~~~]",
+  "seriesProgressCreatorsEmpty": "[Ñó çŕéàţóŕš ŕíĝĥţ ñóŵ. ~~~~~~~~~]"
+}
