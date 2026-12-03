@@ -12,7 +12,7 @@ _Last updated: 2026-12-03 by Tech Lead_
 | **Verification** | Lean since 2026-11-27 ([ADR-0015](adr/0015-lean-verification.md)): no feature goldens, no mutation testing; it compiles and the tests pass |
 | **CI** | GitHub Actions (`.github/workflows/ci.yml`, `tool/ci/ci.sh`, 11 gates) on `main`, `fleet/**`, PRs and on demand; cold 44 min, warm 25 min (T-0068) |
 | **Merge gate** | TL `/code-review` (one fix round, important findings only), then the TL merge gates on the merge result ([ADR-0015](adr/0015-lean-verification.md)) |
-| **Active crew** | T-0087 (Opus): waves 1 to 4 merged; wave 5 (the `commerce` and `discovery` groups) starts after a TL perf window on the 124-package tree |
+| **Active crew** | T-0087 (Opus): waves 1 to 4 merged; wave 5 (the `commerce` and `discovery` groups) is running. Campaign 2's remaining cells need AC power |
 
 ## Now
 - Foundation wave done: T-0017 to T-0026 merged.
