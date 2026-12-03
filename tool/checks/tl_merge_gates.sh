@@ -1,0 +1,62 @@
+#!/bin/bash
+# tool/checks/tl_merge_gates.sh: the Tech Lead's merge gates (ADR-0015, ADR-0019), run on the
+# merge result before `git push origin HEAD:main`. One line per gate with its exit code and time;
+# the per-gate logs go to the log directory. It never stops at the first failure, so one run
+# shows everything that is red. Exit code: 0 only if every gate passed and the tree is clean.
+#
+#   tool/checks/tl_merge_gates.sh <log dir>
+#
+# Environment (optional):
+#   MC_TL_OUTPUT_BASE  Bazel output base (default /tmp/mc-ob-TL-merge)
+#   MC_TL_GEN_SINCE    a git ref: use `tool/gen.sh --check --since <ref>` instead of `--check --all`
+# The 20-run uncached flake check on new targets is not here: the engineer runs it per task
+# (protocol DoD) and the TL repeats it when a handoff does not show it.
+set -uo pipefail
+ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)" || exit 2
+cd "$ROOT" || exit 2
+L="${1:?usage: tool/checks/tl_merge_gates.sh <log dir>}"
+mkdir -p "$L"
+OB="${MC_TL_OUTPUT_BASE:-/tmp/mc-ob-TL-merge}"
+B=(tool/bazelw "--output_base=$OB")
+rc=0
+run() {  # run <name> <command...>
+  local n="$1" s e; shift
+  s=$(date +%s); "$@" > "$L/$n.log" 2>&1; e=$?
+  echo "$n EXIT $e ($(( $(date +%s) - s ))s)"
+  [[ $e -eq 0 ]] || rc=1
+}
+mcgen() { (cd "$ROOT/tool/mcgen" && fvm dart run bin/mcgen.dart "$@"); }
+
+run fork tool/rules_fork.sh check
+run rootpubget fvm dart pub get --offline
+if [[ -n "${MC_TL_GEN_SINCE:-}" ]]; then
+  run gen_check_since tool/gen.sh --check --since "$MC_TL_GEN_SINCE"
+else
+  run gen_check_all tool/gen.sh --check --all
+fi
+run test "${B[@]}" test --lockfile_mode=error --keep_going //...
+run lint "${B[@]}" build --lockfile_mode=error --config=lint //...
+run arch "${B[@]}" run //tool/mc_arch_check:bin
+run sim "${B[@]}" build --lockfile_mode=error --config=sim //app/mini_client:mini_client_ios
+run format tool/checks/lib/format_gate.sh
+run provenance tool/checks/T-0035-AC4_provenance.sh
+run mcgen_gates tool/checks/T-0065-AC5_gates.sh
+run perf_unittest bash -c "cd '$ROOT/tool/perf' && python3 -I -m unittest discover -s tests"
+run loc_tests bash -c "cd '$ROOT/tool/loc' && fvm dart test"
+run wire mcgen wire --check
+run buildgen mcgen buildgen --check
+run checkall mcgen check --all
+run lintall mcgen spec lint --all
+run fixtures mcgen fixtures --check
+mods=()
+while IFS= read -r spec; do mods+=("$ROOT/$(dirname "$spec")"); done \
+  < <(git ls-files 'feature/*/mcgen.yaml' 'utility/*/mcgen.yaml' 'domain/*/mcgen.yaml')
+run gencheck mcgen gen --check "${mods[@]}"
+"${B[@]}" shutdown > /dev/null 2>&1
+git status --porcelain > "$L/status.txt"
+dirty=$(wc -l < "$L/status.txt" | tr -d ' ')
+echo "dirty files: $dirty"
+[[ "$dirty" == "0" ]] || rc=1
+grep -h "Executed" "$L/test.log" | tail -1
+tail -1 "$L/mcgen_gates.log"
+exit $rc

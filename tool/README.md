@@ -164,6 +164,16 @@ New gate scripts call this instead of their own `dart format` line (the old per-
 
 It is the only tool that may format; never run `dart format .` by hand. `tool/checks/T-0062-AC2_format_gate.sh` proves it in a fresh worktree, with a negative control in `tool/loc` and one in `third_party/flow_builder`.
 
+## TL merge gates
+`tool/checks/tl_merge_gates.sh <log dir>` runs every merge gate of `CLAUDE.md` on the current tree and prints one line per gate (exit code and seconds); the per-gate logs go to the log directory. It runs them all even when one fails, and exits 0 only if every gate passed and the tree is clean afterwards:
+- `rules_fork.sh check`, the root `pub get --offline`, `tool/gen.sh --check --all` (or `--check --since <ref>` with `MC_TL_GEN_SINCE=<ref>`);
+- `test --lockfile_mode=error //...`, the lint build, `mc_arch_check`, the sim app build;
+- the format gate, the provenance check, `T-0065-AC5_gates.sh` (mcgen and `tool/gen` analyze and tests), the `tool/perf` and `tool/loc` tests;
+- `mcgen wire --check`, `buildgen --check`, `check --all`, `spec lint --all`, `fixtures --check` and `gen --check` for every module.
+
+The 20-run uncached flake check on new targets is not in it: the engineer runs it per task.
+
+
 ## `ci/ci.sh`: the delivery gates (local and GitHub Actions)
 
 ```sh

@@ -148,3 +148,15 @@ With four sizes over a 1.6× range in package count:
 - **Tests:** CPU 0.88 (arm D) and 1.02 (arm T); wall 0.55 and 0.95. On arm D the wall time moves in steps, because the 14 cores absorb added test targets until the pool is full.
 - The cap's cost on the test build is now 37 % (145 → 199 s) for half the memory.
 - No metric is near plan 04's 1.3 ceiling. The caveat stands: the range is narrow, and every added module is a generated one of five shapes, so the tree is growing more uniformly than a hand-built one would.
+
+
+## Growth point 4 (partial): after generation wave 4 (2026-12-03)
+`origin/main` at `38b05dd1`: 124 packages, 64 features, 429 tests (run `20261203T2305-S0-N-38b05dd`). The window was cut short: the Mac was unplugged at 23:16 and restarted shortly after. Only the cells that finished on AC power count; the one B2 repeat that ran on battery was marked contaminated by the runner and is not used.
+
+| Build | Wall s at 71 / 80 / 100 / 114 / **124** packages | Peak Σfootprint GiB | Spawns | CPU s |
+|---|---|---|---|---|
+| B1 sim app, arm D | 43.9 / 45.2 / 50.8 / 55.0 / **58.4** (57.6 to 60.0, n = 3) | 4.1 / 4.0 / 4.0 / 4.1 / 4.1 | 453 / 480 / 540 / 582 / 612 | 349 / 355 / 382 / 403 / 442 |
+| B1 null build, warm | 0.20 / 0.22 / 0.27 / 0.28 / **0.30** | | 0 | |
+
+- The app build's wall-time exponent over five sizes is about 0.5, as before. Memory is still flat.
+- **Not measured at 124 packages:** B2, B3 (both arms) and B4. They are pending an AC window; the next full point will be taken after wave 5 instead of repeating this size.
