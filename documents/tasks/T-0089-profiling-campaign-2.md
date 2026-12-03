@@ -48,3 +48,4 @@ Clean builds ×3 for B1 (arms D and T), B2, B3 (arms D and T) and B4, plus the b
 - 2026-12-03: Created (TL). The clean cells were measured in a TL window right after T-0086 merged (F-0089).
 - 2026-12-03 (TL): growth point 1 measured after T-0087 wave 1 (80 packages): F-0089 §Growth point 1. Memory is flat; app builds +3 to +6 %; lint +16 %.
 - 2026-12-03 (TL): growth point 2 after T-0087 wave 2 (100 packages): F-0089 §Growth point 2, with the first exponents over three sizes. App builds 0.36 to 0.44, tests 0.66 (arm D) and 1.02 (arm T), lint 1.11; memory flat.
+- 2026-12-03 (TL): growth point 3 after T-0087 wave 3 (114 packages): F-0089 §Growth point 3. Four sizes: app builds 0.39 to 0.48, tests 0.55 (arm D) and 0.95 (arm T), lint 1.01; memory flat.

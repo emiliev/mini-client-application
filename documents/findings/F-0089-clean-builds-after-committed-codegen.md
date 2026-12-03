@@ -127,3 +127,24 @@ What the three points say:
 - The null build creeps from 0.20 to 0.27 s. That is still far under the 1 s target, but it is worth a look at 150 packages or more.
 
 **Projection, to be checked rather than trusted:** at the catalogue's 169 packages these exponents give about 64 s for the sim app, about 24 s for the device framework, about 160 s for lint and about 200 s (arm D) to 310 s (arm T) for the test build, with memory unchanged. All of that is inside plan 04's S2 time targets. The whole-repo memory target (8 GiB) still needs the kernel-worker caps.
+
+
+## Growth point 3: after generation wave 3 (2026-12-03)
+The same cells on `origin/main` at `be61d104`: 114 packages, 54 features, 403 tests (run `20261203T2015-S0-N-be61d10`, summary `documents/perf/runs/20261203T2015-S0-N-be61d10.md`). Three repeats per cell, AC power, an exclusive window, none contaminated. `source` hand + scaffold LOC is 63,936 with generated fixtures in their own class (the 65,536 quoted for point 2 used the old classing; the comparable figure there is 54,372).
+
+| Build | Wall s at 71 / 80 / 100 / 114 packages | Peak Σfootprint GiB | Spawns | CPU s | Wall exponent (R²) | CPU exponent (R²) | Projected wall at 169 |
+|---|---|---|---|---|---|---|---|
+| B1 sim app, arm D | 43.9 / 45.2 / 50.8 / 55.0 | 4.1 / 4.0 / 4.0 / 4.1 | 453 / 480 / 540 / 582 | 349 / 355 / 382 / 403 | 0.48 (0.98) | 0.31 (0.98) | 66 s |
+| B2 device `App.framework` | 17.4 / 18.5 / 19.8 / 21.1 | 2.1 / 2.2 / 2.3 / 2.3 | 170 / 188 / 228 / 256 | 51 / 53 / 58 / 63 | 0.39 (0.99) | 0.43 (0.99) | 25 s |
+| B3 host tests, arm D | 116.4 / 117.0 / 143.9 / 145.1 | 10.9 / 10.9 / 10.9 / 10.6 | 2,416 / 2,698 / 3,314 / 3,754 | 908 / 989 / 1,229 / 1,364 | 0.55 (0.91) | 0.88 (1.00) | 184 s |
+| B3 host tests, arm T | 130.5 / 138.8 / 182.9 / 198.7 | 5.1 / 4.9 / 5.0 / 5.2 | same | 670 / 822 / 982 / 1,115 | 0.95 (0.98) | 1.02 (0.98) | 293 s |
+| B4 lint, arm D | 61.5 / 71.2 / 90.2 / 98.6 | 10.7 / 10.3 / 10.4 / 10.7 | 2,401 / 2,674 / 3,258 / 3,674 | 520 / 631 / 786 / 854 | 1.01 (0.99) | 1.03 (0.97) | 150 s |
+| B1 null build, warm | 0.20 / 0.22 / 0.27 / 0.28 | | 0 | | | | |
+
+With four sizes over a 1.6× range in package count:
+- **Memory is still flat.** Four sizes, no trend.
+- **Lint's exponent came down to 1.01** (CPU 1.03) from 1.11 at three points. The step from 100 to 114 packages was cheaper than the earlier ones: wave 3's modules are mostly list modules, which have smaller closures than the search and wizard modules of wave 2. Lint grows with what is added, not just how much. It is linear, and inside plan 04's 1.10 CPU ceiling on this evidence.
+- **App builds:** 0.39 to 0.48. Stable.
+- **Tests:** CPU 0.88 (arm D) and 1.02 (arm T); wall 0.55 and 0.95. On arm D the wall time moves in steps, because the 14 cores absorb added test targets until the pool is full.
+- The cap's cost on the test build is now 37 % (145 → 199 s) for half the memory.
+- No metric is near plan 04's 1.3 ceiling. The caveat stands: the range is narrow, and every added module is a generated one of five shapes, so the tree is growing more uniformly than a hand-built one would.
