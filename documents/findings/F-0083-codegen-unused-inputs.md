@@ -69,7 +69,17 @@ With the patch, the rules prune by actual reads, so a narrower lane brings nothi
 **Not taken:** dropping summarised sources from the inputs. It would leave H5 in place, because same-package files are always staged. It would also rely on the analyzer never opening a summarised source, which nothing checks. The recorded-reads approach needs neither assumption.
 
 ## Correctness (AC3)
-- **Byte identity against `origin/main`** (`tool/perf/t0083_checks.py o4`, `documents/evidence/T-0083/T_0083_AC3_byte_identity.log`): _see the log; filled in below._
+- **Byte identity against `origin/main`** (`tool/perf/t0083_checks.py o4`; `documents/evidence/T-0083/T_0083_AC3_byte_identity.{log,json}`). The base is `39a43963`. Each side is a clean build in its own output base with no disk cache, and every file under `bazel-out/*/bin/{app,feature,utility}` is compared.
+
+  | Build | Build outputs compared (no params files) | Differ | Codegen params files that differ raw | after removing the two new flags | Only on one side |
+  |---|---|---|---|---|---|
+  | B1 sim app | 2,582 | **0** | 130 | **0** (349 flag lines) | 0 |
+  | B2 device AOT | 1,074 | **0** | 130 | **0** (286) | 0 |
+  | B4 `build --config=lint //...` | 17,355 | **0** | 135 | **0** (625) | 0 |
+
+  - The `*-0.params` files are the codegen actions' worker flag files, that is, their command lines. They differ by exactly `--prunable-inputs <file>` and `--unused-inputs-list <file>`.
+  - `*.codegen_prunable_inputs` and `*.codegen_unused_inputs` are new by design (260 to 270 files).
+  - B3 is not a separate row: its build outputs are those of `//...` without the lint aspect outputs, a subset of B4's (the same targets and kernels; B3 adds test runs, whose logs are not build outputs).
 - **Adversarial edits:** `tool/perf/t0083_checks.py adversarial`, log `documents/evidence/T-0083/T_0083_AC3_adversarial.log`.
   - The fixture is written into a private clone, built and deleted. It has:
     - a pure-Dart dependency package;
@@ -95,6 +105,22 @@ With the patch, the rules prune by actual reads, so a narrower lane brings nothi
 
 ## Rebuilt sets (AC4)
 _Filled in from the counts run below._
+
+## How this composes with T-0084 (the `pkg_roots` links)
+The patch does not change what `synth_package_config` stages:
+- the `pkg_roots` links are still declared, created and listed as inputs;
+- Bazel only drops the unread ones from the cache key after the action has run;
+- a link and the source it points to count as one input (realpath), so a read through either keeps both.
+
+If T-0084 shares the links, the form matters:
+- **Per-file links in a shared directory (still `File` artifacts):** composes unchanged.
+- **One shared tree artifact:** a read of any file through the tree marks the whole tree used (a directory input is used when anything under it was read), and the tree's digest changes on every edit inside it. That would bring the body-edit re-runs back.
+
+So a shared tree needs one of two changes:
+- the shim reports the tree as unused when every file it read through the tree is also listed as its own input (the originals are in `library_dep_srcs`, so it is); or
+- the per-file sources stay the cache key and the tree goes in as a `tools`-like input that is not part of it.
+
+`unusedInputs()` takes the directory rule from `isDirectory`, so the first change is local to `input_recorder.dart`.
 
 ## Remaining precision (follow-ups)
 - **H4:** Flutter-closure codegen has no summaries, so it reads, and keeps, every source it resolves. A core body edit still re-runs those 21 actions. That is the next task (X-10, an embedder-aware SDK summary).
