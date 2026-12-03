@@ -1,0 +1,33 @@
+284 total actions.
+
+Mnemonics:
+  FlutterKernelCompile: 1
+  FlutterAotMacho: 1
+  FlutterIOSCopyAssets: 1
+  FlutterIOSRetagDylib: 1
+  FlutterAssetBundle: 1
+  FlutterConstFinder: 1
+  FlutterShaderCompile: 2
+  Genrule: 2
+  DartPatchSnapshot: 6
+  DartCompile: 11
+  RepoMappingManifest: 14
+  SourceSymlinkManifest: 14
+  RunfilesTree: 14
+  FileWrite: 21
+  DartKernel: 81
+  DartImportCheck: 113
+
+Configurations:
+  fastbuild-noconfig: 2
+  darwin_arm64-opt-exec: 56
+  darwin_arm64-opt-exec-ST-af20dd4d9e84: 58
+  darwin_arm64-opt: 168
+
+Execution Platforms:
+  @@platforms//host:host: 282
+
+Aspects:
+  @@ai_rules_flutter+//flutter/private:common.bzl%flutter_app_shader_aspect: 2
+  @@ai_rules_flutter+//flutter/private:layering_check.bzl%_refusal_aspect: 63
+  @@ai_rules_dart+//dart/private:dart_import_check.bzl%dart_import_check_aspect: 100

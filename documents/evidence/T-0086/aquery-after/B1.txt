@@ -1,0 +1,66 @@
+6193 total actions.
+
+Mnemonics:
+  CcStrip: 1
+  FlutterIOSStubDylib: 1
+  AssetCatalogCompile: 1
+  Action: 1
+  ProcessEntitlementsFiles: 1
+  ProcessSimulatorEntitlementsFile: 1
+  AppleBundleVersion: 1
+  SwiftStdlibCopy: 1
+  ProcessDEREntitlements: 1
+  FlutterAssetBundle: 1
+  BundleApp: 1
+  ObjcLink: 1
+  CreateCombinedDossierZip: 1
+  DartKernelLink: 1
+  CompileRootInfoPlist: 1
+  SolibSymlink: 1
+  SwiftDumpAST: 1
+  FlutterPlistMerge: 1
+  CppLink: 1
+  SwiftCompile: 1
+  GenerateCodesigningDossier: 1
+  ProcessAndSign: 1
+  FlutterIOSDebugAssets: 1
+  ImportedDynamicFrameworkProcessor: 2
+  StoryboardCompile: 2
+  StoryboardLink: 2
+  FlutterShaderCompile: 2
+  DartPatchSnapshot: 6
+  TranslateBuildInfo: 6
+  SwiftCompileModuleInterface: 7
+  Genrule: 11
+  ExecutableSymlink: 12
+  DartCompile: 12
+  PythonZipper: 15
+  PyCompile: 35
+  SourceSymlinkManifest: 45
+  RunfilesTree: 45
+  CppArchive: 51
+  RepoMappingManifest: 60
+  TemplateExpand: 62
+  DartImportCheck: 114
+  CppModuleMap: 116
+  FileWrite: 251
+  DartKernel: 270
+  SwiftPrecompileCModule: 292
+  CppCompile: 308
+  Symlink: 4444
+
+Configurations:
+  fastbuild-noconfig: 2
+  darwin_arm64-opt-exec-ST-af20dd4d9e84: 65
+  ios_sim_arm64-dbg-ios-sim_arm64-min26.2-ST-ce11291682a1: 306
+  darwin_arm64-opt-exec: 782
+  ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e: 5038
+
+Execution Platforms:
+  @@platforms//host:host: 6191
+
+Aspects:
+  @@ai_rules_flutter+//flutter/private:common.bzl%flutter_app_shader_aspect: 2
+  @@ai_rules_flutter+//flutter/private:layering_check.bzl%_refusal_aspect: 63
+  @@ai_rules_dart+//dart/private:dart_import_check.bzl%dart_import_check_aspect: 100
+  @@ai_rules_flutter+//flutter/private:flutter_kernel_module.bzl%flutter_app_kernel_module_aspect: 4797
