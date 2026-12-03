@@ -71,3 +71,21 @@ Feature work stays paused. First confirm the root causes behind F-0082, then fix
   - Byte identity against `origin/main`: B1, B2 and B4 identical (only the codegen params files differ, by exactly the two new flags).
   - `ab` mode added to `run_matrix.py`, with tests.
 - 2026-12-02 (Engineer): the counts run was killed by its 2 h background limit while B1's clean build ran on a saturated machine (load 139). It was started with `--smoke`, so no load gate was involved; the build itself ran 5,815 s. Added `--shared-machine` (counts only, no load wait or exclusivity, records flagged), with `test_T_0083_AC4_*`.
+- 2026-12-03 (Engineer): rebuilt-set counts done (B1 and B3; F-0083 §Rebuilt sets). B3 byte identity: identical. CI gate script on the branch: all 11 gates PASS. Then the PO's ADR-0019 superseded the patch, so the work was wrapped up as the TL directed.
+
+## Outcome
+**Status: superseded by ADR-0019** (the PO committed generated code and removed every code generator from the Bazel build, so the patch would change nothing in our build). The patch is **not** in the rules queue: `MODULE.bazel`, the lockfiles and `third_party/rules_patches/` equal `origin/main`, and there is no `.bazelrc.user`.
+
+| AC | Result | Evidence |
+|---|---|---|
+| T-0083-AC1 root cause per builder | done | F-0083 §Root cause per builder |
+| T-0083-AC2 queue patch | superseded: the patch applied strictly while queued (`rules_fork.sh check`) and is now stored as U-0001's proposed fix | `documents/upstream/U-0001-codegen-flutter-closure-reads-sources/patch/` |
+| T-0083-AC3 byte identity and adversarial edits | done | B1, B2, B3 and B4 identical against `origin/main` (`documents/evidence/T-0083/T_0083_AC3_byte_identity*.{log,json}`); adversarial 7/7 (`T_0083_AC3_adversarial.log`); checks in `tool/perf/t0083_checks.py` (`T_0083_AC3_*`) |
+| T-0083-AC4 rebuilt sets before and after | done | `documents/evidence/T-0083/T_0083_AC4_rebuilt_sets.md`, F-0083 §Rebuilt sets. Core body edit: 108 → 21 codegen re-runs (the 21 Flutter-closure actions); E01: 12 → 4 |
+| T-0083-AC5 A/B timing | superseded: not run (no AC power or exclusive window before ADR-0019); the `ab` mode exists | `tool/perf/run_matrix.py ab`, tests `test_T_0083_AC5_*` in `tool/perf/tests/test_t0083_ab.py` |
+| T-0083-AC6 gates | done for what remains: `tool/perf` unit tests (87 OK); CI gate script PASS on the branch with the patch; `test --lockfile_mode=error //...` after the merge; U-0001 updated; F-0083 written | `documents/evidence/T-0083/unittest.log`, `ci-summary.md` |
+
+**Kept for later campaigns:**
+- `run_matrix.py ab` (ABBA, two checkouts, paired geometric mean, ±5 % control rule);
+- `--shared-machine` for counts-only runs, with `test_T_0083_AC4_*`. The 2-hour stall was not the load gate: that run used `--smoke`, which has no gate, and Bazel itself ran 5,815 s on a machine at load 139. The option is still the right tool for counts while other crew build.
+- `tool/perf/t0083_checks.py o4 --base origin/main --builds B1 B2 B3 B4`: byte identity of every first-party build output of clean builds, a checkout of `--base` against this tree.
