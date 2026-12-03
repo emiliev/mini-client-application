@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Handed off for TL review (2026-12-03) |
+| Status | Done (merged 2026-12-03 `df0acacb`; documents only) |
 | Owner | crew: Engineer (Opus, worktree); planning and a feasibility spike only |
 | Verification | TL review of the plan; no merge gates beyond docs, because nothing in the build changes |
 | Branch | `fleet/T-0088-rules-migration-plan` |
@@ -82,3 +82,12 @@
   - Pending items:
     - `--config=profile` fails on `main` with the `%workspace%` profile paths (2 errors, not a rules change);
     - `buildgen` could drop `language_version` and `package_name` after the migration.
+
+## Merge (TL)
+- 2026-12-03: the branch (`0706193a`) changes only `documents/`; the build files, lockfile and patch queue equal `origin/main`. Merged `--no-ff` as `df0acacb`. No personal paths in the plan, the ADR draft or the evidence.
+- **TL review of the plan: accepted as the working plan.**
+  - The target is `rules_dart-v0.36.0` and `rules_flutter-v0.41.0`. This corrects the TL's own Q-015 reading, which missed the prefixed tags.
+  - **D1 is decided** as ADR-0019 Amendment 1: no `l10n.yaml` beside committed l10n output. T-0086 was told while in flight.
+  - **D2** (pin form, ADR-0020) stays Proposed until the PO approves executing the migration.
+  - The recommended order (T-0086, then the migration, then the T-0087 waves, then campaign 2 on the new rules) changes the order the PO gave, so it goes to the PO as a question.
+- Follow-ups are filed as P-136.

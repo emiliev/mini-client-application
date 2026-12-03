@@ -51,3 +51,9 @@ Two facts from the first profiling campaign (F-0082) bear on this:
   - T-0086 implements this.
   - T-0083 (codegen inputs) and T-0085 (codegen worker memory) are closed as superseded for our build.
   - Profiling campaign 2 re-baselines after the switch.
+
+## Amendment 1 (TL, 2026-12-03): no `l10n.yaml` beside committed l10n output
+- **Why:** the rules release we plan to migrate to (`rules_flutter-v0.41.0`, plan 06 delta row 3) runs gen-l10n inside Bazel for any workspace member that has an `l10n.yaml`, drops committed copies of the outputs from `srcs`, and offers no opt-out. Keeping the file would put a generator back into the build.
+- **Decision:** a package with committed gen-l10n output keeps no `l10n.yaml`. The generation tool passes the options as flags and reads them from a source the rules do not recognise (T-0086 chooses the form). The `mcgen` bricks emit no `l10n.yaml`.
+- **Cost accepted:** a bare `fvm flutter gen-l10n` in a package no longer works without flags; the README points to the generation tool.
+- This settles decision D1 of plan 06.

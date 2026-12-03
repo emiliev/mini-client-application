@@ -5,7 +5,7 @@ _Owned by Tech Lead. Last updated 2026-11-24._ Status values and lifecycle: [fle
 ## Active and recent
 | ID | Title | Status | Owner | Depends on | Branch |
 |---|---|---|---|---|---|
-| [T-0088](T-0088-rules-migration-plan.md) | Plan the migration to the new `ai_rules_dart` / `ai_rules_flutter` versions (plan and spike only) | **In Progress** | Engineer (Opus) / TL review | — | `fleet/T-0088-rules-migration-plan` |
+| [T-0088](T-0088-rules-migration-plan.md) | Plan the migration to the new `ai_rules_dart` / `ai_rules_flutter` versions (plan and spike only) | Done (`df0acacb`; plan 06, ADR-0020 Proposed) | Engineer (Opus) / TL review | — | `fleet/T-0088-rules-migration-plan` |
 | [T-0087](T-0087-mass-package-generation.md) | Mass-generate packages: catalogue, `mcgen spec synth`, first waves | **In Progress** (part 1; waves wait for T-0086) | Engineer (Opus) / ADR-0015 | T-0086 for the waves | `fleet/T-0087-mass-package-generation` |
 | [T-0086](T-0086-committed-generated-code.md) | Commit generated code; no code generator in the Bazel build (ADR-0019) | **In Progress** | Engineer (Opus) / ADR-0015 + Verifier | T-0084 | `fleet/T-0086-committed-generated-code` |
 | [T-0085](T-0085-codegen-worker-memory.md) | Optimise: codegen and kernel worker memory (H2, H8, H9; U-0002) | **Superseded** by ADR-0019 (parked; the kernel-worker part moves to campaign 2) | Engineer (Sonnet) / ADR-0015 | T-0082 | `fleet/T-0085-codegen-worker-memory` |

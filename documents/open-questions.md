@@ -109,7 +109,7 @@ May we install a VM tool, and is a 16 GB machine available for final sign-off?
 **Answer, 2026-11-23:** "We won't be running on physical devices yet; that's for a later stage, and I will explicitly call when needed." Simulator only. Device AOT is built for measurement only (no signing or install).
 
 ### Q-015
-**Which "new version" of the Flutter and Dart rules?** Asked 2026-12-03. On GitHub (`Mivr/ai_rules_dart`, `Mivr/ai_rules_flutter`) the newest tags are still the ones we pin: v0.28.3 and v0.30.2. `ai_rules_dart`'s default branch has untagged commits past v0.28.3, `ai_rules_flutter`'s default branch is at our pin, and both have a `claude/rules-dart-bump-release-zxq0l8` branch that looks like a release in preparation. Neither module is in the Bazel Central Registry. Is the new version one of these, or is it published somewhere else (another repository, a registry, a version number)?
-**Default:** T-0088 plans against the release-bump branch if it carries a version number, otherwise against the untagged default branches.
-**Answer:** _pending_
-
+**Which "new version" of the Flutter and Dart rules?** Asked 2026-12-03.
+**Correction, same day (T-0088):** the TL's first reading was wrong. The new releases exist; their tags carry a prefix, which the first tag listing missed. Since 2026-11-23 both rule sets live in one repository, `Mivr/ai_rules_dart`, under `rules_dart/` and `rules_flutter/`. The newest releases on 2026-12-03 are **`rules_dart-v0.36.0`** and **`rules_flutter-v0.41.0`**, both built from commit `e82c860a` (evidence: `documents/evidence/T-0088/target.txt`). Upstream is releasing several times a day (v0.29 to v0.36 in nine days).
+**Default:** plan 06 targets those two releases and says how to re-point to a newer one.
+**Answer:** _pending: PO to confirm these are the releases meant, and whether to execute the migration (plan 06 recommends: after T-0086, before the generation waves)._
