@@ -54,6 +54,10 @@ for mod in $MODS; do
     report "  - wire warned: $(plain "$log" | grep -i warning | head -1)"
   fi
   step "mcgen buildgen $PROBE" "${DART[@]}" run tool/mcgen/bin/mcgen.dart buildgen "$PROBE"
+  # T-0086 (ADR-0019): gen ran tool/gen.sh already; wire's flow scope came
+  # after it, so generate once more and prove the committed shape is fresh.
+  step "tool/gen.sh $PROBE" tool/gen.sh "$PROBE"
+  step "tool/gen.sh --check $PROBE" tool/gen.sh --check "$PROBE"
   report "  - $(find "$PROBE" -type f | wc -l | tr -d ' ') files after generation"
   step "mcgen gen --check $mod (idempotent)" "${DART[@]}" run tool/mcgen/bin/mcgen.dart gen --check "$mod"
 done

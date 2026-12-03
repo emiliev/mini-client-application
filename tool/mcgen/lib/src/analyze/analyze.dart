@@ -32,6 +32,7 @@ import 'package:yaml/yaml.dart';
 
 import 'package:mcgen/src/analyze/roles.dart';
 import 'package:mcgen/src/analyze/stubs.dart';
+import 'package:mcgen/src/buildgen/dart_scan.dart' show isGeneratedDart;
 
 /// One module to analyse.
 class AnalyzeRequest {
@@ -174,8 +175,15 @@ class AnalyzeUnavailable implements Exception {
 
 const _generatedSuffixes = ['.freezed.dart', '.g.dart', '.config.dart'];
 
-bool _isGenerated(String rel) =>
+/// What the overlay itself generates (the stock generators' outputs and the
+/// gen-l10n stand-in), which survives between runs.
+bool _isOverlayOutput(String rel) =>
     _generatedSuffixes.any(rel.endsWith) || rel.endsWith('_l10n.dart');
+
+/// Also every committed generator output of the module (ADR-0019: tool/gen.sh
+/// writes them into the tree): never copied into the overlay, which makes its
+/// own, and never reported.
+bool _isGenerated(String rel) => _isOverlayOutput(rel) || isGeneratedDart(rel);
 
 /// Analyses [requests] under [root]. [dart] is the Dart executable (the
 /// pinned SDK's). Throws [AnalyzeUnavailable] when it cannot.
@@ -454,7 +462,7 @@ void _buildOverlay(
   Directory(dir).createSync(recursive: true);
   for (final f in Directory(dir).listSync(recursive: true).whereType<File>()) {
     final rel = p.posix.joinAll(p.split(p.relative(f.path, from: dir)));
-    if (rel.startsWith('.dart_tool/') || _isGenerated(rel)) continue;
+    if (rel.startsWith('.dart_tool/') || _isOverlayOutput(rel)) continue;
     f.deleteSync();
   }
   final onDisk = <String>{};
@@ -612,7 +620,7 @@ void _writeIfChanged(String path, String text) {
 
 /// The first-party packages [requests] depend on (transitively) that have
 /// generated code of their own to find: a `part` of a generated file, or an
-/// `l10n.yaml`.
+/// `l10n.gen.yaml`.
 List<String> _needingOverlay(
   String root,
   List<AnalyzeRequest> requests,
@@ -648,7 +656,7 @@ List<String> _needingOverlay(
     );
     final lib = Directory(p.join(dir, 'lib'));
     final needs =
-        File(p.join(dir, 'l10n.yaml')).existsSync() ||
+        File(p.join(dir, 'l10n.gen.yaml')).existsSync() ||
         (lib.existsSync() &&
             lib
                 .listSync(recursive: true)

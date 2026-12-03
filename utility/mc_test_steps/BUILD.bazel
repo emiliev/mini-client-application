@@ -1,6 +1,5 @@
 # T-0029 (P3-05): the shared Gherkin step library, skeleton. Test-only.
 # The v1 catalogue (plan 05 §3.2) is P5-02.
-load("@rules_dart//dart/ext/bdd:defs.bzl", "bdd_step_index")
 load("@rules_flutter//flutter:defs.bzl", "flutter_library", "flutter_test")
 
 package(default_visibility = ["//visibility:public"])
@@ -31,16 +30,10 @@ flutter_library(
 )
 
 # Every step file: one step per file, in a group folder `lib/src/<group>/`.
-# Files directly in lib/src/ (data_table.dart) are helpers, not steps. The
-# BDD generator resolves indexed steps to the barrel and fails on a local
-# step of the same name; //tool/bdd:scaffold reads this same index.
-bdd_step_index(
-    name = "step_index",
-    testonly = True,
-    srcs = glob(["lib/src/*/**/*.dart"]),
-    import_uri = "package:mc_test_steps/mc_test_steps.dart",
-)
-
+# Its step files are the files under lib/src/<group>/ (helpers directly in
+# lib/src/, such as data_table.dart, are not); tool/gen.sh's BDD generator
+# resolves indexed steps to the barrel and refuses a local step of the same
+# name (tool/gen/lib/src/bdd/suite.dart).
 flutter_test(
     name = "data_table_test",
     size = "small",

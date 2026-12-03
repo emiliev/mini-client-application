@@ -1,0 +1,139 @@
+compared (in both): 20097
+identical raw bytes: 19523 differ raw: 574
+identical after path normalisation: 19773 differ: 324
+only base: 1321 only branch: 0
+
+== differing by class:
+      41 .yaml
+      21 .dart_analyzer_summary.sum
+      15 .format_manifest
+
+== differing files:
+   darwin_arm64-fastbuild-ST-bdcb722b2755/bin/spike/di_sample/di_sample.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild-ST-bdcb722b2755/bin/utility/mc_paging/copywith_barrel_test.dart_analyze.format_manifest
+   darwin_arm64-fastbuild-ST-bdcb722b2755/bin/utility/mc_paging/copywith_barrel_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/app/mini_client/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/app/mini_client/mini_client_lib.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/app/mini_client/mini_client_lib.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/app/wiring/account_wiring/account_wiring.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/app/wiring/account_wiring/account_wiring.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/app/wiring/account_wiring/account_wiring.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/app/wiring/chronicle_wiring/chronicle_wiring.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/app/wiring/chronicle_wiring/chronicle_wiring.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/app/wiring/chronicle_wiring/chronicle_wiring.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/app/wiring/commerce_wiring/commerce_wiring.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/app/wiring/commerce_wiring/commerce_wiring.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/app/wiring/commerce_wiring/commerce_wiring.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/app/wiring/discovery_wiring/discovery_wiring.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/app/wiring/discovery_wiring/discovery_wiring.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/app/wiring/discovery_wiring/discovery_wiring.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/app/wiring/library_wiring/library_wiring.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/app/wiring/library_wiring/library_wiring.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/app/wiring/library_wiring/library_wiring.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/app/wiring/publishing_wiring/publishing_wiring.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/app/wiring/publishing_wiring/publishing_wiring.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/app/wiring/publishing_wiring/publishing_wiring.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/app/wiring/universe_wiring/universe_wiring.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/app/wiring/universe_wiring/universe_wiring.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/app/wiring/universe_wiring/universe_wiring.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/auth/auth_signin/auth_signin.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/auth/auth_signin/auth_signin.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/auth/auth_signin/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/characters/characters_details/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/characters/characters_details/characters_details.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/characters/characters_details/characters_details.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/characters/characters_list/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/characters/characters_list/characters_list.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/characters/characters_list/characters_list.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/characters/characters_search/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/characters/characters_search/characters_search.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/characters/characters_search/characters_search.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/comics/comics_details/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/comics/comics_details/comics_details.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/comics/comics_details/comics_details.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/discovery/discovery_search/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/discovery/discovery_search/discovery_search.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/discovery/discovery_search/discovery_search.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/library/library_reading_list_editor/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/library/library_reading_list_editor/library_reading_list_editor.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/library/library_reading_list_editor/library_reading_list_editor.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/settings/settings_appearance/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/settings/settings_appearance/settings_appearance.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/settings/settings_appearance/settings_appearance.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/settings/settings_home/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/settings/settings_home/settings_home.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/settings/settings_home/settings_home.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/store/store_home/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/store/store_home/store_home.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/store/store_home/store_home.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/feature/trivia/trivia_quiz/_engine.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/trivia/trivia_quiz/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/trivia/trivia_quiz/trivia_quiz.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/feature/trivia/trivia_quiz/trivia_quiz.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/spike/api_envelope/api_envelope.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/spike/api_envelope/api_envelope.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/spike/bdd_sample/bdd_test.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/spike/di_sample/di_sample.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/spike/di_sample/di_sample.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/spike/di_sample/di_sample.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/spike/hello/hello_lib.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/spike/hello/hello_lib.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/spike/retrofit_api/retrofit_api.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/spike/retrofit_api/retrofit_api.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/utility/mc_api_client/mc_api_client.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/utility/mc_api_client/mc_api_client.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/utility/mc_l10n_core/mc_l10n_core.dart_analyze.summary.proj/analysis_options.yaml
+   darwin_arm64-fastbuild/bin/utility/mc_l10n_core/mc_l10n_core.dart_analyzer_summary.sum
+   darwin_arm64-fastbuild/bin/utility/mc_paging/mc_paging.dart_analyze.format_manifest
+   darwin_arm64-fastbuild/bin/utility/mc_paging/mc_paging.dart_analyze.summary.proj/analysis_options.yaml
+
+== raw-only differences (normalised equal): 250
+
+== only base by class:
+     542 .json
+     329 .dart
+     138 .yaml
+     135 .txt
+      64 .part
+      47 .dart_analyzer_summary.sum
+      29 .format_manifest
+      29 .formatted
+       3 .analyzed
+       1 scaffold
+       1 .dill
+       1 .import_check
+       1 .repo_mapping
+       1 .runfiles_manifest
+
+== only branch:
+
+== class counts compared:
+    6914 .png
+    3764 .dill
+    2254 .json
+    1469 .txt
+    1303 .yaml
+     524 .ttf
+     334 .frag
+     331 .import_check
+     326 .analyzed
+     300 .format_manifest
+     300 .formatted
+     250 .repo_mapping
+     250 .runfiles_manifest
+     249 .dart
+     247 testlogs:test.log
+     247 testlogs:test.xml
+     167 .bin
+     167 .Z
+     134 .flutter_import_check
+     107 .dart_analyzer_summary.sum
+      82 .coverage_generated
+      82 .package_roots
+       9 .plist
+       8 .nib
+       3 .o
+       3 .swiftconstvalues
+       3 .zip
+       2 bin
+       2 .otf

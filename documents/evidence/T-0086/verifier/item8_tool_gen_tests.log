@@ -1,0 +1,38 @@
++0: loading test/bdd_generator_test.dart
++0: test/bdd_generator_test.dart: scenario tags and feature tags reach the test method as tags
++1: test/bdd_generator_test.dart: scenario tags and feature tags reach the test method as tags
++2: test/bdd_generator_test.dart: scenario tags and feature tags reach the test method as tags
++3: test/bdd_generator_test.dart: scenario tags and feature tags reach the test method as tags
++4: test/bdd_generator_test.dart: scenario tags and feature tags reach the test method as tags
++5: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++6: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++7: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++8: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++9: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++10: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++11: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++12: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++13: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++14: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++15: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++16: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++17: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++18: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++19: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++20: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++21: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++22: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++23: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++24: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++25: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++26: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++27: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++28: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++29: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++30: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++31: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++32: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++33: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++34: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++35: test/rejected_output_test.dart: T-0086-AC1_rejected_output: an @InjectableInit outside lib/src/di/ fails, naming its .config.dart
++36: All tests passed!

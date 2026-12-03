@@ -43,7 +43,7 @@ void writeStubs(String dir, {required Set<String> onDisk}) {
       }
     }
   }
-  if (File(p.join(dir, 'l10n.yaml')).existsSync()) {
+  if (File(p.join(dir, 'l10n.gen.yaml')).existsSync()) {
     final stub = l10nStub(dir);
     if (stub != null) _write(p.join(dir, stub.$1), stub.$2);
   }
@@ -55,11 +55,11 @@ void _write(String path, String text) {
     ..writeAsStringSync(text);
 }
 
-/// The gen-l10n class of the package at [dir] (its `l10n.yaml` and ARBs), as
+/// The gen-l10n class of the package at [dir] (its `l10n.gen.yaml` and ARBs), as
 /// a stand-in: (relative output path, text), or null when the yaml names no
 /// output.
 (String, String)? l10nStub(String dir) {
-  final yaml = loadYaml(File(p.join(dir, 'l10n.yaml')).readAsStringSync());
+  final yaml = loadYaml(File(p.join(dir, 'l10n.gen.yaml')).readAsStringSync());
   if (yaml is! YamlMap) return null;
   final arbDir = '${yaml['arb-dir'] ?? 'lib/l10n'}';
   final template = '${yaml['template-arb-file'] ?? ''}';

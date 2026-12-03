@@ -159,8 +159,9 @@ void main() {
         'test/feature/step/i_open_story_arc.dart',
       ]),
     );
-    // The freezed targets: `mcgen buildgen` writes the BUILD file since
-    // T-0074 and names a new module's targets after their files.
+    // The BUILD file: `mcgen buildgen` writes it since T-0074. The freezed
+    // parts are committed (tool/gen.sh, ADR-0019), so the library's glob
+    // holds them and no rule generates them (T-0086).
     final dir = p.dirname(_specOf('zz_sc_story'));
     for (final e in files.entries) {
       writeFile(root, '$dir/${e.key}', e.value);
@@ -168,19 +169,10 @@ void main() {
     final bg = mcgen(['buildgen', '--root', root.path, p.join(root.path, dir)]);
     expect(bg.code, 0, reason: '$bg');
     final build = readFile(root, '$dir/BUILD.bazel');
-    expect(
-      build,
-      contains(
-        '"story_arc_details_bloc": "lib/src/presentation/bloc/story_arc_details_bloc.dart"',
-      ),
-    );
-    expect(
-      build,
-      contains(
-        '"story_arc_favourite_bloc": "lib/src/presentation/bloc/story_arc_favourite_bloc.dart"',
-      ),
-    );
-    expect(build, contains('":_story_arc_details_bloc_freezed"'));
+    expect(build, contains('        "lib/src/presentation/bloc/**/*.dart",\n'));
+    expect(build, contains('    srcs = glob(["lib/**/*.dart"]),\n'));
+    expect(build, isNot(contains('dart_codegen')));
+    expect(build, isNot(contains('_freezed')));
     final bloc =
         files['lib/src/presentation/bloc/story_arc_details_bloc.dart']!;
     expect(bloc, contains("part 'story_arc_details_bloc.freezed.dart';"));

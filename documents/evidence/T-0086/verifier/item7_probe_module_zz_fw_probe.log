@@ -1,0 +1,30 @@
+- exit=0: mcgen gen zz_fw_probe
+      write feature/zz_probe/zz_fw_probe/.mcgen/manifest.json
+    GEN feature/zz_probe/zz_fw_probe: wrote 7, unchanged 0, removed 0
+- exit=0: mcgen wire feature/zz_probe/zz_fw_probe
+    feature/zz_probe/zz_fw_probe/lib/src/di/flow_scope.dart: wrote
+    mcgen wire: 1 file(s), 1 written or deleted
+- exit=0: mcgen buildgen feature/zz_probe/zz_fw_probe
+    feature/zz_probe/zz_fw_probe/BUILD.bazel: wrote
+    mcgen buildgen: 1 BUILD file(s), 1 written
+- exit=0: tool/gen.sh feature/zz_probe/zz_fw_probe
+    GEN feature/zz_probe/zz_fw_probe: wrote 0, unchanged 7, removed 0
+- exit=0: tool/gen.sh --check feature/zz_probe/zz_fw_probe
+    GEN_CHECK ok packages=1
+- files: 41, generated (pattern): 7
+- codegen words in its BUILD.bazel: 0
+- exit=0: mcgen gen --check zz_fw_probe
+    feature/zz_probe/zz_fw_probe: up to date
+- exit=0: bazel build --config=lint //feature/zz_probe/zz_fw_probe/...
+    INFO: 182 processes: 220 action cache hit, 25 disk cache hit, 157 internal.
+    INFO: Build completed successfully, 182 total actions
+- exit=0: bazel test --nocache_test_results //feature/zz_probe/zz_fw_probe/...
+    
+    Executed 3 out of 3 tests: 3 tests pass.
+    There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.
+    //feature/zz_probe/zz_fw_probe:architecture_test                         PASSED
+    //feature/zz_probe/zz_fw_probe:bdd_test                                  PASSED
+    //feature/zz_probe/zz_fw_probe:flow_scope_test                           PASSED
+    Executed 3 out of 3 tests: 3 tests pass.
+- removed feature/zz_probe; differences from the clean tree (tracked dirs):
+- end of differences

@@ -21,7 +21,7 @@ _DEPS = [
 
 flutter_library(
     name = "mc_analytics",
-    srcs = glob(["lib/**/*.dart"], exclude = MC_GENERATED_DART),
+    srcs = glob(["lib/**/*.dart"]),
     language_version = _LANG,
     package_name = _PKG,
     deps = _DEPS,

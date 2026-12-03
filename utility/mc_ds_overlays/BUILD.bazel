@@ -2,7 +2,6 @@
 # Layering: this package must never depend on //utility/mc_feature_flow or
 # //utility/mc_paging; T-0058-AC5 checks it with cquery.
 load("@rules_flutter//flutter:defs.bzl", "flutter_library", "flutter_test")
-load("//tool/bazel:defs.bzl", "MC_GENERATED_DART")
 
 # Public until the P3-06 package_group exists (follow-up: restrict to layers).
 package(default_visibility = ["//visibility:public"])
@@ -19,7 +18,7 @@ _DEPS = [
 
 flutter_library(
     name = "mc_ds_overlays",
-    srcs = glob(["lib/**/*.dart"], exclude = MC_GENERATED_DART),
+    srcs = glob(["lib/**/*.dart"]),
     language_version = _LANG,
     package_name = "mc_ds_overlays",
     deps = _DEPS,

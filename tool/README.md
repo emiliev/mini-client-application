@@ -37,7 +37,7 @@ What it does:
 6. Writes `e2e-summary.md`: result, task, role, device, runtime, simulator name and UDID, runner, per-target result, duration and log, and the screenshots with their original size. It is rewritten after each target, so an interrupted run still leaves a summary (`INTERRUPTED (SIGINT)`).
 7. A `trap` on `EXIT`, `INT` and `TERM` stops the runner (it runs in its own process group, so children that were re-parented are killed too; SIGTERM, then SIGKILL after 5 s), keeps the interrupted target's log link and any screenshots it had already taken, then shuts down and deletes the simulator. During teardown, further SIGINT and SIGTERM are ignored, so a second Ctrl-C can't leave the simulator behind. `SIMULATOR_DELETED_AT=` is printed only once a fresh listing confirms the deletion.
 
-**A raw tree has no Xcode project.** The repo builds with Bazel, so `app/mini_client` has no `ios/Runner.xcodeproj` and no generated Dart. With the default `flutter drive` runner the script checks this in pre-flight (after the simulator checks, before any simulator exists) and fails once, with exit 2, naming the command to run (P-108, T-0062). It does not prepare the project itself, because that needs Bazel and a scratch copy:
+**A raw tree has no Xcode project.** The repo builds with Bazel, so `app/mini_client` has no `ios/Runner.xcodeproj` (the generated Dart is committed, ADR-0019). With the default `flutter drive` runner the script checks this in pre-flight (after the simulator checks, before any simulator exists) and fails once, with exit 2, naming the command to run (P-108, T-0062). It does not prepare the project itself, because that needs a scratch copy (no Bazel run since T-0086):
 ```sh
 tool/e2e/prepare_pub_project.sh --app app/mini_client --out /tmp/mc-<task>-<role>-proj   # prints E2E_PROJECT=<dir>
 tool/e2e_ios.sh --task T-XXXX --role reverify --project <that E2E_PROJECT dir>
@@ -115,6 +115,41 @@ T-0062 adds three tests (`test_T-0062-AC3_*`): any `[a-z0-9-]+` role names the s
 
 The whole suite takes about 7 to 8 minutes.
 
+## `gen.sh`: generate, or check, the committed generated code
+
+Generated code is committed and Bazel runs no code generator ([ADR-0019](../documents/adr/0019-committed-generated-code.md), [T-0086](../documents/tasks/T-0086-committed-generated-code.md), [F-0086](../documents/findings/F-0086-committed-generated-code.md)). `tool/gen.sh` is the one way to write it; `mcgen gen` calls it for the modules it writes.
+
+```sh
+tool/gen.sh <package dir>...             # e.g. feature/characters/characters_list
+tool/gen.sh --all                         # every workspace member, in dependency order
+tool/gen.sh --check --all                 # regenerate in a temp copy: exit 1 naming every STALE, MISSING or ORPHAN file
+tool/gen.sh --check -v <package dir>      # ... and the first 40 lines of each stale diff
+tool/gen.sh --jobs 4 --all                # packages at once (default: cores / 2)
+tool/gen.sh --scaffold <package dir>      # stubs for BDD steps no file defines (was `bazel run //tool/bdd:scaffold`)
+```
+
+Per package, in dependency order over the whole workspace (`dependencies`, plus `dev_dependencies` that close no cycle; a chain through a package with nothing to generate keeps its order), a level of independent packages in parallel. One write run per checkout (`.dart_tool/mc_gen.lock`):
+
+| Generator | Input | Output | How |
+|---|---|---|---|
+| gen-l10n | `l10n.gen.yaml`, `lib/src/l10n/*.arb` | `lib/src/l10n/<name>_l10n*.dart` | `flutter gen-l10n --no-format` with the file's options as flags, in an overlay |
+| freezed, json_serializable, retrofit, go_router_builder | a `part '*.freezed.dart'` / `'*.g.dart'` in `lib/` or `test/` | `*.freezed.dart`, `*.g.dart` | stock build_runner, toolchain `tool/build_runner_overlay` |
+| injectable | `@InjectableInit` in `lib/` | `lib/src/di/*.config.dart` | stock build_runner, toolchain `tool/build_runner_overlay/injectable` (its own analyzer pin, F-0028) |
+| BDD | `test/feature/*.feature`, `test/feature/step/**`, `test/feature/util/*`, the step files of `mc_test_steps` | `test/feature/<stem>_test.dart`, `test/feature/bdd_test_main.dart` | `tool/gen/lib/src/bdd` (rules_dart patch 0003's generator, moved here) |
+
+- **Overlays.** build_runner runs in `.dart_tool/mc_gen/<package>/<toolchain>/`: a copy of the package's Dart sources and a `package_config.json` that maps the package to the copy, the other packages to the root workspace's resolution and the generators to the toolchain's (the T-0080 technique). No `pub get` runs and nothing is fetched; `tool/gen.sh` runs `dart pub get --offline` in the root, the two toolchains and `tool/gen` only when one is not resolved. The compiled build script is cached in `.dart_tool/mc_gen_cache/`.
+- **What counts as generated** (orphans, the BUILD globs, the format gate, `tool/loc`): `**/*.g.dart`, `**/*.freezed.dart`, `lib/src/di/*.config.dart`, `lib/src/l10n/*_l10n*.dart`, `test/feature/*_test.dart`, `test/feature/bdd_test_main.dart` (`MC_GENERATED_DART` in `tool/bazel/defs.bzl`, `generatedGlobs` in `tool/gen/lib/src/workspace.dart`).
+- **`--check`** copies the root resolution and every member's pubspec, `l10n.gen.yaml`, `BUILD.bazel`, `lib/` and `test/` sources to a directory under the system temp dir, generates there and compares. It writes nothing in the checkout.
+- **Never deletes a hand-written file.** A file that matches the patterns but that no generator produced is deleted (or reported `ORPHAN`) only if it is provably generated: it starts with `// GENERATED CODE - DO NOT MODIFY BY HAND`, a `part` directive names it, it has a sibling `.feature`, or it is gen-l10n's: `<stem>.dart` or `<stem>_<language>.dart` for a language of the package's ARB files (`<stem>` from `l10n.gen.yaml`), or a `<stem>_<language>.dart` of a removed ARB that still has gen-l10n's exact shape. Anything else is `UNOWNED`: both modes fail naming it and leave it alone; rename or move it. **The header marks a file as the tool's:** a file that starts with it and that no generator produces any more is deleted by the next write run, whoever wrote it. `--check` lists every file that run would delete.
+- **Outputs outside the patterns fail.** A generator output the patterns do not place (an `@InjectableInit` outside `lib/src/di/` makes a `.config.dart` elsewhere) is an error naming it, never dropped.
+- **The BDD setup is the BUILD file's:** the suite main calls `bddSetUpAll` of the `setup` of `mc_bdd_tests(...)` (any file under `test/feature/`; `void`, `Future<void>` or `FutureOr<void>`); no `setup`, no `setUpAll`. Without a BUILD file (a new module before `mcgen buildgen`), the one file under `test/feature/` that defines it.
+- **The root resolution is refreshed** (`dart pub get --offline`, about 0.5 s) when the root `pubspec.yaml` or `pubspec.lock`, or any member's `pubspec.yaml`, is newer than `.dart_tool/package_config.json` (`mcgen wire` edits pubspecs, not the lock).
+- **Deterministic:** two `--all` runs give the same bytes; the second writes nothing.
+- A package directory that is not a workspace member yet (a module `mcgen gen` just wrote) is accepted; its first-party dependencies must be members.
+- Exit codes: `0` done or nothing stale, `1` a generator failed or `--check` found a difference, `2` bad usage.
+- Time on this Mac: `--all` about 90 s, one package about 10 to 20 s (each build_runner run starts a fresh analyzer).
+- Tests: `cd tool/gen && fvm dart test` (`T-0086-AC1_*` and the BDD generator's own tests); `tool/checks/T-0065-AC5_gates.sh` runs them as a local gate. They run generators, so they are not in `tool/ci/ci.sh`. `tool/gen` is a standalone package like `tool/mcgen` (not a workspace member, not built by Bazel).
+
 ## `checks/lib/format_gate.sh`: the one `dart format` gate
 
 ```sh
@@ -125,7 +160,7 @@ source tool/checks/lib/format_gate.sh && mc_format_gate   # from a gate script
 
 New gate scripts call this instead of their own `dart format` line (the old per-task scripts are left as they were). It:
 - runs `fvm dart pub get --offline` at the repo root when `.dart_tool/package_config.json` is missing. The formatter resolves `package:mc_analysis/analysis_options.yaml` through it, so in a fresh worktree a bare `dart format` formats with the wrong style and reports about 140 false changes (P-101);
-- formats exactly `app/`, `feature/`, `utility/`, `spike/` and `tool/` (so `tool/loc` too) and nothing else. `third_party/` (vendored; `flow_builder` must stay byte-identical as patched, see `checks/T-0035-AC4_provenance.sh`) and `documents/` are never passed (P-111). Save evidence probes under `documents/` as `.dart.txt`.
+- formats exactly `app/`, `feature/`, `utility/`, `spike/` and `tool/` (so `tool/loc` too) and nothing else. In the four package trees it passes every `.dart` file except the committed generator outputs (`MC_GENERATED_DART`, ADR-0019): those are the generators' bytes, and `tool/gen.sh --check` guards them. `third_party/` (vendored; `flow_builder` must stay byte-identical as patched, see `checks/T-0035-AC4_provenance.sh`) and `documents/` are never passed (P-111). Save evidence probes under `documents/` as `.dart.txt`.
 
 It is the only tool that may format; never run `dart format .` by hand. `tool/checks/T-0062-AC2_format_gate.sh` proves it in a fresh worktree, with a negative control in `tool/loc` and one in `third_party/flow_builder`.
 

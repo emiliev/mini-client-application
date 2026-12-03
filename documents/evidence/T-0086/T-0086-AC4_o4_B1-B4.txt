@@ -1,0 +1,33 @@
+compared 16850 differing 31 only_base 1310 only_after 0
+only_base reasons {'BDD step index (bdd_step_index, patch 0003)': 2, 'output of a retired codegen target': 287, 'generated Dart in bazel-bin (now a source file)': 442, 'codegen part (DartCodegen)': 82, 'staging library of the generators (_stage*)': 57, 'format check of a target now tagged no-dart-format (gen-l10n library or bdd_test; repo format gate checks its hand-written files)': 48, 'injectable shard package config (DartCodegen input)': 162, 'injectable shard (DartCodegen)': 162, 'analyzer summary in the device or simulator configuration, read only by codegen actions there': 68}
+DIFFER darwin_arm64-fastbuild-ST-bdcb722b2755/bin/utility/mc_paging/copywith_barrel_test.dart_analyze.format_manifest
+DIFFER darwin_arm64-fastbuild/bin/app/mini_client/mini_client_lib.dart_analyze.format_manifest
+DIFFER darwin_arm64-fastbuild/bin/app/wiring/account_wiring/account_wiring.dart_analyze.format_manifest
+DIFFER darwin_arm64-fastbuild/bin/app/wiring/account_wiring/account_wiring.dart_analyzer_summary.sum
+DIFFER darwin_arm64-fastbuild/bin/app/wiring/chronicle_wiring/chronicle_wiring.dart_analyze.format_manifest
+DIFFER darwin_arm64-fastbuild/bin/app/wiring/chronicle_wiring/chronicle_wiring.dart_analyzer_summary.sum
+DIFFER darwin_arm64-fastbuild/bin/app/wiring/commerce_wiring/commerce_wiring.dart_analyze.format_manifest
+DIFFER darwin_arm64-fastbuild/bin/app/wiring/commerce_wiring/commerce_wiring.dart_analyzer_summary.sum
+DIFFER darwin_arm64-fastbuild/bin/app/wiring/discovery_wiring/discovery_wiring.dart_analyze.format_manifest
+DIFFER darwin_arm64-fastbuild/bin/app/wiring/discovery_wiring/discovery_wiring.dart_analyzer_summary.sum
+DIFFER darwin_arm64-fastbuild/bin/app/wiring/library_wiring/library_wiring.dart_analyze.format_manifest
+DIFFER darwin_arm64-fastbuild/bin/app/wiring/library_wiring/library_wiring.dart_analyzer_summary.sum
+DIFFER darwin_arm64-fastbuild/bin/app/wiring/publishing_wiring/publishing_wiring.dart_analyze.format_manifest
+DIFFER darwin_arm64-fastbuild/bin/app/wiring/publishing_wiring/publishing_wiring.dart_analyzer_summary.sum
+DIFFER darwin_arm64-fastbuild/bin/app/wiring/universe_wiring/universe_wiring.dart_analyze.format_manifest
+DIFFER darwin_arm64-fastbuild/bin/app/wiring/universe_wiring/universe_wiring.dart_analyzer_summary.sum
+DIFFER darwin_arm64-fastbuild/bin/feature/auth/auth_signin/auth_signin.dart_analyzer_summary.sum
+DIFFER darwin_arm64-fastbuild/bin/feature/characters/characters_details/characters_details.dart_analyzer_summary.sum
+DIFFER darwin_arm64-fastbuild/bin/feature/characters/characters_list/characters_list.dart_analyzer_summary.sum
+DIFFER darwin_arm64-fastbuild/bin/feature/characters/characters_search/characters_search.dart_analyzer_summary.sum
+DIFFER darwin_arm64-fastbuild/bin/feature/comics/comics_details/comics_details.dart_analyzer_summary.sum
+DIFFER darwin_arm64-fastbuild/bin/feature/discovery/discovery_search/discovery_search.dart_analyzer_summary.sum
+DIFFER darwin_arm64-fastbuild/bin/feature/library/library_reading_list_editor/library_reading_list_editor.dart_analyzer_summary.sum
+DIFFER darwin_arm64-fastbuild/bin/feature/settings/settings_appearance/settings_appearance.dart_analyzer_summary.sum
+DIFFER darwin_arm64-fastbuild/bin/feature/settings/settings_home/settings_home.dart_analyzer_summary.sum
+DIFFER darwin_arm64-fastbuild/bin/feature/store/store_home/store_home.dart_analyzer_summary.sum
+DIFFER darwin_arm64-fastbuild/bin/feature/trivia/trivia_quiz/trivia_quiz.dart_analyzer_summary.sum
+DIFFER darwin_arm64-fastbuild/bin/utility/mc_api_client/mc_api_client.dart_analyze.format_manifest
+DIFFER darwin_arm64-fastbuild/bin/utility/mc_l10n_core/mc_l10n_core.dart_analyzer_summary.sum
+DIFFER darwin_arm64-fastbuild/bin/utility/mc_paging/mc_paging.dart_analyze.format_manifest
+DIFFER darwin_arm64-opt/bin/app/mini_client/mini_client_app.dill.flutter_inputs

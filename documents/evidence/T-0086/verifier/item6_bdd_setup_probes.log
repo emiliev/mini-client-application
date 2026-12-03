@@ -1,0 +1,64 @@
+=== baseline: committed main
+      4:import 'util/greeting_env.dart' as bdd_setup;
+      9:  setUpAll(bdd_setup.bddSetUpAll);
+=== A. setup outside test/feature/util/, returning Future<void>
+ BUILD now declares support/async_env.dart, main not regenerated:
+  --check exit=1
+      STALE spike/bdd_sample/test/feature/bdd_test_main.dart
+      GEN_CHECK FAILED packages=1 stale=1 missing=0 orphaned=0
+  gen exit=0
+      GEN spike/bdd_sample: wrote 1, unchanged 2, removed 0
+  regenerated main:
+      4:import 'support/async_env.dart' as bdd_setup;
+      9:  setUpAll(bdd_setup.bddSetUpAll);
+  --check exit=0
+      GEN_CHECK ok packages=1
+  bazel test exit=0
+      //spike/bdd_sample:bdd_test                                              PASSED
+      Executed 1 out of 1 test: 1 test passes.
+=== A2. the async setup throws: proves the main awaits and runs it
+  bazel test exit=3
+        FAIL  (setUpAll)
+              StateError: verifier: async setup ran
+        FAIL  greeting_browse Greeting The greeting is shown [T-0001-AC1]
+        FAIL  greeting_browse Greeting Tapping the button says goodbye [T-0029-AC1]
+        FAIL  greeting_table Greeting texts Every label is on screen [T-0029-AC4]
+      INFO: Build completed, 1 test FAILED, 9 total actions
+      //spike/bdd_sample:bdd_test                                              FAILED
+      Executed 1 out of 1 test: 1 fails locally.
+=== B. BUILD reverted to util/greeting_env.dart, committed main still imports support/async_env.dart
+  --check exit=1
+      STALE spike/bdd_sample/test/feature/bdd_test_main.dart
+      GEN_CHECK FAILED packages=1 stale=1 missing=0 orphaned=0
+  bazel test exit=1
+      ERROR: /private/tmp/mc-verify-T-0086-probe2/spike/bdd_sample/BUILD.bazel:23:13: Compiling Dart kernel module spike/bdd_sample/bdd_test.flutter_entry.kmod failed: (Exit 1): dartaotruntime failed: error executing DartKernel command (from flutter_test rule target //spike/bdd_sample:bdd_test) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dartaotruntime bazel-out/darwin_arm64-opt-exec/bin/external/ai_rules_dart+/dart/private/tools/kernel_module.aot --kernel-worker ... (remaining 4 arguments skipped)
+      ERROR: Build did NOT complete successfully
+      //spike/bdd_sample:bdd_test                                     FAILED TO BUILD
+      Executed 0 out of 1 test: 1 fails to build.
+  restored: spike/bdd_sample identical to the clean tree
+=== C. BUILD declares the setup, committed main calls none (hand-edited main)
+      (no setup line left)
+  --check exit=1
+      STALE spike/bdd_sample/test/feature/bdd_test_main.dart
+      GEN_CHECK FAILED packages=1 stale=1 missing=0 orphaned=0
+  bazel test exit=3
+        FAIL  greeting_browse Greeting The greeting is shown [T-0001-AC1]
+        FAIL  greeting_browse Greeting Tapping the button says goodbye [T-0029-AC1]
+        FAIL  greeting_table Greeting texts Every label is on screen [T-0029-AC4]
+      INFO: Build completed, 1 test FAILED, 10 total actions
+      //spike/bdd_sample:bdd_test                                              FAILED
+      Executed 1 out of 1 test: 1 fails locally.
+  restored: spike/bdd_sample identical to the clean tree
+=== D. setup declared outside test/feature/ (macro rule)
+  --check exit=1
+      gen: BDD generation failed:
+      gen: BDD generation failed:
+      /var/folders/fj/1dh73k217x5gx70k2qwdlzr80000gn/T/mc-gen-check-yWLpfL/spike/bdd_sample/BUILD.bazel: mc_bdd_tests(setup = "test/support/env.dart") is not a file under test/feature/
+  bazel build exit=1
+      ERROR: Traceback (most recent call last):
+      ERROR: Skipping '//spike/bdd_sample:bdd_test': no such target '//spike/bdd_sample:bdd_test': target 'bdd_test' not declared in package 'spike/bdd_sample' defined by /private/tmp/mc-verify-T-0086-probe2/spike/bdd_sample/BUILD.bazel
+      ERROR: no such target '//spike/bdd_sample:bdd_test': target 'bdd_test' not declared in package 'spike/bdd_sample' defined by /private/tmp/mc-verify-T-0086-probe2/spike/bdd_sample/BUILD.bazel
+      ERROR: Build did NOT complete successfully
+  restored: spike/bdd_sample identical to the clean tree
+  final: spike/bdd_sample identical to the clean tree
+=== done

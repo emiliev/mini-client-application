@@ -1,5 +1,5 @@
 name: feature_form_wizard_package
-description: A form/wizard feature's package files - pubspec.yaml and l10n.yaml (T-0075). mcgen computes the dependency lists from the generated code's use-graph. BUILD.bazel is written only for a skeleton module (feature_form_wizard_build).
+description: A form/wizard feature's package files - pubspec.yaml and l10n.gen.yaml (T-0075). mcgen computes the dependency lists from the generated code's use-graph. BUILD.bazel is written only for a skeleton module (feature_form_wizard_build).
 version: 0.1.0
 
 # mcgen precomputes every value (plan 02 section 2.4); by hand:

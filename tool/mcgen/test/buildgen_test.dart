@@ -151,17 +151,17 @@ void main() {
       f.writeAsStringSync(
         before
             .replaceFirst(
-              '# Generator input only (V3-18)',
-              '# My own words about _stage.\n# Generator input only (V3-18)',
+              '# The Flutter-free hand-written files',
+              '# My own words about _PURE_SRCS.\n# The Flutter-free hand-written files',
             )
             .replaceFirst('    size = "small",\n', '    size = "large",\n'),
       );
       expect(mcgen(['buildgen', '--root', root.path]).code, 0);
       final after = _build(root);
-      expect(after, contains('# My own words about _stage.\n'));
+      expect(after, contains('# My own words about _PURE_SRCS.\n'));
       expect(after, isNot(contains('size = "large"')));
       expect(
-        after.replaceFirst('# My own words about _stage.\n', ''),
+        after.replaceFirst('# My own words about _PURE_SRCS.\n', ''),
         before,
       );
     });

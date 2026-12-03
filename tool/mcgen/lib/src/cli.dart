@@ -40,6 +40,7 @@ usage: mcgen <command> [options]
   gen [--check] [--force] <module|path>... render modules (--check: dry run, exit 1 on any diff)
   gen --out <dir> <module|path>            render one module into an empty directory
   gen [--no-analyze] ...                   gen runs the analyzer over what it writes (P-129); skip it when you analyse yourself
+  gen [--no-codegen] ...                   gen runs tool/gen.sh on the modules it writes (ADR-0019: generated code is committed)
   check [--all] [<module|path>...]         drift: hand edits, stale manifests, keep damage
   wire [--check] [--force] [<dir>...]      the shared app glue, from every spec (plan 02 section 2.8);
                                            with package dirs, only their flow scopes
@@ -105,6 +106,7 @@ int runMcgen(
       ..addFlag('check', negatable: false)
       ..addFlag('force', negatable: false)
       ..addFlag('analyze', defaultsTo: true)
+      ..addFlag('codegen', defaultsTo: true)
       ..addOption('out')
       ..addOption('bricks', hide: true);
   }
@@ -206,6 +208,7 @@ int runMcgen(
         force: opts.flag('force'),
         // On by default when gen writes; `--check` analyses only when asked.
         analyze: opts.flag('analyze') && !opts.flag('check'),
+        codegen: opts.flag('codegen'),
         out: o,
         err: e,
       ),
@@ -402,6 +405,7 @@ class _Session {
     required bool check,
     required bool force,
     required bool analyze,
+    bool codegen = true,
     required StringSink out,
     required StringSink err,
   }) {
@@ -426,12 +430,17 @@ class _Session {
       return 1;
     }
     var dirty = false;
+    // Codegen runs for every module of the call that is not ejected, clean
+    // or not: a clean module can still lack generated code (an earlier
+    // tool/gen.sh failed), and tool/gen.sh is a no-op when it is fresh.
+    final codegenDirs = <String>[];
     for (final (g, plan) in plans) {
       final dir = g.spec.moduleDir;
       for (final n in plan.notes) {
         out.writeln('$dir: $n');
       }
       if (plan.ejected) continue;
+      codegenDirs.add(dir);
       if (plan.clean) {
         out.writeln(check ? '$dir: up to date' : '$dir: no changes');
         continue;
@@ -452,11 +461,33 @@ class _Session {
       }
       if (!check) applyPlan(plan, p.join(root, dir));
     }
+    if (!check && codegen && codegenDirs.isNotEmpty) {
+      if (_codegen(codegenDirs, out, err) != 0) return 1;
+    }
     if (analyze) {
       final failed = _analyze(gens, plans, out, err);
       if (failed) return 1;
     }
     return check && dirty ? 1 : 0;
+  }
+
+  /// ADR-0019: the committed generated code (freezed, json, retrofit,
+  /// injectable, gen-l10n, BDD) of the modules of the call, through the repo's
+  /// one entry point, `tool/gen.sh`. A root without it (a test's temporary
+  /// tree) has nothing to run.
+  int _codegen(List<String> dirs, StringSink out, StringSink err) {
+    final script = p.join(root, 'tool', 'gen.sh');
+    if (!File(script).existsSync()) return 0;
+    final r = Process.runSync(script, dirs, workingDirectory: root);
+    out.write(r.stdout);
+    err.write(r.stderr);
+    if (r.exitCode != 0) {
+      err.writeln(
+        'mcgen gen: tool/gen.sh ${dirs.join(' ')} failed (exit ${r.exitCode}); '
+        'fix the spec or the generated sources, or pass --no-codegen',
+      );
+    }
+    return r.exitCode;
   }
 
   /// P-129: the analyzer over what gen generated (every module that gen

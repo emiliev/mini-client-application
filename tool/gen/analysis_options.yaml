@@ -1,0 +1,11 @@
+# tool/gen is a standalone package (not a pub workspace member), so it cannot
+# include package:mc_analysis; like tool/mcgen, this file must not include
+# anything a nested .dart_tool/package_config.json cannot resolve (P-117).
+analyzer:
+  language:
+    strict-casts: true
+    strict-raw-types: true
+    strict-inference: true
+
+formatter:
+  trailing_commas: preserve

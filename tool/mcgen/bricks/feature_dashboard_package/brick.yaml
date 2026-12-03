@@ -1,5 +1,5 @@
 name: feature_dashboard_package
-description: A dashboard feature's package files - pubspec.yaml and l10n.yaml (T-0076). mcgen computes the dependency lists from the generated code's use-graph. BUILD.bazel is the module's own (owned).
+description: A dashboard feature's package files - pubspec.yaml and l10n.gen.yaml (T-0076). mcgen computes the dependency lists from the generated code's use-graph. BUILD.bazel is the module's own (owned).
 version: 0.1.0
 
 # mcgen precomputes every value (plan 02 section 2.4); by hand:

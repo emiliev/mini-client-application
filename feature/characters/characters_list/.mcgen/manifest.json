@@ -1,8 +1,8 @@
 {
   "archetype": "list_detail",
   "files": {
-    "l10n.yaml": {
-      "hash": "354258658d4c3a41511935bdec58b8a8c49d720dc9ec62982130949662545129",
+    "l10n.gen.yaml": {
+      "hash": "0bab05d565d3e60a8544ab0c95ceab549869600db51d131b7eeeb7493104d3b3",
       "ownership": "managed"
     },
     "lib/characters_list.dart": {

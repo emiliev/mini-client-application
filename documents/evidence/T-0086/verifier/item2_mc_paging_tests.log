@@ -1,0 +1,19 @@
+INFO: Invocation ID: f4d79713-6ed7-4759-b447-d509fd6361c1
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 7 targets (0 packages loaded, 0 targets configured)
+Analyzing: 7 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 7 targets (1 packages loaded, 14 targets configured, 30 aspect applications).
+INFO: Found 1 target and 6 test targets...
+INFO: 7 processes: 2160 action cache hit, 1 internal, 6 darwin-sandbox.
+INFO: Build completed successfully, 7 total actions
+//utility/mc_paging:copywith_barrel_test                                 PASSED
+//utility/mc_paging:debounced_query_test                                 PASSED
+//utility/mc_paging:paged_state_test                                     PASSED
+//utility/mc_paging:paging_controller_test                               PASSED
+//utility/mc_paging:purity_test                                          PASSED
+//utility/mc_paging:search_history_test                                  PASSED
+
+Executed 6 out of 6 tests: 6 tests pass.

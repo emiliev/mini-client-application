@@ -1,5 +1,5 @@
 // The dashboard package files: pubspec.yaml (its lists come from the
-// generated files' imports plus the spec's `deps`), l10n.yaml, the ARBs and
+// generated files' imports plus the spec's `deps`), l10n.gen.yaml, the ARBs and
 // the `.feature` files. BUILD.bazel is the module's own (owned) until P2-08's
 // buildgen.
 
@@ -43,7 +43,7 @@ void emitPackage(
   final preamble = m.optionalText('pubspec.preamble');
   final libPackages = packagesOf(libSources);
   final testPackages = packagesOf(testSources);
-  for (final path in ['pubspec.yaml', 'l10n.yaml']) {
+  for (final path in ['pubspec.yaml', 'l10n.gen.yaml']) {
     ctx.deferred(path, (_) {
       String entry(String p) => ctx.packages.pubspecEntry(p);
       final lib = {

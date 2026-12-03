@@ -48,6 +48,10 @@ for mod in zz_db_a zz_db_b; do
   # buildgen`'s (T-0074): the module's own only, not the app's glue.
   step "mcgen wire $PROBE (its flow scope)" "${DART[@]}" run tool/mcgen/bin/mcgen.dart wire "$PROBE"
   step "mcgen buildgen $PROBE" "${DART[@]}" run tool/mcgen/bin/mcgen.dart buildgen "$PROBE"
+  # T-0086 (ADR-0019): gen ran tool/gen.sh already; wire's flow scope came
+  # after it, so generate once more and prove the committed shape is fresh.
+  step "tool/gen.sh $PROBE" tool/gen.sh "$PROBE"
+  step "tool/gen.sh --check $PROBE" tool/gen.sh --check "$PROBE"
   report "  - $(find "$PROBE" -type f | wc -l | tr -d ' ') files after generation"
   step "mcgen gen --check $mod (idempotent)" "${DART[@]}" run tool/mcgen/bin/mcgen.dart gen --check "$mod"
 done

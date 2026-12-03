@@ -1,6 +1,6 @@
-# T-0030 (U19): the paging kit. Pure Dart (R15); freezed runs as a Bazel action
-# through the rules_dart shim (T-0027).
-load("@rules_dart//dart:defs.bzl", "dart_codegen", "dart_library", "dart_test")
+# T-0030 (U19): the paging kit. Pure Dart (R15); its freezed parts are committed
+# (tool/gen.sh, ADR-0019).
+load("@rules_dart//dart:defs.bzl", "dart_library", "dart_test")
 load("//tool/bazel:defs.bzl", "MC_GENERATED_DART")
 
 package(default_visibility = ["//visibility:public"])
@@ -8,19 +8,6 @@ package(default_visibility = ["//visibility:public"])
 _PKG = "mc_paging"
 
 _LANG = "3.13"
-
-dart_codegen(
-    name = "_paged_state_freezed",
-    package_name = _PKG,
-    language_version = _LANG,
-    src = "lib/src/paged_state.dart",
-    generator_bin = "@rules_dart//dart/ext/freezed:shim",
-    output_suffixes = [".freezed.dart"],
-    deps = [
-        "//utility/mc_api_errors",
-        "@pub_deps//:freezed_annotation",
-    ],
-)
 
 _DEPS = [
     "//utility/mc_api_errors",
@@ -32,7 +19,7 @@ _DEPS = [
 dart_library(
     name = "mc_paging",
     package_name = _PKG,
-    srcs = glob(["lib/**/*.dart"], exclude = MC_GENERATED_DART) + [":_paged_state_freezed"],
+    srcs = glob(["lib/**/*.dart"]),
     language_version = _LANG,
     deps = _DEPS,
 )
@@ -92,25 +79,12 @@ dart_test(
 
 # T-0034-AC3: a freezed bloc state that holds `PagedState` keeps freezed's
 # default `copyWith`, deep copy included, through the barrel alone.
-dart_codegen(
-    name = "_holder_state_freezed",
-    package_name = _PKG,
-    language_version = _LANG,
-    src = "test/support/holder_state.dart",
-    generator_bin = "@rules_dart//dart/ext/freezed:shim",
-    output_suffixes = [".freezed.dart"],
-    deps = [
-        ":mc_paging",
-        "@pub_deps//:freezed_annotation",
-    ],
-)
-
 dart_test(
     name = "copywith_barrel_test",
     size = "small",
     srcs = [
         "test/support/holder_state.dart",
-        ":_holder_state_freezed",
+        "test/support/holder_state.freezed.dart",
     ],
     package_name = _PKG,
     language_version = _LANG,

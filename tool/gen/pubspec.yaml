@@ -1,0 +1,26 @@
+# T-0086 (ADR-0019): the one way to generate code in this repo. `tool/gen.sh`
+# runs `bin/gen.dart`. Standalone on purpose, like tool/mcgen (F-0065): not a
+# pub workspace member and not built by Bazel, so its lock never touches the
+# app's single-version resolution.
+#
+# The BDD generator (lib/src/bdd/, moved here from rules_dart patch 0003)
+# formats with dart_style and parses with bdd_widget_test; both are pinned to
+# the versions the Bazel action used (rules_dart's dart/ext/pubspec.lock @
+# e7163aa + patch 0003), so the output is byte for byte what it was.
+name: mc_gen
+description: Runs every code generator of the repo (freezed, json_serializable, retrofit, go_router_builder, injectable, gen-l10n, BDD) and checks the committed outputs.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  bdd_widget_test: 3.0.5
+  dart_style: 3.1.14
+  path: 1.9.1
+  pub_semver: 2.2.1
+  yaml: ^3.1.0
+
+dev_dependencies:
+  test: ^1.25.0

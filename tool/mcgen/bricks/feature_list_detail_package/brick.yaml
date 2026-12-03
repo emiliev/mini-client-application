@@ -1,5 +1,5 @@
 name: feature_list_detail_package
-description: A list-detail feature's package files - pubspec.yaml and l10n.yaml (T-0069). mcgen computes every list from the generated code's use-graph; BUILD.bazel is mcgen buildgen's (T-0074).
+description: A list-detail feature's package files - pubspec.yaml and l10n.gen.yaml (T-0069). mcgen computes every list from the generated code's use-graph; BUILD.bazel is mcgen buildgen's (T-0074).
 version: 0.1.0
 
 # mcgen precomputes every value (plan 02 section 2.4); by hand:

@@ -60,14 +60,14 @@ String? _resolve(String uri, String fromFile, String repoRoot) {
   return p.normalize(p.join(p.dirname(fromFile), uri));
 }
 
-/// The `output-class` of the l10n.yaml whose `output-localization-file` is
+/// The `output-class` of the l10n.gen.yaml whose `output-localization-file` is
 /// [file] (a gen-l10n output, absent from the checkout), or null.
 String? _l10nClassFor(String file) {
   var dir = p.dirname(file);
   while (p.basename(dir) != 'lib' && p.dirname(dir) != dir) {
     dir = p.dirname(dir);
   }
-  final yaml = File(p.join(p.dirname(dir), 'l10n.yaml'));
+  final yaml = File(p.join(p.dirname(dir), 'l10n.gen.yaml'));
   if (!yaml.existsSync()) return null;
   String? value(String key) => RegExp(
     '^$key:\\s*(\\S+)',
@@ -123,7 +123,7 @@ Set<String> _scan(
     if (target == null) continue;
     if (!File(target).existsSync()) {
       // Generated, so not in the checkout: gen-l10n's output declares the
-      // class its package's l10n.yaml names.
+      // class its package's l10n.gen.yaml names.
       final l10n = _l10nClassFor(target);
       if (l10n != null) out.add(l10n);
       continue;

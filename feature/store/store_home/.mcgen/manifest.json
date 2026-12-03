@@ -1,8 +1,8 @@
 {
   "archetype": "dashboard",
   "files": {
-    "l10n.yaml": {
-      "hash": "3b0fda1ff80e01f9750044ada56b5cdeada774afda46ace1923c34c66fad144c",
+    "l10n.gen.yaml": {
+      "hash": "bf13e623f15ec6bb92c482e44fc99154769c22dcec1de82970d5f0cd1a7fc236",
       "ownership": "managed"
     },
     "lib/src/di/di_initializer.dart": {

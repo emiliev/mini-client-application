@@ -1,0 +1,22 @@
+=== --check utility/mc_api_client
+  exit=1
+    STALE utility/mc_api_client/lib/src/api_page.g.dart
+    GEN_CHECK FAILED packages=1 stale=1 missing=0 orphaned=0
+=== --check feature/store/store_home
+  exit=0
+    GEN_CHECK ok packages=1
+=== --check --all
+  exit=1
+    STALE utility/mc_api_client/lib/src/api_page.g.dart
+    GEN_CHECK FAILED packages=78 stale=1 missing=0 orphaned=0
+=== write mode for the dependency only, then --check --all
+  gen utility/mc_api_client exit=0
+    GEN utility/mc_api_client: wrote 1, unchanged 0, removed 0
+=== --check utility/mc_api_client
+  exit=0
+    GEN_CHECK ok packages=1
+=== --check --all
+  exit=0
+    GEN_CHECK ok packages=78
+  restored: utility/mc_api_client identical to the clean tree
+=== done
