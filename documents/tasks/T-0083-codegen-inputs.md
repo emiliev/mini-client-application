@@ -59,3 +59,15 @@ Feature work stays paused. First confirm the root causes behind F-0082, then fix
 
 ## Log
 - 2026-11-28: Created and dispatched (TL), after the PO chose to fix the profiled root causes before resuming features.
+- 2026-11-28 (Engineer): root cause confirmed in the fork, written up per builder in F-0083 §Root cause.
+  - `dart_codegen.bzl:349-352` lists `library_dep_srcs` and every same-package `--dep` copy as inputs; summaries (`:310-315`) never changed the cache key.
+  - H5 is in the rules (same-package files always staged); no repo-side change is needed once reads are pruned.
+- 2026-11-28 (Engineer): fix as one fork commit: the shim records its reads (`IOOverrides`, `input_recorder.dart`) and writes `unused_inputs_list`; `dart_codegen` wires it for builder-shim generators under `//dart:codegen_prune_unused_inputs`.
+  - Exported as queue patch `0004` (it becomes `0005` after T-0084), listed in `MODULE.bazel`, no `.bazelrc.user`; `tool/rules_fork.sh check` passes.
+  - Fork tests pass: the new `//dart/ext:unused_inputs_test` and four analysis tests, plus `//dart/ext:builder_shim_test` and the codegen fixture tests.
+  - `test --lockfile_mode=error --disk_cache= //...`: 247/247 executed.
+- 2026-11-28 (Engineer): AC3.
+  - Adversarial suite (`tool/perf/t0083_checks.py adversarial`), 7/7 PASS: each case requires the expected re-run, named outputs that changed, and incremental == clean.
+  - Byte identity against `origin/main`: B1, B2 and B4 identical (only the codegen params files differ, by exactly the two new flags).
+  - `ab` mode added to `run_matrix.py`, with tests.
+- 2026-12-02 (Engineer): the counts run was killed by its 2 h background limit while B1's clean build ran on a saturated machine (load 139). It was started with `--smoke`, so no load gate was involved; the build itself ran 5,815 s. Added `--shared-machine` (counts only, no load wait or exclusivity, records flagged), with `test_T_0083_AC4_*`.
