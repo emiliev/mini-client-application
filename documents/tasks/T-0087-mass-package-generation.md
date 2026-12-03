@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress: waves 1 to 3 merged (43 modules; **114 packages, 54 features**); wave 4 next |
+| Status | In Progress: waves 1 to 4 merged (53 modules; **124 packages, 64 features**); wave 5 next |
 | Owner | crew: Engineer (Opus, worktree) |
 | Verification | ADR-0015: `/code-review`, one fix round, TL merge gates |
 | Branch | `fleet/T-0087-mass-package-generation` |
@@ -169,3 +169,26 @@ Go from 69 packages to the catalogue's size quickly. One command turns a catalog
 - The engineer's 20-run uncached flake check on 65 targets passed.
 - Tree after wave 3, with the corrected LOC classes: 114 packages, 54 features. Source: 33,646 hand and 30,290 scaffold. Tests: 64,450 hand and 19,363 scaffold. About 104,000 lines are committed generated code, 15,340 of them generated fixtures.
 - Wave step times (14 modules, shared machine): gen with analysis 160 s, `tool/gen.sh` 87 s, `--check` on the wave 206 s, `--check --all` 620 s.
+
+## Merge of wave 4 (TL)
+- 2026-12-03: wave 4 (`d135696c`) adds 10 `account` modules: `profile_overview`, `profile_avatar_picker`, `profile_achievements`, `settings_accessibility`, `settings_notifications`, `settings_language`, `settings_privacy`, `developer_menu`, `developer_feature_flags` and `developer_network_inspector`. The three exemplars are untouched.
+- **Six form flows were not generated, by design** (the engineer stopped, as instructed):
+  - `auth_sign_up`, `auth_password_reset` and `onboarding_welcome` must be reachable signed out, but `wire` routes every form wizard under `/me/<module>` behind the sign-in guard, and the skeleton stops without a session;
+  - `auth_reauth`, `profile_edit` and `onboarding_preferences` are a confirm step or an edit of an existing record, and the archetype only creates a new record.
+
+  The archetype needs a "no session" option and an "edit one record" mode. Filed as P-140.
+- Part A: `tool/gen.sh --check --since <ref>` checks the changed packages plus their dependents and falls back to everything on a tool, toolchain or lock change. Timings on a busy machine: nothing changed 4 s; one feature 101 s (4 packages); a fixture package 415 s (51); `mc_prelude` 561 s (91); `--all` 619 s (123).
+- One generator fix with a test: the settings skeleton's import order (the third emitter with this bug).
+- `/code-review` (low): one important finding. `--check --since` runs `git diff --name-only` with rename detection, so the package a file moved **out of** is never selected. It does not gate this merge (the merge gate runs `--check --all`); the fix (`--no-renames`, with a test) is the first step of wave 5.
+- Integrity checks passed:
+  - no stub navigators, no test removed or skipped;
+  - the lockfiles and patch queue unchanged; no `l10n.yaml`;
+  - the two `provider_contract_test`s now compare the hand-written sets with the hand-written manifest; the generated sets have their own manifest and `fixtures --check`.
+- The TL merged `--no-ff` (`8985358a`). Gates on the merge result:
+  - `rules_fork.sh check` and `tool/gen.sh --check --all` (665 s) pass;
+  - **429/429** with `--lockfile_mode=error`, lint, `mc_arch_check`, the sim build, the format gate and provenance pass;
+  - `T-0065-AC5_gates.sh`, the `tool/perf` unit tests and the `tool/loc` tests pass;
+  - `wire`, `buildgen`, `check --all`, `spec lint --all`, `gen --check` and `fixtures --check` are clean;
+  - the tree is clean.
+- The engineer's 20-run uncached flake check on 39 targets passed.
+- Noted for the PO or a later task: the developer menu, feature flags and network inspector are public routes in every build, with no debug-only gate (P-140).
