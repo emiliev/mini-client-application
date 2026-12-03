@@ -3,12 +3,14 @@
 - **Date:** 2026-11-28
 - **Author:** crew: Engineer (T-0083)
 - **Type:** Bug root cause
-- **Related:** T-0083, F-0082 (H1, H4, H5), U-0001, rules patch `ai_rules_dart/0004`, F-0028 §5, plan 04 KD-1
+- **Related:** T-0083, F-0082 (H1, H4, H5), U-0001 (the patch is stored there), F-0028 §5, plan 04 KD-1, ADR-0019
 
 ## Summary
+**Superseded by ADR-0019 before the timing A/B:** the PO decided to commit generated code and remove every code generator from our Bazel build, so this patch would change nothing for us. It is not in the rules queue; it is kept as U-0001's proposed fix.
+
 A `dart_codegen` action declared every transitive source of its deps as an input, also where an analyzer summary covered it, and the same-package files it stages. So a body-only edit anywhere in the closure re-ran the generator, with a byte-identical output.
 
-Patch `0004` makes the builder shim record every file the analyzer and the Builders open, and report the dependency sources it never opened as the action's `unused_inputs_list`. Bazel then drops those inputs from the action's cache key. This is correct by construction:
+The patch makes the builder shim record every file the analyzer and the Builders open, and report the dependency sources it never opened as the action's `unused_inputs_list`. Bazel then drops those inputs from the action's cache key. This is correct by construction:
 - only dependency sources can be pruned;
 - every read is recorded, through any path into `dart:io`;
 - a pruned input can only become needed through an edit to a file that was read, which re-runs the action and recomputes the list.
@@ -18,7 +20,7 @@ Results:
 - **Adversarial edits:** 7 of 7 re-run the right action and match a clean build (O3).
 - **Tests:** 247/247 uncached.
 - **Rebuilt sets:** see §Rebuilt sets.
-- **A/B timing:** **PENDING (AC)**.
+- **A/B timing:** not run (superseded by ADR-0019).
 
 ## Root cause per builder (AC1)
 How the action is assembled (`dart/private/dart_codegen.bzl` at the pin):
@@ -46,7 +48,7 @@ What each generator really reads (checked on `trivia_quiz` with the patch: the p
 
 With the patch, the rules prune by actual reads, so a narrower lane brings nothing more. **No repo-side change is needed**, and none was made.
 
-## The fix (patch `0004`, one upstream PR draft: U-0001)
+## The fix (one fork commit, one upstream PR draft: U-0001)
 - **`dart/ext/lib/input_recorder.dart` (new):**
   - an `IOOverrides` zone wraps every `File` and `Directory` constructed while the analyzer and the Builders run;
   - listings are wrapped too, because the VM creates listed entities without going through `File(path)`, and the analyzer's `PhysicalFolder` wraps them directly.
@@ -75,11 +77,12 @@ With the patch, the rules prune by actual reads, so a narrower lane brings nothi
   |---|---|---|---|---|---|
   | B1 sim app | 2,582 | **0** | 130 | **0** (349 flag lines) | 0 |
   | B2 device AOT | 1,074 | **0** | 130 | **0** (286) | 0 |
+  | B3 `test ... //...` (its own command line) | 16,450 | **0** | 134 | **0** (623) | 0 |
   | B4 `build --config=lint //...` | 17,355 | **0** | 135 | **0** (625) | 0 |
 
   - The `*-0.params` files are the codegen actions' worker flag files, that is, their command lines. They differ by exactly `--prunable-inputs <file>` and `--unused-inputs-list <file>`.
   - `*.codegen_prunable_inputs` and `*.codegen_unused_inputs` are new by design (260 to 270 files).
-  - B3 is not a separate row: its build outputs are those of `//...` without the lint aspect outputs, a subset of B4's (the same targets and kernels; B3 adds test runs, whose logs are not build outputs).
+  - B3 ran as a real `test` command, so its outputs are in the test configuration. Test logs are not build outputs and are not compared.
 - **Adversarial edits:** `tool/perf/t0083_checks.py adversarial`, log `documents/evidence/T-0083/T_0083_AC3_adversarial.log`.
   - The fixture is written into a private clone, built and deleted. It has:
     - a pure-Dart dependency package;
