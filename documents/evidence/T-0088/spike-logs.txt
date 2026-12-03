@@ -387,3 +387,35 @@ Mnemonics:
   DartAnalyzerSummary: 27
   DartKernel: 134
 
+
+################ aquery summary, deps(//utility/mc_ds_buttons:buttons_test), origin/main b3eca6eb (old pins + queue)
+Mnemonics:
+  FlutterExtractLibraryTags: 1
+  DartAnalyze: 1
+  TestRunner: 1
+  DartAnalyzerSdkSummary: 1
+  DartFormat: 1
+  DartFix: 1
+  FlutterAssetBundle: 1
+  DartKernelLink: 2
+  FlutterShaderCompile: 2
+  ExecutableSymlink: 2
+  DartPatchSnapshot: 6
+  DartCompile: 10
+  RepoMappingManifest: 14
+  SourceSymlinkManifest: 14
+  RunfilesTree: 14
+  DartImportCheck: 19
+  DartCopyTree: 24
+  DartAnalyzerSummary: 27
+  DartKernel: 97
+  FileWrite: 121
+  Symlink: 4153
+
+
+################ restore check (origin/main tree, own output base)
+rules_fork.sh check: 4 patch(es) apply strictly on pin e7163aab8f91; ai_rules_flutter queue empty, OK
+INFO: Found 653 targets...
+INFO: 104341 processes: 2253 disk cache hit, 102088 internal.
+INFO: Build completed successfully, 104341 total actions
+--config=profile on origin/main: 2 errors, the same two %workspace% profile-path errors as on the target (not a rules change)
