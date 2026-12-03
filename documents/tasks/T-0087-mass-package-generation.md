@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress: waves 1 and 2 merged (29 modules; **100 packages, 40 features**); wave 3 next |
+| Status | In Progress: waves 1 to 3 merged (43 modules; **114 packages, 54 features**); wave 4 next |
 | Owner | crew: Engineer (Opus, worktree) |
 | Verification | ADR-0015: `/code-review`, one fix round, TL merge gates |
 | Branch | `fleet/T-0087-mass-package-generation` |
@@ -136,3 +136,26 @@ Go from 69 packages to the catalogue's size quickly. One command turns a catalog
 - Tree after wave 2: 100 packages, 40 features. Source: 43,119 hand and 22,417 scaffold. Tests: 62,533 hand and 13,786 scaffold. About 72,300 lines are committed generated code.
 - **LOC note:** `tool/loc` counts `mcgen fixtures` output as hand-written (no manifest); 4,382 of the hand lines are generated fixture domains. Use each wave's "after" figure for the growth series. Filed in P-139.
 - 2026-12-03 (Engineer, wave 3 chronicle and library): 14 modules generated, lint clean, and passing; 3 IX skipped; tool/loc counts mcgen fixtures output as generated.fixtures; wave reports carry step times; two small generator fixes (DB owned imports, intent-test dart:async); the gates are green (403 of 403); the flake check passes 65 of 65 targets over 20 runs (F-0087 §11).
+
+## Merge of wave 3 (TL)
+- 2026-12-03: wave 3 (`2400a683`) adds 14 modules:
+  - 7 in `chronicle`: `events_list`, `events_details`, `events_search`, `events_chronology`, `events_participants`, `news_feed`, `news_article`;
+  - 7 in `library`: `library_favourites`, `library_reading_lists`, `library_collections`, `library_collection_stats`, `library_history`, `offline_downloads`, `insights_reading_stats`.
+
+  Skipped (IX): `events_crossover_map`, `trivia_daily`, `timelines_explorer`.
+- Also in the wave:
+  - `tool/loc` has a class for `mcgen fixtures` output (P-139 b done);
+  - `wave.sh` records per-step wall-clock times;
+  - events and news lists open their details modules.
+- Two generator fixes with tests: the import order in the dashboard's owned files, and an unused `dart:async` in a group's intent test.
+- `/code-review` (low): no findings.
+- Integrity checks passed: no stub navigators, no test removed or skipped, the lockfiles and patch queue unchanged, no `l10n.yaml`. The two changed `tool/loc` expectations only gain the new `fixtures` key.
+- The TL merged `--no-ff` (`3179805c`). Gates on the merge result:
+  - `rules_fork.sh check` and `tool/gen.sh --check --all` (616 s) pass;
+  - **403/403** with `--lockfile_mode=error`, lint, `mc_arch_check`, the sim build, the format gate and provenance pass;
+  - `T-0065-AC5_gates.sh`, the `tool/perf` unit tests and the `tool/loc` tests pass;
+  - `wire`, `buildgen`, `check --all`, `spec lint --all`, `gen --check` and `fixtures --check` are clean;
+  - the tree is clean.
+- The engineer's 20-run uncached flake check on 65 targets passed.
+- Tree after wave 3, with the corrected LOC classes: 114 packages, 54 features. Source: 33,646 hand and 30,290 scaffold. Tests: 64,450 hand and 19,363 scaffold. About 104,000 lines are committed generated code, 15,340 of them generated fixtures.
+- Wave step times (14 modules, shared machine): gen with analysis 160 s, `tool/gen.sh` 87 s, `--check` on the wave 206 s, `--check --all` 620 s.
