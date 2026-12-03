@@ -1,0 +1,17 @@
+base lines=45 after lines=44 identical=False
+--- base
++++ after
+@@ -10 +10 @@
+-  error - zz_verify/r3/lib/zzv_r3.dart:1:8 - Target of URI doesn't exist: '../../../../../../../zz_verify/r3/zzv_r3.dart_analyze.extpkgs/vfoo/lib/a.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist. - uri_does_not_exist
++  error - zz_verify/r3/lib/zzv_r3.dart:1:8 - Target of URI doesn't exist: '../../../../../../../external/+local_repository+zzv_ext/vfoo_a.dart_analyze_pkg/vfoo/lib/a.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist. - uri_does_not_exist
+@@ -38 +37,0 @@
+-Use --verbose_failures to see the command lines of failed build steps.
+@@ -40,4 +39,4 @@
+-analyzer_summary: <OB>/execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/zz_verify/r1/zzv_r1.dart_analyze.proj/src/zz_verify/r1/lib/zzv_r1.dart import '../../../../../../../zz_verify/c_super/zzv_c_super.dart_analyze.extpkgs/vfoo/lib/b.dart' is not a declared input.
+-analyzer_summary: <OB>/execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/zz_verify/r2/zzv_r2.dart_analyze.proj/src/zz_verify/r2/lib/zzv_r2.dart import '../../../../../../../zz_verify/ui/zzv_ui.dart_analyze.extpkgs/collection/lib/collection.dart' is not a declared input.
+-fix_runner: bazel-out/darwin_arm64-fastbuild/bin/zz_verify/r1/zzv_r1.dart_analyze.proj/src/zz_verify/r1/lib/zzv_r1.dart import '../../../../../../../zz_verify/c_super/zzv_c_super.dart_analyze.extpkgs/vfoo/lib/b.dart' is not a declared input.
+-fix_runner: bazel-out/darwin_arm64-fastbuild/bin/zz_verify/r2/zzv_r2.dart_analyze.proj/src/zz_verify/r2/lib/zzv_r2.dart import '../../../../../../../zz_verify/ui/zzv_ui.dart_analyze.extpkgs/collection/lib/collection.dart' is not a declared input.
++analyzer_summary: <OB>/execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/zz_verify/r1/zzv_r1.dart_analyze.proj/src/zz_verify/r1/lib/zzv_r1.dart import '../../../../../../../external/+local_repository+zzv_ext/vfoo_ab.dart_analyze_pkg/vfoo/lib/b.dart' is not a declared input.
++analyzer_summary: <OB>/execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/zz_verify/r2/zzv_r2.dart_analyze.proj/src/zz_verify/r2/lib/zzv_r2.dart import '../../../../../../../external/ai_rules_flutter++flutter+pub_deps__collection/collection.dart_analyze_pkg/collection/lib/collection.dart' is not a declared input.
++fix_runner: bazel-out/darwin_arm64-fastbuild/bin/zz_verify/r1/zzv_r1.dart_analyze.proj/src/zz_verify/r1/lib/zzv_r1.dart import '../../../../../../../external/+local_repository+zzv_ext/vfoo_ab.dart_analyze_pkg/vfoo/lib/b.dart' is not a declared input.
++fix_runner: bazel-out/darwin_arm64-fastbuild/bin/zz_verify/r2/zzv_r2.dart_analyze.proj/src/zz_verify/r2/lib/zzv_r2.dart import '../../../../../../../external/ai_rules_flutter++flutter+pub_deps__collection/collection.dart_analyze_pkg/collection/lib/collection.dart' is not a declared input.

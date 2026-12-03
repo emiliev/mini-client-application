@@ -1,0 +1,29 @@
+== step A (deps=[vbar]) exit=1
+   manifest on disk (71 bytes):
+     | ../../../external/+local_repository+zzv_ext/vbar.dart_analyze_pkg/vbar
+   vbar copy's secret.dart on disk: yes
+   guard refusals ('is not a declared input'): 0
+     >   error - zz_verify/st1/lib/zzv_st1.dart:1:8 - Target of URI doesn't exist: '../../../../../../../external/+local_repository+zzv_ext/vbar.dart_analyze_pkg/vbar/lib/secret.dart'. Try creating the file referenced by the UR
+     > INFO: 27 processes: 23 action cache hit, 25 internal, 1 darwin-sandbox, 1 worker.
+== step B (deps=[]) exit=1
+   manifest on disk (0 bytes):
+   vbar copy's secret.dart on disk: yes
+   guard refusals ('is not a declared input'): 2
+     > analyzer_summary: <OB>/execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/zz_verify/st1/zzv_st1.dart_analyze.proj/src/zz_verify/st1/lib/zzv_st1.dart import '../../../../../../../external/+local_repository+zzv_ext/vbar.d
+     > fix_runner: bazel-out/darwin_arm64-fastbuild/bin/zz_verify/st1/zzv_st1.dart_analyze.proj/src/zz_verify/st1/lib/zzv_st1.dart import '../../../../../../../external/+local_repository+zzv_ext/vbar.dart_analyze_pkg/vbar/lib/s
+     > INFO: 9 processes: 8 action cache hit, 8 internal, 1 worker.
+== step C (deps=[vbar]) exit=1
+   manifest on disk (71 bytes):
+     | ../../../external/+local_repository+zzv_ext/vbar.dart_analyze_pkg/vbar
+   vbar copy's secret.dart on disk: yes
+   guard refusals ('is not a declared input'): 0
+     >   error - zz_verify/st1/lib/zzv_st1.dart:1:8 - Target of URI doesn't exist: '../../../../../../../external/+local_repository+zzv_ext/vbar.dart_analyze_pkg/vbar/lib/secret.dart'. Try creating the file referenced by the UR
+     > INFO: 9 processes: 18 action cache hit, 7 internal, 1 darwin-sandbox, 1 worker.
+== step D (deps=[vfoo_a]) exit=1
+   manifest on disk (73 bytes):
+     | ../../../external/+local_repository+zzv_ext/vfoo_a.dart_analyze_pkg/vfoo
+   vbar copy's secret.dart on disk: yes
+   guard refusals ('is not a declared input'): 2
+     > analyzer_summary: <OB>/execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/zz_verify/st1/zzv_st1.dart_analyze.proj/src/zz_verify/st1/lib/zzv_st1.dart import '../../../../../../../external/+local_repository+zzv_ext/vbar.d
+     > fix_runner: bazel-out/darwin_arm64-fastbuild/bin/zz_verify/st1/zzv_st1.dart_analyze.proj/src/zz_verify/st1/lib/zzv_st1.dart import '../../../../../../../external/+local_repository+zzv_ext/vbar.dart_analyze_pkg/vbar/lib/s
+     > INFO: 8 processes: 20 action cache hit, 8 internal.

@@ -1,0 +1,7 @@
+side=after head=a975c3c191f29a090374785b9f17a74be5ff1547
+B4 exit=0
+aquery B4 exit=0
+aquery B3 exit=0
+B3 exit=0
+B1 exit=0
+done

@@ -1,0 +1,22 @@
+# Output of: bash scripts/stale_ext.sh <logs> base ; bash scripts/stale_ext.sh <logs> after
+# (--spawn_strategy=local, source mode, one output base per side; per-step logs: stale-ext-<side>-<step>.log)
+== base step 1 (deps=vfoo_a,vfoo_b) exit=1
+   .extpkgs on disk after the build: ./vfoo/lib/a.dart ./vfoo/lib/b.dart
+   extpkgs_manifest: vfoo/lib/a.dart vfoo/lib/b.dart
+   guard refusals: 0
+     >   error - zz_verify/st3/lib/zzv_st3.dart:2:8 - Target of URI doesn't exist: '../../../../../../../zz_verify/st3/zzv_st3.dart_analyze.extpkgs/vfoo/lib/b.dart'. ...
+== base step 2 (deps=vfoo_a) exit=1
+   .extpkgs on disk after the build: ./vfoo/lib/a.dart
+   extpkgs_manifest: vfoo/lib/a.dart
+   guard refusals: 1
+     > fix_runner: bazel-out/darwin_arm64-fastbuild/bin/zz_verify/st3/zzv_st3.dart_analyze.proj/src/zz_verify/st3/lib/zzv_st3.dart import '../../../../../../../zz_verify/st3/zzv_st3.dart_analyze.extpkgs/vfoo ... is not a declared input.
+== after step 1 (deps=vfoo_a,vfoo_b) exit=1
+   .extpkgs on disk after the build: ./vfoo/lib/a.dart ./vfoo/lib/b.dart
+   extpkgs_manifest: vfoo/lib/a.dart vfoo/lib/b.dart
+   guard refusals: 0
+     >   error - zz_verify/st3/lib/zzv_st3.dart:2:8 - Target of URI doesn't exist: '../../../../../../../zz_verify/st3/zzv_st3.dart_analyze.extpkgs/vfoo/lib/b.dart'. ...
+== after step 2 (deps=vfoo_a) exit=1
+   .extpkgs on disk after the build: (empty: the stale per-file links are gone, vfoo is now read from vfoo_a's shared copy)
+   extpkgs_manifest: (empty)
+   guard refusals: 1
+     > fix_runner: bazel-out/darwin_arm64-fastbuild/bin/zz_verify/st3/zzv_st3.dart_analyze.proj/src/zz_verify/st3/lib/zzv_st3.dart import '../../../../../../../zz_verify/st3/zzv_st3.dart_analyze.extpkgs/vfoo ... is not a declared input.

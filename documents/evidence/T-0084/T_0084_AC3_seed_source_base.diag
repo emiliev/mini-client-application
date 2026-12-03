@@ -1,0 +1,21 @@
+   info - zz_t0084_seed/pure/lib/seed_pure.dart:6:18 - Statement should be on a separate line. Try moving the statement to a new line. - always_put_control_body_on_new_line
+   info - zz_t0084_seed/ui/lib/seed_ui.dart:5:1 - Place 'dart:' imports before other imports. Try sorting the directives. - directives_ordering
+  error - zz_t0084_seed/pure/lib/seed_pure.dart:1:8 - Target of URI doesn't exist: 'package:collection/collection.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist. - uri_does_not_exist
+  error - zz_t0084_seed/ui/lib/seed_ui.dart:15:38 - The getter 'ltr' isn't defined for the type 'TextDirection'. Try importing the library that defines 'ltr', correcting the name to the name of an existing getter, or defining a getter or field named 'ltr'. - undefined_getter
+  error - zz_t0084_seed/ui/lib/seed_ui.dart:18:18 - The method 'Dio' isn't defined for the type 'seedWidget'. Try correcting the name to the name of an existing method, or defining a method named 'Dio'. - undefined_method
+  error - zz_t0084_seed/ui/lib/seed_ui.dart:18:3 - Undefined class 'Dio'. Try changing the name to the name of an existing class, or creating a class with the name 'Dio'. - undefined_class
+  error - zz_t0084_seed/ui/lib/seed_ui.dart:2:8 - Target of URI doesn't exist: 'package:dio/dio.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist. - uri_does_not_exist
+3 issues found.
+6 issues found.
+Changed zz_t0084_seed/pure/lib/seed_pure.dart
+Changed zz_t0084_seed/ui/lib/seed_ui.dart
+ERROR: <ws>/zz_t0084_seed/pure/BUILD.bazel:3:13: Analyzing Dart sources of //zz_t0084_seed/pure:seed_pure against summaries failed: (Exit 1): dartaotruntime failed: error executing DartAnalyze command (from aspects [<aspects>] on dart_library rule target //zz_t0084_seed/pure:seed_pure) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dartaotruntime bazel-out/<cfg>/bin/external/ai_rules_dart+/dart/private/tools/analyzer_summary.aot ... (remaining 1 argument skipped)
+ERROR: <ws>/zz_t0084_seed/pure/BUILD.bazel:3:13: Checking Dart formatting of //zz_t0084_seed/pure:seed_pure failed: (Exit 1): dart failed: error executing DartFormat command (from aspects [<aspects>] on dart_library rule target //zz_t0084_seed/pure:seed_pure) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dart bazel-out/<cfg>/bin/external/ai_rules_dart+/dart/private/tools/format_runner.dill ... (remaining 1 argument skipped)
+ERROR: <ws>/zz_t0084_seed/ui/BUILD.bazel:3:16: Analyzing Dart sources of //zz_t0084_seed/ui:seed_ui against summaries failed: (Exit 1): dartaotruntime failed: error executing DartAnalyze command (from aspects [<aspects>] on flutter_library rule target //zz_t0084_seed/ui:seed_ui) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dartaotruntime bazel-out/<cfg>/bin/external/ai_rules_dart+/dart/private/tools/analyzer_summary.aot ... (remaining 1 argument skipped)
+ERROR: <ws>/zz_t0084_seed/ui/BUILD.bazel:3:16: Checking Dart formatting of //zz_t0084_seed/ui:seed_ui failed: (Exit 1): dart failed: error executing DartFormat command (from aspects [<aspects>] on flutter_library rule target //zz_t0084_seed/ui:seed_ui) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dart bazel-out/<cfg>/bin/external/ai_rules_dart+/dart/private/tools/format_runner.dill ... (remaining 1 argument skipped)
+Formatted 1 file (1 changed) in <t> seconds.
+Formatted 1 file (1 changed) in <t> seconds.
+Use --verbose_failures to see the command lines of failed build steps.
+WARNING: Build option --@@ai_rules_dart+//dart:analyzer_summaries has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+warning - zz_t0084_seed/pure/lib/seed_pure.dart:10:17 - The type of 'a' can't be inferred; a type must be explicitly provided. Try specifying the type of the parameter. - inference_failure_on_untyped_parameter
+warning - zz_t0084_seed/ui/lib/seed_ui.dart:13:9 - The value of the local variable 'unused' isn't used. Try removing the variable or using it. - unused_local_variable
