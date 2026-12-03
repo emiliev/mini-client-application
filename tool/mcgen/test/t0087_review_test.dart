@@ -245,6 +245,16 @@ void main() {
   });
 
   group('T-0087-AC2 dashboard (review findings 8 and 10)', () {
+    test('T-0087-AC2 DB: a two-word section is named by its wire name in the scenarios and the env (wave 2)', () {
+      final c = Catalogue.load(mcgenDir);
+      final r = synthesise(c, c.byModule('series_progress')!, 7);
+      expect(r.text, contains("the {'continue_reading'} section is ready"));
+      expect(r.text, isNot(contains("{'continueReading'}")));
+      final env = r.ownedFiles['test/feature/util/series_progress_env.dart']!;
+      expect(env, contains("'continue_reading'"));
+      expect(env, isNot(contains("'continueReading'")));
+    });
+
     test('T-0087-AC2 DB: min_pure is the pure-file count less one', () {
       final c = Catalogue.load(mcgenDir);
       final spec = loadYaml(

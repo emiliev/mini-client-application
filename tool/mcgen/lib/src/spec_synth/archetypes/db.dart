@@ -31,6 +31,10 @@ class _Section {
 
   Nouns get n => Nouns(r);
   String get name => camelCase(s.name);
+
+  /// The section's analytics and key name: the managed vocabulary's
+  /// `wireName`, snake case (`continueReading` is `continue_reading`).
+  String get wire => snakeCase(name);
   String get pascal => pascalCase(s.name);
   String get fetch => 'fetch$pascal';
   String get first => r.titles.first;
@@ -118,7 +122,7 @@ SynthResult synthDashboard(SynthContext c) {
       'steps': [
         'When I open the $pageWords',
         'Then the sections are ${q(labels)}',
-        for (final x in sections) 'And the ${q(x.name)} section is ready',
+        for (final x in sections) 'And the ${q(x.wire)} section is ready',
         for (final x in sections)
           "And the backend received {1} requests for ${q('GET /v1/${x.r.path}')}",
       ],
@@ -130,12 +134,12 @@ SynthResult synthDashboard(SynthContext c) {
       'steps': [
         'Given the backend runs the scenario ${q('${failing.r.name}.server_error')}',
         'When I open the $pageWords',
-        'Then only the ${q(failing.name)} section shows an error',
-        'And the section ${q(failing.name)} was viewed {0} times',
+        'Then only the ${q(failing.wire)} section shows an error',
+        'And the section ${q(failing.wire)} was viewed {0} times',
         'When the backend recovers',
-        'And I tap Retry in the ${q(failing.name)} section',
-        'Then the ${q(failing.name)} section is ready',
-        'And the section ${q(failing.name)} was viewed {1} times',
+        'And I tap Retry in the ${q(failing.wire)} section',
+        'Then the ${q(failing.wire)} section is ready',
+        'And the section ${q(failing.wire)} was viewed {1} times',
       ],
     },
     {
@@ -143,9 +147,9 @@ SynthResult synthDashboard(SynthContext c) {
       'title': 'A tap hands the ${tapped.r.item} over to the app, once',
       'steps': [
         'When I open the $pageWords',
-        'And I tap ${q(tapped.first)} in the ${q(tapped.name)} section twice in quick succession',
+        'And I tap ${q(tapped.first)} in the ${q(tapped.wire)} section twice in quick succession',
         'Then the app was asked to open ${tapped.r.item} {${tapped.r.idBase}} {1} times',
-        'And the ${snakeCase(prefix).replaceAll('_', ' ')} tap was tracked with section ${q(tapped.name)}, kind ${q(tapped.n.camel)} and id ${q('${tapped.r.idBase}')}',
+        'And the ${snakeCase(prefix).replaceAll('_', ' ')} tap was tracked with section ${q(tapped.wire)}, kind ${q(snakeCase(tapped.n.camel))} and id ${q('${tapped.r.idBase}')}',
       ],
     },
     {
@@ -171,9 +175,9 @@ SynthResult synthDashboard(SynthContext c) {
         'title': 'An empty section says so and the others still show',
         'steps': [
           'When I open the $pageWords',
-          'Then the ${q(empty.name)} section shows ${q('No ${empty.r.items} right now.')}',
+          'Then the ${q(empty.wire)} section shows ${q('No ${empty.r.items} right now.')}',
           for (final x in sections)
-            if (x != empty) 'And the ${q(x.name)} section is ready',
+            if (x != empty) 'And the ${q(x.wire)} section is ready',
         ],
       },
     ],
@@ -451,7 +455,7 @@ String failureMessage(ApiFailure failure, McL10nCoreL10n core) =>
       .replaceAll('<<kc>>', kc)
       .replaceAll('<<stubs>>', stubs)
       .replaceAll('<<fallbacks>>', fallbacks)
-      .replaceAll('<<sections>>', sections.map((x) => "'${x.name}'").join(', '))
+      .replaceAll('<<sections>>', sections.map((x) => "'${x.wire}'").join(', '))
       .replaceAll(
         '<<register>>',
         [for (final s in sets) '  $s.forEach(McFixtureSets.register);']
