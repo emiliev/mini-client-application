@@ -70,3 +70,4 @@ Go from 69 packages to the catalogue's size quickly. One command turns a catalog
     - the dashboard emitter: import order.
   - The AC3 probe now includes both settings kinds and exits 0. 7 modules lint clean, with 20 of 20 test targets; the sim app builds; 41 of 41 `//app/...` tests pass; every `--check` is clean.
   - One existing test expectation changed: `wire_test`'s ejected-module note now names the module.
+- 2026-12-03 (Engineer, on T-0086): merged `origin/main` (`6de62ee4`) with no conflict; `wave.sh` follows ADR-0019's order and records the tree's size; `tool/gen` is a catalogue extra. The AC3 probe exits 0 on the new shape. All gates are green, and the 20-run flake check on the new targets passes (F-0087 §7).

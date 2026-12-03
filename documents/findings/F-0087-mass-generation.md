@@ -94,3 +94,28 @@ Of 100 features, 11 are built; 89 are not.
   It formats the owned files before writing anything, writes the spec last, and exits 1 on a formatter or file failure.
 - The DB `min_pure` is the pure-file count less one (`dbPureFiles`: 4 × N + 7).
 - `mcgen fixtures` deletes, and `--check` reports, the generated files no resource renders any more.
+
+## 7. On top of T-0086 (committed generated code, ADR-0019)
+- **The merge with T-0086 had no conflict.** The three generator fixes of §3 (route-test import, dashboard import order, settings routes) survive it, and T-0086's BUILD shape is kept. Nothing T-0087 writes needed converting:
+  - The fixture packages have no generator input. Their generated domains are hand-shaped Dart under `lib/src/generated/` (no `.g.dart`, `.freezed.dart` or `lib/src/l10n/` names), so `tool/gen.sh` never takes them for its outputs. `tool/gen.sh --check --all` is clean on 80 packages.
+  - The two generated packages already have T-0086's utility shape (`glob(["lib/**/*.dart"])`, no codegen rule).
+  - Synthesised modules get T-0086's shape from the archetypes' bricks and buildgen: `l10n.gen.yaml`, `mc_bdd_tests`, committed outputs.
+- **The wave's order** is ADR-0019's: `mcgen gen` (which runs `tool/gen.sh` on each module it writes), `wire`, `buildgen`, then `tool/gen.sh` on the modules and every wiring group, because `wire` rewrites their routes and DI. It ends with `tool/gen.sh --check` on those packages and `--check --all` once.
+- **What made synthesis harder:** nothing in the spec synth. Three smaller points:
+  - `tool/loc` reports generated LOC only as tree totals, not per module, so the wave report gives it per tree.
+  - The catalogue test had to learn the new `tool/gen` package (an `extras` row).
+  - Each new module now costs the generators once in `gen`'s analysis overlay and once more in `tool/gen.sh` (counts of steps, not times).
+- **Proof on the new shape (T-0087-AC3):**
+  - 7 modules lint clean and pass 20 of 20 targets;
+  - the sim app builds, and 41 of 41 `//app/...` tests pass;
+  - `tool/gen.sh --check` passes on the 14 changed packages and `--check --all` on the tree;
+  - the tree after the wave has 78 packages ([evidence](../evidence/T-0087/T-0087-AC3_synth_probe.md)).
+- **Flake check:** the new and changed fixture test targets pass 20 uncached runs each ([T-0087-flake_20.log](../evidence/T-0087/T-0087-flake_20.log)).
+- **The baseline the waves start from** (TL, clean builds on this Mac after T-0086):
+
+  | Build | After T-0086 | Before |
+  |---|---|---|
+  | sim app | 43.9 s, 4.1 GiB | 74.1 s, 13.9 GiB |
+  | test build | 116 s, 10.9 GiB | 157 s, 21.2 GiB |
+
+  `wave.sh` records each wave's package count and LOC by class (`tool/loc`), so profiling campaign 2 can relate them.
