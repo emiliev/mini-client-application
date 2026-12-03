@@ -327,3 +327,7 @@ X-04 and X-02 (AOT) are not urgent at this size: AOT is 13 s of 68 s clean, and 
   - Use BEP `wallTimeInMs` plus `Launch Blaze` for wall time.
   - Do not use `--batch` on Bazel 9.3 with multiplex workers.
   - Check power before every build: a laptop can lose AC mid-window.
+
+
+## TL correction, 2026-12-03 (from T-0084, F-0084)
+H3 said the per-file symlink staging is why a null build takes 3.3 to 4.0 s. That is only partly right. The largest family, the analyzer's external-package staging (560,691 of B4's 700,436 `Symlink` actions), is declared but **never runs**: it costs analysis time and server heap, not the warm null build. The links that do run are the codegen `pkg_roots` (86,850 of the 110,919 actions a clean B4 executes). Patch `0004` (T-0084) removes the first family; ADR-0019 (T-0086) removes the second together with the codegen actions.

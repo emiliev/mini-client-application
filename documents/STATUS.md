@@ -12,7 +12,7 @@ _Last updated: 2026-12-03 by Tech Lead_
 | **Verification** | Lean since 2026-11-27 ([ADR-0015](adr/0015-lean-verification.md)): no feature goldens, no mutation testing; it compiles and the tests pass |
 | **CI** | GitHub Actions (`.github/workflows/ci.yml`, `tool/ci/ci.sh`, 11 gates) on `main`, `fleet/**`, PRs and on demand; cold 44 min, warm 25 min (T-0068) |
 | **Merge gate** | TL `/code-review` (one fix round, important findings only), then the TL merge gates on the merge result ([ADR-0015](adr/0015-lean-verification.md)) |
-| **Active crew** | T-0084 Verifier (staging patch `0004`); T-0083 wrap-up; then T-0086 (Opus, committed generated code), T-0087 (Opus, mass generation), T-0088 (Opus, rules migration plan). Usage limits: at most 2 to 3 agents at once |
+| **Active crew** | T-0083 wrap-up; T-0086 (Opus, committed generated code), T-0087 (Opus, mass generation), T-0088 (Opus, rules migration plan). Usage limits: at most 2 to 3 agents at once |
 
 ## Now
 - Foundation wave done: T-0017 to T-0026 merged.
@@ -30,6 +30,7 @@ _Last updated: 2026-12-03 by Tech Lead_
 - **T-0042 merged:** `tool/ide_sync` puts generated code in the checkout, so the IDE, `fvm flutter run`, the debugger and hot reload work (README "Developing").
 - **T-0041 merged: `comics_details`, the second exemplar (SC).** A comic's page with cover, facts (localised), creators, cast, and a favourite that asks you to sign in. It is reachable from the characters preview and by `miniclient://app/comics/<id>`.
 - **SR/FW prerequisites merged:** search fixtures (T-0043), DS inputs (T-0044), the forms and wizard kit (T-0045), library fixtures (T-0047).
+- **T-0084 merged: queue patch `0004`** stages each external package once for `dart_analyze` ([F-0084](findings/F-0084-symlink-staging-root-cause.md)). `Symlink` actions: lint build 700,436 → 139,745 (−80 %), test build 493,587 → 37,037 (−92.5 %); server heap 546 → 372 MB; 18,246 first-party files byte-identical. An independent Verifier passed it.
 - **PO 2026-12-03: generated code gets committed (ADR-0019).** T-0086 moves every generator out of Bazel; T-0087 mass-generates packages from the plan 01 catalogue with a new `mcgen spec synth`; T-0088 plans the rules migration. Campaign 2 follows T-0086 and the first waves: clean and incremental build time, build memory, app memory on the simulator, and a dev session with the app running. Campaign 1's numbers are the "Bazel codegen" baseline; its remaining PENDING (AC) cells are dropped except where campaign 2 repeats them.
 - **T-0082 merged (partial): Bazel profiling campaign 1** ([F-0082](findings/F-0082-profiling-baseline.md)). On a tree about the size of S0, memory and incremental times already miss the S2 targets: whole-repo peak 21 to 22 GiB (target 8), a core body edit 18.8 s (target 6), a null build 3.3 to 4.0 s (target 1). The causes are in `ai_rules_dart`: codegen inputs (U-0001), a worker pool per shim (U-0002) and per-file symlink staging (U-0003). Cache portability, determinism and the revert control are clean. Clean ×3, arm T and the B3 edit timings wait for AC power.
 - **T-0080 merged:** `mcgen gen` analyses every non-exemplar module it generates (P-129), with a regression corpus. **The generator is ready for Phase E.**

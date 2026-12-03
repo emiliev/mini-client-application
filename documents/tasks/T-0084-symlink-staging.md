@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress |
+| Status | Done (merged 2026-12-03 `3d557e57`; Verifier PASS). The timed A/B (AC5) moves to profiling campaign 2 (P-133) |
 | Owner | crew: Engineer (Opus, worktree) |
 | Verification | ADR-0015 **exception (rules patch)**: `/code-review`, one fix round, a narrow Verifier on the patch, then the TL merge gates |
 | Branch | `fleet/T-0084-symlink-staging` |
@@ -98,3 +98,23 @@ Feature work stays paused. First confirm the root causes behind F-0082, then fix
 - (e) F-0082 H3 wording (TL-owned file).
 
 **Queue numbering:** T-0083 also exports 0004. Whichever merges second rebases its fork commit onto the merged queue and re-exports (README rule).
+
+## Merge (TL)
+- 2026-11-28: `/code-review` (medium) on `origin/main...8ef284bb`: 2 important issues (a stale `shared_pkgs_manifest.txt` trusted under unsandboxed workers; an O4 check that could pass having compared nothing) and one nit that weakened the AC3 evidence (the diagnostics normaliser). All three were fixed in one round (`a975c3c1`), delayed to 2026-12-02 by usage limits.
+- 2026-12-03: **narrow Verifier: PASS** (`923288b7`, `documents/evidence/T-0084/verifier/verification-report.md`), with its own probes:
+  - visibility is not widened (a three-owner split package; `package:` and relative imports; summary and source mode);
+  - diagnostics, fix, format and stamp outputs are identical;
+  - the stale-manifest hole is closed in every transition;
+  - 18,246 first-party files are byte-identical for B1, B3 and B4;
+  - the counts match exactly (B4 700,436 → 139,745 `Symlink` actions, B3 493,587 → 37,037);
+  - 23/23 fork tests pass, and three reverted behaviours make tests fail.
+- The Verifier's two documentation defects are corrected in F-0084 by a TL note: after the fix round a clean B4 runs 111,290 actions, not 110,919 (371 empty manifests), and the residual risk is closed.
+- Integrity checks passed: patches `0001` to `0003` and the lockfiles are unchanged; no test was deleted or skipped; `documents/upstream/` has no personal paths.
+- The TL merged `--no-ff` (`3d557e57`). Gates on the merge candidate (identical outside `documents/`):
+  - `rules_fork.sh check`: 4 patches apply strictly;
+  - 247/247 with `--lockfile_mode=error`, lint, `mc_arch_check`, the sim build, the format gate and provenance pass;
+  - `tool/perf` unit tests pass; mcgen gates pass (420 tests); every `--check` is clean;
+  - the tree is clean.
+- **AC5 (timed A/B) was not run**: no AC power window. It is folded into campaign 2 (P-133).
+- Not done here, by design: sharing the codegen `pkg_roots` links. ADR-0019 removes those actions altogether (T-0086).
+- The review nits and the Verifier's larger-tree risks are filed as P-134.

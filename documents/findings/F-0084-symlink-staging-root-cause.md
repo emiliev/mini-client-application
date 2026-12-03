@@ -112,3 +112,9 @@ Before = `origin/main` `39a43963`; after = the branch. Each side has its own fre
   - (c) The `project_staging.bzl` docstring and `external_package_placement` upstream are stale or dead since `f7a0b7c1`. This patch updates the docstring.
   - (d) O4 runs with a disk cache need `--remote_download_outputs=all`.
 - **Residual risk, documented:** a project that once had `shared_pkgs_manifest.txt` and later stages no external files at all no longer declares the file. Under `--spawn_strategy=local`, a stale copy can then remain in the exec root, and the guard would also accept relative imports into the shared copies it names. Those copies are declared outputs of other actions, not host files. Reaching them needs a first-party relative import climbing into `bazel-out/<cfg>/bin/external/…`. This is not possible sandboxed.
+
+
+## TL note, 2026-12-03 (after the fix round and the Verifier)
+- The fix round (`a975c3c1`) declares the guard manifest for every exec-root project, even when it is empty. So the numbers above move slightly: a clean B4 runs **111,290** actions, not 110,919 (371 empty manifests), and `FileWrite` is 13,806, not 13,434. The `Symlink` counts are unchanged.
+- **The residual risk described above is closed.** The Verifier reproduced every transition (shared copies → none → back, and a changed dependency set) with unsandboxed workers and with `--spawn_strategy=local`; the guard refuses the old copies each time.
+- The `pkg_roots` plan is overtaken by ADR-0019: T-0086 removes the codegen actions that create those links.
