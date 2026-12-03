@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress |
+| Status | In Progress: **part 1 merged** 2026-12-03 `4787e11f`; part 2 (the waves) running |
 | Owner | crew: Engineer (Opus, worktree) |
 | Verification | ADR-0015: `/code-review`, one fix round, TL merge gates |
 | Branch | `fleet/T-0087-mass-package-generation` |
@@ -71,3 +71,22 @@ Go from 69 packages to the catalogue's size quickly. One command turns a catalog
   - The AC3 probe now includes both settings kinds and exits 0. 7 modules lint clean, with 20 of 20 test targets; the sim app builds; 41 of 41 `//app/...` tests pass; every `--check` is clean.
   - One existing test expectation changed: `wire_test`'s ejected-module note now names the module.
 - 2026-12-03 (Engineer, on T-0086): merged `origin/main` (`6de62ee4`) with no conflict; `wave.sh` follows ADR-0019's order and records the tree's size; `tool/gen` is a catalogue extra. The AC3 probe exits 0 on the new shape. All gates are green, and the 20-run flake check on the new targets passes (F-0087 §7).
+
+## Merge of part 1 (TL)
+- 2026-12-03: `/code-review` (medium) on `origin/main...4f381260` found 8 important issues, in `wave.sh`, the SR, FW and LD synthesisers, `spec synth`'s write order, the fixtures cleanup and the dashboard bound. The engineer had also found three generator bugs that would have blocked the waves:
+  - an `unnecessary_import` in a wiring group's route test for form/wizard flows;
+  - the dashboard import order;
+  - `wire` not routing settings flows.
+
+  One fix round (`1b49787b`) fixed all eleven; the nits are P-137.
+- The merge was held until T-0086 landed, so the tooling adapted once. The rebase (`d8345c27`) had no conflicts; `wave.sh` follows the ADR-0019 order (gen, wire, buildgen, `tool/gen.sh`, then the checks).
+- Integrity checks passed: no test removed, no `// ignore:`, the lockfiles and the patch queue unchanged, no `l10n.yaml`.
+- The TL merged `--no-ff` (`4787e11f`). Gates on the merge result:
+  - `rules_fork.sh check` and `tool/gen.sh --check --all` pass;
+  - 249/249 with `--lockfile_mode=error`, lint, `mc_arch_check`, the sim build, the format gate and provenance pass;
+  - `T-0065-AC5_gates.sh` passes (mcgen 472 tests, `tool/gen` 44), and `tool/perf` unit tests pass;
+  - `wire`, `buildgen`, `check --all`, `spec lint --all`, `gen --check` and `fixtures --check` are clean;
+  - the tree is clean.
+- The engineer's 20-run uncached flake check on the 2 new and 4 changed test targets passed.
+- The catalogue lists **89 unbuilt features**: LD 31, SC 19, FW 12, IX 9, DB 6, SR 6, ST 6.
+- Part 2 starts with wave 1 (the `universe` group), per the PO's stated order. The rules migration (plan 06) stays a plan until the PO decides.
