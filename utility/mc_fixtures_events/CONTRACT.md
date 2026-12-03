@@ -14,7 +14,7 @@ This package is generated whole by `mcgen fixtures` from
 
 ### `events` (`EventsMockDomain`)
 
-An invented crossover event, with its year and how many issues it ran. 64 records, ids 340000 to 340063 in `name` order, from `Amber Accord` to `Willow Unraveling`.
+An invented crossover event, with its year and how many issues it ran. 64 records, ids 340000 to 340063 in `name` order, from `Ashen Accord` to `Velvet Unraveling`.
 
 | Route | Answer |
 |---|---|

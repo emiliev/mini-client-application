@@ -21,6 +21,8 @@ dart_library(
         "//utility/mc_fixtures_characters",
         "//utility/mc_fixtures_comics",
         "//utility/mc_fixtures_identity",
+        # T-0087: the generated articles carry an image (ApiImage).
+        "//utility/mc_media",
         "//utility/mc_mocked_backend",
     ],
 )

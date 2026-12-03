@@ -179,7 +179,7 @@ resources:
     image: banner
     favourite_kind: event
     words:
-      - [Amber, Cobalt, Gilded, Hollow, Lantern, Marble, Velvet, Willow]
+      - [Ashen, Ashfall, Ashgrove, Ashmark, Cobalt, Gilded, Lantern, Velvet]
       - [Accord, Convergence, Drift, Harvest, Long Night, Turning, Undertow, Unraveling]
     fields:
       - {name: year, type: int, min: 1981, max: 2025}
@@ -369,6 +369,25 @@ resources:
     fields:
       - {name: issueSpan, type: int, min: 3, max: 30}
       - {name: crossover, type: bool}
+
+  - name: articles
+    package: mc_fixtures_editorial
+    doc: An invented news article from the editorial desk, with its section and reading time.
+    item: article
+    items: articles
+    item_de: Artikel
+    items_de: Artikel
+    title: headline
+    id_base: 450000
+    image: picture
+    favourite_kind: article
+    words:
+      - [Behind the, Inside the, Notes on the, Ten facts about the, The return of the, Why we love the]
+      - [Ashen Accord, Brass Wardens, Cobalt Quarter, Frost Signal, Gilded Spire, Harbor Watch, Lantern Circle, Marble Yards, Silent Crossing, Velvet Drift]
+    fields:
+      - {name: section, type: String, values: [interviews, reviews, announcements, history, behind the scenes]}
+      - {name: minutes, type: int, min: 2, max: 18}
+      - {name: featured, type: bool}
 
 modules:
   - id: U01
@@ -1099,6 +1118,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
+    synth: {resource: events, title: {en: Events, de: Ereignisse}}
   - id: F025
     path: feature/events/events_details
     layer: feature
@@ -1109,6 +1129,7 @@ modules:
     size: M
     hand_loc: 3600
     test_loc: 2000
+    synth: {resource: events, title: {en: Event, de: Ereignis}}
   - id: F026
     path: feature/events/events_search
     layer: feature
@@ -1119,6 +1140,7 @@ modules:
     size: S
     hand_loc: 3500
     test_loc: 2000
+    synth: {resource: events, title: {en: Search events, de: Ereignisse suchen}}
   - id: F027
     path: feature/events/events_chronology
     layer: feature
@@ -1129,6 +1151,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
+    synth: {resource: events, title: {en: Chronology, de: Chronologie}}
   - id: F028
     path: feature/events/events_participants
     layer: feature
@@ -1139,6 +1162,7 @@ modules:
     size: S
     hand_loc: 2900
     test_loc: 1600
+    synth: {resource: events, title: {en: Participants, de: Beteiligte}}
   - id: F029
     path: feature/events/events_crossover_map
     layer: feature
@@ -1795,6 +1819,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
+    synth: {resource: articles, title: {en: News, de: Neuigkeiten}}
   - id: F091
     path: feature/news/news_article
     layer: feature
@@ -1805,6 +1830,7 @@ modules:
     size: M
     hand_loc: 3600
     test_loc: 2000
+    synth: {resource: articles, title: {en: Article, de: Artikel}}
   - id: F092
     path: feature/trivia/trivia_quiz
     layer: feature

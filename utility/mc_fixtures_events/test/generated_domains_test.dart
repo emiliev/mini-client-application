@@ -61,7 +61,7 @@ void main() {
       expect(_results(r), hasLength(20));
       expect(
         (_results(r).first! as Map<String, Object?>)['name'],
-        'Amber Accord',
+        'Ashen Accord',
       );
     });
 
@@ -70,19 +70,19 @@ void main() {
         domain,
         'GET',
         '/v1/events',
-        query: {'nameStartsWith': 'amber', 'orderBy': '-name'},
+        query: {'nameStartsWith': 'ashen', 'orderBy': '-name'},
       );
       expect(_results(r), hasLength(8));
       expect(
         (_results(r).first! as Map<String, Object?>)['name'],
-        'Amber Unraveling',
+        'Ashen Unraveling',
       );
     });
 
     test('one event by id, and 404 for an unknown id', () async {
       final found = await _send(domain, 'GET', '/v1/events/340000');
       expect(found.statusCode, 200);
-      expect((found.data! as Map<String, Object?>)['name'], 'Amber Accord');
+      expect((found.data! as Map<String, Object?>)['name'], 'Ashen Accord');
       final missing = await _send(domain, 'GET', '/v1/events/340064');
       expect(missing.statusCode, 404);
     });
