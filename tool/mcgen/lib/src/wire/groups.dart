@@ -160,6 +160,9 @@ class WiredFlow {
   late final String _flow;
   String? _idArg;
   String? _idType;
+
+  /// The id type a section-detail flow opens by (`TeamId`), else null.
+  String? get idType => spec.archetype == 'section_detail' ? _idType : null;
   bool _idIsInt = true;
 
   String get module => spec.module;
@@ -413,10 +416,11 @@ GroupPlan planGroups(
         spec: routeSpecs[g],
       ),
   ];
+  final targets = intentTargets([for (final g in groups) ...g.flows]);
   for (final g in groups.where((g) => g.generated)) {
     final spec = g.spec;
     if (spec == null) {
-      _emitGroup(root, g, locations);
+      _emitGroup(root, g, locations, targets);
     } else {
       g.files.addAll(emitSpecGroup(g, spec));
       g.carry.addAll(g.files.keys);
@@ -424,6 +428,7 @@ GroupPlan planGroups(
         emitFlowExtras(
           g,
           locations,
+          intents: targets,
           testFile: 'generated_routes_test.dart',
           routesGetter: '${camel(g.name)}GeneratedRoutes',
           routesImport:
@@ -462,7 +467,12 @@ Set<String> appLocationIdMethods(String root) {
   };
 }
 
-void _emitGroup(String root, WiringGroup g, Set<String> locations) {
+void _emitGroup(
+  String root,
+  WiringGroup g,
+  Set<String> locations,
+  Map<String, String> targets,
+) {
   final pkg = g.package;
   final dir = g.dir;
   final flows = g.flows;
@@ -490,6 +500,7 @@ void _emitGroup(String root, WiringGroup g, Set<String> locations) {
       '  go_router: 17.5.0',
       '  injectable: 3.0.0',
       '  mc_di: any',
+      if (groupNeedsSession(g)) '  mc_session: any',
     ]..sort()),
     '',
     'dev_dependencies:',
@@ -671,6 +682,7 @@ void _emitGroup(String root, WiringGroup g, Set<String> locations) {
   emitFlowExtras(
     g,
     locations,
+    intents: targets,
     testFile: 'routes_test.dart',
     routesGetter: g.routesGetter,
   );
@@ -679,9 +691,70 @@ void _emitGroup(String root, WiringGroup g, Set<String> locations) {
 /// The navigator skeletons (written once, then owned) and the drift test of
 /// [g]'s generated flows: a generated group's `test/routes_test.dart`, a
 /// spec-driven group's `test/generated_routes_test.dart` (T-0079).
+/// T-0087: where a generated navigator's `open<X>(<X>Id)` goes, by id type:
+/// the location of a routed section-detail flow that opens by that id (a
+/// `*_details` module first, else the first by name), as a Dart expression
+/// over `id.value`. Mass-generated navigators are not filled in by hand, so
+/// their skeleton has to be a working default.
+Map<String, String> intentTargets(List<WiredFlow> flows) {
+  final byId = <String, List<WiredFlow>>{};
+  for (final f in flows) {
+    final id = f.idType;
+    if (id == null || f.idDart != 'int') continue;
+    byId.putIfAbsent(id, () => []).add(f);
+  }
+  return {
+    for (final e in byId.entries)
+      e.key:
+          'GeneratedLocations.${(e.value..sort((a, b) {
+            final ad = a.module.endsWith('_details') ? 0 : 1;
+            final bd = b.module.endsWith('_details') ? 0 : 1;
+            return ad != bd ? ad - bd : a.module.compareTo(b.module);
+          })).first.target}(id.value)',
+  };
+}
+
+/// Whether a generated navigator of [g] signs in (`requestSignIn`), so the
+/// group depends on `mc_session` (T-0087).
+bool groupNeedsSession(WiringGroup g) => g.flows.any(
+  (f) => f.spec.navigator!.outbound.any((o) => o.name == 'requestSignIn'),
+);
+
+/// The `SignInPurpose` a generated navigator's `requestSignIn` names.
+String _signInPurpose(WiredFlow f) => switch (f.spec.archetype) {
+  'section_detail' => 'SignInPurpose.favourites',
+  'settings' => 'SignInPurpose.appearanceSync',
+  _ => 'null',
+};
+
+/// How a generated navigator's intent [name] with [args] navigates, and the
+/// expression a test expects the router to be at afterwards. Never an empty
+/// body and never a throw (T-0087): a target, else `AppLocations`, else the
+/// placeholder labelled with the intent.
+({String push, String expect}) intentRoute(
+  String name,
+  List<String> args,
+  Map<String, String> targets,
+  Set<String> locations,
+) {
+  final idArg = args.length == 1 && args.single.endsWith('Id');
+  final value = idArg ? 'id.value' : (args.length == 1 ? 'id' : '0');
+  String? location;
+  if (idArg && targets.containsKey(args.single)) {
+    location = targets[args.single];
+  } else if (args.length == 1) {
+    final loc = _locationFor(name, locations);
+    if (loc != null) location = 'AppLocations.$loc($value)';
+  }
+  final placeholderId = idArg ? 'id.value' : '0';
+  location ??= "AppLocations.placeholder($placeholderId, label: '$name')";
+  return (push: location, expect: location);
+}
+
 void emitFlowExtras(
   WiringGroup g,
   Set<String> locations, {
+  Map<String, String> intents = const {},
   required String testFile,
   required String routesGetter,
   String? routesImport,
@@ -699,6 +772,7 @@ void emitFlowExtras(
     g.owned.add(rel);
     final methods = <String>[];
     var async = false;
+    var session = false;
     for (final o in f.spec.navigator!.outbound) {
       final args = [
         for (final (i, a) in o.args.indexed)
@@ -711,23 +785,29 @@ void emitFlowExtras(
         final r when r.name == 'Future' || r.name == 'FutureOr' => '$r',
         final r => 'Future<$r>',
       };
-      final loc = o.returns == null && o.args.length == 1
-          ? _locationFor(o.name, locations)
-          : null;
+      final returnsBool = ret == 'Future<bool>' || ret == 'FutureOr<bool>';
       methods.add('');
       methods.add('  @override');
-      if (loc != null) {
-        async = true;
-        final value = o.args.single.endsWith('Id') ? 'id.value' : 'id';
+      if (o.name == 'requestSignIn' && returnsBool && o.args.isEmpty) {
+        // The app's sign-in, as the hand-written navigators do (T-0066).
+        session = true;
         methods.addAll([
-          '  $ret ${o.name}(${args.join(', ')}) {',
-          '    unawaited(routerRef.router.push(AppLocations.$loc($value)));',
-          '  }',
+          '  $ret ${o.name}() => requestAppSignIn(',
+          '    routerRef: routerRef,',
+          '    session: _session,',
+          '    purpose: ${_signInPurpose(f)},',
+          '  );',
         ]);
-      } else if (o.returns == null) {
+      } else if (o.returns == null || returnsBool) {
+        async = true;
+        final route = intentRoute(o.name, o.args, intents, locations);
         methods.addAll([
-          '  $ret ${o.name}(${args.join(', ')}) {',
-          '    // No location for this intent yet: this file is yours, map it here.',
+          if (o.returns == null)
+            '  $ret ${o.name}(${args.join(', ')}) {'
+          else
+            '  $ret ${o.name}(${args.join(', ')}) async {',
+          '    unawaited(routerRef.router.push(${route.push}));',
+          if (returnsBool) '    return false;',
           '  }',
         ]);
       } else {
@@ -744,16 +824,22 @@ void emitFlowExtras(
       if (async) "import 'dart:async';",
       if (async) '',
       "import 'package:app_core/app_core.dart';",
-      "import 'package:injectable/injectable.dart';",
       "import 'package:${f.module}/${f.module}.dart';",
+      "import 'package:injectable/injectable.dart';",
+      if (session) "import 'package:mc_session/mc_session.dart';",
       '',
       '/// ${f.module}\'s way out of the feature: its intents become routes. It',
-      '/// asks [routerRef] for the live router at each call.',
+      '/// asks [routerRef] for the live router at each call. An intent with no',
+      '/// target yet opens the placeholder, labelled with its name (T-0087).',
       '@LazySingleton(as: ${f.navigator})',
       'class ${f.navigator}Impl implements ${f.navigator} {',
-      '  ${f.navigator}Impl(this.routerRef);',
+      if (session)
+        '  ${f.navigator}Impl(this.routerRef, this._session);'
+      else
+        '  ${f.navigator}Impl(this.routerRef);',
       '',
       '  final RouterRef routerRef;',
+      if (session) '  final SessionReader _session;',
       ...methods,
       '}',
       '',
@@ -764,11 +850,24 @@ void emitFlowExtras(
     for (final f in flows)
       if (f.result != null) f,
   ];
+  // T-0087-AC4: every intent of every generated navigator navigates.
+  final intentFlows = [
+    for (final f in flows)
+      if (f.spec.navigator!.outbound.isNotEmpty) f,
+  ];
+  final signIn = intentFlows.any(
+    (f) => f.spec.navigator!.outbound.any((o) => o.name == 'requestSignIn'),
+  );
+  final intentTests = <String>[
+    for (final f in intentFlows) ..._intentTest(f, pkg, intents, locations),
+  ];
   g.files['$dir/test/$testFile'] = [
     wireHeader.trimRight(),
     '',
+    if (intentFlows.isNotEmpty) ...["import 'dart:async';", ''],
     "import 'package:app_core/app_core.dart';",
-    if (resultFlows.isNotEmpty) "import 'package:flutter/material.dart';",
+    if (resultFlows.isNotEmpty || intentFlows.isNotEmpty)
+      "import 'package:flutter/material.dart';",
     "import 'package:flutter_test/flutter_test.dart';",
     // The barrel: the generated group's routes, and the targets a result
     // flow's test fakes.
@@ -780,7 +879,17 @@ void emitFlowExtras(
     if (resultFlows.isEmpty) ?routesImport,
     "import 'package:go_router/go_router.dart';",
     if (resultFlows.isNotEmpty) "import 'package:mc_di/mc_di.dart';",
-    for (final f in resultFlows) imp(f),
+    // A feature's barrel only where the test names its types: a result
+    // flow's fakes, or an intent's id argument.
+    for (final f in {
+      ...resultFlows,
+      for (final f in intentFlows)
+        if (f.spec.navigator!.outbound.any((o) => o.args.isNotEmpty)) f,
+    })
+      imp(f),
+    for (final f in intentFlows)
+      "import 'package:$pkg/src/navigators/${f.module}_navigator_impl.dart';",
+    if (signIn) "import 'package:mc_session/mc_session.dart';",
     '',
     for (final f in resultFlows) ...[
       '/// Stands in for ${f.module}\'s flow: one tap completes it.',
@@ -814,6 +923,17 @@ void emitFlowExtras(
       '}',
       '',
     ],
+    if (signIn) ...[
+      '/// Nobody is signed in: `requestSignIn` opens the sign-in screen.',
+      'class _SignedOut implements SessionReader {',
+      '  @override',
+      '  bool get isSignedIn => false;',
+      '',
+      '  @override',
+      '  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);',
+      '}',
+      '',
+    ],
     'void main() {',
     for (final f in resultFlows) ...[
       "  testWidgets('the ${f.module} route returns its flow\\'s result to the caller (GeneratedFlows)', (tester) async {",
@@ -836,6 +956,7 @@ void emitFlowExtras(
       '  });',
       '',
     ],
+    ...intentTests,
     "  test('every GeneratedLocations entry of the ${g.name} group equals its typed route', () {",
     for (final f in flows)
       for (final (loc, route) in f.driftRows) '    expect($loc, $route);',
@@ -892,3 +1013,66 @@ String generatedLocations(GroupPlan plan) => [
   ],
   '',
 ].join('\n').replaceAll('\n\n}', '\n}');
+
+/// T-0087-AC4: a widget test that calls every intent of [f]'s generated
+/// navigator and checks the router went where the skeleton says: a target,
+/// an `AppLocations` route, the placeholder, or the sign-in screen.
+List<String> _intentTest(
+  WiredFlow f,
+  String pkg,
+  Map<String, String> intents,
+  Set<String> locations,
+) {
+  final outbound = f.spec.navigator!.outbound;
+  final signIn = outbound.any((o) => o.name == 'requestSignIn');
+  final body = <String>[];
+  for (final o in outbound) {
+    if (o.name == 'requestSignIn') {
+      body.addAll([
+        '    unawaited(navigator.requestSignIn());',
+        '    await tester.pumpAndSettle();',
+        '    expect(Uri.parse(at()).path, Uri.parse(AppLocations.signIn()).path);',
+        "    router.go('/');",
+        '    await tester.pumpAndSettle();',
+      ]);
+      continue;
+    }
+    final callArgs = [
+      for (final a in o.args)
+        a.endsWith('Id') ? 'const ${f.prefix}.$a(1)' : null,
+    ];
+    if (callArgs.contains(null)) continue;
+    final route = intentRoute(o.name, o.args, intents, locations);
+    final call = 'navigator.${o.name}(${callArgs.join(', ')})';
+    body.addAll([
+      if (o.returns == null) '    $call;' else '    unawaited($call);',
+      '    await tester.pumpAndSettle();',
+      "    expect(at(), ${route.expect.replaceAll('id.value', '1')});",
+      "    router.go('/');",
+      '    await tester.pumpAndSettle();',
+    ]);
+  }
+  return [
+    "  testWidgets('T-0087-AC4 every intent of ${f.module}\\'s navigator pushes a route', (tester) async {",
+    '    final router = GoRouter(',
+    // Any location of up to three segments matches, so the test sees where
+    // a push went whatever the app's routes are.
+    '      routes: [',
+    "        GoRoute(path: '/', builder: (context, state) => const SizedBox()),",
+    "        GoRoute(path: '/:s1', builder: (context, state) => const SizedBox(), routes: [",
+    "          GoRoute(path: ':s2', builder: (context, state) => const SizedBox(), routes: [",
+    "            GoRoute(path: ':s3', builder: (context, state) => const SizedBox()),",
+    '          ]),',
+    '        ]),',
+    '      ],',
+    '    );',
+    '    addTearDown(router.dispose);',
+    '    await tester.pumpWidget(MaterialApp.router(routerConfig: router));',
+    '    final routerRef = RouterRef()..attach(router);',
+    '    final navigator = ${f.navigator}Impl(routerRef${signIn ? ', _SignedOut()' : ''});',
+    '    String at() => router.state.uri.toString();',
+    ...body,
+    '  });',
+    '',
+  ];
+}

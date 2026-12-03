@@ -366,6 +366,10 @@ void main() {
   test('AppLocations match the typed routes', () {
     expect(AppLocations.home, const HomeRoute().location);
     expect(AppLocations.placeholder(7), const PlaceholderRoute(id: 7).location);
+    expect(
+      AppLocations.placeholder(7, label: 'openRelease'),
+      const PlaceholderRoute(id: 7, label: 'openRelease').location,
+    );
   });
 
   test('all 7 wirings are composed', () {

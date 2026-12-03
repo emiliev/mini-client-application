@@ -8,8 +8,13 @@ abstract final class AppLocations {
   static const String home = '/';
 
   /// The placeholder detail route (T-0021), the deep-link probe until real
-  /// features exist.
-  static String placeholder(int id) => '/placeholder/$id';
+  /// features exist. A generated navigator whose intent has no target yet
+  /// opens it with [label], the intent's name (T-0087), so a tap always
+  /// lands somewhere that says what it meant.
+  static String placeholder(int id, {String? label}) => Uri(
+    path: '/placeholder/$id',
+    queryParameters: label == null ? null : {'label': label},
+  ).toString();
 
   /// The search (T-0046), starting with [query] when given (encoded as a
   /// query parameter). Equals `SearchRoute(q: query).location` in

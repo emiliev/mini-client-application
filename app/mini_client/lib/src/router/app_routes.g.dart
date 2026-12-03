@@ -44,14 +44,17 @@ mixin $HomeRoute on GoRouteData {
 }
 
 mixin $PlaceholderRoute on GoRouteData {
-  static PlaceholderRoute _fromState(GoRouterState state) =>
-      PlaceholderRoute(id: int.parse(state.pathParameters['id']!));
+  static PlaceholderRoute _fromState(GoRouterState state) => PlaceholderRoute(
+    id: int.parse(state.pathParameters['id']!),
+    label: state.uri.queryParameters['label'],
+  );
 
   PlaceholderRoute get _self => this as PlaceholderRoute;
 
   @override
   String get location => GoRouteData.$location(
     '/placeholder/${Uri.encodeComponent(_self.id.toString())}',
+    queryParams: {if (_self.label != null) 'label': _self.label},
   );
 
   @override

@@ -44,6 +44,7 @@ class WireOutput {
     this.before, {
     this.owned = false,
     this.delete = false,
+    this.refresh = false,
   });
 
   /// Root-relative.
@@ -57,10 +58,14 @@ class WireOutput {
   /// A file wire wrote before and no longer generates.
   final bool delete;
 
+  /// An owned file as wire first wrote it, rewritten from today's skeleton
+  /// (`wire --refresh-owned`, T-0087).
+  final bool refresh;
+
   bool get changed => delete
       ? before != null
       : owned
-      ? before == null
+      ? before == null || (refresh && content != before)
       : content != before;
 
   String get firstDifference {
@@ -208,6 +213,7 @@ WireResult wireAll(
   DartFormatter formatter, {
   WireConfig config = const WireConfig(),
   List<String>? only,
+  bool refreshOwned = false,
 }) {
   final index = RepoIndex.scan(root);
   if (only != null) {
@@ -289,6 +295,22 @@ WireResult wireAll(
 
   dart[appWiringsPath] = appWirings(groups);
   final formatted = formatter.formatAll(dart);
+  // `--refresh-owned`: an owned file nobody edited (its hash is still the
+  // first write's) is rewritten from today's skeleton; an edited one is
+  // left alone (T-0087).
+  final refreshed = <String>{};
+  if (refreshOwned) {
+    for (final g in groups.generated) {
+      final old = previous[g.dir];
+      for (final f in g.owned) {
+        final before = _read(root, f);
+        final first = old?.owned[p.posix.relative(f, from: g.dir)];
+        if (before != null && first != null && _hash(before) == first) {
+          refreshed.add(f);
+        }
+      }
+    }
+  }
   for (final e in formatted.entries) {
     final before = _read(root, e.key);
     out.add(
@@ -297,6 +319,7 @@ WireResult wireAll(
         carry.contains(e.key) ? carryProse(e.value, before) : e.value,
         before,
         owned: owned.contains(e.key),
+        refresh: refreshed.contains(e.key),
       ),
     );
   }
@@ -312,7 +335,7 @@ WireResult wireAll(
         rel,
         groupDeps(
           text,
-          add: [for (final f in g.flows) f.module],
+          add: _groupAdds(g, text, previous[g.dir]),
           remove: previous[g.dir]?.deps ?? const [],
         ),
         text,
@@ -337,14 +360,18 @@ WireResult wireAll(
     }.toList()..sort();
     final ownedHashes = {
       for (final f in (g.owned.toList()..sort()))
-        rel(f): old?.owned[rel(f)] ?? _hash(formatted[f] ?? g.files[f]!),
+        rel(f): refreshed.contains(f)
+            ? _hash(formatted[f] ?? g.files[f]!)
+            : old?.owned[rel(f)] ?? _hash(formatted[f] ?? g.files[f]!),
     };
     final marker = WireMarker(
       g.name,
       [for (final f in g.flows) f.module],
       managed,
       ownedHashes,
-      deps: g.spec == null ? const [] : [for (final f in g.flows) f.module],
+      deps: g.spec == null
+          ? const []
+          : _groupAdds(g, _read(root, '${g.dir}/pubspec.yaml') ?? '', old),
       fromSpec: g.spec != null,
     );
     out.add(
@@ -462,13 +489,21 @@ int runWire(
   WireConfig config = const WireConfig(),
   List<String>? only,
   bool force = false,
+  bool refreshOwned = false,
   required bool check,
   required StringSink out,
   required StringSink err,
 }) {
   final WireResult result;
   try {
-    result = wireAll(root, specs, formatter, config: config, only: only);
+    result = wireAll(
+      root,
+      specs,
+      formatter,
+      config: config,
+      only: only,
+      refreshOwned: refreshOwned,
+    );
   } on StateError catch (x) {
     err.writeln('mcgen wire: ${x.message}');
     return 1;
@@ -519,3 +554,15 @@ int runWire(
   );
   return check && stale > 0 ? 1 : 0;
 }
+
+/// What wire adds to a spec-driven group's pubspec: its generated flows'
+/// packages, and `mc_session` when a generated navigator signs in and the
+/// group's own pubspec does not have it already (or wire added it before),
+/// so a hand-written dependency is never taken over (T-0087).
+List<String> _groupAdds(WiringGroup g, String pubspec, WireMarker? old) => [
+  for (final f in g.flows) f.module,
+  if (groupNeedsSession(g) &&
+      (!pubspec.contains('\n  mc_session:') ||
+          (old?.deps.contains('mc_session') ?? false)))
+    'mc_session',
+];
