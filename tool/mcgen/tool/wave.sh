@@ -3,14 +3,17 @@
 # features (or a domain group), in the checkout or a throwaway copy of it:
 #   1. mcgen fixtures                 (the catalogue resources' mocked domains)
 #   2. mcgen spec synth <module>...   (kept when a spec exists, unless --resynth)
-#   3. mcgen gen <module>...          (with its analysis, F-0080)
+#   3. mcgen gen <module>...          (its analysis, F-0080, and tool/gen.sh on
+#                                      each module it writes, ADR-0019)
 #   4. mcgen wire; mcgen buildgen     (the shared glue and the BUILD files)
-#   5. tool/gen.sh, when it exists    (ADR-0019: the committed generated code)
+#   5. tool/gen.sh <the modules and the wiring groups>, once more: wire can
+#      change a module's injectable config and a group's routes
 #   6. fvm dart pub get --offline     (new workspace members; the lockfile must not change)
 #   7. bazel build --config=lint and bazel test over the modules (--keep_going)
 #   8. with --app: the sim app build and //app/... tests (the catalogue screen)
 #   9. the idempotence checks: gen --check, wire --check, buildgen --check,
-#      fixtures --check (and tool/gen.sh --check when it exists)
+#      fixtures --check, tool/gen.sh --check on the wave's packages, and
+#      tool/gen.sh --check --all once
 # and reports, per module: synthesised, generated, analysed, lint-clean,
 # tests passed, and LOC by class (tool/loc). Counts only, no times.
 #
@@ -182,8 +185,19 @@ if [[ ${#GENNED[@]} -gt 0 ]]; then
 fi
 step "mcgen wire" wire mcg wire
 step "mcgen buildgen" buildgen mcg buildgen
-if [[ -x "$ROOT/tool/gen.sh" ]]; then
-  step "tool/gen.sh (committed generated code, ADR-0019)" gensh bash -c "cd '$ROOT' && tool/gen.sh"
+# The packages whose generated code the wave changes: its modules and the
+# wiring groups (wire rewrites their routes and DI).
+GENDIRS=()
+for m in ${GENNED[@]+"${GENNED[@]}"}; do
+  d="$(cd "$ROOT" && find feature -mindepth 2 -maxdepth 2 -type d -name "$m" | head -1)"
+  if [[ -n "$d" ]]; then GENDIRS+=("$d"); fi
+done
+for d in "$ROOT"/app/wiring/*_wiring; do GENDIRS+=("app/wiring/$(basename "$d")"); done
+if [[ ! -x "$ROOT/tool/gen.sh" ]]; then
+  report "- **FAIL**: tool/gen.sh is missing (ADR-0019)"
+  rc=1
+else
+  step "tool/gen.sh on ${#GENDIRS[@]} package(s), after wire (ADR-0019)" gensh bash -c "cd '$ROOT' && tool/gen.sh ${GENDIRS[*]}"
 fi
 before_lock="$(shasum "$ROOT/pubspec.lock" | cut -d' ' -f1)"
 step "fvm dart pub get --offline" pubget bash -c "cd '$ROOT' && ${DART[*]} pub get --offline"
@@ -216,7 +230,8 @@ step "mcgen wire --check" wirecheck mcg wire --check
 step "mcgen buildgen --check" buildgencheck mcg buildgen --check
 step "mcgen fixtures --check" fixturescheck mcg fixtures --check
 if [[ -x "$ROOT/tool/gen.sh" ]]; then
-  step "tool/gen.sh --check" genshcheck bash -c "cd '$ROOT' && tool/gen.sh --check"
+  step "tool/gen.sh --check on the wave's packages" genshcheck bash -c "cd '$ROOT' && tool/gen.sh --check ${GENDIRS[*]}"
+  step "tool/gen.sh --check --all" genshall bash -c "cd '$ROOT' && tool/gen.sh --check --all"
 fi
 
 # LOC by class (tool/loc), per module.
@@ -257,6 +272,34 @@ PY
   arch="$(grep -m1 '^archetype:' "$ROOT/${d:-/nonexistent}/mcgen.yaml" 2>/dev/null | cut -d' ' -f2)"
   report "| $m | ${arch:--} | $(get "$m" synth no) | $(get "$m" gen -) | $lint | $tests | $loc |"
 done
+
+# The wave's size, for the profiling campaign: packages and LOC by class of
+# the whole tree after the wave (tool/loc), so waves can be compared.
+python3 -I - "$LOG/loc.json" "$ROOT" >> "$REPORT" <<'PY'
+import json, os, sys
+try:
+    d = json.load(open(sys.argv[1]))
+except Exception:
+    print('\n## The tree after the wave\n\n(tool/loc did not run)'); sys.exit()
+mods = d.get('modules', [])
+if isinstance(mods, dict):
+    mods = list(mods.values())
+real = [m for m in mods if not m.get('synthetic')]
+tiers = {}
+for m in real:
+    tiers[m.get('tier', '?')] = tiers.get(m.get('tier', '?'), 0) + 1
+t = d.get('totals', {})
+print('\n## The tree after the wave (tool/loc)\n')
+print('- packages: %d (%s)' % (len(real), ', '.join('%s %d' % kv for kv in sorted(tiers.items()))))
+def flat(prefix, v):
+    if isinstance(v, dict):
+        for k, x in sorted(v.items()):
+            yield from flat(prefix + [k], x)
+    elif isinstance(v, int):
+        yield ('.'.join(prefix), v)
+for k, v in flat([], t):
+    print('- %s: %d' % (k, v))
+PY
 
 if [[ ${#PATTERNS[@]} -gt 0 && -f "$LOG/test.log" ]]; then
   report "" "## Test targets" "" '```'
