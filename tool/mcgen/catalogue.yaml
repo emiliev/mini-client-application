@@ -262,6 +262,114 @@ resources:
       - {name: year, type: int, min: 1962, max: 2025}
       - {name: pages, type: int, min: 1, max: 40}
 
+  - name: issues
+    package: mc_fixtures_comics
+    doc: An invented comic issue, with its format, its page count and the year it came out.
+    item: issue
+    items: issues
+    item_de: Ausgabe
+    items_de: Ausgaben
+    title: title
+    id_base: 390000
+    image: cover
+    favourite_kind: issue
+    words:
+      - [Ashgrove, Ashmoor, Ashvale, Brindle, Copperline, Driftwood, Everfall, Ironbark]
+      - ["#1", "#2", "#3", "#4", "#5", "#6", "#7", "#8", "#9", "#10", "#11", "#12"]
+    fields:
+      - {name: format, type: String, values: [ongoing, limited, one-shot, annual]}
+      - {name: pages, type: int, min: 20, max: 64}
+      - {name: year, type: int, min: 1962, max: 2025}
+      - {name: variantCovers, type: int, min: 0, max: 6}
+  - name: releases
+    package: mc_fixtures_comics
+    doc: A week of the release calendar, with how many issues come out that week.
+    item: release
+    items: releases
+    item_de: Neuerscheinung
+    items_de: Neuerscheinungen
+    title: title
+    id_base: 400000
+    image: banner
+    words:
+      - [April, August, December, February, January, July, June, March, May, November, October, September]
+      - [week 1, week 2, week 3, week 4, week 5]
+    fields:
+      - {name: issues, type: int, min: 4, max: 40}
+      - {name: year, type: int, min: 2024, max: 2026}
+      - {name: highlighted, type: bool}
+  - name: comic_filters
+    package: mc_fixtures_comics
+    doc: A comic filter a reader saved, by era and format.
+    item: filter
+    items: filters
+    item_de: Filter
+    items_de: Filter
+    title: name
+    id_base: 410000
+    words:
+      - [Bronze age, Golden age, Modern age, Silver age]
+      - [annuals, limited series, one-shots, ongoing series]
+    fields:
+      - {name: matches, type: int, min: 0, max: 400}
+    create:
+      id_prefix: cf
+      fields:
+        - {name: name, label: Filter name, label_de: Filtername, max: 40, example: Silver age team-ups}
+        - {name: format, label: Format, label_de: Format, max: 30, example: one-shots}
+  - name: runs
+    package: mc_fixtures_comics
+    doc: An invented comic series (a run of issues), with its status and how many issues it has.
+    item: run
+    items: runs
+    item_de: Reihe
+    items_de: Reihen
+    title: title
+    id_base: 420000
+    image: cover
+    favourite_kind: series
+    words:
+      - [Lanternfall, Lanterngate, Lanternmoor, Northwind, Oakhaven, Quillstone, Ravenhollow, Silverbrook]
+      - [Adventures, Annals, Chronicles, Diaries, Files, Journals, Legends, Mysteries, Records, Saga, Stories, Tales]
+    fields:
+      - {name: status, type: String, values: [ongoing, completed, on hiatus, announced]}
+      - {name: issueCount, type: int, min: 1, max: 120}
+      - {name: startYear, type: int, min: 1962, max: 2025}
+  - name: stories
+    package: mc_fixtures_comics
+    doc: An invented story, with the issue it starts in and how many parts it has.
+    item: story
+    items: stories
+    item_de: Geschichte
+    items_de: Geschichten
+    title: title
+    id_base: 430000
+    image: cover
+    favourite_kind: story
+    words:
+      - [Hollow, Last, Midnight, Night, Paper, The Glass, The Green, The Grey]
+      - [Bargain, Crossing, Debt, Echo, Errand, Ferry, Garden, Harvest, Inheritance, Key, Lantern, Mirror]
+    fields:
+      - {name: parts, type: int, min: 1, max: 12}
+      - {name: startIssue, type: int, min: 1, max: 300}
+      - {name: tone, type: String, values: [adventure, mystery, comedy, drama, horror]}
+  - name: arcs
+    package: mc_fixtures_comics
+    doc: A story arc that runs across comics, with the issues it spans.
+    item: arc
+    items: arcs
+    item_de: Handlungsbogen
+    items_de: Handlungsbögen
+    title: name
+    id_base: 440000
+    image: banner
+    words:
+      - [Ashen, Broken, Crimson, Distant, Endless, Fading, Gentle, Hidden]
+      - [Arc, Chapter, Cycle, Era, Run, Saga, Season, Trilogy]
+    fields:
+      - {name: issueSpan, type: int, min: 3, max: 30}
+      - {name: crossover, type: bool}
+
 modules:
   - id: U01
     path: utility/mc_analysis
@@ -834,6 +942,7 @@ modules:
     size: L
     hand_loc: 6800
     test_loc: 3900
+    synth: {resource: issues, title: {en: Comics, de: Comics}}
   - id: F011
     path: feature/comics/comics_details
     layer: feature
@@ -854,6 +963,7 @@ modules:
     size: M
     hand_loc: 4400
     test_loc: 2500
+    synth: {resource: issues, title: {en: Search comics, de: Comics suchen}}
   - id: F013
     path: feature/comics/comics_reader
     layer: feature
@@ -874,6 +984,7 @@ modules:
     size: S
     hand_loc: 2900
     test_loc: 1600
+    synth: {resource: issues, title: {en: Credits, de: Mitwirkende}}
   - id: F015
     path: feature/comics/comics_variants
     layer: feature
@@ -884,6 +995,7 @@ modules:
     size: S
     hand_loc: 2900
     test_loc: 1600
+    synth: {resource: issues, title: {en: Variant covers, de: Varianten}}
   - id: F016
     path: feature/comics/comics_release_calendar
     layer: feature
@@ -894,6 +1006,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
+    synth: {resource: releases, title: {en: Release calendar, de: Erscheinungskalender}}
   - id: F017
     path: feature/comics/comics_cast
     layer: feature
@@ -904,6 +1017,7 @@ modules:
     size: S
     hand_loc: 2900
     test_loc: 1600
+    synth: {resource: issues, title: {en: Cast, de: Besetzung}}
   - id: F018
     path: feature/comics/comics_filter_picker
     layer: feature
@@ -914,6 +1028,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3200
+    synth: {resource: comic_filters, title: {en: Filter comics, de: Comics filtern}, fields: [name, format]}
   - id: F019
     path: feature/series/series_list
     layer: feature
@@ -924,6 +1039,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
+    synth: {resource: runs, title: {en: Series, de: Serien}}
   - id: F020
     path: feature/series/series_details
     layer: feature
@@ -934,6 +1050,7 @@ modules:
     size: M
     hand_loc: 3600
     test_loc: 2000
+    synth: {resource: runs, title: {en: Series, de: Serie}}
   - id: F021
     path: feature/series/series_search
     layer: feature
@@ -944,6 +1061,7 @@ modules:
     size: S
     hand_loc: 3500
     test_loc: 2000
+    synth: {resource: runs, title: {en: Search series, de: Serien suchen}}
   - id: F022
     path: feature/series/series_issues
     layer: feature
@@ -954,6 +1072,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
+    synth: {resource: issues, title: {en: Issues, de: Ausgaben}}
   - id: F023
     path: feature/series/series_progress
     layer: feature
@@ -964,6 +1083,12 @@ modules:
     size: M
     hand_loc: 5600
     test_loc: 2800
+    synth:
+      title: {en: Reading progress, de: Lesefortschritt}
+      sections:
+        - {name: continueReading, resource: issues, label: Continue reading, de: Weiterlesen}
+        - {name: following, resource: runs, label: Series I follow, de: Gefolgte Serien}
+        - {name: creators, resource: creators, label: Creators, de: Kreative}
   - id: F024
     path: feature/events/events_list
     layer: feature
@@ -1067,6 +1192,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
+    synth: {resource: issues, title: {en: Bibliography, de: Bibliografie}}
   - id: F034
     path: feature/stories/stories_list
     layer: feature
@@ -1077,6 +1203,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
+    synth: {resource: stories, title: {en: Stories, de: Geschichten}}
   - id: F035
     path: feature/stories/stories_details
     layer: feature
@@ -1087,6 +1214,7 @@ modules:
     size: S
     hand_loc: 2900
     test_loc: 1600
+    synth: {resource: stories, title: {en: Story, de: Geschichte}}
   - id: F036
     path: feature/stories/stories_search
     layer: feature
@@ -1097,6 +1225,7 @@ modules:
     size: S
     hand_loc: 3500
     test_loc: 2000
+    synth: {resource: stories, title: {en: Search stories, de: Geschichten suchen}}
   - id: F037
     path: feature/stories/stories_arcs
     layer: feature
@@ -1107,6 +1236,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
+    synth: {resource: arcs, title: {en: Story arcs, de: Handlungsbögen}}
   - id: F038
     path: feature/teams/teams_list
     layer: feature

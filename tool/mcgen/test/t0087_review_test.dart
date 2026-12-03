@@ -1,8 +1,10 @@
 // T-0087 review round: each finding of the part 1 review has a test here
 // that failed on the code before the fix.
 
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
 import 'package:mcgen/mcgen.dart' show listTree, runMcgen;
 import 'package:mcgen/src/catalogue/catalogue.dart';
 import 'package:mcgen/src/spec_synth/archetypes/db.dart' show dbPureFiles;
@@ -74,14 +76,24 @@ Directory _wireRoot(String tag) {
   return root;
 }
 
-/// Writes [module]'s synthesised spec (seed 7) into [root] at its tree path.
+/// Writes [module]'s synthesised spec (seed 7) into [root] at its tree path,
+/// and removes a navigator skeleton the repo already has for it (copied with
+/// the wiring packages), so wire writes it fresh.
 void _synthInto(Directory root, String module, {Catalogue? catalogue}) {
+  for (final d in Directory(p.join(root.path, 'app/wiring')).listSync()) {
+    final impl = File(
+      p.join(d.path, 'lib/src/navigators/${module}_navigator_impl.dart'),
+    );
+    if (impl.existsSync()) impl.deleteSync();
+  }
   final c = catalogue ?? Catalogue.load(mcgenDir);
   final m = c.byModule(module)!;
   File(p.join(root.path, m.treePath, 'mcgen.yaml'))
     ..parent.createSync(recursive: true)
     ..writeAsStringSync(synthesise(c, m, 7).text);
 }
+
+String _sha256(String text) => sha256.convert(utf8.encode(text)).toString();
 
 Run _bash(List<String> args) {
   final r = Process.runSync('bash', args, workingDirectory: repoRoot);
@@ -245,6 +257,16 @@ void main() {
   });
 
   group('T-0087-AC2 dashboard (review findings 8 and 10)', () {
+    test('T-0087-AC2 DB: a two-word section is named by its wire name in the scenarios and the env (wave 2)', () {
+      final c = Catalogue.load(mcgenDir);
+      final r = synthesise(c, c.byModule('series_progress')!, 7);
+      expect(r.text, contains("the {'continue_reading'} section is ready"));
+      expect(r.text, isNot(contains("{'continueReading'}")));
+      final env = r.ownedFiles['test/feature/util/series_progress_env.dart']!;
+      expect(env, contains("'continue_reading'"));
+      expect(env, isNot(contains("'continueReading'")));
+    });
+
     test('T-0087-AC2 DB: min_pure is the pure-file count less one', () {
       final c = Catalogue.load(mcgenDir);
       final spec = loadYaml(
@@ -407,6 +429,148 @@ void main() {
       expect(notes, hasLength(2));
       expect(notes.toSet(), hasLength(2), reason: 'unique per module: $notes');
       expect(notes.first, startsWith('characters_compare is not wired: '));
+    });
+  });
+
+  group('T-0087-AC4 generated navigators are working defaults (wave 2 review)', () {
+    String impl(Directory root, String group, String module) => readFile(
+      root,
+      'app/wiring/${group}_wiring/lib/src/navigators/${module}_navigator_impl.dart',
+    );
+
+    test('T-0087-AC4 a list opens its domain\'s details module, and the details page signs in through the app', () {
+      final root = _wireRoot('nav');
+      for (final m in ['teams_list', 'teams_details', 'locations_list']) {
+        _synthInto(root, m);
+      }
+      final w = mcgen(['wire', '--root', root.path]);
+      expect(w.code, 0, reason: '$w');
+      final list = impl(root, 'universe', 'teams_list');
+      expect(
+        list,
+        contains(
+          'routerRef.router.push(GeneratedLocations.teamsDetails(id.value))',
+        ),
+      );
+      final details = impl(root, 'universe', 'teams_details');
+      expect(details, contains('requestAppSignIn('));
+      expect(details, contains('purpose: SignInPurpose.favourites,'));
+      expect(details, contains('final SessionReader _session;'));
+      // No details module over locations here: the placeholder, labelled.
+      expect(
+        impl(
+          root,
+          'universe',
+          'locations_list',
+        ).replaceAll(RegExp(r'\s+'), ' '),
+        contains("AppLocations.placeholder(id.value, label: 'openLocation')"),
+      );
+      for (final m in ['teams_list', 'teams_details', 'locations_list']) {
+        final text = impl(root, 'universe', m);
+        expect(text, isNot(contains('UnimplementedError')), reason: m);
+        expect(text, isNot(contains('map it here.')), reason: m);
+      }
+    });
+
+    test('T-0087-AC4 an intent with no argument and no target opens the labelled placeholder', () {
+      final root = _wireRoot('navrows');
+      _synthInto(root, 'settings_privacy');
+      expect(mcgen(['wire', '--root', root.path]).code, 0);
+      final text = impl(root, 'account', 'settings_privacy');
+      expect(
+        text.replaceAll(RegExp(r'\s+'), ' '),
+        contains("AppLocations.placeholder(0, label: 'openConsent')"),
+      );
+    });
+
+    test('T-0087-AC4 the group test calls every intent of every generated navigator', () {
+      final root = _wireRoot('navtest');
+      _synthInto(root, 'teams_list');
+      _synthInto(root, 'teams_details');
+      expect(mcgen(['wire', '--root', root.path]).code, 0);
+      final test = readFile(
+        root,
+        'app/wiring/universe_wiring/test/generated_routes_test.dart',
+      );
+      expect(
+        test,
+        contains(
+          "T-0087-AC4 every intent of teams_list\\'s navigator pushes a route",
+        ),
+      );
+      expect(test, contains('navigator.openTeam(const teams_list.TeamId(1));'));
+      expect(
+        test,
+        contains('expect(at(), GeneratedLocations.teamsDetails(1));'),
+      );
+      expect(test, contains('unawaited(navigator.requestSignIn());'));
+    });
+
+    test('T-0087-AC4 wire --refresh-owned rewrites an unedited navigator skeleton and never an edited one', () {
+      final root = _wireRoot('refresh');
+      _synthInto(root, 'teams_list');
+      _synthInto(root, 'locations_list');
+      expect(mcgen(['wire', '--root', root.path]).code, 0);
+      const dir = 'app/wiring/universe_wiring/lib/src/navigators';
+      // An old skeleton, as an earlier wire wrote it: rewrite it in place and
+      // record its hash as the first write's.
+      final markerPath = 'app/wiring/universe_wiring/.mcgen/wire.json';
+      const old = '// an old skeleton\n';
+      writeFile(root, '$dir/teams_list_navigator_impl.dart', old);
+      final marker = readFile(root, markerPath);
+      final teamsKey = 'lib/src/navigators/teams_list_navigator_impl.dart';
+      final hash = RegExp('"${RegExp.escape(teamsKey)}": "([0-9a-f]+)"')
+          .firstMatch(marker)!
+          .group(1)!;
+      final oldHash = _sha256(old);
+      writeFile(root, markerPath, marker.replaceFirst(hash, oldHash));
+      // An edited one: different from its recorded first write.
+      writeFile(root, '$dir/locations_list_navigator_impl.dart', '// mine\n');
+      final r = mcgen(['wire', '--refresh-owned', '--root', root.path]);
+      expect(r.code, 0, reason: '$r');
+      expect(
+        readFile(
+          root,
+          '$dir/teams_list_navigator_impl.dart',
+        ).replaceAll(RegExp(r'\s+'), ' '),
+        contains("label: 'openTeam'"),
+        reason: 'rewritten from today\'s skeleton',
+      );
+      expect(
+        readFile(root, '$dir/locations_list_navigator_impl.dart'),
+        '// mine\n',
+      );
+      expect(mcgen(['wire', '--check', '--root', root.path]).code, 0);
+    });
+
+    test('T-0087-AC4 a generated section-detail module catches a failing navigator in the favourite sign-in; the exemplars stay byte for byte', () {
+      final root = _utilityRoot('guard');
+      expect(
+        mcgen(['spec', 'synth', '--root', root.path, 'teams_details']).code,
+        0,
+      );
+      expect(
+        mcgen([
+          'gen',
+          '--no-analyze',
+          '--no-codegen',
+          '--root',
+          root.path,
+          'teams_details',
+        ]).code,
+        0,
+      );
+      final bloc = readFile(
+        root,
+        'feature/teams/teams_details/lib/src/presentation/bloc/team_favourite_bloc.dart',
+      );
+      expect(bloc, contains('Future<bool> _signIn() async {'));
+      expect(bloc, contains('addError(error, stackTrace);'));
+      expect(bloc, contains('if (!await _signIn() || !_session.isSignedIn) {'));
+      for (final m in ['comics_details', 'characters_details']) {
+        final c = mcgen(['gen', '--check', '--root', repoRoot, m]);
+        expect(c.code, 0, reason: '$m: $c');
+      }
     });
   });
 }

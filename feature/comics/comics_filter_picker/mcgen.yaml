@@ -1,0 +1,214 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F018: Multi-step filter picker; completes with a filter result
+# Archetype FW/M, the shape of zz_fw_probe: one step per field, a review, one POST.
+# Seed 0x47f3f801e8309e74. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: comics_filter_picker
+tier: feature
+archetype: form_wizard
+ownership: mixed
+size_class: M
+description: "Multi-step filter picker; completes with a filter result (synthesised from the catalogue, resource comic_filters)."
+deps: [mc_api_client]
+dev_deps: [mc_fixtures_comics, mc_fixtures_identity, mc_mocked_backend]
+navigator:
+  name: ComicsFilterPickerNavigator
+  doc: |-
+    What comics_filter_picker needs from outside. It has no outbound methods: the
+    flow ends with its result (`ComicsFilterPickerFlow.onComplete`).
+  outbound: []
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: comicsFilterPickerTitle
+      description: App bar title of the form.
+      text: {en: Filter comics, de: Comics filtern}
+    - key: comicsFilterPickerStep
+      description: The step indicator.
+      placeholders:
+        step: {type: int}
+        total: {type: int}
+      text: {en: "Step {step} of {total}", de: "Schritt {step} von {total}"}
+    - key: comicsFilterPickerBack
+      description: The Back button.
+      text: {en: Back, de: "Zurück"}
+    - key: comicsFilterPickerNext
+      description: The Next button.
+      text: {en: Next, de: Weiter}
+    - key: comicsFilterPickerCreate
+      description: The submit button.
+      text: {en: Send filter, de: Filter senden}
+    - key: comicsFilterPickerBlockedHint
+      description: Why the submit button is off.
+      text: {en: Fill in the form to continue., de: "Fülle das Formular aus, um fortzufahren."}
+    - key: comicsFilterPickerSessionEndedTitle
+      description: Title when the session ended while the form was open.
+      text: {en: You are no longer signed in as before, de: Du bist nicht mehr wie zuvor angemeldet}
+    - key: comicsFilterPickerSessionEndedMessage
+      description: Message below the session-ended title.
+      text:
+        en: "The account changed, so nothing more was saved."
+        de: "Das Konto hat sich geändert, deshalb wurde nichts mehr gespeichert."
+    - key: comicsFilterPickerSaving
+      description: Screen-reader label while the save runs.
+      text: {en: Saving the filter, de: Filter wird gespeichert}
+    - key: comicsFilterPickerNameLabel
+      description: Label of the filter name field.
+      text: {en: Filter name, de: Filtername}
+    - key: comicsFilterPickerNameRequired
+      description: Error under an empty filter name.
+      text: {en: Enter a filter name., de: Gib etwas ein.}
+    - key: comicsFilterPickerNameTooLong
+      description: Error under a filter name that is too long.
+      placeholders:
+        max: {type: int}
+      text: {en: "Use at most {max} characters.", de: "Verwende höchstens {max} Zeichen."}
+    - key: comicsFilterPickerNameRefused
+      description: Error under a filter name the backend refused.
+      text: {en: This filter name was not accepted., de: Das wurde nicht akzeptiert.}
+    - key: comicsFilterPickerFormatLabel
+      description: Label of the format field.
+      text: {en: Format, de: Format}
+    - key: comicsFilterPickerFormatRequired
+      description: Error under an empty format.
+      text: {en: Enter a format., de: Gib etwas ein.}
+    - key: comicsFilterPickerFormatTooLong
+      description: Error under a format that is too long.
+      placeholders:
+        max: {type: int}
+      text: {en: "Use at most {max} characters.", de: "Verwende höchstens {max} Zeichen."}
+    - key: comicsFilterPickerFormatRefused
+      description: Error under a format the backend refused.
+      text: {en: This format was not accepted., de: Das wurde nicht akzeptiert.}
+bdd:
+  - feature: comics_filter_picker
+    title: Create a filter in 3 steps
+    description: |-
+      Multi-step filter picker; completes with a filter result. A filter is
+      created field by field and a review. The wizard keeps every value, sends one
+      request and ends with the new filter's id.
+    background:
+      - "Given the backend serves {'identity.default'}"
+      - "And the backend serves {'comics.comic_filters'}"
+      - "And I am signed in as {'reader@mini-client.test'}"
+    scenarios:
+      - id: MC-comics_filter_picker-01
+        title: The first step opens with an empty filter name
+        tags: [smoke]
+        steps:
+          - When I open the filter flow
+          - "Then I am on step {1}"
+          - "And I see {'Filter comics'}"
+          - "And the field {'Filter name'} shows {''}"
+      - id: MC-comics_filter_picker-02
+        title: An empty filter name blocks the first step
+        steps:
+          - When I open the filter flow
+          - "And I tap {'Next'}"
+          - "Then the error {'Enter a filter name.'} shows under the field {'Filter name'}"
+          - "And I am on step {1}"
+      - id: MC-comics_filter_picker-03
+        title: Back keeps what was entered
+        steps:
+          - When I open the filter flow
+          - "And I enter {'Silver age team-ups'} in the field {'Filter name'}"
+          - "And I tap {'Next'}"
+          - "Then I am on step {2}"
+          - "When I tap {'Back'}"
+          - "Then I am on step {1}"
+          - "And the field {'Filter name'} shows {'Silver age team-ups'}"
+      - id: MC-comics_filter_picker-04
+        title: Finishing sends one request and ends with the new id
+        steps:
+          - When I open the filter flow
+          - "And I enter {'Silver age team-ups'} in the field {'Filter name'}"
+          - "And I tap {'Next'}"
+          - "And I enter {'one-shots'} in the field {'Format'}"
+          - "And I tap {'Next'}"
+          - "Then I am on step {3}"
+          - "And I see {'Filter name: Silver age team-ups'}"
+          - "When I tap {'Send filter'}"
+          - "Then the backend received {1} requests for {'POST /v1/me/comic-filters'}"
+          - "And the flow completed with {'cf-1'}"
+      - id: MC-comics_filter_picker-05
+        title: A double tap on the last step sends one request
+        steps:
+          - When I open the filter flow
+          - "And I enter {'Silver age team-ups'} in the field {'Filter name'}"
+          - "And I tap {'Next'}"
+          - "And I enter {'one-shots'} in the field {'Format'}"
+          - "And I tap {'Next'}"
+          - "And I tap {'Send filter'} twice in quick succession"
+          - "Then the backend received {1} requests for {'POST /v1/me/comic-filters'}"
+          - "And the flow completed with {'cf-1'}"
+      - id: MC-comics_filter_picker-06
+        title: A filter name the backend refuses takes the wizard back to the first step
+        steps:
+          - When I open the filter flow
+          - "And I enter {'Modern age annuals'} in the field {'Filter name'}"
+          - "And I tap {'Next'}"
+          - "And I enter {'one-shots'} in the field {'Format'}"
+          - "And I tap {'Next'}"
+          - "When I tap {'Send filter'}"
+          - "Then the backend answered {'POST /v1/me/comic-filters'} with {400}"
+          - "And I am on step {1}"
+          - "And the error {'This filter name was not accepted.'} shows under the field {'Filter name'}"
+          - And the flow has not completed
+      - id: MC-comics_filter_picker-07
+        title: A too long filter name is refused before a request is spent on it
+        steps:
+          - When I open the filter flow
+          - "And I enter {'ddddddddddddddddddddddddddddddddddddddddddddddddd'} in the field {'Filter name'}"
+          - "Then the error {'Use at most 40 characters.'} shows under the field {'Filter name'}"
+      - id: MC-comics_filter_picker-08
+        title: A session that ends while the save runs hands out no result
+        steps:
+          - When I open the filter flow
+          - "And I enter {'Silver age team-ups'} in the field {'Filter name'}"
+          - "And I tap {'Next'}"
+          - "And I enter {'one-shots'} in the field {'Format'}"
+          - "And I tap {'Next'}"
+          - "Given the backend holds {'POST /v1/me/comic-filters'}"
+          - "And I tap {'Send filter'}"
+          - "And the app sends {'POST /v1/me/comic-filters'}"
+          - And the session ends elsewhere
+          - "And the backend releases {'POST /v1/me/comic-filters'}"
+          - "Then I see {'You are no longer signed in as before'}"
+          - And the flow has not completed
+    outlines: []
+options:
+  pascal: ComicsFilterPicker
+  arb: block_placeholders
+  types:
+    FilterId: domain/model/filter_id.dart
+    ComicsFilterPickerStepPage: presentation/page/comics_filter_picker_step_page.dart
+  barrel: [FilterId]
+  flow:
+    result: {type: FilterId?, cast: result as FilterId?}
+    state: const ComicsFilterPickerFlowState()
+    pages:
+      - {name: name, widget: "ComicsFilterPickerStepPage(step: 0)", const: true}
+      - {name: format, widget: "ComicsFilterPickerStepPage(step: 1)", const: true, when: "state.step >= 1"}
+      - {name: review, widget: "ComicsFilterPickerStepPage(step: 2)", const: true, when: "state.step >= 2"}
+  flow_state:
+    fields:
+      - name: step
+        type: int
+        default: "0"
+        doc: The deepest open step page (0 to 2). The bloc mirrors the wizard's step here.
+  architecture: {tag: F018, pure_files_over: 8}
+  skeleton:
+    noun: filter
+    result: {name: FilterId, file: filter_id.dart}
+    submit: {path: v1/me/comic-filters}
+    signed_in: "reader@mini-client.test"
+    fixtures: [identity.default, comics.comic_filters]
+    steps:
+      - id: name
+        fields:
+          - {name: name, label: Filter name, required: true, max: 40, trim: true}
+      - id: format
+        fields:
+          - {name: format, label: Format, required: true, max: 30, trim: true}
+      - {id: review}

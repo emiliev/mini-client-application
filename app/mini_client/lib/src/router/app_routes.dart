@@ -56,13 +56,16 @@ class HomeRoute extends GoRouteData with $HomeRoute {
 
 /// Nested under home, so a deep link builds the back stack home → detail.
 class PlaceholderRoute extends GoRouteData with $PlaceholderRoute {
-  const PlaceholderRoute({required this.id});
+  const PlaceholderRoute({required this.id, this.label});
 
   final int id;
+
+  /// What opened it: a generated navigator's intent (T-0087), else null.
+  final String? label;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
     McRouteProbe.record(context, 'placeholder');
-    return PlaceholderDetailPage(id: id);
+    return PlaceholderDetailPage(id: id, label: label);
   }
 }

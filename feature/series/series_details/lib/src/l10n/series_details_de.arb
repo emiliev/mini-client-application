@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "seriesDetailsTitle": "Serie",
+  "seriesDetailsLoading": "Reihe: wird geladen",
+  "seriesDetailsErrorTitle": "Reihe konnte nicht geladen werden",
+  "seriesDetailsNotFoundTitle": "Reihe nicht gefunden",
+  "seriesDetailsNotFoundMessage": "Das gibt es nicht.",
+  "seriesDetailsFavouriteAdd": "Zu Favoriten hinzufügen",
+  "seriesDetailsFavouriteRemove": "Aus Favoriten entfernen",
+  "seriesDetailsFavouriteSaveFailed": "Deine Favoriten konnten nicht aktualisiert werden.",
+  "seriesDetailsFavouriteLoadFailed": "Deine Favoriten konnten nicht geprüft werden."
+}

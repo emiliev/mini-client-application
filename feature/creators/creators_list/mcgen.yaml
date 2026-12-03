@@ -1,0 +1,172 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F030: Creators directory
+# Archetype LD/M, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0xfc21b9ef29cbbc7c. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: creators_list
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: M
+description: "Creators directory (synthesised from the catalogue, resource creators)."
+entities:
+  - name: Creator
+    fields:
+      - {name: id, type: CreatorId}
+      - {name: name, type: String}
+      - {name: portrait, type: ApiImage}
+  - name: CreatorDto
+    json: true
+    doc: "One creator as `GET /v1/creators` sends it (`mcgen fixtures`, resource creators)."
+    fields:
+      - {name: id, type: int}
+      - {name: name, type: String}
+      - {name: portrait, type: CreatorPortraitDto}
+      - {name: role, type: String}
+      - {name: firstCredit, type: int}
+      - {name: works, type: int}
+  - name: CreatorPortraitDto
+    json: true
+    doc: The portrait as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getCreators
+    method: GET
+    path: v1/creators
+    returns: "ApiPage<CreatorDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 20}
+navigator:
+  name: CreatorsListNavigator
+  doc: What creators_list needs from outside.
+  outbound: [openCreator(CreatorId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: creatorsListTitle
+      description: Title of the creators list.
+      text: {en: Creators, de: Kreative}
+    - key: creatorsListLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading creators, de: Kreative werden geladen}
+    - key: creatorsListEmptyTitle
+      description: Title of the empty list.
+      text: {en: No creators yet, de: Noch keine Kreative}
+    - key: creatorsListEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New creators will show up here., de: Neue Kreative erscheinen hier.}
+    - key: creatorsListErrorTitle
+      description: Title when the first page fails.
+      text: {en: Creators could not be loaded, de: Kreative konnten nicht geladen werden}
+    - key: creatorsListLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more creators., de: Weitere Kreative konnten nicht geladen werden.}
+    - key: creatorsListPreviewOpenDetails
+      description: Button on the preview that opens the creator's page.
+      text: {en: Open details, de: "Details öffnen"}
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a creator previews that creator.
+    examples:
+      - {tap: Ada Everly, expect: Ada Everly}
+      - {tap: Ada Calloway, expect: Ada Calloway}
+bdd:
+  - feature: creators_list
+    title: Browse creators
+    description: |-
+      Creators directory. Fans page through the creators, preview one and open it.
+    background: "Given the backend serves {'comics.creators'}"
+    scenarios:
+      - id: MC-creators_list-01
+        title: The first page lists 20 creators in name order
+        tags: [smoke]
+        steps:
+          - When I open the creators list
+          - "Then I see {'Creators'}"
+          - "And the backend received {'GET /v1/creators?offset=0&limit=20'}"
+          - "And I see the first {20} creators in name order with their bundled art"
+      - id: MC-creators_list-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the creators list
+          - And I scroll the creators list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/creators?offset=20&limit=20'}"
+          - "And the creators list shows {40} creators"
+      - id: MC-creators_list-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the creators list
+          - "And I tap {'Ada Ashdown'}"
+          - "Then I see the creator preview for {'Ada Ashdown'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open creator {'Ada Ashdown'}"
+      - id: MC-creators_list-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the creators list
+          - "And I scroll the creators list until I see {'Adrian Holloway'}"
+          - "And I tap {'Adrian Holloway'}"
+          - When I swipe back
+          - Then I don't see the creator preview
+          - And the creators list keeps its scroll position
+      - id: MC-creators_list-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/creators'} with {'server_error'}"
+          - When I open the creators list
+          - "Then I see {'Creators could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Ada Ashdown'}"
+      - id: MC-creators_list-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the creators list
+          - "And I tap {'Ada Ashdown'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-creators_list-08
+        rule: previewTitle
+        title: Tapping a creator previews that creator
+        steps:
+          - When I open the creators list
+          - "And I tap {<tap>}"
+          - "Then I see the creator preview for {<expect>}"
+  - feature: creators_list_empty
+    title: No creators
+    scenarios:
+      - id: MC-creators_list-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'comics.creators_empty'}"
+          - When I open the creators list
+          - "Then I see {'No creators yet'}"
+options:
+  item: creator
+  items: creators
+  ids:
+    - {name: CreatorId, type: int}
+  list: {entity: Creator, endpoint: getCreators, page_size: 20, title: name, image: portrait}
+  mappers:
+    - {dto: CreatorDto, to: Creator}
+    - dto: CreatorPortraitDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openCreator, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [comics.creators]
+    record: {title: name, image: portrait}
+    env:
+      fixture_packages: mc_fixtures_comics
+      fixture_set_lists: comicsFixtureSets
+      record_type: CreatorRecord
+      records: creatorRecords
+      mock_domain: CreatorsMockDomain

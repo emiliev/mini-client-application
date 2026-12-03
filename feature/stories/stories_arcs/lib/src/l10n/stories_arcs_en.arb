@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "storiesArcsTitle": "Story arcs",
+  "@storiesArcsTitle": {"description": "Title of the arcs list."},
+  "storiesArcsLoading": "Loading arcs",
+  "@storiesArcsLoading": {"description": "Screen-reader label while the first page loads."},
+  "storiesArcsEmptyTitle": "No arcs yet",
+  "@storiesArcsEmptyTitle": {"description": "Title of the empty list."},
+  "storiesArcsEmptyMessage": "New arcs will show up here.",
+  "@storiesArcsEmptyMessage": {"description": "Message below the empty-list title."},
+  "storiesArcsErrorTitle": "Arcs could not be loaded",
+  "@storiesArcsErrorTitle": {"description": "Title when the first page fails."},
+  "storiesArcsLoadMoreFailed": "Could not load more arcs.",
+  "@storiesArcsLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "storiesArcsPreviewOpenDetails": "Open details",
+  "@storiesArcsPreviewOpenDetails": {"description": "Button on the preview that opens the arc's page."}
+}

@@ -62,6 +62,23 @@ void main() {
     return GoRouter.of(tester.element(find.byType(Navigator).first));
   }
 
+  /// Scrolls the catalogue's list until [module]'s tile is built and on
+  /// screen: with more entries than a screen holds, the lazy list builds only
+  /// what is near it (T-0087 wave 2, 29 entries).
+  Future<void> showTile(WidgetTester tester, String module) async {
+    await tester.scrollUntilVisible(
+      find.byKey(catalogueEntryKey(module)),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(CataloguePage),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.pumpAndSettle();
+  }
+
   mcTestWidgets('T-0074-AC3 a link opens the catalogue with home under it, '
       'listing every generated flow', (tester) async {
     final router = await boot(tester, AppLocations.catalogue);
@@ -72,6 +89,7 @@ void main() {
       expect(find.byKey(catalogueEmptyKey), findsOneWidget);
     }
     for (final e in catalogueEntries) {
+      await showTile(tester, e.module);
       expect(find.byKey(catalogueEntryKey(e.module)), findsOneWidget);
     }
     expect(router.canPop(), isTrue, reason: 'nested under home (T-0049)');
@@ -89,6 +107,7 @@ void main() {
     mcTestWidgets('T-0074-AC3 the catalogue lists ${e.module} as not wired, '
         'with the reason, and does not open it', (tester) async {
       await boot(tester, AppLocations.catalogue);
+      await showTile(tester, e.module);
 
       final tile = tester.widget<ListTile>(
         find.byKey(catalogueEntryKey(e.module)),
@@ -104,6 +123,7 @@ void main() {
         'and Back returns to the catalogue', (tester) async {
       final router = await boot(tester, AppLocations.catalogue);
       final location = e.location!;
+      await showTile(tester, e.module);
 
       await tester.tap(find.byKey(catalogueEntryKey(e.module)));
       await tester.pumpAndSettle();
@@ -120,6 +140,7 @@ void main() {
 
       router.pop();
       await tester.pumpAndSettle();
+      await showTile(tester, e.module);
       expect(find.byKey(catalogueEntryKey(e.module)), findsOneWidget);
     });
   }

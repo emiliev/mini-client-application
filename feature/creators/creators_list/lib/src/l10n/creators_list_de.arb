@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "creatorsListTitle": "Kreative",
+  "creatorsListLoading": "Kreative werden geladen",
+  "creatorsListEmptyTitle": "Noch keine Kreative",
+  "creatorsListEmptyMessage": "Neue Kreative erscheinen hier.",
+  "creatorsListErrorTitle": "Kreative konnten nicht geladen werden",
+  "creatorsListLoadMoreFailed": "Weitere Kreative konnten nicht geladen werden.",
+  "creatorsListPreviewOpenDetails": "Details öffnen"
+}

@@ -1,0 +1,135 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F017: Characters appearing in a comic
+# Archetype SC/S, the shape of zz_sc_plain: a page by id and its favourite.
+# Seed 0xdf3589418454ffbe. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: comics_cast
+tier: feature
+archetype: section_detail
+ownership: mixed
+size_class: S
+description: "Characters appearing in a comic (synthesised from the catalogue, resource issues)."
+dev_deps: [mc_mocked_backend]
+entities:
+  - name: Issue
+    doc: A issue as this page shows it.
+    fields:
+      - {name: id, type: IssueId}
+      - {name: title, type: String}
+      - {name: format, type: String}
+      - {name: pages, type: int}
+      - {name: year, type: int}
+      - {name: variantCovers, type: int}
+  - name: IssueDto
+    json: true
+    doc: "One issue as `GET /v1/issues/:id` sends it (`mcgen fixtures`, resource issues), as the page reads it."
+    fields:
+      - {name: id, type: int}
+      - {name: title, type: String}
+      - {name: format, type: String}
+      - {name: pages, type: int}
+      - {name: year, type: int}
+      - {name: variantCovers, type: int}
+navigator:
+  name: ComicsCastNavigator
+  doc: What comics_cast needs from outside.
+  outbound: ["requestSignIn() -> bool"]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: comicsCastTitle
+      description: Title of the issue page before the issue has loaded.
+      text: {en: Cast, de: Besetzung}
+    - key: comicsCastLoading
+      description: Screen-reader label while the issue loads.
+      text: {en: Loading the issue, de: "Ausgabe: wird geladen"}
+    - key: comicsCastErrorTitle
+      description: "Title when the issue fails to load; the reason and Retry follow."
+      text: {en: The issue could not be loaded, de: Ausgabe konnte nicht geladen werden}
+    - key: comicsCastNotFoundTitle
+      description: Title when no issue has the requested id.
+      text: {en: Issue not found, de: Ausgabe nicht gefunden}
+    - key: comicsCastNotFoundMessage
+      description: Message below the not-found title.
+      text: {en: This issue does not exist., de: Das gibt es nicht.}
+    - key: comicsCastFavouriteAdd
+      description: Favourite toggle while the issue is not a favourite.
+      text: {en: Add to favourites, de: "Zu Favoriten hinzufügen"}
+    - key: comicsCastFavouriteRemove
+      description: Favourite toggle while the issue is a favourite.
+      text: {en: Remove from favourites, de: Aus Favoriten entfernen}
+    - key: comicsCastFavouriteSaveFailed
+      description: Inline error below the toggle after a failed write.
+      text:
+        en: Your favourites could not be updated.
+        de: Deine Favoriten konnten nicht aktualisiert werden.
+    - key: comicsCastFavouriteLoadFailed
+      description: Inline error below the toggle when reading the favourite failed.
+      text: {en: Your favourites could not be checked., de: "Deine Favoriten konnten nicht geprüft werden."}
+bdd:
+  - feature: comics_cast
+    title: A issue's page
+    description: |-
+      Characters appearing in a comic. Fans open one issue, see it and favourite
+      it.
+    background: ["Given the backend serves {'comics.issues'}", "And the backend serves {'identity.default'}"]
+    scenarios:
+      - id: MC-comics_cast-01
+        title: The page loads the issue
+        tags: [smoke]
+        steps:
+          - "When I open issue {390008}"
+          - "Then the backend received {'GET /v1/issues/390008'}"
+          - "And I see {'Ashgrove #6'}"
+          - "And I see {'Add to favourites'}"
+      - id: MC-comics_cast-02
+        title: An unknown issue says so
+        steps: ["When I open issue {395952}", "Then I see {'Issue not found'}"]
+      - id: MC-comics_cast-03
+        title: A failed load offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/issues/390008'} with {'server_error'}"
+          - "When I open issue {390008}"
+          - "Then I see {'The issue could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Ashgrove #6'}"
+      - id: MC-comics_cast-04
+        title: A signed-in reader favourites the issue
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open issue {390008}"
+          - "And I tap {'Add to favourites'}"
+          - "Then I see {'Remove from favourites'}"
+          - "And the favourite toggle shows {'Remove from favourites'} enabled and on"
+          - "And issue {390008} is a favourite of {'collector@mini-client.test'}"
+          - "And the app announced {1} change to {'favourites'}"
+      - id: MC-comics_cast-05
+        title: Backing out of sign-in changes nothing and sends nothing
+        steps:
+          - "When I open issue {390008}"
+          - "And I tap {'Add to favourites'}"
+          - And signing in is cancelled
+          - "Then I see {'Add to favourites'}"
+          - "And the app was asked to sign in {1} time"
+          - "And the backend received {0} requests for {'* /v1/me/favourites/:kind/:id'}"
+      - id: MC-comics_cast-06
+        title: In German the toggle comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - "When I open issue {390008}"
+          - "Then I see {'Zu Favoriten hinzufügen'}"
+options:
+  item: issue
+  items: issues
+  prefix: ComicsCast
+  ids:
+    - {name: IssueId, type: int}
+  entity: Issue
+  title: title
+  item_path: "v1/issues/{id}"
+  favourite_kind: issue
+  tests:
+    fixture_sets: [comics.issues]
+    env: {fixture_packages: mc_fixtures_comics, fixture_set_lists: comicsFixtureSets, sample_id: "390008"}

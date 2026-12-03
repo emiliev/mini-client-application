@@ -7,6 +7,6 @@ schema: mcgen-locations/1
 imports: [package:app_core/src/sign_in/sign_in_request.dart]
 before:
   - "static const String home = '/';"
-  - "static String placeholder(int id) => '/placeholder/$id';"
+  - "static String placeholder(int id, {String? label}) => Uri(path: '/placeholder/$id', queryParameters: label == null ? null : {'label': label}).toString();"
 after:
   - "static const String catalogue = '/catalogue';"

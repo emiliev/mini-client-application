@@ -1,0 +1,10 @@
+{
+  "@@locale": "en_XA",
+  "comicsReleaseCalendarTitle": "[Réļéàšé çàļéñðàŕ ~~~~~~~]",
+  "comicsReleaseCalendarLoading": "[Ļóàðíñĝ ŕéļéàšéš ~~~~~~~]",
+  "comicsReleaseCalendarEmptyTitle": "[Ñó ŕéļéàšéš ýéţ ~~~~~~]",
+  "comicsReleaseCalendarEmptyMessage": "[Ñéŵ ŕéļéàšéš ŵíļļ šĥóŵ úþ ĥéŕé. ~~~~~~~~~~~~~]",
+  "comicsReleaseCalendarErrorTitle": "[Réļéàšéš çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~~]",
+  "comicsReleaseCalendarLoadMoreFailed": "[Çóúļð ñóţ ļóàð ɱóŕé ŕéļéàšéš. ~~~~~~~~~~~~]",
+  "comicsReleaseCalendarPreviewOpenDetails": "[Óþéñ ðéţàíļš ~~~~~]"
+}

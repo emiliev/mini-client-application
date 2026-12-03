@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "seriesDetailsTitle": "Series",
+  "@seriesDetailsTitle": {"description": "Title of the run page before the run has loaded."},
+  "seriesDetailsLoading": "Loading the run",
+  "@seriesDetailsLoading": {"description": "Screen-reader label while the run loads."},
+  "seriesDetailsErrorTitle": "The run could not be loaded",
+  "@seriesDetailsErrorTitle": {"description": "Title when the run fails to load; the reason and Retry follow."},
+  "seriesDetailsNotFoundTitle": "Run not found",
+  "@seriesDetailsNotFoundTitle": {"description": "Title when no run has the requested id."},
+  "seriesDetailsNotFoundMessage": "This run does not exist.",
+  "@seriesDetailsNotFoundMessage": {"description": "Message below the not-found title."},
+  "seriesDetailsFavouriteAdd": "Add to favourites",
+  "@seriesDetailsFavouriteAdd": {"description": "Favourite toggle while the run is not a favourite."},
+  "seriesDetailsFavouriteRemove": "Remove from favourites",
+  "@seriesDetailsFavouriteRemove": {"description": "Favourite toggle while the run is a favourite."},
+  "seriesDetailsFavouriteSaveFailed": "Your favourites could not be updated.",
+  "@seriesDetailsFavouriteSaveFailed": {"description": "Inline error below the toggle after a failed write."},
+  "seriesDetailsFavouriteLoadFailed": "Your favourites could not be checked.",
+  "@seriesDetailsFavouriteLoadFailed": {"description": "Inline error below the toggle when reading the favourite failed."}
+}

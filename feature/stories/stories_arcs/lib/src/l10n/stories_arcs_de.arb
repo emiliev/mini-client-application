@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "storiesArcsTitle": "Handlungsbögen",
+  "storiesArcsLoading": "Handlungsbögen werden geladen",
+  "storiesArcsEmptyTitle": "Noch keine Handlungsbögen",
+  "storiesArcsEmptyMessage": "Neue Handlungsbögen erscheinen hier.",
+  "storiesArcsErrorTitle": "Handlungsbögen konnten nicht geladen werden",
+  "storiesArcsLoadMoreFailed": "Weitere Handlungsbögen konnten nicht geladen werden.",
+  "storiesArcsPreviewOpenDetails": "Details öffnen"
+}

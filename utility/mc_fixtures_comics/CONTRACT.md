@@ -124,6 +124,29 @@ Named sets for feature tests (plan 05 §3.4), exported as `comicsFixtureSets`. A
 
 `mcgen fixtures` writes these domains from `tool/mcgen/catalogue.yaml` (`lib/src/generated/`, `fixtures/generated_routes.json`). Every list is paged (`offset`, `limit` 1 to 100, default 20), filtered by `<title>StartsWith` (case-insensitive) and ordered by `orderBy` (`<title>` or `-<title>`, default `<title>`); a detail is `404` `<item>_not_found` for an unknown id. The data is the same in every run: no backend seed reaches it.
 
+### `arcs` (`ArcsMockDomain`)
+
+A story arc that runs across comics, with the issues it spans. 64 records, ids 440000 to 440063 in `name` order, from `Ashen Arc` to `Hidden Trilogy`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/arcs` | the page envelope of `ArcRecord.toJson()` |
+| `GET /v1/arcs/:id` | one `ArcRecord.toJson()` |
+
+Scenarios: `arcs.empty`, `arcs.server_error`. Fixture sets: `comics.arcs`, `comics.arcs_empty`.
+
+### `comic_filters` (`ComicFiltersMockDomain`)
+
+A comic filter a reader saved, by era and format. 16 records, ids 410000 to 410015 in `name` order, from `Bronze age annuals` to `Silver age ongoing series`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/comic-filters` | the page envelope of `FilterRecord.toJson()` |
+| `GET /v1/comic-filters/:id` | one `FilterRecord.toJson()` |
+| `POST /v1/me/comic-filters` | `201` `{id}` (`cf-1`, ...); `401` without a bearer; `400` `invalid_<field>` or `duplicate_name` with the `parameter` |
+
+Scenarios: `comic_filters.empty`, `comic_filters.server_error`. Fixture sets: `comics.comic_filters`, `comics.comic_filters_empty`.
+
 ### `creators` (`CreatorsMockDomain`)
 
 An invented writer or artist, with the role they are best known for. 192 records, ids 320000 to 320191 in `name` order, from `Ada Ashdown` to `Hugo Rowntree`.
@@ -134,4 +157,48 @@ An invented writer or artist, with the role they are best known for. 192 records
 | `GET /v1/creators/:id` | one `CreatorRecord.toJson()` |
 
 Scenarios: `creators.empty`, `creators.server_error`. Fixture sets: `comics.creators`, `comics.creators_empty`.
+
+### `issues` (`IssuesMockDomain`)
+
+An invented comic issue, with its format, its page count and the year it came out. 96 records, ids 390000 to 390095 in `title` order, from `Ashgrove #1` to `Ironbark #9`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/issues` | the page envelope of `IssueRecord.toJson()` |
+| `GET /v1/issues/:id` | one `IssueRecord.toJson()` |
+
+Scenarios: `issues.empty`, `issues.server_error`. Fixture sets: `comics.issues`, `comics.issues_empty`.
+
+### `releases` (`ReleasesMockDomain`)
+
+A week of the release calendar, with how many issues come out that week. 60 records, ids 400000 to 400059 in `title` order, from `April week 1` to `September week 5`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/releases` | the page envelope of `ReleaseRecord.toJson()` |
+| `GET /v1/releases/:id` | one `ReleaseRecord.toJson()` |
+
+Scenarios: `releases.empty`, `releases.server_error`. Fixture sets: `comics.releases`, `comics.releases_empty`.
+
+### `runs` (`RunsMockDomain`)
+
+An invented comic series (a run of issues), with its status and how many issues it has. 96 records, ids 420000 to 420095 in `title` order, from `Lanternfall Adventures` to `Silverbrook Tales`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/runs` | the page envelope of `RunRecord.toJson()` |
+| `GET /v1/runs/:id` | one `RunRecord.toJson()` |
+
+Scenarios: `runs.empty`, `runs.server_error`. Fixture sets: `comics.runs`, `comics.runs_empty`.
+
+### `stories` (`StoriesMockDomain`)
+
+An invented story, with the issue it starts in and how many parts it has. 96 records, ids 430000 to 430095 in `title` order, from `Hollow Bargain` to `The Grey Mirror`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/stories` | the page envelope of `StoryRecord.toJson()` |
+| `GET /v1/stories/:id` | one `StoryRecord.toJson()` |
+
+Scenarios: `stories.empty`, `stories.server_error`. Fixture sets: `comics.stories`, `comics.stories_empty`.
 <!-- mcgen fixtures: end -->

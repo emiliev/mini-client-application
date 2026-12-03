@@ -12,7 +12,18 @@ environment:
 
 dependencies:
   app_core: any
+  comics_cast: any
+  comics_credits: any
   comics_details: any
+  comics_filter_picker: any
+  comics_list: any
+  comics_release_calendar: any
+  comics_search: any
+  comics_variants: any
+  creators_bibliography: any
+  creators_details: any
+  creators_list: any
+  creators_search: any
   flutter:
     sdk: flutter
   get_it: ^8.0.0
@@ -21,6 +32,15 @@ dependencies:
   mc_api_auth: any
   mc_di: any
   mc_session: any
+  series_details: any
+  series_issues: any
+  series_list: any
+  series_progress: any
+  series_search: any
+  stories_arcs: any
+  stories_details: any
+  stories_list: any
+  stories_search: any
 
 dev_dependencies:
   flutter_test:

@@ -2,6 +2,37 @@
   "generated": "mcgen fixtures, from tool/mcgen/catalogue.yaml (T-0087)",
   "domains": [
     {
+      "domain": "arcs",
+      "routes": [
+        "GET /v1/arcs",
+        "GET /v1/arcs/:id"
+      ],
+      "scenarios": [
+        "arcs.empty",
+        "arcs.server_error"
+      ],
+      "fixture_sets": [
+        "comics.arcs",
+        "comics.arcs_empty"
+      ]
+    },
+    {
+      "domain": "comic_filters",
+      "routes": [
+        "GET /v1/comic-filters",
+        "GET /v1/comic-filters/:id",
+        "POST /v1/me/comic-filters"
+      ],
+      "scenarios": [
+        "comic_filters.empty",
+        "comic_filters.server_error"
+      ],
+      "fixture_sets": [
+        "comics.comic_filters",
+        "comics.comic_filters_empty"
+      ]
+    },
+    {
       "domain": "creators",
       "routes": [
         "GET /v1/creators",
@@ -14,6 +45,66 @@
       "fixture_sets": [
         "comics.creators",
         "comics.creators_empty"
+      ]
+    },
+    {
+      "domain": "issues",
+      "routes": [
+        "GET /v1/issues",
+        "GET /v1/issues/:id"
+      ],
+      "scenarios": [
+        "issues.empty",
+        "issues.server_error"
+      ],
+      "fixture_sets": [
+        "comics.issues",
+        "comics.issues_empty"
+      ]
+    },
+    {
+      "domain": "releases",
+      "routes": [
+        "GET /v1/releases",
+        "GET /v1/releases/:id"
+      ],
+      "scenarios": [
+        "releases.empty",
+        "releases.server_error"
+      ],
+      "fixture_sets": [
+        "comics.releases",
+        "comics.releases_empty"
+      ]
+    },
+    {
+      "domain": "runs",
+      "routes": [
+        "GET /v1/runs",
+        "GET /v1/runs/:id"
+      ],
+      "scenarios": [
+        "runs.empty",
+        "runs.server_error"
+      ],
+      "fixture_sets": [
+        "comics.runs",
+        "comics.runs_empty"
+      ]
+    },
+    {
+      "domain": "stories",
+      "routes": [
+        "GET /v1/stories",
+        "GET /v1/stories/:id"
+      ],
+      "scenarios": [
+        "stories.empty",
+        "stories.server_error"
+      ],
+      "fixture_sets": [
+        "comics.stories",
+        "comics.stories_empty"
       ]
     }
   ]

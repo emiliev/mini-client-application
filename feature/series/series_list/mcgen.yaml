@@ -1,0 +1,169 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F019: Series catalogue
+# Archetype LD/M, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0x84b87c08e6391900. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: series_list
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: M
+description: "Series catalogue (synthesised from the catalogue, resource runs)."
+entities:
+  - name: Run
+    fields:
+      - {name: id, type: RunId}
+      - {name: title, type: String}
+      - {name: cover, type: ApiImage}
+  - name: RunDto
+    json: true
+    doc: "One run as `GET /v1/runs` sends it (`mcgen fixtures`, resource runs)."
+    fields:
+      - {name: id, type: int}
+      - {name: title, type: String}
+      - {name: cover, type: RunCoverDto}
+      - {name: status, type: String}
+      - {name: issueCount, type: int}
+      - {name: startYear, type: int}
+  - name: RunCoverDto
+    json: true
+    doc: The cover as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getRuns
+    method: GET
+    path: v1/runs
+    returns: "ApiPage<RunDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 24}
+navigator:
+  name: SeriesListNavigator
+  doc: What series_list needs from outside.
+  outbound: [openRun(RunId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: seriesListTitle
+      description: Title of the runs list.
+      text: {en: Series, de: Serien}
+    - key: seriesListLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading runs, de: Reihen werden geladen}
+    - key: seriesListEmptyTitle
+      description: Title of the empty list.
+      text: {en: No runs yet, de: Noch keine Reihen}
+    - key: seriesListEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New runs will show up here., de: Neue Reihen erscheinen hier.}
+    - key: seriesListErrorTitle
+      description: Title when the first page fails.
+      text: {en: Runs could not be loaded, de: Reihen konnten nicht geladen werden}
+    - key: seriesListLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more runs., de: Weitere Reihen konnten nicht geladen werden.}
+    - key: seriesListPreviewOpenDetails
+      description: Button on the preview that opens the run's page.
+      text: {en: Open details, de: "Details öffnen"}
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a run previews that run.
+    examples:
+      - {tap: Lanternfall Annals, expect: Lanternfall Annals}
+      - {tap: Lanternfall Chronicles, expect: Lanternfall Chronicles}
+bdd:
+  - feature: series_list
+    title: Browse runs
+    description: |-
+      Series catalogue. Fans page through the runs, preview one and open it.
+    background: "Given the backend serves {'comics.runs'}"
+    scenarios:
+      - id: MC-series_list-01
+        title: The first page lists 24 runs in title order
+        tags: [smoke]
+        steps:
+          - When I open the runs list
+          - "Then I see {'Series'}"
+          - "And the backend received {'GET /v1/runs?offset=0&limit=24'}"
+          - "And I see the first {24} runs in title order with their bundled art"
+      - id: MC-series_list-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the runs list
+          - And I scroll the runs list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/runs?offset=24&limit=24'}"
+          - "And the runs list shows {48} runs"
+      - id: MC-series_list-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the runs list
+          - "And I tap {'Lanternfall Annals'}"
+          - "Then I see the run preview for {'Lanternfall Annals'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open run {'Lanternfall Annals'}"
+      - id: MC-series_list-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the runs list
+          - "And I scroll the runs list until I see {'Northwind Saga'}"
+          - "And I tap {'Northwind Saga'}"
+          - When I swipe back
+          - Then I don't see the run preview
+          - And the runs list keeps its scroll position
+      - id: MC-series_list-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/runs'} with {'server_error'}"
+          - When I open the runs list
+          - "Then I see {'Runs could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Lanternfall Adventures'}"
+      - id: MC-series_list-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the runs list
+          - "And I tap {'Lanternfall Annals'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-series_list-08
+        rule: previewTitle
+        title: Tapping a run previews that run
+        steps: [When I open the runs list, "And I tap {<tap>}", "Then I see the run preview for {<expect>}"]
+  - feature: series_list_empty
+    title: No runs
+    scenarios:
+      - id: MC-series_list-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'comics.runs_empty'}"
+          - When I open the runs list
+          - "Then I see {'No runs yet'}"
+options:
+  item: run
+  items: runs
+  ids:
+    - {name: RunId, type: int}
+  list: {entity: Run, endpoint: getRuns, page_size: 24, title: title, image: cover}
+  mappers:
+    - {dto: RunDto, to: Run}
+    - dto: RunCoverDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openRun, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [comics.runs]
+    record: {title: title, image: cover}
+    env:
+      fixture_packages: mc_fixtures_comics
+      fixture_set_lists: comicsFixtureSets
+      record_type: RunRecord
+      records: runRecords
+      mock_domain: RunsMockDomain

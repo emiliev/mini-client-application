@@ -1,0 +1,20 @@
+{
+  "@@locale": "en_XA",
+  "comicsFilterPickerTitle": "[Fíļţéŕ çóɱíçš ~~~~~~]",
+  "comicsFilterPickerStep": "[Šţéþ {step} óf {total} ~~~~~~~~~]",
+  "comicsFilterPickerBack": "[Bàçķ ~~]",
+  "comicsFilterPickerNext": "[Ñéẋţ ~~]",
+  "comicsFilterPickerCreate": "[Šéñð fíļţéŕ ~~~~~]",
+  "comicsFilterPickerBlockedHint": "[Fíļļ íñ ţĥé fóŕɱ ţó çóñţíñúé. ~~~~~~~~~~~~]",
+  "comicsFilterPickerSessionEndedTitle": "[Ýóú àŕé ñó ļóñĝéŕ šíĝñéð íñ àš ƀéfóŕé ~~~~~~~~~~~~~~~]",
+  "comicsFilterPickerSessionEndedMessage": "[Ţĥé àççóúñţ çĥàñĝéð, šó ñóţĥíñĝ ɱóŕé ŵàš šàṽéð. ~~~~~~~~~~~~~~~~~~~]",
+  "comicsFilterPickerSaving": "[Šàṽíñĝ ţĥé fíļţéŕ ~~~~~~~]",
+  "comicsFilterPickerNameLabel": "[Fíļţéŕ ñàɱé ~~~~~]",
+  "comicsFilterPickerNameRequired": "[Éñţéŕ à fíļţéŕ ñàɱé. ~~~~~~~~]",
+  "comicsFilterPickerNameTooLong": "[Úšé àţ ɱóšţ {max} çĥàŕàçţéŕš. ~~~~~~~~~~~~]",
+  "comicsFilterPickerNameRefused": "[Ţĥíš fíļţéŕ ñàɱé ŵàš ñóţ àççéþţéð. ~~~~~~~~~~~~~~]",
+  "comicsFilterPickerFormatLabel": "[Fóŕɱàţ ~~~]",
+  "comicsFilterPickerFormatRequired": "[Éñţéŕ à fóŕɱàţ. ~~~~~~]",
+  "comicsFilterPickerFormatTooLong": "[Úšé àţ ɱóšţ {max} çĥàŕàçţéŕš. ~~~~~~~~~~~~]",
+  "comicsFilterPickerFormatRefused": "[Ţĥíš fóŕɱàţ ŵàš ñóţ àççéþţéð. ~~~~~~~~~~~~]"
+}

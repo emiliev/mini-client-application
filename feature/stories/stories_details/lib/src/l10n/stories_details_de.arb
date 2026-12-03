@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "storiesDetailsTitle": "Geschichte",
+  "storiesDetailsLoading": "Geschichte: wird geladen",
+  "storiesDetailsErrorTitle": "Geschichte konnte nicht geladen werden",
+  "storiesDetailsNotFoundTitle": "Geschichte nicht gefunden",
+  "storiesDetailsNotFoundMessage": "Das gibt es nicht.",
+  "storiesDetailsFavouriteAdd": "Zu Favoriten hinzufügen",
+  "storiesDetailsFavouriteRemove": "Aus Favoriten entfernen",
+  "storiesDetailsFavouriteSaveFailed": "Deine Favoriten konnten nicht aktualisiert werden.",
+  "storiesDetailsFavouriteLoadFailed": "Deine Favoriten konnten nicht geprüft werden."
+}

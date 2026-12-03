@@ -1,0 +1,172 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F034: Stories catalogue
+# Archetype LD/M, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0x77debc502fce13d2. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: stories_list
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: M
+description: "Stories catalogue (synthesised from the catalogue, resource stories)."
+entities:
+  - name: Story
+    fields:
+      - {name: id, type: StoryId}
+      - {name: title, type: String}
+      - {name: cover, type: ApiImage}
+  - name: StoryDto
+    json: true
+    doc: "One story as `GET /v1/stories` sends it (`mcgen fixtures`, resource stories)."
+    fields:
+      - {name: id, type: int}
+      - {name: title, type: String}
+      - {name: cover, type: StoryCoverDto}
+      - {name: parts, type: int}
+      - {name: startIssue, type: int}
+      - {name: tone, type: String}
+  - name: StoryCoverDto
+    json: true
+    doc: The cover as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getStories
+    method: GET
+    path: v1/stories
+    returns: "ApiPage<StoryDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 20}
+navigator:
+  name: StoriesListNavigator
+  doc: What stories_list needs from outside.
+  outbound: [openStory(StoryId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: storiesListTitle
+      description: Title of the stories list.
+      text: {en: Stories, de: Geschichten}
+    - key: storiesListLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading stories, de: Geschichten werden geladen}
+    - key: storiesListEmptyTitle
+      description: Title of the empty list.
+      text: {en: No stories yet, de: Noch keine Geschichten}
+    - key: storiesListEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New stories will show up here., de: Neue Geschichten erscheinen hier.}
+    - key: storiesListErrorTitle
+      description: Title when the first page fails.
+      text: {en: Stories could not be loaded, de: Geschichten konnten nicht geladen werden}
+    - key: storiesListLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more stories., de: Weitere Geschichten konnten nicht geladen werden.}
+    - key: storiesListPreviewOpenDetails
+      description: Button on the preview that opens the story's page.
+      text: {en: Open details, de: "Details öffnen"}
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a story previews that story.
+    examples:
+      - {tap: Hollow Debt, expect: Hollow Debt}
+      - {tap: Hollow Bargain, expect: Hollow Bargain}
+bdd:
+  - feature: stories_list
+    title: Browse stories
+    description: |-
+      Stories catalogue. Fans page through the stories, preview one and open it.
+    background: "Given the backend serves {'comics.stories'}"
+    scenarios:
+      - id: MC-stories_list-01
+        title: The first page lists 20 stories in title order
+        tags: [smoke]
+        steps:
+          - When I open the stories list
+          - "Then I see {'Stories'}"
+          - "And the backend received {'GET /v1/stories?offset=0&limit=20'}"
+          - "And I see the first {20} stories in title order with their bundled art"
+      - id: MC-stories_list-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the stories list
+          - And I scroll the stories list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/stories?offset=20&limit=20'}"
+          - "And the stories list shows {40} stories"
+      - id: MC-stories_list-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the stories list
+          - "And I tap {'Hollow Echo'}"
+          - "Then I see the story preview for {'Hollow Echo'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open story {'Hollow Echo'}"
+      - id: MC-stories_list-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the stories list
+          - "And I scroll the stories list until I see {'Midnight Crossing'}"
+          - "And I tap {'Midnight Crossing'}"
+          - When I swipe back
+          - Then I don't see the story preview
+          - And the stories list keeps its scroll position
+      - id: MC-stories_list-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/stories'} with {'server_error'}"
+          - When I open the stories list
+          - "Then I see {'Stories could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Hollow Bargain'}"
+      - id: MC-stories_list-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the stories list
+          - "And I tap {'Hollow Echo'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-stories_list-08
+        rule: previewTitle
+        title: Tapping a story previews that story
+        steps:
+          - When I open the stories list
+          - "And I tap {<tap>}"
+          - "Then I see the story preview for {<expect>}"
+  - feature: stories_list_empty
+    title: No stories
+    scenarios:
+      - id: MC-stories_list-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'comics.stories_empty'}"
+          - When I open the stories list
+          - "Then I see {'No stories yet'}"
+options:
+  item: story
+  items: stories
+  ids:
+    - {name: StoryId, type: int}
+  list: {entity: Story, endpoint: getStories, page_size: 20, title: title, image: cover}
+  mappers:
+    - {dto: StoryDto, to: Story}
+    - dto: StoryCoverDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openStory, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [comics.stories]
+    record: {title: title, image: cover}
+    env:
+      fixture_packages: mc_fixtures_comics
+      fixture_set_lists: comicsFixtureSets
+      record_type: StoryRecord
+      records: storyRecords
+      mock_domain: StoriesMockDomain

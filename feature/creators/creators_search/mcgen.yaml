@@ -1,0 +1,195 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F032: Creator search
+# Archetype SR/S, the shape of zz_sr_probe: a paged prefix search with a sort facet.
+# Seed 0x81be1b31d59139bc. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: creators_search
+tier: feature
+archetype: search
+ownership: mixed
+size_class: S
+description: "Creator search (synthesised from the catalogue, resource creators)."
+navigator:
+  name: CreatorsSearchNavigator
+  doc: What creators_search needs from outside.
+  outbound: [openCreator(CreatorId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: creatorsSearchTitle
+      description: Title of the search page.
+      text: {en: Search creators, de: Kreative suchen}
+    - key: creatorsSearchFieldLabel
+      description: Placeholder and accessible name of the search field.
+      text: {en: Search creators by name, de: Kreative suchen}
+    - key: creatorsSearchClearQuery
+      description: Accessible name of the button that empties the search field.
+      text: {en: Clear search, de: "Suche löschen"}
+    - key: creatorsSearchSortLabel
+      description: Accessible name of the group of sort chips.
+      text: {en: Sort by, de: Sortieren nach}
+    - key: creatorsSearchSortNameAscending
+      description: "Sort chip: by name, A to Z."
+      text: {en: Name A–Z, de: A–Z}
+    - key: creatorsSearchSortNameDescending
+      description: "Sort chip: by name, Z to A."
+      text: {en: Name Z–A, de: Z–A}
+    - key: creatorsSearchSearching
+      description: Screen-reader label while a search is in flight.
+      text: {en: Searching, de: "Suche läuft"}
+    - key: creatorsSearchEmptyTitle
+      description: Title when a search found nothing.
+      text: {en: No creators found, de: Keine Kreative gefunden}
+    - key: creatorsSearchEmptyMessage
+      description: Message below the no-results title.
+      placeholders:
+        query: {type: String}
+      text:
+        en: "No creator’s name starts with “{query}”. Check the spelling."
+        de: "Nichts beginnt mit „{query}“. Prüfe die Schreibweise."
+    - key: creatorsSearchErrorTitle
+      description: Title when the first page of a search fails.
+      text: {en: The search failed, de: Die Suche ist fehlgeschlagen}
+    - key: creatorsSearchLoadMoreFailed
+      description: "Footer text when a later page fails; Retry follows."
+      text: {en: Could not load more creators., de: Weitere Kreative konnten nicht geladen werden.}
+    - key: creatorsSearchLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading creators, de: Kreative werden geladen}
+    - key: creatorsSearchRecent
+      description: Section title above the recent searches.
+      text: {en: Recent searches, de: Letzte Suchen}
+    - key: creatorsSearchClearRecent
+      description: "Action beside the recent searches: forgets them all."
+      text: {en: Clear, de: "Löschen"}
+    - key: creatorsSearchClearFailed
+      description: Inline error below the recent searches after Clear failed.
+      text:
+        en: Your recent searches could not be cleared. Please try again.
+        de: "Deine letzten Suchen konnten nicht gelöscht werden. Bitte versuche es erneut."
+    - key: creatorsSearchNoRecent
+      description: Shown instead of the recent searches when there are none.
+      text:
+        en: Search for creators by the start of their name.
+        de: Suche Kreative nach dem Anfang des Namens.
+bdd:
+  - feature: creators_search
+    title: Search creators by name
+    description: |-
+      Creator search. Fans type the start of a name and see the creators that
+      match, in name order, page by page, and open one.
+    background: "Given the backend serves {'comics.creators'}"
+    scenarios:
+      - id: MC-creators_search-01
+        title: Typing a prefix shows the matching creators in name order
+        tags: [smoke]
+        steps:
+          - When I open the search
+          - "And I type {'ad'}"
+          - "Then the backend received {1} requests for {'GET /v1/creators'}"
+          - "And the backend received {'GET /v1/creators?nameStartsWith=ad&orderBy=name&offset=0&limit=20'}"
+          - "And I see {'Ada Ashdown'}"
+          - "And the sort {'Name A–Z'} is chosen"
+      - id: MC-creators_search-02
+        title: A prefix nothing matches shows the empty state
+        steps:
+          - When I open the search
+          - "And I type {'zzzz'}"
+          - "Then I see {'No creators found'}"
+          - "And I see {'No creator’s name starts with “zzzz”. Check the spelling.'}"
+      - id: MC-creators_search-03
+        title: A failed search explains the problem and retries
+        steps:
+          - "Given the backend fails {'GET /v1/creators'} with {'server_error'}"
+          - When I open the search
+          - "And I type {'ad'}"
+          - "Then I see {'The search failed'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Ada Ashdown'}"
+      - id: MC-creators_search-04
+        title: Scrolling to the end of the first page loads the second once
+        steps:
+          - When I open the search
+          - "And I type {'ad'}"
+          - And I scroll the results until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/creators?nameStartsWith=ad&orderBy=name&offset=20&limit=20'}"
+      - id: MC-creators_search-05
+        title: A sort chip searches the same query again from the first page
+        steps:
+          - When I open the search
+          - "And I type {'ad'}"
+          - "And I tap the sort chip {'Name Z–A'}"
+          - "Then the backend received {1} requests for {'GET /v1/creators?nameStartsWith=ad&orderBy=-name&offset=0&limit=20'}"
+          - "And the sort {'Name Z–A'} is chosen"
+      - id: MC-creators_search-06
+        title: "The recent searches keep what was found, and the facets wait for a query"
+        steps:
+          - When I open the search
+          - "And I search for each of {'ad'}"
+          - And the app finishes writing to storage
+          - And I open the search again
+          - "Then the recent searches are {'ad'}"
+          - And the facets are not shown
+      - id: MC-creators_search-07
+        title: A double tap on a result hands it over once
+        steps:
+          - When I open the search
+          - "And I type {'ad'}"
+          - "And I tap the result {'Ada Ashdown'} twice in quick succession"
+          - "Then the app was asked to open creator {'Ada Ashdown'}"
+      - id: MC-creators_search-08
+        title: A one-letter query sends nothing and shows the recent searches
+        steps:
+          - When I open the search
+          - "And I type {'a'}"
+          - "Then the backend received {0} requests for {'GET /v1/creators'}"
+          - And the facets are not shown
+options:
+  mode: paged
+  query: {min_length: 2}
+  item: creator
+  items: creators
+  ids:
+    - {name: CreatorId, type: int, doc: A creator's id in this feature's own vocabulary.}
+  files:
+    entity: creator.dart
+    facets: creator_facets.dart
+    tile: creator_result_tile.dart
+    empty_message: empty_search_message.dart
+    facets_view: search_facets.dart
+  names:
+    facets: CreatorFacets
+    query: CreatorsSearchQuery
+    sort: CreatorSort
+    tile: CreatorResultTile
+    tile_arg: creator
+    facets_view: SearchFacets
+  results:
+    entity: Creator
+    page_size: 20
+    page_size_const: creatorsSearchPageSize
+    open: openCreator
+    empty_message: "emptySearchMessage(l10n, query)"
+  facets:
+    - {name: sort, type: CreatorSort, event: sortChanged, doc: A sort chip was chosen.}
+  tests: {lookup.openCreator: creatorNamed, result_arg: name}
+  tags: {architecture: F032, flow_scope: F032}
+  skeleton:
+    path: v1/creators
+    prefix_param: nameStartsWith
+    title: name
+    image: portrait
+    image_dto: CreatorPortraitDto
+    record: CreatorRecord
+    records: creatorRecords
+    fixture_package: mc_fixtures_comics
+    domain: CreatorsMockDomain
+    fixture_sets: comicsFixtureSets
+    fixture_set: comics.creators
+    example_query: ad
+    example_title: Ada Ashdown
+    sorts:
+      - {name: nameAscending, wire: name}
+      - {name: nameDescending, wire: "-name"}

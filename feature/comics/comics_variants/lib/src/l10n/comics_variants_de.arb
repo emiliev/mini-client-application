@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "comicsVariantsTitle": "Varianten",
+  "comicsVariantsLoading": "Ausgabe: wird geladen",
+  "comicsVariantsErrorTitle": "Ausgabe konnte nicht geladen werden",
+  "comicsVariantsNotFoundTitle": "Ausgabe nicht gefunden",
+  "comicsVariantsNotFoundMessage": "Das gibt es nicht.",
+  "comicsVariantsFavouriteAdd": "Zu Favoriten hinzufügen",
+  "comicsVariantsFavouriteRemove": "Aus Favoriten entfernen",
+  "comicsVariantsFavouriteSaveFailed": "Deine Favoriten konnten nicht aktualisiert werden.",
+  "comicsVariantsFavouriteLoadFailed": "Deine Favoriten konnten nicht geprüft werden."
+}

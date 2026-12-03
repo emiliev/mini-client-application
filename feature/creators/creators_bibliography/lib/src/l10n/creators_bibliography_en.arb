@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "creatorsBibliographyTitle": "Bibliography",
+  "@creatorsBibliographyTitle": {"description": "Title of the issues list."},
+  "creatorsBibliographyLoading": "Loading issues",
+  "@creatorsBibliographyLoading": {"description": "Screen-reader label while the first page loads."},
+  "creatorsBibliographyEmptyTitle": "No issues yet",
+  "@creatorsBibliographyEmptyTitle": {"description": "Title of the empty list."},
+  "creatorsBibliographyEmptyMessage": "New issues will show up here.",
+  "@creatorsBibliographyEmptyMessage": {"description": "Message below the empty-list title."},
+  "creatorsBibliographyErrorTitle": "Issues could not be loaded",
+  "@creatorsBibliographyErrorTitle": {"description": "Title when the first page fails."},
+  "creatorsBibliographyLoadMoreFailed": "Could not load more issues.",
+  "@creatorsBibliographyLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "creatorsBibliographyPreviewOpenDetails": "Open details",
+  "@creatorsBibliographyPreviewOpenDetails": {"description": "Button on the preview that opens the issue's page."},
+  "creatorsBibliographyShown": "{count, plural, =0{No issues} =1{One issue} other{{count} issues}}",
+  "@creatorsBibliographyShown": {"description": "How many issues the list holds (not shown yet; checks gen-l10n takes the plural).", "placeholders": {"count":{"type":"int"}}}
+}

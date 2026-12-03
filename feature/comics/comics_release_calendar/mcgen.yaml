@@ -1,0 +1,173 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F016: Weekly release calendar
+# Archetype LD/M, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0x6ebf044105a9991d. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: comics_release_calendar
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: M
+description: "Weekly release calendar (synthesised from the catalogue, resource releases)."
+entities:
+  - name: Release
+    fields:
+      - {name: id, type: ReleaseId}
+      - {name: title, type: String}
+      - {name: banner, type: ApiImage}
+  - name: ReleaseDto
+    json: true
+    doc: "One release as `GET /v1/releases` sends it (`mcgen fixtures`, resource releases)."
+    fields:
+      - {name: id, type: int}
+      - {name: title, type: String}
+      - {name: banner, type: ReleaseBannerDto}
+      - {name: issues, type: int}
+      - {name: year, type: int}
+      - {name: highlighted, type: bool}
+  - name: ReleaseBannerDto
+    json: true
+    doc: The banner as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getReleases
+    method: GET
+    path: v1/releases
+    returns: "ApiPage<ReleaseDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 24}
+navigator:
+  name: ComicsReleaseCalendarNavigator
+  doc: What comics_release_calendar needs from outside.
+  outbound: [openRelease(ReleaseId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: comicsReleaseCalendarTitle
+      description: Title of the releases list.
+      text: {en: Release calendar, de: Erscheinungskalender}
+    - key: comicsReleaseCalendarLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading releases, de: Neuerscheinungen werden geladen}
+    - key: comicsReleaseCalendarEmptyTitle
+      description: Title of the empty list.
+      text: {en: No releases yet, de: Noch keine Neuerscheinungen}
+    - key: comicsReleaseCalendarEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New releases will show up here., de: Neue Neuerscheinungen erscheinen hier.}
+    - key: comicsReleaseCalendarErrorTitle
+      description: Title when the first page fails.
+      text: {en: Releases could not be loaded, de: Neuerscheinungen konnten nicht geladen werden}
+    - key: comicsReleaseCalendarLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more releases., de: Weitere Neuerscheinungen konnten nicht geladen werden.}
+    - key: comicsReleaseCalendarPreviewOpenDetails
+      description: Button on the preview that opens the release's page.
+      text: {en: Open details, de: "Details öffnen"}
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a release previews that release.
+    examples:
+      - {tap: April week 2, expect: April week 2}
+      - {tap: April week 4, expect: April week 4}
+bdd:
+  - feature: comics_release_calendar
+    title: Browse releases
+    description: |-
+      Weekly release calendar. Fans page through the releases, preview one and
+      open it.
+    background: "Given the backend serves {'comics.releases'}"
+    scenarios:
+      - id: MC-comics_release_calendar-01
+        title: The first page lists 24 releases in title order
+        tags: [smoke]
+        steps:
+          - When I open the releases list
+          - "Then I see {'Release calendar'}"
+          - "And the backend received {'GET /v1/releases?offset=0&limit=24'}"
+          - "And I see the first {24} releases in title order with their bundled art"
+      - id: MC-comics_release_calendar-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the releases list
+          - And I scroll the releases list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/releases?offset=24&limit=24'}"
+          - "And the releases list shows {48} releases"
+      - id: MC-comics_release_calendar-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the releases list
+          - "And I tap {'April week 1'}"
+          - "Then I see the release preview for {'April week 1'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open release {'April week 1'}"
+      - id: MC-comics_release_calendar-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the releases list
+          - "And I scroll the releases list until I see {'June week 2'}"
+          - "And I tap {'June week 2'}"
+          - When I swipe back
+          - Then I don't see the release preview
+          - And the releases list keeps its scroll position
+      - id: MC-comics_release_calendar-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/releases'} with {'server_error'}"
+          - When I open the releases list
+          - "Then I see {'Releases could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'April week 1'}"
+      - id: MC-comics_release_calendar-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the releases list
+          - "And I tap {'April week 1'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-comics_release_calendar-08
+        rule: previewTitle
+        title: Tapping a release previews that release
+        steps:
+          - When I open the releases list
+          - "And I tap {<tap>}"
+          - "Then I see the release preview for {<expect>}"
+  - feature: comics_release_calendar_empty
+    title: No releases
+    scenarios:
+      - id: MC-comics_release_calendar-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'comics.releases_empty'}"
+          - When I open the releases list
+          - "Then I see {'No releases yet'}"
+options:
+  item: release
+  items: releases
+  ids:
+    - {name: ReleaseId, type: int}
+  list: {entity: Release, endpoint: getReleases, page_size: 24, title: title, image: banner}
+  mappers:
+    - {dto: ReleaseDto, to: Release}
+    - dto: ReleaseBannerDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openRelease, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [comics.releases]
+    record: {title: title, image: banner}
+    env:
+      fixture_packages: mc_fixtures_comics
+      fixture_set_lists: comicsFixtureSets
+      record_type: ReleaseRecord
+      records: releaseRecords
+      mock_domain: ReleasesMockDomain

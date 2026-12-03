@@ -1,0 +1,130 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mc_test_steps/mc_test_steps.dart';
+import 'package:mc_test_utils/mc_test_utils.dart';
+
+import './step/i_open_the_search.dart';
+import './step/i_open_the_search_again.dart';
+import './step/i_scroll_the_results_until_the_next_page_loads.dart';
+import './step/i_search_for_each_of.dart';
+import './step/i_tap_the_result_twice_in_quick_succession.dart';
+import './step/i_tap_the_sort_chip.dart';
+import './step/the_app_was_asked_to_open_run.dart';
+import './step/the_facets_are_not_shown.dart';
+import './step/the_recent_searches_are.dart';
+import './step/the_sort_is_chosen.dart';
+
+void main() {
+  group('''Search runs by title''', () {
+    Future<void> bddSetUp(WidgetTester tester) async {
+      await theBackendServes(tester, 'comics.runs');
+    }
+
+    mcTestWidgets(
+      '''Typing a prefix shows the matching runs in title order''',
+      (tester) async {
+        await bddSetUp(tester);
+        await iOpenTheSearch(tester);
+        await iType(tester, 'la');
+        await theBackendReceivedRequestsFor(tester, 1, 'GET /v1/runs');
+        await theBackendReceived(
+          tester,
+          'GET /v1/runs?titleStartsWith=la&orderBy=title&offset=0&limit=20',
+        );
+        await iSee(tester, 'Lanternfall Adventures');
+        await theSortIsChosen(tester, 'Title A–Z');
+      },
+      tags: ['MC-series_search-01', 'smoke'],
+    );
+    mcTestWidgets('''A prefix nothing matches shows the empty state''', (
+      tester,
+    ) async {
+      await bddSetUp(tester);
+      await iOpenTheSearch(tester);
+      await iType(tester, 'zzzz');
+      await iSee(tester, 'No runs found');
+      await iSee(
+        tester,
+        'No run’s title starts with “zzzz”. Check the spelling.',
+      );
+    }, tags: ['MC-series_search-02']);
+    mcTestWidgets('''A failed search explains the problem and retries''', (
+      tester,
+    ) async {
+      await bddSetUp(tester);
+      await theBackendFailsWith(tester, 'GET /v1/runs', 'server_error');
+      await iOpenTheSearch(tester);
+      await iType(tester, 'la');
+      await iSee(tester, 'The search failed');
+      await theBackendRecovers(tester);
+      await iTap(tester, 'Retry');
+      await iSee(tester, 'Lanternfall Adventures');
+    }, tags: ['MC-series_search-03']);
+    mcTestWidgets(
+      '''Scrolling to the end of the first page loads the second once''',
+      (tester) async {
+        await bddSetUp(tester);
+        await iOpenTheSearch(tester);
+        await iType(tester, 'la');
+        await iScrollTheResultsUntilTheNextPageLoads(tester);
+        await theBackendReceivedRequestsFor(
+          tester,
+          1,
+          'GET /v1/runs?titleStartsWith=la&orderBy=title&offset=20&limit=20',
+        );
+      },
+      tags: ['MC-series_search-04'],
+    );
+    mcTestWidgets(
+      '''A sort chip searches the same query again from the first page''',
+      (tester) async {
+        await bddSetUp(tester);
+        await iOpenTheSearch(tester);
+        await iType(tester, 'la');
+        await iTapTheSortChip(tester, 'Title Z–A');
+        await theBackendReceivedRequestsFor(
+          tester,
+          1,
+          'GET /v1/runs?titleStartsWith=la&orderBy=-title&offset=0&limit=20',
+        );
+        await theSortIsChosen(tester, 'Title Z–A');
+      },
+      tags: ['MC-series_search-05'],
+    );
+    mcTestWidgets(
+      '''The recent searches keep what was found, and the facets wait for a query''',
+      (tester) async {
+        await bddSetUp(tester);
+        await iOpenTheSearch(tester);
+        await iSearchForEachOf(tester, 'la');
+        await theAppFinishesWritingToStorage(tester);
+        await iOpenTheSearchAgain(tester);
+        await theRecentSearchesAre(tester, 'la');
+        await theFacetsAreNotShown(tester);
+      },
+      tags: ['MC-series_search-06'],
+    );
+    mcTestWidgets('''A double tap on a result hands it over once''', (
+      tester,
+    ) async {
+      await bddSetUp(tester);
+      await iOpenTheSearch(tester);
+      await iType(tester, 'la');
+      await iTapTheResultTwiceInQuickSuccession(tester, 'Lanternfall Annals');
+      await theAppWasAskedToOpenRun(tester, 'Lanternfall Annals');
+    }, tags: ['MC-series_search-07']);
+    mcTestWidgets(
+      '''A one-letter query sends nothing and shows the recent searches''',
+      (tester) async {
+        await bddSetUp(tester);
+        await iOpenTheSearch(tester);
+        await iType(tester, 'l');
+        await theBackendReceivedRequestsFor(tester, 0, 'GET /v1/runs');
+        await theFacetsAreNotShown(tester);
+      },
+      tags: ['MC-series_search-08'],
+    );
+  });
+}

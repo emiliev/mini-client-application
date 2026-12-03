@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "comicsCreditsTitle": "Credits",
+  "@comicsCreditsTitle": {"description": "Title of the issue page before the issue has loaded."},
+  "comicsCreditsLoading": "Loading the issue",
+  "@comicsCreditsLoading": {"description": "Screen-reader label while the issue loads."},
+  "comicsCreditsErrorTitle": "The issue could not be loaded",
+  "@comicsCreditsErrorTitle": {"description": "Title when the issue fails to load; the reason and Retry follow."},
+  "comicsCreditsNotFoundTitle": "Issue not found",
+  "@comicsCreditsNotFoundTitle": {"description": "Title when no issue has the requested id."},
+  "comicsCreditsNotFoundMessage": "This issue does not exist.",
+  "@comicsCreditsNotFoundMessage": {"description": "Message below the not-found title."},
+  "comicsCreditsFavouriteAdd": "Add to favourites",
+  "@comicsCreditsFavouriteAdd": {"description": "Favourite toggle while the issue is not a favourite."},
+  "comicsCreditsFavouriteRemove": "Remove from favourites",
+  "@comicsCreditsFavouriteRemove": {"description": "Favourite toggle while the issue is a favourite."},
+  "comicsCreditsFavouriteSaveFailed": "Your favourites could not be updated.",
+  "@comicsCreditsFavouriteSaveFailed": {"description": "Inline error below the toggle after a failed write."},
+  "comicsCreditsFavouriteLoadFailed": "Your favourites could not be checked.",
+  "@comicsCreditsFavouriteLoadFailed": {"description": "Inline error below the toggle when reading the favourite failed."}
+}

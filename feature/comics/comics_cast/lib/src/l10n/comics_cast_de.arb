@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "comicsCastTitle": "Besetzung",
+  "comicsCastLoading": "Ausgabe: wird geladen",
+  "comicsCastErrorTitle": "Ausgabe konnte nicht geladen werden",
+  "comicsCastNotFoundTitle": "Ausgabe nicht gefunden",
+  "comicsCastNotFoundMessage": "Das gibt es nicht.",
+  "comicsCastFavouriteAdd": "Zu Favoriten hinzufügen",
+  "comicsCastFavouriteRemove": "Aus Favoriten entfernen",
+  "comicsCastFavouriteSaveFailed": "Deine Favoriten konnten nicht aktualisiert werden.",
+  "comicsCastFavouriteLoadFailed": "Deine Favoriten konnten nicht geprüft werden."
+}

@@ -45,7 +45,8 @@ usage: mcgen <command> [options]
   gen [--no-analyze] ...                   gen runs the analyzer over what it writes (P-129); skip it when you analyse yourself
   gen [--no-codegen] ...                   gen runs tool/gen.sh on the modules it writes (ADR-0019: generated code is committed)
   check [--all] [<module|path>...]         drift: hand edits, stale manifests, keep damage
-  wire [--check] [--force] [<dir>...]      the shared app glue, from every spec (plan 02 section 2.8);
+  wire [--check] [--force] [--refresh-owned] [<dir>...]
+                                           the shared app glue, from every spec (plan 02 section 2.8);
                                            with package dirs, only their flow scopes
   buildgen [--check] [--adopt] [<dir>...]  BUILD.bazel of every covered package (ADR-0018)
   spec synth [--seed N] [--force] (<module>... | --group <group>)
@@ -132,7 +133,12 @@ int runMcgen(
   if (command == 'wire' || command == 'buildgen') {
     parser.addFlag('check', negatable: false);
     if (command == 'buildgen') parser.addFlag('adopt', negatable: false);
-    if (command == 'wire') parser.addFlag('force', negatable: false);
+    if (command == 'wire') {
+      parser
+        ..addFlag('force', negatable: false)
+        // T-0087: rewrite the navigator skeletons nobody edited.
+        ..addFlag('refresh-owned', negatable: false);
+    }
   }
   if (command == 'gen') {
     parser
@@ -231,6 +237,7 @@ int runMcgen(
                   ),
               ],
         force: opts.flag('force'),
+        refreshOwned: opts.flag('refresh-owned'),
         check: opts.flag('check'),
         out: o,
         err: e,

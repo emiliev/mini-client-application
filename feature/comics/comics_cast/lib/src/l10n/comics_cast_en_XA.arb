@@ -1,0 +1,12 @@
+{
+  "@@locale": "en_XA",
+  "comicsCastTitle": "[Çàšţ ~~]",
+  "comicsCastLoading": "[Ļóàðíñĝ ţĥé íššúé ~~~~~~~]",
+  "comicsCastErrorTitle": "[Ţĥé íššúé çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~~]",
+  "comicsCastNotFoundTitle": "[Íššúé ñóţ fóúñð ~~~~~~]",
+  "comicsCastNotFoundMessage": "[Ţĥíš íššúé ðóéš ñóţ éẋíšţ. ~~~~~~~~~~~]",
+  "comicsCastFavouriteAdd": "[Àðð ţó fàṽóúŕíţéš ~~~~~~~]",
+  "comicsCastFavouriteRemove": "[Réɱóṽé fŕóɱ fàṽóúŕíţéš ~~~~~~~~~]",
+  "comicsCastFavouriteSaveFailed": "[Ýóúŕ fàṽóúŕíţéš çóúļð ñóţ ƀé úþðàţéð. ~~~~~~~~~~~~~~~]",
+  "comicsCastFavouriteLoadFailed": "[Ýóúŕ fàṽóúŕíţéš çóúļð ñóţ ƀé çĥéçķéð. ~~~~~~~~~~~~~~~]"
+}

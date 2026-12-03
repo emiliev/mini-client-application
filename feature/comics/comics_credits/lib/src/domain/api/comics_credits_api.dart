@@ -1,0 +1,45 @@
+// Scaffolded by mcgen from mcgen.yaml; edit the spec or a keep region.
+
+import 'package:comics_credits/src/domain/model/issue_dto.dart';
+import 'package:dio/dio.dart';
+import 'package:injectable/injectable.dart';
+import 'package:retrofit/retrofit.dart';
+
+part 'comics_credits_api.g.dart';
+
+/// The feature's own retrofit API on the shared `Dio` (Tide: one per
+/// feature). The `Dio` comes from the root container (a `RootImport`), with
+/// the auth interceptor on it, so the favourite calls carry the bearer.
+///
+/// Paths are relative (no leading `/`): `AppConfig.apiBaseUrl` ends with `/`.
+@injectable
+@RestApi()
+abstract class ComicsCreditsApi {
+  @factoryMethod
+  factory ComicsCreditsApi(Dio dio) = _ComicsCreditsApi;
+
+  /// The issue in detail; `404` for an unknown id.
+  @GET('v1/issues/{id}')
+  Future<IssueDto> getIssue(@Path('id') int id);
+
+  /// `200` when the issue is a favourite of the signed-in user, `404` when it
+  /// is not. Needs the bearer.
+  @GET('v1/me/favourites/issue/{id}')
+  Future<FavouriteDto> getFavourite(@Path('id') int id);
+
+  /// Marks the issue as a favourite (idempotent). Needs the bearer. Pass
+  /// `authPinned(epoch)` as [extras] to send it only for that session.
+  @PUT('v1/me/favourites/issue/{id}')
+  Future<FavouriteDto> putFavourite(
+    @Path('id') int id, {
+    @Extras() Map<String, dynamic> extras = const {},
+  });
+
+  /// Removes the issue from the favourites (idempotent). Needs the bearer.
+  /// Pass `authPinned(epoch)` as [extras] to send it only for that session.
+  @DELETE('v1/me/favourites/issue/{id}')
+  Future<FavouriteDto> deleteFavourite(
+    @Path('id') int id, {
+    @Extras() Map<String, dynamic> extras = const {},
+  });
+}

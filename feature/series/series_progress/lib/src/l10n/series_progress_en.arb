@@ -1,0 +1,52 @@
+{
+  "@@locale": "en",
+  "seriesProgressTitle": "Reading progress",
+  "@seriesProgressTitle": {
+    "description": "The page title."
+  },
+  "seriesProgressSectionLoading": "Loading {section}",
+  "@seriesProgressSectionLoading": {
+    "description": "Screen-reader label of a section's skeleton while it loads.",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "seriesProgressContinueReading": "Continue reading",
+  "@seriesProgressContinueReading": {
+    "description": "Header of the continue reading section."
+  },
+  "seriesProgressContinueReadingError": "The issues could not be loaded.",
+  "@seriesProgressContinueReadingError": {
+    "description": "The continue reading section's error card title."
+  },
+  "seriesProgressContinueReadingEmpty": "No issues right now.",
+  "@seriesProgressContinueReadingEmpty": {
+    "description": "The continue reading section when there are none."
+  },
+  "seriesProgressFollowing": "Series I follow",
+  "@seriesProgressFollowing": {
+    "description": "Header of the series i follow section."
+  },
+  "seriesProgressFollowingError": "The runs could not be loaded.",
+  "@seriesProgressFollowingError": {
+    "description": "The series i follow section's error card title."
+  },
+  "seriesProgressFollowingEmpty": "No runs right now.",
+  "@seriesProgressFollowingEmpty": {
+    "description": "The series i follow section when there are none."
+  },
+  "seriesProgressCreators": "Creators",
+  "@seriesProgressCreators": {
+    "description": "Header of the creators section."
+  },
+  "seriesProgressCreatorsError": "The creators could not be loaded.",
+  "@seriesProgressCreatorsError": {
+    "description": "The creators section's error card title."
+  },
+  "seriesProgressCreatorsEmpty": "No creators right now.",
+  "@seriesProgressCreatorsEmpty": {
+    "description": "The creators section when there are none."
+  }
+}

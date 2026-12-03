@@ -13,7 +13,27 @@ _LANG = "3.13"  # the pubspec floor (F-0011)
 
 _DEPS = [
     "//app/wiring/app_core",
+    "//feature/comics/comics_cast",
+    "//feature/comics/comics_credits",
     "//feature/comics/comics_details",
+    "//feature/comics/comics_filter_picker",
+    "//feature/comics/comics_list",
+    "//feature/comics/comics_release_calendar",
+    "//feature/comics/comics_search",
+    "//feature/comics/comics_variants",
+    "//feature/creators/creators_bibliography",
+    "//feature/creators/creators_details",
+    "//feature/creators/creators_list",
+    "//feature/creators/creators_search",
+    "//feature/series/series_details",
+    "//feature/series/series_issues",
+    "//feature/series/series_list",
+    "//feature/series/series_progress",
+    "//feature/series/series_search",
+    "//feature/stories/stories_arcs",
+    "//feature/stories/stories_details",
+    "//feature/stories/stories_list",
+    "//feature/stories/stories_search",
     "//utility/mc_api_auth",  # keep
     "//utility/mc_di",
     "//utility/mc_session",
@@ -38,6 +58,16 @@ _TEST_DEPS = _DEPS + [
     "//utility/mc_test_utils",
     "@pub_deps//:flutter_test",
 ]
+
+flutter_test(
+    name = "generated_routes_test",
+    size = "small",
+    package_name = _PKG,
+    data = ["//utility/mc_ds_theme:fonts"],
+    language_version = _LANG,
+    main = "test/generated_routes_test.dart",
+    deps = _TEST_DEPS,
+)
 
 # mcgen:keep build
 [flutter_test(

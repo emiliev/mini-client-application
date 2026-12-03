@@ -36,6 +36,78 @@ abstract final class GeneratedLocations {
 
   /// teams_roster's flow, in universe_wiring.
   static String teamsRoster(int id) => '/teams-roster/$id';
+
+  /// comics_cast's flow, in publishing_wiring.
+  static String comicsCast(int id) => '/comics-cast/$id';
+
+  /// comics_credits's flow, in publishing_wiring.
+  static String comicsCredits(int id) => '/comics-credits/$id';
+
+  /// comics_filter_picker's flow, in publishing_wiring.
+  static const String comicsFilterPicker = '/me/comics-filter-picker';
+
+  /// comics_list's flow, in publishing_wiring.
+  static const String comicsList = '/comics-list';
+
+  /// comics_release_calendar's flow, in publishing_wiring.
+  static const String comicsReleaseCalendar = '/comics-release-calendar';
+
+  /// comics_search's flow, in publishing_wiring.
+  static String comicsSearch([String? query]) => Uri(
+    path: '/comics-search',
+    queryParameters: query == null ? null : {'q': query},
+  ).toString();
+
+  /// comics_variants's flow, in publishing_wiring.
+  static String comicsVariants(int id) => '/comics-variants/$id';
+
+  /// creators_bibliography's flow, in publishing_wiring.
+  static const String creatorsBibliography = '/creators-bibliography';
+
+  /// creators_details's flow, in publishing_wiring.
+  static String creatorsDetails(int id) => '/creators-details/$id';
+
+  /// creators_list's flow, in publishing_wiring.
+  static const String creatorsList = '/creators-list';
+
+  /// creators_search's flow, in publishing_wiring.
+  static String creatorsSearch([String? query]) => Uri(
+    path: '/creators-search',
+    queryParameters: query == null ? null : {'q': query},
+  ).toString();
+
+  /// series_details's flow, in publishing_wiring.
+  static String seriesDetails(int id) => '/series-details/$id';
+
+  /// series_issues's flow, in publishing_wiring.
+  static const String seriesIssues = '/series-issues';
+
+  /// series_list's flow, in publishing_wiring.
+  static const String seriesList = '/series-list';
+
+  /// series_progress's flow, in publishing_wiring.
+  static const String seriesProgress = '/series-progress';
+
+  /// series_search's flow, in publishing_wiring.
+  static String seriesSearch([String? query]) => Uri(
+    path: '/series-search',
+    queryParameters: query == null ? null : {'q': query},
+  ).toString();
+
+  /// stories_arcs's flow, in publishing_wiring.
+  static const String storiesArcs = '/stories-arcs';
+
+  /// stories_details's flow, in publishing_wiring.
+  static String storiesDetails(int id) => '/stories-details/$id';
+
+  /// stories_list's flow, in publishing_wiring.
+  static const String storiesList = '/stories-list';
+
+  /// stories_search's flow, in publishing_wiring.
+  static String storiesSearch([String? query]) => Uri(
+    path: '/stories-search',
+    queryParameters: query == null ? null : {'q': query},
+  ).toString();
 }
 
 /// The generated result routes (plan 01 §4.3), each pushed and awaited as
@@ -45,4 +117,9 @@ abstract final class GeneratedFlows {
   /// ended without one).
   static Future<String?> teamsBuilder(GoRouter router) =>
       AppFlows.open<String>(router, GeneratedLocations.teamsBuilder);
+
+  /// Opens comics_filter_picker's flow and waits for its result (null when it
+  /// ended without one).
+  static Future<String?> comicsFilterPicker(GoRouter router) =>
+      AppFlows.open<String>(router, GeneratedLocations.comicsFilterPicker);
 }

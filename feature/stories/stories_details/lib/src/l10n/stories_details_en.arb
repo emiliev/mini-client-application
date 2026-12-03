@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "storiesDetailsTitle": "Story",
+  "@storiesDetailsTitle": {"description": "Title of the story page before the story has loaded."},
+  "storiesDetailsLoading": "Loading the story",
+  "@storiesDetailsLoading": {"description": "Screen-reader label while the story loads."},
+  "storiesDetailsErrorTitle": "The story could not be loaded",
+  "@storiesDetailsErrorTitle": {"description": "Title when the story fails to load; the reason and Retry follow."},
+  "storiesDetailsNotFoundTitle": "Story not found",
+  "@storiesDetailsNotFoundTitle": {"description": "Title when no story has the requested id."},
+  "storiesDetailsNotFoundMessage": "This story does not exist.",
+  "@storiesDetailsNotFoundMessage": {"description": "Message below the not-found title."},
+  "storiesDetailsFavouriteAdd": "Add to favourites",
+  "@storiesDetailsFavouriteAdd": {"description": "Favourite toggle while the story is not a favourite."},
+  "storiesDetailsFavouriteRemove": "Remove from favourites",
+  "@storiesDetailsFavouriteRemove": {"description": "Favourite toggle while the story is a favourite."},
+  "storiesDetailsFavouriteSaveFailed": "Your favourites could not be updated.",
+  "@storiesDetailsFavouriteSaveFailed": {"description": "Inline error below the toggle after a failed write."},
+  "storiesDetailsFavouriteLoadFailed": "Your favourites could not be checked.",
+  "@storiesDetailsFavouriteLoadFailed": {"description": "Inline error below the toggle when reading the favourite failed."}
+}

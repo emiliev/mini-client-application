@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "comicsCastTitle": "Cast",
+  "@comicsCastTitle": {"description": "Title of the issue page before the issue has loaded."},
+  "comicsCastLoading": "Loading the issue",
+  "@comicsCastLoading": {"description": "Screen-reader label while the issue loads."},
+  "comicsCastErrorTitle": "The issue could not be loaded",
+  "@comicsCastErrorTitle": {"description": "Title when the issue fails to load; the reason and Retry follow."},
+  "comicsCastNotFoundTitle": "Issue not found",
+  "@comicsCastNotFoundTitle": {"description": "Title when no issue has the requested id."},
+  "comicsCastNotFoundMessage": "This issue does not exist.",
+  "@comicsCastNotFoundMessage": {"description": "Message below the not-found title."},
+  "comicsCastFavouriteAdd": "Add to favourites",
+  "@comicsCastFavouriteAdd": {"description": "Favourite toggle while the issue is not a favourite."},
+  "comicsCastFavouriteRemove": "Remove from favourites",
+  "@comicsCastFavouriteRemove": {"description": "Favourite toggle while the issue is a favourite."},
+  "comicsCastFavouriteSaveFailed": "Your favourites could not be updated.",
+  "@comicsCastFavouriteSaveFailed": {"description": "Inline error below the toggle after a failed write."},
+  "comicsCastFavouriteLoadFailed": "Your favourites could not be checked.",
+  "@comicsCastFavouriteLoadFailed": {"description": "Inline error below the toggle when reading the favourite failed."}
+}

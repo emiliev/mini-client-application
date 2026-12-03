@@ -298,9 +298,12 @@ class _SessionRow extends StatelessWidget {
 
 /// The placeholder detail route: the deep-link target until real features.
 class PlaceholderDetailPage extends StatelessWidget {
-  const PlaceholderDetailPage({required this.id, super.key});
+  const PlaceholderDetailPage({required this.id, this.label, super.key});
 
   final int id;
+
+  /// The intent that opened it (T-0087), shown under the title.
+  final String? label;
 
   @override
   Widget build(BuildContext context) {
@@ -314,6 +317,10 @@ class PlaceholderDetailPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Placeholder detail $id', style: text.headlineMedium),
+            if (label case final intent?) ...[
+              const McGap.sm(),
+              Text('Opened by $intent', key: const Key('placeholder.label')),
+            ],
             const McGap.sm(),
             Text(
               'Deep link: miniclient://app/placeholder/$id',

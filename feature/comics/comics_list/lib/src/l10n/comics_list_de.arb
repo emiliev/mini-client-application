@@ -1,0 +1,11 @@
+{
+  "@@locale": "de",
+  "comicsListTitle": "Comics",
+  "comicsListLoading": "Ausgaben werden geladen",
+  "comicsListEmptyTitle": "Noch keine Ausgaben",
+  "comicsListEmptyMessage": "Neue Ausgaben erscheinen hier.",
+  "comicsListErrorTitle": "Ausgaben konnten nicht geladen werden",
+  "comicsListLoadMoreFailed": "Weitere Ausgaben konnten nicht geladen werden.",
+  "comicsListPreviewOpenDetails": "Details öffnen",
+  "comicsListShown": "{count, plural, =0{Keine Ausgaben} =1{1 Ausgabe} other{{count} Ausgaben}}"
+}

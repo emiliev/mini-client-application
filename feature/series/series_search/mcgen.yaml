@@ -1,0 +1,193 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F021: Series search
+# Archetype SR/S, the shape of zz_sr_probe: a paged prefix search with a sort facet.
+# Seed 0xba13065b0e3271e8. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: series_search
+tier: feature
+archetype: search
+ownership: mixed
+size_class: S
+description: "Series search (synthesised from the catalogue, resource runs)."
+navigator:
+  name: SeriesSearchNavigator
+  doc: What series_search needs from outside.
+  outbound: [openRun(RunId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: seriesSearchTitle
+      description: Title of the search page.
+      text: {en: Search series, de: Serien suchen}
+    - key: seriesSearchFieldLabel
+      description: Placeholder and accessible name of the search field.
+      text: {en: Search runs by title, de: Reihen suchen}
+    - key: seriesSearchClearQuery
+      description: Accessible name of the button that empties the search field.
+      text: {en: Clear search, de: "Suche löschen"}
+    - key: seriesSearchSortLabel
+      description: Accessible name of the group of sort chips.
+      text: {en: Sort by, de: Sortieren nach}
+    - key: seriesSearchSortTitleAscending
+      description: "Sort chip: by title, A to Z."
+      text: {en: Title A–Z, de: A–Z}
+    - key: seriesSearchSortTitleDescending
+      description: "Sort chip: by title, Z to A."
+      text: {en: Title Z–A, de: Z–A}
+    - key: seriesSearchSearching
+      description: Screen-reader label while a search is in flight.
+      text: {en: Searching, de: "Suche läuft"}
+    - key: seriesSearchEmptyTitle
+      description: Title when a search found nothing.
+      text: {en: No runs found, de: Keine Reihen gefunden}
+    - key: seriesSearchEmptyMessage
+      description: Message below the no-results title.
+      placeholders:
+        query: {type: String}
+      text:
+        en: "No run’s title starts with “{query}”. Check the spelling."
+        de: "Nichts beginnt mit „{query}“. Prüfe die Schreibweise."
+    - key: seriesSearchErrorTitle
+      description: Title when the first page of a search fails.
+      text: {en: The search failed, de: Die Suche ist fehlgeschlagen}
+    - key: seriesSearchLoadMoreFailed
+      description: "Footer text when a later page fails; Retry follows."
+      text: {en: Could not load more runs., de: Weitere Reihen konnten nicht geladen werden.}
+    - key: seriesSearchLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading runs, de: Reihen werden geladen}
+    - key: seriesSearchRecent
+      description: Section title above the recent searches.
+      text: {en: Recent searches, de: Letzte Suchen}
+    - key: seriesSearchClearRecent
+      description: "Action beside the recent searches: forgets them all."
+      text: {en: Clear, de: "Löschen"}
+    - key: seriesSearchClearFailed
+      description: Inline error below the recent searches after Clear failed.
+      text:
+        en: Your recent searches could not be cleared. Please try again.
+        de: "Deine letzten Suchen konnten nicht gelöscht werden. Bitte versuche es erneut."
+    - key: seriesSearchNoRecent
+      description: Shown instead of the recent searches when there are none.
+      text: {en: Search for runs by the start of their title., de: Suche Reihen nach dem Anfang des Namens.}
+bdd:
+  - feature: series_search
+    title: Search runs by title
+    description: |-
+      Series search. Fans type the start of a title and see the runs that match,
+      in title order, page by page, and open one.
+    background: "Given the backend serves {'comics.runs'}"
+    scenarios:
+      - id: MC-series_search-01
+        title: Typing a prefix shows the matching runs in title order
+        tags: [smoke]
+        steps:
+          - When I open the search
+          - "And I type {'la'}"
+          - "Then the backend received {1} requests for {'GET /v1/runs'}"
+          - "And the backend received {'GET /v1/runs?titleStartsWith=la&orderBy=title&offset=0&limit=20'}"
+          - "And I see {'Lanternfall Adventures'}"
+          - "And the sort {'Title A–Z'} is chosen"
+      - id: MC-series_search-02
+        title: A prefix nothing matches shows the empty state
+        steps:
+          - When I open the search
+          - "And I type {'zzzz'}"
+          - "Then I see {'No runs found'}"
+          - "And I see {'No run’s title starts with “zzzz”. Check the spelling.'}"
+      - id: MC-series_search-03
+        title: A failed search explains the problem and retries
+        steps:
+          - "Given the backend fails {'GET /v1/runs'} with {'server_error'}"
+          - When I open the search
+          - "And I type {'la'}"
+          - "Then I see {'The search failed'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Lanternfall Adventures'}"
+      - id: MC-series_search-04
+        title: Scrolling to the end of the first page loads the second once
+        steps:
+          - When I open the search
+          - "And I type {'la'}"
+          - And I scroll the results until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/runs?titleStartsWith=la&orderBy=title&offset=20&limit=20'}"
+      - id: MC-series_search-05
+        title: A sort chip searches the same query again from the first page
+        steps:
+          - When I open the search
+          - "And I type {'la'}"
+          - "And I tap the sort chip {'Title Z–A'}"
+          - "Then the backend received {1} requests for {'GET /v1/runs?titleStartsWith=la&orderBy=-title&offset=0&limit=20'}"
+          - "And the sort {'Title Z–A'} is chosen"
+      - id: MC-series_search-06
+        title: "The recent searches keep what was found, and the facets wait for a query"
+        steps:
+          - When I open the search
+          - "And I search for each of {'la'}"
+          - And the app finishes writing to storage
+          - And I open the search again
+          - "Then the recent searches are {'la'}"
+          - And the facets are not shown
+      - id: MC-series_search-07
+        title: A double tap on a result hands it over once
+        steps:
+          - When I open the search
+          - "And I type {'la'}"
+          - "And I tap the result {'Lanternfall Annals'} twice in quick succession"
+          - "Then the app was asked to open run {'Lanternfall Annals'}"
+      - id: MC-series_search-08
+        title: A one-letter query sends nothing and shows the recent searches
+        steps:
+          - When I open the search
+          - "And I type {'l'}"
+          - "Then the backend received {0} requests for {'GET /v1/runs'}"
+          - And the facets are not shown
+options:
+  mode: paged
+  query: {min_length: 2}
+  item: run
+  items: runs
+  ids:
+    - {name: RunId, type: int, doc: A run's id in this feature's own vocabulary.}
+  files:
+    entity: run.dart
+    facets: run_facets.dart
+    tile: run_result_tile.dart
+    empty_message: empty_search_message.dart
+    facets_view: search_facets.dart
+  names:
+    facets: RunFacets
+    query: RunsSearchQuery
+    sort: RunSort
+    tile: RunResultTile
+    tile_arg: run
+    facets_view: SearchFacets
+  results:
+    entity: Run
+    page_size: 20
+    page_size_const: runsSearchPageSize
+    open: openRun
+    empty_message: "emptySearchMessage(l10n, query)"
+  facets:
+    - {name: sort, type: RunSort, event: sortChanged, doc: A sort chip was chosen.}
+  tests: {lookup.openRun: runTitled, result_arg: title}
+  tags: {architecture: F021, flow_scope: F021}
+  skeleton:
+    path: v1/runs
+    prefix_param: titleStartsWith
+    title: title
+    image: cover
+    image_dto: RunCoverDto
+    record: RunRecord
+    records: runRecords
+    fixture_package: mc_fixtures_comics
+    domain: RunsMockDomain
+    fixture_sets: comicsFixtureSets
+    fixture_set: comics.runs
+    example_query: la
+    example_title: Lanternfall Adventures
+    sorts:
+      - {name: titleAscending, wire: title}
+      - {name: titleDescending, wire: "-title"}

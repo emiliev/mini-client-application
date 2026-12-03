@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "creatorsDetailsTitle": "Kreativer",
+  "creatorsDetailsLoading": "Kreativer: wird geladen",
+  "creatorsDetailsErrorTitle": "Kreativer konnte nicht geladen werden",
+  "creatorsDetailsNotFoundTitle": "Kreativer nicht gefunden",
+  "creatorsDetailsNotFoundMessage": "Das gibt es nicht.",
+  "creatorsDetailsFavouriteAdd": "Zu Favoriten hinzufügen",
+  "creatorsDetailsFavouriteRemove": "Aus Favoriten entfernen",
+  "creatorsDetailsFavouriteSaveFailed": "Deine Favoriten konnten nicht aktualisiert werden.",
+  "creatorsDetailsFavouriteLoadFailed": "Deine Favoriten konnten nicht geprüft werden."
+}

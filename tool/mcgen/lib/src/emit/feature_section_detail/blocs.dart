@@ -402,7 +402,10 @@ String _eventsText(
 
 void _favouriteBloc(EmitContext ctx, ScModel m) {
   final a = m.analytics;
-  final flags = {if (a != null) 'analytics'};
+  // `guard`: a generated module catches a failing navigator in the
+  // favourite's sign-in (T-0087). The exemplars' hand-written navigators
+  // never throw (`requestAppSignIn`), and they stay byte for byte.
+  final flags = {if (a != null) 'analytics', if (!m.spec.exemplar) 'guard'};
   final vars = {
     'Item': m.itemPascal,
     'item': m.itemWords,

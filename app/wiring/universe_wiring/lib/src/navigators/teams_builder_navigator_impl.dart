@@ -6,7 +6,8 @@ import 'package:injectable/injectable.dart';
 import 'package:teams_builder/teams_builder.dart';
 
 /// teams_builder's way out of the feature: its intents become routes. It
-/// asks [routerRef] for the live router at each call.
+/// asks [routerRef] for the live router at each call. An intent with no
+/// target yet opens the placeholder, labelled with its name (T-0087).
 @LazySingleton(as: TeamsBuilderNavigator)
 class TeamsBuilderNavigatorImpl implements TeamsBuilderNavigator {
   TeamsBuilderNavigatorImpl(this.routerRef);

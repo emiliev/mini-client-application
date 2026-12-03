@@ -1,0 +1,19 @@
+{
+  "@@locale": "en_XA",
+  "creatorsSearchTitle": "[Šéàŕçĥ çŕéàţóŕš ~~~~~~]",
+  "creatorsSearchFieldLabel": "[Šéàŕçĥ çŕéàţóŕš ƀý ñàɱé ~~~~~~~~~~]",
+  "creatorsSearchClearQuery": "[Çļéàŕ šéàŕçĥ ~~~~~]",
+  "creatorsSearchSortLabel": "[Šóŕţ ƀý ~~~]",
+  "creatorsSearchSortNameAscending": "[Ñàɱé À–Ž ~~~~]",
+  "creatorsSearchSortNameDescending": "[Ñàɱé Ž–À ~~~~]",
+  "creatorsSearchSearching": "[Šéàŕçĥíñĝ ~~~~]",
+  "creatorsSearchEmptyTitle": "[Ñó çŕéàţóŕš fóúñð ~~~~~~~]",
+  "creatorsSearchEmptyMessage": "[Ñó çŕéàţóŕ’š ñàɱé šţàŕţš ŵíţĥ “{query}”. Çĥéçķ ţĥé šþéļļíñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+  "creatorsSearchErrorTitle": "[Ţĥé šéàŕçĥ fàíļéð ~~~~~~~]",
+  "creatorsSearchLoadMoreFailed": "[Çóúļð ñóţ ļóàð ɱóŕé çŕéàţóŕš. ~~~~~~~~~~~~]",
+  "creatorsSearchLoading": "[Ļóàðíñĝ çŕéàţóŕš ~~~~~~~]",
+  "creatorsSearchRecent": "[Réçéñţ šéàŕçĥéš ~~~~~~]",
+  "creatorsSearchClearRecent": "[Çļéàŕ ~~]",
+  "creatorsSearchClearFailed": "[Ýóúŕ ŕéçéñţ šéàŕçĥéš çóúļð ñóţ ƀé çļéàŕéð. Pļéàšé ţŕý àĝàíñ. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+  "creatorsSearchNoRecent": "[Šéàŕçĥ fóŕ çŕéàţóŕš ƀý ţĥé šţàŕţ óf ţĥéíŕ ñàɱé. ~~~~~~~~~~~~~~~~~~~]"
+}

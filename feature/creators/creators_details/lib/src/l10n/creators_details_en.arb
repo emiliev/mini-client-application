@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "creatorsDetailsTitle": "Creator",
+  "@creatorsDetailsTitle": {"description": "Title of the creator page before the creator has loaded."},
+  "creatorsDetailsLoading": "Loading the creator",
+  "@creatorsDetailsLoading": {"description": "Screen-reader label while the creator loads."},
+  "creatorsDetailsErrorTitle": "The creator could not be loaded",
+  "@creatorsDetailsErrorTitle": {"description": "Title when the creator fails to load; the reason and Retry follow."},
+  "creatorsDetailsNotFoundTitle": "Creator not found",
+  "@creatorsDetailsNotFoundTitle": {"description": "Title when no creator has the requested id."},
+  "creatorsDetailsNotFoundMessage": "This creator does not exist.",
+  "@creatorsDetailsNotFoundMessage": {"description": "Message below the not-found title."},
+  "creatorsDetailsFavouriteAdd": "Add to favourites",
+  "@creatorsDetailsFavouriteAdd": {"description": "Favourite toggle while the creator is not a favourite."},
+  "creatorsDetailsFavouriteRemove": "Remove from favourites",
+  "@creatorsDetailsFavouriteRemove": {"description": "Favourite toggle while the creator is a favourite."},
+  "creatorsDetailsFavouriteSaveFailed": "Your favourites could not be updated.",
+  "@creatorsDetailsFavouriteSaveFailed": {"description": "Inline error below the toggle after a failed write."},
+  "creatorsDetailsFavouriteLoadFailed": "Your favourites could not be checked.",
+  "@creatorsDetailsFavouriteLoadFailed": {"description": "Inline error below the toggle when reading the favourite failed."}
+}

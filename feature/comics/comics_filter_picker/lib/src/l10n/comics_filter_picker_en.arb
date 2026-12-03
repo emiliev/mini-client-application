@@ -1,0 +1,46 @@
+{
+  "@@locale": "en",
+  "comicsFilterPickerTitle": "Filter comics",
+  "@comicsFilterPickerTitle": {"description": "App bar title of the form."},
+  "comicsFilterPickerStep": "Step {step} of {total}",
+  "@comicsFilterPickerStep": {
+    "description": "The step indicator.",
+    "placeholders": {"step": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "comicsFilterPickerBack": "Back",
+  "@comicsFilterPickerBack": {"description": "The Back button."},
+  "comicsFilterPickerNext": "Next",
+  "@comicsFilterPickerNext": {"description": "The Next button."},
+  "comicsFilterPickerCreate": "Send filter",
+  "@comicsFilterPickerCreate": {"description": "The submit button."},
+  "comicsFilterPickerBlockedHint": "Fill in the form to continue.",
+  "@comicsFilterPickerBlockedHint": {"description": "Why the submit button is off."},
+  "comicsFilterPickerSessionEndedTitle": "You are no longer signed in as before",
+  "@comicsFilterPickerSessionEndedTitle": {"description": "Title when the session ended while the form was open."},
+  "comicsFilterPickerSessionEndedMessage": "The account changed, so nothing more was saved.",
+  "@comicsFilterPickerSessionEndedMessage": {"description": "Message below the session-ended title."},
+  "comicsFilterPickerSaving": "Saving the filter",
+  "@comicsFilterPickerSaving": {"description": "Screen-reader label while the save runs."},
+  "comicsFilterPickerNameLabel": "Filter name",
+  "@comicsFilterPickerNameLabel": {"description": "Label of the filter name field."},
+  "comicsFilterPickerNameRequired": "Enter a filter name.",
+  "@comicsFilterPickerNameRequired": {"description": "Error under an empty filter name."},
+  "comicsFilterPickerNameTooLong": "Use at most {max} characters.",
+  "@comicsFilterPickerNameTooLong": {
+    "description": "Error under a filter name that is too long.",
+    "placeholders": {"max": {"type": "int"}}
+  },
+  "comicsFilterPickerNameRefused": "This filter name was not accepted.",
+  "@comicsFilterPickerNameRefused": {"description": "Error under a filter name the backend refused."},
+  "comicsFilterPickerFormatLabel": "Format",
+  "@comicsFilterPickerFormatLabel": {"description": "Label of the format field."},
+  "comicsFilterPickerFormatRequired": "Enter a format.",
+  "@comicsFilterPickerFormatRequired": {"description": "Error under an empty format."},
+  "comicsFilterPickerFormatTooLong": "Use at most {max} characters.",
+  "@comicsFilterPickerFormatTooLong": {
+    "description": "Error under a format that is too long.",
+    "placeholders": {"max": {"type": "int"}}
+  },
+  "comicsFilterPickerFormatRefused": "This format was not accepted.",
+  "@comicsFilterPickerFormatRefused": {"description": "Error under a format the backend refused."}
+}

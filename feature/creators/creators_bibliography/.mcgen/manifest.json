@@ -1,0 +1,174 @@
+{
+  "archetype": "list_detail",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "fa29c0b0854bd178aac4f2a1cdd942faa720eafe9ccd5cecaab4d0ef8f784964",
+      "ownership": "managed"
+    },
+    "lib/creators_bibliography.dart": {
+      "hash": "2955ac308f2275b1f008eb5ab1f42ae5d9c048e3d42dab2203b2f9517f498929",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "7bba08d1dc5d92267474dcc9dc356ceb62e53439ecc03f882b75dccc5798de77",
+      "ownership": "managed"
+    },
+    "lib/src/domain/api/creators_bibliography_api.dart": {
+      "hash": "dc93363265784c10e86bd163e96d0e6e2cc2327884f9f72dca95377b6d2e5d15",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/issue.dart": {
+      "hash": "320db20ed0e8c4df7790048bc26b9b269406b67add806377336a1ab59f9822f9",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/issue_dto.dart": {
+      "hash": "f4815229090d919d1189176c72da8b989c5f80482fb38041b5cb3408f3e90b27",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/issue_id.dart": {
+      "hash": "a59b1fdb9ad8bf307df1e3e01ecaa7ae8c11661c16a343187910cfad5f74cc6e",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/issue_mapper.dart": {
+      "hash": "66fdc0b0eca80438c19714b88fb92b14b5c369861823773f093172955f44bfc8",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/issues_query.dart": {
+      "hash": "d6ae9a644c4e4ea206e4b22b85fc970d0253fcaa3379966ee3a2267dc1f369be",
+      "ownership": "managed"
+    },
+    "lib/src/domain/repository/creators_bibliography_repository.dart": {
+      "hash": "7274b77082dfe9b3052a6e77254e4670ab8515c3ffcd9503686c86fd8408b74a",
+      "ownership": "managed"
+    },
+    "lib/src/flow/creators_bibliography_flow.dart": {
+      "hash": "2483034554e9f3b73e420680e9ae0d048fa61ce102d544b152c6dcdf3467b20b",
+      "ownership": "managed"
+    },
+    "lib/src/flow/creators_bibliography_flow_state.dart": {
+      "hash": "95ba3396f8041ffc639b4a7c209381d49cc331d397957093a53f619ce9c50e31",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/creators_bibliography_de.arb": {
+      "hash": "71eef11a8af292737a789d520fd8d39e2f5994fc5fa78e01552ebe4eb36b2166",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/creators_bibliography_en.arb": {
+      "hash": "ccd67f4da7de7e6f37cd052dded2b7b02fbe15ba56f19d9882f230e364a63312",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/creators_bibliography_en_XA.arb": {
+      "hash": "0269c97419d0c2f13a7e42d4a38dd5e97b1e2bfae06408a4d5910ed654d07486",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/creators_bibliography_navigator.dart": {
+      "hash": "e3403e1cbb7d833a8c901b97546f98e51fe2199a5be12d47818b194cc5f608d6",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/creators_bibliography_bloc.dart": {
+      "hash": "d3cb4ff4c3d7316b4cde63c0a6394cdb11a1e4eedce597c7d83cba5d6373b1fd",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/creators_bibliography_event.dart": {
+      "hash": "fa4e02b72a86ca13a4ea7b756ee596c3dc11f1def0dcbe641168026657856fa5",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/creators_bibliography_state.dart": {
+      "hash": "1b707295ee67dbf590fbe1e9b3b0b6f9dc2bf361639288c9b5d71e775cb99bca",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/issue_preview_bloc.dart": {
+      "hash": "3b775a908338e1218445d1f9e5452cded693f86c3764494496aa88975ec77937",
+      "keep": {
+        "preview.openDetails": "df70df8a7ee56a90867010c604ab3bbbd70a9d96b6cfd891ba2ca8cc94af2c22"
+      },
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/creators_bibliography_page.dart": {
+      "hash": "5623b017f022752029a8e9dc4e0a355702ad0fbcd70a3ec2f96c20ab56797dab",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/issue_preview_page.dart": {
+      "hash": "dab5566623fbfe34fd4dc26e5f096e28d2bda1e01473b69375602efecb4c2b8a",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/failure_message.dart": {
+      "hash": "55a9263276146b080e393607892b65eb5b5f87272c11915809ad49a7e260ee1d",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/issue_tile.dart": {
+      "hash": "1fd5f082f2b57364019bf85d62e572e37e32ac6cd30a98c2bbe394e6dcf87772",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "eca0c075c22a045897a87c538d60a6dd7a1c97e9896d2ac59248275af7fff86b",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "d527d4c5655d888c630914cc27ee95b03884c8ec9c336c4459529d80bac3c030",
+      "ownership": "managed"
+    },
+    "test/contract/issues_api_contract_test.dart": {
+      "hash": "3b1d5a92a7f62166400a913bc5b4cefb0ec33e9caa3f30b01a4893567e1331c2",
+      "ownership": "owned"
+    },
+    "test/feature/creators_bibliography.feature": {
+      "hash": "033b133ddc10b4418f3f8750e52e424d49096a0ba3178633bc5b4c987cf0f838",
+      "ownership": "managed"
+    },
+    "test/feature/creators_bibliography_empty.feature": {
+      "hash": "d788dd273d60218fdb0f992813f62a2443602ce0058b7f65194767cdad9688b4",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_dont_see_the_issue_preview.dart": {
+      "hash": "958a3c5c586fd71bad201a3ce35f65a3fd4deb7ca65de4374d80e51ab6573ff7",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_the_issues_list.dart": {
+      "hash": "e43e940e3d050b2a7c1610c61f0ad0281bcf82fe78b190fc94deac9092b891fc",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_scroll_the_issues_list_until_i_see.dart": {
+      "hash": "f91a6314be2cc2adf19445a22a2a89be88ec4fd081af28dc7a277290a83fdb64",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_scroll_the_issues_list_until_the_next_page_loads.dart": {
+      "hash": "baf07a683cafa626192d002d642a14fba6ab32a4711cb52806a64ad233c7e678",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_see_the_first_issues_in_title_order_with_their_bundled_art.dart": {
+      "hash": "bfbeb1655cf8e90ebce24a8435143bfeca216f670dc372c3b30c791ca61bbf44",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_see_the_issue_preview_for.dart": {
+      "hash": "62bb9b67be403d6e04c3ced6396609aec27c771d54b500fc1010665cfc595e00",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_was_asked_to_open_issue.dart": {
+      "hash": "b7299a50ce57d66acc9114e010b7f68eb7241b33dde3b9fb629344be45fd0bad",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_issues_list_keeps_its_scroll_position.dart": {
+      "hash": "34fe4e6c2fd799c30bd0940f83010abb01072544929a66ec7e88a2772f4e3489",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_issues_list_shows_issues.dart": {
+      "hash": "bd612dc68790e9ad6185f5621c5f0e7c0e09b2af7e65f83966dd7ad9941ce460",
+      "ownership": "managed"
+    },
+    "test/feature/util/creators_bibliography_env.dart": {
+      "hash": "f43654b36f7597e6a095df0f8a74fe27315e633469a6a65ea87d85b24bced829",
+      "ownership": "owned"
+    },
+    "test/flow_scope_test.dart": {
+      "hash": "ca37b283f8495b5d2f7df66d0697e1397e60b35dbe9c4434cc227b69cdd7e141",
+      "ownership": "managed"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "creators_bibliography",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0x22f2e4fd1cc3ecd4",
+  "spec_hash": "34045ef5ef4c4c61ee8df7861dbdd5eb11bada88c539b01483e081091e20d467"
+}
