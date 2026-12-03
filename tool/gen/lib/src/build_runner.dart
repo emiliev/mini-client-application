@@ -16,6 +16,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
+import 'package:yaml/yaml.dart';
 
 import 'workspace.dart';
 
@@ -194,7 +195,14 @@ void writeOverlay({
   graph[pkg.name] = {
     'name': pkg.name,
     'version': '0.1.0',
-    'dependencies': [...?(rootGraph[pkg.name]?['dependencies'] as List?)],
+    // A member's from the root graph; a package that is not a member yet
+    // (mcgen gen's new module) from its pubspec.
+    'dependencies':
+        (rootGraph[pkg.name]?['dependencies'] as List?) ??
+        [
+          ...?((loadYaml(pubspec) as YamlMap)['dependencies'] as YamlMap?)
+              ?.keys,
+        ],
     'devDependencies': devDeps,
   };
   File(p.join(dir, '.dart_tool', 'package_graph.json')).writeAsStringSync(

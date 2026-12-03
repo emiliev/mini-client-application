@@ -331,16 +331,13 @@ class C {}
         ),
       );
       expect(mcgen(['wire', '--check', '--root', root.path]).code, 0);
-      // buildgen gives universe's BUILD file the generated routes library
-      // and the generated test, and agrees with itself on a second run.
+      // buildgen gives universe's BUILD file the generated test; the routes
+      // library is in the library's glob (its go_router part is committed,
+      // ADR-0019), and buildgen agrees with itself on a second run.
       expect(mcgen(['buildgen', '--root', root.path]).code, 0);
       final build = _read(root, '$dir/BUILD.bazel');
-      expect(
-        build,
-        contains(
-          '"universe_generated": "lib/src/routes/universe_generated_routes.dart",',
-        ),
-      );
+      expect(build, contains('    srcs = glob(["lib/**/*.dart"]),\n'));
+      expect(build, isNot(contains('dart_codegen')));
       expect(build, contains('name = "generated_routes_test",'));
       final again = mcgen(['buildgen', '--check', '--root', root.path]);
       expect(again.code, 0, reason: 'idempotent: $again');

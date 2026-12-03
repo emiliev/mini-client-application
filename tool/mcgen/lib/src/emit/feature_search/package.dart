@@ -1,5 +1,5 @@
 // The search package files: pubspec.yaml (its lists come from the
-// generated code's use-graph plus the spec's `deps`), l10n.yaml, the ARBs
+// generated code's use-graph plus the spec's `deps`), l10n.gen.yaml, the ARBs
 // and the `.feature` files. BUILD.bazel is the module's own until P2-08's
 // buildgen; a skeleton module gets a first write (skeleton.dart).
 
@@ -25,7 +25,7 @@ void emitPackage(EmitContext ctx, SrModel m) {
   // Read now, not when the deferred files are built, so the archetype's
   // unused-prose check sees the slot.
   final preamble = m.optionalText('pubspec.preamble');
-  for (final path in ['pubspec.yaml', 'l10n.yaml']) {
+  for (final path in ['pubspec.yaml', 'l10n.gen.yaml']) {
     ctx.deferred(path, (graph) {
       String entry(String p) => ctx.packages.pubspecEntry(p);
       final lib = {

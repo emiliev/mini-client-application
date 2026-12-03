@@ -1,5 +1,5 @@
 // The list-detail package files: pubspec.yaml (its lists come from the
-// generated code's use-graph), l10n.yaml, the ARBs and the `.feature` files.
+// generated code's use-graph), l10n.gen.yaml, the ARBs and the `.feature` files.
 // BUILD.bazel is `mcgen buildgen`'s (T-0074, ADR-0018) and the root-import
 // list `mcgen wire`'s.
 
@@ -25,7 +25,7 @@ void emitPackage(EmitContext ctx, LdModel m) {
   // Read now, not when the deferred files are built, so the archetype's
   // unused-prose check sees the slot.
   final pubspec = m.optionalText('pubspec.preamble');
-  for (final path in ['pubspec.yaml', 'l10n.yaml']) {
+  for (final path in ['pubspec.yaml', 'l10n.gen.yaml']) {
     ctx.deferred(
       path,
       (graph) => ctx.bricks[_brick].render(

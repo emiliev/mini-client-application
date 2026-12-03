@@ -2,7 +2,7 @@
 // (T-0074: BUILD.bazel is `mcgen buildgen`'s now; the brick still renders
 // the old one, which is dropped, until the template goes: F-0074 §6)
 // come from the generated code's use-graph, plus what the exemplars' owned
-// files use), l10n.yaml, the ARBs and the `.feature` files.
+// files use), l10n.gen.yaml, the ARBs and the `.feature` files.
 
 import 'dart:convert';
 
@@ -17,7 +17,7 @@ import 'package:mcgen/src/emit/feature_section_detail/model.dart';
 
 const _brick = 'feature_section_detail_package';
 
-/// The Flutter-free files generators read (R15): `:_stage`'s glob.
+/// The Flutter-free files (R4): `_PURE_SRCS`'s glob.
 bool _isPure(ScModel m, String path) =>
     path == 'lib/src/di/flow_scope.dart' ||
     path.startsWith('lib/src/domain/') ||
@@ -41,10 +41,8 @@ void emitPackage(EmitContext ctx, ScModel m) {
     '${m.module}: a section-detail feature (archetype section_detail).\n'
         'No per-package analysis_options.yaml: the root file applies (F-0021).\n'
         '\n'
-        'Every generator runs as a Bazel action; nothing generated is committed.\n'
-        'Generators read only Flutter-free libraries (R15): `_stage` holds the\n'
-        'pure files, and the retrofit and json actions see only the DTOs\n'
-        '(`_stage_dto`), so a bloc body edit re-runs neither.',
+        'Generated code is committed and compiled as ordinary sources (ADR-0019):\n'
+        'tool/gen.sh writes it and `tool/gen.sh --check` guards it.',
   );
   final testsRule = m.text(
     'build.tests_rule',
@@ -54,7 +52,7 @@ void emitPackage(EmitContext ctx, ScModel m) {
     'build.api_rule',
     _rule('${m.module}_api: retrofit (fork patch 0001)'),
   );
-  for (final path in ['pubspec.yaml', 'l10n.yaml']) {
+  for (final path in ['pubspec.yaml', 'l10n.gen.yaml']) {
     ctx.deferred(
       path,
       (graph) => ctx.bricks[_brick].render(

@@ -109,26 +109,24 @@ Map<String, List<int>> committedOutputs(String pkgDir) => {
 Future<int> runGen(GenOptions o, {IOSink? log, IOSink? errors}) async {
   final out = log ?? stdout;
   final err = errors ?? stderr;
-  final all = loadWorkspace(o.root);
-  List<Package> selected;
-  if (o.all) {
-    selected = all;
-  } else {
-    selected = [];
-    for (final d in o.packages) {
-      final dir = d
-          .replaceFirst(RegExp(r'^//'), '')
-          .replaceFirst(RegExp(r'/+$'), '');
-      final pkg = all.where((x) => x.dir == dir).firstOrNull;
-      if (pkg == null) {
-        err.writeln(
-          'gen: $d is not a workspace member (root pubspec.yaml `workspace:`)',
-        );
-        return 2;
-      }
-      selected.add(pkg);
+  final dirs = [
+    for (final d in o.packages)
+      d.replaceFirst(RegExp(r'^//'), '').replaceFirst(RegExp(r'/+$'), ''),
+  ];
+  for (final d in dirs) {
+    if (!File(p.join(o.root, d, 'pubspec.yaml')).existsSync()) {
+      err.writeln('gen: $d has no pubspec.yaml');
+      return 2;
     }
   }
+  // A package directory that is not a member yet (a module mcgen gen has
+  // just written) is generated too; its dependencies must be members.
+  final all = loadWorkspace(o.root, extra: dirs);
+  final List<Package> selected = o.all
+      ? all
+      : [
+          for (final d in dirs) all.firstWhere((x) => x.dir == d),
+        ];
   if (!o.check) {
     return await _generate(o.root, selected, o, out, err) ? 0 : 1;
   }
@@ -185,7 +183,7 @@ Future<int> runGen(GenOptions o, {IOSink? log, IOSink? errors}) async {
 }
 
 /// What `--check` copies: the root's pubspec and resolution, and each
-/// member's pubspec, l10n.gen.yaml, lib/ and test/feature/ (every generator input
+/// member's pubspec, l10n.gen.yaml, lib/ and test/ (every generator input
 /// and output; nothing else is read).
 void _copyTree(String from, String to, List<Package> all) {
   void copy(String rel) {
@@ -201,8 +199,12 @@ void _copyTree(String from, String to, List<Package> all) {
   for (final pkg in all) {
     copy('${pkg.dir}/pubspec.yaml');
     copy('${pkg.dir}/l10n.gen.yaml');
-    for (final sub in ['lib', 'test/feature']) {
+    for (final sub in ['lib', 'test']) {
       for (final f in listFiles(p.join(from, pkg.dir, sub))) {
+        // Goldens and fixtures are no generator's input.
+        if (sub == 'test' && !f.endsWith('.dart') && !f.endsWith('.feature')) {
+          continue;
+        }
         copy('${pkg.dir}/$sub/$f');
       }
     }
@@ -234,7 +236,7 @@ Future<bool> _generate(
     work: p.join(root, '.dart_tool', 'mc_gen'),
     cache: p.join(o.root, '.dart_tool', 'mc_gen_cache'),
   );
-  final all = loadWorkspace(root);
+  final all = loadWorkspace(root, extra: [for (final x in selected) x.dir]);
   final stepLib = all.where((x) => x.name == stepLibrary).firstOrNull;
   ctx.shared = stepLib == null ? const {} : sharedSteps(root, stepLib.dir);
   final work = [

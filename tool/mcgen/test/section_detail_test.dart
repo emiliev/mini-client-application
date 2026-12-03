@@ -147,7 +147,7 @@ void main() {
             if (f.ownership == 'owned') f.path,
         };
         expect(ownedFiles, containsAll(owned));
-        expect(gen.files.keys, containsAll(['pubspec.yaml', 'l10n.yaml']));
+        expect(gen.files.keys, containsAll(['pubspec.yaml', 'l10n.gen.yaml']));
         // BUILD.bazel and the root-import list are `mcgen buildgen`'s and
         // `mcgen wire`'s since T-0074 (buildgen_test and wire_test check
         // them on these packages).

@@ -155,7 +155,7 @@ void main() {
           gen.files.keys,
           containsAll([
             'pubspec.yaml',
-            'l10n.yaml',
+            'l10n.gen.yaml',
             'lib/src/flow/${name}_flow.dart',
             'lib/src/navigator/${name}_navigator.dart',
             'lib/src/presentation/widget/settings_spacing.dart',

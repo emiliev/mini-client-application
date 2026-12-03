@@ -60,13 +60,20 @@ bool isGenerated(String rel) => _generatedRes.any((r) => r.hasMatch(rel));
 String rel(String path, String from) =>
     p.posix.joinAll(p.split(p.relative(path, from: from)));
 
-/// The workspace members under [root], from the root `pubspec.yaml`.
-List<Package> loadWorkspace(String root) {
+/// The workspace members under [root], from the root `pubspec.yaml`, plus
+/// the package directories in [extra] that are not members yet (a module
+/// `mcgen gen` has just written, before `mcgen wire` lists it).
+List<Package> loadWorkspace(String root, {Iterable<String> extra = const []}) {
   final rootSpec = loadYaml(
     File(p.join(root, 'pubspec.yaml')).readAsStringSync(),
   ) as YamlMap;
-  final members = ((rootSpec['workspace'] as YamlList?) ?? YamlList())
+  final listed = ((rootSpec['workspace'] as YamlList?) ?? YamlList())
       .cast<String>();
+  final members = [
+    ...listed,
+    for (final d in extra)
+      if (!listed.contains(d)) d,
+  ];
   final specs = <String, YamlMap>{};
   final names = <String, String>{};
   for (final dir in members) {

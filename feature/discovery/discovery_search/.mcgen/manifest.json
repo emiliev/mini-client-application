@@ -1,8 +1,8 @@
 {
   "archetype": "search",
   "files": {
-    "l10n.yaml": {
-      "hash": "362764317aa8d533b8c283424dc637294393ce24ad53fa52c8d55294c5ba3aff",
+    "l10n.gen.yaml": {
+      "hash": "6eb2c55704149718f9d1342ac6a3f3ee055c147b9b2d97d12b3b36bdff722e2c",
       "ownership": "managed"
     },
     "lib/discovery_search.dart": {
