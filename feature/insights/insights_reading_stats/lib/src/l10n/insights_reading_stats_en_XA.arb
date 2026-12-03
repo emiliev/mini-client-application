@@ -1,0 +1,14 @@
+{
+  "@@locale": "en_XA",
+  "insightsReadingStatsTitle": "[Réàðíñĝ šţàţš ~~~~~~]",
+  "insightsReadingStatsSectionLoading": "[Ļóàðíñĝ {section} ~~~~~~~]",
+  "insightsReadingStatsRecent": "[Réçéñţļý ŕéàð ~~~~~~]",
+  "insightsReadingStatsRecentError": "[Ţĥé ṽíšíţš çóúļð ñóţ ƀé ļóàðéð. ~~~~~~~~~~~~~]",
+  "insightsReadingStatsRecentEmpty": "[Ñó ṽíšíţš ŕíĝĥţ ñóŵ. ~~~~~~~~]",
+  "insightsReadingStatsDownloads": "[Ðóŵñļóàðš ~~~~]",
+  "insightsReadingStatsDownloadsError": "[Ţĥé ðóŵñļóàðš çóúļð ñóţ ƀé ļóàðéð. ~~~~~~~~~~~~~~]",
+  "insightsReadingStatsDownloadsEmpty": "[Ñó ðóŵñļóàðš ŕíĝĥţ ñóŵ. ~~~~~~~~~~]",
+  "insightsReadingStatsCollection": "[Mý çóļļéçţíóñ ~~~~~~]",
+  "insightsReadingStatsCollectionError": "[Ţĥé ṽóļúɱéš çóúļð ñóţ ƀé ļóàðéð. ~~~~~~~~~~~~~]",
+  "insightsReadingStatsCollectionEmpty": "[Ñó ṽóļúɱéš ŕíĝĥţ ñóŵ. ~~~~~~~~~]"
+}

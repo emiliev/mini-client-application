@@ -1,0 +1,178 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F069: Recently viewed
+# Archetype LD/S, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0x7f17a76c8f274452. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: library_history
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: S
+description: "Recently viewed (synthesised from the catalogue, resource visits)."
+entities:
+  - name: Visit
+    fields:
+      - {name: id, type: VisitId}
+      - {name: title, type: String}
+      - {name: picture, type: ApiImage}
+  - name: VisitDto
+    json: true
+    doc: "One visit as `GET /v1/visits` sends it (`mcgen fixtures`, resource visits)."
+    fields:
+      - {name: id, type: int}
+      - {name: title, type: String}
+      - {name: picture, type: VisitPictureDto}
+      - {name: minutesAgo, type: int}
+      - {name: finished, type: bool}
+  - name: VisitPictureDto
+    json: true
+    doc: The picture as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getVisits
+    method: GET
+    path: v1/visits
+    returns: "ApiPage<VisitDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 24}
+navigator:
+  name: LibraryHistoryNavigator
+  doc: What library_history needs from outside.
+  outbound: [openVisit(VisitId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: libraryHistoryTitle
+      description: Title of the visits list.
+      text: {en: Recently viewed, de: Zuletzt angesehen}
+    - key: libraryHistoryLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading visits, de: Besuche werden geladen}
+    - key: libraryHistoryEmptyTitle
+      description: Title of the empty list.
+      text: {en: No visits yet, de: Noch keine Besuche}
+    - key: libraryHistoryEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New visits will show up here., de: Neue Besuche erscheinen hier.}
+    - key: libraryHistoryErrorTitle
+      description: Title when the first page fails.
+      text: {en: Visits could not be loaded, de: Besuche konnten nicht geladen werden}
+    - key: libraryHistoryLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more visits., de: Weitere Besuche konnten nicht geladen werden.}
+    - key: libraryHistoryPreviewOpenDetails
+      description: Button on the preview that opens the visit's page.
+      text: {en: Open details, de: "Details öffnen"}
+    - key: libraryHistoryShown
+      description: "How many visits the list holds (not shown yet; checks gen-l10n takes the plural)."
+      placeholders:
+        count: {type: int}
+      text:
+        en: "{count, plural, =0{No visits} =1{One visit} other{{count} visits}}"
+        de: "{count, plural, =0{Keine Besuche} =1{1 Besuch} other{{count} Besuche}}"
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a visit previews that visit.
+    examples:
+      - {tap: Cloudgate page 1, expect: Cloudgate page 1}
+      - {tap: Cloudgate page 2, expect: Cloudgate page 2}
+bdd:
+  - feature: library_history
+    title: Browse visits
+    description: |-
+      Recently viewed. Fans page through the visits, preview one and open it.
+    background: "Given the backend serves {'library.visits'}"
+    scenarios:
+      - id: MC-library_history-01
+        title: The first page lists 24 visits in title order
+        tags: [smoke]
+        steps:
+          - When I open the visits list
+          - "Then I see {'Recently viewed'}"
+          - "And the backend received {'GET /v1/visits?offset=0&limit=24'}"
+          - "And I see the first {24} visits in title order with their bundled art"
+      - id: MC-library_history-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the visits list
+          - And I scroll the visits list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/visits?offset=24&limit=24'}"
+          - "And the visits list shows {48} visits"
+      - id: MC-library_history-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the visits list
+          - "And I tap {'Cloudgate page 2'}"
+          - "Then I see the visit preview for {'Cloudgate page 2'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open visit {'Cloudgate page 2'}"
+      - id: MC-library_history-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the visits list
+          - "And I scroll the visits list until I see {'Foxglove page 3'}"
+          - "And I tap {'Foxglove page 3'}"
+          - When I swipe back
+          - Then I don't see the visit preview
+          - And the visits list keeps its scroll position
+      - id: MC-library_history-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/visits'} with {'server_error'}"
+          - When I open the visits list
+          - "Then I see {'Visits could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Cloudgate page 1'}"
+      - id: MC-library_history-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the visits list
+          - "And I tap {'Cloudgate page 2'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-library_history-08
+        rule: previewTitle
+        title: Tapping a visit previews that visit
+        steps:
+          - When I open the visits list
+          - "And I tap {<tap>}"
+          - "Then I see the visit preview for {<expect>}"
+  - feature: library_history_empty
+    title: No visits
+    scenarios:
+      - id: MC-library_history-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'library.visits_empty'}"
+          - When I open the visits list
+          - "Then I see {'No visits yet'}"
+options:
+  item: visit
+  items: visits
+  ids:
+    - {name: VisitId, type: int}
+  list: {entity: Visit, endpoint: getVisits, page_size: 24, title: title, image: picture}
+  mappers:
+    - {dto: VisitDto, to: Visit}
+    - dto: VisitPictureDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openVisit, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [library.visits]
+    record: {title: title, image: picture}
+    env:
+      fixture_packages: mc_fixtures_library
+      fixture_set_lists: libraryFixtureSets
+      record_type: VisitRecord
+      records: visitRecords
+      mock_domain: VisitsMockDomain

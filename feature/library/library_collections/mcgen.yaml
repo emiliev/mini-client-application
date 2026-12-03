@@ -1,0 +1,173 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F067: Owned-comics collection with offline availability
+# Archetype LD/M, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0x7102580aa6885aff. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: library_collections
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: M
+description: "Owned-comics collection with offline availability (synthesised from the catalogue, resource volumes)."
+entities:
+  - name: Volume
+    fields:
+      - {name: id, type: VolumeId}
+      - {name: title, type: String}
+      - {name: cover, type: ApiImage}
+  - name: VolumeDto
+    json: true
+    doc: "One volume as `GET /v1/volumes` sends it (`mcgen fixtures`, resource volumes)."
+    fields:
+      - {name: id, type: int}
+      - {name: title, type: String}
+      - {name: cover, type: VolumeCoverDto}
+      - {name: condition, type: String}
+      - {name: offline, type: bool}
+      - {name: valueCents, type: int}
+  - name: VolumeCoverDto
+    json: true
+    doc: The cover as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getVolumes
+    method: GET
+    path: v1/volumes
+    returns: "ApiPage<VolumeDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 20}
+navigator:
+  name: LibraryCollectionsNavigator
+  doc: What library_collections needs from outside.
+  outbound: [openVolume(VolumeId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: libraryCollectionsTitle
+      description: Title of the volumes list.
+      text: {en: My collection, de: Meine Sammlung}
+    - key: libraryCollectionsLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading volumes, de: "Bände werden geladen"}
+    - key: libraryCollectionsEmptyTitle
+      description: Title of the empty list.
+      text: {en: No volumes yet, de: "Noch keine Bände"}
+    - key: libraryCollectionsEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New volumes will show up here., de: "Neue Bände erscheinen hier."}
+    - key: libraryCollectionsErrorTitle
+      description: Title when the first page fails.
+      text: {en: Volumes could not be loaded, de: "Bände konnten nicht geladen werden"}
+    - key: libraryCollectionsLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more volumes., de: "Weitere Bände konnten nicht geladen werden."}
+    - key: libraryCollectionsPreviewOpenDetails
+      description: Button on the preview that opens the volume's page.
+      text: {en: Open details, de: "Details öffnen"}
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a volume previews that volume.
+    examples:
+      - {tap: Ashgrove Vol. 1, expect: Ashgrove Vol. 1}
+      - {tap: Ashgrove Vol. 2, expect: Ashgrove Vol. 2}
+bdd:
+  - feature: library_collections
+    title: Browse volumes
+    description: |-
+      Owned-comics collection with offline availability. Fans page through the
+      volumes, preview one and open it.
+    background: "Given the backend serves {'library.volumes'}"
+    scenarios:
+      - id: MC-library_collections-01
+        title: The first page lists 20 volumes in title order
+        tags: [smoke]
+        steps:
+          - When I open the volumes list
+          - "Then I see {'My collection'}"
+          - "And the backend received {'GET /v1/volumes?offset=0&limit=20'}"
+          - "And I see the first {20} volumes in title order with their bundled art"
+      - id: MC-library_collections-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the volumes list
+          - And I scroll the volumes list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/volumes?offset=20&limit=20'}"
+          - "And the volumes list shows {40} volumes"
+      - id: MC-library_collections-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the volumes list
+          - "And I tap {'Ashgrove Vol. 1'}"
+          - "Then I see the volume preview for {'Ashgrove Vol. 1'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open volume {'Ashgrove Vol. 1'}"
+      - id: MC-library_collections-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the volumes list
+          - "And I scroll the volumes list until I see {'Driftwood Vol. 8'}"
+          - "And I tap {'Driftwood Vol. 8'}"
+          - When I swipe back
+          - Then I don't see the volume preview
+          - And the volumes list keeps its scroll position
+      - id: MC-library_collections-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/volumes'} with {'server_error'}"
+          - When I open the volumes list
+          - "Then I see {'Volumes could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Ashgrove Vol. 1'}"
+      - id: MC-library_collections-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the volumes list
+          - "And I tap {'Ashgrove Vol. 1'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-library_collections-08
+        rule: previewTitle
+        title: Tapping a volume previews that volume
+        steps:
+          - When I open the volumes list
+          - "And I tap {<tap>}"
+          - "Then I see the volume preview for {<expect>}"
+  - feature: library_collections_empty
+    title: No volumes
+    scenarios:
+      - id: MC-library_collections-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'library.volumes_empty'}"
+          - When I open the volumes list
+          - "Then I see {'No volumes yet'}"
+options:
+  item: volume
+  items: volumes
+  ids:
+    - {name: VolumeId, type: int}
+  list: {entity: Volume, endpoint: getVolumes, page_size: 20, title: title, image: cover}
+  mappers:
+    - {dto: VolumeDto, to: Volume}
+    - dto: VolumeCoverDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openVolume, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [library.volumes]
+    record: {title: title, image: cover}
+    env:
+      fixture_packages: mc_fixtures_library
+      fixture_set_lists: libraryFixtureSets
+      record_type: VolumeRecord
+      records: volumeRecords
+      mock_domain: VolumesMockDomain

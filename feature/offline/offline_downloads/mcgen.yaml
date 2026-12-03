@@ -1,0 +1,172 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F095: Downloaded comics; storage usage and cleanup
+# Archetype LD/M, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0xb03d0df2cce26277. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: offline_downloads
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: M
+description: "Downloaded comics; storage usage and cleanup (synthesised from the catalogue, resource downloads)."
+entities:
+  - name: Download
+    fields:
+      - {name: id, type: DownloadId}
+      - {name: title, type: String}
+      - {name: cover, type: ApiImage}
+  - name: DownloadDto
+    json: true
+    doc: "One download as `GET /v1/downloads` sends it (`mcgen fixtures`, resource downloads)."
+    fields:
+      - {name: id, type: int}
+      - {name: title, type: String}
+      - {name: cover, type: DownloadCoverDto}
+      - {name: sizeMb, type: int}
+      - {name: expiresInDays, type: int}
+  - name: DownloadCoverDto
+    json: true
+    doc: The cover as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getDownloads
+    method: GET
+    path: v1/downloads
+    returns: "ApiPage<DownloadDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 24}
+navigator:
+  name: OfflineDownloadsNavigator
+  doc: What offline_downloads needs from outside.
+  outbound: [openDownload(DownloadId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: offlineDownloadsTitle
+      description: Title of the downloads list.
+      text: {en: Downloads, de: Downloads}
+    - key: offlineDownloadsLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading downloads, de: Downloads werden geladen}
+    - key: offlineDownloadsEmptyTitle
+      description: Title of the empty list.
+      text: {en: No downloads yet, de: Noch keine Downloads}
+    - key: offlineDownloadsEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New downloads will show up here., de: Neue Downloads erscheinen hier.}
+    - key: offlineDownloadsErrorTitle
+      description: Title when the first page fails.
+      text: {en: Downloads could not be loaded, de: Downloads konnten nicht geladen werden}
+    - key: offlineDownloadsLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more downloads., de: Weitere Downloads konnten nicht geladen werden.}
+    - key: offlineDownloadsPreviewOpenDetails
+      description: Button on the preview that opens the download's page.
+      text: {en: Open details, de: "Details öffnen"}
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a download previews that download.
+    examples:
+      - {tap: "Lanternfall #4", expect: "Lanternfall #4"}
+      - {tap: "Lanternfall #3", expect: "Lanternfall #3"}
+bdd:
+  - feature: offline_downloads
+    title: Browse downloads
+    description: |-
+      Downloaded comics; storage usage and cleanup. Fans page through the
+      downloads, preview one and open it.
+    background: "Given the backend serves {'library.downloads'}"
+    scenarios:
+      - id: MC-offline_downloads-01
+        title: The first page lists 24 downloads in title order
+        tags: [smoke]
+        steps:
+          - When I open the downloads list
+          - "Then I see {'Downloads'}"
+          - "And the backend received {'GET /v1/downloads?offset=0&limit=24'}"
+          - "And I see the first {24} downloads in title order with their bundled art"
+      - id: MC-offline_downloads-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the downloads list
+          - And I scroll the downloads list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/downloads?offset=24&limit=24'}"
+          - "And the downloads list shows {48} downloads"
+      - id: MC-offline_downloads-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the downloads list
+          - "And I tap {'Lanternfall #1'}"
+          - "Then I see the download preview for {'Lanternfall #1'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open download {'Lanternfall #1'}"
+      - id: MC-offline_downloads-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the downloads list
+          - "And I scroll the downloads list until I see {'Ravenhollow #4'}"
+          - "And I tap {'Ravenhollow #4'}"
+          - When I swipe back
+          - Then I don't see the download preview
+          - And the downloads list keeps its scroll position
+      - id: MC-offline_downloads-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/downloads'} with {'server_error'}"
+          - When I open the downloads list
+          - "Then I see {'Downloads could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Lanternfall #1'}"
+      - id: MC-offline_downloads-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the downloads list
+          - "And I tap {'Lanternfall #1'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-offline_downloads-08
+        rule: previewTitle
+        title: Tapping a download previews that download
+        steps:
+          - When I open the downloads list
+          - "And I tap {<tap>}"
+          - "Then I see the download preview for {<expect>}"
+  - feature: offline_downloads_empty
+    title: No downloads
+    scenarios:
+      - id: MC-offline_downloads-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'library.downloads_empty'}"
+          - When I open the downloads list
+          - "Then I see {'No downloads yet'}"
+options:
+  item: download
+  items: downloads
+  ids:
+    - {name: DownloadId, type: int}
+  list: {entity: Download, endpoint: getDownloads, page_size: 24, title: title, image: cover}
+  mappers:
+    - {dto: DownloadDto, to: Download}
+    - dto: DownloadCoverDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openDownload, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [library.downloads]
+    record: {title: title, image: cover}
+    env:
+      fixture_packages: mc_fixtures_library
+      fixture_set_lists: libraryFixtureSets
+      record_type: DownloadRecord
+      records: downloadRecords
+      mock_domain: DownloadsMockDomain

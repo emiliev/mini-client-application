@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "libraryFavouritesTitle": "Favourites",
+  "@libraryFavouritesTitle": {"description": "Title of the favourites list."},
+  "libraryFavouritesLoading": "Loading favourites",
+  "@libraryFavouritesLoading": {"description": "Screen-reader label while the first page loads."},
+  "libraryFavouritesEmptyTitle": "No favourites yet",
+  "@libraryFavouritesEmptyTitle": {"description": "Title of the empty list."},
+  "libraryFavouritesEmptyMessage": "New favourites will show up here.",
+  "@libraryFavouritesEmptyMessage": {"description": "Message below the empty-list title."},
+  "libraryFavouritesErrorTitle": "Favourites could not be loaded",
+  "@libraryFavouritesErrorTitle": {"description": "Title when the first page fails."},
+  "libraryFavouritesLoadMoreFailed": "Could not load more favourites.",
+  "@libraryFavouritesLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "libraryFavouritesPreviewOpenDetails": "Open details",
+  "@libraryFavouritesPreviewOpenDetails": {"description": "Button on the preview that opens the favourite's page."}
+}

@@ -1,0 +1,52 @@
+{
+  "@@locale": "en",
+  "insightsReadingStatsTitle": "Reading stats",
+  "@insightsReadingStatsTitle": {
+    "description": "The page title."
+  },
+  "insightsReadingStatsSectionLoading": "Loading {section}",
+  "@insightsReadingStatsSectionLoading": {
+    "description": "Screen-reader label of a section's skeleton while it loads.",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsReadingStatsRecent": "Recently read",
+  "@insightsReadingStatsRecent": {
+    "description": "Header of the recently read section."
+  },
+  "insightsReadingStatsRecentError": "The visits could not be loaded.",
+  "@insightsReadingStatsRecentError": {
+    "description": "The recently read section's error card title."
+  },
+  "insightsReadingStatsRecentEmpty": "No visits right now.",
+  "@insightsReadingStatsRecentEmpty": {
+    "description": "The recently read section when there are none."
+  },
+  "insightsReadingStatsDownloads": "Downloads",
+  "@insightsReadingStatsDownloads": {
+    "description": "Header of the downloads section."
+  },
+  "insightsReadingStatsDownloadsError": "The downloads could not be loaded.",
+  "@insightsReadingStatsDownloadsError": {
+    "description": "The downloads section's error card title."
+  },
+  "insightsReadingStatsDownloadsEmpty": "No downloads right now.",
+  "@insightsReadingStatsDownloadsEmpty": {
+    "description": "The downloads section when there are none."
+  },
+  "insightsReadingStatsCollection": "My collection",
+  "@insightsReadingStatsCollection": {
+    "description": "Header of the my collection section."
+  },
+  "insightsReadingStatsCollectionError": "The volumes could not be loaded.",
+  "@insightsReadingStatsCollectionError": {
+    "description": "The my collection section's error card title."
+  },
+  "insightsReadingStatsCollectionEmpty": "No volumes right now.",
+  "@insightsReadingStatsCollectionEmpty": {
+    "description": "The my collection section when there are none."
+  }
+}

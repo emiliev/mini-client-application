@@ -1,0 +1,174 @@
+{
+  "archetype": "list_detail",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "944998d035d42f8f14502270f87707dce20b80cdf852f4d120037c6040e28370",
+      "ownership": "managed"
+    },
+    "lib/offline_downloads.dart": {
+      "hash": "0600c26a927d873b2f9b18827da7459f30e6aca95bdb6f103d289341b230e3dd",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "ea266f67338a4afc1a682c6f0c7d8c430eb57b86a3a514540e2a52ed0604ac8c",
+      "ownership": "managed"
+    },
+    "lib/src/domain/api/offline_downloads_api.dart": {
+      "hash": "f5e1037d434f9490699070f2de5db28cc430b6e1058b430d734d267d64fc5d15",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/download.dart": {
+      "hash": "d3e090915df0659f0c28fa9b5610d72356590ad69fabc72a91fda12b622da43f",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/download_dto.dart": {
+      "hash": "afd4caa439a52f941f4453f98c083692f62262f6982dea922b7f59f5f8da5413",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/download_id.dart": {
+      "hash": "bc015dbe6270b1751e0d8d2065f90e55098662bcecaa733d6eee3b93997c85ad",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/download_mapper.dart": {
+      "hash": "4a99ccc59679cd859e020b4230511526a1b7cbd8c8a57961a75d85514623d160",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/downloads_query.dart": {
+      "hash": "c4e389c65a0f6d1d0b0408fa372a54b39bfae25b2508063508277f63521ffea0",
+      "ownership": "managed"
+    },
+    "lib/src/domain/repository/offline_downloads_repository.dart": {
+      "hash": "13adbfc1ab371aaec98aa156965ca9d6b85dcafc5c855238e0ec140caf4b5d2f",
+      "ownership": "managed"
+    },
+    "lib/src/flow/offline_downloads_flow.dart": {
+      "hash": "f2689087fc1eaccacdf932b060b806544d20581afc0276498a28898d1203b28c",
+      "ownership": "managed"
+    },
+    "lib/src/flow/offline_downloads_flow_state.dart": {
+      "hash": "c81f49a24880163b3fed52ff05d0fcc1816ad11cf8ce40c606c5d94fd17fadbf",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/offline_downloads_de.arb": {
+      "hash": "26c98c9919251c09d464911036fc439455fe99d9d9cfb5daba6e4c843e9c4de3",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/offline_downloads_en.arb": {
+      "hash": "b3aec3e7f6f0d6fbd25abecc5b9fa8b9b392582f8feac6dc5988934d941ed4b1",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/offline_downloads_en_XA.arb": {
+      "hash": "82ca694e13e66a1c375cc0905775c2608d20eed98b8641fce0d6e35410341927",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/offline_downloads_navigator.dart": {
+      "hash": "fbfd152e3a29b99c59f0270a23adad2870c0bc7e6b549e4924f23676db0039f0",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/download_preview_bloc.dart": {
+      "hash": "5d77eb9892ae7c51f12a1ac398ff5800dd8b8870f57b1932d17a00b8447d4594",
+      "keep": {
+        "preview.openDetails": "7b47408417ae4f7a20831c5b4dfc5d13cddb431faeb46a34e3d30fe691fe0ddc"
+      },
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/offline_downloads_bloc.dart": {
+      "hash": "93d983828cf8a852dff78c8c426628cd7c83bbf0cc4fa8cf3ae06f83354f5922",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/offline_downloads_event.dart": {
+      "hash": "004bc51869424a9b4940fb0a5131ba336c3741822c4b174535729f7d7835d8ff",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/offline_downloads_state.dart": {
+      "hash": "8d1a70cab8eab6176a20c9412f40719c638fe4eea572a675370f670f5bd7fc5b",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/download_preview_page.dart": {
+      "hash": "44c9d1808cd2ca13126a38a955ee4bfa8d41d794ae625cae50cc5321835e936e",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/offline_downloads_page.dart": {
+      "hash": "a6bb1e2dac8a5d933fff582f2bacb4ab679fd32768b17419da735d995f2e9ba9",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/download_tile.dart": {
+      "hash": "c0e4d9d9b2870adcc06418ab101da07bb86500de4381a4847ccdc38b602601d8",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/failure_message.dart": {
+      "hash": "55a9263276146b080e393607892b65eb5b5f87272c11915809ad49a7e260ee1d",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "e80ef896ed5c394d49c52b6cf8dd89c4cb47742934bdcf373677566ca421409d",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "e4713c4d166cb991250b2494eb35a21bb17d938ee7cf98eb9378a363a7996aac",
+      "ownership": "managed"
+    },
+    "test/contract/downloads_api_contract_test.dart": {
+      "hash": "a16c94a3b07a199f194c8d00c3f1e1be18050ca3497bcc26273dbf80c213a93e",
+      "ownership": "owned"
+    },
+    "test/feature/offline_downloads.feature": {
+      "hash": "f62cd1c780af490545d8081cc12e948007d4ce8ea4b51cedc6dfef3b6b3d4b80",
+      "ownership": "managed"
+    },
+    "test/feature/offline_downloads_empty.feature": {
+      "hash": "4a0cce0e9b5da96524af99cd0a3bc982d245f7d80d74f4718739d42a88713a07",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_dont_see_the_download_preview.dart": {
+      "hash": "48a8b9fba74e90edee3ec80cf8cfff4f031311cad1f3a3891653c1818e730ff3",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_the_downloads_list.dart": {
+      "hash": "ae8e98c4bc4be5f712000ab3fa569cf7dcd5f6ba7867a67bd1543cec432a604b",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_scroll_the_downloads_list_until_i_see.dart": {
+      "hash": "c871fb1904fb3859e70ed405db2ed2efe569117022877486d984dd97625ed557",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_scroll_the_downloads_list_until_the_next_page_loads.dart": {
+      "hash": "91c18278f24d787623e0bef0c114ecd09a8c5cc2e47a4467351a231cdf4e1ac4",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_see_the_download_preview_for.dart": {
+      "hash": "88cbccb301377461edcc7cbc831597dc27521c35646c407c9dcd856374e2e62b",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_see_the_first_downloads_in_title_order_with_their_bundled_art.dart": {
+      "hash": "8fb217d500c38cc135b13bd838f69411bec0d754fe4670d83d7937e04f4400d5",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_was_asked_to_open_download.dart": {
+      "hash": "1799442809917318e65bdd82789d4a982375ccaeae1a276b005ee6c1db673aec",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_downloads_list_keeps_its_scroll_position.dart": {
+      "hash": "d2cc7a1ac23cb9eef555320d79925982bf00f8b28b7d5397312ec342d98dbb37",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_downloads_list_shows_downloads.dart": {
+      "hash": "80374afb4e5fd9d0bf0204b42e8408c6930244a8f2be77f1a304d639bfff5fc5",
+      "ownership": "managed"
+    },
+    "test/feature/util/offline_downloads_env.dart": {
+      "hash": "75805a5a2ab5c5712a7bf7bddf5a6c88b1c50263010e48cf3f3a53b536e8cb77",
+      "ownership": "owned"
+    },
+    "test/flow_scope_test.dart": {
+      "hash": "54a71e902bbee0330832805cfe44047a2ba2ed962a9d57cab7fecf16d6d28a42",
+      "ownership": "managed"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "offline_downloads",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0xb03d0df2cce26277",
+  "spec_hash": "56f744238eccf74147b92cc434b0b09cba1f67f6e93ca0a0a8459696e492c01c"
+}

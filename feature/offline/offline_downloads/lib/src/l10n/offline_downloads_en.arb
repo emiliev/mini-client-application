@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "offlineDownloadsTitle": "Downloads",
+  "@offlineDownloadsTitle": {"description": "Title of the downloads list."},
+  "offlineDownloadsLoading": "Loading downloads",
+  "@offlineDownloadsLoading": {"description": "Screen-reader label while the first page loads."},
+  "offlineDownloadsEmptyTitle": "No downloads yet",
+  "@offlineDownloadsEmptyTitle": {"description": "Title of the empty list."},
+  "offlineDownloadsEmptyMessage": "New downloads will show up here.",
+  "@offlineDownloadsEmptyMessage": {"description": "Message below the empty-list title."},
+  "offlineDownloadsErrorTitle": "Downloads could not be loaded",
+  "@offlineDownloadsErrorTitle": {"description": "Title when the first page fails."},
+  "offlineDownloadsLoadMoreFailed": "Could not load more downloads.",
+  "@offlineDownloadsLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "offlineDownloadsPreviewOpenDetails": "Open details",
+  "@offlineDownloadsPreviewOpenDetails": {"description": "Button on the preview that opens the download's page."}
+}

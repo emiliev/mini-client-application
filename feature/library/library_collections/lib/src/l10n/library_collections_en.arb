@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "libraryCollectionsTitle": "My collection",
+  "@libraryCollectionsTitle": {"description": "Title of the volumes list."},
+  "libraryCollectionsLoading": "Loading volumes",
+  "@libraryCollectionsLoading": {"description": "Screen-reader label while the first page loads."},
+  "libraryCollectionsEmptyTitle": "No volumes yet",
+  "@libraryCollectionsEmptyTitle": {"description": "Title of the empty list."},
+  "libraryCollectionsEmptyMessage": "New volumes will show up here.",
+  "@libraryCollectionsEmptyMessage": {"description": "Message below the empty-list title."},
+  "libraryCollectionsErrorTitle": "Volumes could not be loaded",
+  "@libraryCollectionsErrorTitle": {"description": "Title when the first page fails."},
+  "libraryCollectionsLoadMoreFailed": "Could not load more volumes.",
+  "@libraryCollectionsLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "libraryCollectionsPreviewOpenDetails": "Open details",
+  "@libraryCollectionsPreviewOpenDetails": {"description": "Button on the preview that opens the volume's page."}
+}

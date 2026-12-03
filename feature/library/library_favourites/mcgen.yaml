@@ -1,0 +1,172 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F064: Favourites across entity types
+# Archetype LD/M, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0x09a7f9cc690681d0. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: library_favourites
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: M
+description: "Favourites across entity types (synthesised from the catalogue, resource favourites)."
+entities:
+  - name: Favourite
+    fields:
+      - {name: id, type: FavouriteId}
+      - {name: title, type: String}
+      - {name: cover, type: ApiImage}
+  - name: FavouriteDto
+    json: true
+    doc: "One favourite as `GET /v1/favourites` sends it (`mcgen fixtures`, resource favourites)."
+    fields:
+      - {name: id, type: int}
+      - {name: title, type: String}
+      - {name: cover, type: FavouriteCoverDto}
+      - {name: kind, type: String}
+      - {name: addedDaysAgo, type: int}
+  - name: FavouriteCoverDto
+    json: true
+    doc: The cover as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getFavourites
+    method: GET
+    path: v1/favourites
+    returns: "ApiPage<FavouriteDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 20}
+navigator:
+  name: LibraryFavouritesNavigator
+  doc: What library_favourites needs from outside.
+  outbound: [openFavourite(FavouriteId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: libraryFavouritesTitle
+      description: Title of the favourites list.
+      text: {en: Favourites, de: Favoriten}
+    - key: libraryFavouritesLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading favourites, de: Favoriten werden geladen}
+    - key: libraryFavouritesEmptyTitle
+      description: Title of the empty list.
+      text: {en: No favourites yet, de: Noch keine Favoriten}
+    - key: libraryFavouritesEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New favourites will show up here., de: Neue Favoriten erscheinen hier.}
+    - key: libraryFavouritesErrorTitle
+      description: Title when the first page fails.
+      text: {en: Favourites could not be loaded, de: Favoriten konnten nicht geladen werden}
+    - key: libraryFavouritesLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more favourites., de: Weitere Favoriten konnten nicht geladen werden.}
+    - key: libraryFavouritesPreviewOpenDetails
+      description: Button on the preview that opens the favourite's page.
+      text: {en: Open details, de: "Details öffnen"}
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a favourite previews that favourite.
+    examples:
+      - {tap: Amber Legend, expect: Amber Legend}
+      - {tap: Amber Chronicle, expect: Amber Chronicle}
+bdd:
+  - feature: library_favourites
+    title: Browse favourites
+    description: |-
+      Favourites across entity types. Fans page through the favourites, preview
+      one and open it.
+    background: "Given the backend serves {'library.favourites'}"
+    scenarios:
+      - id: MC-library_favourites-01
+        title: The first page lists 20 favourites in title order
+        tags: [smoke]
+        steps:
+          - When I open the favourites list
+          - "Then I see {'Favourites'}"
+          - "And the backend received {'GET /v1/favourites?offset=0&limit=20'}"
+          - "And I see the first {20} favourites in title order with their bundled art"
+      - id: MC-library_favourites-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the favourites list
+          - And I scroll the favourites list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/favourites?offset=20&limit=20'}"
+          - "And the favourites list shows {40} favourites"
+      - id: MC-library_favourites-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the favourites list
+          - "And I tap {'Amber Legend'}"
+          - "Then I see the favourite preview for {'Amber Legend'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open favourite {'Amber Legend'}"
+      - id: MC-library_favourites-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the favourites list
+          - "And I scroll the favourites list until I see {'Dusk Signal'}"
+          - "And I tap {'Dusk Signal'}"
+          - When I swipe back
+          - Then I don't see the favourite preview
+          - And the favourites list keeps its scroll position
+      - id: MC-library_favourites-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/favourites'} with {'server_error'}"
+          - When I open the favourites list
+          - "Then I see {'Favourites could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Amber Ballad'}"
+      - id: MC-library_favourites-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the favourites list
+          - "And I tap {'Amber Legend'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-library_favourites-08
+        rule: previewTitle
+        title: Tapping a favourite previews that favourite
+        steps:
+          - When I open the favourites list
+          - "And I tap {<tap>}"
+          - "Then I see the favourite preview for {<expect>}"
+  - feature: library_favourites_empty
+    title: No favourites
+    scenarios:
+      - id: MC-library_favourites-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'library.favourites_empty'}"
+          - When I open the favourites list
+          - "Then I see {'No favourites yet'}"
+options:
+  item: favourite
+  items: favourites
+  ids:
+    - {name: FavouriteId, type: int}
+  list: {entity: Favourite, endpoint: getFavourites, page_size: 20, title: title, image: cover}
+  mappers:
+    - {dto: FavouriteDto, to: Favourite}
+    - dto: FavouriteCoverDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openFavourite, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [library.favourites]
+    record: {title: title, image: cover}
+    env:
+      fixture_packages: mc_fixtures_library
+      fixture_set_lists: libraryFixtureSets
+      record_type: FavouriteRecord
+      records: favouriteRecords
+      mock_domain: FavouritesMockDomain

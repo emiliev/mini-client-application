@@ -1,0 +1,14 @@
+{
+  "@@locale": "de",
+  "insightsReadingStatsTitle": "Lesestatistik",
+  "insightsReadingStatsSectionLoading": "Wird geladen: {section}",
+  "insightsReadingStatsRecent": "Zuletzt gelesen",
+  "insightsReadingStatsRecentError": "Besuche konnten nicht geladen werden.",
+  "insightsReadingStatsRecentEmpty": "Gerade keine Besuche.",
+  "insightsReadingStatsDownloads": "Downloads",
+  "insightsReadingStatsDownloadsError": "Downloads konnten nicht geladen werden.",
+  "insightsReadingStatsDownloadsEmpty": "Gerade keine Downloads.",
+  "insightsReadingStatsCollection": "Meine Sammlung",
+  "insightsReadingStatsCollectionError": "Bände konnten nicht geladen werden.",
+  "insightsReadingStatsCollectionEmpty": "Gerade keine Bände."
+}

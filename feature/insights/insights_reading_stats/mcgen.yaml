@@ -1,0 +1,188 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F096: Personal reading analytics dashboard
+# Archetype DB/M, 3 list sections over the catalogue resources; owned first writes from zz_db_a's shape.
+# Seed 0x06f84df8e7104fde. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: insights_reading_stats
+tier: feature
+archetype: dashboard
+ownership: mixed
+size_class: M
+description: "Personal reading analytics dashboard (synthesised from the catalogue, sections recent, downloads, collection)."
+deps:
+  - dio
+  - mc_api_client
+  - mc_api_errors
+  - mc_ds_buttons
+  - mc_ds_cards
+  - mc_ds_layout
+  - mc_ds_navigation
+  - mc_ds_theme
+  - mc_ds_tokens
+  - mc_l10n_core
+  - mc_media
+  - mc_prelude
+dev_deps: [mc_fixtures_library, mc_fixtures_media, mc_mocked_backend, mocktail]
+owned:
+  - lib/src/domain/model/insights_reading_stats.dart
+  - "lib/src/domain/repository/**"
+  - "lib/src/presentation/widget/**"
+  - "test/feature/util/**"
+keep: [recent.open, downloads.open, collection.open]
+navigator:
+  name: InsightsReadingStatsNavigator
+  doc: "What insights_reading_stats needs from outside: intents in the feature's own\nlanguage, never routes (plan 01 §4.1). Only blocs call it."
+  outbound: [openVisit(VisitId), openDownload(DownloadId), openVolume(VolumeId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: insightsReadingStatsTitle
+      description: The page title.
+      text: {en: Reading stats, de: Lesestatistik}
+    - key: insightsReadingStatsSectionLoading
+      description: Screen-reader label of a section's skeleton while it loads.
+      placeholders:
+        section: {type: String}
+      text: {en: "Loading {section}", de: "Wird geladen: {section}"}
+    - key: insightsReadingStatsRecent
+      description: Header of the recently read section.
+      text: {en: Recently read, de: Zuletzt gelesen}
+    - key: insightsReadingStatsRecentError
+      description: The recently read section's error card title.
+      text: {en: The visits could not be loaded., de: Besuche konnten nicht geladen werden.}
+    - key: insightsReadingStatsRecentEmpty
+      description: The recently read section when there are none.
+      text: {en: No visits right now., de: Gerade keine Besuche.}
+    - key: insightsReadingStatsDownloads
+      description: Header of the downloads section.
+      text: {en: Downloads, de: Downloads}
+    - key: insightsReadingStatsDownloadsError
+      description: The downloads section's error card title.
+      text: {en: The downloads could not be loaded., de: Downloads konnten nicht geladen werden.}
+    - key: insightsReadingStatsDownloadsEmpty
+      description: The downloads section when there are none.
+      text: {en: No downloads right now., de: Gerade keine Downloads.}
+    - key: insightsReadingStatsCollection
+      description: Header of the my collection section.
+      text: {en: My collection, de: Meine Sammlung}
+    - key: insightsReadingStatsCollectionError
+      description: The my collection section's error card title.
+      text: {en: The volumes could not be loaded., de: "Bände konnten nicht geladen werden."}
+    - key: insightsReadingStatsCollectionEmpty
+      description: The my collection section when there are none.
+      text: {en: No volumes right now., de: "Gerade keine Bände."}
+bdd:
+  - feature: insights_reading_stats
+    title: Reading stats
+    description: |-
+      Personal reading analytics dashboard. Each section loads, fails and retries
+      on its own, and a tap hands its item over to the app.
+    background:
+      - "Given the backend serves {'library.visits'}"
+      - "And the backend serves {'library.downloads'}"
+      - "And the backend serves {'library.volumes'}"
+    scenarios:
+      - id: MC-insights_reading_stats-01
+        title: "The sections show in order, each from its own request"
+        tags: [smoke]
+        steps:
+          - When I open the reading stats
+          - "Then the sections are {'Recently read, Downloads, My collection'}"
+          - "And the {'recent'} section is ready"
+          - "And the {'downloads'} section is ready"
+          - "And the {'collection'} section is ready"
+          - "And the backend received {1} requests for {'GET /v1/visits'}"
+          - "And the backend received {1} requests for {'GET /v1/downloads'}"
+          - "And the backend received {1} requests for {'GET /v1/volumes'}"
+      - id: MC-insights_reading_stats-02
+        title: A failing section shows its own error and Retry recovers only it
+        steps:
+          - "Given the backend runs the scenario {'visits.server_error'}"
+          - When I open the reading stats
+          - "Then only the {'recent'} section shows an error"
+          - "And the section {'recent'} was viewed {0} times"
+          - When the backend recovers
+          - "And I tap Retry in the {'recent'} section"
+          - "Then the {'recent'} section is ready"
+          - "And the section {'recent'} was viewed {1} times"
+      - id: MC-insights_reading_stats-03
+        title: "A tap hands the download over to the app, once"
+        steps:
+          - When I open the reading stats
+          - "And I tap {'Lanternfall #1'} in the {'downloads'} section twice in quick succession"
+          - "Then the app was asked to open download {500000} {1} times"
+          - "And the insights reading stats tap was tracked with section {'downloads'}, kind {'download'} and id {'500000'}"
+      - id: MC-insights_reading_stats-04
+        title: In German the headers come from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the reading stats
+          - "Then the sections are {'Zuletzt gelesen, Downloads, Meine Sammlung'}"
+  - feature: insights_reading_stats_empty
+    title: A section with nothing to show
+    background:
+      - "Given the backend serves {'library.visits_empty'}"
+      - "And the backend serves {'library.downloads'}"
+      - "And the backend serves {'library.volumes'}"
+    scenarios:
+      - id: MC-insights_reading_stats-05
+        title: An empty section says so and the others still show
+        steps:
+          - When I open the reading stats
+          - "Then the {'recent'} section shows {'No visits right now.'}"
+          - "And the {'downloads'} section is ready"
+          - "And the {'collection'} section is ready"
+options:
+  prefix: InsightsReadingStats
+  barrel: [VisitId, DownloadId, VolumeId]
+  kinds: [visit, download, volume]
+  screens: {home: insights_reading_stats}
+  ids:
+    - {name: VisitId, type: int, doc: A visit's id in this feature's own vocabulary.}
+    - {name: DownloadId, type: int, doc: A download's id in this feature's own vocabulary.}
+    - {name: VolumeId, type: int, doc: A volume's id in this feature's own vocabulary.}
+  sections:
+    - name: recent
+      item: Visit
+      arg: visit
+      fetch: fetchRecent
+      uses: [navigator]
+      open: |-
+        if (startOpenGuard(visit.id.value)) {
+          tracker.itemTapped(
+            section,
+            InsightsReadingStatsItemKind.visit,
+            '${visit.id.value}',
+          );
+          _navigator.openVisit(visit.id);
+        }
+    - name: downloads
+      item: Download
+      arg: download
+      fetch: fetchDownloads
+      uses: [navigator]
+      open: |-
+        if (startOpenGuard(download.id.value)) {
+          tracker.itemTapped(
+            section,
+            InsightsReadingStatsItemKind.download,
+            '${download.id.value}',
+          );
+          _navigator.openDownload(download.id);
+        }
+    - name: collection
+      item: Volume
+      arg: volume
+      fetch: fetchCollection
+      uses: [navigator]
+      open: |-
+        if (startOpenGuard(volume.id.value)) {
+          tracker.itemTapped(
+            section,
+            InsightsReadingStatsItemKind.volume,
+            '${volume.id.value}',
+          );
+          _navigator.openVolume(volume.id);
+        }
+  tests: {page: reading_stats, tag_barrel: F096, min_pure: "18"}

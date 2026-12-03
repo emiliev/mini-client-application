@@ -1,0 +1,10 @@
+{
+  "@@locale": "en_XA",
+  "libraryFavouritesTitle": "[Fàṽóúŕíţéš ~~~~]",
+  "libraryFavouritesLoading": "[Ļóàðíñĝ fàṽóúŕíţéš ~~~~~~~~]",
+  "libraryFavouritesEmptyTitle": "[Ñó fàṽóúŕíţéš ýéţ ~~~~~~~]",
+  "libraryFavouritesEmptyMessage": "[Ñéŵ fàṽóúŕíţéš ŵíļļ šĥóŵ úþ ĥéŕé. ~~~~~~~~~~~~~~]",
+  "libraryFavouritesErrorTitle": "[Fàṽóúŕíţéš çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~~]",
+  "libraryFavouritesLoadMoreFailed": "[Çóúļð ñóţ ļóàð ɱóŕé fàṽóúŕíţéš. ~~~~~~~~~~~~~]",
+  "libraryFavouritesPreviewOpenDetails": "[Óþéñ ðéţàíļš ~~~~~]"
+}

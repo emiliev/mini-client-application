@@ -1,0 +1,52 @@
+{
+  "@@locale": "en",
+  "libraryCollectionStatsTitle": "Collection stats",
+  "@libraryCollectionStatsTitle": {
+    "description": "The page title."
+  },
+  "libraryCollectionStatsSectionLoading": "Loading {section}",
+  "@libraryCollectionStatsSectionLoading": {
+    "description": "Screen-reader label of a section's skeleton while it loads.",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryCollectionStatsOwned": "Owned volumes",
+  "@libraryCollectionStatsOwned": {
+    "description": "Header of the owned volumes section."
+  },
+  "libraryCollectionStatsOwnedError": "The volumes could not be loaded.",
+  "@libraryCollectionStatsOwnedError": {
+    "description": "The owned volumes section's error card title."
+  },
+  "libraryCollectionStatsOwnedEmpty": "No volumes right now.",
+  "@libraryCollectionStatsOwnedEmpty": {
+    "description": "The owned volumes section when there are none."
+  },
+  "libraryCollectionStatsShelves": "Reading lists",
+  "@libraryCollectionStatsShelves": {
+    "description": "Header of the reading lists section."
+  },
+  "libraryCollectionStatsShelvesError": "The shelves could not be loaded.",
+  "@libraryCollectionStatsShelvesError": {
+    "description": "The reading lists section's error card title."
+  },
+  "libraryCollectionStatsShelvesEmpty": "No shelves right now.",
+  "@libraryCollectionStatsShelvesEmpty": {
+    "description": "The reading lists section when there are none."
+  },
+  "libraryCollectionStatsFavourites": "Favourites",
+  "@libraryCollectionStatsFavourites": {
+    "description": "Header of the favourites section."
+  },
+  "libraryCollectionStatsFavouritesError": "The favourites could not be loaded.",
+  "@libraryCollectionStatsFavouritesError": {
+    "description": "The favourites section's error card title."
+  },
+  "libraryCollectionStatsFavouritesEmpty": "No favourites right now.",
+  "@libraryCollectionStatsFavouritesEmpty": {
+    "description": "The favourites section when there are none."
+  }
+}
