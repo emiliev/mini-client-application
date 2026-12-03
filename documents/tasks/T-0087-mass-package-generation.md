@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress: part 1 merged `4787e11f`; **wave 1 merged** 2026-12-03 `1f88f278` (9 universe modules); wave 2 next |
+| Status | In Progress: waves 1 and 2 merged (29 modules; **100 packages, 40 features**); wave 3 next |
 | Owner | crew: Engineer (Opus, worktree) |
 | Verification | ADR-0015: `/code-review`, one fix round, TL merge gates |
 | Branch | `fleet/T-0087-mass-package-generation` |
@@ -112,3 +112,26 @@ Go from 69 packages to the catalogue's size quickly. One command turns a catalog
 - Tree after wave 1: 80 packages, 20 features. Source: 37,276 hand and 10,304 scaffold. Tests: 62,145 hand and 5,739 scaffold. About 47,500 lines are committed generated code. Each generated module adds about 480 to 625 scaffold source lines, 265 to 445 scaffold test lines and about 1,260 generated lines.
 - 2026-12-03 (Engineer, wave 2 publishing): 20 modules generated, lint clean, and passing (63 targets); 1 IX skipped; two small fixes (DB section wire names in synth; catalogue_test scrolls to each tile); the gates are green (352 of 352); the flake check passes 77 of 77 targets over 20 runs (F-0087 §9).
 - 2026-12-03 (Engineer, wave 2 review): wire's navigator skeletons are working defaults (sign-in through the app, targets, labelled placeholder), with a per-group T-0087-AC4 intent test; `wire --refresh-owned`; the SC favourite guards a failing navigator; waves 1 and 2 regenerated; the gates are green (352 of 352); the flake check passes 28 of 28 targets over 20 runs; the LOC gap is wave 2's fixtures commit (F-0087 §10).
+
+## Merge of wave 2 (TL)
+- 2026-12-03: wave 2 (`1ff60e77`) adds all 20 non-interactive `publishing` modules; `comics_reader` (IX) is skipped. The engineer fixed two things on the way:
+  - `spec synth` used the camel-case name of a two-word dashboard section where the emitted code uses snake case (`series_progress` failed 4 of 5 scenarios);
+  - the hand-written `catalogue_test` assumed every entry fits on one screen.
+- `/code-review` (low) found one class of defect, also present in wave 1 on `main`: `wire`'s navigator skeletons shipped as stubs in live routes. `requestSignIn()` threw `UnimplementedError` and `open*` intents had empty bodies. The reviewer read the app, the wiring group and one module; the other 19 modules come from the same templates and were not read.
+- Fix round (`b4a06686`), in the generator:
+  - `requestSignIn` calls the app's sign-in flow;
+  - `open<X>(id)` pushes the generated details route for that id type, else an existing route, else the placeholder labelled with the intent;
+  - every group's generated route test calls every intent and checks that the router moved (`T-0087-AC4 …`);
+  - `mcgen wire --refresh-owned` rewrites a navigator only when its hash still matches wire's first write; the 29 navigators of both waves were regenerated;
+  - the SC favourite toggle guards a failing sign-in (the exemplars are kept byte for byte).
+- TL spot check: no `UnimplementedError` and no empty body is left in `app/wiring/*/lib/src/navigators/`; the exemplar navigators and modules are unchanged.
+- Integrity checks passed: no test removed or skipped; the lockfiles and the patch queue unchanged; no `l10n.yaml`.
+- The TL merged `--no-ff` (`54ada186`). Gates on the merge result:
+  - `rules_fork.sh check` and `tool/gen.sh --check --all` pass;
+  - **352/352** with `--lockfile_mode=error`, lint, `mc_arch_check`, the sim build, the format gate and provenance pass;
+  - `T-0065-AC5_gates.sh` and `tool/perf` unit tests pass;
+  - `wire`, `buildgen`, `check --all`, `spec lint --all`, `gen --check` and `fixtures --check` are clean;
+  - the tree is clean.
+- The engineer's flake checks (77 targets for the wave, 28 for the fix round, 20 uncached runs each) passed.
+- Tree after wave 2: 100 packages, 40 features. Source: 43,119 hand and 22,417 scaffold. Tests: 62,533 hand and 13,786 scaffold. About 72,300 lines are committed generated code.
+- **LOC note:** `tool/loc` counts `mcgen fixtures` output as hand-written (no manifest); 4,382 of the hand lines are generated fixture domains. Use each wave's "after" figure for the growth series. Filed in P-139.
