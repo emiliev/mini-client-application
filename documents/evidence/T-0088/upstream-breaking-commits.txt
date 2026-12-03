@@ -1,0 +1,1039 @@
+################ f3f5235a
+perf(flutter)!: an app's default pub_packages leave out packages only dev dependencies reach
+
+Every app, test and web macro set `pub_packages` to `@<hub>//packages`,
+which depends on every package of the lock: building one app fetched
+and analysed every spoke, dev-only ones (`test`, `build_runner`,
+`analyzer` and their closures) included, which defeats the hub's
+laziness.
+
+A Flutter hub now also declares `@<hub>//packages:main`: the packages
+the project's regular dependencies reach. Its roots are the lock's
+`direct main` and `direct overridden` packages (and any entry without a
+kind), plus the `dependencies` of the members of the lock's pub
+workspace, which pub marks `transitive`; from them the extension follows
+the planned graph. `PUB_HUBS` and `PUB_HUBS_BY_PACKAGE` name it, so it
+is the macros' and the rule's default. `@<hub>//packages` keeps every
+package, for a `NOTICES` with dev dependencies' licences as stock's.
+
+What `pub_packages` feeds, checked:
+- the package config and `NOTICES`: a dev-only package that `deps` do not
+  reach is no longer in them; the asset tool already leaves a missing
+  dev dependency out of the package graph, and a regular dependency the
+  pubspec names is always in `:main`;
+- the package graph: the same file for both targets;
+- the Android pin check (`_android_plugins`): `:main` names the packages
+  it leaves out (`left_out`), the app writes them to its plugin list as
+  `~<name>`, and the check takes a pinned plugin among them as it is,
+  since the app does not build it. `lock_android_plugins` treats either
+  target of the hub's `packages` package as the app's own lock.
+
+Measured on e2e/hello_world with `pub_packages` left to the default on
+`:hello_world_app` (a scratch edit, not committed): its configured
+dependencies reached 85 spokes before and 35 now; `somepath` to
+`@deps//:test` is empty. `//:widget_test` reaches 56 spokes, 91 before.
+Its `NOTICES` loses exactly the 47 packages only `test`,
+`very_good_analysis` and `flutter_test` reach; every other block is
+byte-identical. With `pub_packages = "@deps//packages"`, as committed,
+`NOTICES.Z` is byte-identical to before.
+
+Changelog: An app's default `pub_packages` is `@<hub>//packages:main`, without dev-only packages
+Changelog: `NOTICES` holds dev-only packages' licences only with `pub_packages = "@<hub>//packages"`
+################ 067b0926
+chore(sdk)!: default to Flutter 3.47.7, the customers' line
+
+The owner chose on 2026-11-29 that the default goes back to the line the
+rules' users are on: Flutter 3.47.7 (Dart 3.13.5). Flutter 3.50.1 stays
+listed and selectable; no row of the version tables or of
+`FLUTTER_SDK_LINES` moves.
+
+A workspace that names no version now gets 3.47.7 where it got 3.50.1. The
+README's requirement row, snippet and `FlutterSdkInfo.version` example,
+`docs/flutter-sdk-versions.md` and `docs/CHORES.md` say so; CHORES says
+the default is the customers' line until the owner moves it, which
+workspaces name a line and why, and what a move of the default touches.
+`RELEASING.md`: the prebuilt tools are built for 3.13.5 / 3.47.7, and a
+3.14.1 / 3.50.1 workspace builds its version-dependent tools from source.
+
+Changelog: The default Flutter SDK is 3.47.7 again (was 3.50.1) for workspaces that name no version
+Changelog: To stay on 3.50.1, put `flutter.toolchain(flutter_version = "3.50.1")` in the root MODULE.bazel
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+################ 56e94ef1
+chore(sdk)!: default to Dart 3.13.5, the customers' line
+
+The owner chose on 2026-11-29 that the default goes back to the line the
+rules' users are on: Dart 3.13.5, the Dart of Flutter 3.47.7. Dart 3.14.1
+and 3.14.0 stay listed and selectable; no row of the version tables moves.
+
+A workspace that names no version now gets 3.13.5 where it got 3.14.1. The
+README snippet and SDK paragraph say so, and `docs/CHORES.md` says the
+default is the customers' line until the owner moves it, so a new release
+is listed without becoming the default. `e2e/root_sdk_pin` keeps 3.14.0,
+which is still not the default.
+
+Changelog: The default Dart SDK is 3.13.5 again (was 3.14.1) for workspaces that name no version
+Changelog: To stay on 3.14.1, put `dart.toolchain(dart_version = "3.14.1")` in the root MODULE.bazel
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+################ 12fa73e3
+refactor(flutter)!: the Flutter tool reads a dependency's flutter: section; spokes list where its files live
+
+The spokes carried hand-written mirrors of flutter_tools 3.47.7:
+flutter_manifest_validate.bzl (695 lines), asset_uri.bzl (610), most of
+flutter_pubspec.bzl (876) and asset_variant.bzl (89). The validation's
+result (`asset_errors`) had no reader since the asset tool landed (T32):
+the bundle action runs the SDK's own flutter_manifest.dart and asset.dart,
+refusing an app's bad manifest and skipping a dependency's with the tool's
+message, as `flutter build`. What the mirrors still did was name a spoke's
+asset files by decoding each entry as a URI, and refuse two spellings at
+fetch with a message stock does not have.
+
+A spoke now takes plain data from its pubspec (`pubspec_file_roots`): the
+leading directories of each path the `flutter:` section names (assets,
+fonts, shaders, licences, deferred components' assets), a top-level file
+by name, or the whole package when a path needs reading as a URI to know
+where it leads. Its `data` globs those, and a path spoke links them; the
+tool finds files, variants and includes there. A dependency's
+`flutter: licenses:` files are now inputs (they were missing, so the
+bundle failed where stock's collects them into NOTICES).
+
+Changelog: A pub spoke no longer refuses an asset spelling at fetch; the bundle reports it, as stock
+Changelog: A dependency's `flutter: licenses:` files reach the bundle, and NOTICES, as under stock
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+################ 9d65741f
+chore(sdk)!: default to Flutter 3.50.1 and stop listing 3.47.7
+
+Flutter 3.50.1 (2026-11-20, Dart 3.14.0) is the current stable release.
+`update_flutter_version` wrote its rows; 3.47.7's are gone with everything
+that existed only for it.
+
+What the release changed, and what each change cost here:
+
+- Icon tree shaking no longer runs `const_finder` over the app's kernel:
+  `font-subset.zip` has no `const_finder.dart.snapshot` and `flutter_tools`
+  reads `recorded_uses*.json` (flutter/flutter#190225, #191702). The AOT
+  compile's `--recorded-uses` file (native), and dart2js's `--write-resources`
+  and dart2wasm's `--recorded-uses` outputs (web), now go to the asset tool
+  instead of the kernel. `const_finder` leaves the toolchain, the providers
+  and the repositories, and so does the extra frontend-only compile the web
+  rule made for the shaker and the `--cfe-only` branch of `web_template`.
+- The web SDK keeps its DDC `dart_sdk.js` in `kernel/ddc/{stable,canary}`
+  (flutter/flutter#193193); the dev loop's label names the canary one.
+- `flutter_tools` depends on two path packages, `flutter_tools_core` and
+  `flutter_tools_extension`: the asset tool's source pin names them
+  (`source_packages`) and its repository stages them. Its pin row is the 64
+  hosted packages the compile reads, with the lock's checksums.
+- `TargetPlatform.fromName` replaces `getTargetPlatformForName`, and
+  `writeBundle` takes the `platform`: two lines of the asset tool.
+- flutter_tester resolves `@Native` assets through the `NativeAssetsManifest.json`
+  in its assets directory (flutter/flutter#192800), no longer through the
+  mapping library in the kernel: a test bundle and an integration test's
+  bundle carry the manifest.
+- `sky_engine.zip` omits one more part file the sources name
+  (`lib/_http/websocket_profiler.dart`).
+- The Android pin accepts Kotlin's build-metrics plugin, which KGP 2.4.20
+  applies to every project.
+- `e2e/smoke`'s custom release copies the new release's artifact table.
+
+Flutter's `DependencyVersionChecker` now refuses AGP below 9.1.1 and KGP
+below 2.4.10. AGP 9.3.x (the `flutter create` template's) does not build with
+the rules: `Release.java` calls constructors of AGP's R8 driver whose
+signatures changed (`ResourceShrinkingConfig`, `ProguardConfig`).
+
+`rules_flutter` 1,355 tests pass (8 skipped); `rules_dart` is unchanged by
+################ 6a326404
+chore(sdk)!: default to Dart 3.14.1, list 3.14.0 beside it, and stop listing 3.13.5
+
+Dart 3.14.1 (2026-11-17) is the current stable Dart release. Flutter 3.50.1
+carries Dart 3.14.0, so that version is listed too (its module compiler
+builds the Flutter tools' kernels). 3.13.5 and everything pinned only for
+it are gone.
+
+- `TOOL_VERSIONS`, `CROSS_GEN_SNAPSHOT_VERSIONS`, `CROSS_DARTAOTRUNTIME_VERSIONS`
+  and `MODULE_COMPILER_SOURCES` come from one run of
+  `update_cross_sdk_versions -- 3.14.1 3.14.0`, then `--drop=3.13.5` (34 s
+  and 6 s). The five packages' language versions in the new rows match the
+  `sdk:` lower bounds of both tags' pubspecs.
+- The module compiler passes the empty type-argument list of the `pragma`
+  `InstanceConstant` as `<DartType>[] as dynamic`: the 3.14 kernel takes a
+  `DartTypeList` (an extension type over that list), the 3.13 one a
+  `List<DartType>`. It is the only source change the new SDK needed.
+- `MODULE.bazel` and the README snippet name 3.14.1; `e2e/root_sdk_pin` pins
+  3.14.0, which is listed and not the default.
+
+`bazel test //dart/tests:all //dart/private/tools:all //dart/pub/... //docs/...`
+passes with 3.14.1 as the default and again with 3.14.0.
+
+Changelog: Default Dart SDK is 3.14.1; Dart 3.13.5 is no longer supported
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+################ 02b915ca
+refactor(flutter)!: the Flutter project index takes its shared facts from rules_dart
+
+`flutter_l10n_repo` wrote the project facts that are not Flutter's
+(language version, licence file, test fixtures, unlabelable files) with
+its own copy of the code rules_dart now has. It now calls rules_dart's
+`project_facts` for them (with `flutter_test_config.dart` as the test
+config it lists), finds the projects with rules_dart's `project_dirs`,
+and gathers them with rules_dart's `project_index`, so one implementation
+serves both rule sets. What it adds is its own: the gen-l10n outputs and
+inputs, the hubs, `analysis_options`.
+
+The index holds more than localizations, so it is named for what it holds:
+`@flutter_l10n` is `@flutter_projects`, each project's repository is
+`flutter_project_<dir>` and its file `project.bzl` (`PROJECT`), and the
+macros read `PROJECTS`. No alias is kept: only a root module that imported
+`flutter_l10n` with `use_repo` could name it, and no document says to.
+`project_test_data` takes the fixtures and the unlabelable-file target from
+rules_dart's `project_test_files`; the error names "no test of package"
+rather than "no flutter_test of package".
+
+Changelog: The `flutter` extension's `flutter_l10n` repository is now `flutter_projects`
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+################ 3e9946f4
+feat(dart)!: a project's dart_test runs in its directory, with its fixtures and language version
+
+`dart test` runs a test in its package's directory, with the package's
+files readable and the pubspec's language version. `dart_test` ran it in
+the runfiles root of the main repository, saw no file it was not given,
+and compiled at the SDK's version.
+
+The `pub` extension now declares a project index, `@dart_projects`: one
+`dart_project_repo` per project the root module's locks name (each lock's
+directory, the members of the pub workspace its pubspec declares, its
+relative `path:` packages), whose `project.bzl` holds the pubspec's name
+and language version, the licence file and the files under `test/`
+(T53's rules: not Dart, not hidden, not under `failures/`, in the
+project's own Bazel package; unlabelable names listed apart). The repository
+side is `//dart/pub/private:project.bzl`, public through
+`//dart/pub:project.bzl` for rules_flutter.
+
+`dart_library`, `dart_binary` and `dart_test` in `//dart:defs.bzl` are now
+macros over the rules. In a project's own package a library takes the
+pubspec's `language_version`; a binary or a test its `package_name` and
+`language_version` (unless it states `package`, `package_name` or
+`language_version`, or names a source of another package); a test gets
+`pubspec = "pubspec.yaml"` and the fixtures as `data`, and a file no
+label can name fails the package's tests at analysis, naming it.
+
+`dart_test` has a `pubspec` attribute. With it, the test's path is
+relative to the pubspec's directory, the pubspec joins the runfiles, and
+the launcher starts the VM in that directory (`RULES_DART_TEST_PROJECT_DIR`),
+in the runfiles or in their staged copy; every path it hands the VM is
+absolute.
+
+`hook_runner`'s pubspec said `^3.10.0` while its code uses primary
+constructors (3.13); under the pubspec's version it no longer compiled, as
+under `dart`. It now says `^3.13.0`.
+
+e2e `dart_test_pkg` gains a pub workspace member `sub` whose test reads
+`pubspec.yaml`, a fixture and a fixture with a space by package-relative
+path and reads `_` as a variable (language 3.6): it passes under the rules
+and under `dart test`, and on `next` fails to compile, and without the
+language case fails its three file cases.
+################ bf6c8619
+chore(flutter)!: rules_flutter requires ai_rules_dart 0.29.0
+
+rules_dart 0.29.0 is released from this repository
+(https://github.com/Mivr/ai_rules_dart/releases/tag/rules_dart-v0.29.0).
+`release floor set 0.29.0` wrote the version into rules_flutter's
+MODULE.bazel, the floor table, the dependency documents, the README and
+the e2e workspaces that name it. Inside the repository the number is
+inert (the sibling is used by a local override), and no lockfile
+changes.
+
+Changelog: Requires `ai_rules_dart` 0.29.0 or newer
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+
+################ 869cf56c
+feat(android)!: bundles carry the dependency report and native symbols; a pin goes stale with its plugins
+
+App bundles. `BUNDLE-METADATA/com.android.tools.build.libraries/dependencies.pb`:
+the pin records the report from the inputs of AGP's own task, in AGP's order, and
+the build writes it with AGP's message classes (the same bytes as the stock file
+of the nine-plugin app). `com.android.tools.build.debugsymbols/<abi>/<lib>.so.sym`
+(or `.dbg`): what AGP takes from each native library that stripping makes smaller,
+at the level AGP has for the variant; for this the AOT library is compiled without
+`--strip`, as in a stock build, and stripped when it is packaged.
+
+The stale-pin check. The pin no longer holds the sha256 of `pubspec.lock` but the
+plugins of the lock that have an Android side, with their versions; a build
+compares them with what the app's `pub_packages` say of the lock (or, when the
+app's packages come from another lock, with the plugins it depends on). A package
+that is Dart only can change without a new pin.
+
+The pin, schema 4. Every variant is still recorded; a classpath that differs
+little from another is stored as that one's id and the differences.
+
+Tests. `flutter_android_sign_test` runs an app's sign programs with a key store
+made in the test (e2e/android_modules); the sign programs carry what they sign, so
+they sign the same files however they are started. A native library of another
+machine fails the build and names the file (e2e/aar_host). A plugin version other
+than the pin's, and a plugin the pin lacks, fail the build (e2e/android_sharedprefs).
+
+Below API 24, found with a native app at minSdk 21 against stock Gradle: with legacy
+native packaging the manifest says `android:extractNativeLibs="true"`, as AGP writes it,
+and the JAR signature of an APK is named `CERT.SF`/`CERT.RSA`, as AGP names it.
+
+Changelog: App bundles carry `dependencies.pb` and native debug symbols, as stock bundles do
+Changelog: An Android pin goes stale with its plugins of an Android side, not with all of `pubspec.lock`
+Changelog: Android pins have schema 4: pin again with `bazel run //:android_pin`
+Changelog: `flutter_android_sign_test` runs an app's sign programs with a key store made in the test
+Changelog: Below API 24 the manifest says `extractNativeLibs` and the JAR signature is `CERT`, as stock
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+
+################ f23c3f55
+perf(flutter)!: stop compiling product kernel modules
+
+Every library a debug application or a test reached also compiled a product
+module (`.flutter_product.kmod`) that nothing read: a profile or release
+program compiles whole-program AOT. The aspect no longer registers them, and
+`FlutterKernelModuleInfo` loses `product_kernel_info`. The whole-program
+compile still uses the product platform kernel.
+
+Changelog: `FlutterKernelModuleInfo.product_kernel_info` is gone: no product module per library
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+################ 037e1281
+perf(flutter)!: carry FlutterInfo.plugins as a depset
+
+`FlutterInfo.plugins` is a preorder depset of plugin entries, so a library
+references its dependencies' plugins instead of copying them. Each entry holds
+its `platforms` as nested tuples; `plugin_metadata()` gives the struct back.
+Which plugins an application's own pubspec depends on is read from two small
+fields its direct dependencies carry, `own_plugins` and `near_plugins`, in
+place of a depth kept on every copied entry. The registrants' order and the
+direct marks are the ones the lists gave.
+
+Changelog: `FlutterInfo.plugins` is a depset; `plugin_metadata()` reads an entry
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+################ ac9db999
+feat(android)!: one Android path, from the Gradle model; the android_binary path is removed
+
+Every Android workspace of the repository now builds its Android side from
+a pinned Gradle model, and what only the old path used is deleted.
+
+Moved onto pins: `android_example` (debug, profile, release with
+obfuscation and split debug info, the app bundle, an FFI library),
+`hello_world`, `plugin_example` (the pub plugins; `glass_app` with a
+workspace plugin as a path dependency outside the app's directory; the
+app's own keep rules file), `android_sharedprefs`, `min_versions`,
+`build_hooks` (the libraries of build hooks under `lib/<abi>/`), and
+before this commit `aar_host` and `integration_android`. Each lost its two
+Maven lock files and its `rules_android`, `rules_jvm_external` and Go
+blocks. `android_no_go_sdk` (it proved the pinned Go SDK) and
+`pub_android_lazy` (it proved that a Dart build never read a plugin's
+Gradle file) are removed with what they tested. `pub_scc` loses its Android
+leg: its two plugins name each other, and the stock Gradle build cannot
+order their compile tasks either ("Circular dependency between the
+following tasks"); the pin step now says so.
+
+Deleted: the Gradle lexer and its model (`flutter/private/gradle*.bzl`), the
+pub Android package repositories and the Maven coordinate map, the plugin
+closure, the APK overlay and the manifest merge with their Dart tools (and
+the zlib port only the overlay used), the engine, registrant, manifest and
+runner pieces around `android_binary`, `flutter_android_app` and
+`flutter_android_aab` of `//flutter:android.bzl`, the hub's
+`//android:all_android_plugin_libs` and the `android/` package of every
+pub repository, `flutter_plugin(android_libs)`, the `android_maven_deps`
+and `android_maven_ignore` attributes of `flutter.pub`, the build settings
+`plugins_from_model`, `android_pure_go` and `android_release_keystore*`,
+`tools/check_maven_pins`, and their tests. `rules_flutter` no longer
+declares `rules_android`, `rules_jvm_external` or `rules_go`, has no
+`maven.install` and no `go_sdk`. `flutter_android_bundle` is the Dart
+payload alone: no native-libs jar, no mobile-install layout, and
+`android_bundle.dart` has two commands left (`debug-assets`, `aar`).
+
+In the model path:
+- the Dart side's native libraries can arrive as a directory whose names
+  are known only when it is built (the libraries of build hooks): one
+  action lists it, strips each library and writes a part of the APK;
+################ 40c634c7
+feat(android)!: integration and drive tests build the app from its Gradle model
+
+`flutter_integration_test(platform = "android")` no longer assembles an
+`android_binary` with a generated manifest, engine, registrant and plugin
+closure. It compiles the app with the in-app test as its entry point and
+hands that Dart program to the app macro of the pin
+(`android_app = flutter_android_app`, loaded from `@android_model//:defs.bzl`),
+so the APK is the app's own Android project, as with
+`flutter test integration_test`: its manifest, resources, application id,
+flavors (`android_variant = "devDebug"`) and the plugins of its pubspec,
+integration_test's own Android plugin included (linked from the Flutter SDK
+of the build). The runner starts the app's launcher activity instead of
+`io.flutter.embedding.android.FlutterActivity`. `android_package`,
+`android_deps` and `pub_hub_name` are gone; without `android_app` the macro
+fails and says what to pass.
+
+`flutter_drive_test` takes the `<name>_apk` of a debug `flutter_android_app`
+of the pin; the APK names its application id, so `package_name` is no longer
+needed for Android.
+
+`e2e/integration_android`: the root app, `apps/sub` and `apps/flavored` each
+have their stock Android project and pin; the workspace's plugins are stock
+plugin projects (pubspec, `android/build.gradle.kts`) and path dependencies.
+The four tests pass on the hermetic emulator, and two new Android drive
+tests (a passing and a failing driver) run there too. Removed: `app_alt_test`
+and `federated_greeting_alt`. That test built the same app with another
+plugin set per Bazel target and expected the default implementation of a
+federated plugin to be left out when another one is a dependency; a stock
+build registers every Android plugin of the pubspec, and so does the pin.
+
+Changelog: `flutter_integration_test(platform = "android")` needs `android_app`: the app's Gradle project
+Changelog: Removed `android_package`, `android_deps` and `pub_hub_name` of `flutter_integration_test`
+Changelog: `flutter_drive_test` takes the `<name>_apk` of a pinned `flutter_android_app`; no `package_name`
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+
+################ 89d90571
+feat(flutter)!: localizations from `l10n.yaml`, and stock `NOTICES` by default
+
+gen-l10n. A project with an `l10n.yaml` gets the localizations `flutter
+build` writes, with nothing in a BUILD file. The `flutter` extension finds
+each project with an `l10n.yaml` (the directory of a `flutter.pub` lock,
+the members of its pub workspace, its `path:` packages that set
+`generate: true`) and a repository rule per project reads `l10n.yaml`, the
+names of the `.arb` files and their `@@locale` through the pinned
+`yaml2json`, and writes the names gen-l10n will write: the output
+localization file, one `<stem>_<language>.dart` per language, and the
+`untranslated-messages-file`. `flutter_library`, `flutter_application`,
+`flutter_test`, `flutter_web_app` and `flutter_integration_test` in that
+package declare one `_gen_l10n` target and a `_l10n` library of its Dart
+files, and depend on it. The action runs the release's own
+`GenerateLocalizationsTarget` in the asset tool, so every `l10n.yaml` key
+applies with the tool's defaults (`header`, `nullable-getter`, `format`,
+...), and fails naming the file when the tool writes other names than the
+ones predicted from the `.arb` file names. The output is byte-equal to
+stock `flutter gen-l10n`, formatted with the `formatter:` options of the
+project's `analysis_options.yaml`. `flutter_gen_l10n` is removed, with its patched
+copy of the tool, its pub hub and its tests: the options it took are keys
+of `l10n.yaml`. `flutter_library` and `flutter_test` are macros now (the
+rule kind `query` and `native.existing_rule` show is unchanged).
+
+NOTICES. An app whose `deps` come from a `flutter.pub` hub bundles with
+every package of that hub's lock in its package config, as `pub get`
+writes it, so `NOTICES` equals stock's with no `pub_packages`; hubs that
+read the same lock share the first one's packages. `pub_packages` still
+overrides it. The hub carries the lock's package graph, which the bundle
+reads instead of rebuilding it from the pubspecs; packages from outside a
+hub still have theirs read from their pubspec. A package's asset named
+`packages/<another package>/...` is bundled as stock bundles it.
+
+Changelog: `l10n.yaml` drives localizations; no BUILD target is needed
+Changelog: Removed `flutter_gen_l10n`; set its options in `l10n.yaml`
+Changelog: Apps from a `flutter.pub` hub get stock `NOTICES` without `pub_packages`
+Changelog: Assets spelled `packages/<another package>/...` are bundled as by stock
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+################ 18c2f787
+feat(hooks)!: run build and link hooks through the SDK's own hook runner
+
+Each package's hook/build.dart and hook/link.dart now runs through
+package:hooks_runner (the version the SDK's `dart build` runs), in one
+sandboxed, offline action per package and target platform, with the C
+toolchain Bazel resolves for that platform (the NDK's clang for Android).
+The hook's compile is its own cached action. A hook gets only its own
+`hooks.user_defines.<package>` slice, so an unrelated pubspec edit reruns
+nothing. A hook that downloads fails, naming the package and both ways out;
+`hook_network` lets one package's action use the network.
+
+- rules_dart: hook_runner driver (compile, build, link, manifest), the
+  DartHookCompile/DartBuildHook/DartLinkHook/DartNativeAssets actions,
+  `hook_data`, `hook_network` and user defines on pub.from_lock, an optional
+  C toolchain resolved only for libraries with a hook, debug info stripped
+  at the hook's link so two clean builds are identical.
+- rules_flutter: flutter_library/flutter_plugin and pub spokes run their
+  packages' hooks; apps and tests write NativeAssetsManifest.json as the
+  Flutter tool does and bundle the hook libraries on Linux, Android, Windows
+  and macOS.
+- Apple targets (macOS, iOS): hooks do not run until they are proven on
+  macOS CI. A hook action there fails, naming the package; sqlite3,
+  webcrypto and objective_c keep their Bazel replacements on Apple OSes
+  only (`apple_hook_replacements.bzl`, `ext/objective_c`), embedded as
+  before.
+- Removed: //dart/ext:registry.bzl, `ignore_hooks`, flutter_native_asset,
+  flutter_native_assets, FlutterNativeAssetInfo and the plugin's
+  `native_assets` attribute; the curated sqlite3, webcrypto and
+  objective_c replacements now serve Apple targets only.
+
+Migration: drop `ignore_hooks` from pub.from_lock and flutter.pub. For a
+hook that downloads, set the package's user define (sqlite3:
+`hooks: user_defines: sqlite3: {source: source, path: ...}` with
+`hook_data = {"@sqlite3//:sqlite3.c": "sqlite3"}`), or list it in
+`hook_network`. Replace flutter_native_asset with rules_dart's
+dart_code_asset in `code_assets`. With hermetic_cc_toolchain, give zig a
+persistent cache (docs/pub.md, "Build hooks").
+
+Changelog: Build and link hooks of pub and path packages run through the Dart SDK's hook runner, offline, with Bazel's C toolchain; their libraries are bundled with no BUILD change
+Changelog: New `hook_data` and `hook_network` on pub.from_lock and flutter.pub; a pubspec's `hooks: user_defines:` reach each hook
+################ 3d89e175
+feat(flutter)!: remove the dev-config writers, agent injection and native hot patching
+
+What only the old dev tool read goes with it:
+
+- `flutter_application` and `flutter_web_bundle` no longer write
+  `_dev_config.json`, a dev package config or per-platform dev registrants;
+  rules_dart's `generate_dev_package_config` and its helpers are gone.
+- The debug agent is no longer staged into a debug kernel: the generated
+  registrant registers plugins only, and carries no build record
+  (`buildInfo`, `launch_build_args`). Apps that want the agent depend on
+  `@rules_flutter//flutter/debug_agent`. The constant debug layout of the
+  registrant stays, since the modular debug link needs it.
+- `flutter/native_hot_patch.bzl`, `flutter_native_library.hot_patch`, its
+  provider field, tests and the `ffi_example` patch fixture are deleted;
+  `mul` is an ordinary library again.
+- The `flutter_dev_files` output group of the old tool is gone; the aspect
+  keeps the groups `flutter_dev` reads.
+
+Tests of the removed behaviour are deleted (build_info_registrant, the dev
+config and agent cases in the registrant, web, flavor and application tests,
+generate_dev_package_config's tests). The tests of the constant registrant
+layout now get their registrant from a Dart-only test plugin, since the agent
+no longer makes one.
+
+Changelog: Removed `flutter_native_library.hot_patch` and `@rules_flutter//flutter:native_hot_patch.bzl`
+Changelog: Debug apps no longer get the debug agent injected; depend on `//flutter/debug_agent`
+Changelog: Debug builds no longer write `_dev_config.json` or dev package configs
+Changelog: Removed `generate_dev_package_config` from `@rules_dart//dart:utils.bzl`
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+################ 1189996e
+feat(flutter)!: remove the old dev tool `flutter_bazel`; `flutter_dev` is the dev loop
+
+`rules_flutter/tools/dev_tool` (`flutter_bazel`: its own device layer,
+frontend_server and reload pipeline, DDC dev server, HTTP control channel,
+key presses, viewport, native hot patching and their tests) and the
+screenshot helpers it used (`tools/ios_screenshot`, `tools/macos_screenshot`,
+`tools/windows_screenshot`) are deleted, with the `rules_flutter_dev_tool_deps`
+hub, its CI jobs (the dev-tool test step, `web-smoke`, `dev-tool-ios`) and
+its analysis baseline entries.
+
+`flutter_dev` builds with Bazel and hands the app to the stock `flutter`
+tool. Scripts drive a running app through the stock `--machine` protocol:
+`app.callServiceExtension` with the debug agent's `ext.rules_flutter.*`
+commands replaces the HTTP channel; `app.restart`, `app.log`,
+`device.takeScreenshot` and the inspector replace the rest.
+`tools/flutter_dev/README.md` maps every old flag and command to its stock
+equivalent. The docs, the release checklist and the agent instructions now
+describe that loop.
+
+Changelog: Removed `flutter_bazel`; use `@rules_flutter//tools/flutter_dev` (see its README)
+Changelog: Removed the dev tool's HTTP control channel; call `ext.rules_flutter.*` through `--machine`
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+################ 3f43d07a
+chore(sdk)!: stop listing Dart 3.12.2 and 3.11.5
+
+The rules support the current stable SDKs only. Dart 3.12.2 and 3.11.5
+were listed but could not be used: the module compiler does not build on
+them, and the rules' own tools (`analyze_runner`, `format_runner`,
+`fix_runner`, `link_check`, `copy_tree`, the vendored linter) use the
+Dart 3.13 `new(...)` constructor syntax. A kernel executable with either
+failed at analysis, and a guard test carried the two versions as named
+exceptions.
+
+- Remove both from `TOOL_VERSIONS`, `CROSS_GEN_SNAPSHOT_VERSIONS` and
+  `CROSS_DARTAOTRUNTIME_VERSIONS`.
+- `module_compiler_pin_test` has no exceptions left: every listed
+  version must be pinned.
+- `comma_patch_test` and `format_runner_test` run against every listed
+  SDK (`TOOL_VERSIONS`) instead of two named ones, so a listed version
+  never needs a BUILD edit; `format_runner_test` no longer requires two.
+- `e2e/root_sdk_pin` pins the one listed version, so it passes again; it
+  proves the root pin, not that the pin differs from the default, until a
+  second version is listed.
+
+Changelog: Dart SDK 3.12.2 and 3.11.5 are no longer supported
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+################ 80f8845a
+feat(flutter)!: bundle assets with the Flutter tool's own code, from pubspec.yaml
+
+The rules carried their own copy of the Flutter tool's asset handling:
+asset keys, variants, fonts, shader compiles, the manifests, NOTICES, the
+web templates and service worker, and the pub spokes' encoding of each
+package's assets. Every app now bundles in one action that runs the asset
+tool (built from the release's own flutter_tools), with the app's
+pubspec.yaml as the source of truth, as `flutter build` reads it.
+
+- flutter_application, flutter_test, flutter_web_bundle/flutter_web_app
+  and the integration tests take `pubspec`, `pubspec_srcs`,
+  `pub_packages`, `asset_transformers`, `build_name` and `build_number`.
+- flutter_library and flutter_plugin take `data`: the package's pubspec,
+  licence and the files its pubspec names. Pub spokes list theirs.
+- A web app's `web/` directory is templated by stock code; the bootstrap,
+  manifest, version.json and service worker are stock's.
+- Removed: flutter_asset_bundle, flutter_font_family,
+  flutter_web_manifest_gen, @rules_flutter//flutter:material_icons, the
+  `assets`, `fonts`, `shaders`, `shader_includes`, `require_sksl_shaders`
+  and `license_files` attributes, the `pkg_*` asset attributes, and the web
+  attributes the `web/` directory replaces.
+- e2e workspaces and the conformance overlays move to the new shape;
+  docs/assets.md is the migration note.
+
+Changelog: Asset bundles are built by the Flutter tool's own code from the app's pubspec.yaml (assets, fonts, shaders, flavors, transformers, deferred components, NOTICES)
+Changelog: Removed flutter_asset_bundle, flutter_font_family, flutter_web_manifest_gen and the material_icons target; use pubspec.yaml (`uses-material-design: true`)
+Changelog: Removed the `assets`, `fonts`, `shaders`, `shader_includes`, `require_sksl_shaders`, `license_files` and web template attributes; list the pubspec's files in `pubspec_srcs` (see docs/assets.md)
+Changelog: New attributes `pubspec`, `pubspec_srcs`, `pub_packages`, `asset_transformers`, `build_name`, `build_number`; `data` on flutter_library and flutter_plugin
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+################ a001da57
+feat(kernel)!: build every debug kernel from modules, with no second path
+
+A debug `flutter_test`, `flutter_application`, `flutter_kernel_target`,
+`flutter_aot_target`, `dart_test` and `dart_binary(compile_mode = "kernel")`
+compile their entry module and link it with their closure's modules. Nothing
+selects another way any more:
+
+- native and code assets ride the entry module's native-assets mapping;
+- `--track-widget-creation` is a module configuration; any other front-end
+  flag, and a non-`-D` `dart_compile_flags` entry of a kernel binary, fails at
+  analysis naming the target and the flag; a `-D` entry is a define;
+- a plugin registrant whose closure has no registrant twin of the SDK
+  `flutter` module fails at analysis; a program without `flutter` stages no
+  debug agent, which imports it;
+- a `srcs_dir` library compiles a module (`--source-dir`);
+- a missing module compiler fails at analysis naming the version, for a
+  Flutter toolchain, a `flutter_library` and a `dart_library`;
+- a duplicated source, a dependency without a module and a package at two
+  roots fail at analysis naming the reason;
+- `//dart:refused_dart_libraries` reaches a library's module compile.
+
+Deleted: the `incr_fkc_worker` and its tests, `//flutter:incremental_kernel`,
+`//flutter:dev_incremental_serialization`, the private
+`//flutter/private:debug_modular_app` and `//dart:modular_kernel` flags, the
+eligibility functions (`modular_kernel_eligible`, `modular_kernel_conditions`,
+`modular_kernel_mode`), `dart_test`'s whole-program compile,
+`tools/incr_kernel_identity` and `tools/perf/incr_kernel_ab.py`. Profile and
+release keep the whole-program `FlutterKernelCompile` behind `kernel_filter`.
+
+Changelog: Removed `--@rules_flutter//flutter:incremental_kernel` and `--@rules_flutter//flutter:dev_incremental_serialization`; debug kernels are always linked from modules
+Changelog: Removed `--@rules_dart//dart:modular_kernel`; `dart_binary(modular_kernel = False)` remains for tools that cannot be linked
+Changelog: A debug kernel that cannot be built from modules fails at analysis, naming the target and the reason, instead of compiling the whole program
+Changelog: A Flutter toolchain whose Dart SDK has no module compiler fails at analysis, naming the version, and so do the libraries under it
+Changelog: Native and code assets, `-D` compile flags and `srcs_dir` libraries no longer slow a debug build to a whole-program compile
+Changelog: A library's module compile refuses the `dart:` libraries `//dart:refused_dart_libraries` names
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+################ be2cc658
+feat(gazelle)!: write dart_build_runner from the lock's builders
+
+For a Dart package whose lock has a builder that writes to the source tree,
+Gazelle writes one `dart_build_runner` whose `outs` are the generated files,
+and adds them to the `srcs` of the `dart_library`, `dart_test` and
+`dart_binary` that use them. It reads the builders from the pub hub's
+`build_runner/builders.json` (through the runfiles of the `gazelle` target,
+or `-dart_build_runner_facts`), never from `build.yaml`.
+
+A file is an output when a Dart file of the package names it (`part`,
+`import`, `export`; relative or `package:<self>/`) and a `build_to: source`
+builder writes it, by its `build_extensions`, for a file of the package. The
+matching of `build_extensions` follows `package:build`'s `expectedOutputs`.
+For the nine builders of S10 this gives exactly the files stock
+`build_runner` writes (the e2e/build_runner packages). A named file no
+builder writes is declared anyway and fails the action with a message that
+names it, rather than going missing.
+
+A generated file must be declared in the Bazel package that builds it, so
+such a package's lib/, bin/ and test/ rules move to the BUILD file next to
+its pubspec.yaml; a subdirectory with a BUILD file of its own keeps its
+per-directory rules, and Gazelle says which generated file it cannot declare
+there. A checked-in generated file is an output, listed once. Outputs of the
+BUILD file's other rules (`out`, `outs`) go in `srcs` only.
+
+`# gazelle:dart_build_runner <hub>` names the hub (default: the
+`dart_pub_deps_repo` hub, else `pub_deps`); `off` keeps the per-directory
+rules. e2e/gazelle gains a stock package with json_serializable, freezed,
+drift and mockito whose BUILD file Gazelle writes; its tests pass and its
+generated files equal stock `dart run build_runner build`.
+
+Changelog: Gazelle writes a `dart_build_runner` per Dart package, with the generated files its sources name
+Changelog: Gazelle adds generated files to the `srcs` of the rules that use them
+Changelog: Gazelle writes a Dart package with builders in the BUILD file next to its `pubspec.yaml`
+Changelog: Gazelle directive `dart_build_runner` names the pub hub of the builders, or `off`
+Changelog: Gazelle flag `-dart_build_runner_facts` reads the builders from a file instead of the runfiles
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+################ f07b9cef
+fix(flutter)!: serve every Flutter SDK package, and fail on sources flutter.pub cannot serve
+
+`flutter.pub` skipped an `sdk` entry outside its list without a word, and
+printed a warning for an unknown `source`. `flutter_driver` depends on
+`fuchsia_remote_debug_protocol` from the SDK, so an app using it lost that
+package silently. Now:
+
+- `fuchsia_remote_debug_protocol` and `flutter_goldens` are served from the
+  SDK like the other SDK packages; `sky_engine` still comes with the
+  toolchain.
+- any other `sdk` package, and any other `source`, fails the evaluation
+  naming the hub, the package and what to do.
+- a path dependency outside the workspace says what to do about it.
+- pin and git errors about a `flutter.pub` package name `flutter.pub`, not
+  `pub.from_lock` (rules_dart's planner takes the tag now).
+
+`e2e/pub_sources` is the repository's first Flutter app with a git
+dependency: `args` from a subdirectory of dart-lang/core at `main`, which
+the lock stock `flutter pub get` wrote pins to a commit, and a path plugin,
+in one `flutter_test`. Two more commands check the unpinned git message and
+the unserved SDK package message.
+
+Changelog: `flutter.pub` serves `fuchsia_remote_debug_protocol` and `flutter_goldens` from the Flutter SDK
+Changelog: `flutter.pub` fails on an `sdk` package or a `source` it cannot serve instead of skipping it
+Changelog: `flutter.pub` pin and git errors name `flutter.pub`, not `pub.from_lock`
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+################ eef6479e
+feat(pub)!: serve path and sdk lock entries the way dart pub get does
+
+`pub.from_lock` used to skip every entry that is not `hosted` or `git`
+with a warning, so a `path` package (a monorepo package, or a
+`dependency_overrides` fork of a hosted package's dependency) left both the
+hub and every package repository that depends on it without the package.
+
+- `path`: the package is source in the module that owns the lock. Its
+  directory (the lock's directory joined with `description.path`) holds a
+  `dart_library` named after the package, as Gazelle writes it; the hub
+  aliases `@<hub>//:<name>` to `//<dir>:<name>`, and a package repository
+  that depends on the package gets that label. No repository is generated.
+  A directory without a BUILD file gets a hub target that fails when used,
+  saying what to add (so Gazelle can still run); a path outside the module,
+  or an absolute one, fails the evaluation naming the package and the fix.
+- `sdk`: the hub gets a target that fails when used, naming the package and
+  `flutter.pub`; a package repository still drops the edge, so a Flutter
+  lock read for `dart_build_runner` keeps working.
+- any other source fails the evaluation, naming the package and the source.
+
+`pub_resolution_warnings.bzl` goes: nothing is skipped any more.
+`pub_lock_hub` takes `local_targets` and `unavailable`.
+
+docs/pub.md gets a table of where each package comes from, path packages,
+and private servers: the token reaches Bazel through a credential helper,
+never through the user's home, a lockfile, a fact or an attribute.
+`e2e/pub_sources` builds a path package of the module and a path fork that
+a hosted package depends on, from the lock stock `dart pub get` wrote.
+The fork is clock 1.1.3's `lib/`, pubspec and LICENSE, plus a marker
+library the test reads.
+
+Changelog: `pub.from_lock` serves `path` packages from the module's own `dart_library` targets
+Changelog: `pub.from_lock` hubs give `sdk` packages a target that fails when used, naming `flutter.pub`
+Changelog: `pub.from_lock` fails on a `path` outside the module or a `source` it cannot serve
+Changelog: The pub docs say how a private server's token reaches Bazel: a credential helper
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+################ 891ebed9
+refactor(gazelle)!: stop writing code generation rules
+
+Gazelle wrote a per-builder `*_library` macro (or a `dart_codegen` rule)
+for every annotated source, from a builder registry and an annotation
+scan, and left generated files such as `*.g.dart` out of `srcs`. Those
+macros and rules are being replaced by one `dart_build_runner` per Dart
+package, which Gazelle does not write yet (W5-3).
+
+Gazelle now treats an annotated source as an ordinary source of its
+`dart_library`. The builder registry, the cascade DAG, the annotation and
+`part` parsing, the generated-file filter and its extension list go, and
+so do the directives that only configured them (`dart_builder_config`,
+`dart_builder_runtime_dep`, `dart_language_version`). Rules of a kind
+Gazelle no longer knows are left alone in existing BUILD files.
+
+The golden cases that tested code generation emission are deleted; two
+whose expected output named a codegen rule now expect a plain
+`dart_library`. The e2e Gazelle test checks that an annotated source gets
+a plain `dart_library` and nothing else.
+
+Changelog: Gazelle no longer writes code generation rules or `*_library` macros for annotated sources
+Changelog: Removed the Gazelle directives `dart_builder_config` and `dart_builder_runtime_dep`
+Changelog: Removed the Gazelle directive `dart_language_version`
+Changelog: Gazelle no longer leaves generated files such as `*.g.dart` out of `srcs`
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+################ 33b92b7e
+feat(build_runner)!: run the lock's build_runner builders in one generic runner
+
+`dart_build_runner` builds a Dart package's generated files by running
+build_runner's own engine (`BuildPlan` and `BuildSeries`) with every
+builder of the user's lock, so phases, `build.yaml` options, `auto_apply`,
+`generate_for`, post-process builders, `--release`, `--define` and
+`--config` behave as in `dart run build_runner build`, and the bytes are
+the same. One action per Dart package, as a JSON persistent worker that
+keeps build_runner's build series per target, keyed by input digests: an
+edit rebuilds what `build_runner watch` would, with bytes equal to a cold
+run.
+
+The runner is compiled per pub hub from the user's lock. The hub of a lock
+with build_runner 2.8.0 or later gets `@<hub>//build_runner`: a generated
+entry point (written from the `build.yaml` of every package of the lock
+that defines builders, as build_runner writes `.dart_tool/build/
+entrypoint/build.dart`), the runner library, the SDK summary made with
+the runner's own analyzer, and `@<hub>//:package_graph.json`, pub's
+package graph built from the plan. A lock without build_runner, or with
+an older one, gets a runner that fails with what to do. Nothing in the
+runner, the entry generator or the rule names a builder.
+
+A package that imports Flutter passes `sdk_summary`, a
+`build_runner_sdk_summary` made with sky_engine's `_embedder.yaml`.
+
+The rule fails on a declared output no builder writes (stock writes no
+file there either), and on a builder that globs over a file of the
+package that is not an input of the target.
+
+This replaces the per-builder shims, which reimplemented `BuildStep` and
+the resolver for nine builders: `dart/ext/{_shared,built_value,
+copy_with_extension_gen,drift,freezed,go_router,json_serializable,lib,
+mockito,stacked,test,tools}`, `dart_codegen`, `dart_aggregate_codegen`,
+`dart_sqlcodegen`, the codegen helpers of `common.bzl` and the package
+identity check between a generated source and its library, the builder
+packages of `dart/ext/pubspec.yaml` (the lock is regenerated with stock
+`dart pub get`), their tests and e2e workspaces (`e2e/dual_build`, the
+builder exemplars). Fixtures that only needed a generated file use skylib
+`run_binary` with a `dart_binary` tool. `docs/build_runner.md` has the
+migration note.
+################ d6aba631
+feat(flutter)!: track widget creation by default, as stock flutter does
+
+`track_widget_creation` now defaults to True and, as in stock `flutter run`
+and `flutter build`, applies to debug and profile builds and never to
+release ones. A debug kernel without it cannot take the stock tool's hot
+reload: the first reload fails with "Lookup failed: _location in
+package:flutter/src/widgets/widget_inspector.dart" (spike S7b). The
+integration test rules share the attribute and the same rule.
+
+The analysis tests' fixtures now set the attribute off unless they name
+tracking, and new cases cover the unset attribute in debug (tracked) and
+release (not tracked), and an explicit True in release (not tracked).
+
+Changelog: `track_widget_creation` defaults to True and never applies to release builds, as in stock `flutter`
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+################ a03c29f3
+chore(sdk)!: list the latest Dart patch of each minor and only Flutter 3.47.7
+
+The version tables listed eleven Dart and ten Flutter releases, and only one
+Dart version, 3.13.5, has a module compiler. The Dart table now keeps the
+latest patch of each minor it listed: 3.13.5, 3.12.2 and 3.11.5. The Flutter
+table keeps only 3.47.7 (Dart 3.13.5, read from the release's own
+dart-sdk/version): Flutter 3.44.8 and 3.41.7 carry Dart 3.12.2 and 3.11.5, and
+their toolchain cannot be fetched, because the dartdev patch program
+(patch.dart, `const new(...)` since 6ff1533e7) runs on the release's own Dart
+and needs 3.13. Removed with the versions: their cross checksums, the second
+and third SDK of comma_patch_test and the second of format_runner_test (3.12.2
+stands in for both; both still pass), and e2e/sdk_coupling's 3.13.4 target,
+which has no listed stand-in, so it now registers 3.13.5 twice.
+
+Dart 3.12.2 and 3.11.5 stay listed and have no module compiler: the tool
+builds TargetFlags with trackCreationLocations, which their front end calls
+trackWidgetCreation, and several of the rules' own tools use Dart 3.13 syntax.
+module_compiler_pin_test names both.
+
+Changelog: Dart SDK 3.13.4, 3.13.2, 3.12.1, 3.12.0, 3.11.4, 3.11.2, 3.11.1 and 3.11.0 are removed
+Changelog: Flutter SDK 3.47.6, 3.47.5, 3.47.2, 3.44.8, 3.44.1, 3.44.0, 3.41.7, 3.41.6 and 3.41.2 are removed
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+################ 23a7cbf9
+feat(kernel)!: compile kernel modules on the SDK's own front end
+
+A kernel module and its outline are now written by one program, the module
+compiler (`dart/private/tools/module_compiler.dart`), built on
+`pkg/front_end`, `pkg/kernel` and `pkg/vm` at the tag of the SDK that runs
+it. It makes one call of the front end's modular entry point per module and
+serializes the result with `package:kernel`'s own printer, so nothing in the
+rules reads or writes the kernel format any more.
+
+The old path is deleted in the same change: `kernel_module.dart` (which
+drove `kernel_worker` children and planned imports by scanning directives),
+`dill_outline.dart` and `kernel_module_strip.dart` (which rewrote the kernel
+binary by hand, for format 138 only) and `kernel_module_args.dart`, with
+their tests. `dill_reader.dart` and `comma_patch.dart` stay for the
+whole-program compile and the JIT tool.
+
+How the pieces fit:
+
+- `module_compiler_versions.bzl` pins, per SDK version, the checksum of the
+  SDK tag's source archive, the SDK commit and the hosted packages the front
+  end imports. `module_compiler_repo.bzl` fetches them, keeping the `lib/`
+  directories of five SDK packages and eight hosted ones. A hub repository
+  names each version, so a closure is fetched only when its SDK is used.
+- `dart_module_compiler` builds the tool with the SDK's own `gen_kernel` and
+  `gen_snapshot` (`-Dsdk_hash` as the SDK builds its tools; a multi-root
+  file system, so the snapshot holds no path of the build machine).
+  `dart_toolchain` takes it in the exec configuration and carries it as
+  `DartSdkInfo.module_compiler`. Flutter's toolchain takes the one of its
+  bundled Dart SDK.
+- A module keeps its directory layout: one kernel per strongly connected
+  component and an `index.json`, which `kernel_link` reads unchanged. The
+  outline directory now holds one `outline.dill`: the module without
+  executable code, classes that can be mixed in kept whole.
+- Which libraries a module leaves out comes from the front end's result:
+  one that does not compile, one that imports a library no dependency module
+  defines, and their importers. The module then compiles once more with the
+  libraries it keeps. An entry leaves nothing out.
+- The front end reads through a file system that serves only the files the
+  request declares, which replaces the read verification and the isolated
+  re-run. Defines reach it as a map, so a value keeps its commas; the
+################ 4611cbc5
+perf(pub)!: plan the pub graph from the hosted API, not from archives
+
+The `pub` extension learned each package's dependencies by downloading its
+archive, one at a time, and reading `pubspec.yaml` from it: 248.5 MB for a
+300-package lock. It now reads `GET <url>/api/packages/<name>`, the listing
+`dart pub` reads, with one non-blocking request per distinct package name
+of the evaluation, and picks the locked versions from the decoded JSON. No
+archive is downloaded while planning.
+
+- Facts: one per package version, keyed by name, version, the lock's
+  sha256, the server and a fixed schema number (`pub.plan.v1`), holding
+  the sorted dependency names, the SDK constraint and the archive URL. A
+  hit issues no request; nothing can change under a key, so facts never
+  expire.
+- Integrity: archives stay pinned by the lock's sha256. A listing whose
+  `archive_sha256` differs from the lock's fails the evaluation naming
+  both. A server that lists none still plans; every spoke and merged
+  repository compares its real pubspec with the planned names and fails on
+  a difference, which is now the check for API-derived plans.
+- Fallback: a package the server cannot answer for (no listing, version
+  not listed, body not JSON) is planned from its archive as before, the
+  fallback archives downloaded in parallel. Git packages are cloned and
+  read as before; all pubspecs go through one `yq` call.
+
+Each repository's attributes are now the package's own: `pub_lock_package`
+takes the archive `url`, `planned_deps` and its own `deps` labels instead
+of `base_url`, `hub_name`, `lock_packages`, `explicit_packages`,
+`scc_targets` and `plan_covers_package`; `pub_lock_git_package` the same;
+`pub_lock_scc_package` takes per-member `deps` and `ignore_hook` in
+`members_json` instead of the lock-wide attributes. A change to one lock
+entry changes that entry's repository only (or a merged cycle it joins or
+leaves), and `MODULE.bazel.lock` no longer grows with the square of the
+lock. The repository specs are built by a pure `pub_repo_specs`, so a test
+shows what one lock change does to them. Planning now always covers every
+package, so the planned-names check runs for every spoke.
+
+Deleted with the archive planning path: `_scope_pubspec_deps`,
+`_scope_deps_with_facts`, `_pub_scope_deps` and `_parser_schema` in the
+extension, the per-scope emit helpers, `_scc_member_outside_labels`, and
+`pub_lock_spoke_dep_labels` (re-exported from
+################ 1ea35ff3
+feat(dart)!: keep a dart_test and a kernel dart_binary with defines modular
+
+A `dart_test`, or a `dart_binary` that links modules (`kernel`, or
+`link_modules = True`), with its own `defines` used to compile the whole
+program. Its `defines` are now the configuration of its `deps` edge: every
+module of its closure compiles with them (then the global
+`extra_dart_defines`), the entry compiles with the same canonical list, and
+the kernel is linked from modules. Executables with equal `defines` share
+every module; another set compiles the closure's modules once more. A value
+with a comma still works: the module compile runs the patched worker.
+
+A `dart_binary` that compiles from sources leaves its closure where it was,
+so its libraries are not configured again for nothing.
+
+`has_own_defines` is gone from `modular_kernel_conditions` and
+`modular_kernel_eligible`. `modular_executable_tools` takes `own_defines`
+only as the defines a custom rule's `deps` edge does not carry; a custom
+rule stays modular by setting `executable_defines_transition` on `deps` and
+passing its `defines` to `modular_executable_kernel`. `has_compile_flags`
+stays: `dart_compile_flags` are not configuration.
+
+`dart/consumer.bazelrc` sets
+`--incompatible_exclude_starlark_flags_from_exec_config`, so a new set of
+defines does not rebuild the build tools.
+
+Changelog: A `dart_test` or kernel `dart_binary` with `defines` compiles kernel modules and recompiles only the edited library
+Changelog: `dart/consumer.bazelrc` sets `--incompatible_exclude_starlark_flags_from_exec_config`
+Changelog: Removed the `has_own_defines` argument of `modular_kernel_conditions`
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+################ a0004b61
+feat(flutter)!: keep debug builds with defines modular
+
+A debug app, test or `flutter_kernel` with its own `defines`, a flavor or a
+defines file used to compile the whole program again on every edit
+(`FlutterKernelCompile`). Its environment is now the configuration of its
+`deps` edge: every dependency module compiles with it, the entry compiles
+with the same one, and the link stays a `DartKernelLink`. Apps with equal
+settings share every module; a different set of defines adds the closure's
+modules once.
+
+- `dart_defines` holds `.json`/`.env` files, flagfiles and `values`. Its
+  action runs the defines parser once per configuration and writes
+  `-DKEY=VALUE` lines. Apps naming the same target share modules. A
+  `flutter_application` with `defines_files` or `define_flagfiles` still
+  builds: the macro declares `<name>_dart_defines` for it.
+- Every attribute that leaves Dart for native code (plugin native deps and
+  platform libraries, code, native and data assets) resets the settings, so
+  a `cc_library` behind a plugin is configured once for any number of
+  environments.
+- A define whose value has a comma fails a debug build, naming the target
+  and the define; the module compiler cannot take it yet. It used to fall
+  back to a whole-program compile silently.
+- The `defines` and define-file clauses of the whole-program selection are
+  gone, and with them `ignore_global_dart_defines` and the custom kernel's
+  refusal of `defines` and of the global flag.
+- A defines file's values now sit below `defines` and the global flag, which
+  win on a key collision.
+
+The whole-program debug path itself stays: native assets still select it.
+
+Changelog: A debug build with `defines`, a flavor or a defines file compiles kernel modules and rebuilds only the edited module
+Changelog: `dart_defines` holds defines files and values; apps naming the same one share their debug modules
+Changelog: A debug build fails on a Dart define whose value has a comma instead of silently compiling the whole program
+Changelog: Removed `ignore_global_dart_defines`; custom modular kernels take `defines` and the global flag
+Changelog: Values from `defines_files` and `define_flagfiles` lose to `defines` and `--//flutter:extra_dart_defines` on a key collision
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+################ 9461c4d3
+refactor(pub)!: delete the hand-written Starlark YAML reader
+
+Nothing loads the reader any more: rules_dart and rules_flutter both read
+YAML through `yaml_to_json`. This removes `//dart/pub:yaml_parser.bzl`, the
+fifteen `dart/pub/private/yaml_*.bzl` files behind it (only
+`yaml_sdk_constraint.bzl`, the SDK-constraint grammar, stays),
+`PARSER_SOURCE_LABELS`, the `parser_files` guard that tied that list to the
+reader's load closure, and the reader's own suites (`yaml_subset_test`,
+`yaml_parser_test`).
+
+The checks that were not YAML keep their tests, now on decoded data:
+`pin_checks_test` holds the sha256 and git-ref pin checks, hub package
+resolution, the gzip trailer trim and the extracted-spoke analysis test
+moved out of `yaml_parser_test`; `pubspec_data_test` covers the lock and
+pubspec projection; `pubspec_guard_test` checks the `environment` and SDK
+constraint refusals on decoded pubspecs. The `%YAML`/`%TAG` tail and
+SDK-name-type cases are gone with the reader: `yq` refuses the tails, and
+decoded keys are always text.
+
+Changelog: Removed `//dart/pub:yaml_parser.bzl`; load `//dart/pub:yaml.bzl` instead
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+################ 216d0d03
+refactor(flutter)!: read pubspec, lock and Podfile.lock files through yq
+
+rules_flutter read `pubspec.yaml`, `pubspec.lock` and `Podfile.lock` with
+rules_dart's hand-written Starlark YAML reader plus two line scanners of
+its own (the lock's `sdks:` block and `Podfile.lock`). Every file now goes
+through `yaml_to_json` from `@rules_dart//dart/pub:yaml.bzl`, one `yq`
+process per step: the `flutter` extension converts every tag's lock and
+Podfile.lock at once, the facts and path-package scans batch their
+pubspecs, and each spoke converts its own pubspec. The checks run on the
+decoded data.
+
+What a user sees:
+- refusals name the file and the entry, not a line number;
+- a YAML error is `yq`'s, naming the file, line and column;
+- a `Podfile.lock` in any valid YAML form reads;
+- a value flutter_tools refuses only as a YAML number (`name: 5`,
+  `family: 5`, a `3:` SDK name) reads as its text; `weight: 700` and
+  `weight: "700"` are both the int 700.
+
+`pub_scc.bzl` keys facts on `READER_SOURCE_LABELS` and offers
+`scope_pubspec_path` in place of `PARSER_SOURCE_LABELS` and
+`read_scope_pubspec`.
+
+Changelog: `pubspec.yaml` and `Podfile.lock` refusals name the entry instead of a line number
+Changelog: `Podfile.lock` files in any valid YAML form are read
+Changelog: `pub_scc.bzl` renamed `PARSER_SOURCE_LABELS` and `read_scope_pubspec` (see `scope_pubspec_path`)
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+

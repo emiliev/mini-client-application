@@ -1,0 +1,96 @@
+# T-0088 target evidence (read-only clones, 2026-12-03T05:45Z)
+
+## Mivr/ai_rules_dart: HEAD and the release-bump branch
+origin/main                         dc5f289241b7bc88456ede9d8b31434e39820bd6 2026-12-03 07:16:42 +0200 Merge pull request #37 from Mivr/perf/p9-library-outlines
+origin/claude/rules-dart-bump-release-zxq0l8 92f6762d5da9949b57f4846a7ead4c87a87b917b 2026-11-16 08:33:29 +0000 ci(release): take the release version as a Tag a Release input
+bump branch commits past our pin e7163aab: 1
+
+## Tags, newest first (all 56; the prefixed lines are the monorepo releases)
+rules_flutter-v0.41.0 e82c860affa0112081d8c941e63a35be60d94f4c 2026-12-03 04:16:11 +0000
+rules_flutter-v0.40.0 239bebbd5ee9b26caecc7f985225655b87426e98 2026-12-03 01:24:18 +0000
+rules_dart-v0.36.0 90119b3d970f8d6eb6bed234f03436b7bf6aa46a 2026-12-02 23:30:12 +0000
+rules_flutter-v0.39.0 66d51985c72123ae5c4a045e8b77b8088b3b4a86 2026-12-02 20:43:50 +0000
+rules_flutter-v0.38.0 d5556b14c0f39104a76ae176e1cf1bfb8aa374a9 2026-12-02 18:25:06 +0000
+rules_dart-v0.35.0 12a0411e46c70536ee3c5e7b17606f1f775f754f 2026-12-02 16:21:35 +0000
+rules_flutter-v0.37.0 12214049ea7c210d0d2fbcd074f17dda76fefc3c 2026-12-02 14:05:12 +0000
+rules_dart-v0.34.0 3562f23a75b302c8b66b540db25c35e00628cf2c 2026-12-02 10:51:02 +0000
+rules_flutter-v0.36.0 bffc7d1b99a07de139e4e84df233b1a95a3a9803 2026-12-01 13:31:15 +0000
+rules_dart-v0.33.0 bffc7d1b99a07de139e4e84df233b1a95a3a9803 2026-12-01 13:13:17 +0000
+rules_flutter-v0.35.0 2102ca0ad74a085ddaaf4d6801ba3fb4132e9822 2026-11-30 16:46:53 +0000
+rules_dart-v0.32.0 2102ca0ad74a085ddaaf4d6801ba3fb4132e9822 2026-11-30 16:26:24 +0000
+rules_flutter-v0.34.0 2d6692e8c8e7791321b4fcf4e9825459b2e1381f 2026-11-30 12:40:05 +0000
+rules_dart-v0.31.1 ce26f6e3c3a84cc190e58e970266e6ed63f83c4b 2026-11-30 08:01:46 +0000
+rules_flutter-v0.33.0 1f6d36ad3bde8b8bcc69a35886d59d3df017ee5f 2026-11-25 21:40:37 +0000
+rules_dart-v0.31.0 1f6d36ad3bde8b8bcc69a35886d59d3df017ee5f 2026-11-25 20:54:56 +0000
+rules_flutter-v0.32.0 b098e5035f4a540dca51ee259c7b02b8e7434a78 2026-11-25 13:44:06 +0000
+rules_dart-v0.30.0 b098e5035f4a540dca51ee259c7b02b8e7434a78 2026-11-25 12:52:15 +0000
+rules_flutter-v0.31.0 16270fc5513584910de7e953bb3aed5de95a241c 2026-11-25 01:32:33 +0000
+rules_dart-v0.29.0 6da0083270c08b55628a156658c302a4d8ab11c1 2026-11-24 22:29:12 +0000
+v0.28.3 e7163aab8f9171f54693cd1b99feb7d3cee9602d 2026-11-15 23:18:15 +0200
+v0.28.2 2afe6955eb96ef92b4a1b83391a592fcd7326084 2026-11-12 18:46:49 +0200
+v0.28.1 9e7bff71eb04acf043cad247d6892ff507d0e549 2026-11-12 09:00:55 +0200
+v0.28.0 b7fe746fb25c868296cc90353bacf4a7a0a57075 2026-11-11 16:35:54 +0200
+
+## .github/release.json at origin/main
+{
+  "rules_dart": {
+    "tag_prefix": "rules_dart-v",
+    "baseline": {
+      "tag": "v0.28.3",
+      "commit": "e7163aab8f9171f54693cd1b99feb7d3cee9602d"
+    }
+  },
+  "rules_flutter": {
+    "tag_prefix": "rules_flutter-v",
+    "baseline": {
+      "tag": "v0.30.2",
+      "commit": "876e263d65ca3eb33e4b05f9b0dc55affc5b3887"
+    }
+  }
+}
+
+## Top-level layout at origin/main
+.bcr
+.gitattributes
+.github
+.pre-commit-config.yaml
+LICENSE
+README.md
+RELEASING.md
+renovate.json
+rules_dart
+rules_flutter
+
+## The monorepo import commits
+54c11dac 2026-11-23 chore: add the ai_rules_dart history under rules_dart/
+46397bef 2026-11-23 chore: add the ai_rules_flutter history under rules_flutter/
+5a7a6bcf 2026-11-23 build(flutter): take ai_rules_dart from the sibling rules_dart directory
+
+## Pairing: rules_dart/ at rules_dart-v0.36.0 vs at rules_flutter-v0.41.0
+diff lines: 0
+rules_flutter-v0.41.0 rules_flutter/MODULE.bazel floor:
+bazel_dep(name = "ai_rules_dart", version = "0.36.0", repo_name = "rules_dart")
+our pins are ancestors of rules_flutter-v0.41.0:
+  e7163aab yes
+  876e263d yes
+
+## Delta size (commits after both pins, no merges)
+total 538; rules_dart/ 241; rules_flutter/ 306; breaking (type!) 34
+
+## origin/main past rules_flutter-v0.41.0 (untagged)
+dc5f2892 Merge pull request #37 from Mivr/perf/p9-library-outlines
+250aa6ee fix(kernel): name library digests with `/` on every host
+b9a2a027 perf(kernel): write a module's library digests and name shards concurrently
+65a1e54e perf(flutter): forward the name shards of a module's library digests
+bdd18891 perf(kernel): a barrel's importer reruns only for a name it could look up
+a1285a9b perf(flutter): a module reruns only for an outline edit to a library it uses
+a291d260 feat(kernel): utils.bzl exports the library-digest helpers
+861f6713 test(kernel): e2e for a dependant that uses some libraries of a module
+6509194e perf(kernel): a dependant reruns only for an outline edit to a library it uses
+
+## Mivr/ai_rules_flutter (the old repository)
+origin/main 876e263d65ca3eb33e4b05f9b0dc55affc5b3887 2026-11-16 17:18:40 +0000 Merge remote-tracking branch 'origin/main' into claude/pensive-edison-gpmwe4
+origin/claude/rules-dart-bump-release-zxq0l8 56053594c72f71323d0d4e9d1b64c83680856148 2026-11-16 12:13:49 +0000 ci(full): add swap to the Android example job instead of bounding workers
+v0.30.2 2026-11-16 19:49:10 +0000
+v0.30.1 2026-11-16 13:37:55 +0000
+v0.30.0 2026-11-16 09:27:56 +0000
