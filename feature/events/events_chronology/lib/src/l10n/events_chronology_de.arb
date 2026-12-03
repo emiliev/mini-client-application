@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "eventsChronologyTitle": "Chronologie",
+  "eventsChronologyLoading": "Ereignisse werden geladen",
+  "eventsChronologyEmptyTitle": "Noch keine Ereignisse",
+  "eventsChronologyEmptyMessage": "Neue Ereignisse erscheinen hier.",
+  "eventsChronologyErrorTitle": "Ereignisse konnten nicht geladen werden",
+  "eventsChronologyLoadMoreFailed": "Weitere Ereignisse konnten nicht geladen werden.",
+  "eventsChronologyPreviewOpenDetails": "Details öffnen"
+}

@@ -1,0 +1,142 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F025: Event overview, start/end, tie-ins
+# Archetype SC/M, the shape of zz_sc_plain: a page by id and its favourite.
+# Seed 0xca2c50094f2190ac. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: events_details
+tier: feature
+archetype: section_detail
+ownership: mixed
+size_class: M
+description: "Event overview, start/end, tie-ins (synthesised from the catalogue, resource events)."
+dev_deps: [mc_mocked_backend]
+entities:
+  - name: Event
+    doc: A event as this page shows it.
+    fields:
+      - {name: id, type: EventId}
+      - {name: name, type: String}
+      - {name: year, type: int}
+      - {name: issues, type: int}
+      - {name: tieIns, type: int}
+      - {name: concluded, type: bool}
+  - name: EventDto
+    json: true
+    doc: "One event as `GET /v1/events/:id` sends it (`mcgen fixtures`, resource events), as the page reads it."
+    fields:
+      - {name: id, type: int}
+      - {name: name, type: String}
+      - {name: year, type: int}
+      - {name: issues, type: int}
+      - {name: tieIns, type: int}
+      - {name: concluded, type: bool}
+navigator:
+  name: EventsDetailsNavigator
+  doc: What events_details needs from outside.
+  outbound: ["requestSignIn() -> bool"]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: eventsDetailsTitle
+      description: Title of the event page before the event has loaded.
+      text: {en: Event, de: Ereignis}
+    - key: eventsDetailsLoading
+      description: Screen-reader label while the event loads.
+      text: {en: Loading the event, de: "Ereignis: wird geladen"}
+    - key: eventsDetailsErrorTitle
+      description: "Title when the event fails to load; the reason and Retry follow."
+      text: {en: The event could not be loaded, de: Ereignis konnte nicht geladen werden}
+    - key: eventsDetailsNotFoundTitle
+      description: Title when no event has the requested id.
+      text: {en: Event not found, de: Ereignis nicht gefunden}
+    - key: eventsDetailsNotFoundMessage
+      description: Message below the not-found title.
+      text: {en: This event does not exist., de: Das gibt es nicht.}
+    - key: eventsDetailsFavouriteAdd
+      description: Favourite toggle while the event is not a favourite.
+      text: {en: Add to favourites, de: "Zu Favoriten hinzufügen"}
+    - key: eventsDetailsFavouriteRemove
+      description: Favourite toggle while the event is a favourite.
+      text: {en: Remove from favourites, de: Aus Favoriten entfernen}
+    - key: eventsDetailsFavouriteSaveFailed
+      description: Inline error below the toggle after a failed write.
+      text:
+        en: Your favourites could not be updated.
+        de: Deine Favoriten konnten nicht aktualisiert werden.
+    - key: eventsDetailsFavouriteLoadFailed
+      description: Inline error below the toggle when reading the favourite failed.
+      text: {en: Your favourites could not be checked., de: "Deine Favoriten konnten nicht geprüft werden."}
+bdd:
+  - feature: events_details
+    title: A event's page
+    description: |-
+      Event overview, start/end, tie-ins. Fans open one event, see it and
+      favourite it.
+    background: ["Given the backend serves {'events.events'}", "And the backend serves {'identity.default'}"]
+    scenarios:
+      - id: MC-events_details-01
+        title: The page loads the event
+        tags: [smoke]
+        steps:
+          - "When I open event {340006}"
+          - "Then the backend received {'GET /v1/events/340006'}"
+          - "And I see {'Ashen Undertow'}"
+          - "And I see {'Add to favourites'}"
+      - id: MC-events_details-02
+        title: An unknown event says so
+        steps: ["When I open event {341599}", "Then I see {'Event not found'}"]
+      - id: MC-events_details-03
+        title: A failed load offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/events/340006'} with {'server_error'}"
+          - "When I open event {340006}"
+          - "Then I see {'The event could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Ashen Undertow'}"
+      - id: MC-events_details-04
+        title: A signed-in reader favourites the event
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open event {340006}"
+          - "And I tap {'Add to favourites'}"
+          - "Then I see {'Remove from favourites'}"
+          - "And the favourite toggle shows {'Remove from favourites'} enabled and on"
+          - "And event {340006} is a favourite of {'collector@mini-client.test'}"
+          - "And the app announced {1} change to {'favourites'}"
+      - id: MC-events_details-05
+        title: Backing out of sign-in changes nothing and sends nothing
+        steps:
+          - "When I open event {340006}"
+          - "And I tap {'Add to favourites'}"
+          - And signing in is cancelled
+          - "Then I see {'Add to favourites'}"
+          - "And the app was asked to sign in {1} time"
+          - "And the backend received {0} requests for {'* /v1/me/favourites/:kind/:id'}"
+      - id: MC-events_details-06
+        title: In German the toggle comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - "When I open event {340006}"
+          - "Then I see {'Zu Favoriten hinzufügen'}"
+      - id: MC-events_details-07
+        title: Two pages of the same event agree on the favourite
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open event {340006} on two pages"
+          - "And I tap {'Add to favourites'} on page {1}"
+          - "Then page {2} shows {'Remove from favourites'}"
+options:
+  item: event
+  items: events
+  prefix: EventsDetails
+  ids:
+    - {name: EventId, type: int}
+  entity: Event
+  title: name
+  item_path: "v1/events/{id}"
+  favourite_kind: event
+  tests:
+    fixture_sets: [events.events]
+    env: {fixture_packages: mc_fixtures_events, fixture_set_lists: eventsFixtureSets, sample_id: "340006"}

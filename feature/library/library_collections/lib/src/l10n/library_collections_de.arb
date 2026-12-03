@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "libraryCollectionsTitle": "Meine Sammlung",
+  "libraryCollectionsLoading": "Bände werden geladen",
+  "libraryCollectionsEmptyTitle": "Noch keine Bände",
+  "libraryCollectionsEmptyMessage": "Neue Bände erscheinen hier.",
+  "libraryCollectionsErrorTitle": "Bände konnten nicht geladen werden",
+  "libraryCollectionsLoadMoreFailed": "Weitere Bände konnten nicht geladen werden.",
+  "libraryCollectionsPreviewOpenDetails": "Details öffnen"
+}

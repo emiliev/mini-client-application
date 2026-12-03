@@ -1,0 +1,14 @@
+{
+  "@@locale": "de",
+  "libraryCollectionStatsTitle": "Sammlungsstatistik",
+  "libraryCollectionStatsSectionLoading": "Wird geladen: {section}",
+  "libraryCollectionStatsOwned": "Eigene Bände",
+  "libraryCollectionStatsOwnedError": "Bände konnten nicht geladen werden.",
+  "libraryCollectionStatsOwnedEmpty": "Gerade keine Bände.",
+  "libraryCollectionStatsShelves": "Leselisten",
+  "libraryCollectionStatsShelvesError": "Regale konnten nicht geladen werden.",
+  "libraryCollectionStatsShelvesEmpty": "Gerade keine Regale.",
+  "libraryCollectionStatsFavourites": "Favoriten",
+  "libraryCollectionStatsFavouritesError": "Favoriten konnten nicht geladen werden.",
+  "libraryCollectionStatsFavouritesEmpty": "Gerade keine Favoriten."
+}

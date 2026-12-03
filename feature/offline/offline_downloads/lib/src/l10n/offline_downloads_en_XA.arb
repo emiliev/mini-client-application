@@ -1,0 +1,10 @@
+{
+  "@@locale": "en_XA",
+  "offlineDownloadsTitle": "[Ðóŵñļóàðš ~~~~]",
+  "offlineDownloadsLoading": "[Ļóàðíñĝ ðóŵñļóàðš ~~~~~~~]",
+  "offlineDownloadsEmptyTitle": "[Ñó ðóŵñļóàðš ýéţ ~~~~~~~]",
+  "offlineDownloadsEmptyMessage": "[Ñéŵ ðóŵñļóàðš ŵíļļ šĥóŵ úþ ĥéŕé. ~~~~~~~~~~~~~]",
+  "offlineDownloadsErrorTitle": "[Ðóŵñļóàðš çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~~]",
+  "offlineDownloadsLoadMoreFailed": "[Çóúļð ñóţ ļóàð ɱóŕé ðóŵñļóàðš. ~~~~~~~~~~~~]",
+  "offlineDownloadsPreviewOpenDetails": "[Óþéñ ðéţàíļš ~~~~~]"
+}

@@ -135,3 +135,4 @@ Go from 69 packages to the catalogue's size quickly. One command turns a catalog
 - The engineer's flake checks (77 targets for the wave, 28 for the fix round, 20 uncached runs each) passed.
 - Tree after wave 2: 100 packages, 40 features. Source: 43,119 hand and 22,417 scaffold. Tests: 62,533 hand and 13,786 scaffold. About 72,300 lines are committed generated code.
 - **LOC note:** `tool/loc` counts `mcgen fixtures` output as hand-written (no manifest); 4,382 of the hand lines are generated fixture domains. Use each wave's "after" figure for the growth series. Filed in P-139.
+- 2026-12-03 (Engineer, wave 3 chronicle and library): 14 modules generated, lint clean, and passing; 3 IX skipped; tool/loc counts mcgen fixtures output as generated.fixtures; wave reports carry step times; two small generator fixes (DB owned imports, intent-test dart:async); the gates are green (403 of 403); the flake check passes 65 of 65 targets over 20 runs (F-0087 §11).

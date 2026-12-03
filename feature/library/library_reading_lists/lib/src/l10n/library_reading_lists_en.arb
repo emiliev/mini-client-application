@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "libraryReadingListsTitle": "Reading lists",
+  "@libraryReadingListsTitle": {"description": "Title of the shelves list."},
+  "libraryReadingListsLoading": "Loading shelves",
+  "@libraryReadingListsLoading": {"description": "Screen-reader label while the first page loads."},
+  "libraryReadingListsEmptyTitle": "No shelves yet",
+  "@libraryReadingListsEmptyTitle": {"description": "Title of the empty list."},
+  "libraryReadingListsEmptyMessage": "New shelves will show up here.",
+  "@libraryReadingListsEmptyMessage": {"description": "Message below the empty-list title."},
+  "libraryReadingListsErrorTitle": "Shelves could not be loaded",
+  "@libraryReadingListsErrorTitle": {"description": "Title when the first page fails."},
+  "libraryReadingListsLoadMoreFailed": "Could not load more shelves.",
+  "@libraryReadingListsLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "libraryReadingListsPreviewOpenDetails": "Open details",
+  "@libraryReadingListsPreviewOpenDetails": {"description": "Button on the preview that opens the shelf's page."},
+  "libraryReadingListsShown": "{count, plural, =0{No shelves} =1{One shelf} other{{count} shelves}}",
+  "@libraryReadingListsShown": {"description": "How many shelves the list holds (not shown yet; checks gen-l10n takes the plural).", "placeholders": {"count":{"type":"int"}}}
+}

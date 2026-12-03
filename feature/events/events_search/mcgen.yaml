@@ -1,0 +1,195 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F026: Event search
+# Archetype SR/S, the shape of zz_sr_probe: a paged prefix search with a sort facet.
+# Seed 0xfe00cc01670619c4. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: events_search
+tier: feature
+archetype: search
+ownership: mixed
+size_class: S
+description: "Event search (synthesised from the catalogue, resource events)."
+navigator:
+  name: EventsSearchNavigator
+  doc: What events_search needs from outside.
+  outbound: [openEvent(EventId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: eventsSearchTitle
+      description: Title of the search page.
+      text: {en: Search events, de: Ereignisse suchen}
+    - key: eventsSearchFieldLabel
+      description: Placeholder and accessible name of the search field.
+      text: {en: Search events by name, de: Ereignisse suchen}
+    - key: eventsSearchClearQuery
+      description: Accessible name of the button that empties the search field.
+      text: {en: Clear search, de: "Suche löschen"}
+    - key: eventsSearchSortLabel
+      description: Accessible name of the group of sort chips.
+      text: {en: Sort by, de: Sortieren nach}
+    - key: eventsSearchSortNameAscending
+      description: "Sort chip: by name, A to Z."
+      text: {en: Name A–Z, de: A–Z}
+    - key: eventsSearchSortNameDescending
+      description: "Sort chip: by name, Z to A."
+      text: {en: Name Z–A, de: Z–A}
+    - key: eventsSearchSearching
+      description: Screen-reader label while a search is in flight.
+      text: {en: Searching, de: "Suche läuft"}
+    - key: eventsSearchEmptyTitle
+      description: Title when a search found nothing.
+      text: {en: No events found, de: Keine Ereignisse gefunden}
+    - key: eventsSearchEmptyMessage
+      description: Message below the no-results title.
+      placeholders:
+        query: {type: String}
+      text:
+        en: "No event’s name starts with “{query}”. Check the spelling."
+        de: "Nichts beginnt mit „{query}“. Prüfe die Schreibweise."
+    - key: eventsSearchErrorTitle
+      description: Title when the first page of a search fails.
+      text: {en: The search failed, de: Die Suche ist fehlgeschlagen}
+    - key: eventsSearchLoadMoreFailed
+      description: "Footer text when a later page fails; Retry follows."
+      text: {en: Could not load more events., de: Weitere Ereignisse konnten nicht geladen werden.}
+    - key: eventsSearchLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading events, de: Ereignisse werden geladen}
+    - key: eventsSearchRecent
+      description: Section title above the recent searches.
+      text: {en: Recent searches, de: Letzte Suchen}
+    - key: eventsSearchClearRecent
+      description: "Action beside the recent searches: forgets them all."
+      text: {en: Clear, de: "Löschen"}
+    - key: eventsSearchClearFailed
+      description: Inline error below the recent searches after Clear failed.
+      text:
+        en: Your recent searches could not be cleared. Please try again.
+        de: "Deine letzten Suchen konnten nicht gelöscht werden. Bitte versuche es erneut."
+    - key: eventsSearchNoRecent
+      description: Shown instead of the recent searches when there are none.
+      text:
+        en: Search for events by the start of their name.
+        de: Suche Ereignisse nach dem Anfang des Namens.
+bdd:
+  - feature: events_search
+    title: Search events by name
+    description: |-
+      Event search. Fans type the start of a name and see the events that match,
+      in name order, page by page, and open one.
+    background: "Given the backend serves {'events.events'}"
+    scenarios:
+      - id: MC-events_search-01
+        title: Typing a prefix shows the matching events in name order
+        tags: [smoke]
+        steps:
+          - When I open the search
+          - "And I type {'as'}"
+          - "Then the backend received {1} requests for {'GET /v1/events'}"
+          - "And the backend received {'GET /v1/events?nameStartsWith=as&orderBy=name&offset=0&limit=24'}"
+          - "And I see {'Ashen Accord'}"
+          - "And the sort {'Name A–Z'} is chosen"
+      - id: MC-events_search-02
+        title: A prefix nothing matches shows the empty state
+        steps:
+          - When I open the search
+          - "And I type {'zzzz'}"
+          - "Then I see {'No events found'}"
+          - "And I see {'No event’s name starts with “zzzz”. Check the spelling.'}"
+      - id: MC-events_search-03
+        title: A failed search explains the problem and retries
+        steps:
+          - "Given the backend fails {'GET /v1/events'} with {'server_error'}"
+          - When I open the search
+          - "And I type {'as'}"
+          - "Then I see {'The search failed'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Ashen Accord'}"
+      - id: MC-events_search-04
+        title: Scrolling to the end of the first page loads the second once
+        steps:
+          - When I open the search
+          - "And I type {'as'}"
+          - And I scroll the results until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/events?nameStartsWith=as&orderBy=name&offset=24&limit=24'}"
+      - id: MC-events_search-05
+        title: A sort chip searches the same query again from the first page
+        steps:
+          - When I open the search
+          - "And I type {'as'}"
+          - "And I tap the sort chip {'Name Z–A'}"
+          - "Then the backend received {1} requests for {'GET /v1/events?nameStartsWith=as&orderBy=-name&offset=0&limit=24'}"
+          - "And the sort {'Name Z–A'} is chosen"
+      - id: MC-events_search-06
+        title: "The recent searches keep what was found, and the facets wait for a query"
+        steps:
+          - When I open the search
+          - "And I search for each of {'as'}"
+          - And the app finishes writing to storage
+          - And I open the search again
+          - "Then the recent searches are {'as'}"
+          - And the facets are not shown
+      - id: MC-events_search-07
+        title: A double tap on a result hands it over once
+        steps:
+          - When I open the search
+          - "And I type {'as'}"
+          - "And I tap the result {'Ashen Convergence'} twice in quick succession"
+          - "Then the app was asked to open event {'Ashen Convergence'}"
+      - id: MC-events_search-08
+        title: A one-letter query sends nothing and shows the recent searches
+        steps:
+          - When I open the search
+          - "And I type {'a'}"
+          - "Then the backend received {0} requests for {'GET /v1/events'}"
+          - And the facets are not shown
+options:
+  mode: paged
+  query: {min_length: 2}
+  item: event
+  items: events
+  ids:
+    - {name: EventId, type: int, doc: A event's id in this feature's own vocabulary.}
+  files:
+    entity: event.dart
+    facets: event_facets.dart
+    tile: event_result_tile.dart
+    empty_message: empty_search_message.dart
+    facets_view: search_facets.dart
+  names:
+    facets: EventFacets
+    query: EventsSearchQuery
+    sort: EventSort
+    tile: EventResultTile
+    tile_arg: event
+    facets_view: SearchFacets
+  results:
+    entity: Event
+    page_size: 24
+    page_size_const: eventsSearchPageSize
+    open: openEvent
+    empty_message: "emptySearchMessage(l10n, query)"
+  facets:
+    - {name: sort, type: EventSort, event: sortChanged, doc: A sort chip was chosen.}
+  tests: {lookup.openEvent: eventNamed, result_arg: name}
+  tags: {architecture: F026, flow_scope: F026}
+  skeleton:
+    path: v1/events
+    prefix_param: nameStartsWith
+    title: name
+    image: banner
+    image_dto: EventBannerDto
+    record: EventRecord
+    records: eventRecords
+    fixture_package: mc_fixtures_events
+    domain: EventsMockDomain
+    fixture_sets: eventsFixtureSets
+    fixture_set: events.events
+    example_query: as
+    example_title: Ashen Accord
+    sorts:
+      - {name: nameAscending, wire: name}
+      - {name: nameDescending, wire: "-name"}

@@ -10,6 +10,18 @@ export 'package:chronicle_wiring/src/di/chronicle_wiring_di_initializer.dart'
     show ChronicleWiringDIInitializer;
 export 'package:chronicle_wiring/src/di/di_initializer.dart'
     show ChronicleNavigatorsDIInitializer;
+export 'package:chronicle_wiring/src/routes/chronicle_generated_routes.dart'
+    show
+        EventsChronologyRoute,
+        EventsDetailsRoute,
+        EventsListRoute,
+        EventsParticipantsRoute,
+        EventsSearchRoute,
+        NewsArticleRoute,
+        NewsFeedRoute,
+        chronicleGeneratedRoutes;
+export 'package:chronicle_wiring/src/routes/chronicle_generated_targets.dart'
+    show ChronicleGeneratedRouteTargets;
 export 'package:chronicle_wiring/src/routes/route_targets.dart'
     show ChronicleRouteTargets;
 export 'package:chronicle_wiring/src/routes/trivia_routes.dart'

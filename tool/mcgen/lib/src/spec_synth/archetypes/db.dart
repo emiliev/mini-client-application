@@ -8,6 +8,8 @@
 
 import 'package:mcgen/src/catalogue/catalogue.dart';
 import 'package:mcgen/src/core/naming.dart';
+import 'package:mcgen/src/emit/feature_dashboard/text.dart'
+    show sortPackageImports;
 import 'package:mcgen/src/fixtures/fixtures_gen.dart';
 import 'package:mcgen/src/spec_synth/archetypes/common.dart';
 import 'package:mcgen/src/spec_synth/synth.dart';
@@ -289,7 +291,13 @@ SynthResult synthDashboard(SynthContext c) {
         '${sections.length} list sections over the catalogue resources; owned first writes from zz_db_a\'s shape',
       ),
     ),
-    ownedFiles: _owned(c, sections, prefix, kc, packages),
+    // The owned writes import the module itself next to `mc_*` packages: sort
+    // each run of package imports (a module before `mc_` imports itself first;
+    // wave 3, library_collection_stats).
+    ownedFiles: {
+      for (final e in _owned(c, sections, prefix, kc, packages).entries)
+        e.key: e.key.endsWith('.dart') ? sortPackageImports(e.value) : e.value,
+    },
   );
 }
 

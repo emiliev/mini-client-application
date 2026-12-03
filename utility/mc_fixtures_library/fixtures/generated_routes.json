@@ -1,0 +1,80 @@
+{
+  "generated": "mcgen fixtures, from tool/mcgen/catalogue.yaml (T-0087)",
+  "domains": [
+    {
+      "domain": "downloads",
+      "routes": [
+        "GET /v1/downloads",
+        "GET /v1/downloads/:id"
+      ],
+      "scenarios": [
+        "downloads.empty",
+        "downloads.server_error"
+      ],
+      "fixture_sets": [
+        "library.downloads",
+        "library.downloads_empty"
+      ]
+    },
+    {
+      "domain": "favourites",
+      "routes": [
+        "GET /v1/favourites",
+        "GET /v1/favourites/:id"
+      ],
+      "scenarios": [
+        "favourites.empty",
+        "favourites.server_error"
+      ],
+      "fixture_sets": [
+        "library.favourites",
+        "library.favourites_empty"
+      ]
+    },
+    {
+      "domain": "shelves",
+      "routes": [
+        "GET /v1/shelves",
+        "GET /v1/shelves/:id"
+      ],
+      "scenarios": [
+        "shelves.empty",
+        "shelves.server_error"
+      ],
+      "fixture_sets": [
+        "library.shelves",
+        "library.shelves_empty"
+      ]
+    },
+    {
+      "domain": "visits",
+      "routes": [
+        "GET /v1/visits",
+        "GET /v1/visits/:id"
+      ],
+      "scenarios": [
+        "visits.empty",
+        "visits.server_error"
+      ],
+      "fixture_sets": [
+        "library.visits",
+        "library.visits_empty"
+      ]
+    },
+    {
+      "domain": "volumes",
+      "routes": [
+        "GET /v1/volumes",
+        "GET /v1/volumes/:id"
+      ],
+      "scenarios": [
+        "volumes.empty",
+        "volumes.server_error"
+      ],
+      "fixture_sets": [
+        "library.volumes",
+        "library.volumes_empty"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "offlineDownloadsTitle": "Downloads",
+  "offlineDownloadsLoading": "Downloads werden geladen",
+  "offlineDownloadsEmptyTitle": "Noch keine Downloads",
+  "offlineDownloadsEmptyMessage": "Neue Downloads erscheinen hier.",
+  "offlineDownloadsErrorTitle": "Downloads konnten nicht geladen werden",
+  "offlineDownloadsLoadMoreFailed": "Weitere Downloads konnten nicht geladen werden.",
+  "offlineDownloadsPreviewOpenDetails": "Details öffnen"
+}

@@ -1,0 +1,178 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F065: User reading lists
+# Archetype LD/M, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0x2dc9b89133cd0d60. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: library_reading_lists
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: M
+description: "User reading lists (synthesised from the catalogue, resource shelves)."
+entities:
+  - name: Shelf
+    fields:
+      - {name: id, type: ShelfId}
+      - {name: name, type: String}
+      - {name: cover, type: ApiImage}
+  - name: ShelfDto
+    json: true
+    doc: "One shelf as `GET /v1/shelves` sends it (`mcgen fixtures`, resource shelves)."
+    fields:
+      - {name: id, type: int}
+      - {name: name, type: String}
+      - {name: cover, type: ShelfCoverDto}
+      - {name: comics, type: int}
+      - {name: public, type: bool}
+  - name: ShelfCoverDto
+    json: true
+    doc: The cover as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getShelves
+    method: GET
+    path: v1/shelves
+    returns: "ApiPage<ShelfDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 24}
+navigator:
+  name: LibraryReadingListsNavigator
+  doc: What library_reading_lists needs from outside.
+  outbound: [openShelf(ShelfId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: libraryReadingListsTitle
+      description: Title of the shelves list.
+      text: {en: Reading lists, de: Leselisten}
+    - key: libraryReadingListsLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading shelves, de: Regale werden geladen}
+    - key: libraryReadingListsEmptyTitle
+      description: Title of the empty list.
+      text: {en: No shelves yet, de: Noch keine Regale}
+    - key: libraryReadingListsEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New shelves will show up here., de: Neue Regale erscheinen hier.}
+    - key: libraryReadingListsErrorTitle
+      description: Title when the first page fails.
+      text: {en: Shelves could not be loaded, de: Regale konnten nicht geladen werden}
+    - key: libraryReadingListsLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more shelves., de: Weitere Regale konnten nicht geladen werden.}
+    - key: libraryReadingListsPreviewOpenDetails
+      description: Button on the preview that opens the shelf's page.
+      text: {en: Open details, de: "Details öffnen"}
+    - key: libraryReadingListsShown
+      description: "How many shelves the list holds (not shown yet; checks gen-l10n takes the plural)."
+      placeholders:
+        count: {type: int}
+      text:
+        en: "{count, plural, =0{No shelves} =1{One shelf} other{{count} shelves}}"
+        de: "{count, plural, =0{Keine Regale} =1{1 Regal} other{{count} Regale}}"
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a shelf previews that shelf.
+    examples:
+      - {tap: Bedtime picks, expect: Bedtime picks}
+      - {tap: Bedtime classics, expect: Bedtime classics}
+bdd:
+  - feature: library_reading_lists
+    title: Browse shelves
+    description: |-
+      User reading lists. Fans page through the shelves, preview one and open it.
+    background: "Given the backend serves {'library.shelves'}"
+    scenarios:
+      - id: MC-library_reading_lists-01
+        title: The first page lists 24 shelves in name order
+        tags: [smoke]
+        steps:
+          - When I open the shelves list
+          - "Then I see {'Reading lists'}"
+          - "And the backend received {'GET /v1/shelves?offset=0&limit=24'}"
+          - "And I see the first {24} shelves in name order with their bundled art"
+      - id: MC-library_reading_lists-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the shelves list
+          - And I scroll the shelves list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/shelves?offset=24&limit=24'}"
+          - "And the shelves list shows {48} shelves"
+      - id: MC-library_reading_lists-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the shelves list
+          - "And I tap {'Bedtime favourites'}"
+          - "Then I see the shelf preview for {'Bedtime favourites'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open shelf {'Bedtime favourites'}"
+      - id: MC-library_reading_lists-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the shelves list
+          - "And I scroll the shelves list until I see {'Sunday reads'}"
+          - "And I tap {'Sunday reads'}"
+          - When I swipe back
+          - Then I don't see the shelf preview
+          - And the shelves list keeps its scroll position
+      - id: MC-library_reading_lists-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/shelves'} with {'server_error'}"
+          - When I open the shelves list
+          - "Then I see {'Shelves could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Bedtime classics'}"
+      - id: MC-library_reading_lists-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the shelves list
+          - "And I tap {'Bedtime favourites'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-library_reading_lists-08
+        rule: previewTitle
+        title: Tapping a shelf previews that shelf
+        steps:
+          - When I open the shelves list
+          - "And I tap {<tap>}"
+          - "Then I see the shelf preview for {<expect>}"
+  - feature: library_reading_lists_empty
+    title: No shelves
+    scenarios:
+      - id: MC-library_reading_lists-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'library.shelves_empty'}"
+          - When I open the shelves list
+          - "Then I see {'No shelves yet'}"
+options:
+  item: shelf
+  items: shelves
+  ids:
+    - {name: ShelfId, type: int}
+  list: {entity: Shelf, endpoint: getShelves, page_size: 24, title: name, image: cover}
+  mappers:
+    - {dto: ShelfDto, to: Shelf}
+    - dto: ShelfCoverDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openShelf, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [library.shelves]
+    record: {title: name, image: cover}
+    env:
+      fixture_packages: mc_fixtures_library
+      fixture_set_lists: libraryFixtureSets
+      record_type: ShelfRecord
+      records: shelfRecords
+      mock_domain: ShelvesMockDomain

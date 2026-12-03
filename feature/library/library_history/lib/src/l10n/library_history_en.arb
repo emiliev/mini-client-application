@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "libraryHistoryTitle": "Recently viewed",
+  "@libraryHistoryTitle": {"description": "Title of the visits list."},
+  "libraryHistoryLoading": "Loading visits",
+  "@libraryHistoryLoading": {"description": "Screen-reader label while the first page loads."},
+  "libraryHistoryEmptyTitle": "No visits yet",
+  "@libraryHistoryEmptyTitle": {"description": "Title of the empty list."},
+  "libraryHistoryEmptyMessage": "New visits will show up here.",
+  "@libraryHistoryEmptyMessage": {"description": "Message below the empty-list title."},
+  "libraryHistoryErrorTitle": "Visits could not be loaded",
+  "@libraryHistoryErrorTitle": {"description": "Title when the first page fails."},
+  "libraryHistoryLoadMoreFailed": "Could not load more visits.",
+  "@libraryHistoryLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "libraryHistoryPreviewOpenDetails": "Open details",
+  "@libraryHistoryPreviewOpenDetails": {"description": "Button on the preview that opens the visit's page."},
+  "libraryHistoryShown": "{count, plural, =0{No visits} =1{One visit} other{{count} visits}}",
+  "@libraryHistoryShown": {"description": "How many visits the list holds (not shown yet; checks gen-l10n takes the plural).", "placeholders": {"count":{"type":"int"}}}
+}

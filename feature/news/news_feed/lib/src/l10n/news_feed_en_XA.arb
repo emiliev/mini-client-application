@@ -1,0 +1,10 @@
+{
+  "@@locale": "en_XA",
+  "newsFeedTitle": "[Ñéŵš ~~]",
+  "newsFeedLoading": "[Ļóàðíñĝ àŕţíçļéš ~~~~~~~]",
+  "newsFeedEmptyTitle": "[Ñó àŕţíçļéš ýéţ ~~~~~~]",
+  "newsFeedEmptyMessage": "[Ñéŵ àŕţíçļéš ŵíļļ šĥóŵ úþ ĥéŕé. ~~~~~~~~~~~~~]",
+  "newsFeedErrorTitle": "[Àŕţíçļéš çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~~]",
+  "newsFeedLoadMoreFailed": "[Çóúļð ñóţ ļóàð ɱóŕé àŕţíçļéš. ~~~~~~~~~~~~]",
+  "newsFeedPreviewOpenDetails": "[Óþéñ ðéţàíļš ~~~~~]"
+}

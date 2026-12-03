@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "eventsChronologyTitle": "Chronology",
+  "@eventsChronologyTitle": {"description": "Title of the events list."},
+  "eventsChronologyLoading": "Loading events",
+  "@eventsChronologyLoading": {"description": "Screen-reader label while the first page loads."},
+  "eventsChronologyEmptyTitle": "No events yet",
+  "@eventsChronologyEmptyTitle": {"description": "Title of the empty list."},
+  "eventsChronologyEmptyMessage": "New events will show up here.",
+  "@eventsChronologyEmptyMessage": {"description": "Message below the empty-list title."},
+  "eventsChronologyErrorTitle": "Events could not be loaded",
+  "@eventsChronologyErrorTitle": {"description": "Title when the first page fails."},
+  "eventsChronologyLoadMoreFailed": "Could not load more events.",
+  "@eventsChronologyLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "eventsChronologyPreviewOpenDetails": "Open details",
+  "@eventsChronologyPreviewOpenDetails": {"description": "Button on the preview that opens the event's page."}
+}

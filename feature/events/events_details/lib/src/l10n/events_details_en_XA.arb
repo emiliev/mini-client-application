@@ -1,0 +1,12 @@
+{
+  "@@locale": "en_XA",
+  "eventsDetailsTitle": "[Éṽéñţ ~~]",
+  "eventsDetailsLoading": "[Ļóàðíñĝ ţĥé éṽéñţ ~~~~~~~]",
+  "eventsDetailsErrorTitle": "[Ţĥé éṽéñţ çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~~]",
+  "eventsDetailsNotFoundTitle": "[Éṽéñţ ñóţ fóúñð ~~~~~~]",
+  "eventsDetailsNotFoundMessage": "[Ţĥíš éṽéñţ ðóéš ñóţ éẋíšţ. ~~~~~~~~~~~]",
+  "eventsDetailsFavouriteAdd": "[Àðð ţó fàṽóúŕíţéš ~~~~~~~]",
+  "eventsDetailsFavouriteRemove": "[Réɱóṽé fŕóɱ fàṽóúŕíţéš ~~~~~~~~~]",
+  "eventsDetailsFavouriteSaveFailed": "[Ýóúŕ fàṽóúŕíţéš çóúļð ñóţ ƀé úþðàţéð. ~~~~~~~~~~~~~~~]",
+  "eventsDetailsFavouriteLoadFailed": "[Ýóúŕ fàṽóúŕíţéš çóúļð ñóţ ƀé çĥéçķéð. ~~~~~~~~~~~~~~~]"
+}

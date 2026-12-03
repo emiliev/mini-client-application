@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "eventsParticipantsTitle": "Beteiligte",
+  "eventsParticipantsLoading": "Ereignis: wird geladen",
+  "eventsParticipantsErrorTitle": "Ereignis konnte nicht geladen werden",
+  "eventsParticipantsNotFoundTitle": "Ereignis nicht gefunden",
+  "eventsParticipantsNotFoundMessage": "Das gibt es nicht.",
+  "eventsParticipantsFavouriteAdd": "Zu Favoriten hinzufügen",
+  "eventsParticipantsFavouriteRemove": "Aus Favoriten entfernen",
+  "eventsParticipantsFavouriteSaveFailed": "Deine Favoriten konnten nicht aktualisiert werden.",
+  "eventsParticipantsFavouriteLoadFailed": "Deine Favoriten konnten nicht geprüft werden."
+}

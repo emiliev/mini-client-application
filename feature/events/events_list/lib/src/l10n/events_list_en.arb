@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "eventsListTitle": "Events",
+  "@eventsListTitle": {"description": "Title of the events list."},
+  "eventsListLoading": "Loading events",
+  "@eventsListLoading": {"description": "Screen-reader label while the first page loads."},
+  "eventsListEmptyTitle": "No events yet",
+  "@eventsListEmptyTitle": {"description": "Title of the empty list."},
+  "eventsListEmptyMessage": "New events will show up here.",
+  "@eventsListEmptyMessage": {"description": "Message below the empty-list title."},
+  "eventsListErrorTitle": "Events could not be loaded",
+  "@eventsListErrorTitle": {"description": "Title when the first page fails."},
+  "eventsListLoadMoreFailed": "Could not load more events.",
+  "@eventsListLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "eventsListPreviewOpenDetails": "Open details",
+  "@eventsListPreviewOpenDetails": {"description": "Button on the preview that opens the event's page."},
+  "eventsListShown": "{count, plural, =0{No events} =1{One event} other{{count} events}}",
+  "@eventsListShown": {"description": "How many events the list holds (not shown yet; checks gen-l10n takes the plural).", "placeholders": {"count":{"type":"int"}}}
+}

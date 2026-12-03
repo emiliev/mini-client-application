@@ -22,6 +22,8 @@ void main() {
       'library.default',
       'library.empty',
       'library.server_error',
+      // T-0087: the generated domains' sets follow (`mcgen fixtures`).
+      ...libraryGeneratedFixtureSets.keys,
     ]);
     expect(libraryFixtureSets['library.default']!(), isA<LibraryMockDomain>());
     expect(libraryFixtureSets['library.empty']!(), isA<EmptyLibraryDomain>());

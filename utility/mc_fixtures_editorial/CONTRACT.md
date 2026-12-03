@@ -261,6 +261,17 @@ Named sets for feature tests (plan 05 §3.4), exported as `editorialFixtureSets`
 
 `mcgen fixtures` writes these domains from `tool/mcgen/catalogue.yaml` (`lib/src/generated/`, `fixtures/generated_routes.json`). Every list is paged (`offset`, `limit` 1 to 100, default 20), filtered by `<title>StartsWith` (case-insensitive) and ordered by `orderBy` (`<title>` or `-<title>`, default `<title>`); a detail is `404` `<item>_not_found` for an unknown id. The data is the same in every run: no backend seed reaches it.
 
+### `articles` (`ArticlesMockDomain`)
+
+An invented news article from the editorial desk, with its section and reading time. 60 records, ids 450000 to 450059 in `headline` order, from `Behind the Ashen Accord` to `Why we love the Velvet Drift`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/articles` | the page envelope of `ArticleRecord.toJson()` |
+| `GET /v1/articles/:id` | one `ArticleRecord.toJson()` |
+
+Scenarios: `articles.empty`, `articles.server_error`. Fixture sets: `editorial.articles`, `editorial.articles_empty`.
+
 ### `tickets` (`TicketsMockDomain`)
 
 A support ticket a reader opened with the help centre. 32 records, ids 330000 to 330031 in `subject` order, from `Account feedback` to `Trivia request`.

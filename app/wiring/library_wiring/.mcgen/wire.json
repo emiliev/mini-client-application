@@ -7,12 +7,40 @@
     "lib/library_wiring.dart",
     "lib/src/di/di_initializer.dart",
     "lib/src/di/library_wiring_di_initializer.dart",
+    "lib/src/routes/library_generated_routes.dart",
+    "lib/src/routes/library_generated_targets.dart",
     "lib/src/routes/reading_lists_routes.dart",
     "lib/src/routes/route_targets.dart",
     "lib/src/routes/route_targets_impl.dart",
-    "pubspec.yaml"
+    "pubspec.yaml",
+    "test/generated_routes_test.dart"
   ],
-  "modules": [],
-  "owned": {},
+  "modules": [
+    "insights_reading_stats",
+    "library_collection_stats",
+    "library_collections",
+    "library_favourites",
+    "library_history",
+    "library_reading_lists",
+    "offline_downloads"
+  ],
+  "owned": {
+    "lib/src/navigators/insights_reading_stats_navigator_impl.dart": "93c87d35e11b4c2cbf91fbde24a3025320cda9c4520ffe6180ef1e72759e2dc6",
+    "lib/src/navigators/library_collection_stats_navigator_impl.dart": "f0d879603af4436f31fc18002bfd4b691bfda73513e15b2a14e4dd8524a756a9",
+    "lib/src/navigators/library_collections_navigator_impl.dart": "ed50adfad85ba0b0eb4d12302437d2b9f6225fc63844602d37cc4741a7ed1bdb",
+    "lib/src/navigators/library_favourites_navigator_impl.dart": "edf1a81e9c3003b8f01cc5d9e7310e20cb124aec3984f4b58265587ec556cc7a",
+    "lib/src/navigators/library_history_navigator_impl.dart": "2dd614908a4a68898ca1d7d174e440cdfdfe15e0f25f1fab34d76c0f237ddd7d",
+    "lib/src/navigators/library_reading_lists_navigator_impl.dart": "417fe89268437a6a25801ca739972a66bc9ae93943c89a819a68333be44b00b3",
+    "lib/src/navigators/offline_downloads_navigator_impl.dart": "c65b41b2d400977a2ba2a90934281988cb56efce8551850f3a1b0bf26450263c"
+  },
+  "deps": [
+    "insights_reading_stats",
+    "library_collection_stats",
+    "library_collections",
+    "library_favourites",
+    "library_history",
+    "library_reading_lists",
+    "offline_downloads"
+  ],
   "spec": "routes.yaml"
 }

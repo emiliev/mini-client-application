@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "newsFeedTitle": "Neuigkeiten",
+  "newsFeedLoading": "Artikel werden geladen",
+  "newsFeedEmptyTitle": "Noch keine Artikel",
+  "newsFeedEmptyMessage": "Neue Artikel erscheinen hier.",
+  "newsFeedErrorTitle": "Artikel konnten nicht geladen werden",
+  "newsFeedLoadMoreFailed": "Weitere Artikel konnten nicht geladen werden.",
+  "newsFeedPreviewOpenDetails": "Details öffnen"
+}

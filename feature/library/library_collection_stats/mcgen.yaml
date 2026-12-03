@@ -1,0 +1,188 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F068: Collection value, completion and era charts
+# Archetype DB/M, 3 list sections over the catalogue resources; owned first writes from zz_db_a's shape.
+# Seed 0x207fbbc56dbee4d8. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: library_collection_stats
+tier: feature
+archetype: dashboard
+ownership: mixed
+size_class: M
+description: "Collection value, completion and era charts (synthesised from the catalogue, sections owned, shelves, favourites)."
+deps:
+  - dio
+  - mc_api_client
+  - mc_api_errors
+  - mc_ds_buttons
+  - mc_ds_cards
+  - mc_ds_layout
+  - mc_ds_navigation
+  - mc_ds_theme
+  - mc_ds_tokens
+  - mc_l10n_core
+  - mc_media
+  - mc_prelude
+dev_deps: [mc_fixtures_library, mc_fixtures_media, mc_mocked_backend, mocktail]
+owned:
+  - lib/src/domain/model/library_collection_stats.dart
+  - "lib/src/domain/repository/**"
+  - "lib/src/presentation/widget/**"
+  - "test/feature/util/**"
+keep: [owned.open, shelves.open, favourites.open]
+navigator:
+  name: LibraryCollectionStatsNavigator
+  doc: "What library_collection_stats needs from outside: intents in the feature's own\nlanguage, never routes (plan 01 §4.1). Only blocs call it."
+  outbound: [openVolume(VolumeId), openShelf(ShelfId), openFavourite(FavouriteId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: libraryCollectionStatsTitle
+      description: The page title.
+      text: {en: Collection stats, de: Sammlungsstatistik}
+    - key: libraryCollectionStatsSectionLoading
+      description: Screen-reader label of a section's skeleton while it loads.
+      placeholders:
+        section: {type: String}
+      text: {en: "Loading {section}", de: "Wird geladen: {section}"}
+    - key: libraryCollectionStatsOwned
+      description: Header of the owned volumes section.
+      text: {en: Owned volumes, de: "Eigene Bände"}
+    - key: libraryCollectionStatsOwnedError
+      description: The owned volumes section's error card title.
+      text: {en: The volumes could not be loaded., de: "Bände konnten nicht geladen werden."}
+    - key: libraryCollectionStatsOwnedEmpty
+      description: The owned volumes section when there are none.
+      text: {en: No volumes right now., de: "Gerade keine Bände."}
+    - key: libraryCollectionStatsShelves
+      description: Header of the reading lists section.
+      text: {en: Reading lists, de: Leselisten}
+    - key: libraryCollectionStatsShelvesError
+      description: The reading lists section's error card title.
+      text: {en: The shelves could not be loaded., de: Regale konnten nicht geladen werden.}
+    - key: libraryCollectionStatsShelvesEmpty
+      description: The reading lists section when there are none.
+      text: {en: No shelves right now., de: Gerade keine Regale.}
+    - key: libraryCollectionStatsFavourites
+      description: Header of the favourites section.
+      text: {en: Favourites, de: Favoriten}
+    - key: libraryCollectionStatsFavouritesError
+      description: The favourites section's error card title.
+      text: {en: The favourites could not be loaded., de: Favoriten konnten nicht geladen werden.}
+    - key: libraryCollectionStatsFavouritesEmpty
+      description: The favourites section when there are none.
+      text: {en: No favourites right now., de: Gerade keine Favoriten.}
+bdd:
+  - feature: library_collection_stats
+    title: Collection stats
+    description: |-
+      Collection value, completion and era charts. Each section loads, fails and
+      retries on its own, and a tap hands its item over to the app.
+    background:
+      - "Given the backend serves {'library.volumes'}"
+      - "And the backend serves {'library.shelves'}"
+      - "And the backend serves {'library.favourites'}"
+    scenarios:
+      - id: MC-library_collection_stats-01
+        title: "The sections show in order, each from its own request"
+        tags: [smoke]
+        steps:
+          - When I open the collection stats
+          - "Then the sections are {'Owned volumes, Reading lists, Favourites'}"
+          - "And the {'owned'} section is ready"
+          - "And the {'shelves'} section is ready"
+          - "And the {'favourites'} section is ready"
+          - "And the backend received {1} requests for {'GET /v1/volumes'}"
+          - "And the backend received {1} requests for {'GET /v1/shelves'}"
+          - "And the backend received {1} requests for {'GET /v1/favourites'}"
+      - id: MC-library_collection_stats-02
+        title: A failing section shows its own error and Retry recovers only it
+        steps:
+          - "Given the backend runs the scenario {'favourites.server_error'}"
+          - When I open the collection stats
+          - "Then only the {'favourites'} section shows an error"
+          - "And the section {'favourites'} was viewed {0} times"
+          - When the backend recovers
+          - "And I tap Retry in the {'favourites'} section"
+          - "Then the {'favourites'} section is ready"
+          - "And the section {'favourites'} was viewed {1} times"
+      - id: MC-library_collection_stats-03
+        title: "A tap hands the favourite over to the app, once"
+        steps:
+          - When I open the collection stats
+          - "And I tap {'Amber Ballad'} in the {'favourites'} section twice in quick succession"
+          - "Then the app was asked to open favourite {460000} {1} times"
+          - "And the library collection stats tap was tracked with section {'favourites'}, kind {'favourite'} and id {'460000'}"
+      - id: MC-library_collection_stats-04
+        title: In German the headers come from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the collection stats
+          - "Then the sections are {'Eigene Bände, Leselisten, Favoriten'}"
+  - feature: library_collection_stats_empty
+    title: A section with nothing to show
+    background:
+      - "Given the backend serves {'library.volumes'}"
+      - "And the backend serves {'library.shelves'}"
+      - "And the backend serves {'library.favourites_empty'}"
+    scenarios:
+      - id: MC-library_collection_stats-05
+        title: An empty section says so and the others still show
+        steps:
+          - When I open the collection stats
+          - "Then the {'favourites'} section shows {'No favourites right now.'}"
+          - "And the {'owned'} section is ready"
+          - "And the {'shelves'} section is ready"
+options:
+  prefix: LibraryCollectionStats
+  barrel: [VolumeId, ShelfId, FavouriteId]
+  kinds: [volume, shelf, favourite]
+  screens: {home: library_collection_stats}
+  ids:
+    - {name: VolumeId, type: int, doc: A volume's id in this feature's own vocabulary.}
+    - {name: ShelfId, type: int, doc: A shelf's id in this feature's own vocabulary.}
+    - {name: FavouriteId, type: int, doc: A favourite's id in this feature's own vocabulary.}
+  sections:
+    - name: owned
+      item: Volume
+      arg: volume
+      fetch: fetchOwned
+      uses: [navigator]
+      open: |-
+        if (startOpenGuard(volume.id.value)) {
+          tracker.itemTapped(
+            section,
+            LibraryCollectionStatsItemKind.volume,
+            '${volume.id.value}',
+          );
+          _navigator.openVolume(volume.id);
+        }
+    - name: shelves
+      item: Shelf
+      arg: shelf
+      fetch: fetchShelves
+      uses: [navigator]
+      open: |-
+        if (startOpenGuard(shelf.id.value)) {
+          tracker.itemTapped(
+            section,
+            LibraryCollectionStatsItemKind.shelf,
+            '${shelf.id.value}',
+          );
+          _navigator.openShelf(shelf.id);
+        }
+    - name: favourites
+      item: Favourite
+      arg: favourite
+      fetch: fetchFavourites
+      uses: [navigator]
+      open: |-
+        if (startOpenGuard(favourite.id.value)) {
+          tracker.itemTapped(
+            section,
+            LibraryCollectionStatsItemKind.favourite,
+            '${favourite.id.value}',
+          );
+          _navigator.openFavourite(favourite.id);
+        }
+  tests: {page: collection_stats, tag_barrel: F068, min_pure: "18"}

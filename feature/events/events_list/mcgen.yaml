@@ -1,0 +1,181 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F024: Crossover events catalogue
+# Archetype LD/M, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0x8ddaf93f678f7934. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: events_list
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: M
+description: "Crossover events catalogue (synthesised from the catalogue, resource events)."
+entities:
+  - name: Event
+    fields:
+      - {name: id, type: EventId}
+      - {name: name, type: String}
+      - {name: banner, type: ApiImage}
+  - name: EventDto
+    json: true
+    doc: "One event as `GET /v1/events` sends it (`mcgen fixtures`, resource events)."
+    fields:
+      - {name: id, type: int}
+      - {name: name, type: String}
+      - {name: banner, type: EventBannerDto}
+      - {name: year, type: int}
+      - {name: issues, type: int}
+      - {name: tieIns, type: int}
+      - {name: concluded, type: bool}
+  - name: EventBannerDto
+    json: true
+    doc: The banner as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getEvents
+    method: GET
+    path: v1/events
+    returns: "ApiPage<EventDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 24}
+navigator:
+  name: EventsListNavigator
+  doc: What events_list needs from outside.
+  outbound: [openEvent(EventId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: eventsListTitle
+      description: Title of the events list.
+      text: {en: Events, de: Ereignisse}
+    - key: eventsListLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading events, de: Ereignisse werden geladen}
+    - key: eventsListEmptyTitle
+      description: Title of the empty list.
+      text: {en: No events yet, de: Noch keine Ereignisse}
+    - key: eventsListEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New events will show up here., de: Neue Ereignisse erscheinen hier.}
+    - key: eventsListErrorTitle
+      description: Title when the first page fails.
+      text: {en: Events could not be loaded, de: Ereignisse konnten nicht geladen werden}
+    - key: eventsListLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more events., de: Weitere Ereignisse konnten nicht geladen werden.}
+    - key: eventsListPreviewOpenDetails
+      description: Button on the preview that opens the event's page.
+      text: {en: Open details, de: "Details öffnen"}
+    - key: eventsListShown
+      description: "How many events the list holds (not shown yet; checks gen-l10n takes the plural)."
+      placeholders:
+        count: {type: int}
+      text:
+        en: "{count, plural, =0{No events} =1{One event} other{{count} events}}"
+        de: "{count, plural, =0{Keine Ereignisse} =1{1 Ereignis} other{{count} Ereignisse}}"
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a event previews that event.
+    examples:
+      - {tap: Ashen Accord, expect: Ashen Accord}
+      - {tap: Ashen Convergence, expect: Ashen Convergence}
+bdd:
+  - feature: events_list
+    title: Browse events
+    description: |-
+      Crossover events catalogue. Fans page through the events, preview one and
+      open it.
+    background: "Given the backend serves {'events.events'}"
+    scenarios:
+      - id: MC-events_list-01
+        title: The first page lists 24 events in name order
+        tags: [smoke]
+        steps:
+          - When I open the events list
+          - "Then I see {'Events'}"
+          - "And the backend received {'GET /v1/events?offset=0&limit=24'}"
+          - "And I see the first {24} events in name order with their bundled art"
+      - id: MC-events_list-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the events list
+          - And I scroll the events list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/events?offset=24&limit=24'}"
+          - "And the events list shows {48} events"
+      - id: MC-events_list-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the events list
+          - "And I tap {'Ashen Harvest'}"
+          - "Then I see the event preview for {'Ashen Harvest'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open event {'Ashen Harvest'}"
+      - id: MC-events_list-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the events list
+          - "And I scroll the events list until I see {'Gilded Convergence'}"
+          - "And I tap {'Gilded Convergence'}"
+          - When I swipe back
+          - Then I don't see the event preview
+          - And the events list keeps its scroll position
+      - id: MC-events_list-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/events'} with {'server_error'}"
+          - When I open the events list
+          - "Then I see {'Events could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Ashen Accord'}"
+      - id: MC-events_list-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the events list
+          - "And I tap {'Ashen Harvest'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-events_list-08
+        rule: previewTitle
+        title: Tapping a event previews that event
+        steps:
+          - When I open the events list
+          - "And I tap {<tap>}"
+          - "Then I see the event preview for {<expect>}"
+  - feature: events_list_empty
+    title: No events
+    scenarios:
+      - id: MC-events_list-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'events.events_empty'}"
+          - When I open the events list
+          - "Then I see {'No events yet'}"
+options:
+  item: event
+  items: events
+  ids:
+    - {name: EventId, type: int}
+  list: {entity: Event, endpoint: getEvents, page_size: 24, title: name, image: banner}
+  mappers:
+    - {dto: EventDto, to: Event}
+    - dto: EventBannerDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openEvent, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [events.events]
+    record: {title: name, image: banner}
+    env:
+      fixture_packages: mc_fixtures_events
+      fixture_set_lists: eventsFixtureSets
+      record_type: EventRecord
+      records: eventRecords
+      mock_domain: EventsMockDomain

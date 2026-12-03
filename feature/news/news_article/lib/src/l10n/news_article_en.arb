@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "newsArticleTitle": "Article",
+  "@newsArticleTitle": {"description": "Title of the article page before the article has loaded."},
+  "newsArticleLoading": "Loading the article",
+  "@newsArticleLoading": {"description": "Screen-reader label while the article loads."},
+  "newsArticleErrorTitle": "The article could not be loaded",
+  "@newsArticleErrorTitle": {"description": "Title when the article fails to load; the reason and Retry follow."},
+  "newsArticleNotFoundTitle": "Article not found",
+  "@newsArticleNotFoundTitle": {"description": "Title when no article has the requested id."},
+  "newsArticleNotFoundMessage": "This article does not exist.",
+  "@newsArticleNotFoundMessage": {"description": "Message below the not-found title."},
+  "newsArticleFavouriteAdd": "Add to favourites",
+  "@newsArticleFavouriteAdd": {"description": "Favourite toggle while the article is not a favourite."},
+  "newsArticleFavouriteRemove": "Remove from favourites",
+  "@newsArticleFavouriteRemove": {"description": "Favourite toggle while the article is a favourite."},
+  "newsArticleFavouriteSaveFailed": "Your favourites could not be updated.",
+  "@newsArticleFavouriteSaveFailed": {"description": "Inline error below the toggle after a failed write."},
+  "newsArticleFavouriteLoadFailed": "Your favourites could not be checked.",
+  "@newsArticleFavouriteLoadFailed": {"description": "Inline error below the toggle when reading the favourite failed."}
+}

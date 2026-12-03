@@ -1,0 +1,167 @@
+{
+  "archetype": "section_detail",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "bd1dc7677e3b37cc5cb15e91d37e595c792a74f6a173ce099a93d1ef99118837",
+      "ownership": "managed"
+    },
+    "lib/news_article.dart": {
+      "hash": "86e9041e4320c3d0f7f10ac59b81d8a83b22b128db8eb19bc3983909336246ad",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "9dbd53b248473fc41e8846389634e0e66215a63ca610ba7f9a2a458e6fe23eeb",
+      "ownership": "managed"
+    },
+    "lib/src/domain/api/news_article_api.dart": {
+      "hash": "8c0f9c003d7ae59e9e96ead9dac97a0136a17c6ca0e556f68db538b2a247c995",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/article.dart": {
+      "hash": "19425812781e031c66f448c787fe136e82c1d5b8da841af9be09ccea71a8348e",
+      "ownership": "owned"
+    },
+    "lib/src/domain/model/article_dto.dart": {
+      "hash": "86a4ba30292ad93b8549150d2c2c2c64fa40f60f4448caf52b6f1867aac6a734",
+      "ownership": "owned"
+    },
+    "lib/src/domain/model/article_id.dart": {
+      "hash": "8a81d22bb358ff07208b2150bd01218a4f55523de7eb926e4427d7e88c0865d8",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/article_mapper.dart": {
+      "hash": "0e2bd75fa08a856e1b9b3224cb63c37c756f22e2202a8f285e9b673f0a37ee6e",
+      "ownership": "owned"
+    },
+    "lib/src/domain/repository/news_article_repository.dart": {
+      "hash": "aa74f66583babbb0c3781ed0463972b4e784531aaef4dc6b6dbd1ba63fc969f0",
+      "ownership": "managed"
+    },
+    "lib/src/flow/news_article_flow.dart": {
+      "hash": "04282d4b71cf1eb53fb0872d2b8fe1bf9ba5ed69b782f80fd084ea2bbcc09e91",
+      "ownership": "managed"
+    },
+    "lib/src/flow/news_article_flow_state.dart": {
+      "hash": "b42f49f96cda006c1c0488828d24175b00f848c2c3dec0dc88eeedd66dc0f648",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/news_article_de.arb": {
+      "hash": "d1b1c631ed58bc2e0b8d59b1b5f08ae3d894ec72ab4f2a5b4503e7eb55e09d42",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/news_article_en.arb": {
+      "hash": "9e7ceaa12f8440aa2dfdb71f02c65089fd4bc569855ed0cc5cdc355bcc271149",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/news_article_en_XA.arb": {
+      "hash": "af31e07c06cb5d946ea899cc17c27a2bf7418d4581ba976cb994fd23fb4f222a",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/news_article_navigator.dart": {
+      "hash": "105ccaa382ca1ea947d1c013c15a075af27f0e2cdfab27a82bd4f9a9b8eeb4f9",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/article_details_bloc.dart": {
+      "hash": "a000e3419b649b778b8845acc2f640398dadccc4cd722da2150c235c818e9169",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/article_details_event.dart": {
+      "hash": "1f7a6836e3b34b9142dce4b5889dae04a7f14bf77cd97eeed1c6202d0c3f9433",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/article_details_state.dart": {
+      "hash": "db3d2f78f77759fc029044a4e1d4d0998f022ccff523abea8a4510ae384d4ae4",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/article_favourite_bloc.dart": {
+      "hash": "1f3925dce31b68c222435db9454804a224ae6b6918238f5678e121d19820d3af",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/article_favourite_event.dart": {
+      "hash": "f3155d257f6879721c793c673ecadc1ba0eaeb9f0d0045ea4162d88f0b3cf82e",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/article_favourite_state.dart": {
+      "hash": "b7ae62e9d5658af2c6132a431897ad328b685f42f503ca1f52dc30297c38f057",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/article_details_page.dart": {
+      "hash": "df029895d798c97201d444533315bd3e5f542e1657dce33221e1b9c2a21845da",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/widget/failure_message.dart": {
+      "hash": "55a9263276146b080e393607892b65eb5b5f87272c11915809ad49a7e260ee1d",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/favourite_toggle.dart": {
+      "hash": "4b31eb0b93803b53369597b706babca54ee3d15e6cd5b8e8fbb1357132b5a235",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "6069f288f945d2c98bd626ac98a12c644c06c750ac80b4acbc874377b15da4f8",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "30a2069bd0fc0efd90c34d30844e8b77f7036155cd7686e66d3bb099f1b929b4",
+      "ownership": "managed"
+    },
+    "test/feature/news_article.feature": {
+      "hash": "cf9b6ed54f9ddb6b2dfb909cd85a4da4afeadb1dd49a788d7ac7c34ecb2a12bc",
+      "ownership": "managed"
+    },
+    "test/feature/step/article_is_a_favourite_of.dart": {
+      "hash": "e24afc1724a8eb1cc40092132d6b3d98ed1bc920e1f115d774908d13002e11b0",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_article.dart": {
+      "hash": "30ee714fde7daa4277936a9dbbd029a8d9f722d1bba8bde58a89ed38325ec874",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_article_on_two_pages.dart": {
+      "hash": "d1a24c7591657c40906737f52414c59e6b6780ba685edeafc91ec52e2a943254",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_tap_on_page.dart": {
+      "hash": "63adc84a6278c2cb6efd1541f8d570b7eb77ee8be3abbd7d6f2536c8d5decb1c",
+      "ownership": "managed"
+    },
+    "test/feature/step/page_shows.dart": {
+      "hash": "a995343d83d00fe7232f83d3d3cf69d2114a5235adce1fafb13d7542357a78b6",
+      "ownership": "managed"
+    },
+    "test/feature/step/signing_in_is_cancelled.dart": {
+      "hash": "3cef002a79bd75902e20236b9425790f802273d5ca07db8e5123c0ce75bc2889",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_announced_change_to.dart": {
+      "hash": "5f564388a1119de3d0012795c7fd94164d8e55bb2c2cfd8c67c1b033eb59bde0",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_was_asked_to_sign_in_time.dart": {
+      "hash": "5d073cbf121e87eddee9e0faff19d57f1598d53c9b8a3aa55e376019af7ca76f",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_favourite_toggle_shows_enabled_and_on.dart": {
+      "hash": "a6868b2c6fbada851a7b05aac4c7ff3769124d9501695b18506a9bf3e5b2c494",
+      "ownership": "managed"
+    },
+    "test/feature/util/favourites_probe.dart": {
+      "hash": "e8059cf5fa4eca57c599d1a74767c48f702e858090eb5eb9e21415d4e0374a62",
+      "ownership": "managed"
+    },
+    "test/feature/util/news_article_env.dart": {
+      "hash": "41dbf9d9d0681b6c3dee28a8c20547c4dec407db9da28daa5c15f88333635637",
+      "ownership": "owned"
+    },
+    "test/flow_scope_test.dart": {
+      "hash": "b1526171209840e000b2e1de4f5c8fc0a7c05ba19e6ceb4bd6bc3c74c5d3ef15",
+      "ownership": "owned"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "news_article",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0x13a493deed5c1226",
+  "spec_hash": "55011ec753be10fbdede2bd06930183d7c0ed340d5094b5184f1932fcb8bffc0"
+}

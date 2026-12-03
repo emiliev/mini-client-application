@@ -50,7 +50,7 @@ final class EventRecord {
 const List<EventRecord> eventRecords = [
   EventRecord(
     id: 340000,
-    name: 'Amber Accord',
+    name: 'Ashen Accord',
     banner: ApiImage(path: 'mock-asset://characters/023'),
     year: 2024,
     issues: 5,
@@ -59,7 +59,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340001,
-    name: 'Amber Convergence',
+    name: 'Ashen Convergence',
     banner: ApiImage(path: 'mock-asset://characters/003'),
     year: 2008,
     issues: 14,
@@ -68,7 +68,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340002,
-    name: 'Amber Drift',
+    name: 'Ashen Drift',
     banner: ApiImage(path: 'mock-asset://characters/003'),
     year: 2015,
     issues: 15,
@@ -77,7 +77,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340003,
-    name: 'Amber Harvest',
+    name: 'Ashen Harvest',
     banner: ApiImage(path: 'mock-asset://characters/011'),
     year: 2024,
     issues: 13,
@@ -86,7 +86,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340004,
-    name: 'Amber Long Night',
+    name: 'Ashen Long Night',
     banner: ApiImage(path: 'mock-asset://characters/010'),
     year: 2022,
     issues: 19,
@@ -95,7 +95,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340005,
-    name: 'Amber Turning',
+    name: 'Ashen Turning',
     banner: ApiImage(path: 'mock-asset://characters/009'),
     year: 2006,
     issues: 8,
@@ -104,7 +104,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340006,
-    name: 'Amber Undertow',
+    name: 'Ashen Undertow',
     banner: ApiImage(path: 'mock-asset://characters/019'),
     year: 2006,
     issues: 7,
@@ -113,7 +113,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340007,
-    name: 'Amber Unraveling',
+    name: 'Ashen Unraveling',
     banner: ApiImage(path: 'mock-asset://characters/005'),
     year: 1996,
     issues: 19,
@@ -122,7 +122,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340008,
-    name: 'Cobalt Accord',
+    name: 'Ashfall Accord',
     banner: ApiImage(path: 'mock-asset://characters/009'),
     year: 1994,
     issues: 12,
@@ -131,7 +131,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340009,
-    name: 'Cobalt Convergence',
+    name: 'Ashfall Convergence',
     banner: ApiImage(path: 'mock-asset://characters/021'),
     year: 2013,
     issues: 16,
@@ -140,7 +140,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340010,
-    name: 'Cobalt Drift',
+    name: 'Ashfall Drift',
     banner: ApiImage(path: 'mock-asset://characters/005'),
     year: 2010,
     issues: 13,
@@ -149,7 +149,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340011,
-    name: 'Cobalt Harvest',
+    name: 'Ashfall Harvest',
     banner: ApiImage(path: 'mock-asset://characters/021'),
     year: 1989,
     issues: 10,
@@ -158,7 +158,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340012,
-    name: 'Cobalt Long Night',
+    name: 'Ashfall Long Night',
     banner: ApiImage(path: 'mock-asset://characters/015'),
     year: 1999,
     issues: 15,
@@ -167,7 +167,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340013,
-    name: 'Cobalt Turning',
+    name: 'Ashfall Turning',
     banner: ApiImage(path: 'mock-asset://characters/004'),
     year: 1984,
     issues: 23,
@@ -176,7 +176,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340014,
-    name: 'Cobalt Undertow',
+    name: 'Ashfall Undertow',
     banner: ApiImage(path: 'mock-asset://characters/000'),
     year: 2022,
     issues: 24,
@@ -185,7 +185,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340015,
-    name: 'Cobalt Unraveling',
+    name: 'Ashfall Unraveling',
     banner: ApiImage(path: 'mock-asset://characters/023'),
     year: 2010,
     issues: 10,
@@ -194,7 +194,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340016,
-    name: 'Gilded Accord',
+    name: 'Ashgrove Accord',
     banner: ApiImage(path: 'mock-asset://characters/002'),
     year: 2014,
     issues: 7,
@@ -203,7 +203,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340017,
-    name: 'Gilded Convergence',
+    name: 'Ashgrove Convergence',
     banner: ApiImage(path: 'mock-asset://characters/016'),
     year: 2003,
     issues: 22,
@@ -212,7 +212,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340018,
-    name: 'Gilded Drift',
+    name: 'Ashgrove Drift',
     banner: ApiImage(path: 'mock-asset://characters/009'),
     year: 1994,
     issues: 24,
@@ -221,7 +221,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340019,
-    name: 'Gilded Harvest',
+    name: 'Ashgrove Harvest',
     banner: ApiImage(path: 'mock-asset://characters/012'),
     year: 2006,
     issues: 20,
@@ -230,7 +230,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340020,
-    name: 'Gilded Long Night',
+    name: 'Ashgrove Long Night',
     banner: ApiImage(path: 'mock-asset://characters/021'),
     year: 1987,
     issues: 10,
@@ -239,7 +239,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340021,
-    name: 'Gilded Turning',
+    name: 'Ashgrove Turning',
     banner: ApiImage(path: 'mock-asset://characters/011'),
     year: 2004,
     issues: 19,
@@ -248,7 +248,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340022,
-    name: 'Gilded Undertow',
+    name: 'Ashgrove Undertow',
     banner: ApiImage(path: 'mock-asset://characters/015'),
     year: 1997,
     issues: 18,
@@ -257,7 +257,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340023,
-    name: 'Gilded Unraveling',
+    name: 'Ashgrove Unraveling',
     banner: ApiImage(path: 'mock-asset://characters/000'),
     year: 1999,
     issues: 10,
@@ -266,7 +266,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340024,
-    name: 'Hollow Accord',
+    name: 'Ashmark Accord',
     banner: ApiImage(path: 'mock-asset://characters/009'),
     year: 1981,
     issues: 13,
@@ -275,7 +275,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340025,
-    name: 'Hollow Convergence',
+    name: 'Ashmark Convergence',
     banner: ApiImage(path: 'mock-asset://characters/019'),
     year: 1987,
     issues: 22,
@@ -284,7 +284,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340026,
-    name: 'Hollow Drift',
+    name: 'Ashmark Drift',
     banner: ApiImage(path: 'mock-asset://characters/011'),
     year: 2025,
     issues: 15,
@@ -293,7 +293,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340027,
-    name: 'Hollow Harvest',
+    name: 'Ashmark Harvest',
     banner: ApiImage(path: 'mock-asset://characters/010'),
     year: 2001,
     issues: 20,
@@ -302,7 +302,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340028,
-    name: 'Hollow Long Night',
+    name: 'Ashmark Long Night',
     banner: ApiImage(path: 'mock-asset://characters/022'),
     year: 1994,
     issues: 7,
@@ -311,7 +311,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340029,
-    name: 'Hollow Turning',
+    name: 'Ashmark Turning',
     banner: ApiImage(path: 'mock-asset://characters/005'),
     year: 1986,
     issues: 22,
@@ -320,7 +320,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340030,
-    name: 'Hollow Undertow',
+    name: 'Ashmark Undertow',
     banner: ApiImage(path: 'mock-asset://characters/007'),
     year: 1983,
     issues: 18,
@@ -329,7 +329,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340031,
-    name: 'Hollow Unraveling',
+    name: 'Ashmark Unraveling',
     banner: ApiImage(path: 'mock-asset://characters/007'),
     year: 1994,
     issues: 5,
@@ -338,7 +338,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340032,
-    name: 'Lantern Accord',
+    name: 'Cobalt Accord',
     banner: ApiImage(path: 'mock-asset://characters/017'),
     year: 2000,
     issues: 6,
@@ -347,7 +347,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340033,
-    name: 'Lantern Convergence',
+    name: 'Cobalt Convergence',
     banner: ApiImage(path: 'mock-asset://characters/000'),
     year: 2019,
     issues: 14,
@@ -356,7 +356,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340034,
-    name: 'Lantern Drift',
+    name: 'Cobalt Drift',
     banner: ApiImage(path: 'mock-asset://characters/021'),
     year: 1994,
     issues: 24,
@@ -365,7 +365,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340035,
-    name: 'Lantern Harvest',
+    name: 'Cobalt Harvest',
     banner: ApiImage(path: 'mock-asset://characters/015'),
     year: 1998,
     issues: 22,
@@ -374,7 +374,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340036,
-    name: 'Lantern Long Night',
+    name: 'Cobalt Long Night',
     banner: ApiImage(path: 'mock-asset://characters/020'),
     year: 2019,
     issues: 20,
@@ -383,7 +383,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340037,
-    name: 'Lantern Turning',
+    name: 'Cobalt Turning',
     banner: ApiImage(path: 'mock-asset://characters/018'),
     year: 1984,
     issues: 15,
@@ -392,7 +392,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340038,
-    name: 'Lantern Undertow',
+    name: 'Cobalt Undertow',
     banner: ApiImage(path: 'mock-asset://characters/011'),
     year: 2005,
     issues: 7,
@@ -401,7 +401,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340039,
-    name: 'Lantern Unraveling',
+    name: 'Cobalt Unraveling',
     banner: ApiImage(path: 'mock-asset://characters/023'),
     year: 2005,
     issues: 8,
@@ -410,7 +410,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340040,
-    name: 'Marble Accord',
+    name: 'Gilded Accord',
     banner: ApiImage(path: 'mock-asset://characters/003'),
     year: 1982,
     issues: 17,
@@ -419,7 +419,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340041,
-    name: 'Marble Convergence',
+    name: 'Gilded Convergence',
     banner: ApiImage(path: 'mock-asset://characters/003'),
     year: 2014,
     issues: 24,
@@ -428,7 +428,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340042,
-    name: 'Marble Drift',
+    name: 'Gilded Drift',
     banner: ApiImage(path: 'mock-asset://characters/022'),
     year: 2020,
     issues: 6,
@@ -437,7 +437,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340043,
-    name: 'Marble Harvest',
+    name: 'Gilded Harvest',
     banner: ApiImage(path: 'mock-asset://characters/007'),
     year: 2005,
     issues: 21,
@@ -446,7 +446,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340044,
-    name: 'Marble Long Night',
+    name: 'Gilded Long Night',
     banner: ApiImage(path: 'mock-asset://characters/003'),
     year: 2022,
     issues: 15,
@@ -455,7 +455,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340045,
-    name: 'Marble Turning',
+    name: 'Gilded Turning',
     banner: ApiImage(path: 'mock-asset://characters/020'),
     year: 2006,
     issues: 24,
@@ -464,7 +464,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340046,
-    name: 'Marble Undertow',
+    name: 'Gilded Undertow',
     banner: ApiImage(path: 'mock-asset://characters/011'),
     year: 2019,
     issues: 23,
@@ -473,7 +473,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340047,
-    name: 'Marble Unraveling',
+    name: 'Gilded Unraveling',
     banner: ApiImage(path: 'mock-asset://characters/013'),
     year: 2016,
     issues: 8,
@@ -482,7 +482,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340048,
-    name: 'Velvet Accord',
+    name: 'Lantern Accord',
     banner: ApiImage(path: 'mock-asset://characters/007'),
     year: 2001,
     issues: 20,
@@ -491,7 +491,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340049,
-    name: 'Velvet Convergence',
+    name: 'Lantern Convergence',
     banner: ApiImage(path: 'mock-asset://characters/023'),
     year: 2011,
     issues: 12,
@@ -500,7 +500,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340050,
-    name: 'Velvet Drift',
+    name: 'Lantern Drift',
     banner: ApiImage(path: 'mock-asset://characters/012'),
     year: 1981,
     issues: 23,
@@ -509,7 +509,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340051,
-    name: 'Velvet Harvest',
+    name: 'Lantern Harvest',
     banner: ApiImage(path: 'mock-asset://characters/019'),
     year: 1992,
     issues: 23,
@@ -518,7 +518,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340052,
-    name: 'Velvet Long Night',
+    name: 'Lantern Long Night',
     banner: ApiImage(path: 'mock-asset://characters/005'),
     year: 1997,
     issues: 20,
@@ -527,7 +527,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340053,
-    name: 'Velvet Turning',
+    name: 'Lantern Turning',
     banner: ApiImage(path: 'mock-asset://characters/001'),
     year: 2010,
     issues: 21,
@@ -536,7 +536,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340054,
-    name: 'Velvet Undertow',
+    name: 'Lantern Undertow',
     banner: ApiImage(path: 'mock-asset://characters/011'),
     year: 2016,
     issues: 12,
@@ -545,7 +545,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340055,
-    name: 'Velvet Unraveling',
+    name: 'Lantern Unraveling',
     banner: ApiImage(path: 'mock-asset://characters/020'),
     year: 1997,
     issues: 8,
@@ -554,7 +554,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340056,
-    name: 'Willow Accord',
+    name: 'Velvet Accord',
     banner: ApiImage(path: 'mock-asset://characters/018'),
     year: 2017,
     issues: 12,
@@ -563,7 +563,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340057,
-    name: 'Willow Convergence',
+    name: 'Velvet Convergence',
     banner: ApiImage(path: 'mock-asset://characters/013'),
     year: 2019,
     issues: 22,
@@ -572,7 +572,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340058,
-    name: 'Willow Drift',
+    name: 'Velvet Drift',
     banner: ApiImage(path: 'mock-asset://characters/018'),
     year: 1997,
     issues: 24,
@@ -581,7 +581,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340059,
-    name: 'Willow Harvest',
+    name: 'Velvet Harvest',
     banner: ApiImage(path: 'mock-asset://characters/015'),
     year: 2002,
     issues: 8,
@@ -590,7 +590,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340060,
-    name: 'Willow Long Night',
+    name: 'Velvet Long Night',
     banner: ApiImage(path: 'mock-asset://characters/018'),
     year: 2008,
     issues: 10,
@@ -599,7 +599,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340061,
-    name: 'Willow Turning',
+    name: 'Velvet Turning',
     banner: ApiImage(path: 'mock-asset://characters/007'),
     year: 2010,
     issues: 16,
@@ -608,7 +608,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340062,
-    name: 'Willow Undertow',
+    name: 'Velvet Undertow',
     banner: ApiImage(path: 'mock-asset://characters/014'),
     year: 2001,
     issues: 22,
@@ -617,7 +617,7 @@ const List<EventRecord> eventRecords = [
   ),
   EventRecord(
     id: 340063,
-    name: 'Willow Unraveling',
+    name: 'Velvet Unraveling',
     banner: ApiImage(path: 'mock-asset://characters/002'),
     year: 2020,
     issues: 9,

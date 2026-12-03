@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "libraryFavouritesTitle": "Favoriten",
+  "libraryFavouritesLoading": "Favoriten werden geladen",
+  "libraryFavouritesEmptyTitle": "Noch keine Favoriten",
+  "libraryFavouritesEmptyMessage": "Neue Favoriten erscheinen hier.",
+  "libraryFavouritesErrorTitle": "Favoriten konnten nicht geladen werden",
+  "libraryFavouritesLoadMoreFailed": "Weitere Favoriten konnten nicht geladen werden.",
+  "libraryFavouritesPreviewOpenDetails": "Details öffnen"
+}

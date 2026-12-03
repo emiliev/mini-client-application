@@ -1,0 +1,11 @@
+{
+  "@@locale": "de",
+  "libraryReadingListsTitle": "Leselisten",
+  "libraryReadingListsLoading": "Regale werden geladen",
+  "libraryReadingListsEmptyTitle": "Noch keine Regale",
+  "libraryReadingListsEmptyMessage": "Neue Regale erscheinen hier.",
+  "libraryReadingListsErrorTitle": "Regale konnten nicht geladen werden",
+  "libraryReadingListsLoadMoreFailed": "Weitere Regale konnten nicht geladen werden.",
+  "libraryReadingListsPreviewOpenDetails": "Details öffnen",
+  "libraryReadingListsShown": "{count, plural, =0{Keine Regale} =1{1 Regal} other{{count} Regale}}"
+}
