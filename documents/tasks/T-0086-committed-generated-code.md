@@ -111,8 +111,8 @@ Done; handed off for `/code-review` and the narrow Verifier (ADR-0015 exception:
   - `tool/loc/test/loc_test.dart`: four T-0015-AC2 tests (generated files now counted; the generated root adds only uncommitted files) and the T-0015-AC5 git ls-files test (asserts the committed list instead of D7 failures); the two D7 tests ("committed generated files fail", "a fallback listing only some files still fails the rest") became `T-0086-AC7` tests of the new rule.
 - Moved, not changed: `bdd_generator_test.dart` (15 tests) from patch 0003 to `tool/gen/test/`.
 - No `// ignore:` added (the moved generator's eight `implementation_imports` ignores were dropped; `tool/gen` enables no lint that needs them). No golden updated.
-- Historical per-task check scripts that drove the retired Bazel codegen or `tool/ide_sync`'s sync are left as they were and no longer run: T-0014-AC7, T-0025-AC4, T-0027-AC1 to AC4, T-0028-AC1 to AC4, T-0029-AC1 to AC5, T-0032-AC6 (4 scripts), T-0041-AC7 (4), T-0042-AC1 to AC5 and the AC5 script tests, T-0046-AC7 (4), T-0048-AC7 (4), T-0056-AC8 (5), T-0063-AC7 (5), T-0064-AC7 (5). Of the mcgen probe scripts only the LD probe was updated and run; SC, SR, FW, DB, ST, IX, wire and group were not re-run.
-- `T-0065-AC5_gates.sh` fails its last step by design: it asserts `MODULE.bazel.lock` equals `origin/main`'s, and removing patches `0001` to `0003` changes the lock (the generator pub deps of rules_dart's `dart/ext` leave it). `pubspec.lock` is unchanged.
+- Historical per-task check scripts that drove the retired Bazel codegen or `tool/ide_sync`'s sync are left as they were and no longer run: T-0014-AC7, T-0025-AC4, T-0027-AC1 to AC4, T-0028-AC1 to AC4, T-0029-AC1 to AC5, T-0032-AC6 (4 scripts), T-0041-AC7 (4), T-0042-AC1 to AC5 and the AC5 script tests, T-0046-AC7 (4), T-0048-AC7 (4), T-0056-AC8 (5), T-0063-AC7 (5), T-0064-AC7 (5). All seven archetype probes (LD, SC, SR, FW, DB, ST, IX) were updated and pass (review round); the wire and group probes were not re-run.
+- `T-0065-AC5_gates.sh` passes; since the review round it also gates `tool/gen` and reports a `MODULE.bazel.lock` that changed together with the patch queue as expected (removing patches `0001` to `0003` drops the generator pub deps of rules_dart's `dart/ext`). `pubspec.lock` is unchanged.
 
 ### Proposed wording (the TL edits these)
 - `CLAUDE.md`, Verification, merge-gate sentence: "... runs the merge gates on the merge result: build, `test --lockfile_mode=error //...`, lint, `mc_arch_check`, `rules_fork.sh check`, the format gate, **`tool/gen.sh --check --all`**, and a 20-run uncached flake check on new targets." Under Toolchain: "Generated code is committed (ADR-0019). After changing a generator input (a freezed/json/retrofit/injectable/go_router source, an ARB, a `.feature`, a step file name) run `tool/gen.sh <package dir>` and commit the result; never edit a generated file by hand. CI does not run it."
@@ -120,7 +120,5 @@ Done; handed off for `/code-review` and the narrow Verifier (ADR-0015 exception:
 
 ### Follow-ups (for `pending-work.md`)
 - Replace the T-0080 analyze overlay by "`tool/gen.sh` on the rendered modules, then `dart analyze` in place" once modules are workspace members when `mcgen gen` runs.
-- Retire or rewrite the historical codegen check scripts listed above, and re-run the other mcgen probes with a `tool/gen.sh` step.
-- Decide whether `tool/gen`'s `dart analyze` and `dart test` join CI gate 6 next to `tool/mcgen`'s (they run generators only in temporary trees, not on the repo).
-- `T-0065-AC5_gates.sh`'s lock step compares against `origin/main`; after this merges it is green again.
+- Retire or rewrite the historical codegen check scripts listed above; add a `tool/gen.sh` step to the wire and group probes.
 - `third_party/rules_patches/README.md` still describes stacking on `dart/ext/pubspec.lock`; nothing in the queue touches it now.
