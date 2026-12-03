@@ -12,20 +12,24 @@ import 'package:mcgen/src/core/generator.dart';
 import 'package:mcgen/src/core/keep.dart';
 import 'package:path/path.dart' as p;
 
-/// Paths an exemplar has that are never generator output: tool/ide_sync and
-/// `pub get` artefacts (all git-ignored), the manifest and the spec itself.
+/// Paths an exemplar has that are never an archetype's output: the committed
+/// generated code (tool/gen.sh's, ADR-0019), `pub get` artefacts (all
+/// git-ignored), the manifest and the spec itself.
 const defaultExemplarIgnores = [
   '.mcgen/**',
   'mcgen.yaml',
   // `mcgen buildgen`'s and `mcgen wire`'s, not an archetype's (T-0074).
   'BUILD.bazel',
   'lib/src/di/flow_scope.dart',
+  // tool/gen.sh's (MC_GENERATED_DART, tool/bazel/defs.bzl).
   '**/*.g.dart',
   '**/*.freezed.dart',
   'lib/src/di/*.config.dart',
   '**/*.injectable.json',
   'lib/src/l10n/*_l10n.dart',
   'lib/src/l10n/*_l10n_*.dart',
+  'test/feature/*_test.dart',
+  'test/feature/bdd_test_main.dart',
   // What `flutter pub get` and `flutter create` may leave (git-ignored).
   '.flutter-plugins-dependencies',
   '.metadata',

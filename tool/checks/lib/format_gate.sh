@@ -25,10 +25,25 @@
 #      they are mustache, not Dart, even when named `.dart`. A directory that
 #      contains a `__brick__/` is replaced by its children, recursively, so
 #      every other path still reaches `dart format` as a directory.
+#   4. skips the committed generator outputs in the package trees (app,
+#      feature, utility, spike; ADR-0019, T-0086): they are the generators'
+#      bytes, and gen-l10n's and the BDD suite mains' are not formatter-stable
+#      (F-0086). `tool/gen.sh --check` guards them instead. Those trees are
+#      passed file by file. The list is MC_GENERATED_DART (tool/bazel/defs.bzl).
 # It is the only tool that may run `dart format` over the repo; never run
 # `dart format .` by hand.
 
 MC_FORMAT_DIRS=(app feature utility spike tool)
+MC_PACKAGE_TREES=" app feature utility spike "
+# MC_GENERATED_DART as path regexes (a package's files sit at any depth here).
+MC_GENERATED_RE='(\.g\.dart|\.freezed\.dart|/lib/src/di/[^/]*\.config\.dart|/lib/src/l10n/[^/]*_l10n[^/]*\.dart|/test/feature/[^/]*_test\.dart|/test/feature/bdd_test_main\.dart)$'
+
+# mc_package_files <tree>: every `.dart` file of a package tree that is not a
+# generator output, outside hidden and `__brick__/` directories.
+mc_package_files() {
+  find "$1" \( -name '.?*' -o -name __brick__ \) -prune -o -type f -name '*.dart' -print |
+    grep -Ev "$MC_GENERATED_RE" | sort
+}
 read -r -a MC_DART_CMD <<< "${MC_DART:-fvm dart}"
 MC_FORMAT_GATE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -69,6 +84,10 @@ mc_format_gate() {
   fi
   for d in "${MC_FORMAT_DIRS[@]}"; do
     [ -d "$root/$d" ] || continue
+    if [[ "$MC_PACKAGE_TREES" == *" $d "* ]]; then
+      while IFS= read -r p; do dirs+=("$p"); done < <(cd "$root" && mc_package_files "$d")
+      continue
+    fi
     while IFS= read -r p; do dirs+=("$p"); done < <(cd "$root" && mc_format_paths "$d")
   done
   if [ "$fix" = 1 ]; then

@@ -1,8 +1,8 @@
 {
   "archetype": "settings",
   "files": {
-    "l10n.yaml": {
-      "hash": "7109e0ca1177481e09b3a67c53c4c76ca6cc685bf0a281b76dc3cb21130971fa",
+    "l10n.gen.yaml": {
+      "hash": "6ac2d0154b6b900f7ac64ab7dafc897bbc58fe515922d828dc5955d546bc461f",
       "ownership": "managed"
     },
     "lib/settings_home.dart": {

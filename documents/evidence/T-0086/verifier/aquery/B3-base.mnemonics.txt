@@ -1,0 +1,49 @@
+Mnemonics:
+  DartTestRunnerSnapshot: 1
+  FlutterShaderCompile: 2
+  DartAnalyzerSdkSummary: 3
+  DartPatchSnapshot: 10
+  FlutterGenL10n: 12
+  Genrule: 13
+  DartAggregateCodegen: 19
+  DartCompile: 19
+  DartSqlCodegen: 37
+  DartCopyTree: 104
+  FlutterAssetBundle: 165
+  FlutterExtractLibraryTags: 165
+  DartCodegen: 180
+  DartAnalyzerSummary: 231
+  TestRunner: 247
+  ExecutableSymlink: 263
+  DartKernelLink: 265
+  RepoMappingManifest: 287
+  SourceSymlinkManifest: 287
+  RunfilesTree: 287
+  DartAnalyze: 319
+  DartFormat: 319
+  DartFix: 346
+  DartImportCheck: 396
+  DartKernel: 840
+  FileWrite: 13803
+  Symlink: 144031
+
+Configurations:
+  fastbuild-noconfig: 2
+  darwin_arm64-opt-exec-ST-bdcb722b2755: 4
+  darwin_arm64-opt-exec-ST-af20dd4d9e84: 78
+  darwin_arm64-opt-exec-ST-5d9b44f4dbf9: 177
+  darwin_arm64-opt-exec: 193
+  darwin_arm64-fastbuild-ST-bdcb722b2755: 9300
+  darwin_arm64-fastbuild: 152897
+
+Execution Platforms:
+  @@platforms//host:host: 162649
+
+Aspects:
+  @@ai_rules_flutter+//flutter/private:common.bzl%flutter_tester_shader_aspect: 2
+  @@ai_rules_flutter+//flutter/private:layering_check.bzl%_refusal_aspect: 71
+  @@ai_rules_dart+//dart/private:dart_import_check.bzl%dart_import_check_aspect: 115
+  @@ai_rules_flutter+//flutter/private:flutter_kernel_module.bzl%flutter_kernel_module_aspect: 5446
+  @@ai_rules_dart+//dart/private:dart_analyze_aspect.bzl%dart_analyze: 59593
+  @@ai_rules_dart+//dart/private:analyze_pkg_staging.bzl%dart_analyze_package_staging: 59697
+  @@ai_rules_dart+//dart/private:dart_analyzer_summary.bzl%dart_analyzer_summary: 64143

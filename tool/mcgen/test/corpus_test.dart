@@ -117,7 +117,7 @@ void main() {
     test('getters, methods with ordered typed parameters, and no @ keys', () {
       final dir = Directory.systemTemp.createTempSync('mcgen-l10n-stub');
       addTearDown(() => dir.deleteSync(recursive: true));
-      File(p.join(dir.path, 'l10n.yaml')).writeAsStringSync(
+      File(p.join(dir.path, 'l10n.gen.yaml')).writeAsStringSync(
         'arb-dir: lib/l10n\n'
         'template-arb-file: x_en.arb\n'
         'output-localization-file: x_l10n.dart\n'

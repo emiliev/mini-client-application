@@ -1,0 +1,37 @@
+62733 total actions.
+
+Mnemonics:
+  DartCompile: 2
+  Genrule: 31
+  DartAnalyzerSummary: 107
+  FlutterExtractLibraryTags: 165
+  FlutterAssetBundle: 165
+  DartKernelLink: 247
+  TestRunner: 247
+  ExecutableSymlink: 247
+  RepoMappingManifest: 249
+  SourceSymlinkManifest: 249
+  RunfilesTree: 249
+  DartFormat: 300
+  DartAnalyze: 326
+  DartFix: 327
+  DartImportCheck: 364
+  DartKernel: 453
+  FileWrite: 12487
+  Symlink: 46518
+
+Configurations:
+  darwin_arm64-fastbuild-ST-af20dd4d9e84: 80
+  darwin_arm64-fastbuild-ST-bdcb722b2755: 5095
+  darwin_arm64-fastbuild: 57558
+
+Execution Platforms:
+  @@platforms//host:host: 62733
+
+Aspects:
+  @@ai_rules_flutter+//flutter/private:layering_check.bzl%_refusal_aspect: 71
+  @@ai_rules_dart+//dart/private:dart_import_check.bzl%dart_import_check_aspect: 115
+  @@ai_rules_flutter+//flutter/private:flutter_kernel_module.bzl%flutter_kernel_module_aspect: 1886
+  @@ai_rules_dart+//dart/private:dart_analyze_aspect.bzl%dart_analyze: 55034
+  @@ai_rules_dart+//dart/private:analyze_pkg_staging.bzl%dart_analyze_package_staging: 55034
+  @@ai_rules_dart+//dart/private:dart_analyzer_summary.bzl%dart_analyzer_summary: 56217

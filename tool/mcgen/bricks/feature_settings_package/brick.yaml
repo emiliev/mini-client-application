@@ -1,5 +1,5 @@
 name: feature_settings_package
-description: A settings feature's package files - pubspec.yaml and l10n.yaml (T-0077). mcgen computes the dependency lists from the generated code's use-graph..
+description: A settings feature's package files - pubspec.yaml and l10n.gen.yaml (T-0077). mcgen computes the dependency lists from the generated code's use-graph..
 version: 0.1.0
 
 # mcgen precomputes every value (plan 02 section 2.4); by hand:

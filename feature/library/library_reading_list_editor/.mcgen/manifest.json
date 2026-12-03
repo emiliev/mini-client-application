@@ -1,8 +1,8 @@
 {
   "archetype": "form_wizard",
   "files": {
-    "l10n.yaml": {
-      "hash": "0fec0147a7e6d611b8bff791bd2908c6af603e189b0e50b7c0df7811a7f4280d",
+    "l10n.gen.yaml": {
+      "hash": "44a885e40985fa9a39bd806930cd586d1dbff90afb7dd551f56272a33a117351",
       "ownership": "managed"
     },
     "lib/library_reading_list_editor.dart": {

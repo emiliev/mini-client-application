@@ -1,6 +1,6 @@
 # ADR-0019: Generated code is committed; Bazel runs no code generators
 
-- **Status:** Accepted (PO decision; the open design points below are settled in T-0086)
+- **Status:** Accepted (PO decision; implemented by T-0086, merged 2026-12-03 `429ee4f0`; the open design points are settled in T-0086's Outcome and Merge sections)
 - **Date:** 2026-12-03
 - **Deciders:** Product Owner (decision), Tech Lead (design)
 - **Related:** T-0086; supersedes the codegen part of [ADR-0008](0008-bazel-with-ai-rules.md) (codegen shims as Bazel actions) and the "generated code is excluded" part of [ADR-0009](0009-exemplar-first-generation-and-loc.md)'s LOC metric; F-0082 (H1, H2, H4, H5); T-0027, T-0028, T-0029 (the shims this retires); T-0042 (`tool/ide_sync`); T-0080 (the analyze overlay)

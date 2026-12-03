@@ -40,6 +40,10 @@ step "mcgen gen zz_ld_probe" "${DART[@]}" run tool/mcgen/bin/mcgen.dart gen zz_l
 # T-0074-AC3 probe wires a module into the app, in a temp copy).
 step "mcgen wire $PROBE (its flow scope)" "${DART[@]}" run tool/mcgen/bin/mcgen.dart wire "$PROBE"
 step "mcgen buildgen $PROBE" "${DART[@]}" run tool/mcgen/bin/mcgen.dart buildgen "$PROBE"
+# T-0086 (ADR-0019): gen ran tool/gen.sh already; wire's flow scope came
+# after it, so generate once more and prove the committed shape is fresh.
+step "tool/gen.sh $PROBE" tool/gen.sh "$PROBE"
+step "tool/gen.sh --check $PROBE" tool/gen.sh --check "$PROBE"
 report "  - $(find "$PROBE" -type f | wc -l | tr -d ' ') files generated"
 # The review round's probes: an outline from a rule's examples, and a
 # pseudo-translated plural and placeholder that gen-l10n must accept.

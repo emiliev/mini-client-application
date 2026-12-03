@@ -64,7 +64,7 @@ generated outside the app, as `tool/T-0069-AC3_ld_probe.sh` does).
 ### buildgen (T-0074; ADR-0018)
 Writes the BUILD.bazel of every feature package and every generated wiring
 group from the package's files: its imports, parts, annotations, tests and
-l10n.yaml. From the file on disk it keeps only what a human owns: the
+l10n.gen.yaml. From the file on disk it keeps only what a human owns: the
 comments above each statement, a statement's own comments when its code is
 unchanged, list items marked `# keep`, and the hand region at the end
 (`# mcgen:keep build` ... `# mcgen:end build`), whose statements replace the

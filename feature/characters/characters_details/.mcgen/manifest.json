@@ -1,8 +1,8 @@
 {
   "archetype": "section_detail",
   "files": {
-    "l10n.yaml": {
-      "hash": "072e2755dfe63938c652d9e9d5096f915f5f8b94cf9493c9f60f28dca24aefab",
+    "l10n.gen.yaml": {
+      "hash": "ca0f5277018e33e358b80438afe7a77063bcb2336d9ee276fe450549aa364e8a",
       "ownership": "managed"
     },
     "lib/characters_details.dart": {

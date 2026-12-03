@@ -1,5 +1,5 @@
 name: feature_section_detail_package
-description: A section-detail feature's package files - pubspec.yaml, l10n.yaml and BUILD.bazel (T-0069). mcgen computes every list from the generated code's use-graph.
+description: A section-detail feature's package files - pubspec.yaml, l10n.gen.yaml and BUILD.bazel (T-0069). mcgen computes every list from the generated code's use-graph.
 version: 0.1.0
 
 # mcgen precomputes every value (plan 02 section 2.4); by hand:

@@ -1,0 +1,45 @@
+== the six edits
+ M app/wiring/universe_wiring/lib/src/routes/characters_routes.dart
+ M feature/characters/characters_list/lib/src/domain/api/characters_list_api.dart
+ M feature/characters/characters_list/lib/src/domain/model/character.dart
+ M feature/characters/characters_list/lib/src/domain/repository/characters_list_repository.dart
+ M feature/characters/characters_list/lib/src/l10n/characters_list_en.arb
+ M feature/characters/characters_list/test/feature/characters_list.feature
+== tool/gen.sh --check --all (must fail, naming each stale file)
+STALE app/wiring/universe_wiring/lib/src/routes/characters_routes.g.dart
+STALE feature/characters/characters_list/lib/src/di/di_initializer.config.dart
+STALE feature/characters/characters_list/lib/src/domain/api/characters_list_api.g.dart
+STALE feature/characters/characters_list/lib/src/domain/model/character.freezed.dart
+STALE feature/characters/characters_list/lib/src/l10n/characters_list_l10n.dart
+STALE feature/characters/characters_list/lib/src/l10n/characters_list_l10n_en.dart
+STALE feature/characters/characters_list/test/feature/characters_list_test.dart
+GEN_CHECK FAILED packages=78 stale=7 missing=0 orphaned=0
+Run tool/gen.sh --all and commit the result.
+exit=1
+== tool/gen.sh on the two edited packages, then --check --all (must pass)
+GEN feature/characters/characters_list: wrote 6, unchanged 12, removed 0
+GEN app/wiring/universe_wiring: wrote 1, unchanged 1, removed 0
+GEN_CHECK ok packages=78
+exit=0
+ M app/wiring/universe_wiring/lib/src/routes/characters_routes.dart
+ M app/wiring/universe_wiring/lib/src/routes/characters_routes.g.dart
+ M feature/characters/characters_list/lib/src/di/di_initializer.config.dart
+ M feature/characters/characters_list/lib/src/domain/api/characters_list_api.dart
+ M feature/characters/characters_list/lib/src/domain/api/characters_list_api.g.dart
+ M feature/characters/characters_list/lib/src/domain/model/character.dart
+ M feature/characters/characters_list/lib/src/domain/model/character.freezed.dart
+ M feature/characters/characters_list/lib/src/domain/repository/characters_list_repository.dart
+ M feature/characters/characters_list/lib/src/l10n/characters_list_en.arb
+ M feature/characters/characters_list/lib/src/l10n/characters_list_l10n.dart
+ M feature/characters/characters_list/lib/src/l10n/characters_list_l10n_en.dart
+ M feature/characters/characters_list/test/feature/characters_list.feature
+ M feature/characters/characters_list/test/feature/characters_list_test.dart
+== revert
+tree clean again
+named: feature/characters/characters_list/lib/src/domain/model/character.freezed.dart
+named: feature/characters/characters_list/lib/src/l10n/characters_list_l10n_en.dart
+named: app/wiring/universe_wiring/lib/src/routes/characters_routes.g.dart
+named: feature/characters/characters_list/lib/src/di/di_initializer.config.dart
+named: feature/characters/characters_list/lib/src/domain/api/characters_list_api.g.dart
+named: feature/characters/characters_list/test/feature/characters_list_test.dart
+T-0086-AC6 PASS

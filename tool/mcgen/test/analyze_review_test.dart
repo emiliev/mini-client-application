@@ -18,7 +18,7 @@ import 'support/support.dart';
 String _stub(Map<String, Object?> arb) {
   final dir = Directory.systemTemp.createTempSync('mcgen-l10n-review');
   addTearDown(() => dir.deleteSync(recursive: true));
-  File(p.join(dir.path, 'l10n.yaml')).writeAsStringSync(
+  File(p.join(dir.path, 'l10n.gen.yaml')).writeAsStringSync(
     'arb-dir: lib/l10n\ntemplate-arb-file: x_en.arb\n'
     'output-localization-file: x_l10n.dart\noutput-class: XL10n\n',
   );

@@ -1,8 +1,8 @@
 {
   "archetype": "section_detail",
   "files": {
-    "l10n.yaml": {
-      "hash": "777a4cb191e6507e2debe7541616425a2123e41518538edd95773ba2e1af2860",
+    "l10n.gen.yaml": {
+      "hash": "426fec2e2b75fd8566e6cecc64ad3b64cdd3e9c5944a1f286dc19249d4b90b47",
       "ownership": "managed"
     },
     "lib/comics_details.dart": {

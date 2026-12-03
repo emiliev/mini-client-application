@@ -1,0 +1,21 @@
+$ mcgen gen --check feature/auth/auth_signin feature/characters/characters_details feature/characters/characters_list feature/characters/characters_search feature/comics/comics_details feature/discovery/discovery_search feature/library/library_reading_list_editor feature/settings/settings_appearance feature/settings/settings_home feature/store/store_home feature/trivia/trivia_quiz
+feature/store/store_home: up to date
+feature/trivia/trivia_quiz: exemplar: only the manifest is written
+feature/trivia/trivia_quiz: up to date
+exit=0
+$ mcgen wire --check
+feature/trivia/trivia_quiz/lib/src/di/flow_scope.dart: up to date
+pubspec.yaml: up to date
+mcgen wire: 75 file(s), 0 out of date
+exit=0
+$ mcgen buildgen --check
+feature/store/store_home/BUILD.bazel: up to date
+feature/trivia/trivia_quiz/BUILD.bazel: up to date
+mcgen buildgen: 18 BUILD file(s), 0 out of date
+exit=0
+$ mcgen check --all
+mcgen check: 11 module(s), 0 drift, 0 error(s)
+exit=0
+$ mcgen spec lint --all
+mcgen spec lint: 11 spec(s), 0 error(s)
+exit=0

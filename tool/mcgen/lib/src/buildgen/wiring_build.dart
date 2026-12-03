@@ -1,8 +1,8 @@
 // The BUILD.bazel of a wiring group `mcgen wire` generates (T-0074): the
 // shape of the hand-written groups' (universe_wiring, T-0033). The typed
-// routes go through go_router_builder over `_stage` (the route targets, R15),
-// the navigator implementations through injectable, and every dep list is
-// what the files import.
+// routes' go_router_builder parts and the navigators' injectable config are
+// committed (tool/gen.sh, ADR-0019), so the library globs `lib/`; every dep
+// list is what the files import.
 
 import 'package:mcgen/src/buildgen/dart_scan.dart';
 import 'package:mcgen/src/buildgen/merge.dart';
@@ -61,24 +61,9 @@ String wiringBuild(
   ]..sort(compareLabels);
 
   w.add(
-    'load:@rules_dart//dart:defs.bzl',
-    'load("@rules_dart//dart:defs.bzl", "dart_codegen")\n',
-    lead: header,
-  );
-  w.add(
-    'load:@rules_dart//dart/ext/injectable:defs.bzl',
-    'load("@rules_dart//dart/ext/injectable:defs.bzl", "injectable_package")\n',
-    lead: '',
-  );
-  w.add(
     'load:@rules_flutter//flutter:defs.bzl',
     'load("@rules_flutter//flutter:defs.bzl", "flutter_library", "flutter_test")\n',
-    lead: '',
-  );
-  w.add(
-    'load://tool/bazel:defs.bzl',
-    'load("//tool/bazel:defs.bzl", "MC_GENERATED_DART")\n',
-    lead: '',
+    lead: header,
   );
   w.add(
     'package',
@@ -86,97 +71,22 @@ String wiringBuild(
   );
   w.add('var:_PKG', '_PKG = "$name"\n');
   w.add('var:_LANG', '_LANG = "3.13"  # the pubspec floor (F-0011)\n');
-  final routes = pkg.routes;
-  w.add(
-    'var:_ROUTES',
-    '_ROUTES = {\n'
-        '${[for (final (n, s) in routes) '    "$n": "$s",\n'].join()}'
-        '}\n',
-  );
-  w.add('var:_INIT', '_INIT = "lib/src/di/di_initializer.dart"\n');
-  w.add('var:_NAVIGATORS', w.listVar('_NAVIGATORS', pkg.navigators));
   final deps = w.kept('var:_DEPS', '_DEPS', {
     ...labels({for (final f in pkg.lib) ...f.packages}),
   });
   w.add('var:_DEPS', w.listVar('_DEPS', deps, keptOf: 'var:_DEPS'));
   w.add(
-    'rule:_stage',
-    'flutter_library(\n'
-        '    name = "_stage",\n'
-        '    package_name = _PKG,\n'
-        '    srcs = ["lib/src/routes/route_targets.dart"],\n'
-        '    language_version = _LANG,\n'
-        '    tags = [\n'
-        '        "no-dart-analyze",\n'
-        '        "no-dart-format",\n'
-        '    ],\n'
-        '    deps = _DEPS,\n'
-        ')\n',
-    lead: '\n# Generator input only: the files the generators resolve imports through.\n',
-  );
-  w.add(
-    'rule:_%s_routes_go_router_part',
-    '[dart_codegen(\n'
-        '    name = "_%s_routes_go_router_part" % name,\n'
-        '    package_name = _PKG,\n'
-        '    src = src,\n'
-        '    generator_bin = "@rules_dart//dart/ext/go_router:shim",\n'
-        '    language_version = _LANG,\n'
-        '    output_suffixes = [".go_router.g.part"],\n'
-        '    deps = [\n'
-        '        ":_stage",\n'
-        '        "@flutter_sky_engine//:sky_engine",\n'
-        '    ] + _DEPS,\n'
-        ') for name, src in _ROUTES.items()]\n',
-    lead: '\n# --- go_router_builder (F-0007 workaround: sky_engine turns summaries off) ---\n',
-  );
-  w.add(
-    'rule:_%s_routes_g',
-    '[dart_codegen(\n'
-        '    name = "_%s_routes_g" % name,\n'
-        '    package_name = _PKG,\n'
-        '    src = src,\n'
-        '    generator_bin = "@rules_dart//dart/ext/_shared/combining_shim:bin",\n'
-        '    language_version = _LANG,\n'
-        '    output_suffixes = [".g.dart"],\n'
-        '    parts = [":_%s_routes_go_router_part" % name],\n'
-        ') for name, src in _ROUTES.items()]\n',
-  );
-  w.add(
-    'rule:di_config',
-    'injectable_package(\n'
-        '    name = "di_config",\n'
-        '    srcs = _NAVIGATORS,\n'
-        '    init = _INIT,\n'
-        '    init_deps = ["//utility/mc_di"],\n'
-        '    language_version = _LANG,\n'
-        '    package_name = _PKG,\n'
-        '    shard_deps = [\n'
-        '        ":_stage",\n'
-        '        "@flutter_sky_engine//:sky_engine",\n'
-        '    ] + _DEPS,\n'
-        ')\n',
-    lead: '\n# --- injectable (fork patch 0002) ${'-' * 43}\n',
-  );
-  w.add(
-    'var:_CODEGEN',
-    w.listVar('_CODEGEN', [
-      for (final (n, _) in routes) ':_${n}_routes_g',
-      ':di_config',
-    ]),
-  );
-  w.add(
     'rule:$name',
     'flutter_library(\n'
         '    name = "$name",\n'
         '    package_name = _PKG,\n'
-        '    srcs = glob(\n'
-        '        ["lib/**/*.dart"],\n'
-        '        exclude = MC_GENERATED_DART,\n'
-        '    ) + _CODEGEN,\n'
+        '    srcs = glob(["lib/**/*.dart"]),\n'
         '    language_version = _LANG,\n'
         '    deps = _DEPS,\n'
         ')\n',
+    lead:
+        '\n# The routes\' go_router_builder parts and the injectable config are\n'
+        '# committed (tool/gen.sh, ADR-0019).\n',
   );
   // A group the app had by hand already defines its own tests (a rule of
   // the test's name, or the hand region naming it, T-0079): buildgen writes

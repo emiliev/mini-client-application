@@ -376,7 +376,11 @@ LocResult runLoc(LocOptions o) {
     }
     var stem = 'app_localizations';
     String? l10nDir;
-    final l10nFile = File(p.join(root, dir, 'l10n.yaml'));
+    // ADR-0019: tool/gen.sh's l10n.gen.yaml; l10n.yaml for older trees.
+    final l10nFile = [
+      File(p.join(root, dir, 'l10n.gen.yaml')),
+      File(p.join(root, dir, 'l10n.yaml')),
+    ].firstWhere((f) => f.existsSync(), orElse: () => File(''));
     if (l10nFile.existsSync()) {
       final l10n = _loadYaml(l10nFile.path);
       l10nDir = 'lib/l10n';
@@ -462,6 +466,14 @@ LocResult runLoc(LocOptions o) {
         return 'l10n';
       }
     }
+    if (base == 'bdd_test_main.dart' &&
+        fileSet.any(
+          (x) =>
+              p.posix.dirname(x) == p.posix.dirname(f) &&
+              x.endsWith('.feature'),
+        )) {
+      return 'bdd';
+    }
     if (base.endsWith('_test.dart')) {
       final feat =
           '${base.substring(0, base.length - '_test.dart'.length)}.feature';
@@ -515,11 +527,10 @@ LocResult runLoc(LocOptions o) {
     final inTool = top == 'tool';
     final gk = generatedKind(f, m);
     if (gk != null || fallback.contains(f)) {
-      if (fallback.contains(f)) {
-        countGenerated(gk ?? 'other', f, _read(p.join(root, f)));
-      } else {
-        committedGenerated.add(f);
-      }
+      // ADR-0019: generated code is committed. It is its own class
+      // (`totals.generated`), never source or test, and no longer a failure.
+      countGenerated(gk ?? 'other', f, _read(p.join(root, f)));
+      if (!fallback.contains(f)) committedGenerated.add(f);
       otherFiles++;
       continue;
     }
@@ -588,6 +599,8 @@ LocResult runLoc(LocOptions o) {
       if (!f.endsWith('.dart') || !tiers.contains(f.split('/').first)) continue;
       final kind = generatedKind(f, moduleOf(f), checkDir: false);
       if (kind == null) continue;
+      // The committed copy is counted already.
+      if (committedGenerated.contains(f) || fallback.contains(f)) continue;
       countGenerated(kind, f, _read(p.join(genRootAbs, f)));
     }
   }
@@ -628,7 +641,6 @@ LocResult runLoc(LocOptions o) {
   final testScaf = sum((m) => m.test.scaffold);
   final failures = <String>[
     if (o.strict) ...[
-      for (final f in committedGenerated) 'committed generated file (D7): $f',
       ...problems,
     ],
   ];

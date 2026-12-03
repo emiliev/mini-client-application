@@ -1,6 +1,6 @@
 // A skeleton module's BUILD.bazel: written once from the use-graph, owned
-// afterwards (P2-08's buildgen takes it over). The staging layout is the
-// exemplars': pure files feed the generators, the DTO has a narrow lane.
+// afterwards (P2-08's buildgen takes it over). It has buildgen's shape: the
+// generated code is committed (ADR-0019), so no rule generates anything.
 
 import 'package:mcgen/src/core/emit.dart';
 import 'package:mcgen/src/core/ir/use_graph.dart';
@@ -9,7 +9,7 @@ import 'package:mcgen/src/emit/feature_search/text.dart';
 
 const _brick = 'feature_search_build';
 
-/// The Flutter-free files generators read (R15): `:_stage`'s glob.
+/// The Flutter-free files (R4): `_PURE_SRCS`'s glob.
 bool _isPure(SrModel m, String path) =>
     path == 'lib/src/di/di_module.dart' ||
     path == 'lib/src/di/flow_scope.dart' ||
@@ -47,10 +47,8 @@ void emitSkeletonBuild(EmitContext ctx, SrModel m, Map<String, String> v) {
     '`${m.module}`: a search feature (archetype search).\n'
         'No per-package analysis_options.yaml: the root file applies (F-0021).\n'
         '\n'
-        'Every generator runs as a Bazel action; nothing generated is committed.\n'
-        'Generators read only Flutter-free libraries (R15): `_stage` holds the\n'
-        'pure files, and the retrofit and json actions see only the DTOs\n'
-        '(`_stage_dto`), so a bloc body edit re-runs neither (F-0031 fact 4).',
+        'Generated code is committed and compiled as ordinary sources (ADR-0019):\n'
+        'tool/gen.sh writes it and `tool/gen.sh --check` guards it.',
   );
   ctx.deferred('BUILD.bazel', (g) {
     final pure = {
