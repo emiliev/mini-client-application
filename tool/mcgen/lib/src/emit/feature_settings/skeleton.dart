@@ -17,6 +17,8 @@
 
 import 'package:mcgen/src/core/naming.dart';
 import 'package:mcgen/src/emit/common/bdd.dart';
+import 'package:mcgen/src/emit/feature_dashboard/text.dart'
+    show sortPackageImports;
 import 'package:mcgen/src/emit/feature_settings/model.dart';
 import 'package:mcgen/src/emit/feature_settings/text.dart';
 
@@ -85,7 +87,15 @@ void emitSkeleton(Out ctx, StModel m) {
     'Page': m.pages.first.widget,
     'body_key': m.bodyKey,
   };
-  ctx.file(
+  // The module's own imports follow fixed ones in the templates: a module
+  // whose name sorts before `mc_` (`developer_menu`) must import itself
+  // first (`directives_ordering`, F-0087 section 12).
+  void own(String path, String text, {required bool owned}) => ctx.file(
+    path,
+    path.endsWith('.dart') ? sortPackageImports(text) : text,
+    owned: owned,
+  );
+  own(
     'lib/src/domain/${m.analyticsFile}',
     '${[
       for (final p in m.pages) '/// The screen name of the page `${p.widget}`: its `McFlowPage` name, which\n'
@@ -95,32 +105,32 @@ void emitSkeleton(Out ctx, StModel m) {
     owned: true,
   );
   final choices = m.kind == StKind.choicesPage;
-  ctx.file(
+  own(
     'lib/src/presentation/bloc/${stem}_bloc.dart',
     choices ? _choicesBloc(m, vars) : _indexBloc(m, vars),
     owned: true,
   );
-  ctx.file(
+  own(
     'lib/src/presentation/bloc/${stem}_event.dart',
     choices ? _choicesEvent(m, vars) : _indexEvent(m, vars),
     owned: true,
   );
-  ctx.file(
+  own(
     'lib/src/presentation/bloc/${stem}_state.dart',
     choices ? _choicesState(vars) : _indexState(vars),
     owned: true,
   );
-  ctx.file(
+  own(
     'lib/src/presentation/page/${m.pages.first.file}',
     choices ? _choicesPage(m, vars) : _indexPage(m, vars),
     owned: true,
   );
-  ctx.file(
+  own(
     'test/feature/util/${m.module}_env.dart',
     _env(m, vars),
     owned: true,
   );
-  ctx.file(
+  own(
     'test/architecture/architecture_test.dart',
     tpl(_archTemplate, {
       'dir': m.spec.moduleDir,

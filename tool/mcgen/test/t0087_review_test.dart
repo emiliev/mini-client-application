@@ -336,6 +336,48 @@ void main() {
     });
   });
 
+  group('T-0087-AC2 settings (wave 4)', () {
+    test('T-0087-AC2 ST: the skeleton of a module whose name sorts before mc_ imports itself in directives_ordering order', () {
+      final root = _utilityRoot('stsort');
+      final r = mcgen([
+        'spec',
+        'synth',
+        '--root',
+        root.path,
+        'developer_menu',
+      ]);
+      expect(r.code, 0, reason: '$r');
+      final g = mcgen([
+        'gen',
+        '--no-analyze',
+        '--root',
+        root.path,
+        'developer_menu',
+      ]);
+      expect(g.code, 0, reason: '$g');
+      const dir = 'feature/developer/developer_menu/lib/src/presentation';
+      for (final f in [
+        'bloc/developer_menu_bloc.dart',
+        'page/developer_menu_page.dart',
+      ]) {
+        final uris = [
+          for (final l in readFile(root, '$dir/$f').split('\n'))
+            if (l.startsWith("import 'package:")) l.split("'")[1],
+        ];
+        expect(
+          uris,
+          [...uris]..sort(),
+          reason: '$f imports in code-unit order',
+        );
+        final own = uris.indexWhere(
+          (u) => u.startsWith('package:developer_menu/'),
+        );
+        final mc = uris.indexWhere((u) => u.startsWith('package:mc_'));
+        expect(own, lessThan(mc), reason: '$f: the module sorts before mc_');
+      }
+    });
+  });
+
   group('T-0087-AC2 spec synth writes the spec last (review finding 5)', () {
     test('T-0087-AC2 a formatter that cannot run leaves neither the spec nor owned files, and exits 1', () {
       final root = _utilityRoot('fmtfail');
