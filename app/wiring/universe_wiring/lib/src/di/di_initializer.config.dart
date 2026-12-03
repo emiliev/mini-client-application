@@ -67,8 +67,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i72.TeamsListNavigator>(
       () => _i247.TeamsListNavigatorImpl(gh<_i130.RouterRef>()),
     );
-    gh.lazySingleton<_i508.TeamsDetailsNavigator>(
-      () => _i9.TeamsDetailsNavigatorImpl(gh<_i130.RouterRef>()),
+    gh.lazySingleton<_i544.CharactersPowersNavigator>(
+      () => _i638.CharactersPowersNavigatorImpl(
+        gh<_i130.RouterRef>(),
+        gh<_i884.SessionReader>(),
+      ),
     );
     gh.lazySingleton<_i166.TeamsBuilderNavigator>(
       () => _i775.TeamsBuilderNavigatorImpl(gh<_i130.RouterRef>()),
@@ -82,17 +85,29 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i884.SessionReader>(),
       ),
     );
+    gh.lazySingleton<_i607.TeamsRosterNavigator>(
+      () => _i449.TeamsRosterNavigatorImpl(
+        gh<_i130.RouterRef>(),
+        gh<_i884.SessionReader>(),
+      ),
+    );
+    gh.lazySingleton<_i508.TeamsDetailsNavigator>(
+      () => _i9.TeamsDetailsNavigatorImpl(
+        gh<_i130.RouterRef>(),
+        gh<_i884.SessionReader>(),
+      ),
+    );
     gh.lazySingleton<_i875.LocationsDetailsNavigator>(
-      () => _i27.LocationsDetailsNavigatorImpl(gh<_i130.RouterRef>()),
+      () => _i27.LocationsDetailsNavigatorImpl(
+        gh<_i130.RouterRef>(),
+        gh<_i884.SessionReader>(),
+      ),
     );
     gh.lazySingleton<_i601.CharactersTimelineNavigator>(
-      () => _i175.CharactersTimelineNavigatorImpl(gh<_i130.RouterRef>()),
-    );
-    gh.lazySingleton<_i544.CharactersPowersNavigator>(
-      () => _i638.CharactersPowersNavigatorImpl(gh<_i130.RouterRef>()),
-    );
-    gh.lazySingleton<_i607.TeamsRosterNavigator>(
-      () => _i449.TeamsRosterNavigatorImpl(gh<_i130.RouterRef>()),
+      () => _i175.CharactersTimelineNavigatorImpl(
+        gh<_i130.RouterRef>(),
+        gh<_i884.SessionReader>(),
+      ),
     );
     gh.lazySingleton<_i462.CharactersAppearancesNavigator>(
       () => _i769.CharactersAppearancesNavigatorImpl(gh<_i130.RouterRef>()),

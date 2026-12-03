@@ -6,7 +6,8 @@ import 'package:comics_filter_picker/comics_filter_picker.dart';
 import 'package:injectable/injectable.dart';
 
 /// comics_filter_picker's way out of the feature: its intents become routes. It
-/// asks [routerRef] for the live router at each call.
+/// asks [routerRef] for the live router at each call. An intent with no
+/// target yet opens the placeholder, labelled with its name (T-0087).
 @LazySingleton(as: ComicsFilterPickerNavigator)
 class ComicsFilterPickerNavigatorImpl implements ComicsFilterPickerNavigator {
   ComicsFilterPickerNavigatorImpl(this.routerRef);

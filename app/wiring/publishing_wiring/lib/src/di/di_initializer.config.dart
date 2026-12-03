@@ -88,11 +88,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i577.StoriesSearchNavigator>(
       () => _i9.StoriesSearchNavigatorImpl(gh<_i130.RouterRef>()),
     );
-    gh.lazySingleton<_i144.ComicsCreditsNavigator>(
-      () => _i268.ComicsCreditsNavigatorImpl(gh<_i130.RouterRef>()),
+    gh.lazySingleton<_i107.SeriesDetailsNavigator>(
+      () => _i373.SeriesDetailsNavigatorImpl(
+        gh<_i130.RouterRef>(),
+        gh<_i884.SessionReader>(),
+      ),
     );
-    gh.lazySingleton<_i592.ComicsVariantsNavigator>(
-      () => _i711.ComicsVariantsNavigatorImpl(gh<_i130.RouterRef>()),
+    gh.lazySingleton<_i428.CreatorsDetailsNavigator>(
+      () => _i1005.CreatorsDetailsNavigatorImpl(
+        gh<_i130.RouterRef>(),
+        gh<_i884.SessionReader>(),
+      ),
     );
     gh.lazySingleton<_i997.SeriesIssuesNavigator>(
       () => _i795.SeriesIssuesNavigatorImpl(gh<_i130.RouterRef>()),
@@ -100,29 +106,35 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i1053.ComicsReleaseCalendarNavigator>(
       () => _i718.ComicsReleaseCalendarNavigatorImpl(gh<_i130.RouterRef>()),
     );
+    gh.lazySingleton<_i341.ComicsCastNavigator>(
+      () => _i390.ComicsCastNavigatorImpl(
+        gh<_i130.RouterRef>(),
+        gh<_i884.SessionReader>(),
+      ),
+    );
     gh.lazySingleton<_i119.StoriesArcsNavigator>(
       () => _i938.StoriesArcsNavigatorImpl(gh<_i130.RouterRef>()),
     );
     gh.lazySingleton<_i378.ComicsSearchNavigator>(
       () => _i356.ComicsSearchNavigatorImpl(gh<_i130.RouterRef>()),
     );
-    gh.lazySingleton<_i815.StoriesDetailsNavigator>(
-      () => _i403.StoriesDetailsNavigatorImpl(gh<_i130.RouterRef>()),
+    gh.lazySingleton<_i592.ComicsVariantsNavigator>(
+      () => _i711.ComicsVariantsNavigatorImpl(
+        gh<_i130.RouterRef>(),
+        gh<_i884.SessionReader>(),
+      ),
     );
     gh.lazySingleton<_i578.SeriesProgressNavigator>(
       () => _i1054.SeriesProgressNavigatorImpl(gh<_i130.RouterRef>()),
     );
-    gh.lazySingleton<_i107.SeriesDetailsNavigator>(
-      () => _i373.SeriesDetailsNavigatorImpl(gh<_i130.RouterRef>()),
-    );
-    gh.lazySingleton<_i428.CreatorsDetailsNavigator>(
-      () => _i1005.CreatorsDetailsNavigatorImpl(gh<_i130.RouterRef>()),
+    gh.lazySingleton<_i144.ComicsCreditsNavigator>(
+      () => _i268.ComicsCreditsNavigatorImpl(
+        gh<_i130.RouterRef>(),
+        gh<_i884.SessionReader>(),
+      ),
     );
     gh.lazySingleton<_i748.CreatorsListNavigator>(
       () => _i536.CreatorsListNavigatorImpl(gh<_i130.RouterRef>()),
-    );
-    gh.lazySingleton<_i341.ComicsCastNavigator>(
-      () => _i390.ComicsCastNavigatorImpl(gh<_i130.RouterRef>()),
     );
     gh.lazySingleton<_i110.ComicsFilterPickerNavigator>(
       () => _i962.ComicsFilterPickerNavigatorImpl(gh<_i130.RouterRef>()),
@@ -150,6 +162,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i159.CreatorsBibliographyNavigator>(
       () => _i739.CreatorsBibliographyNavigatorImpl(gh<_i130.RouterRef>()),
+    );
+    gh.lazySingleton<_i815.StoriesDetailsNavigator>(
+      () => _i403.StoriesDetailsNavigatorImpl(
+        gh<_i130.RouterRef>(),
+        gh<_i884.SessionReader>(),
+      ),
     );
     return this;
   }

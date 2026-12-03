@@ -74,7 +74,7 @@
       "ownership": "managed"
     },
     "lib/src/presentation/bloc/issue_favourite_bloc.dart": {
-      "hash": "06a9423d7b00a69a744b370486c80c958912dbe5e47fae6b071e124a2bfa77f5",
+      "hash": "4c915455f66684d52600a60194f10cd76875ed440e3900b3425ba5ae5b0bb348",
       "ownership": "managed"
     },
     "lib/src/presentation/bloc/issue_favourite_event.dart": {

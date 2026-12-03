@@ -166,6 +166,18 @@ final class MomentFavouriteBloc
     );
   }
 
+  /// The app's sign-in for this tap. A navigator that fails (throws) is
+  /// reported and counts as "not signed in", so the toggle never stays in
+  /// `signingIn` (T-0087).
+  Future<bool> _signIn() async {
+    try {
+      return await _navigator.requestSignIn();
+    } on Object catch (error, stackTrace) {
+      addError(error, stackTrace);
+      return false;
+    }
+  }
+
   Future<void> _toggle(Emitter<MomentFavouriteState> emit) async {
     var current = switch (state) {
       _Ready(:final favourite) || _SaveFailed(:final favourite) => favourite,
@@ -173,7 +185,7 @@ final class MomentFavouriteBloc
     };
     if (!_session.isSignedIn) {
       emit(const MomentFavouriteState.signingIn());
-      if (!await _navigator.requestSignIn() || !_session.isSignedIn) {
+      if (!await _signIn() || !_session.isSignedIn) {
         _shownEpoch = _session.epoch;
         emit(const MomentFavouriteState.ready(favourite: false));
         return;
