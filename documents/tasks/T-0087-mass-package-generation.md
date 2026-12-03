@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress: **part 1 merged** 2026-12-03 `4787e11f`; part 2 (the waves) running |
+| Status | In Progress: part 1 merged `4787e11f`; **wave 1 merged** 2026-12-03 `1f88f278` (9 universe modules); wave 2 next |
 | Owner | crew: Engineer (Opus, worktree) |
 | Verification | ADR-0015: `/code-review`, one fix round, TL merge gates |
 | Branch | `fleet/T-0087-mass-package-generation` |
@@ -91,3 +91,22 @@ Go from 69 packages to the catalogue's size quickly. One command turns a catalog
 - The catalogue lists **89 unbuilt features**: LD 31, SC 19, FW 12, IX 9, DB 6, SR 6, ST 6.
 - Part 2 starts with wave 1 (the `universe` group), per the PO's stated order. The rules migration (plan 06) stays a plan until the PO decides.
 - 2026-12-03 (Engineer, wave 1 universe): 9 modules generated, lint clean, and passing (30 targets); 4 IX skipped; the gates are green; the flake check passes 32 of 32 targets over 20 runs (F-0087 §8).
+
+## Merge of wave 1 (TL)
+- 2026-12-03: wave 1 (`ffea5630`) adds 9 universe modules: `characters_powers`, `characters_appearances`, `characters_timeline`, `teams_list`, `teams_details`, `teams_roster`, `teams_builder`, `locations_list` and `locations_details`. The 4 IX modules were skipped by design.
+- `/code-review` (low) on `origin/main...ffea5630`: no findings.
+- Integrity checks passed:
+  - no test removed;
+  - `// ignore` comments appear only in generated files;
+  - the lockfiles and the patch queue are unchanged;
+  - no `l10n.yaml`.
+
+  The one changed existing test (`route_spec_test.dart`, the T-0079 join test) now brings the repo's generated universe flows into its root and still asserts that a joining flow leaves no trace when removed.
+- The TL merged `--no-ff` (`1f88f278`). Gates on the merge result:
+  - `rules_fork.sh check` and `tool/gen.sh --check --all` (89 packages) pass;
+  - **280/280** with `--lockfile_mode=error`, lint, `mc_arch_check`, the sim build, the format gate and provenance pass;
+  - `T-0065-AC5_gates.sh` and `tool/perf` unit tests pass;
+  - `wire`, `buildgen`, `check --all`, `spec lint --all`, `gen --check` and `fixtures --check` are clean;
+  - the tree is clean.
+- The engineer's 20-run uncached flake check on 32 new and affected targets passed.
+- Tree after wave 1: 80 packages, 20 features. Source: 37,276 hand and 10,304 scaffold. Tests: 62,145 hand and 5,739 scaffold. About 47,500 lines are committed generated code. Each generated module adds about 480 to 625 scaffold source lines, 265 to 445 scaffold test lines and about 1,260 generated lines.

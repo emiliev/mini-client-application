@@ -12,7 +12,7 @@ _Last updated: 2026-12-03 by Tech Lead_
 | **Verification** | Lean since 2026-11-27 ([ADR-0015](adr/0015-lean-verification.md)): no feature goldens, no mutation testing; it compiles and the tests pass |
 | **CI** | GitHub Actions (`.github/workflows/ci.yml`, `tool/ci/ci.sh`, 11 gates) on `main`, `fleet/**`, PRs and on demand; cold 44 min, warm 25 min (T-0068) |
 | **Merge gate** | TL `/code-review` (one fix round, important findings only), then the TL merge gates on the merge result ([ADR-0015](adr/0015-lean-verification.md)) |
-| **Active crew** | T-0087 (Opus): generation wave 1 (the `universe` group). Campaign 2 (T-0089) and the rules migration (plan 06) are queued |
+| **Active crew** | T-0087 (Opus): wave 1 merged; wave 2 (the `publishing` group) starts after a TL perf window on the 80-package tree |
 
 ## Now
 - Foundation wave done: T-0017 to T-0026 merged.
@@ -30,6 +30,7 @@ _Last updated: 2026-12-03 by Tech Lead_
 - **T-0042 merged:** `tool/ide_sync` puts generated code in the checkout, so the IDE, `fvm flutter run`, the debugger and hot reload work (README "Developing").
 - **T-0041 merged: `comics_details`, the second exemplar (SC).** A comic's page with cover, facts (localised), creators, cast, and a favourite that asks you to sign in. It is reachable from the characters preview and by `miniclient://app/comics/<id>`.
 - **SR/FW prerequisites merged:** search fixtures (T-0043), DS inputs (T-0044), the forms and wizard kit (T-0045), library fixtures (T-0047).
+- **T-0087 wave 1 merged: 9 universe modules.** The tree has 80 packages, 20 features and 280 tests. The generator got nothing wrong in this wave. 80 features are unbuilt: 71 generatable and 9 interactive ones that need hand-written engines.
 - **T-0087 part 1 merged: the mass-generation tooling.** `catalogue.yaml` (the plan's 172 rows), `mcgen spec synth`, `mcgen fixtures` (two new fixture packages), `wave.sh`, and `wire` routing for settings flows ([F-0087](findings/F-0087-mass-generation.md)). 89 features are unbuilt: LD 31, SC 19, FW 12, IX 9, DB 6, SR 6, ST 6. Wave 1 is running.
 - **Campaign 2, first result ([F-0089](findings/F-0089-clean-builds-after-committed-codegen.md)):** clean builds after T-0086, three repeats each on AC. Sim app 74.1 → **43.9 s** and 13.9 → **4.1 GiB**; device framework 68.4 → **17.4 s** and 12.7 → **2.1 GiB**; tests 157 → **116 s** and 21.2 → **10.9 GiB** (5.1 GiB with `budget16`); lint 94 → **62 s** and 22.2 → **10.7 GiB**; warm null build 3.35 → **0.20 s**. The `DartKernel` workers are now the largest memory consumer. The rest of campaign 2 is T-0089.
 - **T-0086 merged: generated code is committed (ADR-0019).** No Bazel action runs a code generator; 189 generated files (36k counted lines) are sources; the patch queue holds one patch. App and test outputs are unchanged. Actions: sim app 92,699 → 6,193; device framework 86,920 → 284; lint 157,670 → 62,733. `tool/gen.sh --check --all` is a merge gate, not a CI gate ([F-0086](findings/F-0086-committed-generated-code.md)).
