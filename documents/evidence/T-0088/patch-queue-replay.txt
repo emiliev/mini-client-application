@@ -1,0 +1,78 @@
+# T-0088 patch-queue replay on the target (e82c860a), queue as on origin/main b3eca6eb (0001 to 0004)
+
+## 1. tool/rules_fork.sh check, as is (pins edited in a scratch MODULE.bazel; MC_PIN_CACHE and MC_FORK_DIR under /tmp)
+rules_fork: patch 0001-feat-ext-add-a-retrofit_generator-shim-and-retrofit_.patch does not apply strictly on pin e82c860affa0 (ai_rules_dart):
+  error: patch failed: README.md:484
+  error: README.md: patch does not apply
+  error: dart/ext/pubspec.lock: does not exist in index
+  error: dart/ext/pubspec.yaml: does not exist in index
+  error: dart/tests/BUILD.bazel: does not exist in index
+  error: docs/BUILD.bazel: does not exist in index
+  error: docs/ext.md: does not exist in index
+  hint: Use 'git am --show-current-patch=diff' to see the failed patch
+  hint: When you have resolved this problem, run "git am --continue".
+  hint: If you prefer to skip this patch, run "git am --skip" instead.
+  hint: To restore the original branch and stop patching, run "git am --abort".
+  hint: Disable this message with "git config set advice.mergeConflict false"
+  Patch failed at 0001 feat(ext): add a retrofit_generator shim and `retrofit_library` macro
+check ai_rules_flutter: queue empty, OK
+
+## 2. Each patch alone with git am (strict, then -3), re-rooted with --directory=rules_dart on the target;
+##    control: the same patch alone on the old pin e7163aab (0002 and 0003 need 0001 first, so they fail alone there by design)
+e82c860a 0001-feat-ext-add-a-retrofit_generator-shim-and-retrofit_.patch: STRICT FAIL
+    error: patch failed: rules_dart/README.md:484
+    error: rules_dart/README.md: patch does not apply
+    error: patch failed: rules_dart/dart/ext/pubspec.lock:217
+    error: rules_dart/dart/ext/pubspec.lock: patch does not apply
+    error: patch failed: rules_dart/dart/ext/pubspec.yaml:24
+    error: rules_dart/dart/ext/pubspec.yaml: patch does not apply
+    error: patch failed: rules_dart/dart/tests/BUILD.bazel:66
+    error: rules_dart/dart/tests/BUILD.bazel: patch does not apply
+    error: patch failed: rules_dart/docs/BUILD.bazel:19
+    error: rules_dart/docs/BUILD.bazel: patch does not apply
+    error: rules_dart/docs/ext.md: does not exist in index
+    3-way: FAIL
+    error: Failed to merge in the changes.
+e82c860a 0002-ext-injectable-two-stage.patch: STRICT FAIL
+    error: patch failed: rules_dart/dart/ext/pubspec.yaml:22
+    error: rules_dart/dart/ext/pubspec.yaml: patch does not apply
+    error: rules_dart/docs/ext.md: does not exist in index
+    3-way: FAIL
+    error: sha1 information is lacking or useless (rules_dart/dart/ext/pubspec.lock).
+    error: could not build fake ancestor
+e82c860a 0003-ext-bdd-generator.patch: STRICT FAIL
+    error: patch failed: rules_dart/dart/ext/pubspec.lock:49
+    error: rules_dart/dart/ext/pubspec.lock: patch does not apply
+    error: patch failed: rules_dart/dart/ext/pubspec.yaml:17
+    error: rules_dart/dart/ext/pubspec.yaml: patch does not apply
+    3-way: FAIL
+    error: sha1 information is lacking or useless (rules_dart/dart/ext/pubspec.lock).
+    error: could not build fake ancestor
+e82c860a 0004-perf-analyze-stage-each-external-package-once-shared.patch: STRICT FAIL
+    error: patch failed: rules_dart/dart/private/BUILD.bazel:84
+    error: rules_dart/dart/private/BUILD.bazel: patch does not apply
+    error: patch failed: rules_dart/dart/private/dart_analyze_aspect.bzl:503
+    error: rules_dart/dart/private/dart_analyze_aspect.bzl: patch does not apply
+    error: patch failed: rules_dart/dart/private/project_staging.bzl:27
+    error: rules_dart/dart/private/project_staging.bzl: patch does not apply
+    error: patch failed: rules_dart/dart/tests/BUILD.bazel:63
+    error: rules_dart/dart/tests/BUILD.bazel: patch does not apply
+    3-way: FAIL
+    error: sha1 information is lacking or useless (rules_dart/dart/tests/BUILD.bazel).
+    error: could not build fake ancestor
+e7163aab 0001-feat-ext-add-a-retrofit_generator-shim-and-retrofit_.patch: STRICT OK
+e7163aab 0002-ext-injectable-two-stage.patch: STRICT FAIL
+    error: patch failed: dart/ext/pubspec.yaml:22
+    error: dart/ext/pubspec.yaml: patch does not apply
+    error: patch failed: docs/ext.md:47
+    error: docs/ext.md: patch does not apply
+    3-way: FAIL
+    error: sha1 information is lacking or useless (dart/ext/pubspec.lock).
+    error: could not build fake ancestor
+e7163aab 0003-ext-bdd-generator.patch: STRICT FAIL
+    error: patch failed: dart/ext/pubspec.lock:217
+    error: dart/ext/pubspec.lock: patch does not apply
+    3-way: FAIL
+    error: sha1 information is lacking or useless (dart/ext/pubspec.lock).
+    error: could not build fake ancestor
+e7163aab 0004-perf-analyze-stage-each-external-package-once-shared.patch: STRICT OK

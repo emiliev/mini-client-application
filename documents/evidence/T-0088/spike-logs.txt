@@ -1,0 +1,421 @@
+# T-0088 spike logs (errors and summaries only; counts, no timings)
+# Tree: origin/main b3eca6eb (before T-0086). Pins: both modules at e82c860a with strip_prefix; queue emptied.
+
+################ spike-1-nobuild
+   2 Error: file '@rules_dart//dart:defs.bzl' does not contain symbol 'dart_codegen'
+   2 ERROR: Traceback (most recent call last):
+   1 INFO: 0 processes.
+   1 ERROR: package contains errors: spike/retrofit_api
+   1 ERROR: package contains errors: spike/api_envelope
+   1 ERROR: error loading package 'utility/mc_test_steps': Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_paging': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_forms': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_formatters': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_platform': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_feature_flags': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_appearance': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_api_client': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'spike/di_sample': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'spike/bdd_sample/test/negative': Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'feature/trivia/trivia_quiz': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'feature/store/store_home': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'feature/settings/settings_home': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'feature/settings/settings_appearance': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'feature/library/library_reading_list_editor': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'feature/discovery/discovery_search': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'feature/comics/comics_details': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'feature/characters/characters_search': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'feature/characters/characters_list': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'feature/characters/characters_details': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'feature/auth/auth_signin': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'app/wiring/universe_wiring': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'app/wiring/publishing_wiring': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'app/wiring/library_wiring': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'app/wiring/discovery_wiring': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'app/wiring/commerce_wiring': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'app/wiring/chronicle_wiring': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'app/wiring/account_wiring': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error evaluating module extension @@ai_rules_flutter+//flutter:extensions.bzl%flutter
+   1 ERROR: Build did NOT complete successfully
+   1 ERROR: <output_base>/external/ai_rules_flutter+/flutter/private/flutter_l10n_repo.bzl:331:13: Traceback (most recent call last):
+   1 	File "<worktree>/spike/retrofit_api/BUILD.bazel", line 9, column 37, in <toplevel>
+   1 	File "<worktree>/spike/api_envelope/BUILD.bazel", line 4, column 37, in <toplevel>
+   1 	File "<output_base>/external/ai_rules_flutter+/flutter/private/flutter_l10n_repo.bzl", line 348, column 25, in register_l10n_repos
+   1 	File "<output_base>/external/ai_rules_flutter+/flutter/private/flutter_l10n_repo.bzl", line 331, column 13, in _check_dart_projects
+   1 	File "<output_base>/external/ai_rules_flutter+/flutter/extensions.bzl", line 1001, column 24, in _toolchain_extension
+
+################ spike-2-nobuild
+   4 Error: file '@rules_dart//dart:defs.bzl' does not contain symbol 'dart_codegen'
+   4 ERROR: Traceback (most recent call last):
+   3 ERROR: error loading package 'feature/characters/characters_search': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   3 ERROR: error loading package 'feature/characters/characters_list': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   3 ERROR: error loading package 'feature/characters/characters_details': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 Error: file '@rules_flutter//flutter:defs.bzl' does not contain symbol 'flutter_gen_l10n'
+   2 Error: file '@rules_flutter//flutter:defs.bzl' does not contain symbol 'flutter_font_family'
+   2 ERROR: error loading package 'utility/mc_test_steps': Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_paging': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_formatters': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_feature_flags': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_appearance': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_api_client': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_analytics': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'feature/trivia/trivia_quiz': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/store/store_home': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/settings/settings_home': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/settings/settings_appearance': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/library/library_reading_list_editor': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/discovery/discovery_search': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/comics/comics_details': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/auth/auth_signin': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'app/wiring/universe_wiring': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'app/wiring/app_core': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: <worktree>/app/sandbox/universe_sandbox/BUILD.bazel:40:14: error loading package 'feature/characters/characters_search': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'? and referenced by '//app/sandbox/universe_sandbox:universe_sandbox_
+   2 ERROR: <worktree>/app/sandbox/universe_sandbox/BUILD.bazel:40:14: error loading package 'feature/characters/characters_details': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'? and referenced by '//app/sandbox/universe_sandbox:universe_sandbox
+   2 ERROR: <worktree>/app/sandbox/universe_sandbox/BUILD.bazel:40:14: error loading package 'app/wiring/app_core': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'? and referenced by '//app/sandbox/universe_sandbox:universe_sandbox
+   2 	File "<worktree>/utility/mc_l10n_core/BUILD.bazel", line 1, column 43, in <toplevel>
+   2 	File "<worktree>/utility/mc_ds_theme/BUILD.bazel", line 1, column 43, in <toplevel>
+   2 	File "<worktree>/spike/retrofit_api/BUILD.bazel", line 9, column 37, in <toplevel>
+   2 	File "<worktree>/spike/api_envelope/BUILD.bazel", line 4, column 37, in <toplevel>
+   1 INFO: Found 61 targets...
+   1 INFO: Analyzed 114 targets (307 packages loaded, 17189 targets configured, 1268 aspect applications).
+   1 INFO: 0 processes.
+   1 ERROR: package contains errors: utility/mc_l10n_core: Traceback (most recent call last):
+   1 ERROR: package contains errors: utility/mc_l10n_core
+   1 ERROR: package contains errors: utility/mc_fixtures_media: //utility/mc_fixtures_media:mc_fixtures_media: no such attribute 'assets' in 'flutter_library' rule
+   1 ERROR: package contains errors: utility/mc_fixtures_media
+   1 ERROR: package contains errors: utility/mc_ds_theme: Traceback (most recent call last):
+   1 ERROR: package contains errors: utility/mc_ds_theme
+   1 ERROR: package contains errors: spike/retrofit_api: Traceback (most recent call last):
+   1 ERROR: package contains errors: spike/retrofit_api
+   1 ERROR: package contains errors: spike/api_envelope: Traceback (most recent call last):
+   1 ERROR: package contains errors: spike/api_envelope
+   1 ERROR: package contains errors: app/sandbox/universe_sandbox: //app/sandbox/universe_sandbox:universe_sandbox_app: no such attribute 'assets' in 'flutter_application' rule
+   1 ERROR: package contains errors: app/sandbox/universe_sandbox
+   1 ERROR: no such package '@@ai_rules_dart+//dart/ext/bdd': BUILD file not found in directory 'dart/ext/bdd' of external repository @@ai_rules_dart+. Add a BUILD file to a directory to mark it as a package.
+   1 ERROR: error loading package 'utility/mc_forms': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_platform': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_library': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_editorial': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_discovery': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_commerce': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_comics': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_characters': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_ds_overlays': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_ds_inputs': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_ds_forms': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_ds_charts': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'spike/hello': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+
+################ spike-3-build
+   4 Error: file '@rules_dart//dart:defs.bzl' does not contain symbol 'dart_codegen'
+   4 ERROR: Traceback (most recent call last):
+   3 ERROR: error loading package 'feature/characters/characters_search': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   3 ERROR: error loading package 'feature/characters/characters_list': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   3 ERROR: error loading package 'feature/characters/characters_details': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 Error: file '@rules_flutter//flutter:defs.bzl' does not contain symbol 'flutter_gen_l10n'
+   2 Error: file '@rules_flutter//flutter:defs.bzl' does not contain symbol 'flutter_font_family'
+   2 ERROR: error loading package 'utility/mc_test_steps': Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_paging': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_formatters': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_feature_flags': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_appearance': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_api_client': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_analytics': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'feature/trivia/trivia_quiz': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/store/store_home': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/settings/settings_home': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/settings/settings_appearance': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/library/library_reading_list_editor': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/discovery/discovery_search': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/comics/comics_details': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/auth/auth_signin': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'app/wiring/universe_wiring': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'app/wiring/app_core': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: <worktree>/app/sandbox/universe_sandbox/BUILD.bazel:40:14: error loading package 'feature/characters/characters_search': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'? and referenced by '//app/sandbox/universe_sandbox:universe_sandbox_
+   2 ERROR: <worktree>/app/sandbox/universe_sandbox/BUILD.bazel:40:14: error loading package 'feature/characters/characters_details': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'? and referenced by '//app/sandbox/universe_sandbox:universe_sandbox
+   2 ERROR: <worktree>/app/sandbox/universe_sandbox/BUILD.bazel:40:14: error loading package 'app/wiring/app_core': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'? and referenced by '//app/sandbox/universe_sandbox:universe_sandbox
+   2 	File "<worktree>/utility/mc_l10n_core/BUILD.bazel", line 1, column 43, in <toplevel>
+   2 	File "<worktree>/utility/mc_ds_theme/BUILD.bazel", line 1, column 43, in <toplevel>
+   2 	File "<worktree>/spike/retrofit_api/BUILD.bazel", line 9, column 37, in <toplevel>
+   2 	File "<worktree>/spike/api_envelope/BUILD.bazel", line 4, column 37, in <toplevel>
+   1 org-dartlang-root:///external/ai_rules_flutter++flutter+pub_deps__dio/lib/src/progress_stream/browser_progress_stream.dart:1:1: Error: Not found: 'package:dio_web_adapter/dio_web_adapter.dart'
+   1 org-dartlang-root:///external/ai_rules_flutter++flutter+pub_deps__dio/lib/src/multipart_file/browser_multipart_file.dart:1:1: Error: Not found: 'package:dio_web_adapter/dio_web_adapter.dart'
+   1 org-dartlang-root:///external/ai_rules_flutter++flutter+pub_deps__dio/lib/src/dio/dio_for_browser.dart:1:1: Error: Not found: 'package:dio_web_adapter/dio_web_adapter.dart'
+   1 org-dartlang-root:///external/ai_rules_flutter++flutter+pub_deps__dio/lib/src/compute/compute_web.dart:7:1: Error: Not found: 'package:dio_web_adapter/dio_web_adapter.dart'
+   1 org-dartlang-root:///external/ai_rules_flutter++flutter+pub_deps__dio/lib/src/compute/compute_web.dart:3:8: Error: Not found: 'package:dio_web_adapter/dio_web_adapter.dart'
+   1 org-dartlang-root:///external/ai_rules_flutter++flutter+pub_deps__dio/lib/src/compute/compute_web.dart:15:30: Error: Method not found: 'compute'.
+   1 org-dartlang-root:///external/ai_rules_flutter++flutter+pub_deps__dio/lib/src/adapters/browser_adapter.dart:1:1: Error: Not found: 'package:dio_web_adapter/dio_web_adapter.dart'
+   1 INFO: Found 61 targets...
+   1 INFO: Build succeeded for only 56 of 114 top-level targets
+   1 INFO: Analyzed 114 targets (270 packages loaded, 17189 targets configured, 1268 aspect applications).
+   1 INFO: 620 processes: 4 disk cache hit, 253 internal, 81 darwin-sandbox, 282 worker.
+   1 Error: Couldn't resolve the package 'dio_web_adapter' in 'package:dio_web_adapter/dio_web_adapter.dart'.
+   1 ERROR: package contains errors: utility/mc_l10n_core: Traceback (most recent call last):
+   1 ERROR: package contains errors: utility/mc_l10n_core
+   1 ERROR: package contains errors: utility/mc_fixtures_media: //utility/mc_fixtures_media:mc_fixtures_media: no such attribute 'assets' in 'flutter_library' rule
+   1 ERROR: package contains errors: utility/mc_fixtures_media
+   1 ERROR: package contains errors: utility/mc_ds_theme: Traceback (most recent call last):
+   1 ERROR: package contains errors: utility/mc_ds_theme
+   1 ERROR: package contains errors: spike/retrofit_api: Traceback (most recent call last):
+   1 ERROR: package contains errors: spike/retrofit_api
+   1 ERROR: package contains errors: spike/api_envelope: Traceback (most recent call last):
+   1 ERROR: package contains errors: spike/api_envelope
+   1 ERROR: package contains errors: app/sandbox/universe_sandbox: //app/sandbox/universe_sandbox:universe_sandbox_app: no such attribute 'assets' in 'flutter_application' rule
+   1 ERROR: package contains errors: app/sandbox/universe_sandbox
+   1 ERROR: no such package '@@ai_rules_dart+//dart/ext/bdd': BUILD file not found in directory 'dart/ext/bdd' of external repository @@ai_rules_dart+. Add a BUILD file to a directory to mark it as a package.
+   1 ERROR: error loading package 'utility/mc_forms': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_platform': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_library': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_editorial': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+
+################ spike-4-build
+   4 Error: file '@rules_dart//dart:defs.bzl' does not contain symbol 'dart_codegen'
+   3 ERROR: error loading package 'feature/characters/characters_search': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   3 ERROR: error loading package 'feature/characters/characters_list': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   3 ERROR: error loading package 'feature/characters/characters_details': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_test_steps': Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_paging': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_formatters': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_feature_flags': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_appearance': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_api_client': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_analytics': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'feature/trivia/trivia_quiz': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/store/store_home': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/settings/settings_home': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/settings/settings_appearance': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/library/library_reading_list_editor': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/discovery/discovery_search': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/comics/comics_details': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/auth/auth_signin': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'app/wiring/universe_wiring': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'app/wiring/app_core': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: Traceback (most recent call last):
+   2 ERROR: <worktree>/app/sandbox/universe_sandbox/BUILD.bazel:40:14: error loading package 'feature/characters/characters_search': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'? and referenced by '//app/sandbox/universe_sandbox:universe_sandbox_
+   2 ERROR: <worktree>/app/sandbox/universe_sandbox/BUILD.bazel:40:14: error loading package 'feature/characters/characters_details': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'? and referenced by '//app/sandbox/universe_sandbox:universe_sandbox
+   2 ERROR: <worktree>/app/sandbox/universe_sandbox/BUILD.bazel:40:14: error loading package 'app/wiring/app_core': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'? and referenced by '//app/sandbox/universe_sandbox:universe_sandbox
+   2 	File "<worktree>/spike/retrofit_api/BUILD.bazel", line 9, column 37, in <toplevel>
+   2 	File "<worktree>/spike/api_envelope/BUILD.bazel", line 4, column 37, in <toplevel>
+   1 org-dartlang-root:///external/ai_rules_flutter++flutter+pub_deps__dio/lib/src/progress_stream/browser_progress_stream.dart:1:1: Error: Not found: 'package:dio_web_adapter/dio_web_adapter.dart'
+   1 org-dartlang-root:///external/ai_rules_flutter++flutter+pub_deps__dio/lib/src/multipart_file/browser_multipart_file.dart:1:1: Error: Not found: 'package:dio_web_adapter/dio_web_adapter.dart'
+   1 org-dartlang-root:///external/ai_rules_flutter++flutter+pub_deps__dio/lib/src/dio/dio_for_browser.dart:1:1: Error: Not found: 'package:dio_web_adapter/dio_web_adapter.dart'
+   1 org-dartlang-root:///external/ai_rules_flutter++flutter+pub_deps__dio/lib/src/compute/compute_web.dart:7:1: Error: Not found: 'package:dio_web_adapter/dio_web_adapter.dart'
+   1 org-dartlang-root:///external/ai_rules_flutter++flutter+pub_deps__dio/lib/src/compute/compute_web.dart:3:8: Error: Not found: 'package:dio_web_adapter/dio_web_adapter.dart'
+   1 org-dartlang-root:///external/ai_rules_flutter++flutter+pub_deps__dio/lib/src/compute/compute_web.dart:15:30: Error: Method not found: 'compute'.
+   1 org-dartlang-root:///external/ai_rules_flutter++flutter+pub_deps__dio/lib/src/adapters/browser_adapter.dart:1:1: Error: Not found: 'package:dio_web_adapter/dio_web_adapter.dart'
+   1 INFO: Found 83 targets...
+   1 INFO: Build succeeded for only 78 of 123 top-level targets
+   1 INFO: Analyzed 123 targets (313 packages loaded, 17242 targets configured, 1354 aspect applications).
+   1 INFO: 199 processes: 584 action cache hit, 106 internal, 42 darwin-sandbox, 51 worker.
+   1 Error: Couldn't resolve the package 'dio_web_adapter' in 'package:dio_web_adapter/dio_web_adapter.dart'.
+   1 ERROR: package contains errors: utility/mc_fixtures_media: //utility/mc_fixtures_media:mc_fixtures_media: no such attribute 'assets' in 'flutter_library' rule
+   1 ERROR: package contains errors: utility/mc_fixtures_media
+   1 ERROR: package contains errors: spike/retrofit_api: Traceback (most recent call last):
+   1 ERROR: package contains errors: spike/retrofit_api
+   1 ERROR: package contains errors: spike/api_envelope: Traceback (most recent call last):
+   1 ERROR: package contains errors: spike/api_envelope
+   1 ERROR: package contains errors: app/sandbox/universe_sandbox: //app/sandbox/universe_sandbox:universe_sandbox_app: no such attribute 'assets' in 'flutter_application' rule
+   1 ERROR: package contains errors: app/sandbox/universe_sandbox
+   1 ERROR: no such package '@@ai_rules_dart+//dart/ext/bdd': BUILD file not found in directory 'dart/ext/bdd' of external repository @@ai_rules_dart+. Add a BUILD file to a directory to mark it as a package.
+   1 ERROR: error loading package 'utility/mc_forms': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_platform': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_library': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_editorial': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_discovery': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_commerce': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_comics': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_characters': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_ds_overlays': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_ds_inputs': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_ds_forms': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_ds_charts': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+
+################ spike-5-build
+   4 Error: file '@rules_dart//dart:defs.bzl' does not contain symbol 'dart_codegen'
+   3 ERROR: error loading package 'feature/characters/characters_search': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   3 ERROR: error loading package 'feature/characters/characters_list': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   3 ERROR: error loading package 'feature/characters/characters_details': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_test_steps': Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_paging': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_formatters': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_feature_flags': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_appearance': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_api_client': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_analytics': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'feature/trivia/trivia_quiz': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/store/store_home': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/settings/settings_home': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/settings/settings_appearance': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/library/library_reading_list_editor': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/discovery/discovery_search': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/comics/comics_details': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/auth/auth_signin': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'app/wiring/universe_wiring': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'app/wiring/app_core': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: Traceback (most recent call last):
+   2 ERROR: <worktree>/app/sandbox/universe_sandbox/BUILD.bazel:40:14: error loading package 'feature/characters/characters_search': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'? and referenced by '//app/sandbox/universe_sandbox:universe_sandbox_
+   2 ERROR: <worktree>/app/sandbox/universe_sandbox/BUILD.bazel:40:14: error loading package 'feature/characters/characters_details': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'? and referenced by '//app/sandbox/universe_sandbox:universe_sandbox
+   2 ERROR: <worktree>/app/sandbox/universe_sandbox/BUILD.bazel:40:14: error loading package 'app/wiring/app_core': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'? and referenced by '//app/sandbox/universe_sandbox:universe_sandbox
+   2 	File "<worktree>/spike/retrofit_api/BUILD.bazel", line 9, column 37, in <toplevel>
+   2 	File "<worktree>/spike/api_envelope/BUILD.bazel", line 4, column 37, in <toplevel>
+   1 INFO: Found 83 targets...
+   1 INFO: Build succeeded for only 83 of 123 top-level targets
+   1 INFO: Analyzed 123 targets (257 packages loaded, 15927 targets configured, 1440 aspect applications).
+   1 INFO: 113 processes: 694 action cache hit, 64 internal, 19 darwin-sandbox, 30 worker.
+   1 ERROR: package contains errors: utility/mc_fixtures_media: //utility/mc_fixtures_media:mc_fixtures_media: no such attribute 'assets' in 'flutter_library' rule
+   1 ERROR: package contains errors: utility/mc_fixtures_media
+   1 ERROR: package contains errors: spike/retrofit_api: Traceback (most recent call last):
+   1 ERROR: package contains errors: spike/retrofit_api
+   1 ERROR: package contains errors: spike/api_envelope: Traceback (most recent call last):
+   1 ERROR: package contains errors: spike/api_envelope
+   1 ERROR: package contains errors: app/sandbox/universe_sandbox: //app/sandbox/universe_sandbox:universe_sandbox_app: no such attribute 'assets' in 'flutter_application' rule
+   1 ERROR: package contains errors: app/sandbox/universe_sandbox
+   1 ERROR: no such package '@@ai_rules_dart+//dart/ext/bdd': BUILD file not found in directory 'dart/ext/bdd' of external repository @@ai_rules_dart+. Add a BUILD file to a directory to mark it as a package.
+   1 ERROR: error loading package 'utility/mc_forms': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_platform': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_library': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_editorial': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_discovery': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_commerce': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_comics': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_characters': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_ds_overlays': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_ds_inputs': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_ds_forms': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_ds_charts': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'spike/hello': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'spike/di_sample': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'spike/bdd_sample/test/negative': Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'spike/bdd_sample': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'app/wiring/publishing_wiring': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'app/wiring/library_wiring': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'app/wiring/discovery_wiring': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'app/wiring/commerce_wiring': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+
+################ spike-6-test
+   4 Error: file '@rules_dart//dart:defs.bzl' does not contain symbol 'dart_codegen'
+   3 ERROR: error loading package 'feature/characters/characters_search': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   3 ERROR: error loading package 'feature/characters/characters_list': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   3 ERROR: error loading package 'feature/characters/characters_details': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_test_steps': Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_paging': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_formatters': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_feature_flags': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_appearance': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_api_client': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'utility/mc_analytics': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: error loading package 'feature/trivia/trivia_quiz': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/store/store_home': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/settings/settings_home': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/settings/settings_appearance': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/library/library_reading_list_editor': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/discovery/discovery_search': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/comics/comics_details': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'feature/auth/auth_signin': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'app/wiring/universe_wiring': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   2 ERROR: error loading package 'app/wiring/app_core': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   2 ERROR: Traceback (most recent call last):
+   2 ERROR: <worktree>/app/sandbox/universe_sandbox/BUILD.bazel:40:14: error loading package 'feature/characters/characters_search': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'? and referenced by '//app/sandbox/universe_sandbox:universe_sandbox_
+   2 ERROR: <worktree>/app/sandbox/universe_sandbox/BUILD.bazel:40:14: error loading package 'feature/characters/characters_details': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'? and referenced by '//app/sandbox/universe_sandbox:universe_sandbox
+   2 ERROR: <worktree>/app/sandbox/universe_sandbox/BUILD.bazel:40:14: error loading package 'app/wiring/app_core': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'? and referenced by '//app/sandbox/universe_sandbox:universe_sandbox
+   2 	File "<worktree>/spike/retrofit_api/BUILD.bazel", line 9, column 37, in <toplevel>
+   2 	File "<worktree>/spike/api_envelope/BUILD.bazel", line 4, column 37, in <toplevel>
+   1 INFO: Found 41 targets and 42 test targets...
+   1 INFO: Build succeeded for only 83 of 123 top-level targets
+   1 INFO: Analyzed 123 targets (0 packages loaded, 0 targets configured).
+   1 INFO: 335 processes: 152 internal, 43 darwin-sandbox, 140 worker.
+   1 FAIL: //utility/mc_config:bundled_config_test (Exit 1) (see <output_base>/execroot/_main/bazel-out/darwin_arm64-fastbuild-ST-5d9b44f4dbf9/testlogs/utility/mc_config/bundled_config_test/test.log)
+   1 Executed 42 out of 42 tests: 41 tests pass and 1 fails locally.
+   1 ERROR: package contains errors: utility/mc_fixtures_media: //utility/mc_fixtures_media:mc_fixtures_media: no such attribute 'assets' in 'flutter_library' rule
+   1 ERROR: package contains errors: utility/mc_fixtures_media
+   1 ERROR: package contains errors: spike/retrofit_api: Traceback (most recent call last):
+   1 ERROR: package contains errors: spike/retrofit_api
+   1 ERROR: package contains errors: spike/api_envelope: Traceback (most recent call last):
+   1 ERROR: package contains errors: spike/api_envelope
+   1 ERROR: package contains errors: app/sandbox/universe_sandbox: //app/sandbox/universe_sandbox:universe_sandbox_app: no such attribute 'assets' in 'flutter_application' rule
+   1 ERROR: package contains errors: app/sandbox/universe_sandbox
+   1 ERROR: no such package '@@ai_rules_dart+//dart/ext/bdd': BUILD file not found in directory 'dart/ext/bdd' of external repository @@ai_rules_dart+. Add a BUILD file to a directory to mark it as a package.
+   1 ERROR: error loading package 'utility/mc_forms': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_platform': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_library': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_editorial': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_discovery': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_commerce': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_comics': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_fixtures_characters': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_ds_overlays': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_ds_inputs': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_ds_forms': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'utility/mc_ds_charts': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'spike/hello': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'spike/di_sample': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'spike/bdd_sample/test/negative': Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'spike/bdd_sample': at <worktree>/tool/bazel/defs.bzl:7:6: Label '@@ai_rules_dart+//dart/ext/bdd:defs.bzl' is invalid because 'dart/ext/bdd' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:bdd/defs.bzl'?
+   1 ERROR: error loading package 'app/wiring/publishing_wiring': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+   1 ERROR: error loading package 'app/wiring/library_wiring': Label '@@ai_rules_dart+//dart/ext/injectable:defs.bzl' is invalid because 'dart/ext/injectable' is not a package; perhaps you meant to put the colon here: '@@ai_rules_dart+//dart/ext:injectable/defs.bzl'?
+
+################ spike-7-ios
+   1 Target //spike/t0088_ios:t0088_ios up-to-date:
+   1 INFO: Found 1 target...
+   1 INFO: Build completed successfully, 412 total actions
+   1 INFO: Analyzed target //spike/t0088_ios:t0088_ios (110 packages loaded, 9776 targets configured, 122 aspect applications).
+   1 INFO: 412 processes: 21 action cache hit, 173 disk cache hit, 191 internal, 27 darwin-sandbox, 5 local, 16 worker.
+
+################ aquery summary, deps(//utility/mc_ds_buttons:buttons_test), target
+Mnemonics:
+  FlutterExtractLibraryTags: 1
+  DartAnalyze: 1
+  TestRunner: 1
+  DartAnalyzerSdkSummary: 1
+  Symlink: 1
+  FlutterAssets: 1
+  DartFormat: 1
+  DartFix: 1
+  FlutterAssetsToolKernel: 2
+  DartKernelLink: 2
+  DartModuleCompilerKernel: 2
+  FlutterAssetsToolSnapshot: 2
+  DartModuleCompilerSnapshot: 2
+  DartPatchSnapshot: 5
+  ExecutableSymlink: 8
+  DartCompile: 9
+  DartImportCheck: 11
+  RepoMappingManifest: 18
+  SourceSymlinkManifest: 18
+  RunfilesTree: 18
+  FileWrite: 23
+  DartAnalyzerSummary: 27
+  DartKernel: 134
+
+
+################ aquery summary, deps(//utility/mc_ds_buttons:buttons_test), origin/main b3eca6eb (old pins + queue)
+Mnemonics:
+  FlutterExtractLibraryTags: 1
+  DartAnalyze: 1
+  TestRunner: 1
+  DartAnalyzerSdkSummary: 1
+  DartFormat: 1
+  DartFix: 1
+  FlutterAssetBundle: 1
+  DartKernelLink: 2
+  FlutterShaderCompile: 2
+  ExecutableSymlink: 2
+  DartPatchSnapshot: 6
+  DartCompile: 10
+  RepoMappingManifest: 14
+  SourceSymlinkManifest: 14
+  RunfilesTree: 14
+  DartImportCheck: 19
+  DartCopyTree: 24
+  DartAnalyzerSummary: 27
+  DartKernel: 97
+  FileWrite: 121
+  Symlink: 4153
+
+
+################ restore check (origin/main tree, own output base)
+rules_fork.sh check: 4 patch(es) apply strictly on pin e7163aab8f91; ai_rules_flutter queue empty, OK
+INFO: Found 653 targets...
+INFO: 104341 processes: 2253 disk cache hit, 102088 internal.
+INFO: Build completed successfully, 104341 total actions
+--config=profile on origin/main: 2 errors, the same two %workspace% profile-path errors as on the target (not a rules change)

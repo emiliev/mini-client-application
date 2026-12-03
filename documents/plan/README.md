@@ -20,6 +20,7 @@ The codebase floor is **≥ 100 modules, ≥ 500k LOC, BDD tests** ([Q-006](../o
 | 03 | [Bazel integration](03-bazel-integration.md) | P3 | ~10k | Pins, patch queue, `.bazelrc` configs, `@pub_deps`, BUILD macros, **codegen per generator**, iOS assembly, IDE sync, spikes |
 | 04 | [Profiling, optimisation & upstream](04-profiling-optimization-upstream.md) | P4 | ~10k | KPIs and targets, scenario matrix, **budget16**, four correctness oracles, 23 experiment cards, upstream pipeline |
 | 05 | [Testing & BDD](05-testing-and-bdd.md) | P5 | ~10k | Tide's two test tiers, `mc_test_*` packages, BDD conventions and AC tags, Bazel test targets, e2e, verification at scale |
+| 06 | [Rules migration](06-rules-migration.md) | T-0088 | ~4k | Migrating to `rules_dart-v0.36.0` / `rules_flutter-v0.41.0` (the monorepo releases): the delta, the patch queue's fate, the spike, ordered steps with gates and rollback |
 
 Research inputs: [`../research/`](../research/).
 
