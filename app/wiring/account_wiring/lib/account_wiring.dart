@@ -9,6 +9,21 @@ export 'package:account_wiring/src/di/account_wiring_di_initializer.dart'
     show AccountWiringDIInitializer;
 export 'package:account_wiring/src/di/di_initializer.dart'
     show AccountNavigatorsDIInitializer;
+export 'package:account_wiring/src/routes/account_generated_routes.dart'
+    show
+        DeveloperFeatureFlagsRoute,
+        DeveloperMenuRoute,
+        DeveloperNetworkInspectorRoute,
+        ProfileAchievementsRoute,
+        ProfileAvatarPickerRoute,
+        ProfileOverviewRoute,
+        SettingsAccessibilityRoute,
+        SettingsLanguageRoute,
+        SettingsNotificationsRoute,
+        SettingsPrivacyRoute,
+        accountGeneratedRoutes;
+export 'package:account_wiring/src/routes/account_generated_targets.dart'
+    show AccountGeneratedRouteTargets;
 export 'package:account_wiring/src/routes/auth_routes.dart' show SignInRoute;
 export 'package:account_wiring/src/routes/route_targets.dart'
     show AccountRouteTargets;

@@ -37,6 +37,9 @@ workspace:
   - feature/creators/creators_details
   - feature/creators/creators_list
   - feature/creators/creators_search
+  - feature/developer/developer_feature_flags
+  - feature/developer/developer_menu
+  - feature/developer/developer_network_inspector
   - feature/discovery/discovery_search
   - feature/events/events_chronology
   - feature/events/events_details
@@ -55,13 +58,20 @@ workspace:
   - feature/news/news_article
   - feature/news/news_feed
   - feature/offline/offline_downloads
+  - feature/profile/profile_achievements
+  - feature/profile/profile_avatar_picker
+  - feature/profile/profile_overview
   - feature/series/series_details
   - feature/series/series_issues
   - feature/series/series_list
   - feature/series/series_progress
   - feature/series/series_search
+  - feature/settings/settings_accessibility
   - feature/settings/settings_appearance
   - feature/settings/settings_home
+  - feature/settings/settings_language
+  - feature/settings/settings_notifications
+  - feature/settings/settings_privacy
   - feature/store/store_home
   - feature/stories/stories_arcs
   - feature/stories/stories_details

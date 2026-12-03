@@ -1,0 +1,7 @@
+{
+  "@@locale": "de",
+  "settingsNotificationsTitle": "Benachrichtigungen",
+  "settingsNotificationsRowNewIssues": "Neue Ausgaben",
+  "settingsNotificationsRowEvents": "Ereignis-News",
+  "settingsNotificationsRowQuietHours": "Ruhezeiten"
+}

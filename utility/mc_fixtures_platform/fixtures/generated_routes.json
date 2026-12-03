@@ -1,0 +1,20 @@
+{
+  "generated": "mcgen fixtures, from tool/mcgen/catalogue.yaml (T-0087)",
+  "domains": [
+    {
+      "domain": "requests",
+      "routes": [
+        "GET /v1/requests",
+        "GET /v1/requests/:id"
+      ],
+      "scenarios": [
+        "requests.empty",
+        "requests.server_error"
+      ],
+      "fixture_sets": [
+        "platform.requests",
+        "platform.requests_empty"
+      ]
+    }
+  ]
+}

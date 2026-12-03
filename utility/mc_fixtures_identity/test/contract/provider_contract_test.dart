@@ -66,7 +66,12 @@ void main() {
         ], manifest['routes']);
         expect(IdentityMockDomain.routeManifest, manifest['routes']);
         expect(backend.scenarioNames.toList()..sort(), manifest['scenarios']);
-        expect(identityFixtureSets.keys, manifest['sets']);
+        // T-0087: the generated domains' sets are in
+        // fixtures/generated_routes.json (`mcgen fixtures`), not here.
+        expect([
+          for (final k in identityFixtureSets.keys)
+            if (!identityGeneratedFixtureSets.containsKey(k)) k,
+        ], manifest['sets']);
       },
     );
 

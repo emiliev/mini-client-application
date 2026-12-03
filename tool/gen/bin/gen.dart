@@ -10,12 +10,17 @@ import 'package:path/path.dart' as p;
 
 const _usage = '''
 usage: tool/gen.sh [--check] [-v] [--jobs N] (--all | <package dir>...)
+       tool/gen.sh --check --since <git ref>
        tool/gen.sh --scaffold <package dir>...
 
   <package dir>  a workspace member (feature/characters/characters_list)
   --all          every workspace member
   --check        regenerate in a temporary copy and fail naming every stale,
                  missing or orphaned generated file; writes nothing
+  --since REF    with --check: only the packages with a file changed since
+                 REF and every package that depends on them; a change to the
+                 generation itself (tool/gen, tool/build_runner_overlay,
+                 pubspec.lock, .fvmrc) checks all
   -v             with --check: show the first lines of each stale file's diff
   --jobs N       packages generated at once (default: cores / 2)
   --scaffold     write a stub for every step of the package's .feature
@@ -29,6 +34,7 @@ Future<void> main(List<String> args) async {
   var verbose = false;
   var keep = false;
   var scaffold = false;
+  String? since;
   var jobs = (Platform.numberOfProcessors / 2).ceil();
   final packages = <String>[];
   for (var i = 0; i < args.length; i++) {
@@ -44,6 +50,13 @@ Future<void> main(List<String> args) async {
         keep = true;
       case '--scaffold':
         scaffold = true;
+      case '--since':
+        since = i + 1 < args.length ? args[++i] : null;
+        if (since == null) {
+          stderr.write(_usage);
+          exitCode = 2;
+          return;
+        }
       case '--jobs':
         jobs = int.tryParse(i + 1 < args.length ? args[++i] : '') ?? 0;
         if (jobs < 1) {
@@ -67,7 +80,12 @@ Future<void> main(List<String> args) async {
     exitCode = _scaffold(root, packages);
     return;
   }
-  if (all == packages.isNotEmpty) {
+  if (since != null && (!check || all || packages.isNotEmpty)) {
+    stderr.write('gen: --since goes with --check alone\n$_usage');
+    exitCode = 2;
+    return;
+  }
+  if (since == null && all == packages.isNotEmpty) {
     stderr.write(_usage);
     exitCode = 2;
     return;
@@ -92,6 +110,7 @@ Future<void> main(List<String> args) async {
       jobs: jobs,
       verbose: verbose,
       keepWork: keep,
+      since: since,
     ),
   );
 }

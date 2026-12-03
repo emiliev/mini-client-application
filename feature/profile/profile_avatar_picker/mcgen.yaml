@@ -1,0 +1,138 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F053: Choose an avatar from bundled art; completes with a choice
+# Archetype SC/S, the shape of zz_sc_plain: a page by id and its favourite.
+# Seed 0x80874191f46fe1f8. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: profile_avatar_picker
+tier: feature
+archetype: section_detail
+ownership: mixed
+size_class: S
+description: "Choose an avatar from bundled art; completes with a choice (synthesised from the catalogue, resource avatars)."
+dev_deps: [mc_mocked_backend]
+entities:
+  - name: Avatar
+    doc: A avatar as this page shows it.
+    fields:
+      - {name: id, type: AvatarId}
+      - {name: name, type: String}
+      - {name: animated, type: bool}
+  - name: AvatarDto
+    json: true
+    doc: "One avatar as `GET /v1/avatars/:id` sends it (`mcgen fixtures`, resource avatars), as the page reads it."
+    fields:
+      - {name: id, type: int}
+      - {name: name, type: String}
+      - {name: animated, type: bool}
+navigator:
+  name: ProfileAvatarPickerNavigator
+  doc: What profile_avatar_picker needs from outside.
+  outbound: ["requestSignIn() -> bool"]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: profileAvatarPickerTitle
+      description: Title of the avatar page before the avatar has loaded.
+      text: {en: Avatar, de: Avatar}
+    - key: profileAvatarPickerLoading
+      description: Screen-reader label while the avatar loads.
+      text: {en: Loading the avatar, de: "Avatar: wird geladen"}
+    - key: profileAvatarPickerErrorTitle
+      description: "Title when the avatar fails to load; the reason and Retry follow."
+      text: {en: The avatar could not be loaded, de: Avatar konnte nicht geladen werden}
+    - key: profileAvatarPickerNotFoundTitle
+      description: Title when no avatar has the requested id.
+      text: {en: Avatar not found, de: Avatar nicht gefunden}
+    - key: profileAvatarPickerNotFoundMessage
+      description: Message below the not-found title.
+      text: {en: This avatar does not exist., de: Das gibt es nicht.}
+    - key: profileAvatarPickerFavouriteAdd
+      description: Favourite toggle while the avatar is not a favourite.
+      text: {en: Add to favourites, de: "Zu Favoriten hinzufügen"}
+    - key: profileAvatarPickerFavouriteRemove
+      description: Favourite toggle while the avatar is a favourite.
+      text: {en: Remove from favourites, de: Aus Favoriten entfernen}
+    - key: profileAvatarPickerFavouriteSaveFailed
+      description: Inline error below the toggle after a failed write.
+      text:
+        en: Your favourites could not be updated.
+        de: Deine Favoriten konnten nicht aktualisiert werden.
+    - key: profileAvatarPickerFavouriteLoadFailed
+      description: Inline error below the toggle when reading the favourite failed.
+      text: {en: Your favourites could not be checked., de: "Deine Favoriten konnten nicht geprüft werden."}
+bdd:
+  - feature: profile_avatar_picker
+    title: A avatar's page
+    description: |-
+      Choose an avatar from bundled art; completes with a choice. Fans open one
+      avatar, see it and favourite it.
+    background:
+      - "Given the backend serves {'identity.avatars'}"
+      - "And the backend serves {'identity.default'}"
+    scenarios:
+      - id: MC-profile_avatar_picker-01
+        title: The page loads the avatar
+        tags: [smoke]
+        steps:
+          - "When I open avatar {520029}"
+          - "Then the backend received {'GET /v1/avatars/520029'}"
+          - "And I see {'Jade Owl'}"
+          - "And I see {'Add to favourites'}"
+      - id: MC-profile_avatar_picker-02
+        title: An unknown avatar says so
+        steps: ["When I open avatar {522706}", "Then I see {'Avatar not found'}"]
+      - id: MC-profile_avatar_picker-03
+        title: A failed load offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/avatars/520029'} with {'server_error'}"
+          - "When I open avatar {520029}"
+          - "Then I see {'The avatar could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Jade Owl'}"
+      - id: MC-profile_avatar_picker-04
+        title: A signed-in reader favourites the avatar
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open avatar {520029}"
+          - "And I tap {'Add to favourites'}"
+          - "Then I see {'Remove from favourites'}"
+          - "And the favourite toggle shows {'Remove from favourites'} enabled and on"
+          - "And avatar {520029} is a favourite of {'collector@mini-client.test'}"
+          - "And the app announced {1} change to {'favourites'}"
+      - id: MC-profile_avatar_picker-05
+        title: Backing out of sign-in changes nothing and sends nothing
+        steps:
+          - "When I open avatar {520029}"
+          - "And I tap {'Add to favourites'}"
+          - And signing in is cancelled
+          - "Then I see {'Add to favourites'}"
+          - "And the app was asked to sign in {1} time"
+          - "And the backend received {0} requests for {'* /v1/me/favourites/:kind/:id'}"
+      - id: MC-profile_avatar_picker-06
+        title: In German the toggle comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - "When I open avatar {520029}"
+          - "Then I see {'Zu Favoriten hinzufügen'}"
+      - id: MC-profile_avatar_picker-07
+        title: Two pages of the same avatar agree on the favourite
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open avatar {520029} on two pages"
+          - "And I tap {'Add to favourites'} on page {1}"
+          - "Then page {2} shows {'Remove from favourites'}"
+options:
+  item: avatar
+  items: avatars
+  prefix: ProfileAvatarPicker
+  ids:
+    - {name: AvatarId, type: int}
+  entity: Avatar
+  title: name
+  item_path: "v1/avatars/{id}"
+  favourite_kind: avatar
+  tests:
+    fixture_sets: [identity.avatars]
+    env: {fixture_packages: mc_fixtures_identity, fixture_set_lists: identityFixtureSets, sample_id: "520029"}

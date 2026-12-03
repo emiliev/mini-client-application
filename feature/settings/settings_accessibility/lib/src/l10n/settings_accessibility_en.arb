@@ -1,0 +1,27 @@
+{
+  "@@locale": "en",
+  "settingsAccessibilityTitle": "Accessibility",
+  "@settingsAccessibilityTitle": {
+    "description": "The page title."
+  },
+  "settingsAccessibilityDensityHeader": "Density",
+  "@settingsAccessibilityDensityHeader": {
+    "description": "Header of the density choice."
+  },
+  "settingsAccessibilityDensityComfortable": "Comfortable",
+  "@settingsAccessibilityDensityComfortable": {
+    "description": "Density - comfortable."
+  },
+  "settingsAccessibilityDensityCompact": "Compact",
+  "@settingsAccessibilityDensityCompact": {
+    "description": "Density - compact."
+  },
+  "settingsAccessibilityReduceMotionHeader": "Motion",
+  "@settingsAccessibilityReduceMotionHeader": {
+    "description": "Header of the reduce motion choice."
+  },
+  "settingsAccessibilityReduceMotion": "Reduce motion",
+  "@settingsAccessibilityReduceMotion": {
+    "description": "The reduce motion switch."
+  }
+}

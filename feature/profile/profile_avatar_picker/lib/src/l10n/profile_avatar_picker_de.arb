@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "profileAvatarPickerTitle": "Avatar",
+  "profileAvatarPickerLoading": "Avatar: wird geladen",
+  "profileAvatarPickerErrorTitle": "Avatar konnte nicht geladen werden",
+  "profileAvatarPickerNotFoundTitle": "Avatar nicht gefunden",
+  "profileAvatarPickerNotFoundMessage": "Das gibt es nicht.",
+  "profileAvatarPickerFavouriteAdd": "Zu Favoriten hinzufügen",
+  "profileAvatarPickerFavouriteRemove": "Aus Favoriten entfernen",
+  "profileAvatarPickerFavouriteSaveFailed": "Deine Favoriten konnten nicht aktualisiert werden.",
+  "profileAvatarPickerFavouriteLoadFailed": "Deine Favoriten konnten nicht geprüft werden."
+}

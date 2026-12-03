@@ -23,6 +23,7 @@ import 'bdd/bdd_generator.dart' show BddGenerationError;
 import 'bdd/suite.dart';
 import 'build_runner.dart';
 import 'l10n.dart';
+import 'since.dart';
 import 'workspace.dart';
 
 class GenOptions {
@@ -36,6 +37,7 @@ class GenOptions {
     this.jobs = 4,
     this.verbose = false,
     this.keepWork = false,
+    this.since,
   });
 
   /// The checkout (repo root).
@@ -52,6 +54,10 @@ class GenOptions {
 
   /// Keep `--check`'s temporary tree (for debugging).
   final bool keepWork;
+
+  /// `--since <ref>` (with [check]): only the packages whose generated code
+  /// can have gone stale since the git ref (since.dart, T-0087).
+  final String? since;
 }
 
 /// One difference between the committed tree and a fresh generation.
@@ -187,11 +193,34 @@ Future<int> runGen(GenOptions o, {IOSink? log, IOSink? errors}) async {
   // A package directory that is not a member yet (a module mcgen gen has
   // just written) is generated too; its dependencies must be members.
   final all = loadWorkspace(o.root, extra: dirs);
-  final List<Package> selected = o.all
-      ? all
-      : [
-          for (final d in dirs) all.firstWhere((x) => x.dir == d),
-        ];
+  final List<Package> selected;
+  if (o.since case final ref?) {
+    final List<String> changed;
+    try {
+      changed = changedSince(o.root, ref);
+    } on StateError catch (x) {
+      err.writeln('gen: --since $ref: ${x.message}');
+      return 2;
+    }
+    final s = selectSince(all, changed);
+    selected = s.packages;
+    out.writeln(
+      s.fullBecause != null
+          ? 'GEN_SINCE $ref: ${s.fullBecause} changed, checking all ${all.length} packages'
+          : 'GEN_SINCE $ref: ${s.changed.length} changed package(s), '
+                '${selected.length} with their dependents, of ${all.length}',
+    );
+    if (selected.isEmpty) {
+      out.writeln('GEN_CHECK ok packages=0');
+      return 0;
+    }
+  } else {
+    selected = o.all
+        ? all
+        : [
+            for (final d in dirs) all.firstWhere((x) => x.dir == d),
+          ];
+  }
   // `mcgen wire` adds members and first-party deps by editing pubspec.yaml
   // files, not the lock: the root resolution is refreshed whenever any of
   // them is newer than it (P-131 (a)).

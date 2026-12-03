@@ -12,13 +12,15 @@
 #   7. bazel build --config=lint and bazel test over the modules (--keep_going)
 #   8. with --app: the sim app build and //app/... tests (the catalogue screen)
 #   9. the idempotence checks: gen --check, wire --check, buildgen --check,
-#      fixtures --check, tool/gen.sh --check on the wave's packages, and
+#      fixtures --check, tool/gen.sh --check --since <the wave's base> (what
+#      changed since it and its dependents; --base, default the merge base
+#      with origin/main), and
 #      tool/gen.sh --check --all once
 # and reports, per module: synthesised, generated, analysed, lint-clean,
 # tests passed, and LOC by class (tool/loc). Counts only, no times.
 #
 #   tool/mcgen/tool/wave.sh [--copy] [--keep-copy] [--resynth] [--seed N] [--app]
-#       [--plan] [--output-base DIR] [--out FILE] (<module>... | --group <group>)
+#       [--plan] [--base REF] [--output-base DIR] [--out FILE] (<module>... | --group <group>)
 #
 # --plan lists the modules and what the wave would do with each, and writes
 # nothing (the copy is not made).
@@ -33,7 +35,7 @@ REPO="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 cd "$REPO" || exit 2
 read -r -a DART <<< "${MC_DART:-fvm dart}"
 
-COPY=0; KEEP=0; RESYNTH=0; APP=0; PLAN=0; SEED=""; OUT=""; GROUP=""; OB=""
+COPY=0; KEEP=0; RESYNTH=0; APP=0; PLAN=0; BASE=""; SEED=""; OUT=""; GROUP=""; OB=""
 MODULES=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -46,6 +48,7 @@ while [[ $# -gt 0 ]]; do
     --out) OUT="$2"; shift 2 ;;
     --group) GROUP="$2"; shift 2 ;;
     --output-base) OB="$2"; shift 2 ;;
+    --base) BASE="$2"; shift 2 ;;
     -*) echo "wave.sh: unknown option $1" >&2; exit 64 ;;
     *) MODULES+=("$1"); shift ;;
   esac
@@ -251,7 +254,16 @@ step "mcgen wire --check" wirecheck mcg wire --check
 step "mcgen buildgen --check" buildgencheck mcg buildgen --check
 step "mcgen fixtures --check" fixturescheck mcg fixtures --check
 if [[ -x "$ROOT/tool/gen.sh" ]]; then
-  step "tool/gen.sh --check on the wave's packages" genshcheck bash -c "cd '$ROOT' && tool/gen.sh --check ${GENDIRS[*]}"
+  if [[ "$COPY" == 1 ]]; then
+    # A copy has no git history to diff against: its packages, by name.
+    step "tool/gen.sh --check on the wave's packages" genshcheck bash -c "cd '$ROOT' && tool/gen.sh --check ${GENDIRS[*]}"
+  else
+    if [[ -z "$BASE" ]]; then
+      BASE="$(git merge-base HEAD origin/main 2>/dev/null || git rev-parse HEAD)"
+    fi
+    step "tool/gen.sh --check --since ${BASE:0:10} (changed packages and their dependents)" genshcheck bash -c "cd '$ROOT' && tool/gen.sh --check --since '$BASE'"
+    grep -h "GEN_SINCE" "$LOG/genshcheck.log" | sed 's/^/  - /' >> "$REPORT"
+  fi
   step "tool/gen.sh --check --all" genshall bash -c "cd '$ROOT' && tool/gen.sh --check --all"
 fi
 

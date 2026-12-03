@@ -1,0 +1,14 @@
+{
+  "@@locale": "de",
+  "profileOverviewTitle": "Mein Profil",
+  "profileOverviewSectionLoading": "Wird geladen: {section}",
+  "profileOverviewTeams": "Lieblingsteams",
+  "profileOverviewTeamsError": "Teams konnten nicht geladen werden.",
+  "profileOverviewTeamsEmpty": "Gerade keine Teams.",
+  "profileOverviewPlaces": "Besuchte Orte",
+  "profileOverviewPlacesError": "Orte konnten nicht geladen werden.",
+  "profileOverviewPlacesEmpty": "Gerade keine Orte.",
+  "profileOverviewCreators": "Gefolgte Kreative",
+  "profileOverviewCreatorsError": "Kreative konnten nicht geladen werden.",
+  "profileOverviewCreatorsEmpty": "Gerade keine Kreative."
+}

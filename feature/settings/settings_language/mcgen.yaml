@@ -1,0 +1,74 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F059: Locale switch (exercises every feature's ARB set)
+# Archetype ST/S, the shape of zz_st_index.
+# Seed 0xf5f60e794c7c40e2. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: settings_language
+tier: feature
+archetype: settings
+ownership: mixed
+size_class: S
+description: "Locale switch (exercises every feature's ARB set) (synthesised from the catalogue, a index page)."
+dev_deps: [mc_mocked_backend]
+keep: []
+navigator:
+  name: SettingsLanguageNavigator
+  doc: What settings_language needs from outside.
+  outbound: [openEnglish(), openGerman()]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: settingsLanguageTitle
+      description: The page title.
+      text: {en: Language, de: Sprache}
+    - key: settingsLanguageRowEnglish
+      description: The english row.
+      text: {en: English, de: Englisch}
+    - key: settingsLanguageRowGerman
+      description: The german row.
+      text: {en: German, de: Deutsch}
+bdd:
+  - feature: settings_language
+    title: Language
+    description: |-
+      Locale switch (exercises every feature's ARB set). The index lists its rows;
+      a tap on one hands over to the app.
+    scenarios:
+      - id: MC-settings_language-01
+        title: The index shows its title and its rows
+        tags: [smoke]
+        steps:
+          - When I open the language
+          - "Then I see {'Language'}"
+          - "And I see {'English'}"
+          - "And I see {'German'}"
+      - id: MC-settings_language-02
+        title: A tap on a row asks the app to open it once
+        steps:
+          - When I open the language
+          - "And I tap {'German'}"
+          - "Then the german page was opened {1} time"
+          - "And the english page was opened {0} time"
+      - id: MC-settings_language-03
+        title: In German the rows come from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the language
+          - "Then I see {'Sprache'}"
+          - "And I see {'Englisch'}"
+options:
+  prefix: SettingsLanguage
+  body_key: indexBodyKey
+  open_step: I open the language
+  pages:
+    - screen: settingsLanguageScreen
+      screen_name: settings_language
+      widget: SettingsLanguagePage
+      file: settings_language_page.dart
+  spacing: {extension: SettingsLanguageSpacing, gap: sectionGap, word: section}
+  skeleton:
+    kind: index
+    rows:
+      - {key: english, calls: openEnglish, phrase: the english page was opened}
+      - {key: german, calls: openGerman, phrase: the german page was opened}

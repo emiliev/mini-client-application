@@ -14,6 +14,9 @@ environment:
 dependencies:
   app_core: any
   auth_signin: any
+  developer_feature_flags: any
+  developer_menu: any
+  developer_network_inspector: any
   flutter:
     sdk: flutter
   get_it: ^8.0.0
@@ -23,8 +26,15 @@ dependencies:
   mc_di: any
   mc_fixtures_identity: any
   mc_session: any
+  profile_achievements: any
+  profile_avatar_picker: any
+  profile_overview: any
+  settings_accessibility: any
   settings_appearance: any
   settings_home: any
+  settings_language: any
+  settings_notifications: any
+  settings_privacy: any
 
 dev_dependencies:
   flutter_test:

@@ -1,0 +1,7 @@
+{
+  "@@locale": "de",
+  "settingsPrivacyTitle": "Datenschutz",
+  "settingsPrivacyRowConsent": "Einwilligung zur Analyse",
+  "settingsPrivacyRowExport": "Meine Daten exportieren",
+  "settingsPrivacyRowDeletion": "Mein Konto löschen"
+}

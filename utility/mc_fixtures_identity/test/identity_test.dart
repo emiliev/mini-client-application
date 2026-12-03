@@ -369,6 +369,8 @@ void main() {
         'identity.default',
         'identity.empty',
         'identity.server_error',
+        // T-0087: the generated domains' sets follow (`mcgen fixtures`).
+        ...identityGeneratedFixtureSets.keys,
       ]);
       expect(
         identityFixtureSets['identity.default']!(),

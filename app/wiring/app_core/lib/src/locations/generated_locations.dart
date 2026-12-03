@@ -153,6 +153,37 @@ abstract final class GeneratedLocations {
 
   /// offline_downloads's flow, in library_wiring.
   static const String offlineDownloads = '/offline-downloads';
+
+  /// developer_feature_flags's flow, in account_wiring.
+  static const String developerFeatureFlags = '/developer-feature-flags';
+
+  /// developer_menu's flow, in account_wiring.
+  static const String developerMenu = '/developer-menu';
+
+  /// developer_network_inspector's flow, in account_wiring.
+  static const String developerNetworkInspector =
+      '/developer-network-inspector';
+
+  /// profile_achievements's flow, in account_wiring.
+  static const String profileAchievements = '/profile-achievements';
+
+  /// profile_avatar_picker's flow, in account_wiring.
+  static String profileAvatarPicker(int id) => '/profile-avatar-picker/$id';
+
+  /// profile_overview's flow, in account_wiring.
+  static const String profileOverview = '/profile-overview';
+
+  /// settings_accessibility's flow, in account_wiring.
+  static const String settingsAccessibility = '/settings-accessibility';
+
+  /// settings_language's flow, in account_wiring.
+  static const String settingsLanguage = '/settings-language';
+
+  /// settings_notifications's flow, in account_wiring.
+  static const String settingsNotifications = '/settings-notifications';
+
+  /// settings_privacy's flow, in account_wiring.
+  static const String settingsPrivacy = '/settings-privacy';
 }
 
 /// The generated result routes (plan 01 §4.3), each pushed and awaited as

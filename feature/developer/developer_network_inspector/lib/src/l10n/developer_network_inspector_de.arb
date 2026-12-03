@@ -1,0 +1,11 @@
+{
+  "@@locale": "de",
+  "developerNetworkInspectorTitle": "Netzwerkinspektor",
+  "developerNetworkInspectorLoading": "Anfragen werden geladen",
+  "developerNetworkInspectorEmptyTitle": "Noch keine Anfragen",
+  "developerNetworkInspectorEmptyMessage": "Neue Anfragen erscheinen hier.",
+  "developerNetworkInspectorErrorTitle": "Anfragen konnten nicht geladen werden",
+  "developerNetworkInspectorLoadMoreFailed": "Weitere Anfragen konnten nicht geladen werden.",
+  "developerNetworkInspectorPreviewOpenDetails": "Details öffnen",
+  "developerNetworkInspectorShown": "{count, plural, =0{Keine Anfragen} =1{1 Anfrage} other{{count} Anfragen}}"
+}

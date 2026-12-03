@@ -234,3 +234,76 @@ Of 100 features, 11 are built; 89 are not.
   1. **The DB owned first writes** (from `spec synth`) imported the module after the `mc_*` packages when its name sorts before `mc_` (`library_collection_stats`, `insights_reading_stats`). This is the same bug the managed templates had in §3.1. The owned writes are now sorted too. Test: `T-0087-AC2 DB: the owned first writes …`.
   2. **The generated intent test** imported `dart:async` in a group whose navigators only open things (`library_wiring`), and `unawaited` was unused there. Test: `T-0087-AC4 a group whose generated navigators only open things …`.
 - **Flake check:** 65 of 65 new and affected targets pass 20 uncached runs each ([wave3_flake_20.log](../evidence/T-0087/wave3_flake_20.log)).
+
+## 12. Wave 4: account, and `tool/gen.sh --check --since` (P-139 a)
+- **Growth point 3** (TL, clean builds, three repeats each, AC power, quiet machine), going from 71 to 80 to 100 to 114 packages:
+
+  | Build | Time | Peak memory |
+  |---|---|---|
+  | sim app | 43.9 → 45.2 → 50.8 → 55.0 s | 4.1 GiB, unchanged |
+  | device framework | 17.4 → 18.5 → 19.8 → 21.1 s | 2.3 GiB, unchanged |
+  | tests | 116.4 → 117.0 → 143.9 → 145.1 s | 10.6 GiB, unchanged |
+  | lint | 61.5 → 71.2 → 90.2 → 98.6 s | 10.7 GiB, unchanged |
+
+  From 100 to 114 packages, lint grows by about 0.6 s per package, the sim app by about 0.3 s, and tests hardly change. Memory stays flat.
+- **`tool/gen.sh --check --since <ref>`:**
+  - It checks the packages with a file changed since `<ref>` (committed, staged, unstaged or untracked), and every package that depends on them through `dependencies` or `dev_dependencies`, transitively.
+  - A change to `tool/gen.sh`, `tool/gen/`, `tool/build_runner_overlay/`, `pubspec.lock` or `.fvmrc` checks every package.
+  - A bad ref is a usage error, with exit code 2.
+  - It is in `tool/gen/lib/src/since.dart`, with the tests `T-0087-AC4_since_*` in `tool/gen/test/since_test.dart`.
+  - `wave.sh` uses it during a wave, with `--base`, by default the merge base with `origin/main`. It runs `--check --all` once, at the end.
+- **What `--since` costs** on the 114-package tree (123 workspace members; [since_timings.md](../evidence/T-0087/since_timings.md)):
+
+  | case | time | packages |
+  |---|---|---|
+  | nothing changed | 4 s | 0 |
+  | one feature changed | 101 s | 4 |
+  | a fixture package | 415 s | 51 |
+  | `mc_prelude` | 561 s | 91 |
+  | `--check --all` | 619 s | 123 |
+
+  - **The fixed cost is about 90 s.** Even for 4 packages, the check pays for the overlay's `pub get`, the analysis and the build_runner start-up.
+  - **Most packages depend on a fixture package.** A wave that adds a resource touches one, so `--since` saves little in a wave: about a third of the time. It saves most when a single feature is regenerated.
+  - **This wave paid in full.** Its base is before part A, which changed `tool/gen` itself, so `--since` fell back to all 133 packages (667 s, then `--all` 678 s). The next wave's base includes part A.
+- **10 modules generated, all green:**
+  - profile ×3: `profile_overview` DB, `profile_avatar_picker` SC, `profile_achievements` LD;
+  - settings ×4 ST: `settings_accessibility` (choices), `settings_notifications`, `settings_language` and `settings_privacy` (index);
+  - developer ×3: `developer_menu` and `developer_feature_flags` ST index, `developer_network_inspector` LD.
+
+  The group has no IX modules. The hand-built `auth_signin`, `settings_home` and `settings_appearance` are untouched, and the generated flows are wired next to them in `account_wiring`.
+
+  Report: [wave4_account.md](../evidence/T-0087/wave4_account.md).
+- **The tree, before and after the wave's modules** (`tool/loc`; "before" includes the wave's fixtures commit):
+
+  | class | before | after |
+  |---|---|---|
+  | packages | 114 (54 features) | 124 (64 features) |
+  | source hand / scaffold | 33,652 / 30,290 | 34,752 / 33,525 |
+  | test hand / scaffold | 64,461 / 19,363 | 65,180 / 21,666 |
+  | generated freezed | 52,313 | 55,276 |
+  | generated fixtures | 17,083 | 17,083 |
+  | generated l10n | 9,614 | 10,794 |
+  | generated BDD | 16,171 | 16,893 |
+
+  Most of the 1,100 hand-written source lines are `profile_overview`'s DB owned first writes (486).
+- **Wave step times** (10 modules, shared machine): `gen` with analysis 124 s, `tool/gen.sh` on 17 packages 117 s, Bazel 27 s (warm cache), `--check --since` 667 s (a fallback to all), `--check --all` 678 s.
+- **New resources:** achievements and avatars in `mc_fixtures_identity` (avatar is a new favourite kind, so the `favourite_invalid_kind` snapshot lists it), and requests in `mc_fixtures_platform`. Both packages now depend on `mc_media` (pubspec and BUILD).
+- **Not generated: the six form wizards.** This is a design question for the generator, not a module fix.
+  1. **Signed-out flows behind the guard:** `auth_sign_up`, `auth_password_reset` and `onboarding_welcome`.
+     - `wire` routes every form wizard under `/me/<module>` (`RouteModel.needsSession` is `archetype == 'form_wizard'`, `tool/mcgen/lib/src/wire/groups.dart`).
+     - `SignInGuard.isProtectedLocation` protects `/me/**`.
+     - The FW skeleton ends at once, with no result, when there is no session.
+     - So a signed-out user is sent to sign in before they can sign up or reset a password, and the flow could not run even if routed elsewhere.
+     - Needed: a spec-level "session: none" for FW (routing outside `/me`, and a skeleton whose POST goes without a bearer), or a separate "anonymous form" archetype. The backend's create routes are all `POST /v1/me/<resource>` too.
+  2. **Not a create:** `auth_reauth` (confirm the password of the signed-in user), `profile_edit` (edit the existing profile) and `onboarding_preferences` (set the existing preferences, `PATCH /v1/me/preferences`).
+     - The FW archetype makes one new record of a resource, with one POST.
+     - Feeding these through it would invent a resource with `create` that the product does not have.
+     - Needed: an "edit one record" form (GET, then PATCH) and a "confirm" step.
+- **Settings rows and the details of lists open labelled placeholders.** The index rows (`openLatency`, `openEnglish`, …), the achievements, and the inspector's requests have no target module. The dashboard's sections open `teams_details`, `locations_details` and `creators_details`. The avatar picker and the achievements ask the app to sign in.
+- **What the generator got wrong (fixed, small and local):** the settings skeleton's owned first writes (bloc and page) imported the module after the `mc_*` packages when its name sorts before `mc_` (`developer_menu`, `developer_feature_flags`). This is the bug of §3.1 and §11 again, in a third emitter. The owned Dart writes are now sorted (`sortPackageImports`). Test: `T-0087-AC2 ST: the skeleton of a module whose name sorts before mc_ …` in `tool/mcgen/test/t0087_review_test.dart`.
+- **A gotcha, not a bug:** after removing generated modules from the tree, run `fvm flutter pub get --offline` at the root before the mcgen suite. Until then, the stale `package_config.json` still lists the removed modules, and four `analyze_*_test` cases fail.
+- **Gates on HEAD:**
+  - Bazel: **429/429** with `--lockfile_mode=error`; `build --config=lint //...`, `mc_arch_check` and `rules_fork.sh check` pass.
+  - `T-0065-AC5_gates.sh` passes: the format gate, mcgen 482 tests, tool/gen 52 tests, and the lockfiles unchanged. The `tool/loc` tests pass.
+  - mcgen: `check --all`, `spec lint --all` (64 specs), `wire`, `buildgen`, `fixtures` and `gen --check --all` are clean.
+- **Flake check:** 39 of 39 new and affected targets pass 20 uncached runs each ([wave4_flake_20.log](../evidence/T-0087/wave4_flake_20.log)).

@@ -1,4 +1,5 @@
 import 'package:mc_fixtures_identity/src/domain.dart';
+import 'package:mc_fixtures_identity/src/generated/generated.dart';
 import 'package:mc_mocked_backend/mc_mocked_backend.dart';
 
 MockDomain _default() => const IdentityMockDomain();
@@ -13,4 +14,5 @@ const Map<String, MockDomain Function()> identityFixtureSets = {
   'identity.default': _default,
   'identity.empty': _empty,
   'identity.server_error': _serverError,
+  ...identityGeneratedFixtureSets,
 };

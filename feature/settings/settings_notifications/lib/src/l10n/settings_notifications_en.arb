@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "settingsNotificationsTitle": "Notifications",
+  "@settingsNotificationsTitle": {
+    "description": "The page title."
+  },
+  "settingsNotificationsRowNewIssues": "New issues",
+  "@settingsNotificationsRowNewIssues": {
+    "description": "The new issues row."
+  },
+  "settingsNotificationsRowEvents": "Event news",
+  "@settingsNotificationsRowEvents": {
+    "description": "The event news row."
+  },
+  "settingsNotificationsRowQuietHours": "Quiet hours",
+  "@settingsNotificationsRowQuietHours": {
+    "description": "The quiet hours row."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "@@locale": "de",
+  "settingsAccessibilityTitle": "Barrierefreiheit",
+  "settingsAccessibilityDensityHeader": "Dichte",
+  "settingsAccessibilityDensityComfortable": "Großzügig",
+  "settingsAccessibilityDensityCompact": "Kompakt",
+  "settingsAccessibilityReduceMotionHeader": "Bewegung",
+  "settingsAccessibilityReduceMotion": "Bewegung reduzieren"
+}

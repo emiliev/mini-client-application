@@ -1,0 +1,174 @@
+{
+  "archetype": "list_detail",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "cb32fd2a71923d0cc545c6880c1a4eebefa8ff2048b147582b09b730926ded29",
+      "ownership": "managed"
+    },
+    "lib/profile_achievements.dart": {
+      "hash": "5a69018f63953bf763d0cf20cd7e9ef071cb0b18e4076fd376271974747bb2b3",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "845920ca100860260071744aeb7fa4bd97f1c1584f7573fdf50dfeac7c685cfd",
+      "ownership": "managed"
+    },
+    "lib/src/domain/api/profile_achievements_api.dart": {
+      "hash": "17f74727b9c384c232bc77fdb70ad45b2f008f7b39eda91b770242dd381c963b",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/achievement.dart": {
+      "hash": "efad3c849156f591fd342a7f8a63bc87374e5ffc7aeee53485a05f525c5f26cd",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/achievement_dto.dart": {
+      "hash": "5d61dd46899e27c36c2b6adbc46435b9870c2e8b8bb31edfd8aeb91fa7acc498",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/achievement_id.dart": {
+      "hash": "aceefbb4c57c4ad9cf37f3f0eef52b57962faa841eb5acaf0944c61f4fe50602",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/achievement_mapper.dart": {
+      "hash": "4b940d579ea98c73482e60b3e2e1c8ad34bc51e975e47a5b58d6ec24c6fca35a",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/achievements_query.dart": {
+      "hash": "ea0359591784000f68992a141a24136d687b6803b945bb63191d19975e54dc53",
+      "ownership": "managed"
+    },
+    "lib/src/domain/repository/profile_achievements_repository.dart": {
+      "hash": "d3c8719f2c066855f44addd1dfcaf287a16e5bdbd4307a8b43e5f9e491e820a2",
+      "ownership": "managed"
+    },
+    "lib/src/flow/profile_achievements_flow.dart": {
+      "hash": "ff449353b32004a3ab2f5e473b4f25122c607d20d0108ad93adb89577e3a3d7e",
+      "ownership": "managed"
+    },
+    "lib/src/flow/profile_achievements_flow_state.dart": {
+      "hash": "f50d406a854d00b6f9c3fb89194be84f3ab144038d5035ba246fe31bf7bf1f73",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/profile_achievements_de.arb": {
+      "hash": "dffc4a3f1cffc025cc217bd22a7d0b925e04c8d9d6cbb526a0e2aafbc92a8309",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/profile_achievements_en.arb": {
+      "hash": "bb43c1e0a352e67b0ae2a83a0160e51e4ca8ba72546ed0eb71162ae5c1f2fb3e",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/profile_achievements_en_XA.arb": {
+      "hash": "17830760b714354fe943cbb07f176a78257a1484dda29fd2a46f718b0066b7ff",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/profile_achievements_navigator.dart": {
+      "hash": "975ef90021e81ecf9974a3125bb8a5c08febe40fade68d1af31c3f37af07134a",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/achievement_preview_bloc.dart": {
+      "hash": "786bec5be04e5fcc92e952cc91561de4732bab1c1fe41b66d24ac53ae767f849",
+      "keep": {
+        "preview.openDetails": "cd623e47c3998813c34431e67a0799cf49d7cb3a1a6a0587df40842280b35da5"
+      },
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/profile_achievements_bloc.dart": {
+      "hash": "b568ace512f5890e29bd116d35e296bd20c7d39f22905aa976c12fcaf349d7f5",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/profile_achievements_event.dart": {
+      "hash": "6f073453815eaed9f2de2d982f0253070fd1383a94f653f86df4ac4fddeece2c",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/profile_achievements_state.dart": {
+      "hash": "a0ceada50d3a642e93b83ae077bdf1ffaebff843aaf52a4e2b803466e8a70dd2",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/achievement_preview_page.dart": {
+      "hash": "c3633866e2ab65a7b81353cf03cfa0f4cb2b1705fa463a01b99e36522b672566",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/profile_achievements_page.dart": {
+      "hash": "1a69d84daf61258713a42c7d2c85455e00cf378bdd773cc53cfe4eb20f112d02",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/achievement_tile.dart": {
+      "hash": "e1c8acf4d44106c964abe621358d68160ccffd1432ac1a3d18d22f2319d16561",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/failure_message.dart": {
+      "hash": "55a9263276146b080e393607892b65eb5b5f87272c11915809ad49a7e260ee1d",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "00a9c7c6ab5c0119722ad1ce01c6cc5ad6d08b0348383b6bcfb05b73c054980f",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "3c2477cda65a560353cae7cfd8fda4a6281e8a1e451ce7d3f809b3fb5a8f2e9b",
+      "ownership": "managed"
+    },
+    "test/contract/achievements_api_contract_test.dart": {
+      "hash": "ce224889e711be665f5e3019ead3161b10944dcd1a48ee019b3d5694d9cf498f",
+      "ownership": "owned"
+    },
+    "test/feature/profile_achievements.feature": {
+      "hash": "5c8488125f1f3a27c265c54dcf33959598f4f6111613ee2029d43f6b76111218",
+      "ownership": "managed"
+    },
+    "test/feature/profile_achievements_empty.feature": {
+      "hash": "1dc59341120d28f6d11479cd274fabce824afe0dc9217b8e6362b64aecc23d56",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_dont_see_the_achievement_preview.dart": {
+      "hash": "3a69266b47d63573c4cddf74103cb08b277bab9847db919e91a322f9987aa5c8",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_the_achievements_list.dart": {
+      "hash": "b829a166ca3c25def18d1ef73845d7a4ab60d5c2925175aaa6cee4e07756e7ce",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_scroll_the_achievements_list_until_i_see.dart": {
+      "hash": "f4af6c5e730b3b54051a4a7b241ca01f0a1c0bbff2cc2539cbfebf672da6db9e",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_scroll_the_achievements_list_until_the_next_page_loads.dart": {
+      "hash": "64ce3b7352c7d8b482dd4182d2d883aad8074e02ed6172f09d29eb56e6f1d958",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_see_the_achievement_preview_for.dart": {
+      "hash": "0e976d2a63449063ff30746001426c1d6f846b814a16b67508a0d0bb97fe37b2",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_see_the_first_achievements_in_name_order_with_their_bundled_art.dart": {
+      "hash": "1e626f8b03b02385019dff1a4bf9ce6f1b096d081dcb7e434909b0e5c696df56",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_achievements_list_keeps_its_scroll_position.dart": {
+      "hash": "f248f946523d92357dbf68358fe7973f9e380524f02c7855f7e21acdad674867",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_achievements_list_shows_achievements.dart": {
+      "hash": "ede2927bdb5b4ea833010ba237f3454c04f943d173d5512308dd6413958423d7",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_was_asked_to_open_achievement.dart": {
+      "hash": "4888a6886ce54c1d997ea0881e4a3df1caae29cad3d052db9476d9b16e85e5ed",
+      "ownership": "managed"
+    },
+    "test/feature/util/profile_achievements_env.dart": {
+      "hash": "2359b9155611abdd546b2688bf0bebf8275aa5bebc8d91aecc4cdcfd6a8657b0",
+      "ownership": "owned"
+    },
+    "test/flow_scope_test.dart": {
+      "hash": "5f941a4e5768d3bcc90965136da61716124bf980ee74de02f1ee591762d716af",
+      "ownership": "managed"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "profile_achievements",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0x9821f20db90ae77a",
+  "spec_hash": "16f9e58903d03772f0dbb01c9846e95097ea7dcd6d380cbd3955844191777be4"
+}

@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "developerNetworkInspectorTitle": "Network inspector",
+  "@developerNetworkInspectorTitle": {"description": "Title of the requests list."},
+  "developerNetworkInspectorLoading": "Loading requests",
+  "@developerNetworkInspectorLoading": {"description": "Screen-reader label while the first page loads."},
+  "developerNetworkInspectorEmptyTitle": "No requests yet",
+  "@developerNetworkInspectorEmptyTitle": {"description": "Title of the empty list."},
+  "developerNetworkInspectorEmptyMessage": "New requests will show up here.",
+  "@developerNetworkInspectorEmptyMessage": {"description": "Message below the empty-list title."},
+  "developerNetworkInspectorErrorTitle": "Requests could not be loaded",
+  "@developerNetworkInspectorErrorTitle": {"description": "Title when the first page fails."},
+  "developerNetworkInspectorLoadMoreFailed": "Could not load more requests.",
+  "@developerNetworkInspectorLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "developerNetworkInspectorPreviewOpenDetails": "Open details",
+  "@developerNetworkInspectorPreviewOpenDetails": {"description": "Button on the preview that opens the request's page."},
+  "developerNetworkInspectorShown": "{count, plural, =0{No requests} =1{One request} other{{count} requests}}",
+  "@developerNetworkInspectorShown": {"description": "How many requests the list holds (not shown yet; checks gen-l10n takes the plural).", "placeholders": {"count":{"type":"int"}}}
+}

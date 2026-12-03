@@ -37,6 +37,7 @@ List<RouteBase> get wiringRoutes => [
   ...libraryRoutes,
   ...libraryGeneratedRoutes,
   ...accountRoutes,
+  ...accountGeneratedRoutes,
 ];
 
 /// Every flow `mcgen wire` generated, for the `/catalogue` debug screen
@@ -131,4 +132,32 @@ const List<CatalogueEntry> catalogueEntries = [
     location: '/library-reading-lists',
   ),
   CatalogueEntry(module: 'offline_downloads', location: '/offline-downloads'),
+  CatalogueEntry(
+    module: 'developer_feature_flags',
+    location: '/developer-feature-flags',
+  ),
+  CatalogueEntry(module: 'developer_menu', location: '/developer-menu'),
+  CatalogueEntry(
+    module: 'developer_network_inspector',
+    location: '/developer-network-inspector',
+  ),
+  CatalogueEntry(
+    module: 'profile_achievements',
+    location: '/profile-achievements',
+  ),
+  CatalogueEntry(
+    module: 'profile_avatar_picker',
+    location: '/profile-avatar-picker/520029',
+  ),
+  CatalogueEntry(module: 'profile_overview', location: '/profile-overview'),
+  CatalogueEntry(
+    module: 'settings_accessibility',
+    location: '/settings-accessibility',
+  ),
+  CatalogueEntry(module: 'settings_language', location: '/settings-language'),
+  CatalogueEntry(
+    module: 'settings_notifications',
+    location: '/settings-notifications',
+  ),
+  CatalogueEntry(module: 'settings_privacy', location: '/settings-privacy'),
 ];

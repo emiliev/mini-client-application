@@ -25,6 +25,8 @@ void main() {
       'platform.empty',
       'platform.flags_malformed',
       'platform.server_error',
+      // T-0087: the generated domains' sets follow (`mcgen fixtures`).
+      ...platformGeneratedFixtureSets.keys,
     ]);
     expect(
       platformFixtureSets['platform.default']!(),

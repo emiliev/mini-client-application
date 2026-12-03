@@ -1,0 +1,80 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F060: Analytics consent, data export/delete requests
+# Archetype ST/M, the shape of zz_st_index.
+# Seed 0x816dbe31448fd9ea. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: settings_privacy
+tier: feature
+archetype: settings
+ownership: mixed
+size_class: M
+description: "Analytics consent, data export/delete requests (synthesised from the catalogue, a index page)."
+dev_deps: [mc_mocked_backend]
+keep: []
+navigator:
+  name: SettingsPrivacyNavigator
+  doc: What settings_privacy needs from outside.
+  outbound: [openConsent(), openExport(), openDeletion()]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: settingsPrivacyTitle
+      description: The page title.
+      text: {en: Privacy, de: Datenschutz}
+    - key: settingsPrivacyRowConsent
+      description: The analytics consent row.
+      text: {en: Analytics consent, de: Einwilligung zur Analyse}
+    - key: settingsPrivacyRowExport
+      description: The export my data row.
+      text: {en: Export my data, de: Meine Daten exportieren}
+    - key: settingsPrivacyRowDeletion
+      description: The delete my account row.
+      text: {en: Delete my account, de: "Mein Konto löschen"}
+bdd:
+  - feature: settings_privacy
+    title: Privacy
+    description: |-
+      Analytics consent, data export/delete requests. The index lists its rows; a
+      tap on one hands over to the app.
+    scenarios:
+      - id: MC-settings_privacy-01
+        title: The index shows its title and its rows
+        tags: [smoke]
+        steps:
+          - When I open the privacy
+          - "Then I see {'Privacy'}"
+          - "And I see {'Analytics consent'}"
+          - "And I see {'Export my data'}"
+          - "And I see {'Delete my account'}"
+      - id: MC-settings_privacy-02
+        title: A tap on a row asks the app to open it once
+        steps:
+          - When I open the privacy
+          - "And I tap {'Export my data'}"
+          - "Then the export page was opened {1} time"
+          - "And the consent page was opened {0} time"
+          - "And the deletion page was opened {0} time"
+      - id: MC-settings_privacy-03
+        title: In German the rows come from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the privacy
+          - "Then I see {'Datenschutz'}"
+          - "And I see {'Einwilligung zur Analyse'}"
+options:
+  prefix: SettingsPrivacy
+  body_key: indexBodyKey
+  open_step: I open the privacy
+  pages:
+    - screen: settingsPrivacyScreen
+      screen_name: settings_privacy
+      widget: SettingsPrivacyPage
+      file: settings_privacy_page.dart
+  spacing: {extension: SettingsPrivacySpacing, gap: sectionGap, word: section}
+  skeleton:
+    kind: index
+    rows:
+      - {key: consent, calls: openConsent, phrase: the consent page was opened}
+      - {key: export, calls: openExport, phrase: the export page was opened}
+      - {key: deletion, calls: openDeletion, phrase: the deletion page was opened}

@@ -71,6 +71,16 @@ Go from 69 packages to the catalogue's size quickly. One command turns a catalog
   - The AC3 probe now includes both settings kinds and exits 0. 7 modules lint clean, with 20 of 20 test targets; the sim app builds; 41 of 41 `//app/...` tests pass; every `--check` is clean.
   - One existing test expectation changed: `wire_test`'s ejected-module note now names the module.
 - 2026-12-03 (Engineer, on T-0086): merged `origin/main` (`6de62ee4`) with no conflict; `wave.sh` follows ADR-0019's order and records the tree's size; `tool/gen` is a catalogue extra. The AC3 probe exits 0 on the new shape. All gates are green, and the 20-run flake check on the new targets passes (F-0087 §7).
+- 2026-12-03 (Engineer, wave 4: account):
+  - **Part A (P-139 a):** `tool/gen.sh --check --since <ref>` checks the changed packages and their dependents, and falls back to all packages on a change to the generation. Tests: `T-0087-AC4_since_*` in `tool/gen/test/since_test.dart`. `wave.sh` uses it with `--base` and runs `--check --all` once, at the end. Timings: [since_timings.md](../evidence/T-0087/since_timings.md), F-0087 §12.
+  - **Part B:** 10 modules generated and wired in `account_wiring` next to the exemplars, all green ([wave4_account.md](../evidence/T-0087/wave4_account.md)). The group has no IX modules.
+  - **Not generated:** the six form wizards, a generator design question (F-0087 §12).
+    - `auth_sign_up`, `auth_password_reset` and `onboarding_welcome` must be reachable signed out, but every FW routes under the guarded `/me/**`.
+    - `auth_reauth`, `profile_edit` and `onboarding_preferences` are not creates.
+  - **One generator fix, with a test:** the settings skeleton's import order (`T-0087-AC2 ST: …`).
+  - **Test changes, none weakened:**
+    - the identity and platform set tests take the generated sets; the provider contract tests compare only the hand-written sets with `routes.json`;
+    - the identity `favourite_invalid_kind` snapshot lists `avatar`.
 
 ## Merge of part 1 (TL)
 - 2026-12-03: `/code-review` (medium) on `origin/main...4f381260` found 8 important issues, in `wave.sh`, the SR, FW and LD synthesisers, `spec synth`'s write order, the fixtures cleanup and the dashboard bound. The engineer had also found three generator bugs that would have blocked the waves:
