@@ -68,6 +68,8 @@ void main() {
       'trivia.default',
       'trivia.empty',
       'trivia.server_error',
+      // T-0087: the generated domains' sets follow (`mcgen fixtures`).
+      ...editorialGeneratedFixtureSets.keys,
     ]);
     expect(editorialFixtureSets['trivia.default']!(), isA<TriviaMockDomain>());
     expect(editorialFixtureSets['trivia.empty']!(), isA<EmptyTriviaDomain>());

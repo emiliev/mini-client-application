@@ -1,0 +1,20 @@
+{
+  "generated": "mcgen fixtures, from tool/mcgen/catalogue.yaml (T-0087)",
+  "domains": [
+    {
+      "domain": "events",
+      "routes": [
+        "GET /v1/events",
+        "GET /v1/events/:id"
+      ],
+      "scenarios": [
+        "events.empty",
+        "events.server_error"
+      ],
+      "fixture_sets": [
+        "events.events",
+        "events.events_empty"
+      ]
+    }
+  ]
+}

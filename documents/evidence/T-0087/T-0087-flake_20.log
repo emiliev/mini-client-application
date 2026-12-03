@@ -1,0 +1,7 @@
+//utility/mc_fixtures_characters:fixture_sets_test                       PASSED (20 uncached runs)
+//utility/mc_fixtures_comics:fixture_sets_test                           PASSED (20 uncached runs)
+//utility/mc_fixtures_community:generated_domains_test                   PASSED (20 uncached runs)
+//utility/mc_fixtures_editorial:fixture_sets_test                        PASSED (20 uncached runs)
+//utility/mc_fixtures_events:generated_domains_test                      PASSED (20 uncached runs)
+//utility/mc_fixtures_identity:provider_contract_test                    PASSED (20 uncached runs)
+Executed 6 out of 6 tests: 6 tests pass.

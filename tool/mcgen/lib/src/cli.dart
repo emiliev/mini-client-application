@@ -9,6 +9,7 @@ import 'package:args/args.dart';
 import 'package:mcgen/src/analyze/analyze.dart';
 import 'package:mcgen/src/archetypes.dart' as registry;
 import 'package:mcgen/src/buildgen/buildgen.dart';
+import 'package:mcgen/src/catalogue/catalogue_cli.dart';
 import 'package:mcgen/src/core/archetype.dart';
 import 'package:mcgen/src/core/brick.dart';
 import 'package:mcgen/src/core/check.dart';
@@ -22,6 +23,8 @@ import 'package:mcgen/src/core/repo.dart';
 import 'package:mcgen/src/core/spec/schema_validator.dart';
 import 'package:mcgen/src/core/spec/spec.dart';
 import 'package:mcgen/src/core/writer.dart';
+import 'package:mcgen/src/fixtures/fixtures_cli.dart';
+import 'package:mcgen/src/spec_synth/synth_cli.dart';
 import 'package:mcgen/src/wire/wire.dart';
 import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
@@ -45,8 +48,12 @@ usage: mcgen <command> [options]
   wire [--check] [--force] [<dir>...]      the shared app glue, from every spec (plan 02 section 2.8);
                                            with package dirs, only their flow scopes
   buildgen [--check] [--adopt] [<dir>...]  BUILD.bazel of every covered package (ADR-0018)
+  spec synth [--seed N] [--force] (<module>... | --group <group>)
+                                           a spec from its catalogue entry (T-0087)
+  fixtures [--check]                       the catalogue resources' mocked domains (T-0087)
+  catalogue list [--group <g>] [--unbuilt] the catalogue's features: module, archetype, tree path
 
-  not yet: spec synth (P2-09), owners, new (P2-08), stats (P2-09), synth (P2-15)
+  not yet: owners, new (P2-08), stats (P2-09), synth (P2-15)
 
 common options:
   --root <dir>   the tree to work on (default: the git root above the working directory)
@@ -74,9 +81,35 @@ int runMcgen(
     return args.isEmpty ? 64 : 0;
   }
   final command = args.first;
+  // T-0087: `spec synth` and `fixtures` live in their own files.
   if (command == 'spec' && args.length > 1 && args[1] == 'synth') {
-    e.writeln('mcgen spec synth: not yet (P2-09)');
-    return 3;
+    return runSpecSynth(
+      args.sublist(2),
+      out: o,
+      err: e,
+      cwd: workDir,
+      toolDir: toolDir,
+      dartExecutable: dartExecutable,
+    );
+  }
+  if (command == 'catalogue') {
+    return runCatalogue(
+      args.sublist(1),
+      out: o,
+      err: e,
+      cwd: workDir,
+      toolDir: toolDir,
+    );
+  }
+  if (command == 'fixtures') {
+    return runFixtures(
+      args.sublist(1),
+      out: o,
+      err: e,
+      cwd: workDir,
+      dartExecutable: dartExecutable,
+      toolDir: toolDir,
+    );
   }
   if (_notYet.containsKey(command)) {
     e.writeln('mcgen $command: not yet (${_notYet[command]})');

@@ -98,3 +98,31 @@ Named sets for feature tests (plan 05 §3.4), exported as `charactersFixtureSets
 ## Snapshots
 
 `test/contract/snapshots/*.json` pin one request each (`request`, `status`, `body`). A diff there is a contract change: regenerate with `fvm dart run utility/mc_fixtures_characters/tool/update_snapshots.dart`, review it, and update this file.
+
+<!-- mcgen fixtures: generated domains (T-0087). Do not edit by hand; edit tool/mcgen/catalogue.yaml. -->
+## Generated domains
+
+`mcgen fixtures` writes these domains from `tool/mcgen/catalogue.yaml` (`lib/src/generated/`, `fixtures/generated_routes.json`). Every list is paged (`offset`, `limit` 1 to 100, default 20), filtered by `<title>StartsWith` (case-insensitive) and ordered by `orderBy` (`<title>` or `-<title>`, default `<title>`); a detail is `404` `<item>_not_found` for an unknown id. The data is the same in every run: no backend seed reaches it.
+
+### `locations` (`LocationsMockDomain`)
+
+A place of the invented universe, with its region and how many live there. 64 records, ids 310000 to 310063 in `name` order, from `Ashen Bay` to `Silent Yards`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/locations` | the page envelope of `LocationRecord.toJson()` |
+| `GET /v1/locations/:id` | one `LocationRecord.toJson()` |
+
+Scenarios: `locations.empty`, `locations.server_error`. Fixture sets: `characters.locations`, `characters.locations_empty`.
+
+### `teams` (`TeamsMockDomain`)
+
+A team of the invented cast, with its base and the year it formed. 64 records, ids 300000 to 300063 in `name` order, from `Amber Brigade` to `Harbor Watch`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/teams` | the page envelope of `TeamRecord.toJson()` |
+| `GET /v1/teams/:id` | one `TeamRecord.toJson()` |
+
+Scenarios: `teams.empty`, `teams.server_error`. Fixture sets: `characters.teams`, `characters.teams_empty`.
+<!-- mcgen fixtures: end -->

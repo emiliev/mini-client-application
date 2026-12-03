@@ -1,0 +1,121 @@
+# F-0087: Mass generation from the catalogue: `spec synth`, generated fixtures, and what still blocks which modules
+
+- **Date:** 2026-12-03
+- **Author:** crew: Engineer (T-0087)
+- **Type:** Design record / Lesson
+- **Related:** T-0087, plan 01 §6.4, plan 02 KD2, KD10, §3, P2-09, P2-12; ADR-0009, ADR-0015 to ADR-0019; F-0069, F-0072 to F-0080
+- **Status:** part 1 (tooling and the proof). Part 2 (the waves, after T-0086) adds the per-wave table, the LOC and package totals.
+
+## Summary
+- **`tool/mcgen/catalogue.yaml`** is plan 01 §6.4 as data: 172 rows (169 modules and 3 tooling packages), every column, plus a `tree` path where the repo renamed a module (`auth_signin`, `tool/loc`, `tool/mcgen`), the packages the plan does not list (`extras`), the domain groups and their wiring groups. `test/catalogue_test.dart` (T-0087-AC1) compares it with the plan's table cell by cell and with the tree.
+- **Resources.** The catalogue also lists backend collections (`resources`): nouns in English and German, a title field, two word lists whose pairs are the record titles, an image field, typed fields with their value ranges, a favourite kind, and an optional create request. One entry feeds both sides:
+  - `mcgen fixtures` turns it into a mocked domain in its fixture package;
+  - `mcgen spec synth` writes the DTOs, steps and scenario examples of every feature over it.
+
+  So a feature and its fixture agree by construction, and a scenario asserts titles written in its spec that the fixture's data table holds (plan 02 C8).
+- **`mcgen spec synth <module>… | --group <group>`** writes a complete `mcgen.yaml` for LD, SC, SR, FW, DB and ST features, and a spec skeleton for IX. Each archetype's synthesiser is the shape of that archetype's probe (`tool/mcgen/test/fixtures/zz_*`), which the archetype's templates and skeleton cover without a hand-written file. DB has no skeleton (F-0076 §5), so its synthesiser writes the owned first writes too.
+- **Proof (T-0087-AC3):** in a throwaway copy, one synthesised module per archetype (LD, SC, SR, FW, DB, and both ST kinds) generates, analyses, lints clean and passes its tests (20 of 20 targets). The sim app builds, and 41 of 41 `//app/...` tests pass, `catalogue_test` opening every new flow included. The IX skeleton is reported as hand work. Every `--check` step is clean, and the script exits 0 ([evidence](../evidence/T-0087/T-0087-AC3_synth_probe.md)).
+
+## 1. What a synthesised spec is, per archetype
+| Archetype | Module (proof) | Spec | Scenarios | What is real | What is plain |
+|---|---|---|---|---|---|
+| LD | `teams_list` | 170 lines | 8 (one outline) | paging, preview, hand-over, Retry, empty, German | one action, no filter, no preview section |
+| SC | `teams_details` | 139 lines | 6 or 7 | load by id, not found, Retry, the favourite (sign-in, cancel, two pages), German | no hand-over, no related section, no cover |
+| SR | `creators_search` | 195 lines | 8 | prefix search, paging, a sort facet, recent searches, double tap, Retry | one facet (sort) |
+| FW | `help_contact` | 214 lines | 8 | one step per text field and a review, one POST pinned to the session, server refusal back to step 1, double tap, session ended | text fields only (the skeleton's limit, F-0075 §5) |
+| DB | `profile_overview` | 188 lines + 12 owned files | 5 | independent sections, a failing section and its Retry, a tap's hand-over and its analytics, an empty section, German | list sections only: no session section, no detail page, no flag |
+| ST | `settings_privacy`, `settings_accessibility` | 80 and 83 lines | 3 | an index whose rows hand over, or the app-wide appearance's choices | no sync status, no About (F-0077 §5) |
+| IX | `characters_compare` | 97 lines | 1 | every role the templates read, named after the module | the engine and its pages are hand work |
+
+- **Names** come from the module (`TeamsList`, l10n keys `teamsList…`), the resource's nouns (`Team`, `TeamId`, `TeamDto`, `TeamEmblemDto`), and the catalogue's title hints. Strings are English and German from the nouns; `en_XA` is pseudo-translated by gen.
+- **The seed** varies what a module may vary without changing what it is: the records the scenarios tap, the page size (LD, SR), optional scenarios and strings. The default seed is the module's own stream of the global seed, so re-synthesising without `--seed` is byte-identical (`T-0087-AC2 *`).
+
+## 2. Generated fixtures (`mcgen fixtures`)
+- **Per resource:** `utility/<package>/lib/src/generated/<resource>.dart`. It holds a record class, the records as a `const` table (64 to 192 records), the list handler (paged, `<title>StartsWith`, `orderBy`), the detail handler (404 `<item>_not_found`), the create handler when there is one (401, 400 per field, 400 `duplicate_<title>`, 201 `{id}`), the domain with its scenarios (`<name>.empty`, `<name>.server_error`), and its fixture sets.
+- **Per package:** `lib/src/generated/generated.dart` (exports, and `<short>GeneratedFixtureSets`) and `fixtures/generated_routes.json`.
+- **A hand-written package takes them in, idempotently** (`adopt.dart`; `--check` reports a missing piece):
+  - its barrel exports `generated.dart`;
+  - its `<short>FixtureSets` spreads the generated sets, so one map per package still registers everything;
+  - `CONTRACT.md` gets a generated section between markers, so "every set is documented" holds;
+  - `mc_fixtures_identity` accepts the generated favourite kinds.
+- **A catalogue fixture package the tree lacks is generated whole:** pubspec, BUILD, barrel, fixture sets, CONTRACT.md and `test/generated_domains_test.dart`. This made `mc_fixtures_events` (U42) and `mc_fixtures_community` (U46). A generated package's pubspec starts with `# Generated by \`mcgen fixtures\``.
+- **Never over a hand-written route.** The router refuses a duplicate or an ambiguous route at run time. `mcgen fixtures` therefore reads every hand-written `fixtures/routes.json` and fails when a resource would serve one of them (`T-0087 fixtures: a resource never takes a route …`). This is why `series` cannot simply be a resource: `GET /v1/series/:id` belongs to `mc_fixtures_comics`.
+- **No backend seed reaches generated data.** Values come from a hash of the resource, the record and the field, so the data table is the contract.
+
+## 3. Generator bugs and limits found
+Items 1, 4, 10 and 11 were fixed in the review round (TL, at T-0087's part 1 review), each with a test in `tool/mcgen/test/t0087_review_test.dart`; the rest are handled in `spec synth` or are limits.
+1. **DB templates misorder the module's own imports** when the module name sorts before `mc_` (`directives_ordering` in `di_initializer.dart` and `<prefix>_section_bloc.dart`). The exemplar and the probes (`store_home`, `zz_db_*`) all sort after `mc_`, so nothing caught it. It blocks 4 of the 6 unbuilt DB features: `library_collection_stats`, `discovery_home`, `discovery_explore` and `insights_reading_stats`. **Fixed (review round):** `sortPackageImports` (`emit/feature_dashboard/text.dart`) sorts each run of package imports, multi-line ones included, in `_di` (`flow.dart`), `_base` and `_detailBloc` (`blocs.dart`). `store_home` still round-trips byte for byte.
+2. **The DB pubspec template writes `description:` unquoted.** A description with `: ` is then a YAML error in the module's pubspec. `spec synth` writes no `: ` or ` #` in any description.
+3. **The FW skeleton derives the fixture package from the fixture-set name.** `<p>.<set>` means `package:mc_fixtures_<p>` and `<p>FixtureSets`. Generated sets are therefore named `<package short>.<resource>` (`editorial.tickets`), and the package map includes them.
+4. **`wire` routes no settings and no interactive flow** (F-0074 §4, F-0077 §5). A synthesised ST module builds and passes its tests, but `/catalogue` lists it as not wired and cannot open it. The quality bar "every new flow is reachable from the catalogue screen" holds for LD, SC, SR, FW and DB only, until `wire` routes settings. **Fixed (review round):** `wire` routes a settings flow as a plain route built from its navigator, as it routes dashboards (`routedArchetypes` and `WiredFlow` in `wire/groups.dart`); both settings modules open from `/catalogue`. IX stays unrouted.
+5. **An SR results page must fill the screen.** If it does not, the paging kit loads the next page by itself, and "scrolling loads the next page once" counts 2 requests. The synthesiser picks a two-letter query that several first words share and a page of 20 or 24, so the query matches more records than a page holds.
+6. **`gen` analyses only managed files and the files it wrote** (F-0080). The DB owned first writes come from `spec synth`, so `gen` does not analyse them. `spec synth` formats them, and the wave's `bazel build --config=lint` checks them.
+7. **An LD outline taps a record of the first row.** A later record is off screen and the tap misses.
+8. **The DB step `the sections are {..}` splits its argument on commas**, so a section label has none (`spec synth` refuses one).
+9. **The analysis in a copy of the tree** needs `.dart_tool/package_graph.json` as well as `package_config.json` (`canAnalyze`); without it, `gen` silently skips the analysis.
+10. **`//app/mini_client:catalogue_test` fails with two unwired flows of one archetype.** It finds an unwired entry's reason with `find.text(reason)` and `findsOneWidget`, and two settings modules share the reason (`not wired: wire cannot route a "settings" flow yet ...`). In a copy with `settings_accessibility` and `settings_privacy`, the test failed for both; every wired flow opened. **Fixed (review round):** an unwired entry's note names its module (`<module> is not wired: <reason>`, `wire/app.dart`), so notes are unique.
+11. **`wire`'s generated route test of a hand-written group fails the lint gate when the group has a form/wizard flow.** `app/wiring/discovery_wiring/test/generated_routes_test.dart` imports both the barrel and `src/routes/discovery_generated_routes.dart`, and the analyzer reports `unnecessary_import` (an info, which `--fatal-infos` fails). The universe and publishing groups (LD, SC, SR) do not have the problem. In the AC3 copy, all 41 `//app/...` tests pass and the sim app builds; only this analysis action fails. Every one of the 12 FW features joins a hand-written group (catalogue `wiring_groups`), **Fixed (review round):** with the barrel imported (a result flow), the test no longer imports the routes library (`emitFlowExtras` in `wire/groups.dart`).
+
+## 4. What each archetype still needs by hand
+- **LD, SC, SR, FW, ST:** nothing for a synthesised module: the archetype's templates and skeleton write every file.
+- **DB:** nothing for list sections: `spec synth` writes the owned domain (plain models over `Dio`, no JSON codegen), the section frame, one carousel widget per section, the test env and the hand-over step. A session section, a detail page or a flag would need the store exemplar's hand code.
+- **IX:** the engine, the domain, the setup bloc, the pages and painters, the test env and every step (F-0078). `spec synth` writes the spec skeleton and lists that work.
+
+## 5. Which catalogue features cannot be synthesised yet, and why
+Of 100 features, 11 are built; 89 are not.
+
+| Archetype | Unbuilt | Synthesisable once their resource and hints are in the catalogue | Blocked |
+|---|---|---|---|
+| LD | 31 | 31 | none; `comics_list` and `series_*` need resource paths that avoid the comics fixture's routes (`/v1/comics`, `/v1/series/:id`), or the hand-written comics domain as an `existing` resource (not built yet) |
+| SC | 19 | 19 | none (each needs a `favourite_kind`) |
+| SR | 6 | 6 | none (each resource needs first words that share a two-letter start, §3.5) |
+| FW | 12 | 12 | none for text-only forms; a choice, a picked list or edit mode is hand work (F-0075 §5) |
+| DB | 6 | 6 | none since the review round (§3.1) |
+| ST | 6 | 6 | none since the review round (§3.4) |
+| IX | 9 | 0 | the engine (§4) |
+
+**Missing utilities.** `mc_cache`, `mc_offline`, `mc_ds_markup` and `mc_design_system` (U12, U13, U36, U37) are not built. No synthesised module depends on them, so the features that should use them (`offline_downloads`, `library_collections`, `news_article`, `help_center`, `help_glossary`) are synthesised plainer, without them.
+
+## Evidence
+- `T-0087-AC1 *` in `tool/mcgen/test/catalogue_test.dart`.
+- `T-0087-AC2 *` in `tool/mcgen/test/spec_synth_test.dart`.
+- `T-0087 fixtures: *` in `tool/mcgen/test/fixtures_gen_test.dart`.
+- `generated_domains_test` in `utility/mc_fixtures_events` and `utility/mc_fixtures_community`.
+- [T-0087-AC3_synth_probe.md](../evidence/T-0087/T-0087-AC3_synth_probe.md): the wave driver in a throwaway copy.
+
+## 6. Review round (TL, part 1)
+- `mcgen catalogue list [--group <g>] [--unbuilt]` lists the features as `<module> <archetype> <tree path>`, so the wave driver no longer reads `catalogue.yaml` with a regex. That regex missed the `tree:` renames, and `--group account` planned `auth_sign_in`.
+- `wave.sh --plan` lists what a wave would do and writes nothing. An IX module is hand work by its archetype, also when its spec exists from an earlier run.
+- `spec synth` refuses, with a `SynthError`:
+  - an SR resource with no two-letter first token (the query never holds a space);
+  - FW `synth.fields` that leave out a create field;
+  - an LD resource with no image.
+
+  It formats the owned files before writing anything, writes the spec last, and exits 1 on a formatter or file failure.
+- The DB `min_pure` is the pure-file count less one (`dbPureFiles`: 4 × N + 7).
+- `mcgen fixtures` deletes, and `--check` reports, the generated files no resource renders any more.
+
+## 7. On top of T-0086 (committed generated code, ADR-0019)
+- **The merge with T-0086 had no conflict.** The three generator fixes of §3 (route-test import, dashboard import order, settings routes) survive it, and T-0086's BUILD shape is kept. Nothing T-0087 writes needed converting:
+  - The fixture packages have no generator input. Their generated domains are hand-shaped Dart under `lib/src/generated/` (no `.g.dart`, `.freezed.dart` or `lib/src/l10n/` names), so `tool/gen.sh` never takes them for its outputs. `tool/gen.sh --check --all` is clean on 80 packages.
+  - The two generated packages already have T-0086's utility shape (`glob(["lib/**/*.dart"])`, no codegen rule).
+  - Synthesised modules get T-0086's shape from the archetypes' bricks and buildgen: `l10n.gen.yaml`, `mc_bdd_tests`, committed outputs.
+- **The wave's order** is ADR-0019's: `mcgen gen` (which runs `tool/gen.sh` on each module it writes), `wire`, `buildgen`, then `tool/gen.sh` on the modules and every wiring group, because `wire` rewrites their routes and DI. It ends with `tool/gen.sh --check` on those packages and `--check --all` once.
+- **What made synthesis harder:** nothing in the spec synth. Three smaller points:
+  - `tool/loc` reports generated LOC only as tree totals, not per module, so the wave report gives it per tree.
+  - The catalogue test had to learn the new `tool/gen` package (an `extras` row).
+  - Each new module now costs the generators once in `gen`'s analysis overlay and once more in `tool/gen.sh` (counts of steps, not times).
+- **Proof on the new shape (T-0087-AC3):**
+  - 7 modules lint clean and pass 20 of 20 targets;
+  - the sim app builds, and 41 of 41 `//app/...` tests pass;
+  - `tool/gen.sh --check` passes on the 14 changed packages and `--check --all` on the tree;
+  - the tree after the wave has 78 packages ([evidence](../evidence/T-0087/T-0087-AC3_synth_probe.md)).
+- **Flake check:** the new and changed fixture test targets pass 20 uncached runs each ([T-0087-flake_20.log](../evidence/T-0087/T-0087-flake_20.log)).
+- **The baseline the waves start from** (TL, clean builds on this Mac after T-0086):
+
+  | Build | After T-0086 | Before |
+  |---|---|---|
+  | sim app | 43.9 s, 4.1 GiB | 74.1 s, 13.9 GiB |
+  | test build | 116 s, 10.9 GiB | 157 s, 21.2 GiB |
+
+  `wave.sh` records each wave's package count and LOC by class (`tool/loc`), so profiling campaign 2 can relate them.

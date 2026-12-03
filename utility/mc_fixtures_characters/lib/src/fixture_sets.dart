@@ -1,5 +1,6 @@
 import 'package:mc_fixtures_characters/src/data/universe.dart';
 import 'package:mc_fixtures_characters/src/domain.dart';
+import 'package:mc_fixtures_characters/src/generated/generated.dart';
 import 'package:mc_fixtures_characters/src/handlers/characters_handlers.dart';
 import 'package:mc_mocked_backend/mc_mocked_backend.dart';
 
@@ -38,4 +39,5 @@ const Map<String, MockDomain Function()> charactersFixtureSets = {
   'characters.default': _default,
   'characters.paged_45': _paged45,
   'characters.empty': _empty,
+  ...charactersGeneratedFixtureSets,
 };

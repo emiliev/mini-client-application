@@ -118,3 +118,14 @@ exemplar. See F-0065 for how to add an archetype.
   may be named `.dart`. Never name one `BUILD` or `BUILD.bazel`: Bazel would
   load the brick as a package. BUILD files are `mcgen buildgen`'s anyway
   (T-0074): an archetype emits none.
+
+## Mass generation (T-0087; F-0087)
+`catalogue.yaml` is plan 01 section 6.4 as data, plus the backend `resources`
+generated features read.
+
+```sh
+fvm dart run tool/mcgen/bin/mcgen.dart fixtures [--check]          # resources -> mocked domains (utility/mc_fixtures_*)
+fvm dart run tool/mcgen/bin/mcgen.dart spec synth [--seed N] [--force] (<module>... | --group <group>)
+tool/mcgen/tool/wave.sh [--copy] [--app] (<module>... | --group <group>)   # synth, gen, wire, buildgen, Bazel, report
+tool/mcgen/tool/T-0087-AC3_synth_probe.sh                          # one module per archetype, in a throwaway copy
+```

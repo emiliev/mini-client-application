@@ -1,0 +1,21 @@
+{
+  "generated": "mcgen fixtures, from tool/mcgen/catalogue.yaml (T-0087)",
+  "domains": [
+    {
+      "domain": "tickets",
+      "routes": [
+        "GET /v1/tickets",
+        "GET /v1/tickets/:id",
+        "POST /v1/me/tickets"
+      ],
+      "scenarios": [
+        "tickets.empty",
+        "tickets.server_error"
+      ],
+      "fixture_sets": [
+        "editorial.tickets",
+        "editorial.tickets_empty"
+      ]
+    }
+  ]
+}

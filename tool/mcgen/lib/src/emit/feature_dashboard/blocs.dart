@@ -60,8 +60,10 @@ String _base(DbModel m) {
         '[E] is the section\'s event type, [S] its state, [T] what it fetches.\n'
         'Pure Dart (R15).',
   );
-  return tpl(
-    '''
+  // T-0087: the module's own imports sorted among the others.
+  return sortPackageImports(
+    tpl(
+      '''
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
@@ -164,18 +166,19 @@ import '<<analytics_uri>>';
   }
 }
 ''',
-    {
-      'analytics_uri': m.uri('domain/model/${m.analyticsFile}'),
-      'd_guard': m.doc(
-        'base.open_guard',
-        'How long after a hand-over a second hand-over of the same item is\n'
-            'ignored: the second tap of a double tap (P-089).',
-      ),
-      'guard_ms': m.text('base.open_guard_ms', '500'),
-      'd_class': d,
-      'Base': m.sectionBloc,
-      'Section': m.section,
-    },
+      {
+        'analytics_uri': m.uri('domain/model/${m.analyticsFile}'),
+        'd_guard': m.doc(
+          'base.open_guard',
+          'How long after a hand-over a second hand-over of the same item is\n'
+              'ignored: the second tap of a double tap (P-089).',
+        ),
+        'guard_ms': m.text('base.open_guard_ms', '500'),
+        'd_class': d,
+        'Base': m.sectionBloc,
+        'Section': m.section,
+      },
+    ),
   );
 }
 
@@ -759,8 +762,10 @@ import '<<flow_state_uri>>';
 
 String _detailBloc(DbModel m, DbDetail d) {
   final open = d.open;
-  return tpl(
-    '''
+  // T-0087: the module's own imports sorted among the others.
+  return sortPackageImports(
+    tpl(
+      '''
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
@@ -920,48 +925,51 @@ final class <<Bloc>> extends McBloc<<<Event>>, <<State>>> {
   }
 }
 ''',
-    {
-      'id_uri': m.uri('domain/model/${m.idOf(d.id)!.file}'),
-      'model_uri': m.uri('domain/model/${m.modelFile}'),
-      'analytics_uri': m.uri('domain/model/${m.analyticsFile}'),
-      'repository_uri': m.uri('domain/repository/${m.module}_repository.dart'),
-      'flow_state_uri': m.uri('flow/${m.module}_flow_state.dart'),
-      'navigator_uri': m.uri('navigator/${m.module}_navigator.dart'),
-      'base_uri': m.uri('presentation/bloc/${m.sectionBlocFile}'),
-      'file': d.blocBase,
-      'stem': d.stem,
-      'arg': d.arg,
-      'target_type': d.itemIdType,
-      'd_size': m.doc(
-        'detail.page_size',
-        'Items per request: ${d.pageSize}, the contract\'s default page.',
-      ),
-      'd_class': m.doc(
-        'detail.doc',
-        'The ${d.name} page\'s bloc: one ${d.name}\'s ${d.items} through a\n'
-            '[PagingController] (offset and limit: load, load more at the end of the\n'
-            'list, refresh, retry), and a tapped item handed over to the app.',
-      ),
-      'Bloc': d.bloc,
-      'Event': d.event,
-      'State': d.state,
-      'Open': open,
-      'Pascal': d.pascal,
-      'name': d.name,
-      'page_size': '${d.pageSize}',
-      'item': d.item,
-      'fetch_page': d.fetchPage,
-      'lookup': d.lookup,
-      'Repository': m.repository,
-      'FlowState': m.flowState,
-      'Navigator': m.navigator,
-      'Section': m.section,
-      'ItemKind': m.itemKind,
-      'analytics': d.analytics,
-      'open_kind': d.openKind,
-      'open_call': d.openCall,
-      'IdType': d.id,
-    },
+      {
+        'id_uri': m.uri('domain/model/${m.idOf(d.id)!.file}'),
+        'model_uri': m.uri('domain/model/${m.modelFile}'),
+        'analytics_uri': m.uri('domain/model/${m.analyticsFile}'),
+        'repository_uri': m.uri(
+          'domain/repository/${m.module}_repository.dart',
+        ),
+        'flow_state_uri': m.uri('flow/${m.module}_flow_state.dart'),
+        'navigator_uri': m.uri('navigator/${m.module}_navigator.dart'),
+        'base_uri': m.uri('presentation/bloc/${m.sectionBlocFile}'),
+        'file': d.blocBase,
+        'stem': d.stem,
+        'arg': d.arg,
+        'target_type': d.itemIdType,
+        'd_size': m.doc(
+          'detail.page_size',
+          'Items per request: ${d.pageSize}, the contract\'s default page.',
+        ),
+        'd_class': m.doc(
+          'detail.doc',
+          'The ${d.name} page\'s bloc: one ${d.name}\'s ${d.items} through a\n'
+              '[PagingController] (offset and limit: load, load more at the end of the\n'
+              'list, refresh, retry), and a tapped item handed over to the app.',
+        ),
+        'Bloc': d.bloc,
+        'Event': d.event,
+        'State': d.state,
+        'Open': open,
+        'Pascal': d.pascal,
+        'name': d.name,
+        'page_size': '${d.pageSize}',
+        'item': d.item,
+        'fetch_page': d.fetchPage,
+        'lookup': d.lookup,
+        'Repository': m.repository,
+        'FlowState': m.flowState,
+        'Navigator': m.navigator,
+        'Section': m.section,
+        'ItemKind': m.itemKind,
+        'analytics': d.analytics,
+        'open_kind': d.openKind,
+        'open_call': d.openCall,
+        'IdType': d.id,
+      },
+    ),
   );
 }
 

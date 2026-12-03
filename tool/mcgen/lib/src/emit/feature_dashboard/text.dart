@@ -36,6 +36,39 @@ String imports(Iterable<String> uris) {
   ].join('\n\n');
 }
 
+/// [dart] with each run of `package:` import statements sorted by URI
+/// (`directives_ordering`). A statement may span lines (`show` on the next
+/// one). Templates that write the module's own imports after fixed ones need
+/// it: a module whose name sorts before `mc_` (`discovery_home`) must import
+/// itself first (T-0087, F-0087 section 3.1).
+String sortPackageImports(String dart) {
+  final lines = dart.split('\n');
+  final out = <String>[];
+  var run = <List<String>>[];
+  void flush() {
+    run.sort((a, b) => a.first.split("'")[1].compareTo(b.first.split("'")[1]));
+    for (final s in run) {
+      out.addAll(s);
+    }
+    run = [];
+  }
+
+  for (var i = 0; i < lines.length; i++) {
+    if (!lines[i].startsWith("import 'package:")) {
+      flush();
+      out.add(lines[i]);
+      continue;
+    }
+    final statement = [lines[i]];
+    while (!statement.last.trimRight().endsWith(';') && i + 1 < lines.length) {
+      statement.add(lines[++i]);
+    }
+    run.add(statement);
+  }
+  flush();
+  return out.join('\n');
+}
+
 /// `/// ` lines of [text] at [indent], ending in a newline; nothing for an
 /// empty text.
 String docBlock(String? text, {String indent = ''}) {

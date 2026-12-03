@@ -1,0 +1,1891 @@
+# The module catalogue (T-0087): plan 01 section 6.4 as data. One entry per
+# row of the plan's table (169 modules and 3 tooling packages), in its order,
+# with every column; `tree` where the package's path in the repo differs from
+# the plan's. test/catalogue_test.dart (T-0087-AC1) keeps this file equal to
+# the table and to the tree.
+#
+# Besides the table, two things `mcgen` reads:
+# - `resources`: the backend collections generated features read and write.
+#   `mcgen fixtures` turns each into a mocked domain in its fixture package
+#   (records, routes, scenarios, fixture sets), and `mcgen spec synth` writes
+#   DTOs, steps and the scenarios' examples from the same entry, so a feature
+#   and its fixture agree by construction.
+# - `synth` on a feature: what `mcgen spec synth` needs besides the row (the
+#   resource, a screen title, a settings kind, dashboard sections).
+#
+# Names are invented (F-0003): no real artwork, no trademarked text beyond
+# the names the repo already uses.
+schema: mc-catalogue/1
+source: documents/plan/01-architecture-and-modules.md section 6.4
+
+# Plan 01 section 6.2: domain group -> its feature domains.
+groups:
+  universe: [characters, teams, locations]
+  publishing: [comics, series, stories, creators]
+  chronicle: [events, timelines, news, trivia]
+  account: [auth, onboarding, profile, settings, developer]
+  library: [library, offline, insights]
+  commerce: [store, community]
+  discovery: [discovery, notifications, help, system]
+
+# Feature domain -> the wiring group its generated flows join (plan 01
+# section 6.2; `tool/mcgen/mcgen.yaml` `wire.domains` lists the same pairs for
+# every domain whose name is not its group's).
+wiring_groups:
+  characters: universe
+  teams: universe
+  locations: universe
+  comics: publishing
+  series: publishing
+  stories: publishing
+  creators: publishing
+  events: chronicle
+  timelines: chronicle
+  news: chronicle
+  trivia: chronicle
+  auth: account
+  onboarding: account
+  profile: account
+  settings: account
+  developer: account
+  library: library
+  offline: library
+  insights: library
+  store: commerce
+  community: commerce
+  discovery: discovery
+  notifications: discovery
+  help: discovery
+  system: discovery
+
+# Packages the tree has and the plan's table does not list.
+extras:
+  - {path: utility/mc_appearance, why: "The app-wide appearance port (ADR-0013, T-0063)."}
+  - {path: utility/mc_ds_testing, why: "Golden and widget-test helpers of the design system (T-0031)."}
+  - {path: tool/build_runner_overlay, why: "The stock generators for mcgen's analysis overlay (T-0080)."}
+  - {path: tool/l10n_check, why: "The l10n gate (T-0042)."}
+  - {path: tool/gen, why: "The one way to generate code, behind tool/gen.sh (ADR-0019, T-0086)."}
+  - {path: spike/api_envelope, why: "Phase A spike."}
+  - {path: spike/bdd_sample, why: "Phase A spike."}
+  - {path: spike/di_sample, why: "Phase A spike."}
+  - {path: spike/greeting, why: "Phase A spike."}
+  - {path: spike/hello, why: "Phase A spike."}
+  - {path: spike/retrofit_api, why: "Phase A spike."}
+  - {path: third_party/flow_builder, why: "Vendored flow_builder (T-0035)."}
+
+# Backend collections (`mcgen fixtures`). A record is an id (`id_base` + its
+# position in title order), a title (`"<first word> <second word>"` for every
+# pair of `words`, sorted), an image (`mock-asset://characters/<nnn>`, the
+# bundled art) when `image` names its field, and `fields`, whose values are
+# drawn from `values` or `min`..`max` by a hash of the record and the field
+# (no backend seed: the data is the same in every run). Routes:
+#   GET  /v1/<path>             paged (offset, limit), `<title>StartsWith`,
+#                                orderBy `<title>` or `-<title>`
+#   GET  /v1/<path>/:id         one record, 404 `<item>_not_found`
+#   POST /v1/me/<path>          with `create`: a signed-in user's new record
+# Scenarios and fixture sets: `<name>.default`, `<name>.empty`,
+# `<name>.server_error`.
+resources:
+  - name: teams
+    package: mc_fixtures_characters
+    doc: A team of the invented cast, with its base and the year it formed.
+    item: team
+    items: teams
+    item_de: Team
+    items_de: Teams
+    title: name
+    id_base: 300000
+    image: emblem
+    favourite_kind: team
+    words:
+      - [Amber, Brass, Cinder, Copper, Dusk, Ember, Frost, Harbor]
+      - [Brigade, Circle, Compact, Guild, League, Order, Watch, Wardens]
+    fields:
+      - {name: base, type: String, values: [Lighthouse Point, The Old Observatory, Pier Nine, Copper Street, The Signal Tower, Northgate Depot]}
+      - {name: founded, type: int, min: 1961, max: 2025}
+      - {name: memberCount, type: int, min: 3, max: 12}
+      - {name: active, type: bool}
+  - name: locations
+    package: mc_fixtures_characters
+    doc: A place of the invented universe, with its region and how many live there.
+    item: location
+    items: locations
+    item_de: Ort
+    items_de: Orte
+    title: name
+    id_base: 310000
+    image: picture
+    favourite_kind: location
+    words:
+      - [Ashen, Cobalt, Gilded, Hollow, Iron, Lumen, Marble, Silent]
+      - [Bay, Citadel, Crossing, Heights, Market, Quarter, Spire, Yards]
+    fields:
+      - {name: region, type: String, values: [The Northern Reach, The Tidal Coast, The Glass Desert, The Low Hills, The Sky Isles]}
+      - {name: residents, type: int, min: 40, max: 90000}
+      - {name: hidden, type: bool}
+  - name: creators
+    package: mc_fixtures_comics
+    doc: An invented writer or artist, with the role they are best known for.
+    item: creator
+    items: creators
+    item_de: Kreativer
+    items_de: Kreative
+    title: name
+    id_base: 320000
+    image: portrait
+    favourite_kind: creator
+    words:
+      - [Ada, Adele, Adrian, Bram, Bruno, Clara, Cleo, Dario, Edda, Elio, Felix, Fern, Greta, Gus, Hana, Hugo]
+      - [Ashdown, Brightwater, Calloway, Everly, Fairweather, Grantham, Holloway, Merriweather, Northcote, Penhaligon, Quill, Rowntree]
+    fields:
+      - {name: role, type: String, values: [writer, penciller, inker, colourist, letterer, cover artist]}
+      - {name: firstCredit, type: int, min: 1962, max: 2025}
+      - {name: works, type: int, min: 3, max: 240}
+  - name: tickets
+    package: mc_fixtures_editorial
+    doc: A support ticket a reader opened with the help centre.
+    item: ticket
+    items: tickets
+    item_de: Anfrage
+    items_de: Anfragen
+    title: subject
+    id_base: 330000
+    words:
+      - [Account, Billing, Download, Library, Reader, Store, Sync, Trivia]
+      - [feedback, problem, question, request]
+    fields:
+      - {name: status, type: String, values: [open, waiting, answered, closed]}
+      - {name: replies, type: int, min: 0, max: 6}
+    create:
+      id_prefix: tk
+      fields:
+        - {name: subject, label: Subject, label_de: Betreff, max: 60, example: My downloads stopped}
+        - {name: message, label: Message, label_de: Nachricht, max: 400, example: The reader stops after page three.}
+
+  - name: events
+    package: mc_fixtures_events
+    doc: An invented crossover event, with its year and how many issues it ran.
+    item: event
+    items: events
+    item_de: Ereignis
+    items_de: Ereignisse
+    title: name
+    id_base: 340000
+    image: banner
+    favourite_kind: event
+    words:
+      - [Amber, Cobalt, Gilded, Hollow, Lantern, Marble, Velvet, Willow]
+      - [Accord, Convergence, Drift, Harvest, Long Night, Turning, Undertow, Unraveling]
+    fields:
+      - {name: year, type: int, min: 1981, max: 2025}
+      - {name: issues, type: int, min: 4, max: 24}
+      - {name: tieIns, type: int, min: 0, max: 40}
+      - {name: concluded, type: bool}
+  - name: reviews
+    package: mc_fixtures_community
+    doc: A reader's review of a comic, with its rating and how many found it helpful.
+    item: review
+    items: reviews
+    item_de: Rezension
+    items_de: Rezensionen
+    title: headline
+    id_base: 350000
+    image: avatar
+    words:
+      - [A bold, A gripping, A quiet, A restless, A tender, An odd, Another fine, Such a clever]
+      - [debut, finale, first issue, page turner, return, run, second act, start]
+    fields:
+      - {name: rating, type: int, min: 1, max: 5}
+      - {name: helpful, type: int, min: 0, max: 80}
+      - {name: spoiler, type: bool}
+      - {name: author, type: String, values: [amber_reader, night_owl, panel_hopper, quiet_collector, inkwell, longbox_lou]}
+    create:
+      id_prefix: rv
+      fields:
+        - {name: headline, label: Headline, label_de: Überschrift, max: 80, example: A slow burn that pays off}
+        - {name: body, label: Review, label_de: Rezension, max: 600, example: The last page changes how the whole run reads.}
+
+modules:
+  - id: U01
+    path: utility/mc_analysis
+    layer: utility/foundation
+    purpose: "Shared lints (Tide's 22 rules + strict-inference); generated-file excludes"
+    depends_on: "—"
+    generators: []
+    archetype: UC
+    hand_loc: 0
+    test_loc: 0
+  - id: U02
+    path: utility/mc_prelude
+    layer: utility/foundation
+    purpose: "`Result<S,F>` (Tide API), `Optional`, `Unit`, typed-ID extension types, `Clock`, async/collection extensions"
+    depends_on: "—"
+    generators: []
+    archetype: UF
+    hand_loc: 3200
+    test_loc: 3400
+  - id: U03
+    path: utility/mc_di
+    layer: utility/foundation
+    purpose: "`DIContainer`, `McDIInitializer`, transactional root `initializeDIContainer` (publish on success), per-flow child containers, `RootImport<T>`, registration recording for `debugResolveAll`, test reset"
+    depends_on: "—"
+    generators: []
+    archetype: UF
+    hand_loc: 1100
+    test_loc: 1300
+  - id: U04
+    path: utility/mc_config
+    layer: utility/foundation
+    purpose: "`AppConfig` from the bundled `app_config.json` asset (env, backend seed, latency, scenario), build info; no defines (R13)"
+    depends_on: "mc_prelude, mc_di"
+    generators: [I]
+    archetype: UF
+    hand_loc: 1200
+    test_loc: 900
+  - id: U05
+    path: utility/mc_monitoring
+    layer: utility/foundation
+    purpose: "`Monitoring` (`log`, `trackEvent`, `recordError`, `setKey`); console + in-memory sinks; one `@preResolve`; pure Dart (R15: the Flutter error hooks are in `app_core`)"
+    depends_on: "mc_prelude, mc_di, mc_config"
+    generators: [I]
+    archetype: UF
+    hand_loc: 1900
+    test_loc: 1600
+  - id: U06
+    path: utility/mc_analytics
+    layer: utility/services
+    purpose: "Screen/event tracking facade, consent gate, in-memory sink, app-lifecycle sessions"
+    depends_on: "mc_prelude, mc_di, mc_config, mc_monitoring"
+    generators: [F, J, I]
+    archetype: UF
+    hand_loc: 2200
+    test_loc: 1800
+  - id: U07
+    path: utility/mc_event_bus
+    layer: utility/foundation
+    purpose: "Typed in-process topics; `DataChanged(topic)` invalidation between features"
+    depends_on: "mc_prelude, mc_di"
+    generators: [I]
+    archetype: UF
+    hand_loc: 900
+    test_loc: 900
+  - id: U08
+    path: utility/mc_session
+    layer: utility/services
+    purpose: "`SessionReader` / `SessionWriter`, token store, auth-state stream"
+    depends_on: "mc_prelude, mc_di, mc_event_bus, mc_storage"
+    generators: [F, J, I]
+    archetype: UD
+    hand_loc: 1800
+    test_loc: 1600
+  - id: U09
+    path: utility/mc_feature_flags
+    layer: utility/services
+    purpose: "Flag registry, evaluation, local overrides, experiment buckets, remote fetch"
+    depends_on: "mc_prelude, mc_di, mc_config, mc_storage, mc_api_client, mc_api_errors"
+    generators: [F, J, I, R]
+    archetype: UD
+    hand_loc: 2600
+    test_loc: 2000
+  - id: U10
+    path: utility/mc_feature_flow
+    layer: utility/kit
+    purpose: "Hardened `FeatureFlow<S,R>` over flow_builder (implements `mc_bloc_kit`'s `FeatureFlowController`): scoped DI, root-import checks, named pages, results, l10n delegates"
+    depends_on: "mc_prelude, mc_di, mc_monitoring, mc_bloc_kit"
+    generators: []
+    archetype: UK
+    hand_loc: 2400
+    test_loc: 2600
+  - id: U11
+    path: utility/mc_storage
+    layer: utility/foundation
+    purpose: "Key-value + document store abstraction; in-memory and `dart:io` file implementations"
+    depends_on: "mc_prelude, mc_di, mc_config"
+    generators: [I]
+    archetype: UD
+    hand_loc: 2000
+    test_loc: 1800
+  - id: U12
+    path: utility/mc_cache
+    layer: utility/services
+    purpose: "HTTP response cache interceptor, memory LRU, TTL, stale-while-offline"
+    depends_on: "mc_prelude, mc_di, mc_storage, mc_api_client"
+    generators: [F, J, I]
+    archetype: UD
+    hand_loc: 2800
+    test_loc: 2400
+  - id: U13
+    path: utility/mc_offline
+    layer: utility/services
+    purpose: "Connectivity model, offline mutation queue, replay on reconnect"
+    depends_on: "mc_prelude, mc_di, mc_storage, mc_cache, mc_event_bus, mc_api_client"
+    generators: [F, J, I]
+    archetype: UD
+    hand_loc: 3000
+    test_loc: 2600
+  - id: U14
+    path: utility/mc_media
+    layer: utility/foundation
+    purpose: "`ApiImage` ref, `McImageResolver` interface, `McMediaScope` inherited widget"
+    depends_on: "mc_prelude"
+    generators: [F, J]
+    archetype: UD
+    hand_loc: 1200
+    test_loc: 900
+  - id: U15
+    path: utility/mc_api_errors
+    layer: utility/services
+    purpose: "Sealed `ApiFailure` (freezed), Dio-error mapping, l10n message keys"
+    depends_on: "mc_prelude"
+    generators: [F]
+    archetype: UD
+    hand_loc: 1300
+    test_loc: 1200
+  - id: U16
+    path: utility/mc_api_client
+    layer: utility/services
+    purpose: "Shared `Dio`, base URL, `ApiResponse<T>` / `ApiPage<T>` envelope, logging, retry/backoff, `NetworkDiagnostics` port"
+    depends_on: "mc_prelude, mc_di, mc_config, mc_monitoring, mc_api_errors"
+    generators: [F, J, I]
+    archetype: UD
+    hand_loc: 3400
+    test_loc: 3000
+  - id: U17
+    path: utility/mc_api_auth
+    layer: utility/services
+    purpose: "Bearer-token interceptor, 401 refresh, forced sign-out"
+    depends_on: "mc_prelude, mc_di, mc_api_client, mc_session"
+    generators: [I]
+    archetype: UD
+    hand_loc: 1400
+    test_loc: 1400
+  - id: U18
+    path: utility/mc_bloc_kit
+    layer: utility/kit
+    purpose: "`McBloc` abstract base class (logs `McFailureState` states in `onTransition`), `FeatureFlowController<S,R>` interface, event transformers, `BlocObserver`; pure Dart (R15)"
+    depends_on: "mc_prelude, mc_monitoring"
+    generators: []
+    archetype: UK
+    hand_loc: 1800
+    test_loc: 1500
+  - id: U19
+    path: utility/mc_paging
+    layer: utility/kit
+    purpose: "`PagedState<T>`, paging bloc helpers, debounced query + search history + facets"
+    depends_on: "mc_prelude, mc_bloc_kit, mc_api_errors, mc_storage"
+    generators: [F, J]
+    archetype: UK
+    hand_loc: 3600
+    test_loc: 3000
+  - id: U20
+    path: utility/mc_forms
+    layer: utility/kit
+    purpose: "Field/form state, validators, wizard step controller"
+    depends_on: "mc_prelude, mc_bloc_kit"
+    generators: [F]
+    archetype: UK
+    hand_loc: 3200
+    test_loc: 2800
+  - id: U21
+    path: utility/mc_l10n_core
+    layer: utility/l10n
+    purpose: "Common-strings ARB, `LocaleController`, supported locales, flow delegate helper"
+    depends_on: "mc_prelude, mc_di"
+    generators: [L, I]
+    archetype: UK
+    hand_loc: 1500
+    test_loc: 1000
+  - id: U22
+    path: utility/mc_formatters
+    layer: utility/l10n
+    purpose: "Dates, numbers, `Money`, relative time, plural helpers (intl)"
+    depends_on: "mc_prelude, mc_l10n_core"
+    generators: [F]
+    archetype: UK
+    hand_loc: 2400
+    test_loc: 2200
+  - id: U23
+    path: utility/mc_ds_tokens
+    layer: utility/ds
+    purpose: "Colour, spacing, radius, elevation, type-scale and motion tokens"
+    depends_on: "—"
+    generators: []
+    archetype: UI
+    hand_loc: 1500
+    test_loc: 600
+  - id: U24
+    path: utility/mc_ds_theme
+    layer: utility/ds
+    purpose: "Light/dark/high-contrast `ThemeData`, theme extensions, `ThemeModeController`, bundled font families"
+    depends_on: "mc_ds_tokens"
+    generators: []
+    archetype: UI
+    hand_loc: 2100
+    test_loc: 1400
+  - id: U25
+    path: utility/mc_ds_layout
+    layer: utility/ds
+    purpose: "Gaps, insets, breakpoints, adaptive grid/list, a11y + reduced-motion helpers"
+    depends_on: "mc_ds_tokens"
+    generators: []
+    archetype: UI
+    hand_loc: 2500
+    test_loc: 1800
+  - id: U26
+    path: utility/mc_ds_buttons
+    layer: utility/ds
+    purpose: "Button family, icon buttons, toggles"
+    depends_on: "mc_ds_theme, mc_ds_layout"
+    generators: []
+    archetype: UI
+    hand_loc: 2200
+    test_loc: 1600
+  - id: U27
+    path: utility/mc_ds_feedback
+    layer: utility/ds
+    purpose: "`McLoading`, `McErrorView` (retry), `McEmptyView`, skeletons, toasts, banners"
+    depends_on: "mc_ds_theme, mc_ds_layout, mc_ds_buttons, mc_l10n_core"
+    generators: []
+    archetype: UI
+    hand_loc: 2200
+    test_loc: 1600
+  - id: U28
+    path: utility/mc_ds_inputs
+    layer: utility/ds
+    purpose: "Text, search, stepper, chips, segmented, slider, pickers"
+    depends_on: "mc_ds_theme, mc_ds_layout, mc_ds_buttons"
+    generators: []
+    archetype: UI
+    hand_loc: 3500
+    test_loc: 2400
+  - id: U29
+    path: utility/mc_ds_media
+    layer: utility/ds
+    purpose: "`McImage` (resolver-based), avatar, cover, gallery, carousel, zoom"
+    depends_on: "mc_ds_theme, mc_ds_feedback, mc_media"
+    generators: []
+    archetype: UI
+    hand_loc: 2600
+    test_loc: 1800
+  - id: U30
+    path: utility/mc_ds_cards
+    layer: utility/ds
+    purpose: "Entity card, media tile, stat card, list tiles"
+    depends_on: "mc_ds_theme, mc_ds_layout, mc_ds_buttons, mc_ds_media"
+    generators: []
+    archetype: UI
+    hand_loc: 3000
+    test_loc: 2000
+  - id: U31
+    path: utility/mc_ds_lists
+    layer: utility/ds
+    purpose: "Paged list/grid bound to `PagedState`, section headers, slivers, refresh"
+    depends_on: "mc_ds_theme, mc_ds_layout, mc_ds_feedback, mc_paging"
+    generators: []
+    archetype: UI
+    hand_loc: 2800
+    test_loc: 2000
+  - id: U32
+    path: utility/mc_ds_navigation
+    layer: utility/ds
+    purpose: "App bars, tab bar, bottom bar, breadcrumbs, back affordances"
+    depends_on: "mc_ds_theme, mc_ds_layout, mc_ds_buttons"
+    generators: []
+    archetype: UI
+    hand_loc: 2600
+    test_loc: 1700
+  - id: U33
+    path: utility/mc_ds_overlays
+    layer: utility/ds
+    purpose: "Dialogs, bottom sheets, menus, tooltips"
+    depends_on: "mc_ds_theme, mc_ds_layout, mc_ds_buttons"
+    generators: []
+    archetype: UI
+    hand_loc: 2400
+    test_loc: 1600
+  - id: U34
+    path: utility/mc_ds_charts
+    layer: utility/ds
+    purpose: "Bar, radar, line, donut and timeline `CustomPainter`s"
+    depends_on: "mc_ds_theme, mc_ds_layout"
+    generators: []
+    archetype: UI
+    hand_loc: 4500
+    test_loc: 2800
+  - id: U35
+    path: utility/mc_ds_forms
+    layer: utility/ds
+    purpose: "Form scaffold, wizard stepper, field groups bound to `mc_forms`"
+    depends_on: "mc_ds_inputs, mc_ds_buttons, mc_ds_layout, mc_forms"
+    generators: []
+    archetype: UI
+    hand_loc: 2400
+    test_loc: 1800
+  - id: U36
+    path: utility/mc_ds_markup
+    layer: utility/ds
+    purpose: "Lightweight markup parser + renderer for news, help and legal text"
+    depends_on: "mc_prelude, mc_ds_theme, mc_ds_layout"
+    generators: [F]
+    archetype: UI
+    hand_loc: 3500
+    test_loc: 2500
+  - id: U37
+    path: utility/mc_design_system
+    layer: utility/ds
+    purpose: "Umbrella barrel re-exporting every `mc_ds_*` (app layer only; barrel probe)"
+    depends_on: "all 14 `mc_ds_*`"
+    generators: []
+    archetype: UI
+    hand_loc: 0
+    test_loc: 0
+  - id: U38
+    path: utility/mc_mocked_backend
+    layer: utility/mock
+    purpose: "Dio `HttpClientAdapter`, route table, latency/failure knobs, scenarios, seeded universe, in-memory store, traffic log"
+    depends_on: "mc_prelude, mc_di, mc_config, mc_api_client"
+    generators: [J, I]
+    archetype: UM
+    hand_loc: 6000
+    test_loc: 4500
+  - id: U39
+    path: utility/mc_fixtures_media
+    layer: utility/mock
+    purpose: "Bundled placeholder art (original, ~120 PNGs at 2x/3x) + `BundledImageResolver`"
+    depends_on: "mc_media"
+    generators: []
+    archetype: UM
+    hand_loc: 400
+    test_loc: 300
+  - id: U40
+    path: utility/mc_fixtures_characters
+    layer: utility/mock
+    purpose: "Characters, teams, locations, powers endpoints + scenarios"
+    depends_on: "mc_mocked_backend"
+    generators: [J]
+    archetype: UM
+    hand_loc: 5500
+    test_loc: 3200
+  - id: U41
+    path: utility/mc_fixtures_comics
+    layer: utility/mock
+    purpose: "Comics, series, stories, creators, variants, release calendar"
+    depends_on: "mc_mocked_backend"
+    generators: [J]
+    archetype: UM
+    hand_loc: 7500
+    test_loc: 4400
+  - id: U42
+    path: utility/mc_fixtures_events
+    layer: utility/mock
+    purpose: "Events, chronology, crossovers, timelines"
+    depends_on: "mc_mocked_backend"
+    generators: [J]
+    archetype: UM
+    hand_loc: 3500
+    test_loc: 2100
+  - id: U43
+    path: utility/mc_fixtures_identity
+    layer: utility/mock
+    purpose: "Auth, onboarding, profile, preferences sync, avatars"
+    depends_on: "mc_mocked_backend"
+    generators: [J]
+    archetype: UM
+    hand_loc: 4000
+    test_loc: 2400
+  - id: U44
+    path: utility/mc_fixtures_library
+    layer: utility/mock
+    purpose: "Favourites, reading lists, collections, history, downloads"
+    depends_on: "mc_mocked_backend"
+    generators: [J]
+    archetype: UM
+    hand_loc: 4000
+    test_loc: 2400
+  - id: U45
+    path: utility/mc_fixtures_commerce
+    layer: utility/mock
+    purpose: "Catalogue, cart, checkout, orders, promotions, mock payments, reviews"
+    depends_on: "mc_mocked_backend"
+    generators: [J]
+    archetype: UM
+    hand_loc: 5000
+    test_loc: 3000
+  - id: U46
+    path: utility/mc_fixtures_community
+    layer: utility/mock
+    purpose: "Comments, polls, leaderboard"
+    depends_on: "mc_mocked_backend"
+    generators: [J]
+    archetype: UM
+    hand_loc: 3500
+    test_loc: 2100
+  - id: U47
+    path: utility/mc_fixtures_editorial
+    layer: utility/mock
+    purpose: "News, trivia, glossary, help centre, contact tickets"
+    depends_on: "mc_mocked_backend"
+    generators: [J]
+    archetype: UM
+    hand_loc: 4000
+    test_loc: 2400
+  - id: U48
+    path: utility/mc_fixtures_discovery
+    layer: utility/mock
+    purpose: "Global search index, recommendations, trending, home/explore (reads other mock domains)"
+    depends_on: "mc_mocked_backend, mc_fixtures_characters, mc_fixtures_comics, mc_fixtures_events"
+    generators: [J]
+    archetype: UM
+    hand_loc: 3500
+    test_loc: 2100
+  - id: U49
+    path: utility/mc_fixtures_platform
+    layer: utility/mock
+    purpose: "Feature flags, remote config, notifications inbox, system status, insights"
+    depends_on: "mc_mocked_backend"
+    generators: [J]
+    archetype: UM
+    hand_loc: 3500
+    test_loc: 2100
+  - id: U50
+    path: utility/mc_test_utils
+    layer: utility/testing
+    purpose: "`McTestContainer`, mocks + no-op factories for every utility interface, `McBackendHarness`, `initFlow` (theme, l10n, `TargetPlatform.iOS`), golden harness with real fonts, matchers"
+    depends_on: "mc_prelude, mc_di, mc_feature_flow, mc_api_client, mc_mocked_backend, mc_ds_theme, mc_l10n_core, mc_media"
+    generators: []
+    archetype: UT
+    hand_loc: 0
+    test_loc: 7600
+  - id: U51
+    path: utility/mc_test_steps
+    layer: utility/testing
+    purpose: "Shared Gherkin steps: backend scenario, sign-in, tap/see, recorded navigator calls"
+    depends_on: "mc_test_utils, mc_mocked_backend"
+    generators: []
+    archetype: UT
+    hand_loc: 0
+    test_loc: 3800
+  - id: U52
+    path: utility/mc_e2e_utils
+    layer: utility/testing
+    purpose: "Simulator journey helpers, screenshot checkpoints (ADR-0006 L4/L5), deep-link driver"
+    depends_on: "mc_test_utils, mc_mocked_backend"
+    generators: []
+    archetype: UT
+    hand_loc: 0
+    test_loc: 2200
+  - id: F001
+    path: feature/characters/characters_list
+    layer: feature
+    purpose: "Paged grid/list of characters; team/alignment filters, sort, preview sheet"
+    depends_on: "B + LD+"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: L
+    hand_loc: 6800
+    test_loc: 3900
+  - id: F002
+    path: feature/characters/characters_details
+    layer: feature
+    purpose: "Character profile: header, bio, stats, favourite toggle, links out"
+    depends_on: "B + SC+, mc_event_bus, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: L
+    hand_loc: 4700
+    test_loc: 2600
+  - id: F003
+    path: feature/characters/characters_search
+    layer: feature
+    purpose: "Name-prefix search with facets and history"
+    depends_on: "B + SR+"
+    generators: [F, J, I, R, L, B]
+    archetype: SR
+    size: M
+    hand_loc: 4400
+    test_loc: 2500
+  - id: F004
+    path: feature/characters/characters_powers
+    layer: feature
+    purpose: "Powers and abilities breakdown with stat bars"
+    depends_on: "B + SC+, mc_ds_charts"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: M
+    hand_loc: 3600
+    test_loc: 2000
+  - id: F005
+    path: feature/characters/characters_appearances
+    layer: feature
+    purpose: "A character's comics/series/events appearances (refs only)"
+    depends_on: "B + LD+"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+  - id: F006
+    path: feature/characters/characters_relationships
+    layer: feature
+    purpose: "Allies/enemies graph with pan and zoom"
+    depends_on: "B + IX+"
+    generators: [F, J, I, R, L, B]
+    archetype: IX
+    size: M
+    hand_loc: 6000
+    test_loc: 3200
+  - id: F007
+    path: feature/characters/characters_gallery
+    layer: feature
+    purpose: "Image gallery with zoom and swipe"
+    depends_on: "B + IX+"
+    generators: [F, J, I, R, L, B]
+    archetype: IX
+    size: S
+    hand_loc: 4800
+    test_loc: 2600
+  - id: F008
+    path: feature/characters/characters_compare
+    layer: feature
+    purpose: "Power comparison: pick two characters, radar chart, verdict"
+    depends_on: "B + IX+"
+    generators: [F, J, I, R, L, B]
+    archetype: IX
+    size: L
+    hand_loc: 7800
+    test_loc: 4200
+  - id: F009
+    path: feature/characters/characters_timeline
+    layer: feature
+    purpose: "Key moments of one character in chronological order"
+    depends_on: "B + SC+, mc_ds_charts"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: M
+    hand_loc: 3600
+    test_loc: 2000
+  - id: F010
+    path: feature/comics/comics_list
+    layer: feature
+    purpose: "Paged comics catalogue; format/year filters via picker result"
+    depends_on: "B + LD+"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: L
+    hand_loc: 6800
+    test_loc: 3900
+  - id: F011
+    path: feature/comics/comics_details
+    layer: feature
+    purpose: "Comic details: cover, synopsis, price, favourite, add to list"
+    depends_on: "B + SC+, mc_event_bus, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: L
+    hand_loc: 4700
+    test_loc: 2600
+  - id: F012
+    path: feature/comics/comics_search
+    layer: feature
+    purpose: "Comic title search with facets"
+    depends_on: "B + SR+"
+    generators: [F, J, I, R, L, B]
+    archetype: SR
+    size: M
+    hand_loc: 4400
+    test_loc: 2500
+  - id: F013
+    path: feature/comics/comics_reader
+    layer: feature
+    purpose: "Page reader (placeholder pages): swipe, zoom, progress sync, offline"
+    depends_on: "B + IX+, mc_offline"
+    generators: [F, J, I, R, L, B]
+    archetype: IX
+    size: L
+    hand_loc: 7800
+    test_loc: 4200
+  - id: F014
+    path: feature/comics/comics_credits
+    layer: feature
+    purpose: "Creators credited on a comic, by role"
+    depends_on: "B + SC+"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: S
+    hand_loc: 2900
+    test_loc: 1600
+  - id: F015
+    path: feature/comics/comics_variants
+    layer: feature
+    purpose: "Variant covers carousel"
+    depends_on: "B + SC+"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: S
+    hand_loc: 2900
+    test_loc: 1600
+  - id: F016
+    path: feature/comics/comics_release_calendar
+    layer: feature
+    purpose: "Weekly release calendar"
+    depends_on: "B + LD+"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+  - id: F017
+    path: feature/comics/comics_cast
+    layer: feature
+    purpose: "Characters appearing in a comic"
+    depends_on: "B + SC+"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: S
+    hand_loc: 2900
+    test_loc: 1600
+  - id: F018
+    path: feature/comics/comics_filter_picker
+    layer: feature
+    purpose: "Multi-step filter picker; completes with a filter result"
+    depends_on: "B + FW+"
+    generators: [F, J, I, R, L, B]
+    archetype: FW
+    size: M
+    hand_loc: 5200
+    test_loc: 3200
+  - id: F019
+    path: feature/series/series_list
+    layer: feature
+    purpose: "Series catalogue"
+    depends_on: "B + LD+"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+  - id: F020
+    path: feature/series/series_details
+    layer: feature
+    purpose: "Series overview and status"
+    depends_on: "B + SC+"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: M
+    hand_loc: 3600
+    test_loc: 2000
+  - id: F021
+    path: feature/series/series_search
+    layer: feature
+    purpose: "Series search"
+    depends_on: "B + SR+"
+    generators: [F, J, I, R, L, B]
+    archetype: SR
+    size: S
+    hand_loc: 3500
+    test_loc: 2000
+  - id: F022
+    path: feature/series/series_issues
+    layer: feature
+    purpose: "Issues of a series in order"
+    depends_on: "B + LD+"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+  - id: F023
+    path: feature/series/series_progress
+    layer: feature
+    purpose: "Per-series reading progress dashboard"
+    depends_on: "B + DB+, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: DB
+    size: M
+    hand_loc: 5600
+    test_loc: 2800
+  - id: F024
+    path: feature/events/events_list
+    layer: feature
+    purpose: "Crossover events catalogue"
+    depends_on: "B + LD+"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+  - id: F025
+    path: feature/events/events_details
+    layer: feature
+    purpose: "Event overview, start/end, tie-ins"
+    depends_on: "B + SC+"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: M
+    hand_loc: 3600
+    test_loc: 2000
+  - id: F026
+    path: feature/events/events_search
+    layer: feature
+    purpose: "Event search"
+    depends_on: "B + SR+"
+    generators: [F, J, I, R, L, B]
+    archetype: SR
+    size: S
+    hand_loc: 3500
+    test_loc: 2000
+  - id: F027
+    path: feature/events/events_chronology
+    layer: feature
+    purpose: "Events in publication order with era filters"
+    depends_on: "B + LD+"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+  - id: F028
+    path: feature/events/events_participants
+    layer: feature
+    purpose: "Characters and teams taking part in an event"
+    depends_on: "B + SC+"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: S
+    hand_loc: 2900
+    test_loc: 1600
+  - id: F029
+    path: feature/events/events_crossover_map
+    layer: feature
+    purpose: "Interactive map of crossover links between events"
+    depends_on: "B + IX+"
+    generators: [F, J, I, R, L, B]
+    archetype: IX
+    size: M
+    hand_loc: 6000
+    test_loc: 3200
+  - id: F030
+    path: feature/creators/creators_list
+    layer: feature
+    purpose: "Creators directory"
+    depends_on: "B + LD+"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+    synth: {resource: creators, title: {en: Creators, de: Kreative}}
+  - id: F031
+    path: feature/creators/creators_details
+    layer: feature
+    purpose: "Creator profile and roles"
+    depends_on: "B + SC+"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: M
+    hand_loc: 3600
+    test_loc: 2000
+    synth: {resource: creators, title: {en: Creator, de: Kreativer}}
+  - id: F032
+    path: feature/creators/creators_search
+    layer: feature
+    purpose: "Creator search"
+    depends_on: "B + SR+"
+    generators: [F, J, I, R, L, B]
+    archetype: SR
+    size: S
+    hand_loc: 3500
+    test_loc: 2000
+    synth: {resource: creators, title: {en: Search creators, de: Kreative suchen}}
+  - id: F033
+    path: feature/creators/creators_bibliography
+    layer: feature
+    purpose: "A creator's works by role and year"
+    depends_on: "B + LD+"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+  - id: F034
+    path: feature/stories/stories_list
+    layer: feature
+    purpose: "Stories catalogue"
+    depends_on: "B + LD+"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+  - id: F035
+    path: feature/stories/stories_details
+    layer: feature
+    purpose: "Story summary and appearances"
+    depends_on: "B + SC+"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: S
+    hand_loc: 2900
+    test_loc: 1600
+  - id: F036
+    path: feature/stories/stories_search
+    layer: feature
+    purpose: "Story search"
+    depends_on: "B + SR+"
+    generators: [F, J, I, R, L, B]
+    archetype: SR
+    size: S
+    hand_loc: 3500
+    test_loc: 2000
+  - id: F037
+    path: feature/stories/stories_arcs
+    layer: feature
+    purpose: "Story arcs grouped across comics"
+    depends_on: "B + LD+"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+  - id: F038
+    path: feature/teams/teams_list
+    layer: feature
+    purpose: "Teams directory"
+    depends_on: "B + LD+"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+    synth: {resource: teams, title: {en: Teams, de: Teams}}
+  - id: F039
+    path: feature/teams/teams_details
+    layer: feature
+    purpose: "Team overview, base, history"
+    depends_on: "B + SC+"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: M
+    hand_loc: 3600
+    test_loc: 2000
+    synth: {resource: teams, title: {en: Team, de: Team}}
+  - id: F040
+    path: feature/teams/teams_roster
+    layer: feature
+    purpose: "Current and past members"
+    depends_on: "B + SC+"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: S
+    hand_loc: 2900
+    test_loc: 1600
+    synth: {resource: teams, title: {en: Roster, de: Kader}}
+  - id: F041
+    path: feature/teams/teams_builder
+    layer: feature
+    purpose: "Build-your-team wizard with roster rules and power budget"
+    depends_on: "B + FW+, mc_ds_charts"
+    generators: [F, J, I, R, L, B]
+    archetype: FW
+    size: L
+    hand_loc: 6800
+    test_loc: 4200
+  - id: F042
+    path: feature/locations/locations_list
+    layer: feature
+    purpose: "Locations directory"
+    depends_on: "B + LD+"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: S
+    hand_loc: 4200
+    test_loc: 2400
+    synth: {resource: locations, title: {en: Locations, de: Orte}}
+  - id: F043
+    path: feature/locations/locations_details
+    layer: feature
+    purpose: "Location overview and residents"
+    depends_on: "B + SC+"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: S
+    hand_loc: 2900
+    test_loc: 1600
+    synth: {resource: locations, title: {en: Location, de: Ort}}
+  - id: F044
+    path: feature/locations/locations_map
+    layer: feature
+    purpose: "Stylised custom-painted universe map (no map plugin)"
+    depends_on: "B + IX+"
+    generators: [F, J, I, R, L, B]
+    archetype: IX
+    size: M
+    hand_loc: 6000
+    test_loc: 3200
+  - id: F045
+    path: feature/auth/auth_sign_in
+    layer: feature
+    purpose: "Mock sign-in; completes with a session result"
+    depends_on: "B + FW+, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: FW
+    size: M
+    hand_loc: 5200
+    test_loc: 3200
+    tree: feature/auth/auth_signin
+    tree_note: "gen-l10n would read auth_sign_in_en as the locale in_EN (F-0066)."
+  - id: F046
+    path: feature/auth/auth_sign_up
+    layer: feature
+    purpose: "Multi-step sign-up with validation"
+    depends_on: "B + FW+, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: FW
+    size: M
+    hand_loc: 5200
+    test_loc: 3200
+  - id: F047
+    path: feature/auth/auth_password_reset
+    layer: feature
+    purpose: "Request code, verify, set new password"
+    depends_on: "B + FW+"
+    generators: [F, J, I, R, L, B]
+    archetype: FW
+    size: S
+    hand_loc: 4200
+    test_loc: 2600
+  - id: F048
+    path: feature/auth/auth_reauth
+    layer: feature
+    purpose: "Session-expired re-authentication sheet"
+    depends_on: "B + FW+, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: FW
+    size: S
+    hand_loc: 4200
+    test_loc: 2600
+  - id: F049
+    path: feature/onboarding/onboarding_welcome
+    layer: feature
+    purpose: "Intro carousel, consent and notification opt-in"
+    depends_on: "B + FW+, mc_storage"
+    generators: [F, J, I, R, L, B]
+    archetype: FW
+    size: M
+    hand_loc: 5200
+    test_loc: 3200
+  - id: F050
+    path: feature/onboarding/onboarding_preferences
+    layer: feature
+    purpose: "Pick favourite characters/genres to seed recommendations"
+    depends_on: "B + FW+, mc_session, mc_paging"
+    generators: [F, J, I, R, L, B]
+    archetype: FW
+    size: M
+    hand_loc: 5200
+    test_loc: 3200
+  - id: F051
+    path: feature/profile/profile_overview
+    layer: feature
+    purpose: "Profile dashboard: stats, badges, recent activity"
+    depends_on: "B + DB+, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: DB
+    size: M
+    hand_loc: 5600
+    test_loc: 2800
+    synth:
+      title: {en: My profile, de: Mein Profil}
+      sections:
+        - {name: teams, resource: teams, label: Favourite teams, de: Lieblingsteams}
+        - {name: places, resource: locations, label: Places visited, de: Besuchte Orte}
+        - {name: creators, resource: creators, label: Creators I follow, de: Gefolgte Kreative}
+  - id: F052
+    path: feature/profile/profile_edit
+    layer: feature
+    purpose: "Edit name, bio, handle"
+    depends_on: "B + FW+, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: FW
+    size: M
+    hand_loc: 5200
+    test_loc: 3200
+  - id: F053
+    path: feature/profile/profile_avatar_picker
+    layer: feature
+    purpose: "Choose an avatar from bundled art; completes with a choice"
+    depends_on: "B + SC+"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: S
+    hand_loc: 2900
+    test_loc: 1600
+  - id: F054
+    path: feature/profile/profile_achievements
+    layer: feature
+    purpose: "Badges and achievements"
+    depends_on: "B + LD+, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: S
+    hand_loc: 4200
+    test_loc: 2400
+  - id: F055
+    path: feature/settings/settings_home
+    layer: feature
+    purpose: "Settings index"
+    depends_on: "B + ST+, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: ST
+    size: M
+    hand_loc: 3000
+    test_loc: 1800
+  - id: F056
+    path: feature/settings/settings_appearance
+    layer: feature
+    purpose: "Theme mode, density"
+    depends_on: "B + ST+"
+    generators: [F, J, I, R, L, B]
+    archetype: ST
+    size: S
+    hand_loc: 2400
+    test_loc: 1400
+  - id: F057
+    path: feature/settings/settings_accessibility
+    layer: feature
+    purpose: "Text scale, reduce motion, high contrast"
+    depends_on: "B + ST+"
+    generators: [F, J, I, R, L, B]
+    archetype: ST
+    size: M
+    hand_loc: 3000
+    test_loc: 1800
+    synth: {kind: choices, choices: [density, reduce_motion], title: {en: Accessibility, de: Barrierefreiheit}}
+  - id: F058
+    path: feature/settings/settings_notifications
+    layer: feature
+    purpose: "Notification categories and quiet hours"
+    depends_on: "B + ST+"
+    generators: [F, J, I, R, L, B]
+    archetype: ST
+    size: M
+    hand_loc: 3000
+    test_loc: 1800
+  - id: F059
+    path: feature/settings/settings_language
+    layer: feature
+    purpose: "Locale switch (exercises every feature's ARB set)"
+    depends_on: "B + ST+, mc_formatters"
+    generators: [F, J, I, R, L, B]
+    archetype: ST
+    size: S
+    hand_loc: 2400
+    test_loc: 1400
+  - id: F060
+    path: feature/settings/settings_privacy
+    layer: feature
+    purpose: "Analytics consent, data export/delete requests"
+    depends_on: "B + ST+, mc_analytics"
+    generators: [F, J, I, R, L, B]
+    archetype: ST
+    size: M
+    hand_loc: 3000
+    test_loc: 1800
+    synth:
+      kind: index
+      title: {en: Privacy, de: Datenschutz}
+      rows:
+        - {key: consent, label: Analytics consent, de: Einwilligung zur Analyse}
+        - {key: export, label: Export my data, de: Meine Daten exportieren}
+        - {key: deletion, label: Delete my account, de: Mein Konto löschen}
+  - id: F061
+    path: feature/developer/developer_menu
+    layer: feature
+    purpose: "Dev menu: backend latency/failure knobs via `NetworkDiagnostics`"
+    depends_on: "B + ST+, mc_config"
+    generators: [F, I, L, B]
+    archetype: ST
+    size: M
+    hand_loc: 3000
+    test_loc: 1800
+  - id: F062
+    path: feature/developer/developer_feature_flags
+    layer: feature
+    purpose: "Inspect and override feature flags"
+    depends_on: "B + ST+, mc_config"
+    generators: [F, I, L, B]
+    archetype: ST
+    size: M
+    hand_loc: 3000
+    test_loc: 1800
+  - id: F063
+    path: feature/developer/developer_network_inspector
+    layer: feature
+    purpose: "Live request log from `NetworkDiagnostics`"
+    depends_on: "B + LD+, mc_config"
+    generators: [F, I, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+  - id: F064
+    path: feature/library/library_favourites
+    layer: feature
+    purpose: "Favourites across entity types"
+    depends_on: "B + LD+, mc_session, mc_event_bus"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+  - id: F065
+    path: feature/library/library_reading_lists
+    layer: feature
+    purpose: "User reading lists"
+    depends_on: "B + LD+, mc_session, mc_event_bus"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+  - id: F066
+    path: feature/library/library_reading_list_editor
+    layer: feature
+    purpose: "Create/edit a list, reorder items"
+    depends_on: "B + FW+, mc_session, mc_event_bus"
+    generators: [F, J, I, R, L, B]
+    archetype: FW
+    size: M
+    hand_loc: 5200
+    test_loc: 3200
+  - id: F067
+    path: feature/library/library_collections
+    layer: feature
+    purpose: "Owned-comics collection with offline availability"
+    depends_on: "B + LD+, mc_session, mc_offline"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+  - id: F068
+    path: feature/library/library_collection_stats
+    layer: feature
+    purpose: "Collection value, completion and era charts"
+    depends_on: "B + DB+, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: DB
+    size: M
+    hand_loc: 5600
+    test_loc: 2800
+  - id: F069
+    path: feature/library/library_history
+    layer: feature
+    purpose: "Recently viewed"
+    depends_on: "B + LD+, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: S
+    hand_loc: 4200
+    test_loc: 2400
+  - id: F070
+    path: feature/discovery/discovery_home
+    layer: feature
+    purpose: "Home dashboard: hero, continue reading, picks, news strip"
+    depends_on: "B + DB+, mc_session, mc_event_bus"
+    generators: [F, J, I, R, L, B]
+    archetype: DB
+    size: L
+    hand_loc: 7300
+    test_loc: 3600
+  - id: F071
+    path: feature/discovery/discovery_explore
+    layer: feature
+    purpose: "Browse by domain and category"
+    depends_on: "B + DB+"
+    generators: [F, J, I, R, L, B]
+    archetype: DB
+    size: M
+    hand_loc: 5600
+    test_loc: 2800
+    synth:
+      title: {en: Explore, de: Entdecken}
+      sections:
+        - {name: teams, resource: teams, label: Teams, de: Teams}
+        - {name: locations, resource: locations, label: Locations, de: Orte}
+        - {name: creators, resource: creators, label: Creators, de: Kreative}
+  - id: F072
+    path: feature/discovery/discovery_trending
+    layer: feature
+    purpose: "Trending now"
+    depends_on: "B + LD+"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: S
+    hand_loc: 4200
+    test_loc: 2400
+  - id: F073
+    path: feature/discovery/discovery_recommendations
+    layer: feature
+    purpose: "Recommendations feed with feedback"
+    depends_on: "B + LD+, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+  - id: F074
+    path: feature/discovery/discovery_search
+    layer: feature
+    purpose: "Universal search across all domains"
+    depends_on: "B + SR+"
+    generators: [F, J, I, R, L, B]
+    archetype: SR
+    size: L
+    hand_loc: 5700
+    test_loc: 3200
+  - id: F075
+    path: feature/notifications/notifications_inbox
+    layer: feature
+    purpose: "In-app notifications inbox"
+    depends_on: "B + LD+, mc_session, mc_event_bus"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+  - id: F076
+    path: feature/notifications/notifications_details
+    layer: feature
+    purpose: "Notification details and deep-link action"
+    depends_on: "B + SC+"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: S
+    hand_loc: 2900
+    test_loc: 1600
+  - id: F077
+    path: feature/store/store_home
+    layer: feature
+    purpose: "Store front: banners, deals, categories"
+    depends_on: "B + DB+"
+    generators: [F, J, I, R, L, B]
+    archetype: DB
+    size: M
+    hand_loc: 5600
+    test_loc: 2800
+  - id: F078
+    path: feature/store/store_catalog
+    layer: feature
+    purpose: "Product catalogue with filters"
+    depends_on: "B + LD+"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: L
+    hand_loc: 6800
+    test_loc: 3900
+  - id: F079
+    path: feature/store/store_product_details
+    layer: feature
+    purpose: "Product page, variants, add to cart"
+    depends_on: "B + SC+, mc_session, mc_event_bus"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: M
+    hand_loc: 3600
+    test_loc: 2000
+  - id: F080
+    path: feature/store/store_cart
+    layer: feature
+    purpose: "Cart editing, promo codes, totals"
+    depends_on: "B + FW+, mc_session, mc_formatters, mc_event_bus"
+    generators: [F, J, I, R, L, B]
+    archetype: FW
+    size: M
+    hand_loc: 5200
+    test_loc: 3200
+  - id: F081
+    path: feature/store/store_checkout
+    layer: feature
+    purpose: "Address, shipping, mock payment, review, confirm; completes with order id"
+    depends_on: "B + FW+, mc_session, mc_formatters"
+    generators: [F, J, I, R, L, B]
+    archetype: FW
+    size: L
+    hand_loc: 6800
+    test_loc: 4200
+  - id: F082
+    path: feature/store/store_orders
+    layer: feature
+    purpose: "Order history"
+    depends_on: "B + LD+, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+  - id: F083
+    path: feature/store/store_order_details
+    layer: feature
+    purpose: "Order status timeline and items"
+    depends_on: "B + SC+, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: M
+    hand_loc: 3600
+    test_loc: 2000
+  - id: F084
+    path: feature/store/store_promotions
+    layer: feature
+    purpose: "Active promotions"
+    depends_on: "B + LD+"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: S
+    hand_loc: 4200
+    test_loc: 2400
+  - id: F085
+    path: feature/community/community_reviews
+    layer: feature
+    purpose: "Reviews for an entity with sort and helpful votes"
+    depends_on: "B + LD+"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+  - id: F086
+    path: feature/community/community_review_compose
+    layer: feature
+    purpose: "Write a review: rating, text, spoiler flag"
+    depends_on: "B + FW+, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: FW
+    size: M
+    hand_loc: 5200
+    test_loc: 3200
+  - id: F087
+    path: feature/community/community_comments
+    layer: feature
+    purpose: "Threaded comments"
+    depends_on: "B + LD+, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+  - id: F088
+    path: feature/community/community_polls
+    layer: feature
+    purpose: "Weekly polls with animated results"
+    depends_on: "B + IX+, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: IX
+    size: M
+    hand_loc: 6000
+    test_loc: 3200
+  - id: F089
+    path: feature/community/community_leaderboard
+    layer: feature
+    purpose: "Trivia and activity leaderboard"
+    depends_on: "B + LD+"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: S
+    hand_loc: 4200
+    test_loc: 2400
+  - id: F090
+    path: feature/news/news_feed
+    layer: feature
+    purpose: "Editorial news feed"
+    depends_on: "B + LD+"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+  - id: F091
+    path: feature/news/news_article
+    layer: feature
+    purpose: "Article reader (markup rendering)"
+    depends_on: "B + SC+, mc_ds_markup"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: M
+    hand_loc: 3600
+    test_loc: 2000
+  - id: F092
+    path: feature/trivia/trivia_quiz
+    layer: feature
+    purpose: "Timed multi-round quiz engine"
+    depends_on: "B + IX+, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: IX
+    size: L
+    hand_loc: 7800
+    test_loc: 4200
+  - id: F093
+    path: feature/trivia/trivia_daily
+    layer: feature
+    purpose: "Daily challenge with streaks"
+    depends_on: "B + IX+, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: IX
+    size: M
+    hand_loc: 6000
+    test_loc: 3200
+  - id: F094
+    path: feature/timelines/timelines_explorer
+    layer: feature
+    purpose: "Zoomable universe timeline"
+    depends_on: "B + IX+, mc_ds_inputs"
+    generators: [F, J, I, R, L, B]
+    archetype: IX
+    size: L
+    hand_loc: 7800
+    test_loc: 4200
+  - id: F095
+    path: feature/offline/offline_downloads
+    layer: feature
+    purpose: "Downloaded comics; storage usage and cleanup"
+    depends_on: "B + LD+, mc_offline, mc_cache"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: M
+    hand_loc: 5200
+    test_loc: 3000
+  - id: F096
+    path: feature/insights/insights_reading_stats
+    layer: feature
+    purpose: "Personal reading analytics dashboard"
+    depends_on: "B + DB+, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: DB
+    size: M
+    hand_loc: 5600
+    test_loc: 2800
+  - id: F097
+    path: feature/help/help_center
+    layer: feature
+    purpose: "FAQ search and articles"
+    depends_on: "B + SR+, mc_ds_markup"
+    generators: [F, J, I, R, L, B]
+    archetype: SR
+    size: M
+    hand_loc: 4400
+    test_loc: 2500
+  - id: F098
+    path: feature/help/help_contact
+    layer: feature
+    purpose: "Support ticket form"
+    depends_on: "B + FW+, mc_session"
+    generators: [F, J, I, R, L, B]
+    archetype: FW
+    size: S
+    hand_loc: 4200
+    test_loc: 2600
+    synth: {resource: tickets, title: {en: Contact support, de: Support kontaktieren}, fields: [subject, message]}
+  - id: F099
+    path: feature/help/help_glossary
+    layer: feature
+    purpose: "Marvel glossary A to Z"
+    depends_on: "B + LD+, mc_ds_markup"
+    generators: [F, J, I, R, L, B]
+    archetype: LD
+    size: S
+    hand_loc: 4200
+    test_loc: 2400
+  - id: F100
+    path: feature/system/system_status
+    layer: feature
+    purpose: "Maintenance / forced-update / degraded-service screens"
+    depends_on: "B + SC+, mc_feature_flags"
+    generators: [F, J, I, R, L, B]
+    archetype: SC
+    size: S
+    hand_loc: 2900
+    test_loc: 1600
+  - id: A01
+    path: app/wiring/app_core
+    layer: app-lib
+    purpose: "Shared app-layer code: typed `AppLocations`, boot page/bloc (error, timeout, retry) and the R29 router gate, Flutter error hooks, root DI list, `McApp` shell, guards, sandbox stubs"
+    depends_on: "mc_prelude, mc_di, mc_config, mc_monitoring, mc_analytics, mc_api_client, mc_api_auth, mc_session, mc_feature_flags, mc_l10n_core, mc_media, mc_design_system, mc_event_bus"
+    generators: [I, L]
+    archetype: AL
+    hand_loc: 4400
+    test_loc: 3000
+  - id: A02
+    path: app/wiring/universe_wiring
+    layer: app-lib
+    purpose: "Typed go_router routes, navigator implementations and result mappers for the universe group (16 features)"
+    depends_on: "16 group features, app_core, mc_di, mc_prelude"
+    generators: [G, I]
+    archetype: AW
+    hand_loc: 2200
+    test_loc: 1700
+  - id: A03
+    path: app/wiring/publishing_wiring
+    layer: app-lib
+    purpose: "Typed go_router routes, navigator implementations and result mappers for the publishing group (22 features)"
+    depends_on: "22 group features, app_core, mc_di, mc_prelude"
+    generators: [G, I]
+    archetype: AW
+    hand_loc: 2900
+    test_loc: 2200
+  - id: A04
+    path: app/wiring/chronicle_wiring
+    layer: app-lib
+    purpose: "Typed go_router routes, navigator implementations and result mappers for the chronicle group (11 features)"
+    depends_on: "11 group features, app_core, mc_di, mc_prelude"
+    generators: [G, I]
+    archetype: AW
+    hand_loc: 1600
+    test_loc: 1300
+  - id: A05
+    path: app/wiring/account_wiring
+    layer: app-lib
+    purpose: "Typed go_router routes, navigator implementations and result mappers for the account group (19 features)"
+    depends_on: "19 group features, app_core, mc_di, mc_prelude"
+    generators: [G, I]
+    archetype: AW
+    hand_loc: 2600
+    test_loc: 1900
+  - id: A06
+    path: app/wiring/library_wiring
+    layer: app-lib
+    purpose: "Typed go_router routes, navigator implementations and result mappers for the library group (8 features)"
+    depends_on: "8 group features, app_core, mc_di, mc_prelude"
+    generators: [G, I]
+    archetype: AW
+    hand_loc: 1300
+    test_loc: 1000
+  - id: A07
+    path: app/wiring/commerce_wiring
+    layer: app-lib
+    purpose: "Typed go_router routes, navigator implementations and result mappers for the commerce group (13 features)"
+    depends_on: "13 group features, app_core, mc_di, mc_prelude"
+    generators: [G, I]
+    archetype: AW
+    hand_loc: 1900
+    test_loc: 1400
+  - id: A08
+    path: app/wiring/discovery_wiring
+    layer: app-lib
+    purpose: "Typed go_router routes, navigator implementations and result mappers for the discovery group (11 features)"
+    depends_on: "11 group features, app_core, mc_di, mc_prelude"
+    generators: [G, I]
+    archetype: AW
+    hand_loc: 1600
+    test_loc: 1300
+  - id: A09
+    path: app/mini_client
+    layer: app
+    purpose: "The Marvel app: composes all 7 wirings, `StatefulShellRoute` tabs, auth redirect, deep links, per-env config asset (R13)"
+    depends_on: "7 `*_wiring`, app_core, 17 root utilities, 10 `mc_fixtures_*`"
+    generators: [G, I, L]
+    archetype: AM
+    hand_loc: 2000
+    test_loc: 7500
+  - id: A10
+    path: app/ds_catalog
+    layer: app
+    purpose: "Design-system gallery: every component x theme x text scale; golden source"
+    depends_on: "mc_design_system, mc_ds_markup, mc_fixtures_media, mc_media, mc_l10n_core, mc_ds_theme"
+    generators: []
+    archetype: AC
+    hand_loc: 6000
+    test_loc: 2500
+  - id: A11
+    path: app/sandbox/universe_sandbox
+    layer: app
+    purpose: "Runs the universe group standalone; out-of-group navigation lands on a stub page"
+    depends_on: "universe_wiring, app_core, 17 root utilities, 1 domain mock(s)"
+    generators: []
+    archetype: AS
+    hand_loc: 500
+    test_loc: 200
+  - id: A12
+    path: app/sandbox/publishing_sandbox
+    layer: app
+    purpose: "Runs the publishing group standalone; out-of-group navigation lands on a stub page"
+    depends_on: "publishing_wiring, app_core, 17 root utilities, 1 domain mock(s)"
+    generators: []
+    archetype: AS
+    hand_loc: 600
+    test_loc: 200
+  - id: A13
+    path: app/sandbox/chronicle_sandbox
+    layer: app
+    purpose: "Runs the chronicle group standalone; out-of-group navigation lands on a stub page"
+    depends_on: "chronicle_wiring, app_core, 17 root utilities, 2 domain mock(s)"
+    generators: []
+    archetype: AS
+    hand_loc: 500
+    test_loc: 200
+  - id: A14
+    path: app/sandbox/account_sandbox
+    layer: app
+    purpose: "Runs the account group standalone; out-of-group navigation lands on a stub page"
+    depends_on: "account_wiring, app_core, 17 root utilities, 2 domain mock(s)"
+    generators: []
+    archetype: AS
+    hand_loc: 600
+    test_loc: 200
+  - id: A15
+    path: app/sandbox/library_sandbox
+    layer: app
+    purpose: "Runs the library group standalone; out-of-group navigation lands on a stub page"
+    depends_on: "library_wiring, app_core, 17 root utilities, 2 domain mock(s)"
+    generators: []
+    archetype: AS
+    hand_loc: 400
+    test_loc: 200
+  - id: A16
+    path: app/sandbox/commerce_sandbox
+    layer: app
+    purpose: "Runs the commerce group standalone; out-of-group navigation lands on a stub page"
+    depends_on: "commerce_wiring, app_core, 17 root utilities, 2 domain mock(s)"
+    generators: []
+    archetype: AS
+    hand_loc: 500
+    test_loc: 200
+  - id: A17
+    path: app/sandbox/discovery_sandbox
+    layer: app
+    purpose: "Runs the discovery group standalone; out-of-group navigation lands on a stub page"
+    depends_on: "discovery_wiring, app_core, 17 root utilities, 6 domain mock(s)"
+    generators: []
+    archetype: AS
+    hand_loc: 500
+    test_loc: 200
+  - id: T01
+    path: tool/mc_arch_check
+    layer: tooling
+    purpose: "Dependency-rule and barrel-only import checker (CLI + Bazel test)"
+    depends_on: "—"
+    generators: []
+    archetype: TL
+    hand_loc: 1500
+    test_loc: 1200
+  - id: T02
+    path: tool/mc_loc
+    layer: tooling
+    purpose: "D8 LOC counter: non-blank, non-comment, generated files excluded"
+    depends_on: "—"
+    generators: []
+    archetype: TL
+    hand_loc: 900
+    test_loc: 800
+    tree: tool/loc
+    tree_note: "Built as tool/loc (P2-02)."
+  - id: T03
+    path: tool/mc_workspace_gen
+    layer: tooling
+    purpose: "Archetype generator and 5M/10M synthetic workspaces (owned by P2)"
+    depends_on: "—"
+    generators: []
+    archetype: TL
+    hand_loc: 0
+    test_loc: 0
+    tree: tool/mcgen
+    tree_note: "Built as tool/mcgen (P2-01, ADR-0016)."

@@ -20,3 +20,4 @@ export 'package:mc_fixtures_comics/src/domain.dart'
         comicsRouteManifest;
 export 'package:mc_fixtures_comics/src/fixture_sets.dart'
     show comicsFixtureSets;
+export 'package:mc_fixtures_comics/src/generated/generated.dart';

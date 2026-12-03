@@ -27,6 +27,8 @@ void main() {
         'characters.default',
         'characters.paged_45',
         'characters.empty',
+        // T-0087: the generated domains' sets follow (`mcgen fixtures`).
+        ...charactersGeneratedFixtureSets.keys,
       ]);
       expect(
         charactersFixtureSets['characters.default']!(),

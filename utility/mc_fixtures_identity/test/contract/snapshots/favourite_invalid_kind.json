@@ -2,7 +2,7 @@
   "body": {
     "error": {
       "code": "invalid_parameter",
-      "message": "kind must be one of character, comic, event, series",
+      "message": "kind must be one of character, comic, creator, event, location, series, team",
       "parameter": "kind"
     }
   },

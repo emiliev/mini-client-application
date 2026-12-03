@@ -21,5 +21,6 @@ export 'package:mc_fixtures_editorial/src/domain.dart'
         triviaSlowDelay;
 export 'package:mc_fixtures_editorial/src/fixture_sets.dart'
     show editorialFixtureSets;
+export 'package:mc_fixtures_editorial/src/generated/generated.dart';
 export 'package:mc_fixtures_editorial/src/handlers/trivia_handlers.dart'
     show seededBest;

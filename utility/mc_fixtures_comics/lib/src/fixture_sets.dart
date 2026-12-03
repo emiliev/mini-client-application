@@ -1,4 +1,5 @@
 import 'package:mc_fixtures_comics/src/domain.dart';
+import 'package:mc_fixtures_comics/src/generated/generated.dart';
 import 'package:mc_mocked_backend/mc_mocked_backend.dart';
 
 MockDomain _default() => const ComicsMockDomain();
@@ -15,4 +16,5 @@ const Map<String, MockDomain Function()> comicsFixtureSets = {
   'comics.paged_45': _paged45,
   'comics.empty': _empty,
   'comics.server_error': _serverError,
+  ...comicsGeneratedFixtureSets,
 };

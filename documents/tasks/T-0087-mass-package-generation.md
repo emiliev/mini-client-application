@@ -48,3 +48,26 @@ Go from 69 packages to the catalogue's size quickly. One command turns a catalog
 
 ## Log
 - 2026-12-03: Created and dispatched (TL). Part 1 starts now; part 2 waits for T-0086.
+- 2026-12-03 (Engineer, part 1):
+  - **Catalogue:** `tool/mcgen/catalogue.yaml` transcribes plan 01 §6.4 (172 rows) with `tree` renames, `extras`, the groups and their wiring groups, and `resources`. `T-0087-AC1 *` passes. `tool/mcgen/mcgen.yaml` `wire.domains` gains every domain of §6.2 whose group has another name.
+  - **`mcgen fixtures`:** the resources become mocked domains in their fixture packages, and the hand-written packages adopt them. On this branch there are six resources (teams, locations, creators, tickets, events, reviews), and `mc_fixtures_events` and `mc_fixtures_community` are generated whole.
+  - **`mcgen spec synth`:** LD, SC, SR, FW, DB (with its owned first writes) and ST in full; IX as a skeleton. `T-0087-AC2 *` passes.
+  - **The wave driver** `tool/mcgen/tool/wave.sh` and the proof `tool/mcgen/tool/T-0087-AC3_synth_probe.sh` (T-0087-AC3).
+  - **AC3 proof** ([evidence](../evidence/T-0087/T-0087-AC3_synth_probe.md)): 6 modules (one per archetype) lint clean and pass 18 of 18 test targets. The sim app builds and 41 of 41 `//app/...` tests pass. One analysis action fails: `wire`'s `discovery_wiring:generated_routes_test` has an `unnecessary_import` with a form/wizard flow (F-0087 §3.11). The `--check` steps are clean.
+  - **Generator bugs** (not patched: the emitters and `wire` are T-0086's) are in F-0087 §3:
+    - the DB import order blocks 4 DB features;
+    - `wire`'s FW route test blocks the FW waves;
+    - `catalogue_test` fails with two unwired settings flows;
+    - `wire` does not route ST or IX.
+  - **Test changes, none weakened:**
+    - `cli_test`'s "not built yet" map drops `spec synth`, which now exists;
+    - the fixture-set tests of characters, comics and editorial expect the generated sets after their own;
+    - the identity snapshot `favourite_invalid_kind.json` is regenerated, because its message lists the new kinds.
+- 2026-12-03 (Engineer, review round): every finding of the part 1 review has a test in `tool/mcgen/test/t0087_review_test.dart` that failed before its fix.
+  - A1 to A8: `catalogue list`, `wave.sh --plan` and the archetype-based IX state, the SR query, FW fields, LD image, synth write order, fixture orphans and DB `min_pure`.
+  - B9 to B11 (in T-0086's area, kept small):
+    - `wire`: the FW route test's import, settings routes, unique unwired notes;
+    - the dashboard emitter: import order.
+  - The AC3 probe now includes both settings kinds and exits 0. 7 modules lint clean, with 20 of 20 test targets; the sim app builds; 41 of 41 `//app/...` tests pass; every `--check` is clean.
+  - One existing test expectation changed: `wire_test`'s ejected-module note now names the module.
+- 2026-12-03 (Engineer, on T-0086): merged `origin/main` (`6de62ee4`) with no conflict; `wave.sh` follows ADR-0019's order and records the tree's size; `tool/gen` is a catalogue extra. The AC3 probe exits 0 on the new shape. All gates are green, and the 20-run flake check on the new targets passes (F-0087 §7).

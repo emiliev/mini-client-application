@@ -31,6 +31,8 @@ void main() {
         'comics.paged_45',
         'comics.empty',
         'comics.server_error',
+        // T-0087: the generated domains' sets follow (`mcgen fixtures`).
+        ...comicsGeneratedFixtureSets.keys,
       ]);
       expect(comicsFixtureSets['comics.default']!(), isA<ComicsMockDomain>());
       expect(
