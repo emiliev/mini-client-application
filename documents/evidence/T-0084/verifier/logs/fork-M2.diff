@@ -1,0 +1,13 @@
+diff --git a/dart/private/project_staging.bzl b/dart/private/project_staging.bzl
+index 59ace712..595ae399 100644
+--- a/dart/private/project_staging.bzl
++++ b/dart/private/project_staging.bzl
+@@ -819,7 +819,7 @@ def stage_dart_project(
+             content = "".join([p + "\n" for p in sorted(ext.manifest_entries)]),
+         )
+         inputs.append(extpkgs_manifest)
+-    if not copy_external:
++    if not copy_external and ext.shared_roots:
+         # Declared, even empty, for every exec-root project, whether or not
+         # sharing was offered or any external file is staged: the file is then
+         # rewritten by every build of the project, so a manifest an earlier

@@ -1,0 +1,23 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //zz_verify/c_qux:zzv_c_qux (1 packages loaded, 0 targets configured)
+Analyzing: target //zz_verify/c_qux:zzv_c_qux (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //zz_verify/c_qux:zzv_c_qux (2 packages loaded, 4 targets configured, 5 aspect applications).
+ERROR: /private/tmp/mc-verify-T-0084-probe-after/zz_verify/c_qux/BUILD.bazel:3:13: Analyzing Dart sources of //zz_verify/c_qux:zzv_c_qux against summaries failed: (Exit 1): dartaotruntime failed: error executing DartAnalyze command (from aspects [@@ai_rules_dart+//dart/private:analyze_pkg_staging.bzl%dart_analyze_package_staging, @@ai_rules_dart+//dart/private:dart_analyzer_summary.bzl%dart_analyzer_summary, @@ai_rules_dart+//dart/private:dart_analyze_aspect.bzl%dart_analyze] on dart_library rule target //zz_verify/c_qux:zzv_c_qux) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dartaotruntime bazel-out/darwin_arm64-opt-exec/bin/external/ai_rules_dart+/dart/private/tools/analyzer_summary.aot ... (remaining 1 argument skipped)
+
+  error - zz_verify/c_qux/lib/zzv_c_qux.dart:3:17 - A value of type 'double' can't be returned from the function 'useQux' because it has a return type of 'int'. - return_of_invalid_type
+  error - zz_verify/c_qux/lib/zzv_c_qux.dart:3:23 - The function 'hidden' isn't defined. Try importing the library that defines 'hidden', correcting the name to the name of an existing function, or defining a function named 'hidden'. - undefined_function
+
+2 issues found.
+ERROR: /private/tmp/mc-verify-T-0084-probe-after/zz_verify/c_qux/BUILD.bazel:3:13: Computing Dart fixes for //zz_verify/c_qux:zzv_c_qux failed: (Exit 1): dart failed: error executing DartFix command (from aspects [@@ai_rules_dart+//dart/private:analyze_pkg_staging.bzl%dart_analyze_package_staging, @@ai_rules_dart+//dart/private:dart_analyzer_summary.bzl%dart_analyzer_summary, @@ai_rules_dart+//dart/private:dart_analyze_aspect.bzl%dart_analyze] on dart_library rule target //zz_verify/c_qux:zzv_c_qux) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dart bazel-out/darwin_arm64-opt-exec/bin/external/ai_rules_dart+/dart/private/tools/fix_runner.dill --dart ... (remaining 11 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+fix_runner: bazel-out/darwin_arm64-fastbuild/bin/external/+local_repository+zzv_ext/vqux.dart_analyze_pkg/vqux/lib/q.dart export 'hidden.dart' is not a declared input.
+INFO: Found 1 target...
+Aspect @@ai_rules_dart+//dart/private:dart_analyze_aspect.bzl%dart_analyze of //zz_verify/c_qux:zzv_c_qux failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 0.294s, Critical Path: 0.20s
+INFO: 28 processes: 26 internal, 1 darwin-sandbox, 1 worker.
+ERROR: Build did NOT complete successfully

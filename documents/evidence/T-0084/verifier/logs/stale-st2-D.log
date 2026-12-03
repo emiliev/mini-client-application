@@ -1,0 +1,17 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //zz_verify/st2:zzv_st2 (1 packages loaded, 0 targets configured)
+Analyzing: target //zz_verify/st2:zzv_st2 (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //zz_verify/st2:zzv_st2 (1 packages loaded, 2 targets configured, 3 aspect applications).
+ERROR: /private/tmp/mc-verify-T-0084-probe-after/zz_verify/st2/BUILD.bazel:3:13: Analyzing Dart sources of //zz_verify/st2:zzv_st2 against summaries failed: (Exit 1): dartaotruntime failed: error executing DartAnalyze command (from aspects [@@ai_rules_dart+//dart/private:analyze_pkg_staging.bzl%dart_analyze_package_staging, @@ai_rules_dart+//dart/private:dart_analyzer_summary.bzl%dart_analyzer_summary, @@ai_rules_dart+//dart/private:dart_analyze_aspect.bzl%dart_analyze] on dart_library rule target //zz_verify/st2:zzv_st2) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dartaotruntime bazel-out/darwin_arm64-opt-exec/bin/external/ai_rules_dart+/dart/private/tools/analyzer_summary.aot ... (remaining 1 argument skipped)
+analyzer_summary: /private/tmp/mc-ob-T-0084-verifier-probe-after/execroot/_main/bazel-out/darwin_arm64-fastbuild/bin/zz_verify/st2/zzv_st2.dart_analyze.proj/src/zz_verify/st2/lib/zzv_st2.dart import '../../../../../../../external/+local_repository+zzv_ext/vbar.dart_analyze_pkg/vbar/lib/secret.dart' is not a declared input.
+ERROR: /private/tmp/mc-verify-T-0084-probe-after/zz_verify/st2/BUILD.bazel:3:13: Computing Dart fixes for //zz_verify/st2:zzv_st2 failed: (Exit 1): dart failed: error executing DartFix command (from aspects [@@ai_rules_dart+//dart/private:analyze_pkg_staging.bzl%dart_analyze_package_staging, @@ai_rules_dart+//dart/private:dart_analyzer_summary.bzl%dart_analyzer_summary, @@ai_rules_dart+//dart/private:dart_analyze_aspect.bzl%dart_analyze] on dart_library rule target //zz_verify/st2:zzv_st2) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dart bazel-out/darwin_arm64-opt-exec/bin/external/ai_rules_dart+/dart/private/tools/fix_runner.dill --dart ... (remaining 11 arguments skipped)
+fix_runner: bazel-out/darwin_arm64-fastbuild/bin/zz_verify/st2/zzv_st2.dart_analyze.proj/src/zz_verify/st2/lib/zzv_st2.dart import '../../../../../../../external/+local_repository+zzv_ext/vbar.dart_analyze_pkg/vbar/lib/secret.dart' is not a declared input.
+INFO: Found 1 target...
+Aspect @@ai_rules_dart+//dart/private:dart_analyze_aspect.bzl%dart_analyze of //zz_verify/st2:zzv_st2 failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 0.331s, Critical Path: 0.19s
+INFO: 8 processes: 19 action cache hit, 8 internal.
+ERROR: Build did NOT complete successfully

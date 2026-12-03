@@ -1,0 +1,13 @@
+diff --git a/dart/guard/lib/directive_guard.dart b/dart/guard/lib/directive_guard.dart
+index 7933a777..50cf9660 100644
+--- a/dart/guard/lib/directive_guard.dart
++++ b/dart/guard/lib/directive_guard.dart
+@@ -1382,7 +1382,7 @@ List<String> projectStagedRoots(String project) {
+       '${trimmed.substring(0, trimmed.length - '.proj'.length)}.extpkgs',
+     );
+   }
+-  final manifest = File('$trimmed/$sharedPackagesManifest');
++  final manifest = File('$trimmed/.dart_tool/__verifier_mutant__');
+   if (manifest.existsSync()) {
+     for (final String raw in manifest.readAsLinesSync()) {
+       final String line = raw.trim();

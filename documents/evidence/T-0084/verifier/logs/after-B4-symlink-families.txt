@@ -1,0 +1,11 @@
+# Patch side, output base verifier-after:
+# tool/bazelw aquery --config=lint --lockfile_mode=error 'mnemonic("Symlink", set(//...))' --output=text
+#   | grep '^  Outputs' | grep -oE '\.(dart_analyze[^/]*\.(extpkgs|proj)|pkg_roots\.[^/]*|summary_root|kmod[^/]*)/' | sort | uniq -c
+# The ~280 distinct .kmod.<hash>.stage/ lines are not listed; with the rest they are
+# 139,745 - 137,029 = 2,716 links.
+      0 .dart_analyze*.extpkgs/      (no line in the output: the per-target external-package family is gone)
+  43636 .dart_analyze.proj/
+   2201 .dart_analyze.summary.proj/
+    811 .dart_analyze.format.proj/
+  89153 .pkg_roots.<digest>/         (codegen; out of scope, unchanged from F-0084's base count)
+   1228 .summary_root/
