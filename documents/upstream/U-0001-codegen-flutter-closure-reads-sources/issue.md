@@ -56,12 +56,19 @@ digest, and the main-repo cells.
 ## Proposed change
 Changelog: `dart_codegen` no longer re-runs when only a function body changes in a dependency
 
-When summaries cover a dependency package, pass that package's summary and leave its sources out of
-the action inputs (or have the shim write an `unused_inputs_list` naming the sources it did not open).
-For Flutter closures, an embedder-aware SDK summary (one that includes `dart:ui`) would let the same
-rule apply. A patch does not exist yet.
+The builder shim records the files it really opens and reports the dependency sources it never opened as the action's `unused_inputs_list`. A patch exists (`patch/`, our fork's queue patch; `pr.md` has the commit message and the PR body):
+- **`dart/ext/lib/input_recorder.dart`:** an `IOOverrides` zone wraps every `File` and `Directory` constructed while the analyzer and the Builders run, including directory listings. Reads are content, length, timestamp and stat access, and `open`. Existence checks and listings are not reads: a change in which files exist always changes the command line or a file that is read.
+- **`builder_shim.dart`:** new `--prunable-inputs <file>` and `--unused-inputs-list <file>`. Staging copies stay outside the recording zone. A staged copy counts as its input, and a link and its target (realpath) count as one input.
+- **`dart_codegen.bzl`:** under `//dart:codegen_prune_unused_inputs` (default on), for builder-shim generators only, the rule writes the prunable set (the `--dep` files, `asset_deps` and `library_dep_srcs`) and declares `unused_inputs_list`. The input, parts, package config, summaries, data and tools are never offered.
+
+Why this design rather than "drop summarised sources from the inputs": that alternative leaves same-package files staged, so any sibling edit still re-runs every codegen action of the package. It also relies on the analyzer never opening a summarised source, which nothing checks.
+
+What it does not fix: Flutter-closure codegen still has no summaries (`:124-135`), so it keeps every source it resolves. An embedder-aware SDK summary (one that includes `dart:ui`) would extend the cut-off to those actions.
 
 ## Validation
-Not yet run: needs a fork patch, then a same-machine ABBA A/B (≥ 4 pairs) on E03 (core body) and
-E01 (leaf body) in B1, with the generated files byte-identical before and after (O4), and O1 cache hits
-unchanged.
+On a downstream consumer (69 packages, Bazel 9.3.0, macOS arm64), with the patch:
+- **Repro:** `RULES_DART=<patched checkout> repro/run.sh` runs no codegen spawn on the three core body edits; only `DartAnalyzerSummary //core:core` runs (evidence.md §3).
+- **Byte identity:** every first-party build output of the simulator debug app, the device AOT framework and `build --config=lint //...` (2,582, 1,074 and 17,355 files) is identical with and without the patch. The only differences are the codegen actions' params files, which differ by exactly the two new flags.
+- **Adversarial edits:** 7 dependency edits that must change a dependent's generated output re-run it, and the incremental outputs equal a clean build's. They cover a cross-package enum (summary), a same-package enum, a part file, `@freezed` removed from an embedded class, an injectable constructor, a go_router route, and json in a Flutter closure.
+- **Tests:** 247/247 tests pass uncached. The fork's `//dart/ext:unused_inputs_test`, `//dart/ext:builder_shim_test` and the `analyzer_summary_fixture/codegen` analysis tests pass.
+- **Timing:** a same-machine ABBA A/B is pending (it needs an exclusive window on AC power).

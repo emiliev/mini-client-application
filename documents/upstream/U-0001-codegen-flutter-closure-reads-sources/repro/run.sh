@@ -14,6 +14,7 @@
 #
 # Expected: neither codegen action re-runs (core's API did not change; its summary is identical).
 # Actual (Bazel 9.3.0, macOS arm64): see ../evidence.md.
+# RULES_DART=<ai_rules_dart checkout> builds against a local checkout (the patched behaviour).
 # Needs: bazelisk (BAZEL, default `bazelisk`; may carry startup options), Flutter 3.47.7 for
 # `flutter pub get` (FLUTTER, default `flutter`). The Bazel server is shut down at the end.
 set -euo pipefail
@@ -60,6 +61,11 @@ common --tool_java_language_version=25
 common --tool_java_runtime_version=remotejdk_25
 common --experimental_shrink_worker_pool
 EOF
+# RULES_DART=<checkout>: build against a local ai_rules_dart (e.g. with the proposed change applied).
+if [[ -n "${RULES_DART:-}" ]]; then
+  echo "common --override_module=ai_rules_dart=$RULES_DART" >> .bazelrc
+  echo "== ai_rules_dart from $RULES_DART"
+fi
 
 cat > pubspec.yaml <<'EOF'
 name: u0001_repro

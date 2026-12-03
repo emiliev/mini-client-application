@@ -12,7 +12,7 @@ _Last updated: 2026-12-03 by Tech Lead_
 | **Verification** | Lean since 2026-11-27 ([ADR-0015](adr/0015-lean-verification.md)): no feature goldens, no mutation testing; it compiles and the tests pass |
 | **CI** | GitHub Actions (`.github/workflows/ci.yml`, `tool/ci/ci.sh`, 11 gates) on `main`, `fleet/**`, PRs and on demand; cold 44 min, warm 25 min (T-0068) |
 | **Merge gate** | TL `/code-review` (one fix round, important findings only), then the TL merge gates on the merge result ([ADR-0015](adr/0015-lean-verification.md)) |
-| **Active crew** | T-0083 wrap-up; T-0086 (Opus, committed generated code), T-0087 (Opus, mass generation), T-0088 (Opus, rules migration plan). Usage limits: at most 2 to 3 agents at once |
+| **Active crew** | T-0086 (Opus, committed generated code), T-0087 (Opus, mass generation), T-0088 (Opus, rules migration plan). Usage limits: at most 2 to 3 agents at once |
 
 ## Now
 - Foundation wave done: T-0017 to T-0026 merged.
