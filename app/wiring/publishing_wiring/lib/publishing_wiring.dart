@@ -14,6 +14,31 @@ export 'package:publishing_wiring/src/routes/comics_routes.dart'
     show ComicDetailsRoute;
 export 'package:publishing_wiring/src/routes/creators_routes.dart'
     show CreatorDetailsRoute;
+export 'package:publishing_wiring/src/routes/publishing_generated_routes.dart'
+    show
+        ComicsCastRoute,
+        ComicsCreditsRoute,
+        ComicsFilterPickerRoute,
+        ComicsListRoute,
+        ComicsReleaseCalendarRoute,
+        ComicsSearchRoute,
+        ComicsVariantsRoute,
+        CreatorsBibliographyRoute,
+        CreatorsDetailsRoute,
+        CreatorsListRoute,
+        CreatorsSearchRoute,
+        SeriesDetailsRoute,
+        SeriesIssuesRoute,
+        SeriesListRoute,
+        SeriesProgressRoute,
+        SeriesSearchRoute,
+        StoriesArcsRoute,
+        StoriesDetailsRoute,
+        StoriesListRoute,
+        StoriesSearchRoute,
+        publishingGeneratedRoutes;
+export 'package:publishing_wiring/src/routes/publishing_generated_targets.dart'
+    show PublishingGeneratedRouteTargets;
 export 'package:publishing_wiring/src/routes/route_targets.dart'
     show PublishingRouteTargets;
 
