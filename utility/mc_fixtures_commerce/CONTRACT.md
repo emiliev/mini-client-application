@@ -225,18 +225,6 @@ Named sets for feature tests (plan 05 §3.4), exported as `commerceFixtureSets`.
 
 `mcgen fixtures` writes these domains from `tool/mcgen/catalogue.yaml` (`lib/src/generated/`, `fixtures/generated_routes.json`). Every list is paged (`offset`, `limit` 1 to 100, default 20), filtered by `<title>StartsWith` (case-insensitive) and ordered by `orderBy` (`<title>` or `-<title>`, default `<title>`); a detail is `404` `<item>_not_found` for an unknown id. The data is the same in every run: no backend seed reaches it.
 
-### `orders` (`OrdersMockDomain`)
-
-An order a reader placed in the store, under a reference of their own. 64 records, ids 550000 to 550063 in `reference` order, from `Birthday bundle` to `Weekend treat`.
-
-| Route | Answer |
-|---|---|
-| `GET /v1/orders` | the page envelope of `OrderRecord.toJson()` |
-| `GET /v1/orders/:id` | one `OrderRecord.toJson()` |
-| `POST /v1/me/orders` | `201` `{id}` (`od-1`, ...); `401` without a bearer; `400` `invalid_<field>` or `duplicate_reference` with the `parameter` |
-
-Scenarios: `orders.empty`, `orders.server_error`. Fixture sets: `commerce.orders`, `commerce.orders_empty`.
-
 ### `products` (`ProductsMockDomain`)
 
 A collectable the store sells, with its price in cents and how many are left. 64 records, ids 540000 to 540063 in `name` order, from `Anniversary Art Print` to `Variant Volume`.
@@ -258,4 +246,16 @@ A time-limited store promotion, with its discount in percent. 64 records, ids 56
 | `GET /v1/promotions/:id` | one `PromotionRecord.toJson()` |
 
 Scenarios: `promotions.empty`, `promotions.server_error`. Fixture sets: `commerce.promotions`, `commerce.promotions_empty`.
+
+### `purchases` (`PurchasesMockDomain`)
+
+An order a reader placed in the store, under a reference of their own. Named purchases, not orders, because `Order` is an injectable annotation (F-0087 section 13). 64 records, ids 550000 to 550063 in `reference` order, from `Birthday bundle` to `Weekend treat`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/purchases` | the page envelope of `PurchaseRecord.toJson()` |
+| `GET /v1/purchases/:id` | one `PurchaseRecord.toJson()` |
+| `POST /v1/me/purchases` | `201` `{id}` (`od-1`, ...); `401` without a bearer; `400` `invalid_<field>` or `duplicate_reference` with the `parameter` |
+
+Scenarios: `purchases.empty`, `purchases.server_error`. Fixture sets: `commerce.purchases`, `commerce.purchases_empty`.
 <!-- mcgen fixtures: end -->

@@ -2,7 +2,7 @@
   "body": {
     "error": {
       "code": "invalid_parameter",
-      "message": "kind must be one of alert, article, avatar, character, comic, creator, event, issue, location, moment, order, power, product, series, service, story, team",
+      "message": "kind must be one of alert, article, avatar, character, comic, creator, event, issue, location, moment, power, product, purchase, series, service, story, team",
       "parameter": "kind"
     }
   },

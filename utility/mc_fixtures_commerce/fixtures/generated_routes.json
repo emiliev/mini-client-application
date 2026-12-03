@@ -2,22 +2,6 @@
   "generated": "mcgen fixtures, from tool/mcgen/catalogue.yaml (T-0087)",
   "domains": [
     {
-      "domain": "orders",
-      "routes": [
-        "GET /v1/orders",
-        "GET /v1/orders/:id",
-        "POST /v1/me/orders"
-      ],
-      "scenarios": [
-        "orders.empty",
-        "orders.server_error"
-      ],
-      "fixture_sets": [
-        "commerce.orders",
-        "commerce.orders_empty"
-      ]
-    },
-    {
       "domain": "products",
       "routes": [
         "GET /v1/products",
@@ -45,6 +29,22 @@
       "fixture_sets": [
         "commerce.promotions",
         "commerce.promotions_empty"
+      ]
+    },
+    {
+      "domain": "purchases",
+      "routes": [
+        "GET /v1/purchases",
+        "GET /v1/purchases/:id",
+        "POST /v1/me/purchases"
+      ],
+      "scenarios": [
+        "purchases.empty",
+        "purchases.server_error"
+      ],
+      "fixture_sets": [
+        "commerce.purchases",
+        "commerce.purchases_empty"
       ]
     }
   ]

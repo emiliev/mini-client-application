@@ -193,6 +193,44 @@ void main() {
   });
 
   group('T-0087-AC2 synth input checks (review findings 3, 4, 6)', () {
+    for (final (item, library) in [
+      ('order', 'package:injectable'),
+      ('banner', 'package:flutter'),
+    ]) {
+      test(
+        'T-0087-AC2 a resource whose entity is a name the generated files import ($item) is a SynthError (wave 5)',
+        () {
+          // store_catalog reads products; its entity becomes `${item}`'s.
+          final c = _edited({
+            '    item: product\n    items: products\n':
+                '    item: $item\n    items: ${item}s\n',
+          });
+          expect(
+            () => synthesise(c, c.byModule('store_catalog')!, 7),
+            throwsA(
+              isA<SynthError>().having(
+                (e) => e.message,
+                'message',
+                allOf(contains('products'), contains(library)),
+              ),
+            ),
+          );
+        },
+      );
+    }
+
+    test('T-0087-AC2 no catalogue resource has an entity the generated files import (wave 5)', () {
+      final c = Catalogue.load(mcgenDir);
+      for (final m in c.modules) {
+        if (m.synth?.resource == null || !m.isFeature) continue;
+        expect(
+          () => synthesise(c, m, 7),
+          returnsNormally,
+          reason: '${m.module} (${m.synth!.resource})',
+        );
+      }
+    });
+
     test('T-0087-AC2 SR: a one-letter first word is a SynthError, not a RangeError', () {
       final c = _edited({
         '[Ada, Adele, Adrian, Bram, Bruno, Clara, Cleo, Dario, Edda, Elio, Felix, Fern, Greta, Gus, Hana, Hugo]':

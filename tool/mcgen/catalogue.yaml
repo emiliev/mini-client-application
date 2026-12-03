@@ -538,17 +538,17 @@ resources:
       - {name: price, type: int, min: 199, max: 9999}
       - {name: stock, type: int, min: 0, max: 120}
       - {name: digital, type: bool}
-  - name: orders
+  - name: purchases
     package: mc_fixtures_commerce
-    doc: An order a reader placed in the store, under a reference of their own.
-    item: order
-    items: orders
+    doc: An order a reader placed in the store, under a reference of their own. Named purchases, not orders, because `Order` is an injectable annotation (F-0087 section 13).
+    item: purchase
+    items: purchases
     item_de: Bestellung
     items_de: Bestellungen
     title: reference
     id_base: 550000
     image: cover
-    favourite_kind: order
+    favourite_kind: purchase
     words:
       - [Birthday, Club, Convention, Holiday, Midnight, Signing, Summer, Weekend]
       - [bundle, haul, order, picks, restock, run, stack, treat]
@@ -2072,7 +2072,7 @@ modules:
     size: L
     hand_loc: 6800
     test_loc: 4200
-    synth: {resource: orders, title: {en: Checkout, de: Kasse}, fields: [reference, note]}
+    synth: {resource: purchases, title: {en: Checkout, de: Kasse}, fields: [reference, note]}
   - id: F082
     path: feature/store/store_orders
     layer: feature
@@ -2083,7 +2083,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
-    synth: {resource: orders, title: {en: My orders, de: Meine Bestellungen}}
+    synth: {resource: purchases, title: {en: My orders, de: Meine Bestellungen}}
   - id: F083
     path: feature/store/store_order_details
     layer: feature
@@ -2094,7 +2094,7 @@ modules:
     size: M
     hand_loc: 3600
     test_loc: 2000
-    synth: {resource: orders, title: {en: Order, de: Bestellung}}
+    synth: {resource: purchases, title: {en: Order, de: Bestellung}}
   - id: F084
     path: feature/store/store_promotions
     layer: feature

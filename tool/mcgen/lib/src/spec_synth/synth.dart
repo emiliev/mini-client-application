@@ -20,6 +20,7 @@ import 'package:mcgen/src/spec_synth/archetypes/ld.dart';
 import 'package:mcgen/src/spec_synth/archetypes/sc.dart';
 import 'package:mcgen/src/spec_synth/archetypes/sr.dart';
 import 'package:mcgen/src/spec_synth/archetypes/st.dart';
+import 'package:mcgen/src/spec_synth/imported_names.dart';
 import 'package:mcgen/src/spec_synth/yaml_out.dart';
 
 /// Thrown for an entry `spec synth` cannot write a spec for.
@@ -108,7 +109,17 @@ class SynthContext {
         '${m.id} ${m.module}: catalogue.yaml gives no synth.resource',
       );
     }
-    return catalogue.resources[name]!;
+    final r = catalogue.resources[name]!;
+    final entity = pascalCase(r.item.replaceAll(' ', '_'));
+    final library = importedNameOwner(entity);
+    if (library != null) {
+      throw SynthError(
+        '${m.id} ${m.module}: resource ${r.name}\'s entity `$entity` is also '
+        'a name in $library, which the generated files import: rename the '
+        'resource\'s item',
+      );
+    }
+    return r;
   }
 
   FixtureNames get fixture => FixtureNames(resource);
