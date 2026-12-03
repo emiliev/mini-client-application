@@ -50,12 +50,11 @@ def shutdown(repo, ob):
 
 
 def build_args(build):
+    """The build kind's own command line (B3 really runs `test`, so its outputs are in the test
+    configuration), clean: no disk cache, committed lockfile."""
     command, target_args = rm.BUILDS[build]
-    if command == "test":  # B3's outputs are B4's minus the test runs; byte identity needs the build
-        command = "build"
     return [command, "--lockfile_mode=error", "--disk_cache=", "--color=no", "--curses=no"] + \
-        [a for a in target_args if not a.startswith("--build_tests_only")
-         and not a.startswith("--test_tag_filters")]
+        list(target_args)
 
 
 def filtered(manifest):
