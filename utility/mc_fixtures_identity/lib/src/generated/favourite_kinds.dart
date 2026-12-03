@@ -4,13 +4,17 @@
 /// The favourite kinds of the catalogue's resources (`favourite_kind`), which
 /// `PUT /v1/me/favourites/:kind/:id` accepts besides its own four.
 const Set<String> generatedFavouriteKinds = {
+  'alert',
   'article',
   'avatar',
   'creator',
   'issue',
   'location',
   'moment',
+  'order',
   'power',
+  'product',
+  'service',
   'story',
   'team',
 };

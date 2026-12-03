@@ -17,6 +17,21 @@
       ]
     },
     {
+      "domain": "terms",
+      "routes": [
+        "GET /v1/terms",
+        "GET /v1/terms/:id"
+      ],
+      "scenarios": [
+        "terms.empty",
+        "terms.server_error"
+      ],
+      "fixture_sets": [
+        "editorial.terms",
+        "editorial.terms_empty"
+      ]
+    },
+    {
       "domain": "tickets",
       "routes": [
         "GET /v1/tickets",
@@ -30,6 +45,21 @@
       "fixture_sets": [
         "editorial.tickets",
         "editorial.tickets_empty"
+      ]
+    },
+    {
+      "domain": "topics",
+      "routes": [
+        "GET /v1/topics",
+        "GET /v1/topics/:id"
+      ],
+      "scenarios": [
+        "topics.empty",
+        "topics.server_error"
+      ],
+      "fixture_sets": [
+        "editorial.topics",
+        "editorial.topics_empty"
       ]
     }
   ]

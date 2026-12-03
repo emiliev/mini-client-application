@@ -219,3 +219,43 @@ Named sets for feature tests (plan 05 §3.4), exported as `commerceFixtureSets`.
 ## Snapshots
 
 `test/contract/snapshots/*.json` pin one request each (`request`, `setup` (the requests made before it, as the same user), `requestBody`, `status`, `body`), run on a fresh default backend. A diff there is a contract change: regenerate with `fvm dart run utility/mc_fixtures_commerce/tool/update_snapshots.dart`, review it, and update this file.
+
+<!-- mcgen fixtures: generated domains (T-0087). Do not edit by hand; edit tool/mcgen/catalogue.yaml. -->
+## Generated domains
+
+`mcgen fixtures` writes these domains from `tool/mcgen/catalogue.yaml` (`lib/src/generated/`, `fixtures/generated_routes.json`). Every list is paged (`offset`, `limit` 1 to 100, default 20), filtered by `<title>StartsWith` (case-insensitive) and ordered by `orderBy` (`<title>` or `-<title>`, default `<title>`); a detail is `404` `<item>_not_found` for an unknown id. The data is the same in every run: no backend seed reaches it.
+
+### `orders` (`OrdersMockDomain`)
+
+An order a reader placed in the store, under a reference of their own. 64 records, ids 550000 to 550063 in `reference` order, from `Birthday bundle` to `Weekend treat`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/orders` | the page envelope of `OrderRecord.toJson()` |
+| `GET /v1/orders/:id` | one `OrderRecord.toJson()` |
+| `POST /v1/me/orders` | `201` `{id}` (`od-1`, ...); `401` without a bearer; `400` `invalid_<field>` or `duplicate_reference` with the `parameter` |
+
+Scenarios: `orders.empty`, `orders.server_error`. Fixture sets: `commerce.orders`, `commerce.orders_empty`.
+
+### `products` (`ProductsMockDomain`)
+
+A collectable the store sells, with its price in cents and how many are left. 64 records, ids 540000 to 540063 in `name` order, from `Anniversary Art Print` to `Variant Volume`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/products` | the page envelope of `ProductRecord.toJson()` |
+| `GET /v1/products/:id` | one `ProductRecord.toJson()` |
+
+Scenarios: `products.empty`, `products.server_error`. Fixture sets: `commerce.products`, `commerce.products_empty`.
+
+### `promotions` (`PromotionsMockDomain`)
+
+A time-limited store promotion, with its discount in percent. 64 records, ids 560000 to 560063 in `name` order, from `Autumn Bonus Week` to `Winter Sale`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/promotions` | the page envelope of `PromotionRecord.toJson()` |
+| `GET /v1/promotions/:id` | one `PromotionRecord.toJson()` |
+
+Scenarios: `promotions.empty`, `promotions.server_error`. Fixture sets: `commerce.promotions`, `commerce.promotions_empty`.
+<!-- mcgen fixtures: end -->

@@ -520,6 +520,167 @@ resources:
       - {name: status, type: int, min: 200, max: 503}
       - {name: millis, type: int, min: 1, max: 1800}
 
+  - name: products
+    package: mc_fixtures_commerce
+    doc: A collectable the store sells, with its price in cents and how many are left.
+    item: product
+    items: products
+    item_de: Produkt
+    items_de: Produkte
+    title: name
+    id_base: 540000
+    image: cover
+    favourite_kind: product
+    words:
+      - [Anniversary, Collectors, Deluxe, Gallery, Omnibus, Pocket, Signed, Variant]
+      - [Art Print, Box Set, Bundle, Enamel Pin, Edition, Poster, Slipcase, Volume]
+    fields:
+      - {name: price, type: int, min: 199, max: 9999}
+      - {name: stock, type: int, min: 0, max: 120}
+      - {name: digital, type: bool}
+  - name: orders
+    package: mc_fixtures_commerce
+    doc: An order a reader placed in the store, under a reference of their own.
+    item: order
+    items: orders
+    item_de: Bestellung
+    items_de: Bestellungen
+    title: reference
+    id_base: 550000
+    image: cover
+    favourite_kind: order
+    words:
+      - [Birthday, Club, Convention, Holiday, Midnight, Signing, Summer, Weekend]
+      - [bundle, haul, order, picks, restock, run, stack, treat]
+    fields:
+      - {name: status, type: String, values: [placed, paid, shipped, delivered, refunded]}
+      - {name: items, type: int, min: 1, max: 12}
+      - {name: total, type: int, min: 299, max: 24999}
+    create:
+      id_prefix: od
+      fields:
+        - {name: reference, label: Order reference, label_de: Bestellreferenz, max: 40, example: Holiday haul}
+        - {name: note, label: Note for the store, label_de: Hinweis für den Shop, max: 200, example: Please wrap the omnibus.}
+  - name: promotions
+    package: mc_fixtures_commerce
+    doc: A time-limited store promotion, with its discount in percent.
+    item: promotion
+    items: promotions
+    item_de: Aktion
+    items_de: Aktionen
+    title: name
+    id_base: 560000
+    image: banner
+    words:
+      - [Autumn, Collectors, Founders, Midnight, Spring, Summer, Weekend, Winter]
+      - [Bonus Week, Bundle Deal, Clearance, Double Points, Flash Sale, Giveaway, Markdown, Sale]
+    fields:
+      - {name: discount, type: int, min: 5, max: 60}
+      - {name: endsInDays, type: int, min: 1, max: 30}
+      - {name: membersOnly, type: bool}
+  - name: comments
+    package: mc_fixtures_community
+    doc: A reader's comment on an issue, with how many readers liked it.
+    item: comment
+    items: comments
+    item_de: Kommentar
+    items_de: Kommentare
+    title: line
+    id_base: 570000
+    image: avatar
+    words:
+      - [Called, Doubted, Loved, Missed, Quoted, Reread, Spotted, Sketched]
+      - [that cameo, that panel, the cliffhanger, the ending, the retcon, the reveal, the splash page, the twist]
+    fields:
+      - {name: likes, type: int, min: 0, max: 300}
+      - {name: author, type: String, values: [amber_reader, night_owl, panel_hopper, quiet_collector, inkwell, longbox_lou]}
+      - {name: edited, type: bool}
+  - name: leaders
+    package: mc_fixtures_community
+    doc: A reader on the community leaderboard, with their points and reading streak.
+    item: leader
+    items: leaders
+    item_de: Platzierung
+    items_de: Platzierungen
+    title: handle
+    id_base: 580000
+    image: avatar
+    words:
+      - [Amber, Comet, Inkwell, Longbox, Midnight, Panel, Quiet, Splash]
+      - [Collector, Fox, Hopper, Lou, Owl, Reader, Sage, Scout]
+    fields:
+      - {name: points, type: int, min: 120, max: 98000}
+      - {name: streakDays, type: int, min: 0, max: 365}
+      - {name: moderator, type: bool}
+  - name: alerts
+    package: mc_fixtures_identity
+    doc: A notification in a reader's inbox, about a new issue, an event or the store.
+    item: alert
+    items: alerts
+    item_de: Benachrichtigung
+    items_de: Benachrichtigungen
+    title: headline
+    id_base: 590000
+    image: icon
+    favourite_kind: alert
+    words:
+      - [Club news, Event update, New issue, Preorder open, Price drop, Reply, Restock, Reminder]
+      - [for you, from the club, in your shelf, on your list, this week, today, tonight, this weekend]
+    fields:
+      - {name: topic, type: String, values: [issue, event, store, community]}
+      - {name: ageHours, type: int, min: 1, max: 240}
+      - {name: read, type: bool}
+  - name: topics
+    package: mc_fixtures_editorial
+    doc: A help centre article, with how many readers found it useful.
+    item: topic
+    items: topics
+    item_de: Hilfethema
+    items_de: Hilfethemen
+    title: title
+    id_base: 600000
+    image: picture
+    words:
+      - [Reader, Reading, Readers, Reads, Billing, Downloads, Library, Store]
+      - [basics, limits, problems, questions, settings, shortcuts, tips, troubleshooting]
+    fields:
+      - {name: helpful, type: int, min: 0, max: 900}
+      - {name: minutes, type: int, min: 1, max: 12}
+  - name: terms
+    package: mc_fixtures_editorial
+    doc: A comics term the glossary explains, with the year it first came up.
+    item: term
+    items: terms
+    item_de: Begriff
+    items_de: Begriffe
+    title: term
+    id_base: 610000
+    image: picture
+    words:
+      - [Annual, Crossover, Floppy, Golden Age, Legacy, One-shot, Silver Age, Variant]
+      - [arc, cover, edition, imprint, issue, number, run, tie-in]
+    fields:
+      - {name: since, type: int, min: 1938, max: 2025}
+      - {name: related, type: int, min: 0, max: 12}
+  - name: services
+    package: mc_fixtures_platform
+    doc: A backend service the status page reports on, with its uptime in percent.
+    item: service
+    items: services
+    item_de: Dienst
+    items_de: Dienste
+    title: name
+    id_base: 620000
+    image: icon
+    favourite_kind: service
+    words:
+      - [Catalogue, Checkout, Library, Reader, Search, Sign-in, Sync, Trivia]
+      - [API, cache, gateway, index, queue, service, store, worker]
+    fields:
+      - {name: state, type: String, values: [operational, degraded, outage, maintenance]}
+      - {name: uptime, type: int, min: 90, max: 100}
+      - {name: latencyMs, type: int, min: 20, max: 900}
+
 modules:
   - id: U01
     path: utility/mc_analysis
@@ -1783,6 +1944,12 @@ modules:
     size: L
     hand_loc: 7300
     test_loc: 3600
+    synth:
+      title: {en: Discover, de: Entdecken}
+      sections:
+        - {name: events, resource: events, label: Crossover events, de: Crossover-Ereignisse}
+        - {name: issues, resource: issues, label: New issues, de: Neue Ausgaben}
+        - {name: news, resource: articles, label: Latest news, de: Neueste Nachrichten}
   - id: F071
     path: feature/discovery/discovery_explore
     layer: feature
@@ -1809,6 +1976,7 @@ modules:
     size: S
     hand_loc: 4200
     test_loc: 2400
+    synth: {resource: issues, title: {en: Trending, de: Im Trend}}
   - id: F073
     path: feature/discovery/discovery_recommendations
     layer: feature
@@ -1819,6 +1987,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
+    synth: {resource: runs, title: {en: Recommended for you, de: Für dich empfohlen}}
   - id: F074
     path: feature/discovery/discovery_search
     layer: feature
@@ -1839,6 +2008,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
+    synth: {resource: alerts, title: {en: Inbox, de: Posteingang}}
   - id: F076
     path: feature/notifications/notifications_details
     layer: feature
@@ -1849,6 +2019,7 @@ modules:
     size: S
     hand_loc: 2900
     test_loc: 1600
+    synth: {resource: alerts, title: {en: Notification, de: Benachrichtigung}}
   - id: F077
     path: feature/store/store_home
     layer: feature
@@ -1869,6 +2040,7 @@ modules:
     size: L
     hand_loc: 6800
     test_loc: 3900
+    synth: {resource: products, title: {en: Catalogue, de: Katalog}}
   - id: F079
     path: feature/store/store_product_details
     layer: feature
@@ -1879,6 +2051,7 @@ modules:
     size: M
     hand_loc: 3600
     test_loc: 2000
+    synth: {resource: products, title: {en: Product, de: Produkt}}
   - id: F080
     path: feature/store/store_cart
     layer: feature
@@ -1899,6 +2072,7 @@ modules:
     size: L
     hand_loc: 6800
     test_loc: 4200
+    synth: {resource: orders, title: {en: Checkout, de: Kasse}, fields: [reference, note]}
   - id: F082
     path: feature/store/store_orders
     layer: feature
@@ -1909,6 +2083,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
+    synth: {resource: orders, title: {en: My orders, de: Meine Bestellungen}}
   - id: F083
     path: feature/store/store_order_details
     layer: feature
@@ -1919,6 +2094,7 @@ modules:
     size: M
     hand_loc: 3600
     test_loc: 2000
+    synth: {resource: orders, title: {en: Order, de: Bestellung}}
   - id: F084
     path: feature/store/store_promotions
     layer: feature
@@ -1929,6 +2105,7 @@ modules:
     size: S
     hand_loc: 4200
     test_loc: 2400
+    synth: {resource: promotions, title: {en: Promotions, de: Aktionen}}
   - id: F085
     path: feature/community/community_reviews
     layer: feature
@@ -1939,6 +2116,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
+    synth: {resource: reviews, title: {en: Reviews, de: Rezensionen}}
   - id: F086
     path: feature/community/community_review_compose
     layer: feature
@@ -1949,6 +2127,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3200
+    synth: {resource: reviews, title: {en: Write a review, de: Rezension schreiben}, fields: [headline, body]}
   - id: F087
     path: feature/community/community_comments
     layer: feature
@@ -1959,6 +2138,7 @@ modules:
     size: M
     hand_loc: 5200
     test_loc: 3000
+    synth: {resource: comments, title: {en: Comments, de: Kommentare}}
   - id: F088
     path: feature/community/community_polls
     layer: feature
@@ -1979,6 +2159,7 @@ modules:
     size: S
     hand_loc: 4200
     test_loc: 2400
+    synth: {resource: leaders, title: {en: Leaderboard, de: Bestenliste}}
   - id: F090
     path: feature/news/news_feed
     layer: feature
@@ -2068,6 +2249,7 @@ modules:
     size: M
     hand_loc: 4400
     test_loc: 2500
+    synth: {resource: topics, title: {en: Help centre, de: Hilfe}}
   - id: F098
     path: feature/help/help_contact
     layer: feature
@@ -2089,6 +2271,7 @@ modules:
     size: S
     hand_loc: 4200
     test_loc: 2400
+    synth: {resource: terms, title: {en: Glossary, de: Glossar}}
   - id: F100
     path: feature/system/system_status
     layer: feature
@@ -2099,6 +2282,7 @@ modules:
     size: S
     hand_loc: 2900
     test_loc: 1600
+    synth: {resource: services, title: {en: System status, de: Systemstatus}}
   - id: A01
     path: app/wiring/app_core
     layer: app-lib

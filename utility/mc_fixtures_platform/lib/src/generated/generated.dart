@@ -2,6 +2,7 @@
 // catalogue and run `mcgen fixtures` again, never this file (T-0087).
 
 import 'package:mc_fixtures_platform/src/generated/requests.dart';
+import 'package:mc_fixtures_platform/src/generated/services.dart';
 import 'package:mc_mocked_backend/mc_mocked_backend.dart';
 
 export 'package:mc_fixtures_platform/src/generated/requests.dart'
@@ -11,9 +12,17 @@ export 'package:mc_fixtures_platform/src/generated/requests.dart'
         findRequest,
         requestRecords,
         requestsDomainSets;
+export 'package:mc_fixtures_platform/src/generated/services.dart'
+    show
+        ServiceRecord,
+        ServicesMockDomain,
+        findService,
+        serviceRecords,
+        servicesDomainSets;
 
 /// The fixture sets of every generated domain of this package, which its own
 /// `platformFixtureSets` includes.
 const Map<String, MockDomain Function()> platformGeneratedFixtureSets = {
   ...requestsDomainSets,
+  ...servicesDomainSets,
 };

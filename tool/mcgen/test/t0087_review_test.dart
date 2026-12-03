@@ -240,8 +240,10 @@ void main() {
     );
 
     test('T-0087-AC2 LD: a resource with no image is a SynthError', () {
+      // help_glossary's hint (wave 5) with tickets, which have no image.
       final c = _edited({
-        '  - id: F099\n    path: feature/help/help_glossary\n': '  - id: F099\n    path: feature/help/help_glossary\n    synth: {resource: tickets}\n',
+        '    synth: {resource: terms, title: {en: Glossary, de: Glossar}}\n':
+            '    synth: {resource: tickets}\n',
       });
       expect(
         () => synthesise(c, c.byModule('help_glossary')!, 7),

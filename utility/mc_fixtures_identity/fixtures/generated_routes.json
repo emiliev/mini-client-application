@@ -17,6 +17,21 @@
       ]
     },
     {
+      "domain": "alerts",
+      "routes": [
+        "GET /v1/alerts",
+        "GET /v1/alerts/:id"
+      ],
+      "scenarios": [
+        "alerts.empty",
+        "alerts.server_error"
+      ],
+      "fixture_sets": [
+        "identity.alerts",
+        "identity.alerts_empty"
+      ]
+    },
+    {
       "domain": "avatars",
       "routes": [
         "GET /v1/avatars",

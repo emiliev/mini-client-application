@@ -272,6 +272,17 @@ An invented news article from the editorial desk, with its section and reading t
 
 Scenarios: `articles.empty`, `articles.server_error`. Fixture sets: `editorial.articles`, `editorial.articles_empty`.
 
+### `terms` (`TermsMockDomain`)
+
+A comics term the glossary explains, with the year it first came up. 64 records, ids 610000 to 610063 in `term` order, from `Annual arc` to `Variant tie-in`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/terms` | the page envelope of `TermRecord.toJson()` |
+| `GET /v1/terms/:id` | one `TermRecord.toJson()` |
+
+Scenarios: `terms.empty`, `terms.server_error`. Fixture sets: `editorial.terms`, `editorial.terms_empty`.
+
 ### `tickets` (`TicketsMockDomain`)
 
 A support ticket a reader opened with the help centre. 32 records, ids 330000 to 330031 in `subject` order, from `Account feedback` to `Trivia request`.
@@ -283,4 +294,15 @@ A support ticket a reader opened with the help centre. 32 records, ids 330000 to
 | `POST /v1/me/tickets` | `201` `{id}` (`tk-1`, ...); `401` without a bearer; `400` `invalid_<field>` or `duplicate_subject` with the `parameter` |
 
 Scenarios: `tickets.empty`, `tickets.server_error`. Fixture sets: `editorial.tickets`, `editorial.tickets_empty`.
+
+### `topics` (`TopicsMockDomain`)
+
+A help centre article, with how many readers found it useful. 64 records, ids 600000 to 600063 in `title` order, from `Billing basics` to `Store troubleshooting`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/topics` | the page envelope of `TopicRecord.toJson()` |
+| `GET /v1/topics/:id` | one `TopicRecord.toJson()` |
+
+Scenarios: `topics.empty`, `topics.server_error`. Fixture sets: `editorial.topics`, `editorial.topics_empty`.
 <!-- mcgen fixtures: end -->
