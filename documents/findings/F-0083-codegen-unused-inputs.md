@@ -104,7 +104,31 @@ With the patch, the rules prune by actual reads, so a narrower lane brings nothi
 - `test --lockfile_mode=error --disk_cache= //...`: 247/247, every test executed (`documents/evidence/T-0083/test-all-uncached.log`). The lockfile is unchanged. `tool/rules_fork.sh check`: 4 patches apply strictly.
 
 ## Rebuilt sets (AC4)
-_Filled in from the counts run below._
+- **Before:** T-0082 run `20261128T1642-S0-N-d510bc9` (`d510bc95`, without the patch).
+- **After:** `t0083-counts-c692714` (`c6927143`, with the patch); counts-only on a shared machine, one measured variant after one warm-up per edit, no timings.
+- Same edits and the same pre-written bounds (T-0082 `829ccbc4`), re-resolved on each tree.
+- Evidence: `documents/evidence/T-0083/T_0083_AC4_rebuilt_sets.md`.
+
+| Build | Edit | Spawns before -> after | Codegen spawns before -> after | Precision before -> after | Recall (as bounded) before -> after | Over-rebuilt after |
+|---|---|---|---|---|---|---|
+| B1 | E01 | 18 -> 10 | 12 -> 4 | 0.4118 -> 0.7778 | 0.875 -> 0.875 | DartCodegen _di_config_src_navigators_trivia_quiz_navigator_impl_inj; DartCodegen _trivia_routes_go_router_part |
+| B1 | E03 | 115 -> 28 | 108 -> 21 | 0.0526 -> 0.2222 | 0.8571 -> 0.8571 | DartCodegen app_routes_go_router_part; DartCodegen _auth_routes_go_router_part; DartCodegen _di_config_src_navigators_auth_signin_navigator_impl_inj; DartCodegen _di_config_src_navigators_settings_appearance_navigator_impl_inj; DartCodegen _di_config_src_navigators_settings_home_navigator_impl_inj;  |
+| B1 | E07 | 23 -> 21 | 16 -> 14 | 1.0 -> 1.0 | 0.8182 -> 0.8182 |  |
+| B1 | E09 | 9 -> 9 | 2 -> 2 | 0.75 -> 0.75 | 0.8571 -> 0.8571 | DartCodegen _di_config_src_navigators_trivia_quiz_navigator_impl_inj; DartCodegen _trivia_routes_go_router_part |
+| B3 | E01 | 57 -> 48 | 12 -> 4 | 0.8182 -> 0.9574 | 0.6522 -> 0.6522 | DartCodegen _di_config_src_navigators_trivia_quiz_navigator_impl_inj; DartCodegen _trivia_routes_go_router_part |
+| B3 | E03 | 414 -> 325 | 109 -> 21 | 0.7341 -> 0.9348 | 0.6904 -> 0.6904 | DartCodegen app_routes_go_router_part; DartCodegen _auth_routes_go_router_part; DartCodegen _di_config_src_navigators_auth_signin_navigator_impl_inj; DartCodegen _di_config_src_navigators_settings_appearance_navigator_impl_inj; DartCodegen _di_config_src_navigators_settings_home_navigator_impl_inj;  |
+| B3 | E07 | 90 -> 87 | 16 -> 14 | 0.9886 -> 0.9884 | 0.6517 -> 0.6517 | TestRunner architecture_test |
+| B3 | E09 | 47 -> 47 | 2 -> 2 | 0.9348 -> 0.9348 | 0.6719 -> 0.6719 | DartCodegen _di_config_src_navigators_trivia_quiz_navigator_impl_inj; DartCodegen _trivia_routes_go_router_part; TestRunner workspace_gate_test |
+Reading the table:
+- **Every remaining codegen re-run is either H4 or a real dependency.**
+  - H4 is one of the 21 codegen targets whose closure holds Flutter (they get no summaries, so they keep every source they resolve).
+  - A real dependency is a same-package action that imports the edited file:
+    - E01: the play bloc's own freezed and injectable actions;
+    - E07, an API edit: the actions whose libraries import the changed DTO.
+  - B1 E03 runs exactly the 21 Flutter-closure actions and nothing else. Without them, E01 and E03 precision is **1.00** in B1 and B3.
+- **Recall is unchanged.** Every action still missing is in F-0082's bound-error categories (dependents' import check, format and fix; library tags; debug assets; cut-off links and tests). No codegen action is missing.
+- **E09 is unchanged** (2 → 2). Both re-runs are the Flutter-closure wiring actions, which read the generated l10n sources.
+
 
 ## How this composes with T-0084 (the `pkg_roots` links)
 The patch does not change what `synth_package_config` stages:
