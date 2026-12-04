@@ -1333,6 +1333,11 @@ def aquery_pairs(bz, build):
     return sorted({(a["mnemonic"], t.get(a.get("targetId"), "")) for a in d.get("actions", [])})
 
 
+def no_such_target(stderr):
+    """True when a query failed only because it names a target this tree does not declare."""
+    return "no such target" in (stderr or "")
+
+
 def rules_pins(repo):
     """The rules releases a tree pins, read from its MODULE.bazel (`rules_dart-vX` / `rules_flutter-vX`
     tags, or the module versions), so a bounds file says which rules it was resolved for."""
@@ -1364,12 +1369,20 @@ def _resolve(run_id, repo, tree, clone_fn):
     bz = Bazel(OB_PREFIX + "%s-resolve" % run_id, repo)
     cache = {}
 
+    absent = []
+
     def q(expr):
         if expr not in cache:
             r = bz.run_quiet("query", ["--lockfile_mode=error", expr], timeout=900)
-            if r.returncode:
+            if r.returncode and no_such_target(r.stderr):
+                # A file that is no target in this tree (a `.feature` on the old pins) has no
+                # actions: the term is empty here, and the bounds file says so.
+                absent.append(expr)
+                cache[expr] = []
+            elif r.returncode:
                 raise RuntimeError("query failed: %s: %s" % (expr, r.stderr[-800:]))
-            cache[expr] = [ln for ln in r.stdout.splitlines() if ln.startswith("//")]
+            else:
+                cache[expr] = [ln for ln in r.stdout.splitlines() if ln.startswith("//")]
         return cache[expr]
 
     try:
@@ -1389,6 +1402,7 @@ def _resolve(run_id, repo, tree, clone_fn):
                 hi = editsmod.resolve_terms(terms["hi"], q, pairs[b]) | lo
                 out["edits"].setdefault(eid, {})[b] = {"lo": sorted(lo), "hi": sorted(hi)}
                 out["terms"].setdefault(eid, {})[b] = terms
+        out["absent_targets"] = sorted(set(absent))
         with open(os.path.join(run.dir, "expected.json"), "w") as f:
             json.dump(out, f, indent=1, sort_keys=True)
         with open(os.path.join(run.dir, "aquery_pairs.json"), "w") as f:

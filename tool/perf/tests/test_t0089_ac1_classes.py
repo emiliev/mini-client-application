@@ -62,7 +62,11 @@ class NewRulesTest(unittest.TestCase):
         sdk = "external/x/dart-sdk/bin/dartaotruntime "
         cases = {
             sdk + "bazel-out/e/bin/external/f/module_compiler.aot --persistent_worker": "module_compiler",
-            sdk + "dart-sdk/bin/snapshots/gen_kernel_aot.dart.snapshot --aot --tfa": "gen_kernel",
+            sdk + "dart-sdk/bin/snapshots/gen_kernel_aot.dart.snapshot --aot --tfa": "tool_build",
+            "/tmp/rules_dart_jit-e/vm/bin/dart --snapshot-kind=app-jit": "tool_build",
+            sdk + "bazel-out/e/bin/external/d/format_runner.dill --persistent_worker": "format_worker",
+            sdk + "bazel-out/e/bin/external/d/kernel_link/kernel_link.aot --persistent_worker": "kernel_link",
+            sdk + "bazel-out/e/bin/external/f/assets_tool.aot assets @x.params": "assets_tool",
             "dart-sdk/bin/dartvm /var/T/flutter_assets_toolX/const_finder.dart.snapshot": "assets_tool",
             "/x/embedded_tools/jdk/lib/jspawnhelper 25.0.2+10-LTS 92:93:95": "bazel-server",
             sdk + "dart-sdk/bin/snapshots/kernel_worker_aot.dart.snapshot --persistent_worker": "kernel_worker",
@@ -84,6 +88,27 @@ class NewRulesTest(unittest.TestCase):
             self.assertEqual(split, {"bazel-server": 600, "module_compiler": 400})
         finally:
             shutil.rmtree(root, ignore_errors=True)
+
+    def test_T_0089_AC1_a_term_naming_an_absent_target_is_empty_not_a_crash(self):
+        import run_matrix as rm
+        self.assertTrue(rm.no_such_target(
+            "ERROR: no such target '//feature/trivia/trivia_quiz:test/feature/x.feature': target "
+            "'test/feature/x.feature' not declared in package"))
+        self.assertFalse(rm.no_such_target("ERROR: Skipping '//...': error loading package"))
+        self.assertFalse(rm.no_such_target(None))
+
+    def test_T_0089_AC1_bounds_v4_corrections_for_the_new_pins(self):
+        import edits
+        self.assertEqual(edits.BOUNDS_VERSION, 4)
+        self.assertIn("FlutterAssets", edits.GROUPS["DEVPKG"])
+        e02 = edits.EDITS["E02"].expected["test"]
+        self.assertNotIn(("K", edits.d1(edits.F)), e02["lo"])  # unused-inputs cut-off: hi
+        self.assertIn(("K", edits.d1(edits.F)), e02["hi"])
+        e11 = edits.EDITS["E11"].expected["test"]
+        self.assertNotIn(("TR", edits.tests_of("//utility/mc_fixtures_media:assets/characters/023.png")),
+                         e11["lo"])
+        e13 = edits.EDITS["E13"].expected["test"]["hi"]
+        self.assertIn(("TR", edits.tests_of(edits.fsrc("test/feature/trivia_quiz_timer.feature"))), e13)
 
     def test_T_0089_AC1_asset_group_covers_both_rule_generations_and_pins_are_read(self):
         import edits

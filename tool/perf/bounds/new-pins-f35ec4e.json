@@ -1,8 +1,9 @@
 {
+ "absent_targets": [],
  "bench_version": 3,
- "bounds_version": 3,
+ "bounds_version": 4,
  "commit": "f35ec4ebc1e2cd8879a6196e1862a717cc840717",
- "created": "2026-12-04T20:57:08+0200",
+ "created": "2026-12-04T21:37:16+0200",
  "edits": {
   "E01": {
    "B1": {
@@ -64,6 +65,10 @@
      [
       "DartImportCheck",
       "//feature/trivia/trivia_quiz:trivia_quiz"
+     ],
+     [
+      "FlutterAssets",
+      "//app/mini_client:mini_client_app"
      ],
      [
       "FlutterIOSCopyAssets",
@@ -692,6 +697,10 @@
       "//app/mini_client:mini_client_app"
      ],
      [
+      "FlutterAssets",
+      "//app/mini_client:mini_client_app"
+     ],
+     [
       "FlutterIOSCopyAssets",
       "//app/mini_client:__mini_client_ios_app_framework"
      ],
@@ -1297,10 +1306,6 @@
      ],
      [
       "DartAnalyzerSummary",
-      "//app/wiring/chronicle_wiring:chronicle_wiring"
-     ],
-     [
-      "DartAnalyzerSummary",
       "//feature/trivia/trivia_quiz:trivia_quiz"
      ],
      [
@@ -1310,34 +1315,6 @@
      [
       "DartImportCheck",
       "//feature/trivia/trivia_quiz:trivia_quiz"
-     ],
-     [
-      "DartKernel",
-      "//app/wiring/chronicle_wiring:chronicle_wiring"
-     ],
-     [
-      "DartKernel",
-      "//app/wiring/chronicle_wiring:generated_routes_test"
-     ],
-     [
-      "DartKernel",
-      "//app/wiring/chronicle_wiring:routes_test"
-     ],
-     [
-      "DartKernel",
-      "//feature/trivia/trivia_quiz:bdd_test"
-     ],
-     [
-      "DartKernel",
-      "//feature/trivia/trivia_quiz:contract_test"
-     ],
-     [
-      "DartKernel",
-      "//feature/trivia/trivia_quiz:flow_scope_test"
-     ],
-     [
-      "DartKernel",
-      "//feature/trivia/trivia_quiz:painter_test"
      ],
      [
       "DartKernel",
@@ -1775,10 +1752,6 @@
      ],
      [
       "DartAnalyzerSummary",
-      "//app/wiring/chronicle_wiring:chronicle_wiring"
-     ],
-     [
-      "DartAnalyzerSummary",
       "//feature/trivia/trivia_quiz:trivia_quiz"
      ],
      [
@@ -1788,34 +1761,6 @@
      [
       "DartImportCheck",
       "//feature/trivia/trivia_quiz:trivia_quiz"
-     ],
-     [
-      "DartKernel",
-      "//app/wiring/chronicle_wiring:chronicle_wiring"
-     ],
-     [
-      "DartKernel",
-      "//app/wiring/chronicle_wiring:generated_routes_test"
-     ],
-     [
-      "DartKernel",
-      "//app/wiring/chronicle_wiring:routes_test"
-     ],
-     [
-      "DartKernel",
-      "//feature/trivia/trivia_quiz:bdd_test"
-     ],
-     [
-      "DartKernel",
-      "//feature/trivia/trivia_quiz:contract_test"
-     ],
-     [
-      "DartKernel",
-      "//feature/trivia/trivia_quiz:flow_scope_test"
-     ],
-     [
-      "DartKernel",
-      "//feature/trivia/trivia_quiz:painter_test"
      ],
      [
       "DartKernel",
@@ -1892,6 +1837,10 @@
      [
       "DartKernel",
       "//utility/mc_prelude:mc_prelude"
+     ],
+     [
+      "FlutterAssets",
+      "//app/mini_client:mini_client_app"
      ],
      [
       "FlutterIOSCopyAssets",
@@ -8500,6 +8449,10 @@
       "//app/mini_client:mini_client_app"
      ],
      [
+      "FlutterAssets",
+      "//app/mini_client:mini_client_app"
+     ],
+     [
       "FlutterIOSCopyAssets",
       "//app/mini_client:__mini_client_ios_app_framework"
      ],
@@ -9023,6 +8976,10 @@
      ],
      [
       "FlutterAotMacho",
+      "//app/mini_client:mini_client_app"
+     ],
+     [
+      "FlutterAssets",
       "//app/mini_client:mini_client_app"
      ],
      [
@@ -23528,6 +23485,10 @@
       "//app/mini_client:mini_client_app"
      ],
      [
+      "FlutterAssets",
+      "//app/mini_client:mini_client_app"
+     ],
+     [
       "FlutterIOSCopyAssets",
       "//app/mini_client:__mini_client_ios_app_framework"
      ],
@@ -24531,6 +24492,10 @@
      ],
      [
       "FlutterAotMacho",
+      "//app/mini_client:mini_client_app"
+     ],
+     [
+      "FlutterAssets",
       "//app/mini_client:mini_client_app"
      ],
      [
@@ -26703,10 +26668,6 @@
      ],
      [
       "FlutterAssets",
-      "//app/mini_client:app_test"
-     ],
-     [
-      "FlutterAssets",
       "//app/mini_client:bdd_test"
      ],
      [
@@ -26759,83 +26720,7 @@
      ],
      [
       "FlutterAssets",
-      "//app/sandbox/universe_sandbox:universe_sandbox_links_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/sandbox/universe_sandbox:universe_sandbox_router_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/wiring/account_wiring:generated_routes_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/wiring/account_wiring:routes_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/wiring/app_core:app_layer_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/wiring/app_core:appearance_shell_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/wiring/app_core:boot_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/wiring/app_core:feature_flags_boot_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/wiring/app_core:flow_results_hardening_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/wiring/app_core:flow_results_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/wiring/app_core:formatters_root_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/wiring/app_core:links_and_hooks_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/wiring/app_core:route_nesting_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/wiring/app_core:router_observers_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/wiring/app_core:router_ref_and_scheme_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/wiring/app_core:sign_in_guard_router_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/wiring/app_core:sign_in_guard_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/wiring/chronicle_wiring:generated_routes_test"
-     ],
-     [
-      "FlutterAssets",
       "//app/wiring/chronicle_wiring:routes_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/wiring/commerce_wiring:generated_routes_test"
      ],
      [
       "FlutterAssets",
@@ -26843,31 +26728,11 @@
      ],
      [
       "FlutterAssets",
-      "//app/wiring/discovery_wiring:generated_routes_test"
-     ],
-     [
-      "FlutterAssets",
       "//app/wiring/discovery_wiring:routes_test"
      ],
      [
       "FlutterAssets",
-      "//app/wiring/library_wiring:generated_routes_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/wiring/library_wiring:routes_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/wiring/publishing_wiring:generated_routes_test"
-     ],
-     [
-      "FlutterAssets",
       "//app/wiring/publishing_wiring:routes_test"
-     ],
-     [
-      "FlutterAssets",
-      "//app/wiring/universe_wiring:generated_routes_test"
      ],
      [
       "FlutterAssets",
@@ -27467,23 +27332,7 @@
      ],
      [
       "FlutterAssets",
-      "//utility/mc_fixtures_characters:characters_test"
-     ],
-     [
-      "FlutterAssets",
-      "//utility/mc_fixtures_characters:fixture_sets_test"
-     ],
-     [
-      "FlutterAssets",
       "//utility/mc_fixtures_characters:provider_contract_test"
-     ],
-     [
-      "FlutterAssets",
-      "//utility/mc_fixtures_comics:comics_test"
-     ],
-     [
-      "FlutterAssets",
-      "//utility/mc_fixtures_comics:fixture_sets_test"
      ],
      [
       "FlutterAssets",
@@ -27491,31 +27340,7 @@
      ],
      [
       "FlutterAssets",
-      "//utility/mc_fixtures_commerce:cart_test"
-     ],
-     [
-      "FlutterAssets",
-      "//utility/mc_fixtures_commerce:fixture_sets_test"
-     ],
-     [
-      "FlutterAssets",
-      "//utility/mc_fixtures_commerce:money_test"
-     ],
-     [
-      "FlutterAssets",
       "//utility/mc_fixtures_commerce:provider_contract_test"
-     ],
-     [
-      "FlutterAssets",
-      "//utility/mc_fixtures_commerce:store_test"
-     ],
-     [
-      "FlutterAssets",
-      "//utility/mc_fixtures_commerce:validation_test"
-     ],
-     [
-      "FlutterAssets",
-      "//utility/mc_fixtures_discovery:fixture_sets_test"
      ],
      [
       "FlutterAssets",
@@ -27523,39 +27348,7 @@
      ],
      [
       "FlutterAssets",
-      "//utility/mc_fixtures_discovery:ranking_test"
-     ],
-     [
-      "FlutterAssets",
-      "//utility/mc_fixtures_discovery:search_test"
-     ],
-     [
-      "FlutterAssets",
-      "//utility/mc_fixtures_editorial:determinism_test"
-     ],
-     [
-      "FlutterAssets",
-      "//utility/mc_fixtures_editorial:fixture_sets_test"
-     ],
-     [
-      "FlutterAssets",
       "//utility/mc_fixtures_editorial:provider_contract_test"
-     ],
-     [
-      "FlutterAssets",
-      "//utility/mc_fixtures_editorial:scoring_test"
-     ],
-     [
-      "FlutterAssets",
-      "//utility/mc_fixtures_editorial:validation_test"
-     ],
-     [
-      "FlutterAssets",
-      "//utility/mc_fixtures_library:fixture_sets_test"
-     ],
-     [
-      "FlutterAssets",
-      "//utility/mc_fixtures_library:library_test"
      ],
      [
       "FlutterAssets",
@@ -27563,15 +27356,7 @@
      ],
      [
       "FlutterAssets",
-      "//utility/mc_fixtures_library:validation_test"
-     ],
-     [
-      "FlutterAssets",
       "//utility/mc_fixtures_media:bundled_image_resolver_test"
-     ],
-     [
-      "FlutterAssets",
-      "//utility/mc_fixtures_media:media_contract_test"
      ],
      [
       "TestRunner",
@@ -27579,10 +27364,6 @@
      ],
      [
       "TestRunner",
-      "//app/mini_client:app_test"
-     ],
-     [
-      "TestRunner",
       "//app/mini_client:bdd_test"
      ],
      [
@@ -27635,83 +27416,7 @@
      ],
      [
       "TestRunner",
-      "//app/sandbox/universe_sandbox:universe_sandbox_links_test"
-     ],
-     [
-      "TestRunner",
-      "//app/sandbox/universe_sandbox:universe_sandbox_router_test"
-     ],
-     [
-      "TestRunner",
-      "//app/wiring/account_wiring:generated_routes_test"
-     ],
-     [
-      "TestRunner",
-      "//app/wiring/account_wiring:routes_test"
-     ],
-     [
-      "TestRunner",
-      "//app/wiring/app_core:app_layer_test"
-     ],
-     [
-      "TestRunner",
-      "//app/wiring/app_core:appearance_shell_test"
-     ],
-     [
-      "TestRunner",
-      "//app/wiring/app_core:boot_test"
-     ],
-     [
-      "TestRunner",
-      "//app/wiring/app_core:feature_flags_boot_test"
-     ],
-     [
-      "TestRunner",
-      "//app/wiring/app_core:flow_results_hardening_test"
-     ],
-     [
-      "TestRunner",
-      "//app/wiring/app_core:flow_results_test"
-     ],
-     [
-      "TestRunner",
-      "//app/wiring/app_core:formatters_root_test"
-     ],
-     [
-      "TestRunner",
-      "//app/wiring/app_core:links_and_hooks_test"
-     ],
-     [
-      "TestRunner",
-      "//app/wiring/app_core:route_nesting_test"
-     ],
-     [
-      "TestRunner",
-      "//app/wiring/app_core:router_observers_test"
-     ],
-     [
-      "TestRunner",
-      "//app/wiring/app_core:router_ref_and_scheme_test"
-     ],
-     [
-      "TestRunner",
-      "//app/wiring/app_core:sign_in_guard_router_test"
-     ],
-     [
-      "TestRunner",
-      "//app/wiring/app_core:sign_in_guard_test"
-     ],
-     [
-      "TestRunner",
-      "//app/wiring/chronicle_wiring:generated_routes_test"
-     ],
-     [
-      "TestRunner",
       "//app/wiring/chronicle_wiring:routes_test"
-     ],
-     [
-      "TestRunner",
-      "//app/wiring/commerce_wiring:generated_routes_test"
      ],
      [
       "TestRunner",
@@ -27719,31 +27424,11 @@
      ],
      [
       "TestRunner",
-      "//app/wiring/discovery_wiring:generated_routes_test"
-     ],
-     [
-      "TestRunner",
       "//app/wiring/discovery_wiring:routes_test"
      ],
      [
       "TestRunner",
-      "//app/wiring/library_wiring:generated_routes_test"
-     ],
-     [
-      "TestRunner",
-      "//app/wiring/library_wiring:routes_test"
-     ],
-     [
-      "TestRunner",
-      "//app/wiring/publishing_wiring:generated_routes_test"
-     ],
-     [
-      "TestRunner",
       "//app/wiring/publishing_wiring:routes_test"
-     ],
-     [
-      "TestRunner",
-      "//app/wiring/universe_wiring:generated_routes_test"
      ],
      [
       "TestRunner",
@@ -28343,23 +28028,7 @@
      ],
      [
       "TestRunner",
-      "//utility/mc_fixtures_characters:characters_test"
-     ],
-     [
-      "TestRunner",
-      "//utility/mc_fixtures_characters:fixture_sets_test"
-     ],
-     [
-      "TestRunner",
       "//utility/mc_fixtures_characters:provider_contract_test"
-     ],
-     [
-      "TestRunner",
-      "//utility/mc_fixtures_comics:comics_test"
-     ],
-     [
-      "TestRunner",
-      "//utility/mc_fixtures_comics:fixture_sets_test"
      ],
      [
       "TestRunner",
@@ -28367,31 +28036,7 @@
      ],
      [
       "TestRunner",
-      "//utility/mc_fixtures_commerce:cart_test"
-     ],
-     [
-      "TestRunner",
-      "//utility/mc_fixtures_commerce:fixture_sets_test"
-     ],
-     [
-      "TestRunner",
-      "//utility/mc_fixtures_commerce:money_test"
-     ],
-     [
-      "TestRunner",
       "//utility/mc_fixtures_commerce:provider_contract_test"
-     ],
-     [
-      "TestRunner",
-      "//utility/mc_fixtures_commerce:store_test"
-     ],
-     [
-      "TestRunner",
-      "//utility/mc_fixtures_commerce:validation_test"
-     ],
-     [
-      "TestRunner",
-      "//utility/mc_fixtures_discovery:fixture_sets_test"
      ],
      [
       "TestRunner",
@@ -28399,39 +28044,7 @@
      ],
      [
       "TestRunner",
-      "//utility/mc_fixtures_discovery:ranking_test"
-     ],
-     [
-      "TestRunner",
-      "//utility/mc_fixtures_discovery:search_test"
-     ],
-     [
-      "TestRunner",
-      "//utility/mc_fixtures_editorial:determinism_test"
-     ],
-     [
-      "TestRunner",
-      "//utility/mc_fixtures_editorial:fixture_sets_test"
-     ],
-     [
-      "TestRunner",
       "//utility/mc_fixtures_editorial:provider_contract_test"
-     ],
-     [
-      "TestRunner",
-      "//utility/mc_fixtures_editorial:scoring_test"
-     ],
-     [
-      "TestRunner",
-      "//utility/mc_fixtures_editorial:validation_test"
-     ],
-     [
-      "TestRunner",
-      "//utility/mc_fixtures_library:fixture_sets_test"
-     ],
-     [
-      "TestRunner",
-      "//utility/mc_fixtures_library:library_test"
      ],
      [
       "TestRunner",
@@ -28439,15 +28052,7 @@
      ],
      [
       "TestRunner",
-      "//utility/mc_fixtures_library:validation_test"
-     ],
-     [
-      "TestRunner",
       "//utility/mc_fixtures_media:bundled_image_resolver_test"
-     ],
-     [
-      "TestRunner",
-      "//utility/mc_fixtures_media:media_contract_test"
      ]
     ]
    }
@@ -28481,7 +28086,31 @@
      ],
      [
       "TestRunner",
+      "//feature/trivia/trivia_quiz:architecture_test"
+     ],
+     [
+      "TestRunner",
       "//feature/trivia/trivia_quiz:bdd_test"
+     ],
+     [
+      "TestRunner",
+      "//feature/trivia/trivia_quiz:contract_test"
+     ],
+     [
+      "TestRunner",
+      "//feature/trivia/trivia_quiz:engine_test"
+     ],
+     [
+      "TestRunner",
+      "//feature/trivia/trivia_quiz:flow_scope_test"
+     ],
+     [
+      "TestRunner",
+      "//feature/trivia/trivia_quiz:outline_matches_contract_test"
+     ],
+     [
+      "TestRunner",
+      "//feature/trivia/trivia_quiz:painter_test"
      ]
     ],
     "lo": [
@@ -28568,7 +28197,8 @@
   ],
   "DEVPKG": [
    "FlutterConstFinder",
-   "FlutterIOSCopyAssets"
+   "FlutterIOSCopyAssets",
+   "FlutterAssets"
   ],
   "Fmt": [
    "DartFormat",
@@ -28942,10 +28572,6 @@
       "rdeps(//..., //feature/trivia/trivia_quiz:lib/src/flow/trivia_quiz_flow.dart, 1) except tests(//...) except //feature/trivia/trivia_quiz:lib/src/flow/trivia_quiz_flow.dart"
      ],
      [
-      "K",
-      "rdeps(//..., //feature/trivia/trivia_quiz:trivia_quiz, 1) except //feature/trivia/trivia_quiz:trivia_quiz"
-     ],
-     [
       "Az",
       "rdeps(//..., //feature/trivia/trivia_quiz:trivia_quiz, 1) except //feature/trivia/trivia_quiz:trivia_quiz"
      ],
@@ -28960,6 +28586,10 @@
      [
       "TR",
       "tests(rdeps(//..., //feature/trivia/trivia_quiz:lib/src/flow/trivia_quiz_flow.dart, 1))"
+     ],
+     [
+      "K",
+      "rdeps(//..., //feature/trivia/trivia_quiz:trivia_quiz, 1) except //feature/trivia/trivia_quiz:trivia_quiz"
      ],
      [
       "K",
@@ -28998,10 +28628,6 @@
      [
       "Fmt",
       "rdeps(//..., //feature/trivia/trivia_quiz:lib/src/flow/trivia_quiz_flow.dart, 1) except tests(//...) except //feature/trivia/trivia_quiz:lib/src/flow/trivia_quiz_flow.dart"
-     ],
-     [
-      "K",
-      "rdeps(//..., //feature/trivia/trivia_quiz:trivia_quiz, 1) except //feature/trivia/trivia_quiz:trivia_quiz"
      ],
      [
       "Az",
@@ -29040,16 +28666,16 @@
       "rdeps(//..., //feature/trivia/trivia_quiz:lib/src/flow/trivia_quiz_flow.dart, 1) except tests(//...) except //feature/trivia/trivia_quiz:lib/src/flow/trivia_quiz_flow.dart"
      ],
      [
-      "K",
-      "rdeps(//..., //feature/trivia/trivia_quiz:trivia_quiz, 1) except //feature/trivia/trivia_quiz:trivia_quiz"
-     ],
-     [
       "Az",
       "rdeps(//..., //feature/trivia/trivia_quiz:trivia_quiz, 1) except //feature/trivia/trivia_quiz:trivia_quiz"
      ],
      [
       "L",
       "//feature/trivia/trivia_quiz:bdd_test"
+     ],
+     [
+      "K",
+      "rdeps(//..., //feature/trivia/trivia_quiz:trivia_quiz, 1) except //feature/trivia/trivia_quiz:trivia_quiz"
      ],
      [
       "K",
@@ -29084,10 +28710,6 @@
      [
       "Fmt",
       "rdeps(//..., //feature/trivia/trivia_quiz:lib/src/flow/trivia_quiz_flow.dart, 1) except tests(//...) except //feature/trivia/trivia_quiz:lib/src/flow/trivia_quiz_flow.dart"
-     ],
-     [
-      "K",
-      "rdeps(//..., //feature/trivia/trivia_quiz:trivia_quiz, 1) except //feature/trivia/trivia_quiz:trivia_quiz"
      ],
      [
       "Az",
@@ -30012,6 +29634,10 @@
       "rdeps(//..., //utility/mc_fixtures_media:assets/characters/023.png)"
      ],
      [
+      "AB",
+      "tests(rdeps(//..., //utility/mc_fixtures_media:assets/characters/023.png))"
+     ],
+     [
       "TR",
       "tests(rdeps(//..., //utility/mc_fixtures_media:assets/characters/023.png))"
      ]
@@ -30019,11 +29645,11 @@
     "lo": [
      [
       "AB",
-      "tests(rdeps(//..., //utility/mc_fixtures_media:assets/characters/023.png))"
+      "tests(rdeps(//..., //utility/mc_fixtures_media:asset_files, 1))"
      ],
      [
       "TR",
-      "tests(rdeps(//..., //utility/mc_fixtures_media:assets/characters/023.png))"
+      "tests(rdeps(//..., //utility/mc_fixtures_media:asset_files, 1))"
      ]
     ]
    }
@@ -30058,6 +29684,14 @@
      [
       "LT",
       "//feature/trivia/trivia_quiz:bdd_test"
+     ],
+     [
+      "TR",
+      "tests(rdeps(//..., //feature/trivia/trivia_quiz:test/feature/trivia_quiz_timer_test.dart))"
+     ],
+     [
+      "TR",
+      "tests(rdeps(//..., //feature/trivia/trivia_quiz:test/feature/trivia_quiz_timer.feature))"
      ]
     ],
     "lo": [
