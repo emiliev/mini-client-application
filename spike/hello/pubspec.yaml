@@ -16,3 +16,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
+# The asset tool bundles the MaterialIcons font from this flag (rules_flutter >= 0.31, T-0091).
+flutter:
+  uses-material-design: true
