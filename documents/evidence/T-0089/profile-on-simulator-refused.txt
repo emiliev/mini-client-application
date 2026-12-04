@@ -1,0 +1,15 @@
+# T-0089 item 7: a profile (or any non-debug) app for the iOS simulator is refused by the rules
+# Tree: origin/main f9c92c37 (old pins rules_dart v0.28.3, rules_flutter v0.30.2), 2026-12-04, analysis only (--nobuild).
+
+$ tool/bazelw build --nobuild --config=sim --@rules_flutter//flutter:profile //app/mini_client:mini_client_ios
+ERROR: <worktree>/app/mini_client/BUILD.bazel:370:20: in flutter_application rule //app/mini_client:mini_client_app:
+Error in fail: --@rules_flutter//flutter:profile builds Flutter's profile mode, which is optimized AOT code and needs -c opt (this build is -c dbg). Add -c opt, or drop the flag.
+ERROR: Build did NOT complete successfully
+
+$ tool/bazelw build --nobuild -c opt --ios_multi_cpus=sim_arm64 //app/mini_client:mini_client_ios
+ERROR: <worktree>/app/mini_client/BUILD.bazel:382:16: in flutter_ios_framework rule //app/mini_client:__mini_client_ios_app_framework:
+Error in fail: The iOS simulator runs debug builds only, and this is a opt build. Build it with -c dbg, or for a device with --ios_multi_cpus=arm64. A build test of a simulator app can use flutter_ios_simulator_build_test.
+ERROR: Build did NOT complete successfully
+
+Reading: Flutter runs AOT (profile, release) only on devices; the simulator runs JIT debug builds. Profile-mode
+app memory therefore needs a physical device, which T-0089 puts out of scope (Q-014). appmem.py measures debug.

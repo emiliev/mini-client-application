@@ -40,7 +40,7 @@ Clean builds ×3 for B1 (arms D and T), B2, B3 (arms D and T) and B4, plus the b
 - **T-0089-AC1:** the `ab` fixes and the regeneration step have unit tests named `test_T_0089_AC1_*`; the rebuilt-set bounds for the new tree are committed before the edit cells run.
 - **T-0089-AC2:** the build matrix is complete with no contaminated cell aggregated.
 - **T-0089-AC3:** the worker sweep table and the proposed `.bazelrc` change, with byte identity and all tests passing under it.
-- **T-0089-AC4:** app memory at launch, after the journey and at idle, for debug and profile builds, with the simulator created and deleted by the task (`simctl list` before and after in the evidence).
+- **T-0089-AC4** (changed by the TL, 2026-12-04): app memory at launch, after the journey and at idle, **debug build on the simulator; profile and release need a device (Q-014, asked of the PO)**, with the simulator created and deleted by the task (`simctl list` before and after in the evidence). Every table of it says that debug-mode memory (JIT, the VM service on, asserts on) overstates what a release app uses.
 - **T-0089-AC5:** the dev-session cells against their quiet twins.
 - **T-0089-AC6:** the finding and the run summaries; the gates pass.
 
@@ -56,6 +56,55 @@ Clean builds ×3 for B1 (arms D and T), B2, B3 (arms D and T) and B4, plus the b
     - no review or gate run is started in the measured worktree;
     - "before" (the last commit on the old pins) and "after" (the migration merge) are measured back to back in one window, interleaved, since both trees stay in git.
   - **Unplanned preview, not a result:** the repeats that ran entirely on the migration branch `cb55832a` (124 packages, `rules_dart-v0.38.0` / `rules_flutter-v0.42.0`, quiet machine, AC) were B1 clean 34.8 and 34.7 s with a 3.0 GiB peak (the old rules at the same package count: 58.4 s, 4.1 GiB); B2 clean 22.0 s ×3 with 1.7 GiB; B4 clean 59.6 s with 7.2 GiB, n = 1 (the old rules at 114 packages: 98.6 s, 10.7 GiB). The trees differ in more than the rules, so the controlled comparison is still to do.
+
+- 2026-12-04 (Engineer, phase 1): the harness for items 1 to 8 is on `fleet/T-0089-profiling-campaign-2`. All of its runs were untimed (`--counts-only --shared-machine`, or tooling proofs) while T-0091 was building. None of the numbers is a result.
+  - **Item 1:** the `ab` fixes (P-135 a to e). In addition, the `ab` mode now takes null, restart and per-arm clean pairs.
+  - **Item 2:** `--tree REF`. Timed runs require it. Every record carries the commit read from the clone, and a build whose tree moves fails its cell.
+  - **Item 3:** edits regenerate. `regen-check` passed on `origin/main`, see [log](../evidence/T-0089/AC1-regen-check-origin-main-f9c92c3.log).
+  - **Item 4:** bounds for the old pins, committed in `c233d959` before any edit cell ran: `tool/perf/bounds/old-pins-f9c92c3.json`.
+  - **Item 5:** E01A and E03A. E03A first sat in `Result.fromAsync`, which the app never calls, so its dill did not change. It moved to `Success.fold`.
+  - **Item 6:** `classes_check.py`.
+  - **Item 7:** `appmem.py`, with a proof of 3 launches on `f9c92c37` ([evidence](../evidence/T-0089/appmem-proof-1/)). Profile mode is impossible on a simulator ([evidence](../evidence/T-0089/profile-on-simulator-refused.txt), F-0090).
+  - **Item 8:** `devsession:B1`.
+  - Finding: [F-0090](../findings/F-0090-runtime-memory-harness-gotchas.md).
+  - **Proof runs** (counts only; evidence in `documents/evidence/T-0089/`):
+    - Counts smoke of B1, B2 and B3: precision 1.0 and recall 1.0 against the demanded bounds in every cell but the first E03A ([AC1-counts-smoke-1-minimality.txt](../evidence/T-0089/AC1-counts-smoke-1-minimality.txt)).
+    - Dev-session smoke ([devsession-smoke-1.txt](../evidence/T-0089/devsession-smoke-1.txt)).
+    - An `ab` counts run of `origin/main` against the T-0091 head; the classes check covers both rule generations ([AC1-classes-check.txt](../evidence/T-0089/AC1-classes-check.txt)).
+  - **TL request:** `test_T_0016_AC4_peak_rss_bounded_on_synthetic_large_log` now measures the reader's growth over a baseline taken in the same subprocess. A new negative control, `test_T_0089_AC1_whole_file_reader_fails_the_streaming_bound`, checks that a reader which loads the whole file fails.
+  - **Changed behaviour:**
+    - `ab --base` is required; it used to default to `origin/main`.
+    - The `codegen` sampler class is gone.
+
+- 2026-12-04 (Engineer, review fix round; TL `/code-review` of `origin/main...7dc43703`). The tests are in `tool/perf/tests/test_t0089_ac1_review.py`.
+  1. `revert-all` skips plain files, reverts the top-level state, and reports a broken state without stopping.
+  2. `rm_tree` accepts appmem's prefix. A re-run replaces a leftover clone, and a failed clone or build is reported as an error.
+  3. On a re-run with the same id, the old clone's edit state is discarded; a state that names no tree is refused.
+  4. A SIGTERM handler is installed first thing in both tools. Two tests send a real SIGTERM to a child process: the simulator is deleted, Bazel is shut down and the edits are reverted.
+  5. `appmem` (shared for a proof, exclusive for a result), `regen-check` and `resolve` take the perf lock.
+  6. `regen-check` fails when `pub get` fails or the clone is dirty at teardown.
+  7. A failing `git status` is never a clean tree.
+  - E03A re-checked in a counts run: `FlutterAotMacho` runs, precision and recall 1.0 ([evidence](../evidence/T-0089/AC1-e03a-recheck.txt)).
+  - AC4 is changed per the TL's decision, and the debug caveat is added to every table.
+  - Correction: the Simulator's own footprint in the proof was 5.65 GiB (5,770 to 5,790 MiB), not 5.8 GiB. I had read MiB as GiB.
+
+### Phase 2 commands (for the TL; AC power, nothing else running, run from a worktree nothing else uses)
+`OLD` = the last commit on the old pins (the first parent of the T-0091 merge); `NEW` = the merge commit. Estimates are for a quiet machine, scaled from F-0089 and the untimed regeneration (about 25 s per E07/E09 variant).
+1. **Before that, on `NEW` (Engineer, untimed):** resolve and commit the bounds for the new rules, extend the bounds' groups and the sampler classes for them, and re-run `regen-check`. Then:
+   `python3 -I tool/perf/run_matrix.py resolve --run-id <id>-resolve-new --tree NEW --out tool/perf/bounds/new-pins-<sha7>.json`
+   This takes about 10 min.
+2. **Old against new, clean cells (item 9), about 80 min:** 7 cells × 2 pairs × 2 sides, plus a 60 s cool-down each:
+   `python3 -I tool/perf/run_matrix.py ab --run-id <id>-ab-clean --base OLD --head NEW --no-control --builds --clean B1:D B1:T B2:D B3:D B3:T B4:D B4:T --clean-pairs 2`
+3. **Old against new, warm cells (item 9), about 90 to 110 min:**
+   `python3 -I tool/perf/run_matrix.py ab --run-id <id>-ab-warm --base OLD --head NEW --no-control --builds B1 B3 --edits E01 E03 E04 E07 E09 --pairs 4 --null-pairs 4 --nr-pairs 3 --clean`
+   - B1 takes about 20 min and B3 about 70 min; E03 and E04 re-run several hundred test spawns on B3.
+   - Steps 2 and 3 are separate invocations, because one background job is capped at 2 h.
+4. **App memory at run time (item 10, AC4), about 10 min:**
+   `python3 -I tool/perf/appmem.py run --run-id <id>-appmem --tree NEW --launches 3 --idle-s 60 --screenshots`
+5. **Dev session (item 10, AC5), about 25 min with 5 repeats:**
+   `python3 -I tool/perf/run_matrix.py run --run-id <id>-dev --tree NEW --bounds tool/perf/bounds/new-pins-<sha7>.json --cells devsession:B1 --repeats 5`
+- Every timed `run` refuses without `--tree`.
+- A run refuses while any other Bazel server or simulator exists. The dev-session and app-memory tools make their own simulator and delete it.
 
 ## Update 2026-12-04 (TL): the order of work, after the PO's decision
 The PO: "Complete wave 5, then bump rules to latest available version. Then stop and start working on the profiling." Wave 5 is merged (144 packages, 84 features, 500 tests). The migration (T-0091) is in its fix round. So campaign 2 measures **the old pins against the new pins on the same tree**, and then profiles the new-rules tree in depth.
@@ -84,6 +133,6 @@ The PO: "Complete wave 5, then bump rules to latest available version. Then stop
 - **T-0089-AC1:** items 1 to 6 with unit tests named `test_T_0089_AC1_*`; the rebuilt-set bounds are committed before the edit cells run.
 - **T-0089-AC2:** item 9 complete, no contaminated cell aggregated, every record carrying the built commit.
 - **T-0089-AC3:** the worker sweep and the proposed `.bazelrc` change, with all tests passing under it.
-- **T-0089-AC4:** app memory at launch, after the journey and at idle, debug and profile, with `simctl list` before and after in the evidence.
+- **T-0089-AC4:** app memory at launch, after the journey and at idle: debug build on the simulator; profile and release need a device (Q-014, asked of the PO). `simctl list` before and after in the evidence. Debug-mode memory (JIT, the VM service on, asserts on) overstates what a release app uses; every table says so.
 - **T-0089-AC5:** the dev-session cells against their quiet twins.
 - **T-0089-AC6:** the finding and the run summaries; the gates pass.

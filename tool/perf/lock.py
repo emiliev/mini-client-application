@@ -131,6 +131,38 @@ class PerfLock:
         return False
 
 
+class SharedProbe:
+    """T-0089 (P-135 a): untimed runs (smoke, counts-only on a shared machine) take the perf lock
+    *shared*. That refuses to start inside another run's exclusive timed window (LOCK_EX held), and,
+    while held, makes a timed run that starts later refuse too (its LOCK_EX|LOCK_NB fails), so an
+    untimed run's Bazel servers can never land inside a timed window. Shared holders coexist."""
+
+    def __init__(self, path=LOCK_PATH):
+        self.path = path
+        self.fd = None
+
+    def __enter__(self):
+        self.fd = os.open(self.path, os.O_RDWR | os.O_CREAT, 0o644)
+        try:
+            fcntl.flock(self.fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except OSError:
+            holder = os.pread(self.fd, 4096, 0).decode(errors="replace")
+            os.close(self.fd)
+            self.fd = None
+            raise LockBusy("perf lock %s is held by a timed run: %s (an untimed run never starts "
+                           "inside a timed window)" % (self.path, holder))
+        return self
+
+    def __exit__(self, *exc):
+        if self.fd is not None:
+            try:
+                fcntl.flock(self.fd, fcntl.LOCK_UN)
+            finally:
+                os.close(self.fd)
+                self.fd = None
+        return False
+
+
 if __name__ == "__main__":
     print(json.dumps(find_intruders(list_processes()), indent=2))
     sys.exit(0)

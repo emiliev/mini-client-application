@@ -10,6 +10,38 @@ import helpers
 import execlog
 
 
+STREAM_GROWTH_CAP = 32 * 1024 * 1024  # the streaming reader's own growth (T-0089, see below)
+
+
+def write_synthetic_log(path, n=50000):
+    """A pretty-printed concatenated exec log of `n` digest-heavy spawns (78.75 MB at 50,000)."""
+    with open(path, "w") as f:
+        for i in range(n):
+            sp = {"commandArgs": ["/bin/cc", "-o", "out%d" % i] + ["-DFLAG=%d" % j for j in range(8)],
+                  "environmentVariables": [{"name": "PATH", "value": "/bin:/usr/bin"}],
+                  "inputs": [{"path": "in/%d_%d.c" % (i, j),
+                              "digest": {"hash": "%064x" % (i * 31 + j), "sizeBytes": "99"}}
+                             for j in range(6)],
+                  "listedOutputs": ["bazel-out/out%d" % i], "mnemonic": "CppCompile",
+                  "runner": "darwin-sandbox", "targetLabel": "//p:t%d" % i,
+                  "metrics": {"executionWallTime": "0.01s"}}
+            f.write(json.dumps(sp, indent=2))
+    return n
+
+
+def rss_of(body):
+    """Run `body` in a fresh `python3 -I` with execlog imported, `b` = maxrss before it and `rss()`
+    the maxrss now (bytes on macOS); returns the ints `body` prints."""
+    code = ("import sys,resource; sys.path.insert(0,%r); import execlog; "
+            "rss=lambda: resource.getrusage(resource.RUSAGE_SELF).ru_maxrss; b=rss(); %s"
+            % (helpers.PERF, body))
+    out = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True,
+                         timeout=300)
+    if out.returncode:
+        raise AssertionError(out.stderr[-2000:])
+    return [int(x) for x in out.stdout.split()]
+
+
 class StreamTest(unittest.TestCase):
     def test_T_0016_AC4_reader_handles_pretty_printed_concatenated_objects_across_chunks(self):
         objs = [{"a": i, "s": "x" * 50, "n": {"k": [1, 2, 3]}} for i in range(200)]
@@ -68,34 +100,46 @@ class StreamTest(unittest.TestCase):
         self.assertNotIn("120000", tracked)  # no tracked symlinks in the test workspace
 
     def test_T_0016_AC4_peak_rss_bounded_on_synthetic_large_log(self):
+        """Streams, bounded memory. T-0089 (TL, 2026-12-04): the old bound compared the whole
+        process's maxrss (Python's ~19 MB baseline included) with the file size, and failed by 1 %
+        under load. Now, in one subprocess: the baseline before reading; the growth while iterating
+        the log without keeping anything (the streaming reader itself: 4 to 16 MB, flat in the file
+        size, measured at 39, 79 and 158 MB; bound: under 32 MiB and under size / 2, where a reader
+        that loads the file grows by 2 × size, see the negative control); then the
+        growth for `summarize`, which keeps a small record per spawn, digests included (measured
+        0.6 to 0.7 × size on this digest-heavy log; bound: under the size, and under 200 MiB)."""
         d = tempfile.mkdtemp(prefix="mc-t0016-big-")
         path = os.path.join(d, "big.json")
-        n = 50000
-        with open(path, "w") as f:
-            for i in range(n):
-                sp = {"commandArgs": ["/bin/cc", "-o", "out%d" % i] + ["-DFLAG=%d" % j for j in range(8)],
-                      "environmentVariables": [{"name": "PATH", "value": "/bin:/usr/bin"}],
-                      "inputs": [{"path": "in/%d_%d.c" % (i, j),
-                                  "digest": {"hash": "%064x" % (i * 31 + j), "sizeBytes": "99"}}
-                                 for j in range(6)],
-                      "listedOutputs": ["bazel-out/out%d" % i], "mnemonic": "CppCompile",
-                      "runner": "darwin-sandbox", "targetLabel": "//p:t%d" % i,
-                      "metrics": {"executionWallTime": "0.01s"}}
-                f.write(json.dumps(sp, indent=2))
+        n = write_synthetic_log(path)
         size = os.path.getsize(path)
         self.assertGreater(size, 50 * 1024 * 1024)
-        code = ("import sys,resource; sys.path.insert(0,%r); import execlog; "
-                "s=execlog.summarize(%r); print(len(s), resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)"
-                % (helpers.PERF, path))
-        out = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True,
-                             timeout=300)
-        self.assertEqual(out.returncode, 0, out.stderr)
-        count, maxrss = map(int, out.stdout.split())
-        self.assertEqual(count, n)
-        # macOS reports bytes. Bounded: well under the file size and under 200 MiB.
-        self.assertLess(maxrss, 200 * 1024 * 1024)
-        self.assertLess(maxrss, size)
-        os.remove(path)
+        try:
+            count, base, streamed, summarized = rss_of(
+                "k=sum(1 for _ in execlog.iter_spawns(%r)); m1=rss(); s=execlog.summarize(%r); "
+                "print(k, b, m1, rss(), len(s))" % (path, path))[:4]
+            self.assertEqual(count, n)
+            # macOS reports bytes.
+            self.assertLess(streamed - base, STREAM_GROWTH_CAP)
+            self.assertLess(streamed - base, size / 2)
+            self.assertLess(summarized - base, size)
+            self.assertLess(summarized, 200 * 1024 * 1024)
+        finally:
+            os.remove(path)
+
+    def test_T_0089_AC1_whole_file_reader_fails_the_streaming_bound(self):
+        """Negative control for the test above: a reader that loads the whole file exceeds the
+        streaming bounds (32 MiB, size / 2) several times over, so they tell the two apart."""
+        d = tempfile.mkdtemp(prefix="mc-t0089-big-")
+        path = os.path.join(d, "big.json")
+        write_synthetic_log(path)
+        size = os.path.getsize(path)
+        try:
+            _k, base, grown = rss_of("t=open(%r).read(); print(len(t), b, rss())" % path)[:3]
+            self.assertGreater(grown - base, STREAM_GROWTH_CAP)
+            self.assertGreater(grown - base, size / 2)
+            self.assertGreater(grown - base, size)  # it holds the text at least once
+        finally:
+            os.remove(path)
 
 
 class RealBazelTest(unittest.TestCase):

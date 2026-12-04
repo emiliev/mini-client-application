@@ -12,7 +12,42 @@ Python 3.9 stdlib only, no pip. Run every script as `python3 -I`. Plan: `documen
 | `traceprof.py` | Trace-profile phase totals, BEP timing |
 | `sampler.py` | Process-tree sampler: Σ`phys_footprint` (KD-2), ΣRSS, per-class peaks, 1 s swap / swapouts / pressure series |
 | `classes.json` | argv class table (versioned with `bench_version`) |
+| `run_matrix.py` | The scenario runner (T-0082, T-0083, T-0089): `resolve`, `run`, `ab`, `regen-check`, `revert-all`; see below |
+| `edits.py` | The edit corpus and its expected rebuilt sets (terms); `verify-reversible`, `verify-regen ROOT` |
+| `bounds/` | Resolved K4 bounds, committed before the edit cells that use them (`run --bounds`) |
+| `appmem.py` | App memory at run time on the task's own simulator (T-0089 item 7) |
+| `classes_check.py` | The share of peak bytes each build leaves in `other` under a class table (T-0089 item 6) |
+| `report.py` | Run summary (`documents/perf/runs/<id>.md` and `.json`) |
 | `testdata/genrule_ws/` | Genrule-only Bazel workspace for real logs |
+
+## Runs never measure a checkout (T-0089)
+- `run --tree REF` clones REF under a run-owned directory (`/tmp/mc-perf-T-0082-<run>-tree/src`), builds there and removes the clone at the end. Every record carries `tree: {ref, commit}`, and every build records `tree_commit`, read from the clone before and after it. A build whose tree moved, or is not the commit asked for, fails its cell; the clone must be byte-identical to its commit after the revert (`git status --porcelain` empty) or the run fails. **Timed `run`s refuse without `--tree`**; `--smoke` and `--counts-only` may still run in place.
+- `ab --base REF --head REF` already builds two private clones. Since T-0089 it also measures null builds (`--null-pairs`), null builds after a restart (`--nr-pairs`) and clean builds per arm (`--clean B1:D B1:T B2:D …`); edits that do not apply to a build kind are skipped for it.
+- Untimed runs (`--smoke`, `--counts-only --shared-machine`) hold `/tmp/mc-perf.lock` *shared*: they refuse to start inside a timed window, and a timed run refuses to start while one is going (P-135 a).
+- The A/B summary pairs only records of its own invocation (`invocation` in every record), only uncontaminated and timing-valid ones; a contaminated repeat is recorded as discarded and re-measured with a fresh variant (at most 3 attempts); a cell with fewer pairs than requested makes the verdict inconclusive. `run --cells ab` is refused; a failed clone is removed and fails the cell (P-135 b to e).
+
+## Locks, signals and recovery (T-0089 review)
+- Both tools turn SIGTERM into a normal unwind before they clone, build or boot anything, so a background job killed at its time cap still runs every `finally`: the revert, `bazel shutdown`, the clone's removal and the simulator's deletion. A second SIGTERM during that cleanup is ignored.
+- Untimed work holds `/tmp/mc-perf.lock` *shared*: `--smoke`, `--counts-only --shared-machine`, `resolve`, `regen-check` and `appmem.py run --proof`. A timed `run`, a timed `ab` and an `appmem.py` result run hold it exclusively.
+- `revert-all` reverts every state file: the top-level one that `edits.py apply` writes, and each run's (`abA`/`abB` included), each on the tree it recorded. It skips plain files, reports a broken state and carries on, and exits 1 if anything was not reverted.
+- If a run id is re-run after a crash, the old clone's edit state is discarded when the clone is recreated, because its pre-images belong to the old commit. A state file that names no tree is refused.
+- A `git status` that fails counts as dirty, never as clean.
+
+## Edits on a tree with committed generated code (ADR-0019)
+- E07 (freezed field), E09 (ARB string) and E13 (`.feature`) edit a generator input. `Editor.apply` writes the source edit, then runs `tool/gen.sh <package>` in the tree it edits; the regeneration's own wall time is recorded as `regen: {s, exit, packages, changed}` beside the build's stats, never inside them. Every file the regeneration changes or creates gets a pre-image, so a revert restores the generated files byte for byte (a created file is deleted); reverting one of two regenerating edits on a package regenerates for the one still applied. A tree with `MODULE.bazel` but no working regeneration is refused for these edits.
+- `regen-check --run-id ID --tree REF` is the end-to-end proof (it runs the code generators, no Bazel): on a clone, each regenerating edit applies two variants, `tool/gen.sh --check <package>` passes after each, and after the revert the clone is byte-identical and `--check` passes again. On a shared machine one regeneration of `trivia_quiz` took 24 to 34 s (87 s the first time, which compiles the build script): an untimed figure.
+- E01A and E03A are B2 body edits that survive AOT (P-132 c): a branch on `identityHashCode` the compiler cannot fold, with a string per variant, so `gen_snapshot` (`FlutterAotMacho`) re-runs. E01 and E03 (an `assert`) stay in B2 to measure the cut-off before it.
+- The bounds (`bench_version` 3, `edits.BOUNDS_VERSION` 3) are written for the old pins without codegen, with P-132 (b)'s corrections: an import check or a format is never expected of a dependent; `FlutterExtractLibraryTags` is hi only; `FlutterIOSDebugAssets` is expected for asset edits only; links and runs of t(X) are hi, and lo names the tests that reach X or list the edited file. `resolve --tree REF --out tool/perf/bounds/<name>.json` resolves them on a clone; commit the file before the cells that use it, and pass it with `run --bounds`.
+
+## App memory at run time (`appmem.py`)
+```
+python3 -I tool/perf/appmem.py run --run-id ID --tree origin/main [--launches 3] [--idle-s 60] [--screenshots] [--proof]
+python3 -I tool/perf/appmem.py cleanup    # delete a leftover mc-T-0089-perf
+```
+Builds the sim app from a private clone (own output base `/tmp/mc-ob-T-0089-appmem-*`, removed), creates the task's simulator `mc-T-0089-perf` (no other device is ever touched; a leftover of that name is deleted first), installs, and per cold launch samples the app's `phys_footprint` every 0.5 s with checkpoints at **launch**, after the **journey** and at **idle**. The journey (home → characters → a details page → search → settings → the catalogue → three generated flows → back) is driven through the Dart VM service's HTTP interface: `getInstances` finds the app's `GoRouter`, `invoke` builds each location in the app's heap (`AppLocations.character`, `AppLocations.search`, and paths assembled from `toRadixString(36)` pieces, since const strings are inlined) and calls `push`, then `pop` back home. No product code, no taps, no flutter tool. The Dart heap comes from `getMemoryUsage`; the Simulator's own processes (the device's `launchd_sim` tree without the app, and the host's CoreSimulatorService) are reported apart. `simctl list devices` is saved before and after; the simulator is deleted on exit, error or SIGTERM. **Debug only (AC4 as decided):** the rules refuse a profile or release simulator app, and Flutter runs AOT on devices only. Debug-mode memory (JIT, the VM service on, asserts on) overstates what a release app uses. Every result carries that caveat. `--proof` marks a tooling run; a result also needs no other Bazel server or simulator running.
+
+## The dev-session cell (`--cells devsession:B1`)
+On one warm server: a clean build, a null build that must execute 0 actions, a warm-up variant of E01 and E03; then fresh variants of each edit with nothing running (`quiet`), with `mc-T-0089-perf` booted and the app this build produced installed and running (`dev`), and with the simulator deleted again (`quiet2`, the drift control). The resident load (the device's `launchd_sim` tree, app included) is sampled on its own: `stats.resident` holds its peak, mean, CPU and the peak of Bazel tree + resident per sample. Our own `launchd_sim` is not an intruder; any other simulator still is. There is no hot reload to measure: the rules' dev tool is gone (plan 06 delta 17), so an edit in a dev session is a rebuild.
 
 ## Tests
 ```
