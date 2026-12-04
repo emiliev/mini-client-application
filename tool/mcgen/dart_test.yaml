@@ -1,0 +1,7 @@
+tags:
+  # T-0092: tests that run the stock code generators (freezed, json_serializable, ...)
+  # through tool/build_runner_overlay. They need those packages in the pub cache, which a
+  # clean CI runner lacks, and ADR-0019 says CI runs no code generator: tool/ci/ci.sh gate 6
+  # runs `dart test --exclude-tags generators`. The local gate
+  # (tool/checks/T-0065-AC5_gates.sh) runs them and fails if one is skipped.
+  generators:
