@@ -4,10 +4,11 @@
 common --java_runtime_version=remotejdk_25
 common --tool_java_language_version=25
 common --tool_java_runtime_version=remotejdk_25
-# rules_dart consumer preset (copied from dart/consumer.bazelrc @ e7163aa)
+# rules_dart consumer preset (copied from dart/consumer.bazelrc @ rules_dart-v0.38.0, T-0091)
 common --reuse_sandbox_directories
 common --nobuild_runfile_links
 common --experimental_shrink_worker_pool
+common --incompatible_exclude_starlark_flags_from_exec_config
 # Hygiene / caching
 common --lockfile_mode=update
 build  --incompatible_strict_action_env
@@ -30,12 +31,14 @@ build:lint    --output_groups=+dart_analyze,+dart_format
 build:ci      --lockfile_mode=error --worker_sandboxing --keep_going --color=no --curses=no
 build:cold    --disk_cache=                         # empty value disables it; nightly: --config=ci --config=cold
 test:app      --build_tests_only --test_tag_filters=app   # sim build tests, own invocation (R14, H-TEST-2)
-# budget16: the single definition is 04 §7.2 (arm T, P4 owns the values); this block must match it byte for byte
+# budget16: the single definition is 04 §7.2 (arm T, P4 owns the values). T-0091 removed the
+# DartCodegen, DartSqlCodegen and DartAggregateCodegen caps: no generator runs in Bazel (ADR-0019) and
+# rules_dart >= 0.29 has no such mnemonics. FlutterKernelCompile now runs only for profile and release.
+# Campaign 2 re-calibrates the caps on the new mnemonics (DartModuleCompiler*, plan 06 delta 9).
 build:budget16 --local_resources=memory=9000 --local_resources=cpu=14 --jobs=14
-build:budget16 --worker_max_instances=DartKernel=2              # singleplex Flutter .flutter.kmod workers
+build:budget16 --worker_max_instances=DartKernel=2              # singleplex kernel workers
 build:budget16 --worker_max_multiplex_instances=DartKernel=4    # rules_dart multiplex kernel workers
-build:budget16 --worker_max_instances=DartCodegen=1 --worker_max_instances=DartSqlCodegen=1
-build:budget16 --worker_max_instances=DartAggregateCodegen=1 --worker_max_instances=DartAnalyzerSummary=2
+build:budget16 --worker_max_instances=DartAnalyzerSummary=2
 build:budget16 --worker_max_instances=DartAnalyze=2 --worker_max_instances=DartKernelLink=1
 build:budget16 --worker_max_instances=FlutterKernelCompile=1
 build:budget16 --experimental_total_worker_memory_limit_mb=3072  # † P4-01 confirms the spelling

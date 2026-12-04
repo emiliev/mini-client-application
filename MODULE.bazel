@@ -1,9 +1,9 @@
-"mini-client: Tide-style Miniclient Marvel app built with ai_rules_dart / ai_rules_flutter (ADR-0008, plan 03 §1.1)."
+"mini-client: Tide-style Miniclient Marvel app built with ai_rules_dart / ai_rules_flutter (ADR-0008, ADR-0020, plan 03 §1.1)."
 
 module(name = "mini_client")
 
-bazel_dep(name = "ai_rules_dart", version = "0.28.3", repo_name = "rules_dart")
-bazel_dep(name = "ai_rules_flutter", version = "0.30.2", repo_name = "rules_flutter")
+bazel_dep(name = "ai_rules_dart", version = "0.38.0", repo_name = "rules_dart")
+bazel_dep(name = "ai_rules_flutter", version = "0.42.0", repo_name = "rules_flutter")
 bazel_dep(name = "rules_apple", version = "5.2.0")
 bazel_dep(name = "rules_swift", version = "4.1.2")
 bazel_dep(name = "apple_support", version = "2.9.1")
@@ -11,26 +11,29 @@ bazel_dep(name = "rules_cc", version = "0.2.26")
 bazel_dep(name = "platforms", version = "1.1.0")
 bazel_dep(name = "bazel_skylib", version = "1.9.2")
 
-# Pinned commits (KD1). The patch queue (KD2, P3-02, tool/rules_fork.sh) is in `patches`.
-git_override(
+# Pinned release archives (ADR-0020, T-0091). Both modules come from the Mivr/ai_rules_dart
+# monorepo, under rules_dart/ and rules_flutter/. The `# rules_fork:` comment names the repository
+# and the release tag's commit for tool/rules_fork.sh (T-0090); `check` ties it to the url's tag.
+# The patch queue is empty: 0001 to 0003 left with ADR-0019 (their patches are in
+# documents/upstream/U-D-*), and 0004 is fixed upstream (U-0003, plan 06 §3).
+archive_override(
     module_name = "ai_rules_dart",
-    commit = "e7163aab8f9171f54693cd1b99feb7d3cee9602d",  # v0.28.3
-    remote = "https://github.com/Mivr/ai_rules_dart.git",
+    # rules_fork: remote=https://github.com/Mivr/ai_rules_dart.git commit=54e90085534562902d88a02af0ce07f019740198 subdir=rules_dart
+    urls = ["https://github.com/Mivr/ai_rules_dart/releases/download/rules_dart-v0.38.0/rules_dart-v0.38.0.tar.gz"],
+    integrity = "sha256-iIKjXYV51ZRqojJjNp2s8zlZZiXtVo/e2j0OAkpccig=",
+    strip_prefix = "rules_dart-0.38.0",
     patch_strip = 1,
     patches = [
         # tool/rules_fork.sh export prints the lines to paste here.
-        # 0001 to 0003 (the retrofit, injectable and BDD codegen shims) left the
-        # queue with ADR-0019 (T-0086): no code generator runs in Bazel. Their
-        # patch files are in documents/upstream/U-D-{retrofit,injectable,bdd}/.
-        # U-0003 (T-0084): stage each external package once for dart_analyze, not per analyzed target.
-        "//third_party/rules_patches/ai_rules_dart:0004-perf-analyze-stage-each-external-package-once-shared.patch",
     ],
 )
 
-git_override(
+archive_override(
     module_name = "ai_rules_flutter",
-    commit = "876e263d65ca3eb33e4b05f9b0dc55affc5b3887",  # v0.30.2
-    remote = "https://github.com/Mivr/ai_rules_flutter.git",
+    # rules_fork: remote=https://github.com/Mivr/ai_rules_dart.git commit=9330ed6eb02f9671da6d0de656fd20d92e2eb858 subdir=rules_flutter
+    urls = ["https://github.com/Mivr/ai_rules_dart/releases/download/rules_flutter-v0.42.0/rules_flutter-v0.42.0.tar.gz"],
+    integrity = "sha256-ccKLAvcuIqIkRV2CZHkNFS+HRTg7Czw/3RP3DEnXoiE=",
+    strip_prefix = "rules_flutter-0.42.0",
     patch_strip = 1,
     patches = [
         # tool/rules_fork.sh export prints the lines to paste here.
@@ -41,12 +44,16 @@ flutter = use_extension("@rules_flutter//flutter:extensions.bzl", "flutter")
 flutter.toolchain(flutter_version = "3.47.7")
 flutter.pub(
     name = "pub_deps",
-    # dio and dio_web_adapter depend on each other; without this, rules_flutter
-    # merges them into one Flutter target and pure-Dart closures reach
-    # sky_engine (F-0019).
-    cycle_breaks = {"dio": ["dio_web_adapter"]},
+    # No cycle_breaks: rules_flutter >= 0.31 merges pub cycles (dio <-> dio_web_adapter) into one
+    # spoke itself, and the old edge drop (F-0019) now breaks dio's module compile (plan 06 delta 8).
     lock = "//:pubspec.lock",  # no plugins, so no Podfile / SwiftPM inputs
 )
-use_repo(flutter, "flutter_ios_engine", "flutter_sky_engine", "flutter_toolchains", "pub_deps")
+use_repo(flutter, "flutter_ios_engine", "flutter_material_fonts", "flutter_sky_engine", "flutter_toolchains", "pub_deps")
 
 register_toolchains("@flutter_toolchains//:all")
+
+# rules_dart's project index for the pure-Dart workspace members with a test/ directory: rules_flutter
+# >= 0.31 refuses the lock without it, and a dart_test then runs in its package's directory with its
+# pubspec's language version (plan 06 deltas 6 and 7).
+pub = use_extension("@rules_dart//dart/pub:extensions.bzl", "pub")
+pub.project(lock = "//:pubspec.lock")
