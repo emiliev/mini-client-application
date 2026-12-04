@@ -1,0 +1,29 @@
+# T-0089 step 0: is --config=budget16 still meaningful under the new pins (f35ec4eb)?
+# Source: run T0089-new-clean-counts, clean B1, B2, B3 and B4 on arm D (counts only, on battery), from
+# each build's BEP worker list and worker pools and the exec log's spawn runners. .bazelrc is unchanged.
+
+Worker pools on arm D (Bazel's default is 4 per mnemonic):
+  B1: DartKernel x4 (singleplex), DartKernelLink x1, SwiftCompile x1; runners: worker 169, sandbox 342
+  B2: no workers; FlutterKernelCompile, FlutterAotMacho and FlutterAssets run sandboxed
+  B3, B4: DartKernel x4, DartAnalyze x4, DartAnalyzerSummary x4, DartFormat x4 (~155 MB each), DartKernelLink x4
+  No worker is multiplex under the new pins. The kernel worker is module_compiler.aot (up to ~1 GiB).
+
+budget16 flag                                        | matches a worker that exists under the new pins?
+--local_resources=memory=9000, cpu=14, --jobs=14     | yes (scheduler-wide)
+--worker_max_instances=DartKernel=2                  | YES: caps the singleplex module_compiler pool 4 -> 2 (the main memory lever)
+--worker_max_multiplex_instances=DartKernel=4        | NO EFFECT: DartKernel workers are no longer multiplex
+--worker_max_instances=DartAnalyzerSummary=2         | yes (pool of 4 on B3/B4)
+--worker_max_instances=DartAnalyze=2                 | yes (pool of 4 on B3/B4)
+--worker_max_instances=DartKernelLink=1              | yes (pool of 4 on B3/B4, 1 on B1)
+--worker_max_instances=FlutterKernelCompile=1        | NO EFFECT: FlutterKernelCompile is not a worker (sandboxed, B2 only: profile and release)
+--experimental_total_worker_memory_limit_mb=3072     | yes (all worker pools)
+test:budget16 --local_test_jobs=4                    | yes (B3)
+(not capped)                                         | DartFormat: a new worker pool of 4, about 0.6 GiB together
+
+Reading: arm T still measures something real. The kernel-worker cap, the analyzer caps, the link cap,
+the memory limit and the resource limits all bite. Two flags are now dead (DartKernel multiplex,
+FlutterKernelCompile), and the new DartFormat pool is uncapped. A proposal for plan 04 §7.2 (not applied):
+drop the two dead flags and add --worker_max_instances=DartFormat=2. The phase 2 worker sweep should vary
+--worker_max_instances=DartKernel (singleplex now), not the multiplex flag that F-0089 named.
+On the old pins (OLD), the multiplex flag is the live one, so arm T means different caps on the two
+trees: compare arm T across the trees with that in mind.

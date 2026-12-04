@@ -1,0 +1,59 @@
+# T-0089 step 0: K4 against the bounds_version 4 files, on recorded counts smokes (counts only, battery or shared machine: no timing)
+# Bounds v4 = v3 plus four corrections the new pins showed in the first smoke (post-hoc, stated as such): E02 K of D1 to hi (unused inputs);
+# E11 lo = tests listing :asset_files (assets come from pubspec/data under the new pins); E13 hi + TR of t(.feature) (test/ files are test data);
+# DEVPKG + FlutterAssets (the assets tool runs const_finder on the AOT dill). Old pins: the .feature term is absent (no target), recorded in the file.
+bounds/old-pins-f676eb0.json: commit f676eb0b, pins {'rules_dart': '0.28.3', 'rules_flutter': '0.30.2'}, sha256 f8d26dd579e937ed
+bounds/new-pins-f35ec4e.json: commit f35ec4eb, pins {'rules_dart': '0.38.0', 'rules_flutter': '0.42.0'}, sha256 2442c6c8d485487a
+run | cell | executed spawns | regen s (untimed) | O | E_lo | precision | recall
+T0089-new-smoke-a | B2-D-E01 | 2 | - | 2 | 2 | 1.00 | 1.00
+T0089-new-smoke-a | B2-D-E01A | 5 | - | 5 | 4 | 1.00 | 1.00
+T0089-new-smoke-a | B2-D-E03 | 2 | - | 2 | 2 | 1.00 | 1.00
+T0089-new-smoke-a | B2-D-E03A | 5 | - | 5 | 4 | 1.00 | 1.00
+T0089-new-smoke-a | B2-D-E04 | 2 | - | 2 | 2 | 1.00 | 1.00
+T0089-new-smoke-a | B2-D-E07 | 5 | 21.31 | 5 | 2 | 1.00 | 1.00
+T0089-new-smoke-a | B2-D-E09 | 5 | 21.306 | 5 | 2 | 1.00 | 1.00
+T0089-new-smoke-a | B2-D-E11 | 2 | - | 2 | 2 | 1.00 | 1.00
+T0089-new-smoke-a | B2-D-restored: null build after the revert executed 0 spawns, built f35ec4eb
+T0089-new-smoke-a | B1-D-E01 | 5 | - | 5 | 5 | 1.00 | 1.00
+T0089-new-smoke-a | B1-D-E02 | 6 | - | 6 | 6 | 1.00 | 1.00
+T0089-new-smoke-a | B1-D-E03 | 5 | - | 5 | 5 | 1.00 | 1.00
+T0089-new-smoke-a | B1-D-E04 | 91 | - | 91 | 5 | 1.00 | 1.00
+T0089-new-smoke-a | B1-D-E07 | 5 | 20.224 | 5 | 5 | 1.00 | 1.00
+T0089-new-smoke-a | B1-D-E09 | 5 | 19.609 | 5 | 5 | 1.00 | 1.00
+T0089-new-smoke-a | B1-D-E11 | 4 | - | 4 | 4 | 1.00 | 1.00
+T0089-new-smoke-a | B1-D-restored: null build after the revert executed 0 spawns, built f35ec4eb
+T0089-new-smoke-b | B3-D-E01 | 44 | - | 44 | 6 | 1.00 | 1.00
+T0089-new-smoke-b | B3-D-E02 | 73 | - | 73 | 12 | 1.00 | 1.00
+T0089-new-smoke-b | B3-D-E03 | 660 | - | 657 | 5 | 1.00 | 1.00
+T0089-new-smoke-b | B3-D-E04 | 1263 | - | 1244 | 5 | 1.00 | 1.00
+T0089-new-smoke-b | B3-D-E07 | 73 | 20.037 | 73 | 6 | 1.00 | 1.00
+T0089-new-smoke-b | B3-D-E09 | 44 | 20.348 | 44 | 6 | 1.00 | 1.00
+T0089-new-smoke-b | B3-D-E11 | 393 | - | 393 | 348 | 1.00 | 1.00
+T0089-new-smoke-b | B3-D-E13 | 11 | 19.475 | 11 | 4 | 1.00 | 1.00
+T0089-new-smoke-b | B3-D-restored: null build after the revert executed 0 spawns, built f35ec4eb
+T0089-new-smoke-b | B4-D-E01 | 25 | - | 25 | 5 | 1.00 | 1.00
+T0089-new-smoke-b | B4-D-E02 | 56 | - | 56 | 12 | 1.00 | 1.00
+T0089-new-smoke-b | B4-D-E03 | 339 | - | 336 | 6 | 1.00 | 1.00
+T0089-new-smoke-b | B4-D-E04 | 1050 | - | 1031 | 6 | 1.00 | 1.00
+T0089-new-smoke-b | B4-D-E07 | 55 | 19.845 | 55 | 5 | 1.00 | 1.00
+T0089-new-smoke-b | B4-D-E13 | 4 | 19.613 | 4 | 3 | 1.00 | 1.00
+T0089-new-smoke-b | B4-D-restored: null build after the revert executed 0 spawns, built f35ec4eb
+T0089-counts-smoke-1 | B2-D-E01 | 3 | - | 2 | 2 | 1.00 | 1.00
+T0089-counts-smoke-1 | B2-D-E01A | 6 | - | 5 | 4 | 1.00 | 1.00
+T0089-counts-smoke-1 | B2-D-E03 | 3 | - | 3 | 2 | 1.00 | 1.00
+T0089-counts-smoke-1 | B2-D-E03A | 3 | - | 3 | 4 | 1.00 | 0.50  (first E03A, superseded; re-checked in AC1-e03a-recheck.txt)
+T0089-counts-smoke-1 | B2-D-E07 | 6 | 21.477 | 5 | 2 | 1.00 | 1.00
+T0089-counts-smoke-1 | B2-D-E09 | 6 | 19.783 | 5 | 2 | 1.00 | 1.00
+T0089-counts-smoke-1 | B2-D-restored: null build after the revert executed 0 spawns, built f9c92c37
+T0089-counts-smoke-1 | B1-D-E01 | 6 | - | 5 | 5 | 1.00 | 1.00
+T0089-counts-smoke-1 | B1-D-E03 | 6 | - | 5 | 5 | 1.00 | 1.00
+T0089-counts-smoke-1 | B1-D-E07 | 7 | 42.591 | 6 | 5 | 1.00 | 1.00
+T0089-counts-smoke-1 | B1-D-E09 | 6 | 49.74 | 5 | 5 | 1.00 | 1.00
+T0089-counts-smoke-1 | B1-D-restored: null build after the revert executed 0 spawns, built f9c92c37
+T0089-counts-smoke-1 | B3-D-E01 | 45 | - | 44 | 6 | 1.00 | 1.00
+T0089-counts-smoke-1 | B3-D-E03 | 660 | - | 657 | 5 | 1.00 | 1.00
+T0089-counts-smoke-1 | B3-D-E07 | 75 | 28.889 | 74 | 6 | 1.00 | 1.00
+T0089-counts-smoke-1 | B3-D-E09 | 45 | 27.236 | 44 | 6 | 1.00 | 1.00
+T0089-counts-smoke-1 | B3-D-E13 | 5 | 25.958 | 5 | 4 | 1.00 | 1.00
+T0089-counts-smoke-1 | B3-D-restored: null build after the revert executed 0 spawns, built f9c92c37
+Runs T0089-new-smoke-a/b: tree f35ec4eb (NEW). T0089-counts-smoke-1: tree f9c92c37, code-identical on the old pins to f676eb0b (OLD).

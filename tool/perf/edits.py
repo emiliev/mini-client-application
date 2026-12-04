@@ -44,7 +44,8 @@ STATE_NAME = ".mc-perf-edits.json"  # pre-images live in the runner's out dir, n
 #    it uses), so links and runs of t(X) are hi; lo names the tests known to reach X, plus the tests
 #    that list the edited file directly (their inputs change).
 RULES = "old-pins-committed-codegen"  # the rules generation these bounds are written for
-BOUNDS_VERSION = 3  # 1-2: T-0082 (codegen in Bazel); 3: T-0089 (committed generated code)
+BOUNDS_VERSION = 4  # 1-2: T-0082 (codegen in Bazel); 3: T-0089 (committed generated code);
+# 4: T-0089 step 0, the corrections the new pins showed (E02, E11, E13, DEVPKG; see the edits)
 GROUPS = {
     "K": ["DartKernel", "DartAnalyzerSummary"],  # read the deps' outlines: dependents can re-run
     "IC": ["DartImportCheck"],  # own sources only
@@ -53,14 +54,19 @@ GROUPS = {
     "L": ["DartKernelLink"],
     "LT": ["FlutterExtractLibraryTags"],  # one constant output for every test: hi only
     "TR": ["TestRunner"],
-    "AB": ["FlutterAssetBundle"],
+    # Old pins: FlutterAssetBundle; new pins (T-0091): FlutterAssets. The new tool actions
+    # (DartModuleCompilerKernel/Snapshot, FlutterAssetsToolKernel/Snapshot) build the compilers
+    # once, on external labels: never in a first-party rebuilt set.
+    "AB": ["FlutterAssetBundle", "FlutterAssets"],
     "SIMLINK": ["DartKernelLink", "BundleApp", "ProcessAndSign"],
     "SIMPKG": ["GenerateCodesigningDossier", "CreateCombinedDossierZip"],
     "CA": ["FlutterIOSDebugAssets", "FlutterIOSCopyAssets"],
     "PKG": ["BundleApp", "ProcessAndSign"],
     "DEV": ["FlutterKernelCompile"],  # the whole-program kernel
     "AOT": ["FlutterAotMacho", "FlutterIOSRetagDylib"],  # gen_snapshot: only when the dill changes
-    "DEVPKG": ["FlutterConstFinder", "FlutterIOSCopyAssets"],
+    # New pins: FlutterAssets runs const_finder on the AOT dill (the old FlutterConstFinder's job),
+    # so it re-runs when the dill changes: hi, as FlutterConstFinder is.
+    "DEVPKG": ["FlutterConstFinder", "FlutterIOSCopyAssets", "FlutterAssets"],
 }
 
 # Build kind -> plan 02 config. B4 (lint) builds //... with the analyze groups: `test` minus TR.
@@ -258,8 +264,11 @@ def _corpus():
 
     # E02: leaf API. An optional named parameter with a default on F's exported flow constructor.
     src = fsrc("lib/src/flow/trivia_quiz_flow.dart")
-    lo = _own(src) + [("K", d1(F)), ("Az", d1(F))] + _runs(F_BDD) + [("TR", direct_tests(src))]
-    hi = lo + [("K", r(F)), ("Az", r(F))] + _t_hi(F)
+    # Bounds v4: a dependent that does not use the new parameter keeps its kernel (unused inputs;
+    # the new pins cut //app/wiring/chronicle_wiring:generated_routes_test), as E04 does: K of D1
+    # is hi.
+    lo = _own(src) + [("Az", d1(F))] + _runs(F_BDD) + [("TR", direct_tests(src))]
+    hi = lo + [("K", d1(F)), ("K", r(F)), ("Az", r(F))] + _t_hi(F)
     test = {"lo": lo, "hi": hi}
     E["E02"] = Edit(
         "E02", "leaf API", F_DIR + "/lib/src/flow/trivia_quiz_flow.dart",
@@ -379,8 +388,11 @@ def _corpus():
 
     # E11: asset. A byte change in a placeholder PNG of mc_fixtures_media (features carry no assets).
     src = "//utility/mc_fixtures_media:assets/characters/023.png"
-    test = {"lo": [("AB", tests_of(src)), ("TR", tests_of(src))],
-            "hi": [("AB", r(src)), ("TR", tests_of(src))]}
+    # Bounds v4: under the new pins a test bundles assets from its pubspec and `data`, not from
+    # its library closure, so lo is the tests that list the asset filegroup directly; t(X) is hi.
+    media = direct_tests("//utility/mc_fixtures_media:asset_files")
+    test = {"lo": [("AB", media), ("TR", media)],
+            "hi": [("AB", r(src)), ("AB", tests_of(src)), ("TR", tests_of(src))]}
     E["E11"] = Edit(
         "E11", "asset", "utility/mc_fixtures_media/assets/characters/023.png", [PngText()],
         ["B1", "B2", "B3"],
@@ -393,10 +405,16 @@ def _corpus():
 
     # E13: BDD scenario, regenerated. A new scenario in F's timer feature that reuses existing steps;
     # tool/gen.sh rewrites test/feature/trivia_quiz_timer_test.dart, a source of :bdd_test. The
-    # `.feature` itself is no Bazel input (no target declares it since ADR-0019).
+    # `.feature` is no Bazel input on the old pins; on the new ones it is test data (below).
     gen = fsrc("test/feature/trivia_quiz_timer_test.dart")
     lo = [("K", F_BDD), ("IC", F_BDD), ("L", F_BDD), ("TR", F_BDD)]
-    test = {"lo": lo, "hi": lo + [("Az", F_BDD), ("Fmt", F_BDD), ("LT", F_BDD)]}
+    # Bounds v4: the new pins give a test its package's test/ files as data (plan 06 delta 6), so
+    # every test of F re-runs, since it has the edited `.feature` among its runfiles: hi. On the old pins
+    # the `.feature` is no target at all (resolve records the term as absent there), and only
+    # :bdd_test runs.
+    feature = fsrc("test/feature/trivia_quiz_timer.feature")
+    test = {"lo": lo, "hi": lo + [("Az", F_BDD), ("Fmt", F_BDD), ("LT", F_BDD),
+                                  ("TR", tests_of(gen)), ("TR", tests_of(feature))]}
     E["E13"] = Edit(
         "E13", "BDD scenario", F_DIR + "/test/feature/trivia_quiz_timer.feature",
         [Append("\n  @T-0064-AC4\n"
@@ -406,7 +424,6 @@ def _corpus():
         ["B3", "B4"],
         {"test": test, "lint": _lint(test)},
         probe="BDD shim granularity", regen=[F_DIR])
-    _ = gen  # named for the reader: the generated test the regeneration rewrites
     return E
 
 

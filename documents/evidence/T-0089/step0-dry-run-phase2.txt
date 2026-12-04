@@ -1,0 +1,28 @@
+# T-0089 step 0: dry run of the phase 2 old-against-new commands, --counts-only --shared-machine, one pair each, on battery.
+# Counts only: no timing and no memory figure here is a result. A = OLD f676eb0b (old pins), B = NEW f35ec4eb (new pins), two private clones per run.
+# The verdict line reads "inconclusive (fewer pairs ...)" by design: counts-only records never give timing ratios; the spawn counts pair up.
+run | cell | executed spawns A | executed spawns B | built A | built B
+T0089-dry-ab-clean | B1-C | 672 | 516 | f676eb0b | f35ec4eb
+T0089-dry-ab-clean | B1-CT | 672 | 516 | f676eb0b | f35ec4eb
+T0089-dry-ab-clean | B2-C | 316 | 154 | f676eb0b | f35ec4eb
+T0089-dry-ab-clean | B3-C | 4594 | 4454 | f676eb0b | f35ec4eb
+T0089-dry-ab-clean | B3-CT | 4594 | 4454 | f676eb0b | f35ec4eb
+T0089-dry-ab-clean | B4-C | 4476 | 4299 | f676eb0b | f35ec4eb
+T0089-dry-ab-clean | B4-CT | 4476 | 4299 | f676eb0b | f35ec4eb
+T0089-dry-ab-clean: setup A f676eb0b B f35ec4eb; failed cells 0; discarded 0
+T0089-dry-ab-warm-B1 | B1-N | 0 | 0 | f676eb0b | f35ec4eb
+T0089-dry-ab-warm-B1 | B1-NR | 0 | 0 | f676eb0b | f35ec4eb
+T0089-dry-ab-warm-B1 | B1-E01 | 6 | 5 | f676eb0b | f35ec4eb
+T0089-dry-ab-warm-B1 | B1-E03 | 6 | 5 | f676eb0b | f35ec4eb
+T0089-dry-ab-warm-B1 | B1-E04 | 102 | 91 | f676eb0b | f35ec4eb
+T0089-dry-ab-warm-B1 | B1-E07 | 7 | 5 | f676eb0b | f35ec4eb
+T0089-dry-ab-warm-B1 | B1-E09 | 6 | 5 | f676eb0b | f35ec4eb
+T0089-dry-ab-warm-B1: setup A f676eb0b B f35ec4eb; failed cells 0; discarded 0
+T0089-dry-ab-warm-B3 | B3-N | 0 | 0 | f676eb0b | f35ec4eb
+T0089-dry-ab-warm-B3 | B3-NR | 0 | 0 | f676eb0b | f35ec4eb
+T0089-dry-ab-warm-B3 | B3-E01 | 45 | 44 | f676eb0b | f35ec4eb
+T0089-dry-ab-warm-B3 | B3-E03 | 660 | 660 | f676eb0b | f35ec4eb
+T0089-dry-ab-warm-B3 | B3-E04 | 1320 | 1263 | f676eb0b | f35ec4eb
+T0089-dry-ab-warm-B3 | B3-E07 | 75 | 73 | f676eb0b | f35ec4eb
+T0089-dry-ab-warm-B3 | B3-E09 | 45 | 44 | f676eb0b | f35ec4eb
+T0089-dry-ab-warm-B3: setup A f676eb0b B f35ec4eb; failed cells 0; discarded 0

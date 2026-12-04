@@ -88,23 +88,73 @@ Clean builds ×3 for B1 (arms D and T), B2, B3 (arms D and T) and B4, plus the b
   - AC4 is changed per the TL's decision, and the debug caveat is added to every table.
   - Correction: the Simulator's own footprint in the proof was 5.65 GiB (5,770 to 5,790 MiB), not 5.8 GiB. I had read MiB as GiB.
 
-### Phase 2 commands (for the TL; AC power, nothing else running, run from a worktree nothing else uses)
-`OLD` = the last commit on the old pins (the first parent of the T-0091 merge); `NEW` = the merge commit. Estimates are for a quiet machine, scaled from F-0089 and the untimed regeneration (about 25 s per E07/E09 variant).
-1. **Before that, on `NEW` (Engineer, untimed):** resolve and commit the bounds for the new rules, extend the bounds' groups and the sampler classes for them, and re-run `regen-check`. Then:
-   `python3 -I tool/perf/run_matrix.py resolve --run-id <id>-resolve-new --tree NEW --out tool/perf/bounds/new-pins-<sha7>.json`
-   This takes about 10 min.
-2. **Old against new, clean cells (item 9), about 80 min:** 7 cells × 2 pairs × 2 sides, plus a 60 s cool-down each:
-   `python3 -I tool/perf/run_matrix.py ab --run-id <id>-ab-clean --base OLD --head NEW --no-control --builds --clean B1:D B1:T B2:D B3:D B3:T B4:D B4:T --clean-pairs 2`
-3. **Old against new, warm cells (item 9), about 90 to 110 min:**
-   `python3 -I tool/perf/run_matrix.py ab --run-id <id>-ab-warm --base OLD --head NEW --no-control --builds B1 B3 --edits E01 E03 E04 E07 E09 --pairs 4 --null-pairs 4 --nr-pairs 3 --clean`
-   - B1 takes about 20 min and B3 about 70 min; E03 and E04 re-run several hundred test spawns on B3.
-   - Steps 2 and 3 are separate invocations, because one background job is capped at 2 h.
-4. **App memory at run time (item 10, AC4), about 10 min:**
-   `python3 -I tool/perf/appmem.py run --run-id <id>-appmem --tree NEW --launches 3 --idle-s 60 --screenshots`
-5. **Dev session (item 10, AC5), about 25 min with 5 repeats:**
-   `python3 -I tool/perf/run_matrix.py run --run-id <id>-dev --tree NEW --bounds tool/perf/bounds/new-pins-<sha7>.json --cells devsession:B1 --repeats 5`
-- Every timed `run` refuses without `--tree`.
-- A run refuses while any other Bazel server or simulator exists. The dev-session and app-memory tools make their own simulator and delete it.
+- 2026-12-04 (Engineer, step 0; untimed, on battery). `OLD` = `f676eb0b` (old pins, rules_dart 0.28.3 / rules_flutter 0.30.2), `NEW` = `f35ec4eb` (the T-0091 merge, 0.38.0 / 0.42.0). The bounds were resolved on private clones of exactly those commits.
+  - **Bounds.** There are two committed versions of `tool/perf/bounds/new-pins-f35ec4e.json`. Only the second is ever used: no timed cell has run yet.
+    - `63b87f96` holds **v3**, resolved before any edit cell ran on `NEW`. Its only group change was `AB` gaining `FlutterAssets`.
+    - `f1524e1d` holds **v4** (`BOUNDS_VERSION` 4), resolved after the first untimed counts smoke on `NEW` showed four gaps. These are post-hoc corrections, stated as such, each from a mechanism the migration introduced:
+      1. E02: a dependent that doesn't use the new parameter keeps its kernel (unused inputs), so `K` of D1 moves to hi, as E04's already was.
+      2. E11: under the new rules assets reach a test through its pubspec and `data`, so lo is the tests listing `//utility/mc_fixtures_media:asset_files` and t(X) is hi.
+      3. E13: the new rules give every test its package's `test/` files as runfiles, so TR of t(`.feature`) is hi. On `OLD` the `.feature` is no target, and `resolve` now records such a term as `absent_targets` instead of crashing.
+      4. `DEVPKG` gains `FlutterAssets`, which runs `const_finder` on the AOT dill as `FlutterConstFinder` did on the old pins, so it is hi.
+    - The same v4 terms are resolved for `OLD` as `old-pins-f676eb0.json` (`f1524e1d`). The v3 `old-pins-f9c92c3.json` is superseded; `run --bounds` refuses it.
+    - Against v4, the recorded smokes score precision and recall 1.0 in 43 of 44 cells; the 44th is the first E03A, which was superseded and re-checked ([evidence](../evidence/T-0089/step0-minimality-v4.txt)). Every null build after a revert executed 0 spawns.
+    - E01A and E03A reach `FlutterAotMacho` on B2 under both pins.
+    - On `NEW`, `DartModuleCompilerKernel/Snapshot` and `FlutterAssetsToolKernel/Snapshot` are one-shot tool builds on external labels, so they are never in a first-party rebuilt set.
+  - **Dry run of rows 1 to 4** (counts only, one pair each; [evidence](../evidence/T-0089/step0-dry-run-phase2.txt)):
+    - Both clones built every cell. Each record carries its built commit.
+    - No cell failed and no repeat was discarded.
+    - Null builds executed 0 spawns on both trees.
+    - Spawn counts, OLD against NEW: B1 clean 672 / 516; B2 154 on NEW; B3 4,594 / 4,454; B4 4,476 / 4,299; B1 E04 102 / 91; B3 E04 1,320 / 1,263.
+  - **Classes.** `module_compiler` (the ~1 GiB singleplex kernel worker), `format_worker`, `kernel_link`, `tool_build` and `assets_tool`; `jspawnhelper` belongs to the Bazel server. All are placed before `dart_other`, so the old pins classify as before. On `NEW`, `other` is under 0.7 % of peak bytes in every cell and `dart_other` at most 5 MB.
+  - **`regen-check --tree f35ec4eb`** passed: regeneration took 21 s per variant (51 s the first time). [Log](../evidence/T-0089/step0-regen-check-new-f35ec4e.log).
+  - **`appmem` proof on `NEW`** ([evidence](../evidence/T-0089/appmem-proof-new/README.txt)): the new rules' app launches and walks all 8 steps, and the assets and fonts render. The simulator was deleted.
+  - **`budget16` on `NEW`** ([evidence](../evidence/T-0089/step0-budget16-on-new-pins.txt)):
+    - `DartKernel` workers are singleplex now, so `--worker_max_multiplex_instances=DartKernel` has no effect, and neither does `--worker_max_instances=FlutterKernelCompile` (not a worker).
+    - `--worker_max_instances=DartKernel=2`, the analyzer and link caps, the worker memory limit and the resource limits still bite.
+    - The new `DartFormat` pool (4 workers, about 0.6 GiB together) is uncapped.
+    - On `OLD` the multiplex flag is the live one, so arm T means different caps on the two trees.
+
+- 2026-12-04 (Engineer, step 0 review round; TL `/code-review` low of `origin/main...6091787f`). The tests are in `tool/perf/tests/test_t0089_ac1_classes.py`.
+  1. **`resolve` fails on a missing label** unless the bounds file declares it absent.
+     - `--expect-absent LABEL` writes the label into `expected_absent`; any other missing label fails, naming the term and the label (`test_T_0089_AC1_only_a_declared_absent_label_resolves_to_empty`).
+     - Both files were re-resolved, with rebuilt sets byte-identical to v4. Only `old-pins-f676eb0.json` declares a label: the E13 `.feature`.
+  2. **`classes_check --reclassify-all` only refines:** it never moves a classified process into `other` or `dart_other` (`test_T_0089_AC1_reclassify_all_never_moves_a_classified_process_into_dart_other`).
+  3. **Argv is matched per incarnation:** the sampler records each incarnation's start time and sample window, and `classes_check` matches a peak row to the incarnation alive then. On older runs, a pid listed twice is not re-classified (`test_T_0089_AC1_a_reused_pid_never_takes_another_incarnations_argv`).
+  - Nit, done: `other_processes` caps `other` and `dart_other` separately, `other` first (`test_T_0089_AC1_sampler_reports_incarnations_and_caps_other_apart`).
+  - **Re-check:** the `other` shares are unchanged (`NEW` smoke 0.00/0.00 % and 0.25/0.64 %, clean 0.14/0.36 %, `OLD` 0.17/0.25 %; overall/worst).
+  - **New:** the dry run's side A names `OLD`'s former ~1.4 GiB of `dart_other`. It is the `DartFormat` workers (about 1.35 GiB at the B3/B4 peak, arm T included, since `budget16` caps them on neither tree) and `kernel_link`.
+  - **The stray Bazel server was not from `tool/perf`.** I ran each Bazel-using test module alone (`test_ac1_flags`, `test_ac3_env`, `test_ac4_execlog`, `test_ac5_profile`) and none left a server. All of them run in a copy of `testdata/genrule_ws`, with output bases under `/tmp` (`/tmp/mc-perf-flags-<pid>`, `/tmp/mc-t0016-ws-*/obase`), and shut them down. The stray server's workspace was the TL worktree root on its default output base, which no `tool/perf` test uses. The merge gates' Bazel calls all pass `--output_base=$OB`; the source is still open.
+  - **These tests still use the bare Homebrew `bazel` 9.2.0, on purpose.** Under `tool/bazelw`, bazelisk would pick a Bazel version for the genrule workspace (which has no `.bazelversion`) from the network, and the AC1 and AC5 tests check that version's flag and command set. Left as is.
+  - **Dedicated checkout: nothing assumes the usual one.**
+    - `REPO` and `perf-out` come from the script's own location, and edit states record their tree.
+    - Machine-wide, by design: the lock `/tmp/mc-perf.lock`, the scratch prefixes `/tmp/mc-perf-T-0082-<run id>` and `/tmp/mc-ob-T-0089-appmem-<run id>` (so run ids must be unique across checkouts), and the simulator name `mc-T-0089-perf` (one at a time).
+    - `--tree` and `--base`/`--head` refs resolve in the checkout that runs the tool, so use the fixed commits.
+    - `appmem.py`'s app build uses the shared disk cache: it measures the app, not the build.
+
+### Phase 2 commands (final; for the TL: AC power, lid open, nothing else running, from a worktree nothing else uses)
+`OLD` = `f676eb0b`, `NEW` = `f35ec4eb`, both fixed commits. Estimates are for a quiet machine, scaled from F-0089, the 2026-12-04 previews and the untimed regeneration (about 21 s per E07/E09 variant), and include the 60 s cool-downs. No invocation should run past about 100 min. Use a fresh `--run-id` for each.
+
+| # | What (item) | Command (`python3 -I tool/perf/…`) | Estimate |
+|---|---|---|---|
+| 1 | Old against new, clean, part 1 (9) | `run_matrix.py ab --run-id <id>-ab-clean1 --base f676eb0b --head f35ec4eb --no-control --builds --clean B1:D B1:T B2:D B4:D B4:T --clean-pairs 2` | ~50 min |
+| 2 | Old against new, clean, part 2 (9) | `run_matrix.py ab --run-id <id>-ab-clean2 --base f676eb0b --head f35ec4eb --no-control --builds --clean B3:D B3:T --clean-pairs 2` | ~35 min |
+| 3 | Old against new, warm B1 (9) | `run_matrix.py ab --run-id <id>-ab-warm-b1 --base f676eb0b --head f35ec4eb --no-control --builds B1 --edits E01 E03 E04 E07 E09 --pairs 4 --null-pairs 4 --nr-pairs 3 --clean` | ~25 min |
+| 4 | Old against new, warm B3 (9) | `run_matrix.py ab --run-id <id>-ab-warm-b3 --base f676eb0b --head f35ec4eb --no-control --builds B3 --edits E01 E03 E04 E07 E09 --pairs 4 --null-pairs 4 --nr-pairs 3 --clean` | ~60 to 75 min |
+| 5 | App memory, debug (10, AC4) | `appmem.py run --run-id <id>-appmem --tree f35ec4eb --launches 3 --idle-s 60 --screenshots` | ~10 min |
+| 6 | Dev session (10, AC5) | `run_matrix.py run --run-id <id>-dev --tree f35ec4eb --bounds tool/perf/bounds/new-pins-f35ec4e.json --cells devsession:B1 --repeats 5` | ~15 min |
+| 7 | New tree in depth, B1 series (10) | `run_matrix.py run --run-id <id>-s-b1 --tree f35ec4eb --bounds tool/perf/bounds/new-pins-f35ec4e.json --cells series:B1` | ~35 min |
+| 8 | New tree in depth, B2 series (10) | `… --run-id <id>-s-b2 … --cells series:B2` | ~25 min |
+| 9 | New tree in depth, B3 series (10) | `… --run-id <id>-s-b3 … --cells series:B3` | ~80 to 95 min |
+| 10 | New tree in depth, B4 series (10) | `… --run-id <id>-s-b4 … --cells series:B4` | ~55 min |
+
+- Rows 1 to 4 replace the lost "before" point.
+- **Arm T (TL decision): `--config=budget16` exactly as each tree's `.bazelrc` has it**, "the capped configuration each tree ships". The caps differ, and every arm T table must say so: the multiplex `DartKernel` cap bites only on `OLD`, the singleplex `DartKernel=2` cap bites on both, and `DartFormat` is uncapped on both.
+- Rows 7 to 10 run on `NEW` with the v4 bounds.
+- The worker sweep (item 10, AC3) is designed after row 4. Under the new pins it should vary `--worker_max_instances=DartKernel` (singleplex) and `DartFormat`, not the multiplex flag ([evidence](../evidence/T-0089/step0-budget16-on-new-pins.txt)).
+- Run every window from a worktree of `origin/main` that nothing else touches (TL), with a fresh `--run-id` per invocation.
+- Every timed `run` refuses without `--tree`, and every timed run refuses while another Bazel server or simulator exists. During step 0 a server on the TL worktree's default output base was alive (pid 59699, workspace `orca/workspaces/mini-client/tang`, not started by `tool/perf`); it had exited by the end of step 0. Check `ps` for any `A-server.jar` before a window.
+- The dev-session and app-memory tools make their own simulator and delete it, also on SIGTERM.
+- If a job is killed, run `run_matrix.py revert-all` and re-run with a new `--run-id`; a re-run with the same id discards the old clone's edit state.
 
 ## Update 2026-12-04 (TL): the order of work, after the PO's decision
 The PO: "Complete wave 5, then bump rules to latest available version. Then stop and start working on the profiling." Wave 5 is merged (144 packages, 84 features, 500 tests). The migration (T-0091) is in its fix round. So campaign 2 measures **the old pins against the new pins on the same tree**, and then profiles the new-rules tree in depth.
