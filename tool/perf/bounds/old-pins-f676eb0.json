@@ -5,7 +5,7 @@
  "bench_version": 3,
  "bounds_version": 4,
  "commit": "f676eb0b6487c66385422a6f3b166ebddb7888af",
- "created": "2026-12-04T21:37:31+0200",
+ "created": "2026-12-04T23:02:05+0200",
  "edits": {
   "E01": {
    "B1": {
@@ -28178,6 +28178,9 @@
    }
   }
  },
+ "expected_absent": [
+  "//feature/trivia/trivia_quiz:test/feature/trivia_quiz_timer.feature"
+ ],
  "groups": {
   "AB": [
    "FlutterAssetBundle",
