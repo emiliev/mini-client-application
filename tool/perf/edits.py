@@ -5,38 +5,61 @@ from the recorded pre-image (never from the current bytes), so variants never ac
 repeat of a cell gets content no earlier repeat had (KD-8: no action-cache hits across repeats).
 `revert(edit)` writes the pre-image back and checks its SHA-256.
 
+T-0089: generated code is committed (ADR-0019), so an edit to a generator input (E07 freezed field,
+E09 ARB string, E13 `.feature`) applies the source edit **and** runs `tool/gen.sh <package>` in the
+tree it edits. The regeneration is timed on its own (`Editor.last_regen`), never inside the build.
+Every file the regeneration changes or creates gets a pre-image too, so a revert restores the
+generated files byte for byte (a created file is deleted).
+
 The expected rebuilt sets follow plan 02 §6.3. They are written down here, before anything is measured,
 as terms `(group, query)`: a mnemonic group and a `bazel query` expression for the labels. `resolve`
 expands them into (mnemonic, label) pairs, intersected with the pairs that exist in the build kind's
 action graph (`aquery`), so a term never asks for an action that cannot exist.
 
-Run as `python3 -I tool/perf/edits.py list | apply ID K | revert ID | verify-reversible`.
+Run as `python3 -I tool/perf/edits.py list | apply ID K | revert ID | revert-all | verify-reversible
+| verify-regen ROOT`. `apply` edits this checkout (and regenerates in it); `verify-regen` runs only on
+another tree (a private clone).
 """
 import hashlib
 import json
 import os
 import struct
+import subprocess
 import sys
+import time
 import zlib
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 STATE_NAME = ".mc-perf-edits.json"  # pre-images live in the runner's out dir, never in the tree
 
 # --- mnemonic groups (plan 02 §6.2, mapped to the mnemonics the pinned rules emit) ---------------
+# T-0089: the bounds of a tree with committed generated code (ADR-0019) on the old pins (rules_dart
+# v0.28.3, rules_flutter v0.30.2): no codegen mnemonic, no FlutterGenL10n, no DartFix in the graph.
+# With P-132 (b)'s corrections:
+#  - an import check or a format reads only its own target's sources, so neither is ever expected
+#    of a dependent;
+#  - FlutterExtractLibraryTags has one constant output for every test: hi only;
+#  - FlutterIOSDebugAssets has no kernel input: expected for asset edits only;
+#  - a test that never reaches the edited library keeps its link (the linker reads only the modules
+#    it uses), so links and runs of t(X) are hi; lo names the tests known to reach X, plus the tests
+#    that list the edited file directly (their inputs change).
+RULES = "old-pins-committed-codegen"  # the rules generation these bounds are written for
+BOUNDS_VERSION = 3  # 1-2: T-0082 (codegen in Bazel); 3: T-0089 (committed generated code)
 GROUPS = {
-    "K": ["DartKernel", "DartAnalyzerSummary", "DartImportCheck"],
-    "Az": ["DartAnalyze", "DartFix", "DartFormat"],
-    "Cg": ["DartCodegen", "DartSqlCodegen"],  # the BDD generator runs under DartSqlCodegen (patch 0003)
-    "Ag": ["DartAggregateCodegen"],
-    "L": ["DartKernelLink", "FlutterExtractLibraryTags"],
+    "K": ["DartKernel", "DartAnalyzerSummary"],  # read the deps' outlines: dependents can re-run
+    "IC": ["DartImportCheck"],  # own sources only
+    "Az": ["DartAnalyze"],  # own sources plus the deps' summaries
+    "Fmt": ["DartFormat", "DartFix"],  # own sources only
+    "L": ["DartKernelLink"],
+    "LT": ["FlutterExtractLibraryTags"],  # one constant output for every test: hi only
     "TR": ["TestRunner"],
-    "L10n": ["FlutterGenL10n"],
     "AB": ["FlutterAssetBundle"],
-    "SIMLINK": ["DartKernelLink", "FlutterIOSDebugAssets", "BundleApp", "ProcessAndSign"],
+    "SIMLINK": ["DartKernelLink", "BundleApp", "ProcessAndSign"],
     "SIMPKG": ["GenerateCodesigningDossier", "CreateCombinedDossierZip"],
     "CA": ["FlutterIOSDebugAssets", "FlutterIOSCopyAssets"],
     "PKG": ["BundleApp", "ProcessAndSign"],
-    "DEV": ["FlutterKernelCompile", "FlutterAotMacho", "FlutterIOSRetagDylib"],
+    "DEV": ["FlutterKernelCompile"],  # the whole-program kernel
+    "AOT": ["FlutterAotMacho", "FlutterIOSRetagDylib"],  # gen_snapshot: only when the dill changes
     "DEVPKG": ["FlutterConstFinder", "FlutterIOSCopyAssets"],
 }
 
@@ -48,19 +71,28 @@ APP_IOS = "//app/mini_client:mini_client_ios"
 APP_FW = "//app/mini_client:__mini_client_ios_app_framework"
 APP_LABELS = "set(%s %s %s)" % (APP, APP_IOS, APP_FW)
 
-F_PKG = "//feature/trivia/trivia_quiz"  # largest_leaf_feature: most lib LOC, only the app depends on it
+F_DIR = "feature/trivia/trivia_quiz"
+F_PKG = "//" + F_DIR  # largest_leaf_feature: most lib LOC, only the app depends on it
 F = F_PKG + ":trivia_quiz"
+F_BDD = F_PKG + ":bdd_test"  # runs the flow: reaches every library of F
+F_CONTRACT = F_PKG + ":contract_test"  # the DTOs against the fixture JSON
 U = "//utility/mc_prelude:mc_prelude"  # hottest_utility stand-in (P2 names mc_prelude for E03/E04)
+U_TESTS = "tests(//utility/mc_prelude:*)"  # mc_prelude's own tests: they reach Result
 
 
 def owners(src):
-    """Non-test rules that list `src` directly (libraries, staging libraries, codegen)."""
+    """Non-test rules that list `src` directly (libraries, staging libraries)."""
     return "rdeps(//..., %s, 1) except tests(//...) except %s" % (src, src)
 
 
 def tests_of(x):
     """t(X): every test whose closure contains X (P2's 'tests in packages X' read transitively)."""
     return "tests(rdeps(//..., %s))" % x
+
+
+def direct_tests(src):
+    """Tests that list `src` directly (srcs or data): their inputs change, so they always re-run."""
+    return "tests(rdeps(//..., %s, 1))" % src
 
 
 def d1(x):
@@ -70,6 +102,11 @@ def d1(x):
 
 def r(x):
     return "rdeps(//..., %s)" % x
+
+
+def fsrc(rel):
+    """The label of a file of F (committed generated files are sources like any other)."""
+    return F_PKG + ":" + rel
 
 
 class Insert:
@@ -134,7 +171,7 @@ class PngText:
 
 
 class Edit:
-    def __init__(self, eid, desc, path, transforms, builds, expected, probe=""):
+    def __init__(self, eid, desc, path, transforms, builds, expected, probe="", regen=()):
         self.id = eid
         self.desc = desc
         self.path = path  # repo-relative
@@ -142,6 +179,9 @@ class Edit:
         self.builds = builds
         self.expected = expected  # config -> {"lo": [(group, query)], "hi": [...]}
         self.probe = probe
+        # T-0089: package dirs whose committed generated code this edit's input feeds; the Editor
+        # runs `tool/gen.sh` on them after writing the source (ADR-0019).
+        self.regen = tuple(regen)
 
     def render(self, pre, k):
         if k < 1:
@@ -157,68 +197,117 @@ def _lint(test_cfg):
     return {b: [t for t in test_cfg[b] if t[0] != "TR"] for b in ("lo", "hi")}
 
 
+def _own(src):
+    """What a change to `src` always re-runs in its owners (test config): kernel and summary,
+    import check, analysis and format (a `no-dart-format` target has no format action; the aquery
+    intersection drops it)."""
+    o = owners(src)
+    return [("K", o), ("IC", o), ("Az", o), ("Fmt", o)]
+
+
+def _runs(*labels_exprs):
+    """Link and run of the given tests (a query each)."""
+    out = []
+    for x in labels_exprs:
+        out += [("L", x), ("TR", x)]
+    return out
+
+
+def _t_hi(x):
+    return [("L", tests_of(x)), ("LT", tests_of(x)), ("TR", tests_of(x))]
+
+
 def _corpus():
     E = {}
     # E01: leaf body. A statement in a method body of F's play bloc (P2: a log string in F's bloc; this
-    # bloc logs nothing, so an always-true assert stands in). The bloc is also a freezed and an
-    # injectable source, so its two codegen lanes are expected too.
-    src = F_PKG + ":lib/src/presentation/bloc/trivia_play_bloc.dart"
-    lo = [("K", owners(src)), ("Az", owners(src)), ("Cg", owners(src)),
-          ("L", tests_of(src)), ("TR", tests_of(src))]
-    test = {"lo": lo, "hi": lo + [("Ag", F_PKG + ":di_config")]}
+    # bloc logs nothing, so an always-true assert stands in). Product mode strips the assert, so in B2
+    # the whole-program kernel is cut off before gen_snapshot: E01A measures that path.
+    src = fsrc("lib/src/presentation/bloc/trivia_play_bloc.dart")
+    lo = _own(src) + _runs(F_BDD) + [("TR", direct_tests(src))]
+    test = {"lo": lo, "hi": lo + _t_hi(src)}
+    sim = {"lo": [("K", owners(src)), ("IC", owners(src)), ("SIMLINK", APP_LABELS)],
+           "hi": [("K", owners(src)), ("IC", owners(src)), ("SIMLINK", APP_LABELS),
+                  ("SIMPKG", APP_LABELS)]}
+    dev_cut = {"lo": [("IC", owners(src)), ("DEV", APP_LABELS)],
+               "hi": [("K", owners(src)), ("IC", owners(src)), ("DEV", APP_LABELS),
+                      ("DEVPKG", APP_LABELS)]}
     E["E01"] = Edit(
-        "E01", "leaf body", "feature/trivia/trivia_quiz/lib/src/presentation/bloc/trivia_play_bloc.dart",
+        "E01", "leaf body", F_DIR + "/lib/src/presentation/bloc/trivia_play_bloc.dart",
         [Replace("    _due?.cancel();\n    return super.close();\n",
                  "    _due?.cancel();\n    assert('mc-perf E01 v{k}'.isNotEmpty);\n"
                  "    return super.close();\n")],
         ["B1", "B2", "B3", "B4"],
-        {"test": test, "lint": _lint(test),
-         "sim": {"lo": [("K", owners(src)), ("Cg", owners(src)), ("SIMLINK", APP_LABELS)],
-                 "hi": [("K", owners(src)), ("Cg", owners(src)), ("Ag", F_PKG + ":di_config"),
-                        ("SIMLINK", APP_LABELS), ("SIMPKG", APP_LABELS)]},
-         "device": {"lo": [("K", owners(src)), ("Cg", owners(src)), ("DEV", APP_LABELS)],
-                    "hi": [("K", owners(src)), ("Cg", owners(src)), ("Ag", F_PKG + ":di_config"),
-                           ("DEV", APP_LABELS), ("DEVPKG", APP_LABELS)]}},
+        {"test": test, "lint": _lint(test), "sim": sim, "device": dev_cut},
         probe="H-CUTOFF")
 
+    # E01A (T-0089, P-132 c): leaf body that survives AOT. A branch the compiler cannot fold
+    # (identityHashCode is never negative, but only at run time), with a string per variant, in the
+    # bloc's close(), which the app reaches. The dill and the snapshot change, so gen_snapshot runs.
+    dev_aot = {"lo": [("IC", owners(src)), ("DEV", APP_LABELS), ("AOT", APP_LABELS)],
+               "hi": [("K", owners(src)), ("IC", owners(src)), ("DEV", APP_LABELS),
+                      ("AOT", APP_LABELS), ("DEVPKG", APP_LABELS)]}
+    E["E01A"] = Edit(
+        "E01A", "leaf body, AOT", F_DIR + "/lib/src/presentation/bloc/trivia_play_bloc.dart",
+        [Replace("    _due?.cancel();\n    return super.close();\n",
+                 "    _due?.cancel();\n    if (identityHashCode(this) == -{k}) {\n"
+                 "      throw StateError('mc-perf E01A v{k}');\n    }\n"
+                 "    return super.close();\n")],
+        ["B1", "B2"],
+        {"sim": sim, "device": dev_aot},
+        probe="gen_snapshot on a body edit")
+
     # E02: leaf API. An optional named parameter with a default on F's exported flow constructor.
-    src = F_PKG + ":lib/src/flow/trivia_quiz_flow.dart"
-    lo = [("K", owners(src)), ("Az", owners(src)), ("K", d1(F)), ("Az", d1(F)), ("Cg", d1(F)),
-          ("L", tests_of(F)), ("TR", tests_of(F))]
-    hi = [("K", r(F)), ("Az", r(F)), ("Cg", r(F)), ("Ag", r(F)), ("L", tests_of(F)), ("TR", tests_of(F))]
+    src = fsrc("lib/src/flow/trivia_quiz_flow.dart")
+    lo = _own(src) + [("K", d1(F)), ("Az", d1(F))] + _runs(F_BDD) + [("TR", direct_tests(src))]
+    hi = lo + [("K", r(F)), ("Az", r(F))] + _t_hi(F)
     test = {"lo": lo, "hi": hi}
     E["E02"] = Edit(
-        "E02", "leaf API", "feature/trivia/trivia_quiz/lib/src/flow/trivia_quiz_flow.dart",
+        "E02", "leaf API", F_DIR + "/lib/src/flow/trivia_quiz_flow.dart",
         [Insert("    this.seed,\n", "    this.mcPerfV{k} = 0,\n"),
          Insert("  final TriviaQuizNavigator navigator;\n",
                 "\n  /// mc-perf E02 variant {k}.\n  final int mcPerfV{k};\n")],
         ["B1", "B3", "B4"],
         {"test": test, "lint": _lint(test),
-         "sim": {"lo": [("K", owners(src)), ("K", d1(F)), ("Cg", d1(F)), ("SIMLINK", APP_LABELS)],
-                 "hi": [("K", r(F)), ("Cg", r(F)), ("Ag", r(F)), ("SIMLINK", APP_LABELS),
+         "sim": {"lo": [("K", owners(src)), ("IC", owners(src)), ("K", d1(F)), ("SIMLINK", APP_LABELS)],
+                 "hi": [("K", r(F)), ("IC", owners(src)), ("SIMLINK", APP_LABELS),
                         ("SIMPKG", APP_LABELS)]}},
         probe="outline change, one hop")
 
     # E03: core-utility body. A statement in mc_prelude's Result.fromAsync.
     src = "//utility/mc_prelude:lib/src/result.dart"
-    lo = [("K", owners(src)), ("Az", owners(src)), ("L", tests_of(U)), ("TR", tests_of(U))]
-    test = {"lo": lo, "hi": lo}
+    lo = _own(src) + _runs(U_TESTS)
+    test = {"lo": lo, "hi": lo + _t_hi(U)}
+    sim_u = {"lo": [("K", owners(src)), ("IC", owners(src)), ("SIMLINK", APP_LABELS)],
+             "hi": [("K", owners(src)), ("IC", owners(src)), ("SIMLINK", APP_LABELS),
+                    ("SIMPKG", APP_LABELS)]}
     E["E03"] = Edit(
         "E03", "core body", "utility/mc_prelude/lib/src/result.dart",
         [Insert("    Future<T> Function() func,\n  ) async {\n",
                 "    assert('mc-perf E03 v{k}'.isNotEmpty);\n")],
         ["B1", "B2", "B3", "B4"],
-        {"test": test, "lint": _lint(test),
-         "sim": {"lo": [("K", owners(src)), ("SIMLINK", APP_LABELS)],
-                 "hi": [("K", owners(src)), ("SIMLINK", APP_LABELS), ("SIMPKG", APP_LABELS)]},
-         "device": {"lo": [("K", owners(src)), ("DEV", APP_LABELS)],
-                    "hi": [("K", owners(src)), ("DEV", APP_LABELS), ("DEVPKG", APP_LABELS)]}},
+        {"test": test, "lint": _lint(test), "sim": sim_u,
+         "device": {"lo": [("IC", owners(src)), ("DEV", APP_LABELS)],
+                    "hi": [("K", owners(src)), ("IC", owners(src)), ("DEV", APP_LABELS),
+                           ("DEVPKG", APP_LABELS)]}},
         probe="H-CUTOFF, H-TESTLINK")
 
-    # E04: core-utility API. A new public method on Result (P2: `Result.tap`).
-    lo = [("K", owners(src)), ("Az", owners(src)), ("K", d1(U)), ("Az", d1(U)),
-          ("L", tests_of(U)), ("TR", tests_of(U))]
-    hi = [("K", r(U)), ("Az", r(U)), ("Cg", r(U)), ("Ag", r(U)), ("L", tests_of(U)), ("TR", tests_of(U))]
+    # E03A (T-0089, P-132 c): core body that survives AOT (as E01A, in Result.fromAsync).
+    E["E03A"] = Edit(
+        "E03A", "core body, AOT", "utility/mc_prelude/lib/src/result.dart",
+        [Insert("    Future<T> Function() func,\n  ) async {\n",
+                "    if (identityHashCode(func) == -{k}) {\n"
+                "      throw StateError('mc-perf E03A v{k}');\n    }\n")],
+        ["B1", "B2"],
+        {"sim": sim_u,
+         "device": {"lo": [("IC", owners(src)), ("DEV", APP_LABELS), ("AOT", APP_LABELS)],
+                    "hi": [("K", owners(src)), ("IC", owners(src)), ("DEV", APP_LABELS),
+                           ("AOT", APP_LABELS), ("DEVPKG", APP_LABELS)]}},
+        probe="gen_snapshot on a core body edit")
+
+    # E04: core-utility API. A new public method on Result (P2: `Result.tap`). A dependent that does
+    # not use Result keeps its kernel (unused_inputs_list), so dependents are hi.
+    lo = _own(src) + _runs(U_TESTS)
+    hi = lo + [("K", r(U)), ("Az", r(U))] + _t_hi(U)
     test = {"lo": lo, "hi": hi}
     E["E04"] = Edit(
         "E04", "core API", "utility/mc_prelude/lib/src/result.dart",
@@ -230,54 +319,58 @@ def _corpus():
                 "  }\n")],
         ["B1", "B2", "B3", "B4"],
         {"test": test, "lint": _lint(test),
-         "sim": {"lo": [("K", owners(src)), ("K", d1(U)), ("SIMLINK", APP_LABELS)],
-                 "hi": [("K", r(U)), ("Cg", r(U)), ("Ag", r(U)), ("SIMLINK", APP_LABELS),
+         "sim": {"lo": [("K", owners(src)), ("IC", owners(src)), ("SIMLINK", APP_LABELS)],
+                 "hi": [("K", r(U)), ("IC", owners(src)), ("SIMLINK", APP_LABELS),
                         ("SIMPKG", APP_LABELS)]},
-         "device": {"lo": [("K", owners(src)), ("K", d1(U)), ("DEV", APP_LABELS)],
-                    "hi": [("K", r(U)), ("Cg", r(U)), ("Ag", r(U)), ("DEV", APP_LABELS),
+         "device": {"lo": [("IC", owners(src)), ("DEV", APP_LABELS)],
+                    "hi": [("K", r(U)), ("IC", owners(src)), ("DEV", APP_LABELS), ("AOT", APP_LABELS),
                            ("DEVPKG", APP_LABELS)]}},
         probe="API fan-out, unused_inputs_list")
 
-    # E07: freezed field. A nullable field with @JsonKey on F's QuestionDto (includeIfNull: false, so the
-    # contract round-trip stays byte-identical).
-    src = F_PKG + ":lib/src/domain/model/trivia_dto.dart"
-    trio = "set(%s:_trivia_dto_freezed %s:_trivia_dto_json_part %s:_trivia_dto_g)" % (F_PKG, F_PKG, F_PKG)
-    lo = [("Cg", trio), ("K", owners(src)), ("Az", owners(src)), ("K", d1(F)), ("Az", d1(F)),
-          ("L", tests_of(F)), ("TR", tests_of(F))]
-    hi = lo + [("Cg", r(src)), ("Ag", r(src)), ("K", r(F)), ("Az", r(F)), ("Cg", r(F))]
+    # E07: freezed field, regenerated. A nullable field with @JsonKey on F's QuestionDto
+    # (includeIfNull: false, so the contract round-trip stays byte-identical); tool/gen.sh rewrites
+    # trivia_dto.freezed.dart and trivia_dto.g.dart, which the library lists as plain sources.
+    src = fsrc("lib/src/domain/model/trivia_dto.dart")
+    gen = "set(%s %s %s)" % (src, fsrc("lib/src/domain/model/trivia_dto.freezed.dart"),
+                             fsrc("lib/src/domain/model/trivia_dto.g.dart"))
+    lo = _own(gen) + _runs(F_CONTRACT) + [("TR", direct_tests(src))]
+    hi = lo + [("K", d1(F)), ("Az", d1(F)), ("K", r(F)), ("Az", r(F))] + _t_hi(F)
     test = {"lo": lo, "hi": hi}
     E["E07"] = Edit(
-        "E07", "freezed field", "feature/trivia/trivia_quiz/lib/src/domain/model/trivia_dto.dart",
+        "E07", "freezed field", F_DIR + "/lib/src/domain/model/trivia_dto.dart",
         [Replace("    int? comicId,\n  }) = _QuestionDto;\n",
                  "    int? comicId,\n    @JsonKey(name: 'mcPerfV{k}') String? mcPerfV{k},\n"
                  "  }) = _QuestionDto;\n")],
         ["B1", "B2", "B3", "B4"],
         {"test": test, "lint": _lint(test),
-         "sim": {"lo": [("Cg", trio), ("K", owners(src)), ("K", d1(F)), ("SIMLINK", APP_LABELS)],
-                 "hi": [("Cg", r(src)), ("Ag", r(src)), ("K", r(F)), ("K", owners(src)), ("Cg", r(F)),
-                        ("SIMLINK", APP_LABELS), ("SIMPKG", APP_LABELS)]},
-         "device": {"lo": [("Cg", trio), ("K", owners(src)), ("DEV", APP_LABELS)],
-                    "hi": [("Cg", r(src)), ("Ag", r(src)), ("K", r(F)), ("K", owners(src)),
-                           ("DEV", APP_LABELS), ("DEVPKG", APP_LABELS)]}},
-        probe="H-CODEGEN-COST, codegen cutoff")
+         "sim": {"lo": [("K", owners(gen)), ("IC", owners(gen)), ("SIMLINK", APP_LABELS)],
+                 "hi": [("K", owners(gen)), ("IC", owners(gen)), ("K", r(F)), ("SIMLINK", APP_LABELS),
+                        ("SIMPKG", APP_LABELS)]},
+         "device": {"lo": [("IC", owners(gen)), ("DEV", APP_LABELS)],
+                    "hi": [("K", owners(gen)), ("IC", owners(gen)), ("K", r(F)), ("DEV", APP_LABELS),
+                           ("AOT", APP_LABELS), ("DEVPKG", APP_LABELS)]}},
+        probe="H-CODEGEN-COST, regeneration cost", regen=[F_DIR])
 
-    # E09: l10n string. The `en` value of an existing key that no test asserts.
-    src = F_PKG + ":lib/src/l10n/trivia_quiz_en.arb"
-    lo = [("L10n", F_PKG + ":_l10n"), ("K", F), ("Az", F), ("L", tests_of(F)), ("TR", tests_of(F))]
-    test = {"lo": lo, "hi": lo}
+    # E09: l10n string, regenerated. The `en` value of an existing key that no test asserts. The ARB
+    # is not a library source: tool/gen.sh rewrites trivia_quiz_l10n_en.dart, which is; the ARB is
+    # data of the workspace l10n gate test.
+    arb = fsrc("lib/src/l10n/trivia_quiz_en.arb")
+    gen = fsrc("lib/src/l10n/trivia_quiz_l10n_en.dart")
+    lo = _own(gen) + _runs(F_BDD) + [("TR", tests_of(arb))]
+    test = {"lo": lo, "hi": lo + _t_hi(gen)}
     E["E09"] = Edit(
-        "E09", "l10n string", "feature/trivia/trivia_quiz/lib/src/l10n/trivia_quiz_en.arb",
+        "E09", "l10n string", F_DIR + "/lib/src/l10n/trivia_quiz_en.arb",
         [Replace('"triviaQuitMessage": "Your answers so far will be lost.",',
                  '"triviaQuitMessage": "Your answers so far will be lost (v{k}).",')],
         ["B1", "B2", "B3"],
         {"test": test,
-         "sim": {"lo": [("L10n", F_PKG + ":_l10n"), ("K", F), ("SIMLINK", APP_LABELS)],
-                 "hi": [("L10n", F_PKG + ":_l10n"), ("K", F), ("SIMLINK", APP_LABELS),
+         "sim": {"lo": [("K", owners(gen)), ("IC", owners(gen)), ("SIMLINK", APP_LABELS)],
+                 "hi": [("K", owners(gen)), ("IC", owners(gen)), ("SIMLINK", APP_LABELS),
                         ("SIMPKG", APP_LABELS)]},
-         "device": {"lo": [("L10n", F_PKG + ":_l10n"), ("K", F), ("DEV", APP_LABELS)],
-                    "hi": [("L10n", F_PKG + ":_l10n"), ("K", F), ("DEV", APP_LABELS),
-                           ("DEVPKG", APP_LABELS)]}},
-        probe="cutoff through codegen")
+         "device": {"lo": [("IC", owners(gen)), ("DEV", APP_LABELS)],
+                    "hi": [("K", owners(gen)), ("IC", owners(gen)), ("DEV", APP_LABELS),
+                           ("AOT", APP_LABELS), ("DEVPKG", APP_LABELS)]}},
+        probe="regenerated l10n, cutoff", regen=[F_DIR])
 
     # E11: asset. A byte change in a placeholder PNG of mc_fixtures_media (features carry no assets).
     src = "//utility/mc_fixtures_media:assets/characters/023.png"
@@ -293,20 +386,22 @@ def _corpus():
                     "hi": [("AB", r(src)), ("CA", APP_FW)]}},
         probe="asset precision")
 
-    # E13: BDD scenario. A new scenario in F's timer feature that reuses existing steps.
-    gen = F_PKG + ":_bdd_test_gen_test_feature_trivia_quiz_timer"
-    bdd = F_PKG + ":bdd_test"
-    lo = [("Cg", gen), ("K", bdd), ("L", bdd), ("TR", bdd)]
-    test = {"lo": lo, "hi": lo + [("Az", bdd)]}
+    # E13: BDD scenario, regenerated. A new scenario in F's timer feature that reuses existing steps;
+    # tool/gen.sh rewrites test/feature/trivia_quiz_timer_test.dart, a source of :bdd_test.
+    gen = fsrc("test/feature/trivia_quiz_timer_test.dart")
+    lo = [("K", F_BDD), ("IC", F_BDD), ("L", F_BDD), ("TR", F_BDD)]
+    test = {"lo": lo, "hi": lo + [("Az", F_BDD), ("Fmt", F_BDD), ("LT", F_BDD),
+                                  ("TR", direct_tests(fsrc("test/feature/trivia_quiz_timer.feature")))]}
     E["E13"] = Edit(
-        "E13", "BDD scenario", "feature/trivia/trivia_quiz/test/feature/trivia_quiz_timer.feature",
+        "E13", "BDD scenario", F_DIR + "/test/feature/trivia_quiz_timer.feature",
         [Append("\n  @T-0064-AC4\n"
                 "  Scenario: Without reduce motion the countdown is a ring (mc-perf v{k})\n"
                 "    When I open the round {'all'} {'easy'} of seed {42}\n"
                 "    Then the countdown is a ring around the number\n")],
         ["B3", "B4"],
         {"test": test, "lint": _lint(test)},
-        probe="BDD shim granularity")
+        probe="BDD shim granularity", regen=[F_DIR])
+    _ = gen  # named for the reader: the generated test the regeneration rewrites
     return E
 
 
@@ -321,32 +416,112 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+class RegenFailed(RuntimeError):
+    pass
+
+
+SKIP_DIRS = (".dart_tool", "build", ".fvm")
+
+
+def package_files(root, pkg):
+    """{repo-relative path: bytes} of the regular files under `pkg` (symlinks, .dart_tool, build
+    skipped): the snapshot a regeneration is diffed against."""
+    out = {}
+    base = os.path.join(root, pkg)
+    for dp, dns, fns in os.walk(base):
+        dns[:] = [d for d in dns if d not in SKIP_DIRS and not d.startswith("bazel-")]
+        for fn in fns:
+            p = os.path.join(dp, fn)
+            if os.path.islink(p) or not os.path.isfile(p):
+                continue
+            with open(p, "rb") as f:
+                out[os.path.relpath(p, root)] = f.read()
+    return out
+
+
+def run_gen(root, pkgs, check=False):
+    """`tool/gen.sh [--check] <pkg>…` in `root`. Returns {exit, s, tail}; `s` is its own wall time."""
+    argv = [os.path.join(root, "tool", "gen.sh")] + (["--check"] if check else []) + list(pkgs)
+    t0 = time.perf_counter()
+    p = subprocess.run(argv, cwd=root, capture_output=True, text=True, timeout=1800)
+    return {"exit": p.returncode, "s": round(time.perf_counter() - t0, 3),
+            "tail": ((p.stdout or "") + (p.stderr or ""))[-1500:]}
+
+
 class Editor:
     """Applies variants and reverts. The pre-image of every touched file is kept in memory and, if a
-    `state_path` is given, on disk, so a crashed run can still be reverted (`revert-all`)."""
+    `state_path` is given, on disk, so a crashed run can still be reverted (`revert-all`).
 
-    def __init__(self, root=REPO, state_path=None):
+    `regen`: run `tool/gen.sh` for an edit's packages after writing it. None (the default) means "if
+    the tree has tool/gen.sh", so a real checkout or clone always regenerates; `gen_fn(root, pkgs)`
+    replaces the generator (tests). A pre-image of None means the file did not exist: a revert
+    deletes it."""
+
+    def __init__(self, root=REPO, state_path=None, regen=None, gen_fn=None):
         self.root = root
         self.state_path = state_path
-        self.pre = {}  # rel path -> bytes
+        self.pre = {}  # rel path -> bytes, or None for a file the regeneration created
         self.applied = {}  # rel path -> (edit id, variant)
+        self.owned = {}  # edit id -> generated paths its regenerations changed
+        self.regen = os.path.exists(os.path.join(root, "tool", "gen.sh")) if regen is None else regen
+        self.gen_fn = gen_fn or run_gen
+        self.last_regen = None
         if state_path and os.path.exists(state_path):
             with open(state_path) as f:
                 st = json.load(f)
             for rel, rec in st.get("pre", {}).items():
-                self.pre[rel] = bytes.fromhex(rec)
+                self.pre[rel] = None if rec is None else bytes.fromhex(rec)
+            self.applied = {k: tuple(v) for k, v in st.get("applied", {}).items()}
+            self.owned = {k: list(v) for k, v in st.get("owned", {}).items()}
+
+    @classmethod
+    def from_state(cls, state_path, default_root=REPO):
+        """The Editor of a state file, on the tree it recorded (a private clone, or the checkout)."""
+        with open(state_path) as f:
+            root = json.load(f).get("root") or default_root
+        if not os.path.isdir(root):  # the clone is gone, and with it every edit
+            os.remove(state_path)
+            return cls(default_root, None, regen=False)
+        return cls(root, state_path, regen=False)
 
     def _save(self):
         if not self.state_path:
             return
         tmp = self.state_path + ".tmp"
         with open(tmp, "w") as f:
-            json.dump({"pre": {k: v.hex() for k, v in self.pre.items()},
-                       "applied": self.applied}, f)
+            json.dump({"root": self.root,
+                       "pre": {k: (None if v is None else v.hex()) for k, v in self.pre.items()},
+                       "applied": self.applied, "owned": self.owned}, f)
         os.replace(tmp, self.state_path)
 
     def _abs(self, rel):
         return os.path.join(self.root, rel)
+
+    def _regenerate(self, edit, exclude=()):
+        """Run the generators for `edit.regen`; give every file they change a pre-image (the bytes
+        before this run, or None if it is new) and attribute it to the edit."""
+        before = {}
+        for pkg in edit.regen:
+            before.update(package_files(self.root, pkg))
+        res = self.gen_fn(self.root, list(edit.regen))
+        after = {}
+        for pkg in edit.regen:
+            after.update(package_files(self.root, pkg))
+        changed = sorted(p for p in set(before) | set(after)
+                         if before.get(p) != after.get(p) and p not in exclude)
+        own = self.owned.setdefault(edit.id, [])
+        for p in changed:
+            if p not in self.pre:
+                self.pre[p] = before.get(p)
+            if p not in own:
+                own.append(p)
+        self._save()
+        self.last_regen = {"s": res.get("s"), "exit": res.get("exit"), "packages": list(edit.regen),
+                           "changed": changed}
+        if res.get("exit") != 0:
+            raise RegenFailed("tool/gen.sh %s exited %s: %s" % (" ".join(edit.regen), res.get("exit"),
+                                                                 res.get("tail", "")[-600:]))
+        return self.last_regen
 
     def apply(self, edit, k):
         rel = edit.path
@@ -361,28 +536,62 @@ class Editor:
             f.write(data)
         self.applied[rel] = (edit.id, k)
         self._save()
+        self.last_regen = None
+        if edit.regen and self.regen:
+            self._regenerate(edit, exclude=(rel,))
         return sha(data)
 
+    def last_regen_rec(self):
+        """{"regen": {s, exit, packages, changed}} for the last apply, or {} (no regeneration)."""
+        return {"regen": dict(self.last_regen)} if self.last_regen else {}
+
+    def _restore(self, rel):
+        pre = self.pre[rel]
+        p = self._abs(rel)
+        if pre is None:
+            if os.path.lexists(p):
+                os.remove(p)
+        else:
+            with open(p, "wb") as f:
+                f.write(pre)
+            with open(p, "rb") as f:
+                if sha(f.read()) != sha(pre):
+                    raise RuntimeError("revert of %s is not byte-identical" % rel)
+        self.applied.pop(rel, None)
+        del self.pre[rel]
+        for own in self.owned.values():
+            if rel in own:
+                own.remove(rel)
+
     def revert(self, edit_or_path):
-        rel = edit_or_path.path if isinstance(edit_or_path, Edit) else edit_or_path
+        """Restore an edit's file and every generated file its regenerations changed. If another
+        applied edit regenerates the same packages, its regeneration runs again, so no generated
+        file is left stale for the edits still in place."""
+        is_edit = isinstance(edit_or_path, Edit)
+        rel = edit_or_path.path if is_edit else edit_or_path
         if rel not in self.pre:
             return None
         pre = self.pre[rel]
-        with open(self._abs(rel), "wb") as f:
-            f.write(pre)
-        with open(self._abs(rel), "rb") as f:
-            if sha(f.read()) != sha(pre):
-                raise RuntimeError("revert of %s is not byte-identical" % rel)
-        self.applied.pop(rel, None)
-        del self.pre[rel]
+        rels = [rel] + (list(self.owned.get(edit_or_path.id, [])) if is_edit else [])
+        for p in rels:
+            if p in self.pre:
+                self._restore(p)
+        if is_edit:
+            self.owned.pop(edit_or_path.id, None)
+            pkgs = set(edit_or_path.regen)
+            for other_rel, (eid, _k) in list(self.applied.items()):
+                other = EDITS.get(eid)
+                if other is not None and pkgs & set(other.regen) and self.regen:
+                    self._regenerate(other, exclude=(other_rel,))
         self._save()
-        return sha(pre)
+        return sha(pre) if pre is not None else None
 
     def revert_all(self):
         done = []
         for rel in list(self.pre):
-            self.revert(rel)
+            self._restore(rel)
             done.append(rel)
+        self.owned = {}
         if self.state_path and os.path.exists(self.state_path):
             os.remove(self.state_path)
         return done
@@ -401,11 +610,16 @@ def all_paths():
     return sorted({e.path for e in EDITS.values()})
 
 
+def regen_packages():
+    return sorted({p for e in EDITS.values() for p in e.regen})
+
+
 def verify_reversible(root=REPO, variants=(1, 2, 3)):
-    """Apply every variant of every edit and revert; True if every file comes back byte-identical and
-    every variant differs from the others."""
+    """Apply every variant of every edit and revert (sources only: no generator runs, so it is safe
+    in a checkout); True if every file comes back byte-identical and every variant differs from the
+    others. `verify_regen` is the check with the generators."""
     before = tree_hash(root, all_paths())
-    ed = Editor(root)
+    ed = Editor(root, regen=False)
     problems = []
     try:
         for e in EDITS.values():
@@ -421,6 +635,50 @@ def verify_reversible(root=REPO, variants=(1, 2, 3)):
     after = tree_hash(root, all_paths())
     if before != after:
         problems.append("tree hash changed: %s -> %s" % (before, after))
+    return problems
+
+
+def git_status(root):
+    r = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"], cwd=root,
+                       capture_output=True, text=True)
+    return [ln for ln in r.stdout.splitlines() if ln.strip()]
+
+
+def verify_regen(root, variants=(1, 2), gen_fn=None, check_fn=None, log=print):
+    """T-0089-AC1 evidence (runs the code generators): in `root` (a private clone, never the
+    checkout), for every edit that regenerates, apply each variant, check the package's generated
+    code is current (`tool/gen.sh --check`), revert, and check the tree is byte-identical to its
+    commit (`git status` empty) and the generated code is current again. Returns the problems."""
+    if os.path.realpath(root) == os.path.realpath(REPO):
+        raise ValueError("verify-regen edits the tree it runs in: give it a private clone")
+    check_fn = check_fn or (lambda rt, pkgs: run_gen(rt, pkgs, check=True))
+    problems = []
+    if git_status(root):
+        return ["the tree is not clean before the check: %s" % git_status(root)[:5]]
+    for e in EDITS.values():
+        if not e.regen:
+            continue
+        ed = Editor(root, regen=True, gen_fn=gen_fn)
+        for k in variants:
+            ed.apply(e, k)
+            rg = ed.last_regen
+            log("%s v%d: tool/gen.sh %s %.1f s, exit %s, changed %s" % (
+                e.id, k, " ".join(e.regen), rg["s"], rg["exit"], ", ".join(rg["changed"]) or "nothing"))
+            if not rg["changed"]:
+                problems.append("%s v%d: the regeneration changed no generated file" % (e.id, k))
+            c = check_fn(root, list(e.regen))
+            log("%s v%d: tool/gen.sh --check after apply: exit %s (%.1f s)" % (e.id, k, c["exit"], c["s"]))
+            if c["exit"] != 0:
+                problems.append("%s v%d: generated code stale after apply: %s" % (e.id, k, c["tail"][-300:]))
+        ed.revert(e)
+        dirty = git_status(root)
+        c = check_fn(root, list(e.regen))
+        log("%s revert: git status %s; tool/gen.sh --check exit %s" % (
+            e.id, "clean" if not dirty else dirty[:5], c["exit"]))
+        if dirty:
+            problems.append("%s: tree not byte-identical after the revert: %s" % (e.id, dirty[:5]))
+        if c["exit"] != 0:
+            problems.append("%s: generated code stale after the revert" % e.id)
     return problems
 
 
@@ -445,17 +703,29 @@ def main(argv):
     cmd = argv[1] if len(argv) > 1 else "list"
     if cmd == "list":
         for e in EDITS.values():
-            print("%s  %-14s %-5s %s" % (e.id, e.desc, ",".join(e.builds), e.path))
+            print("%-4s  %-15s %-11s %s%s" % (e.id, e.desc, ",".join(e.builds), e.path,
+                                              "  (regenerates %s)" % ", ".join(e.regen) if e.regen
+                                              else ""))
         return 0
     if cmd == "verify-reversible":
         p = verify_reversible()
         print("\n".join(p) if p else "OK: every edit reverts byte for byte")
+        return 1 if p else 0
+    if cmd == "verify-regen":
+        if len(argv) < 3:
+            print("usage: edits.py verify-regen <private clone>", file=sys.stderr)
+            return 2
+        p = verify_regen(os.path.abspath(argv[2]))
+        print("\n".join(p) if p else "OK: every regenerating edit applies, regenerates and reverts "
+                                     "byte for byte, and the generated code is current throughout")
         return 1 if p else 0
     state = os.path.join(REPO, "tool", "perf", "perf-out", STATE_NAME)
     os.makedirs(os.path.dirname(state), exist_ok=True)
     ed = Editor(REPO, state)
     if cmd == "apply":
         print(ed.apply(EDITS[argv[2]], int(argv[3])))
+        if ed.last_regen:
+            print(json.dumps(ed.last_regen))
         return 0
     if cmd == "revert":
         print(ed.revert(EDITS[argv[2]]))

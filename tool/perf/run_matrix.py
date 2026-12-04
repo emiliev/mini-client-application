@@ -40,7 +40,9 @@ import sampler as samplermod  # noqa: E402
 REPO = os.path.dirname(os.path.dirname(HERE))
 OUT_ROOT = os.path.join(HERE, "perf-out")
 OB_PREFIX = "/tmp/mc-perf-T-0082-"
-BENCH_VERSION = 2  # 1 = T-0016 skeleton; 2 = T-0082 runner, classes_v2, edit set lite
+# 1 = T-0016 skeleton; 2 = T-0082 runner, classes_v2, edit set lite; 3 = T-0089: committed generated
+# code (edits regenerate, bounds without codegen), --tree clones, AOT-surviving B2 edits
+BENCH_VERSION = 3
 
 BUILDS = {
     "B1": ("build", ["--config=sim", "//app/mini_client:mini_client_ios"]),
@@ -53,7 +55,7 @@ ARMS = {"D": ([], []), "T": (["--host_jvm_args=-Xmx3g"], ["--config=budget16"])}
 COMMON = ["--lockfile_mode=error", "--color=no", "--curses=no"]
 SERIES_EDITS = {
     "B1": ["E01", "E02", "E03", "E04", "E07", "E09", "E11"],
-    "B2": ["E01", "E03", "E04", "E07", "E09", "E11"],
+    "B2": ["E01", "E01A", "E03", "E03A", "E04", "E07", "E09", "E11"],  # E01A/E03A survive AOT
     "B3": ["E01", "E02", "E03", "E04", "E07", "E09", "E11", "E13"],
     "B4": ["E01", "E02", "E03", "E04", "E07", "E13"],
 }
@@ -122,6 +124,9 @@ def require_ok(stats, what):
     if stats.get("exit") != 0:
         raise SeriesFailure("%s exited %s, see %s" % (what, stats.get("exit"),
                                                      os.path.join(stats.get("dir", "?"), "bazel.log")))
+    if stats.get("tree_moved"):
+        raise SeriesFailure("%s: the tree moved from %s to %s during the build" % (
+            what, stats["tree_moved"][0], stats["tree_moved"][1]))
     if not stats.get("exec_log_present", True):
         raise SeriesFailure("%s left no execution log in %s" % (what, stats.get("dir", "?")))
     return True
@@ -347,6 +352,7 @@ def run_build(bz, build, arm, d, perf_lock=None, explain=False, disk_cache=None,
         if pct is not None and pct < MIN_BATTERY_PCT:
             raise SeriesFailure("battery at %d %% (< %d %%): no more builds on battery" % (
                 pct, MIN_BATTERY_PCT))
+    head0 = git_head(bz.repo)
     srv = bz.server_pid()
     cpu_srv0 = tree_cpu(srv) if srv else 0.0
     client = {"pid": None}
@@ -389,6 +395,9 @@ def run_build(bz, build, arm, d, perf_lock=None, explain=False, disk_cache=None,
     cpu_client = ru.ru_utime + ru.ru_stime
     cont = (perf_lock.events[ev0:] if perf_lock else []) + watch.events
     power1 = power_state()
+    head1 = git_head(bz.repo)
+    if head0 != head1:  # someone moved the tree during the build: never a valid record
+        cont = cont + [{"kind": "tree-moved", "before": head0, "after": head1}]
     if perf_lock is not None and not isinstance(perf_lock, SmokeLock) and \
             not (power0["ok"] and power1["ok"]):
         cont = cont + [{"kind": "power", "before": power0, "after": power1}]
@@ -397,7 +406,8 @@ def run_build(bz, build, arm, d, perf_lock=None, explain=False, disk_cache=None,
              "cpu_server_s": round(cpu_srv, 2), "contaminated": bool(cont), "contamination": cont,
              "helper_cpu_s": {k: round(v, 1) for k, v in watch.helper_cpu.items()},
              "helper_max_cores": dict(watch.helper_max_cores),
-             "sampler_t0": smp._t0, "dir": d, "bare": bare,
+             "sampler_t0": smp._t0, "dir": d, "bare": bare, "tree_commit": head1,
+             "tree_moved": [head0, head1] if head0 != head1 else None,
              "exec_log_present": bare or os.path.exists(os.path.join(d, "exec.json"))}
     stats.update(derive(d, peaks, smp, keep_outputs))
     # Issue 1: everything the report needs is fixed in the record at measure time, so a re-run that
@@ -472,6 +482,11 @@ class Run:
     def __init__(self, run_id, repo=REPO):
         self.id = run_id
         self.repo = repo
+        # T-0089 (P-135 b): one id per invocation, in every record, so a summary never pairs records
+        # of two invocations that reused a run id.
+        self.invocation = "%d-%d" % (int(time.time() * 1000), os.getpid())
+        # T-0089 (--tree): the ref asked for and the commit of the private clone that is built.
+        self.tree = None  # {"ref", "commit", "root"} when the run builds a private clone
         self.dir = os.path.join(OUT_ROOT, run_id)
         os.makedirs(self.dir, exist_ok=True)
         self.editor = editsmod.Editor(repo, os.path.join(self.dir, editsmod.STATE_NAME))
@@ -489,6 +504,17 @@ class Run:
     def record(self, rec):
         rec = dict(rec)
         rec["recorded"] = time.time()
+        rec["invocation"] = self.invocation
+        if self.tree:
+            rec["tree"] = {"ref": self.tree["ref"], "commit": self.tree["commit"]}
+            built = (rec.get("stats") or {}).get("tree_commit")
+            if built is not None and built != self.tree["commit"]:
+                # Written (so the evidence shows it), then the cell fails: never aggregated.
+                rec["tree_mismatch"] = built
+                with open(self.results_path, "a") as f:
+                    f.write(json.dumps(rec, sort_keys=True) + "\n")
+                raise SeriesFailure("built commit %s is not the tree %s asked for (%s)" % (
+                    built, self.tree["commit"], self.tree["ref"]))
         if self.counts_only:
             rec["counts_only"] = "battery: counts and bytes only, timings not reported"
         # Issue 1: explicit, so counts-only or smoke records can never be averaged with timed ones.
@@ -518,7 +544,7 @@ class Run:
                 "actions_executed", "action_cache_hits", "inputs_total", "max_inputs",
                 "exec_wall_s_by_mnemonic", "spawn_runners", "top_processes", "helper_cpu_s",
                 "pairs_executed", "wall_precise_s", "launch_s", "helper_max_cores",
-                "exec_log_present", "bare")
+                "exec_log_present", "bare", "tree_commit", "tree_moved")
         out = {k: s.get(k) for k in keep}
         if s.get("dir"):
             out["dir"] = os.path.relpath(s["dir"], self.dir)
@@ -538,19 +564,34 @@ def cooldown(min_s=COOLDOWN_S, max_load=2.0, max_extra_s=240):
     return round(os.getloadavg()[0], 2)
 
 
+def apply_edit(editor, e, k):
+    """Apply variant k; an edit to a generator input also regenerates (ADR-0019). The
+    regeneration's own time is in `editor.last_regen`, never in the build. A failed regeneration
+    fails the cell."""
+    if e.regen and not editor.regen and os.path.exists(os.path.join(editor.root, "MODULE.bazel")):
+        # A real workspace that cannot regenerate (the unit tests' trees have no MODULE.bazel).
+        raise SeriesFailure("%s edits a generator input but the tree at %s does not regenerate: its "
+                            "generated code would go stale" % (e.id, editor.root))
+    try:
+        editor.apply(e, k)
+    except editsmod.RegenFailed as ex:
+        raise SeriesFailure("%s v%d: %s" % (e.id, k, ex))
+    return editor.last_regen_rec()
+
+
 def measured_edit(run, bz, build, arm, eid, k, perf_lock, label, max_attempts=3):
-    """Apply variant k (then k+1… if contaminated) and build; returns (stats, next k)."""
+    """Apply variant k (then k+1… if contaminated) and build; returns (stats, next k, dir, regen)."""
     e = editsmod.EDITS[eid]
     for _ in range(max_attempts):
-        run.editor.apply(e, k)
+        regen = apply_edit(run.editor, e, k)
         d = run.cell_dir(build + "-" + arm, "warm", eid, "v%d" % k)
         s = run_build(bz, build, arm, d, perf_lock, explain=True, classes=run.classes)
         k += 1
         require_ok(s, "%s %s variant %d" % (build, eid, k - 1))
         if not s["contaminated"] or run.smoke or run.counts_only:  # timings never reported
-            return s, k, s["dir"]
-        run.record({"cell": label, "variant": k - 1, "discarded": "contaminated",
-                    "contamination": s["contamination"]})
+            return s, k, s["dir"], regen
+        run.record(dict({"cell": label, "variant": k - 1, "discarded": "contaminated",
+                         "contamination": s["contamination"]}, **regen))
     raise SeriesFailure("%s %s: %d contaminated attempts in a row" % (build, eid, max_attempts))
 
 
@@ -592,14 +633,17 @@ def run_series(run, build, arm, perf_lock, edit_ids=None, repeats=None, n_null=N
             du0 = du_kb(ob) if eid == "E01" else None
             k = 1
             # One unmeasured warm-up variant of the kind (plan 04 §6.1).
-            run.editor.apply(editsmod.EDITS[eid], k)
+            regen = apply_edit(run.editor, editsmod.EDITS[eid], k)
             d = run.cell_dir(build + "-" + arm, "warm", eid, "warmup")
             s = run_build(bz, build, arm, d, perf_lock, explain=True, classes=run.classes)
             require_ok(s, "%s warm-up" % label)
+            if regen:
+                run.record(dict({"cell": label + "-warmup", "variant": k}, **regen))
             k += 1
             for i in range(reps):
-                s, k, d = measured_edit(run, bz, build, arm, eid, k, perf_lock, label)
-                rec = {"cell": label, "repeat": i, "variant": k - 1, "stats": run.lean(s)}
+                s, k, d, regen = measured_edit(run, bz, build, arm, eid, k, perf_lock, label)
+                rec = dict({"cell": label, "repeat": i, "variant": k - 1, "stats": run.lean(s)},
+                           **regen)
                 exp = run.exp_for(build, eid)
                 if exp:
                     rec["minimality"] = minimality(s["pairs_executed"], exp)
@@ -844,71 +888,171 @@ def geomean(values):
     return math.exp(sum(math.log(v) for v in vals) / len(vals))
 
 
-def ab_summary(records, control=AB_CONTROL, limit=AB_CONTROL_LIMIT):
+AB_COUNT_KPIS = ("executed_spawns",)  # counts: valid on any machine, never a timing
+
+
+def ab_summary(records, control=AB_CONTROL, limit=AB_CONTROL_LIMIT, invocation=None, requested=None):
     """Paired geometric mean of B/A per cell and KPI, with min, max and n; the verdict is
-    `inconclusive` when the control cell's wall time moves by more than ±limit."""
+    `inconclusive` when the control cell's wall time moves by more than ±limit.
+
+    T-0089 (P-135): only records of `invocation` are paired (a run id can be reused); timing KPIs
+    pair only timing-valid records (smoke, counts-only and shared-machine records give counts only);
+    `requested` = {cell: pairs asked for}: a cell with fewer valid pairs is inconclusive, and so is
+    the whole verdict."""
     pairs = {}
     for r in records:
         if r.get("discarded") or not r.get("ab") or "stats" not in r:
+            continue
+        if invocation is not None and r.get("invocation") != invocation:
             continue
         st = r["stats"]
         if st.get("contaminated") or st.get("exit") != 0:
             continue
         key = (r["ab"]["cell"], r["ab"]["pair"])
-        pairs.setdefault(key, {})[r["ab"]["side"]] = st
-    cells = {}
+        pairs.setdefault(key, {})[r["ab"]["side"]] = (st, r.get("timing_valid", True) is not False)
+    cells, counts = {}, {}
     for (cell, _pair), sides in sorted(pairs.items()):
         if "A" not in sides or "B" not in sides:
             continue
+        (sa, va), (sb, vb) = sides["A"], sides["B"]
+        for kpi in AB_COUNT_KPIS:
+            a, b = sa.get(kpi), sb.get(kpi)
+            if a is not None and b is not None:
+                counts.setdefault(cell, {}).setdefault(kpi, []).append((a, b))
+        if not (va and vb):
+            continue
         for kpi in AB_KPIS:
-            a, b = sides["A"].get(kpi), sides["B"].get(kpi)
+            a, b = sa.get(kpi), sb.get(kpi)
             if a and b:
                 cells.setdefault(cell, {}).setdefault(kpi, []).append(b / a)
-    out = {"cells": {}}
+    out = {"cells": {}, "counts": {}, "short": {}}
     for cell, kpis in cells.items():
         out["cells"][cell] = {
             kpi: {"geomean": round(geomean(rs), 4), "min": round(min(rs), 4), "max": round(max(rs), 4),
                   "n": len(rs)} for kpi, rs in kpis.items()}
+    for cell, kpis in counts.items():
+        out["counts"][cell] = {kpi: {"A": [a for a, _b in v], "B": [b for _a, b in v]}
+                               for kpi, v in kpis.items()}
+    for cell, want in sorted((requested or {}).items()):
+        got = out["cells"].get(cell, {}).get("wall_precise_s", {}).get("n", 0)
+        if got < want:
+            out["short"][cell] = {"pairs": got, "requested": want}
     ctrl = out["cells"].get("%s-%s" % control, {}).get("wall_precise_s")
     if ctrl is None:
         out["verdict"] = "inconclusive (no control pairs)"
     elif abs(ctrl["geomean"] - 1.0) > limit:
         out["verdict"] = "inconclusive (control %s-%s moved %+.1f %%)" % (
             control[0], control[1], 100 * (ctrl["geomean"] - 1))
+    elif out["short"]:
+        out["verdict"] = "inconclusive (fewer pairs than requested: %s)" % ", ".join(
+            "%s %d/%d" % (c, v["pairs"], v["requested"]) for c, v in sorted(out["short"].items()))
     else:
         out["verdict"] = "conclusive (control within ±%d %%)" % round(100 * limit)
     return out
 
 
+class CloneFailed(SeriesFailure):
+    pass
+
+
+def git_head(repo):
+    """The commit checked out in `repo` (read from the tree itself), or None."""
+    r = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
 def clone_at(repo, ref, dest):
-    """A private clone of `repo` at `ref` (edits are applied there, never in the checkout)."""
-    sha = subprocess.run(["git", "rev-parse", ref], cwd=repo, capture_output=True, text=True,
-                         check=True).stdout.strip()
+    """A private clone of `repo` at `ref` (edits are applied there, never in the checkout).
+
+    T-0089: returns the commit read back from the clone, and fails (CloneFailed, with the clone
+    removed) if it is not the commit `ref` names in `repo`."""
+    r = subprocess.run(["git", "rev-parse", "--verify", "-q", ref + "^{commit}"], cwd=repo,
+                       capture_output=True, text=True)
+    if r.returncode or not r.stdout.strip():
+        raise CloneFailed("no commit named %r in %s" % (ref, repo))
+    sha = r.stdout.strip()
     rm_tree(os.path.dirname(dest))
-    os.makedirs(os.path.dirname(dest), exist_ok=True)
-    subprocess.run(["git", "clone", "-q", "--no-hardlinks", repo, dest], check=True)
-    subprocess.run(["git", "checkout", "-q", sha], cwd=dest, check=True)
+    try:
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        for argv, cwd in ((["git", "clone", "-q", "--no-hardlinks", "--no-checkout", repo, dest], None),
+                          (["git", "checkout", "-q", "--detach", sha], dest)):
+            p = subprocess.run(argv, cwd=cwd, capture_output=True, text=True)
+            if p.returncode:
+                raise CloneFailed("%s failed (exit %d): %s" % (" ".join(argv[:3]), p.returncode,
+                                                               (p.stderr or "")[-600:]))
+        got = git_head(dest)
+        if got != sha:
+            raise CloneFailed("the clone at %s is on %s, not %s (%s)" % (dest, got, sha, ref))
+    except BaseException:
+        rm_tree(os.path.dirname(dest))
+        raise
     return sha
 
 
+AB_MAX_ATTEMPTS = 3
+
+
 def run_ab(run, perf_lock, base_ref, builds=("B1", "B3"), edit_ids=("E01", "E03", "E07"), pairs=4,
-           clean_pairs=2, branch_ref="HEAD", clone_fn=clone_at):
+           clean_pairs=2, branch_ref="HEAD", clone_fn=clone_at, max_attempts=AB_MAX_ATTEMPTS,
+           null_pairs=0, nr_pairs=0, clean_cells=None):
     """ABBA A/B between two checkouts (A = `base_ref`, B = `branch_ref`), separate output bases.
 
     Incremental cells: one warm server per side and build kind, a warm-up variant per edit, then
     `pairs` measured pairs in ABBA order, each repeat with a fresh variant. Clean cells: `clean_pairs`
-    ABBA pairs of fresh-server builds. Every record carries `ab: {cell, pair, side}`."""
+    ABBA pairs of fresh-server builds. Every record carries `ab: {cell, pair, side}`.
+    T-0089: `null_pairs` / `nr_pairs` measure null builds and null builds after a restart (ABBA, on
+    the warm servers, before the edits); `clean_cells` = [(build, arm)…] (default: arm D of
+    `builds`); edits that do not apply to a build kind are skipped for it.
+
+    T-0089 (P-135): a contaminated repeat is recorded as discarded and re-measured (a fresh variant
+    for edits, a fresh output base for clean builds), at most `max_attempts` times; a cell left with
+    fewer pairs than requested makes the summary inconclusive. A clone that fails is removed and the
+    cell fails (SeriesFailure), with no traceback and nothing left in /tmp."""
     roots, shas = {}, {}
-    for side, ref in (("A", base_ref), ("B", branch_ref)):
-        roots[side] = OB_PREFIX + "%s-ab%s/src" % (run.id, side)
-        shas[side] = clone_fn(run.repo, ref, roots[side])
-    run.record({"cell": "AB-setup", "A": shas["A"], "B": shas["B"]})
+    timed = not (run.smoke or run.counts_only or run.shared_machine)
+    try:
+        for side, ref in (("A", base_ref), ("B", branch_ref)):
+            roots[side] = OB_PREFIX + "%s-ab%s/src" % (run.id, side)
+            shas[side] = clone_fn(run.repo, ref, roots[side])
+    except (CloneFailed, subprocess.CalledProcessError, OSError) as e:
+        for s in roots:
+            rm_tree(os.path.dirname(roots[s]))
+        run.record({"cell": "AB-setup", "error": "clone failed: %s" % e})
+        raise CloneFailed("A/B clone failed: %s" % e)
+    run.record({"cell": "AB-setup", "A": shas["A"], "B": shas["B"],
+                "refs": {"A": base_ref, "B": branch_ref}})
+    requested = {}
     editors = {s: editsmod.Editor(roots[s], os.path.join(run.dir, "ab%s%s" % (s, editsmod.STATE_NAME)))
                for s in roots}
+
+    def measured(s, build, label, pair, make_dir, before=None, extra_fn=None):
+        """One A/B repeat on side `s`'s warm server, re-measuring contaminated attempts (`before`
+        runs first on every attempt: a fresh variant, or a server restart). Returns stats or None."""
+        for attempt in range(max_attempts):
+            if before:
+                before()
+            st = run_build(bzs[s], build, "D", make_dir(), perf_lock, explain=True,
+                           classes=run.classes)
+            require_ok(st, "A/B %s %s %s pair %d" % (s, build, label, pair))
+            if st.get("tree_commit") not in (None, shas[s]):
+                raise SeriesFailure("A/B %s built %s, not %s" % (s, st.get("tree_commit"), shas[s]))
+            base = {"cell": "AB-%s-%s" % (build, label), "attempt": attempt,
+                    "ab": {"cell": "%s-%s" % (build, label), "pair": pair, "side": s}}
+            base.update(extra_fn() if extra_fn else {})
+            if st["contaminated"] and timed:
+                run.record(dict(base, discarded="contaminated", contamination=st["contamination"]))
+                continue
+            run.record(dict(base, stats=run.lean(st)))
+            return st
+        return None
+
+    clean_cells = [tuple(c) for c in (clean_cells if clean_cells is not None
+                                      else [(b, "D") for b in builds])]
     try:
         for build in builds:
-            eids = list(edit_ids) + ([AB_CONTROL[1]] if build == AB_CONTROL[0]
-                                     and AB_CONTROL[1] not in edit_ids else [])
+            eids = [x for x in edit_ids if build in editsmod.EDITS[x].builds]
+            if build == AB_CONTROL[0] and AB_CONTROL[1] not in eids:
+                eids.append(AB_CONTROL[1])
             bzs = {s: Bazel(OB_PREFIX + "%s-ab%s-%s" % (run.id, s, build), roots[s]) for s in roots}
             if hasattr(perf_lock, "own_output_bases"):
                 for bz in bzs.values():
@@ -922,26 +1066,39 @@ def run_ab(run, perf_lock, base_ref, builds=("B1", "B3"), edit_ids=("E01", "E03"
                                    classes=run.classes)
                     require_ok(st, "A/B %s %s null" % (s, build))
                     check_null(st, "A/B %s %s null" % (s, build))
+                # Null builds (K2.1) and null builds after a server restart (K2.2), ABBA.
+                for label, n in (("N", null_pairs), ("NR", nr_pairs)):
+                    if n:
+                        requested["%s-%s" % (build, label)] = n
+                    for i in range(n):
+                        for s in abba_order(i):
+                            st = measured(s, build, label, i,
+                                          lambda s=s, i=i, label=label: run.cell_dir(
+                                              "AB", s, build, label, "p%d" % i),
+                                          before=bzs[s].shutdown if label == "NR" else None)
+                            if st is not None:
+                                check_null(st, "A/B %s %s %s pair %d" % (s, build, label, i))
                 k = {s: {} for s in roots}
                 for eid in eids:
                     e = editsmod.EDITS[eid]
+                    requested["%s-%s" % (build, eid)] = pairs
                     for s, bz in bzs.items():  # one unmeasured warm-up variant per side
                         k[s][eid] = 1
-                        editors[s].apply(e, 1)
+                        apply_edit(editors[s], e, 1)
                         require_ok(run_build(bz, build, "D", run.cell_dir("AB", s, build, eid, "warmup"),
                                              perf_lock, explain=True, classes=run.classes),
                                    "A/B %s %s %s warm-up" % (s, build, eid))
                     for i in range(pairs):
                         for s in abba_order(i):
-                            k[s][eid] += 1
-                            editors[s].apply(e, k[s][eid])
-                            st = run_build(bzs[s], build, "D",
-                                           run.cell_dir("AB", s, build, eid, "v%d" % k[s][eid]),
-                                           perf_lock, explain=True, classes=run.classes)
-                            require_ok(st, "A/B %s %s %s v%d" % (s, build, eid, k[s][eid]))
-                            run.record({"cell": "AB-%s-%s" % (build, eid), "variant": k[s][eid],
-                                        "ab": {"cell": "%s-%s" % (build, eid), "pair": i, "side": s},
-                                        "stats": run.lean(st)})
+                            def apply_next(s=s, e=e, eid=eid):
+                                k[s][eid] += 1
+                                apply_edit(editors[s], e, k[s][eid])
+                            measured(s, build, eid, i,
+                                     lambda s=s, eid=eid: run.cell_dir("AB", s, build, eid,
+                                                                       "v%d" % k[s][eid]),
+                                     before=apply_next,
+                                     extra_fn=lambda s=s, eid=eid: dict(
+                                         {"variant": k[s][eid]}, **editors[s].last_regen_rec()))
                 for s in roots:
                     editors[s].revert_all()
             finally:
@@ -949,30 +1106,43 @@ def run_ab(run, perf_lock, base_ref, builds=("B1", "B3"), edit_ids=("E01", "E03"
                     editors[s].revert_all()
                     bz.shutdown()
                     rm_tree(bz.output_base)
+        for build, arm in clean_cells:
+            label = "C" if arm == "D" else "C" + arm
+            requested["%s-%s" % (build, label)] = clean_pairs
             for i in range(clean_pairs):
                 for s in abba_order(i):
-                    cooldown()
-                    ob = OB_PREFIX + "%s-ab%s-%s-C-p%d" % (run.id, s, build, i)
-                    rm_tree(ob)
-                    if hasattr(perf_lock, "own_output_bases"):
-                        perf_lock.own_output_bases.extend([ob, os.path.realpath(ob)])
-                    bz = Bazel(ob, roots[s])
-                    try:
-                        st = run_build(bz, build, "D", run.cell_dir("AB", s, build, "C", "p%d" % i),
-                                       perf_lock, classes=run.classes)
-                        require_ok(st, "A/B %s %s clean p%d" % (s, build, i))
-                        run.record({"cell": "AB-%s-C" % build,
-                                    "ab": {"cell": "%s-C" % build, "pair": i, "side": s},
-                                    "stats": run.lean(st)})
-                    finally:
-                        bz.shutdown()
+                    for attempt in range(max_attempts):
+                        cooldown()
+                        ob = OB_PREFIX + "%s-ab%s-%s-%s-p%d-a%d" % (run.id, s, build, label, i, attempt)
                         rm_tree(ob)
+                        if hasattr(perf_lock, "own_output_bases"):
+                            perf_lock.own_output_bases.extend([ob, os.path.realpath(ob)])
+                        bz = Bazel(ob, roots[s], startup=ARMS[arm][0])
+                        try:
+                            st = run_build(bz, build, arm, run.cell_dir("AB", s, build, label, "p%d" % i),
+                                           perf_lock, classes=run.classes)
+                        finally:
+                            bz.shutdown()
+                            rm_tree(ob)
+                        require_ok(st, "A/B %s %s clean %s p%d" % (s, build, arm, i))
+                        if st.get("tree_commit") not in (None, shas[s]):
+                            raise SeriesFailure("A/B %s built %s, not %s" % (s, st.get("tree_commit"),
+                                                                            shas[s]))
+                        base = {"cell": "AB-%s-%s" % (build, label), "attempt": attempt,
+                                "ab": {"cell": "%s-%s" % (build, label), "pair": i, "side": s}}
+                        if st["contaminated"] and timed:
+                            run.record(dict(base, discarded="contaminated",
+                                            contamination=st["contamination"]))
+                            continue
+                        run.record(dict(base, stats=run.lean(st)))
+                        break
     finally:
         for s in roots:
             editors[s].revert_all()
             rm_tree(os.path.dirname(roots[s]))
     with open(run.results_path) as f:
-        summary = ab_summary([json.loads(ln) for ln in f if ln.strip()])
+        summary = ab_summary([json.loads(ln) for ln in f if ln.strip()], invocation=run.invocation,
+                             requested=requested)
     run.record({"cell": "AB-summary", "summary": summary})
     return summary
 
@@ -997,8 +1167,11 @@ def aquery_pairs(bz, build):
     return sorted({(a["mnemonic"], t.get(a.get("targetId"), "")) for a in d.get("actions", [])})
 
 
-def resolve(run_id, repo=REPO):
+def resolve(run_id, repo=REPO, tree=None, clone_fn=None):
     run = Run(run_id, repo)
+    if tree:
+        setup_tree(run, tree, clone_fn)
+        repo = run.repo
     bz = Bazel(OB_PREFIX + "%s-resolve" % run_id, repo)
     cache = {}
 
@@ -1013,7 +1186,9 @@ def resolve(run_id, repo=REPO):
     try:
         pairs = {b: aquery_pairs(bz, b) for b in BUILDS}
         out = {"bench_version": BENCH_VERSION, "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-               "groups": editsmod.GROUPS, "edits": {}, "terms": {}, "pair_counts": {}}
+               "groups": editsmod.GROUPS, "edits": {}, "terms": {}, "pair_counts": {},
+               "rules": editsmod.RULES, "commit": git_head(repo),
+               "tree": {"ref": run.tree["ref"], "commit": run.tree["commit"]} if run.tree else None}
         for b, ps in pairs.items():
             out["pair_counts"][b] = len(ps)
         for eid, e in editsmod.EDITS.items():
@@ -1031,6 +1206,7 @@ def resolve(run_id, repo=REPO):
     finally:
         bz.shutdown()
         rm_tree(bz.output_base)
+        teardown_tree(run)
 
 
 # --- CLI -----------------------------------------------------------------------------------------
@@ -1089,9 +1265,62 @@ class SmokeLock:
         return found
 
 
+def tree_root(run_id):
+    return OB_PREFIX + "%s-tree/src" % run_id
+
+
+def setup_tree(run, ref, clone_fn=None):
+    """T-0089 (isolation by construction): the run builds a private clone of `ref` made under a
+    run-owned directory, never the checkout. Every record carries the ref and the commit read from
+    the clone; a build whose tree is not that commit fails its cell."""
+    root = tree_root(run.id)
+    sha = (clone_fn or clone_at)(run.repo, ref, root)
+    run.tree = {"ref": ref, "commit": sha, "root": root, "source": run.repo}
+    run.repo = root
+    run.editor = editsmod.Editor(root, os.path.join(run.dir, editsmod.STATE_NAME))
+    return sha
+
+
+def teardown_tree(run):
+    """Revert, prove the clone is byte-identical to its commit, and remove it. Returns the dirty
+    paths found (empty when clean)."""
+    if not run.tree:
+        return []
+    run.editor.revert_all()
+    dirty = git_dirty(run.tree["root"])
+    rm_tree(os.path.dirname(run.tree["root"]))
+    return dirty
+
+
+def git_dirty(repo):
+    """Tracked or untracked-but-not-ignored paths that differ from HEAD (`git status --porcelain`)."""
+    r = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"], cwd=repo,
+                       capture_output=True, text=True)
+    return [ln for ln in r.stdout.splitlines() if ln.strip()]
+
+
+def non_exclusive_lock(own, probe=True):
+    """Smoke and shared-machine runs: intruders are recorded (SmokeLock), and the perf lock is held
+    shared (P-135 a) so the run cannot start inside, or overlap, an exclusive timed window."""
+    import contextlib
+    stack = contextlib.ExitStack()
+    if probe:
+        stack.enter_context(lockmod.SharedProbe(LOCK_PATH))
+    lk = stack.enter_context(SmokeLock(own))
+    return stack, lk
+
+
+LOCK_PATH = lockmod.LOCK_PATH
+
+
 def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, n_nr=NR_REPEATS,
               clean_repeats=CLEAN_REPEATS, smoke=False, counts_only=False, ab_opts=None,
-              shared_machine=False):
+              shared_machine=False, tree=None, clone_fn=None, sim_device=None):
+    if any(c.partition(":")[0] == "ab" for c in cells) and not (ab_opts or {}).get("base_ref"):
+        # P-135 d: `run --cells ab` has no base ref; the `ab` subcommand is the way in.
+        print("REFUSED: the A/B cell needs a base ref: use `run_matrix.py ab --run-id ID --base REF "
+              "[--head REF]`, not `run --cells ab`", file=sys.stderr)
+        return 2
     run = Run(run_id)
     run.smoke = smoke
     run.counts_only = counts_only
@@ -1099,8 +1328,32 @@ def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, 
         # Timed cells keep the exclusive-machine gate exactly as it is.
         raise ValueError("--shared-machine is only accepted together with --counts-only")
     run.shared_machine = shared_machine
+    if tree:
+        try:
+            setup_tree(run, tree, clone_fn)
+        except CloneFailed as e:
+            run.record({"cell": "FAILED tree", "error": str(e)})
+            print("FAILED: %s" % e, file=sys.stderr)
+            return 1
+    rc = 1
+    try:
+        rc = _run_cells(run, cells, repeats, edits_filter, n_null, n_nr, clean_repeats, smoke,
+                        counts_only, ab_opts, shared_machine, sim_device)
+    finally:
+        dirty = teardown_tree(run)
+        if dirty:
+            run.record({"cell": "FAILED tree-restore", "dirty": dirty[:50]})
+            print("FAILED: the private clone was not byte-identical after the revert: %s" %
+                  "; ".join(dirty[:10]), file=sys.stderr)
+            rc = 1
+    return rc
+
+
+def _run_cells(run, cells, repeats, edits_filter, n_null, n_nr, clean_repeats, smoke, counts_only,
+               ab_opts, shared_machine, sim_device=None):
     if not os.path.exists(os.path.join(run.dir, "env.json")):
-        env = envmod.capture(REPO, profile="U", bazel=os.path.join(REPO, "tool", "bazelw"))
+        env = envmod.capture(run.repo, profile="U", bazel=os.path.join(run.repo, "tool", "bazelw"))
+        env["tree"] = dict(run.tree) if run.tree else None
         env["bench_version"] = BENCH_VERSION
         env["calibration"] = calibrate()
         env["smoke"] = smoke
@@ -1120,7 +1373,11 @@ def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, 
     failed = []
     # On a shared machine (counts only) other crew's servers are expected: they are recorded
     # (SmokeLock) but neither refuse the run nor discard repeats, since no timing is reported.
-    with (SmokeLock(own) if smoke or shared_machine else lockmod.PerfLock(own_output_bases=own)) as lk:
+    if smoke or shared_machine:
+        stack, lk = non_exclusive_lock(own)
+    else:
+        stack = lk = lockmod.PerfLock(own_output_bases=own)
+    with stack:
         lk.own_output_bases = own  # series add their output bases as they start
         own_bases = own
 
@@ -1186,14 +1443,21 @@ def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, 
     return 0
 
 
+TREE_HELP = ("build a private clone of this git ref (made under a run-owned directory, removed at "
+             "the end), never the checkout; every record carries the commit read from the clone. "
+             "Required for timed runs")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="run_matrix.py")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("resolve")
     r.add_argument("--run-id", required=True)
+    r.add_argument("--tree", default=None, help="resolve on a private clone of this ref")
     r = sub.add_parser("run")
     r.add_argument("--run-id", required=True)
     r.add_argument("--cells", nargs="+", required=True)
+    r.add_argument("--tree", default=None, help=TREE_HELP)
     r.add_argument("--repeats", type=int, default=None, help="override edit repeats (smoke)")
     r.add_argument("--edits", nargs="*", default=None, help="only these edits (smoke)")
     r.add_argument("--n-null", type=int, default=N_REPEATS)
@@ -1207,41 +1471,70 @@ def main(argv=None):
                         "(other crew may be building); every record is flagged timing-invalid")
     r.add_argument("--smoke", action="store_true",
                    help="untimed smoke: no exclusive lock; numbers are never reported")
-    b = sub.add_parser("ab", help="ABBA A/B: --base (A) against this checkout's HEAD (B)")
+    r.add_argument("--sim-device", default=None, help="devsession: the simulator device type")
+    b = sub.add_parser("ab", help="ABBA A/B: --base (A) against --head (B), two private clones")
     b.add_argument("--run-id", required=True)
-    b.add_argument("--base", default="origin/main")
-    b.add_argument("--builds", nargs="+", default=["B1", "B3"])
-    b.add_argument("--edits", nargs="+", default=["E01", "E03", "E07"])
+    b.add_argument("--base", required=True, help="side A: a git ref (the 'before')")
+    b.add_argument("--head", default="HEAD", help="side B: a git ref (default: this checkout's HEAD)")
+    b.add_argument("--builds", nargs="*", default=["B1", "B3"],
+                   help="warm cells (null builds and edits) on these build kinds")
+    b.add_argument("--edits", nargs="*", default=["E01", "E03", "E07"])
     b.add_argument("--pairs", type=int, default=4, help="ABBA pairs per incremental cell (>= 4)")
+    b.add_argument("--null-pairs", type=int, default=0, help="ABBA pairs of null builds (N)")
+    b.add_argument("--nr-pairs", type=int, default=0,
+                   help="ABBA pairs of null builds after a server restart (NR)")
+    b.add_argument("--clean", nargs="*", default=None, metavar="BUILD:ARM",
+                   help="clean cells, e.g. B1:D B1:T B2:D (default: arm D of --builds)")
     b.add_argument("--clean-pairs", type=int, default=2, help="ABBA pairs per clean cell (>= 2)")
+    b.add_argument("--smoke", action="store_true", help="untimed: proves the tooling only")
+    b.add_argument("--counts-only", action="store_true")
+    b.add_argument("--shared-machine", action="store_true")
     sub.add_parser("revert-all")
     a = ap.parse_args(argv)
     if a.cmd == "ab":
+        clean = None if a.clean is None else [tuple(c.split(":", 1)) if ":" in c else (c, "D")
+                                              for c in a.clean]
         try:
-            return run_cells(a.run_id, ["ab"], ab_opts={
-                "base_ref": a.base, "builds": a.builds, "edit_ids": a.edits, "pairs": a.pairs,
-                "clean_pairs": a.clean_pairs})
+            return run_cells(a.run_id, ["ab"], smoke=a.smoke, counts_only=a.counts_only,
+                             shared_machine=a.shared_machine, ab_opts={
+                                 "base_ref": a.base, "branch_ref": a.head, "builds": a.builds,
+                                 "edit_ids": a.edits, "pairs": a.pairs, "clean_pairs": a.clean_pairs,
+                                 "null_pairs": a.null_pairs, "nr_pairs": a.nr_pairs,
+                                 "clean_cells": clean})
         except lockmod.LockBusy as e:
             print("REFUSED: %s" % e, file=sys.stderr)
             return 2
+        except ValueError as e:
+            print("REFUSED: %s" % e, file=sys.stderr)
+            return 2
     if a.cmd == "resolve":
-        out = resolve(a.run_id)
+        out = resolve(a.run_id, tree=a.tree)
         print(json.dumps({e: {b: (len(v["lo"]), len(v["hi"])) for b, v in bs.items()}
                           for e, bs in out["edits"].items()}, indent=1))
         return 0
     if a.cmd == "run":
+        if not a.tree and not (a.smoke or a.counts_only):
+            # T-0089 item 2: a timed run never measures a checkout people work in.
+            print("REFUSED: timed runs build a private clone: add --tree <git ref> (e.g. "
+                  "--tree origin/main)", file=sys.stderr)
+            return 2
         try:
             return run_cells(a.run_id, a.cells, a.repeats, a.edits, a.n_null, a.n_nr, a.clean_repeats,
-                             a.smoke, a.counts_only, shared_machine=a.shared_machine)
+                             a.smoke, a.counts_only, shared_machine=a.shared_machine, tree=a.tree,
+                             sim_device=a.sim_device)
         except lockmod.LockBusy as e:
+            print("REFUSED: %s" % e, file=sys.stderr)
+            return 2
+        except ValueError as e:
             print("REFUSED: %s" % e, file=sys.stderr)
             return 2
     if a.cmd == "revert-all":
         n = 0
         for d in os.listdir(OUT_ROOT) if os.path.isdir(OUT_ROOT) else []:
-            st = os.path.join(OUT_ROOT, d, editsmod.STATE_NAME)
-            if os.path.exists(st):
-                n += len(editsmod.Editor(REPO, st).revert_all())
+            for st in sorted(os.listdir(os.path.join(OUT_ROOT, d))):
+                if st.endswith(editsmod.STATE_NAME):
+                    n += len(editsmod.Editor.from_state(os.path.join(OUT_ROOT, d, st), REPO)
+                             .revert_all())
         print("reverted %d file(s)" % n)
         return 0
     return 2
