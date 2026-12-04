@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Fix round done, handed off for TL review (2026-12-04) |
+| Status | Done (merged 2026-12-04 `8042cf16`) |
 | Owner | crew: Engineer (Opus, reusing the T-0088 engineer) |
 | Verification | ADR-0015: `/code-review`, one fix round, TL merge gates |
 | Branch | `fleet/T-0090-rules-fork-new-layout` |
@@ -97,3 +97,17 @@
 
 - **AC1 after the fix round** (`T-0090-AC1_compare.txt`): `status`, `checkout`, `.bazelrc.user`, the fork's commits and its tree are IDENTICAL. `check` adds one line under the empty `ai_rules_flutter` queue, "(pin format valid; commit not verified: no local clone has pin 876e263d65ca)", which is finding 5's requested report; the first line is verbatim.
 - **Suites:** monorepo 35/35, T-0024 21/21.
+
+## Merge (TL)
+- 2026-12-04: `/code-review` (medium) on `origin/main...66565284` found 4 important issues:
+  - the pin cache kept fetching from the remote it was first cloned from, which the migration's repository move would break;
+  - with `archive_override`, nothing tied the hand-written commit to the archive;
+  - `export` wrote a partial patch for a file moved into the subdirectory;
+  - `export` refused non-ASCII paths.
+
+  One fix round (`d95b08b5`) fixed these and six smaller items; the monorepo suite went from 20 to 35 cases.
+- One deliberate change to today's output: `check` prints a second line under an empty queue, saying what it verified.
+- Known limit, stated by the engineer: a release tag that upstream force-moves after cutting the archive is not caught.
+- Integrity checks passed: only `tool/rules_fork.sh`, `tool/test/`, the two READMEs and documents changed; `MODULE.bazel`, the lockfiles and the queue are untouched.
+- The TL merged `--no-ff` (`8042cf16`, on top of T-0092). On the merge result: `rules_fork_test.sh` 21/21, `rules_fork_monorepo_test.sh` 35/35, and `tool/checks/tl_merge_gates.sh` passed every gate (429/429, tree clean).
+- The engineer's read-only preparation for T-0091 is recorded in its handoff: the target is confirmed as `rules_dart-v0.38.0` (`54e90085`) and `rules_flutter-v0.42.0` (`9330ed6e`), with 13 non-breaking upstream commits since plan 06. A scratch spike on `01dd54eb` builds all 706 targets, passes lint, and passes 363 of 429 tests (66 fail on package-relative paths; 64 are one `mcgen` template). All goldens pass unchanged, the simulator app builds, and one new finding stands out: a library must list its `pubspec.yaml` in `data`, or its assets are dropped from the app bundle.

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress |
+| Status | Done (merged 2026-12-04 `d88ec38e`; green CI run 47276815261 on the branch, all 11 gates) |
 | Owner | crew: Engineer (Sonnet, worktree). The TL pushes the branch and relays the CI result |
 | Verification | ADR-0015: `/code-review`, TL merge gates, **plus a green CI run on the pushed branch** |
 | Branch | `fleet/T-0092-ci-green-again` |
@@ -38,3 +38,26 @@ The TL's local merge gates passed throughout (the generators are in the local pu
 - 2026-12-04: Created and dispatched (TL). Found when the TL checked the CI history on resuming: 9 failed and 1 cancelled run on `main` since 2026-11-28, all at gate 6.
 - 2026-12-04 (Engineer): Reproduced with an empty `PUB_CACHE`: exactly five tests fail (the `T-0080-AC1` tests that run `mcgen gen` with analysis on and lint off: `analyze_sc_test.dart` x2, `analyze_st_test.dart` x2, `analyze_fw_test.dart` x1). The other analyze tests, the corpus cases and the T-0087 tests pass (lint refuses before the analyzer runs; `--no-analyze`, `--check` and exemplars do not analyse). One more failure in that first run, `gen_test` T-0065-AC2, was only my offline `tool/loc` resolution under an empty cache; CI resolves `tool/loc` online first (gate 6 `pub get`), so it is not tagged. The five carry the `generators` tag (`tool/mcgen/dart_test.yaml`, `generatorsTag`). Gate 6 runs `dart test --exclude-tags generators`. `T-0065-AC5_gates.sh` has a new step: reruns the tag with `--run-skipped` and needs >= 5 run, none skipped, all passing. Skip proof: with the root `package_config.json` moved away, a plain `-t generators` run reports "All tests skipped" and exits 0 (the old silent skip); with `--run-skipped` it fails.
 - Proof: `tool/checks/T-0092-AC1_generators_tag.sh` (evidence `AC1.md`): empty cache, untagged suite 477 pass, 5 of 5 tagged fail. `ci.sh --only 6` with `MC_DART=<fvm dart>` and an empty `PUB_CACHE`: PASS (47 s); the same without the exclusion: FAIL with "the generator packages are not in the pub cache" (logs in `documents/evidence/T-0092/`). Full local `tool/ci/ci.sh` (warm, 90 s): all 11 gates PASS, gates 7 to 11 needed no fix. `T-0065-AC5_gates.sh`: PASS. AC3 (CI run id and per-gate times) and AC4's `tl_merge_gates.sh` are the TL's.
+
+## Merge (TL)
+- 2026-12-04: `/code-review` (low) on `origin/main...103e60e2`: one nit. `T-0092-AC1_generators_tag.sh` reads the JSON reporter with stderr mixed in, so a stray warning gives a false FAIL; it fails closed. Filed in P-141.
+- **CI run 47276815261 on `fleet/T-0092-ci-green-again` (`103e60e2`): success, 25 min, all 11 gates.**
+
+| Gate | Seconds |
+|---|---|
+| 1 rules_fork.sh check | 12 |
+| 2 bazel test //... | 952 |
+| 3 bazel build lint //... | 10 |
+| 4 mc_arch_check | 6 |
+| 5 format gate | 21 |
+| 6 mcgen analyze, test, wire and buildgen --check | 182 |
+| 7 l10n_check | 7 |
+| 8 flow_builder provenance | 6 |
+| 9 no direct overlays | 35 |
+| 10 sim app build | 160 |
+| 11 app-tagged tests | 2 |
+| total | 1,393 |
+
+- Gates 7 to 11 ran in CI for the first time since 2026-11-28 and needed no fix.
+- The TL merged `--no-ff` (`d88ec38e`). `tool/checks/tl_merge_gates.sh` passed on the merge result (with `--check --since origin/main`, since no generator input changed): every gate, 429/429, tree clean.
+- Five tests carry the `generators` tag. CI excludes it; `T-0065-AC5_gates.sh` runs them with `--run-skipped` and fails if fewer than five ran or any was skipped.
