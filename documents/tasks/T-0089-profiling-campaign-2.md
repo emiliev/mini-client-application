@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress: **phase 1 merged** 2026-12-04 `f5321cdf` (harness); next: bounds and sampler classes for the new rules, then the TL's timed windows on AC (phase 2) |
+| Status | In Progress: phase 1 and step 0 merged (`802f0ee0`); **phase 2 (timed windows) started 2026-12-04 23:15** |
 | Owner | crew: Engineer (Opus, worktree) for the harness and the runtime measurements; the Tech Lead opens the timed windows |
 | Verification | ADR-0015: `/code-review`, TL merge gates (harness unit tests). The numbers are evidence |
 | Branch | `fleet/T-0089-profiling-campaign-2` (not created yet) |
@@ -211,3 +211,9 @@ The PO: "Complete wave 5, then bump rules to latest available version. Then stop
   - Step 4 (TL, about 25 min): the dev session.
 
   All on AC, lid open, from private clones.
+
+## Merge of step 0 (TL)
+- 2026-12-04: `/code-review` (low) on `origin/main...6091787f`: 3 issues. `resolve` treated any unknown label as an empty term; `classes_check.py --reclassify-all` could move a classified process into a catch-all, and keyed argv by pid alone. Fixed in one round (`cefd30c2`): a missing label now stops the resolve unless the bounds file declares it `expected_absent`; both bounds files re-resolved byte-identical; no reported `other` share changed.
+- Integrity checks passed: only `tool/perf/` and `documents/` changed; no test removed or skipped; no personal paths.
+- The TL merged `--no-ff` (`802f0ee0`). `tool/checks/tl_merge_gates.sh` on the merge result: every gate passes, 500/500, the `tool/perf` suite (169 tests) included; the tree is clean and HEAD did not move.
+- **Phase 2 is run by the TL** from a dedicated worktree of `origin/main` that nothing else touches, on AC with the lid open: `OLD` = `f676eb0b`, `NEW` = `f35ec4eb`, the bounds `old-pins-f676eb0.json` and `new-pins-f35ec4e.json`. Arm T is `--config=budget16` as each tree ships it; the caps differ between the trees, and every arm T table says so.
