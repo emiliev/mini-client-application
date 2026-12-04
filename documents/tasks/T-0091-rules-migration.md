@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Queued: starts when T-0087 wave 5 and T-0090 have merged |
+| Status | In Progress (started 2026-12-04, before wave 5 by TL decision) |
 | Owner | crew: Engineer (Opus, the T-0088 and T-0090 engineer) |
 | Verification | ADR-0015 **exception (rules)**: `/code-review`, one fix round, a narrow Verifier (Opus), then the TL merge gates and a green CI run on the pushed branch |
 | Branch | `fleet/T-0091-rules-migration` |
@@ -48,3 +48,15 @@
 
 ## Log
 - 2026-12-04: Created (TL) on the PO's decision. It starts after wave 5 and T-0090.
+- 2026-12-04 (Engineer): **target fixed** (TL: start now, before wave 5; do not chase newer tags).
+
+  | Module | Release tag | Commit | Archive (`archive_override`) |
+  |---|---|---|---|
+  | `ai_rules_dart` | `rules_dart-v0.38.0` | `54e90085534562902d88a02af0ce07f019740198` | `rules_dart-v0.38.0.tar.gz`, `sha256-iIKjXYV51ZRqojJjNp2s8zlZZiXtVo/e2j0OAkpccig=`, `strip_prefix = "rules_dart-0.38.0"` |
+  | `ai_rules_flutter` | `rules_flutter-v0.42.0` | `9330ed6eb02f9671da6d0de656fd20d92e2eb858` | `rules_flutter-v0.42.0.tar.gz`, `sha256-ccKLAvcuIqIkRV2CZHkNFS+HRTg7Czw/3RP3DEnXoiE=`, `strip_prefix = "rules_flutter-0.42.0"` |
+
+  - Both are in `Mivr/ai_rules_dart` (subdirectories `rules_dart/` and `rules_flutter/`).
+  - `rules_flutter-v0.42.0` is an ancestor of `rules_dart-v0.38.0`. The only `rules_flutter/` change between the two is `5a078233`, which is Android-only.
+  - `rules_flutter-v0.42.0` declares an `ai_rules_dart` floor of 0.37.0. Upstream `main` (`ec6bcf42`) raises it to 0.38.0, so this pair is what upstream CI builds.
+  - From plan 06's target `e82c860a` to this one: 13 commits, **0 breaking**. They are the kernel library-digest work, which folds plan 06 M5 in, and a worker that keeps a big module (`8212b12d`).
+  - Branched from `origin/main` `cb301529`, which is the "before" for gates (a) and (c) and for the action counts.
