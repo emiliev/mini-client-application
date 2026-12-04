@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | READY: handed off for TL review (2026-12-04); wave 5 not merged yet |
+| Status | FIXED: fix round done on the tree after wave 5, handed off for the CI run and the Verifier (2026-12-04) |
 | Owner | crew: Engineer (Opus, the T-0088 and T-0090 engineer) |
 | Verification | ADR-0015 **exception (rules)**: `/code-review`, one fix round, a narrow Verifier (Opus), then the TL merge gates and a green CI run on the pushed branch |
 | Branch | `fleet/T-0091-rules-migration` |
@@ -87,17 +87,17 @@
 |---|---|
 | T-0091-AC1 | Log above. Plan 06 header note, and §2 rows 23 to 25 (13 commits after `e82c860a`, 0 breaking) |
 | T-0091-AC2 | `T-0091-AC2_rules_fork.txt`: `check` and `status` pass on the new pins with an empty queue. With a clone of the monorepo, it shows that the commit and subdir exist and that the URL tag is the commit. No `.bazelrc.user` exists |
-| T-0091-AC3 (a) | `T-0091-AC3_gates_a_c_compare.txt`: 429 test targets and 4,289 JUnit cases (target, name, status) are IDENTICAL to `cb301529`'s, and all pass (`before/`, `after/`, split `junit-cases.part-*` with SHA-256) |
-| T-0091-AC3 (b) | `T-0091-AC3_gate_b_goldens.txt`: 0 golden or PNG files changed; 18 golden targets pass |
+| T-0091-AC3 (a) | `T-0091-AC3_gates_a_c_compare.txt`: **500** test targets and **4,568** JUnit cases (target, name, status) are IDENTICAL to `f6a8cf2a`'s (wave 5 merged), and all pass (`before/`, `after/`, split `junit-cases.part-*` with SHA-256). Round 1 (429 and 4,289 against `cb301529`) is in `round1-cb301529/` |
+| T-0091-AC3 (b) | `T-0091-AC3_gate_b_goldens.txt`: 0 golden or PNG files changed against `f6a8cf2a` outside `documents/`; 18 golden targets pass |
 | T-0091-AC3 (c) | `T-0091-AC3_gates_a_c_compare.txt` and `T-0091-AC3_gate_c_vs_stock.txt`. `app_config.json` is identical for dev, e2e and perf. `FontManifest` holds the same families, now in stock order. `AssetManifest` **differs from `origin/main`** but **equals stock Flutter 3.47.7 `flutter build bundle`** (77 keys). The old rules' own copy differed from stock in two ways: it left out the `2.0x/` and `3.0x/` files as their own keys, and it listed MaterialIcons and the two framework shaders. The bundled files are the same set, except that `AssetManifest.bin.json` is gone and `NativeAssetsManifest.json` is new, as in stock. See F-0091 §3 |
 | T-0091-AC3 (d) | `gates/gen_check_all.log` (`tool/gen.sh --check --all` passes). `after/generator-actions.txt`: 0 generator mnemonics. `query kind(dart_build_runner\|l10n\|codegen\|build_runner)` and `attr(name, _gen_l10n)` are empty; there is no `l10n.yaml` |
-| T-0091-AC3 (e) | `gates/`: `wire`, `buildgen`, `checkall`, `lintall`, `fixtures` and `gencheck` (`gen --check` for every module) all exit 0. Also `tool/checks/T-0091-AC3_library_pubspec_data.sh` (98 of 98; the negative control fails, naming the library) |
+| T-0091-AC3 (e) | `gates/`: `wire`, `buildgen`, `checkall`, `lintall`, `fixtures` and `gencheck` (`gen --check` for all 84 modules) all exit 0. `pubspec-check/`: `tool/checks/T-0091-AC3_library_pubspec_data.sh` passes 118 of 118; the real-tree negative control (another package's pubspec) fails, naming the target; a failing query prints its stderr; `tool/test/library_pubspec_data_test.sh` passes 5/5 |
 | T-0091-AC4 | `e2e/e2e-summary.md` (24/24 PASS, private simulator `mc-T-0091-engineer-<pid>`, deleted); `e2e/simctl-diff.txt` (before and after IDENTICAL); `boot/boot.txt` and `boot/boot-dev.png` (the Bazel `--config=sim` app is installed on `mc-T-0091-engineer`, runs after 12 s and shows home with Inter and `env=dev`; the simulator is deleted) |
 | T-0091-AC5 | Pending: the TL pushes the branch. The local run of the same script is `ci-local/summary.md` (11/11 PASS, warm caches) |
 | T-0091-AC6 | ADR-0020 Accepted; ADR-0008 and plan 03 KD1, KD2 and KD7 marked; `third_party/rules_patches/README.md`; U-0001 (re-tested: **still open**, `repro/run_v038.sh` and `evidence-v038.txt`), U-0002 (obsolete), U-0003 (fixed upstream, patch kept); U-D-* (obsolete); F-0091; `T-0091-AC6_action_counts.md` (B1 9,853 → 1,617, B2 4,239 → 482, B3 124,427 → 8,466, B4 157,359 → 9,913 actions; the lock 23,840 → 1,600 lines) |
 
-- **Test targets:** none added, removed or renamed (429 = 429). These test sources changed, each without weakening the test:
-  - 64 `*/architecture_test`: the `_path` helper is package-relative. Tests now run in their package's directory (row 24).
+- **Test targets:** none added, removed or renamed (500 = 500 after wave 5; 429 = 429 in round 1). These test sources changed, each without weakening the test:
+  - 84 `*/architecture_test` (64 in round 1): the `_path` helper is package-relative. Tests now run in their package's directory (row 24).
   - `trivia_quiz:architecture_test` also: its R7 check matches `/test/unit/` against `'/'+path`, because paths are now package-relative.
   - `trivia_quiz:outline_matches_contract_test`: reads from `$TEST_SRCDIR/_main`.
   - `l10n_check:workspace_gate_test`: `setUpAll` returns to the runfiles root.
@@ -105,7 +105,22 @@
   - The hand-changed tests pass 20 of 20 uncached runs (`T-0091-flake-20x.txt`).
 - **New check:** `tool/checks/T-0091-AC3_library_pubspec_data.sh`.
 - **Pending items for the TL:**
-  - (1) Wire the T-0091 pubspec check into `tl_merge_gates.sh` or CI, so a new hand-written Flutter package cannot drop its assets silently.
+  - (1) Done in the fix round: wire the T-0091 pubspec check into `tl_merge_gates.sh` or CI, so a new hand-written Flutter package cannot drop its assets silently.
   - (2) Plan 04 §7.2 still lists the removed codegen worker caps (owned by P4). Campaign 2 should calibrate caps for `DartModuleCompiler*` and `FlutterAssetsTool*`.
   - (3) For a future rules bump, gate (c) should compare against stock `fvm flutter build bundle` (F-0091).
   - (4) The `--config=profile` `%workspace%` errors (T-0088) are unchanged.
+
+### Fix round (TL `/code-review` medium, `origin/main...cb55832a`, 2026-12-04)
+| # | Finding | What changed | Evidence |
+|---|---|---|---|
+| 1 | Wave 5's 20 modules were not on the new shape | Merged `origin/main` (`f6a8cf2a`, then `af2b5188`; the `catalogue_test` size change is a single copy, cherry-picked as `735e2554`). Regenerated all 84 modules (`gen`, `wire`, `buildgen`); the `--check`s and `tool/gen.sh --check --all` (153 packages) pass. All 84 `architecture_test`s are package-relative, and 118 of 118 `flutter_library` targets list their own pubspec | `gates/`, `pubspec-check/T-0091-AC3_pubspec_real.md` |
+| 2 | Nothing ran the pubspec check; it matched any `:pubspec.yaml` and hid query errors | The verdict logic moved to `tool/checks/lib/library_pubspec_data.py`, which requires the library's **own** `//<pkg>:pubspec.yaml` (WRONG for another package's, MISSING for none) and fails when nothing is checked. The query's stderr is printed on failure. Wired into `tool/ci/ci.sh` as gate 12 and into `tool/checks/tl_merge_gates.sh`; `tool/README.md` updated | `pubspec-check/` (real tree: PASS; another package's pubspec: FAIL naming `//utility/mc_ds_lists:mc_ds_lists`; failed query: stderr shown); `tool/test/library_pubspec_data_test.sh` 5/5 |
+| 3a | The runfiles lookups hard-coded `_main` | `${TEST_WORKSPACE ?? '_main'}` in `mc_config`, `l10n_check` and the `trivia_quiz` contract test | gates |
+| 3b | The `_path` doc comment claimed the test also runs under `dart test` | **Chosen: Bazel-only.** The comment says the test is Bazel-only (`pure_srcs.txt` is a genrule output), in all six emitters, then regenerated. The 17 exemplar, skeleton and `trivia_quiz` copies were edited to match | `grep "under \`dart test\`"` finds none |
+
+- **Gates on the merged tree:**
+  - (a) and (b): as in the AC table.
+  - (c): for dev, e2e and perf, the decoded `AssetManifest` (77 keys) and the `FontManifest` are IDENTICAL to stock `fvm flutter build bundle`'s for the same app (`T-0091-AC3_gate_c_vs_stock.txt`, `stock/`), and `app_config.json` is identical to `f6a8cf2a`'s. The TL accepted "equals stock" as the oracle.
+  - (d): 0 generator mnemonics, no generator rule kind or l10n target, no `l10n.yaml`.
+  - (e) and (f): see the e2e and gate logs.
+  - Action counts against `f6a8cf2a`: B1 11,241 → 1,657; B2 4,953 → 522; B3 153,405 → 9,857; B4 193,751 → 11,506 (`T-0091-AC6_action_counts.md`).

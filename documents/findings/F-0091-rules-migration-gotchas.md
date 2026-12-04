@@ -8,8 +8,8 @@
 ## Summary
 The move to `rules_dart-v0.38.0` and `rules_flutter-v0.42.0` (`archive_override` on the release archives) needed no rules patch. Upstream's breaking changes are listed in plan 06 §2. Eight things cost time or would have gone wrong silently:
 
-1. **The pubspec drives the asset bundle, and a library that does not list its own `pubspec.yaml` in `data` is skipped without an error.** Everything behind it in the pubspec graph is skipped too. The app built and the tests passed, but the 72 `mc_fixtures_media` character images were missing from the `.ipa`. Only the asset-manifest comparison (gate (c)) caught it. All 98 first-party `flutter_library` targets now list it. `buildgen` writes it, and `tool/checks/T-0091-AC3_library_pubspec_data.sh` fails on a library without it.
-2. **Tests start in their package's directory.** 66 tests read files by workspace path (the 64 `architecture_test`s, plus 2 more), and `mc_config` resolved a `$(rootpath)`. A package path is now simply relative. A path into another package resolves from `$TEST_SRCDIR/_main`.
+1. **The pubspec drives the asset bundle, and a library that does not list its own `pubspec.yaml` in `data` is skipped without an error.** Everything behind it in the pubspec graph is skipped too. The app built and the tests passed, but the 72 `mc_fixtures_media` character images were missing from the `.ipa`. Only the asset-manifest comparison (gate (c)) caught it. All 118 first-party `flutter_library` targets (after wave 5) now list it. `buildgen` writes it, and `tool/checks/T-0091-AC3_library_pubspec_data.sh` fails on a library whose `data` lacks its own `//<pkg>:pubspec.yaml`, naming the target. It is CI gate 12 and a TL merge gate.
+2. **Tests start in their package's directory.** 86 tests read files by workspace path (the 84 `architecture_test`s after wave 5, plus 2 more), and `mc_config` resolved a `$(rootpath)`. A package path is now simply relative. A path into another package resolves from `$TEST_SRCDIR/${TEST_WORKSPACE ?? '_main'}`, as `mc_test_utils`' golden helper does.
 3. **Stock bundles differ from our old bundles,** and that is now correct. The app's decoded `AssetManifest` equals what stock Flutter 3.47.7 `flutter build bundle` writes for the same app, entry for entry. The old rules' hand-written copy of the asset code differed: it did not list the `2.0x/` and `3.0x/` variant files as assets of their own, although our pubspec names those directories; it did list the MaterialIcons font and the framework shaders. So "same as `origin/main`" is the wrong oracle for the manifest; "same as stock" is the right one.
 4. **`cycle_breaks` now breaks the build.** The new module compiler cannot compile `dio` without `dio_web_adapter` ("Couldn't resolve the package"). rules_flutter merges pub cycles itself, so F-0019's edge drop is not needed and must go.
 5. **`pub.project(lock = ...)` is required.** The `flutter` extension refuses a lock whose pure-Dart workspace members have a `test/` directory unless rules_dart's project index knows them.
@@ -20,14 +20,14 @@ The move to `rules_dart-v0.38.0` and `rules_flutter-v0.42.0` (`archive_override`
 ## Evidence
 - `documents/evidence/T-0091/`:
   - `before/` (origin/main `cb301529`) and `after/` (this branch): test targets, JUnit cases, manifests per environment, action counts.
-  - `T-0091-AC3_gates_a_c_compare.txt`: (a) 429 targets and 4,289 cases identical.
-  - `T-0091-AC3_gate_c_vs_stock.txt` and `stock/`: after == stock, before != stock.
-  - `T-0091-AC6_action_counts.md`: B4 `Symlink` 126,979 → 292; the lock 23,840 → 1,600 lines.
+  - `T-0091-AC3_gates_a_c_compare.txt`: (a) 500 targets and 4,568 cases identical to `f6a8cf2a` (round 1: 429 and 4,289 against `cb301529`, in `round1-cb301529/`).
+  - `T-0091-AC3_gate_c_vs_stock.txt` and `stock/`: for dev, e2e and perf, both manifests equal stock `flutter build bundle`'s; the old rules' did not. The TL accepted "equals stock" as gate (c)'s oracle.
+  - `T-0091-AC6_action_counts.md`: B4 193,751 → 11,506 actions after wave 5; the lock 23,840 → 1,600 lines.
 - The `mc_fixtures_media` images: the before/after bundle lists in the T-0091 log. T-0088's spike showed that `app_core` alone, listing its pubspec, restored them.
 - U-0001 on the new rules: `documents/upstream/U-0001-codegen-flutter-closure-reads-sources/evidence-v038.txt`. `dart_build_runner` re-runs on every body-only edit in a dependency, for a pure-Dart closure as well.
 
 ## Implications / actions
-- New hand-written Flutter packages need `data = ["pubspec.yaml"]` on their library. `buildgen`-generated modules get it automatically. The T-0091 check is a candidate for the merge gates (pending item).
+- New hand-written Flutter packages need `data = ["pubspec.yaml"]` on their library. `buildgen`-generated modules get it automatically, and CI gate 12 catches a library without its own pubspec.
 - Tests must not read workspace paths relative to the current directory: use package-relative paths, or `$TEST_SRCDIR/_main/...`.
 - Gate (c) for a future rules bump: compare the app's manifests with stock `fvm flutter build bundle`, not only with the previous pin.
 - `budget16`'s codegen caps are gone. The new mnemonics (`DartModuleCompiler*`, `FlutterAssetsTool*`) need caps calibrated in campaign 2.
