@@ -101,6 +101,10 @@ Go from 69 packages to the catalogue's size quickly. One command turns a catalog
   - **Gates:** `tl_merge_gates.sh` is green ([wave5_merge_gates.txt](../evidence/T-0087/wave5_merge_gates.txt)), with 500/500 tests and a clean tree. It ran its generated-code check `--since HEAD`, because `--check --all` had passed on the same tree at the end of the discovery wave (918 s).
   - **Flake check:** 98 of 98 new and affected targets pass 20 uncached runs each ([wave5_flake_20.log](../evidence/T-0087/wave5_flake_20.log)).
   - **For T-0092's tag:** no new test runs the analyze step or `tool/gen.sh`. The new mcgen tests call `synthesise` only, and `T-0087-AC4_since_rename` runs `runGen` on a BDD-only temp checkout, as the other `since_test` tests do.
+  - **After merging `origin/main` (`cb301529`: T-0090, T-0092):** `tl_merge_gates.sh` is green again on the merge ([wave5_merge_gates_after_origin.txt](../evidence/T-0087/wave5_merge_gates_after_origin.txt)).
+  - **T-0092's tag check** (`T-0092-AC1_generators_tag.sh`) failed here, but not because of this branch:
+    - its first check, the untagged suite with an empty pub cache, passes: 481 tests, the new ones included;
+    - its second check reads `dart test --reporter json` with `2>&1`, so when the parallel analyze tests contend for the analysis lock, mcgen's stderr notice ("waiting for another analysis …") lands in the JSON stream and the parser stops (`JSONDecodeError`). It depends on timing; I did not change the script and did not retry it. Reported to the TL for T-0092.
 
 ## Merge of part 1 (TL)
 - 2026-12-03: `/code-review` (medium) on `origin/main...4f381260` found 8 important issues, in `wave.sh`, the SR, FW and LD synthesisers, `spec synth`'s write order, the fixtures cleanup and the dashboard bound. The engineer had also found three generator bugs that would have blocked the waves:
