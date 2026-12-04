@@ -59,6 +59,7 @@ sequenceDiagram
 - [ ] `tool/verify.sh` is green on the branch (format, analyze, tests, coverage ≥ 80 % for domain, data and `mocked_backend`). Before `tool/verify.sh` exists, the equivalent `fvm` commands.
 - [ ] Feature tasks: the e2e journey passes on the iOS simulator.
 - [ ] `tool/gen.sh --check --all` passes (ADR-0019: no stale, missing, orphaned or unowned generated file). It is an engineer gate and a TL merge gate, not a CI gate.
+- [ ] **The TL checks the CI run of every push to `main` that changes code**, and treats a red run as a stop: no further merge until it is green or explained in the journal. _Lesson 2026-12-04:_ `main` was red in CI for six days (T-0080's analyze tests need generator packages a clean runner lacks) while the local merge gates stayed green; nobody looked.
 - [ ] **Merge gates green on the merge result** (ADR-0015): it compiles and every test passes. A Verifier report is needed only for an ADR-0015 exception.
 - [ ] `/code-review` has no unresolved important findings.
 - [ ] No tests deleted, skipped or weakened, and no lint suppressions, unless approved by the TL in the task log.
