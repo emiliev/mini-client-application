@@ -559,7 +559,7 @@ resources:
     create:
       id_prefix: od
       fields:
-        - {name: reference, label: Order reference, label_de: Bestellreferenz, max: 40, example: Holiday haul}
+        - {name: reference, label: Order reference, label_de: Bestellreferenz, max: 40, example: Gift for Ada}
         - {name: note, label: Note for the store, label_de: Hinweis für den Shop, max: 200, example: Please wrap the omnibus.}
   - name: promotions
     package: mc_fixtures_commerce

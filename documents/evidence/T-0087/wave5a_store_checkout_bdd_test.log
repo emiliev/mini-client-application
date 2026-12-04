@@ -1,0 +1,73 @@
+exec ${PAGER:-/usr/bin/less} "$0" || exit 1
+Executing tests from //feature/store/store_checkout:bdd_test
+-----------------------------------------------------------------------------
+  PASS  store_checkout Create a purchase in 3 steps The first step opens with an empty order reference [MC-store_checkout-01]
+  PASS  store_checkout Create a purchase in 3 steps An empty order reference blocks the first step [MC-store_checkout-02]
+  PASS  store_checkout Create a purchase in 3 steps Back keeps what was entered [MC-store_checkout-03]
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: ['od-1']
+  Actual: []
+   Which: at location [0] is [] which shorter than expected
+the flow result
+
+When the exception was thrown, this was the stack:
+#4      theFlowCompletedWith (org-dartlang-app:///feature/store/store_checkout/test/feature/step/the_flow_completed_with.dart:11:5)
+#5      main.<anonymous closure>.<anonymous closure> (org-dartlang-app:///feature/store/store_checkout/test/feature/store_checkout_test.dart:74:13)
+<asynchronous suspension>
+#6      McTestSession.guard (package:mc_test_utils/src/session.dart:94:7)
+<asynchronous suspension>
+#7      mcTestWidgets.<anonymous closure> (package:mc_test_utils/src/session.dart:152:9)
+<asynchronous suspension>
+#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+#10     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1707:12)
+<asynchronous suspension>
+
+This was caught by the test expectation on the following line:
+  org-dartlang-app:///feature/store/store_checkout/test/feature/step/the_flow_completed_with.dart line 11
+The test description was:
+  Finishing sends one request and ends with the new id [MC-store_checkout-04]
+════════════════════════════════════════════════════════════════════════════════════════════════════
+  FAIL  store_checkout Create a purchase in 3 steps Finishing sends one request and ends with the new id [MC-store_checkout-04]
+        String: Test failed. See exception logs above.
+        The test description was: Finishing sends one request and ends with the new id [MC-store_checkout-04]
+
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: ['od-1']
+  Actual: []
+   Which: at location [0] is [] which shorter than expected
+the flow result
+
+When the exception was thrown, this was the stack:
+#4      theFlowCompletedWith (org-dartlang-app:///feature/store/store_checkout/test/feature/step/the_flow_completed_with.dart:11:5)
+#5      main.<anonymous closure>.<anonymous closure> (org-dartlang-app:///feature/store/store_checkout/test/feature/store_checkout_test.dart:91:13)
+<asynchronous suspension>
+#6      McTestSession.guard (package:mc_test_utils/src/session.dart:94:7)
+<asynchronous suspension>
+#7      mcTestWidgets.<anonymous closure> (package:mc_test_utils/src/session.dart:152:9)
+<asynchronous suspension>
+#8      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#9      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+#10     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1707:12)
+<asynchronous suspension>
+
+This was caught by the test expectation on the following line:
+  org-dartlang-app:///feature/store/store_checkout/test/feature/step/the_flow_completed_with.dart line 11
+The test description was:
+  A double tap on the last step sends one request [MC-store_checkout-05]
+════════════════════════════════════════════════════════════════════════════════════════════════════
+  FAIL  store_checkout Create a purchase in 3 steps A double tap on the last step sends one request [MC-store_checkout-05]
+        String: Test failed. See exception logs above.
+        The test description was: A double tap on the last step sends one request [MC-store_checkout-05]
+
+  PASS  store_checkout Create a purchase in 3 steps A order reference the backend refuses takes the wizard back to the first step [MC-store_checkout-06]
+  PASS  store_checkout Create a purchase in 3 steps A too long order reference is refused before a request is spent on it [MC-store_checkout-07]
+  PASS  store_checkout Create a purchase in 3 steps A session that ends while the save runs hands out no result [MC-store_checkout-08]
+
+6 passed, 2 failed

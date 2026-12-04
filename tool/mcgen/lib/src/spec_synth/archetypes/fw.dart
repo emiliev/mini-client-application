@@ -55,6 +55,14 @@ SynthResult synthFormWizard(SynthContext c) {
     'collector@mini-client.test',
   ]);
   final titles = r.titles;
+  // The first field is unique: an example that is already a record's title
+  // is refused as a duplicate, and the scenarios that submit it never end.
+  final example = create.fields.first.example;
+  if (titles.any((t) => t.toLowerCase() == example.toLowerCase())) {
+    throw SynthError(
+      '${c.m.id}: resource ${r.name}: the create example "$example" is already a record\'s ${r.title}; pick one the words cannot make',
+    );
+  }
   final taken = titles[rng.nextInt(titles.length)];
   final title = c.title;
   final post = 'POST /v1/me/${r.path}';

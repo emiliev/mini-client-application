@@ -219,7 +219,25 @@ void main() {
       );
     }
 
-    test('T-0087-AC2 no catalogue resource has an entity the generated files import (wave 5)', () {
+    test('T-0087-AC2 FW: a create example that is already a record title is a SynthError (wave 5)', () {
+      // "A bold debut" is one of the reviews the words make; the backend
+      // refuses it as a duplicate headline, so a submit could never end.
+      final c = _edited({
+        'example: A slow burn that pays off}': 'example: a BOLD debut}',
+      });
+      expect(
+        () => synthesise(c, c.byModule('community_review_compose')!, 7),
+        throwsA(
+          isA<SynthError>().having(
+            (e) => e.message,
+            'message',
+            allOf(contains('a BOLD debut'), contains('headline')),
+          ),
+        ),
+      );
+    });
+
+    test('T-0087-AC2 every hinted catalogue module synthesises: no entity clash, no taken create example (wave 5)', () {
       final c = Catalogue.load(mcgenDir);
       for (final m in c.modules) {
         if (m.synth?.resource == null || !m.isFeature) continue;
