@@ -1,0 +1,2 @@
+fork: /private/tmp/mc-T-0090-eng/forks/ai_rules_dart (branch 'fork', pin e7163aab8f9171f54693cd1b99feb7d3cee9602d, 1 queued patch(es) applied)
+wrote <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/.bazelrc.user (absolute --override_module)

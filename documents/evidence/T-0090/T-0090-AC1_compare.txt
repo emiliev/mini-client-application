@@ -1,0 +1,9 @@
+check exit=0
+status exit=0
+checkout exit=0
+IDENTICAL check.txt
+IDENTICAL status.txt
+IDENTICAL checkout.txt
+IDENTICAL bazelrc.user
+IDENTICAL fork-log.txt
+IDENTICAL fork-tree.txt

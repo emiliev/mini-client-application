@@ -267,7 +267,13 @@ cmd_status() {
   local repo rc=0
   for repo in ai_rules_dart ai_rules_flutter; do
     local commit dir f queued listed
-    load_pin "$repo"
+    # A module without an override is reported with an empty pin, as before T-0090; the queue
+    # comparison still runs. A malformed override still fails (load_pin dies naming it).
+    if [[ -n "$(override_block "$repo")" ]]; then
+      load_pin "$repo"
+    else
+      PIN_FORM=git_override; PIN_COMMIT=""; PIN_REMOTE=""; PIN_SUBDIR=""; PIN_STRIP=""
+    fi
     commit="$PIN_COMMIT"; dir="$(fork_dir "$repo")"
     load_queue "$repo"
     queued=""
