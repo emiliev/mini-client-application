@@ -1,18 +1,18 @@
 # T-0065-AC5: tool/mcgen gates
 
-HEAD `44544b65`
+HEAD `310d2a3c`
 
 - PASS: pub get --offline in tool/mcgen
 - PASS: pub get --offline in tool/loc
 - PASS: format gate with nested .dart_tool in tool/mcgen and tool/loc (P-117)
 - PASS: dart analyze tool/mcgen
 - PASS: dart test tool/mcgen
-  - 02:59 +482: All tests passed!
+  - 02:29 +482: All tests passed!
 - PASS: pubspec.lock unchanged against origin/main
 - PASS: MODULE.bazel.lock unchanged against origin/main
 - PASS: pub get --offline in tool/gen
 - PASS: dart analyze tool/gen
 - PASS: dart test tool/gen
-  - 00:22 +52: All tests passed!
+  - 00:20 +52: All tests passed!
 
 **PASS T-0065-AC5**

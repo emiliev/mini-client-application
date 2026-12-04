@@ -1,4 +1,4 @@
-INFO: Invocation ID: bf15b10a-e38f-4994-9500-9ce97db55a1f
+INFO: Invocation ID: 9e4f211b-bd00-4e0e-9e42-e758660ac14c
 Computing main repo mapping: 
 Loading: 
 Loading: 0 packages loaded
@@ -6,20 +6,12 @@ WARNING: Build options --compilation_mode and --ios_multi_cpus have changed, dis
 Analyzing: target //app/mini_client:mini_client_ios (1 packages loaded, 0 targets configured)
 Analyzing: target //app/mini_client:mini_client_ios (1 packages loaded, 0 targets configured)
 
-Analyzing: target //app/mini_client:mini_client_ios (349 packages loaded, 12327 targets configured, 680 aspect applications)
-
-Analyzing: target //app/mini_client:mini_client_ios (349 packages loaded, 12327 targets configured, 680 aspect applications)
-
-Analyzing: target //app/mini_client:mini_client_ios (353 packages loaded, 14736 targets configured, 680 aspect applications)
-
-Analyzing: target //app/mini_client:mini_client_ios (353 packages loaded, 14736 targets configured, 680 aspect applications)
+Analyzing: target //app/mini_client:mini_client_ios (383 packages loaded, 15273 targets configured, 680 aspect applications)
 
 INFO: Analyzed target //app/mini_client:mini_client_ios (399 packages loaded, 19363 targets configured, 781 aspect applications).
-[2,063 / 3,182] Writing file utility/mc_fixtures_characters/mc_fixtures_characters.app_debug.flutter.kmod.package_config.json; 0s local ... (14 actions, 2 running)
-[5,206 / 5,209] Bundling mini_client_ios; 0s disk-cache
 INFO: Found 1 target...
 Target //app/mini_client:mini_client_ios up-to-date:
   bazel-bin/app/mini_client/mini_client_ios.ipa
-INFO: Elapsed time: 12.170s, Critical Path: 0.65s
-INFO: 5185 processes: 24 action cache hit, 602 disk cache hit, 4583 internal.
-INFO: Build completed successfully, 5185 total actions
+INFO: Elapsed time: 1.998s, Critical Path: 0.10s
+INFO: 1 process: 5208 action cache hit, 1 internal.
+INFO: Build completed successfully, 1 total action

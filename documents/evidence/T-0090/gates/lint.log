@@ -1,4 +1,4 @@
-INFO: Invocation ID: 38d46d71-d3b7-4587-831f-9f85b002dd6e
+INFO: Invocation ID: b9cf3010-d27c-4bd3-8b6f-763e50904264
 Computing main repo mapping: 
 Loading: 
 Loading: 0 packages loaded
@@ -6,11 +6,7 @@ Analyzing: 707 targets (0 packages loaded, 0 targets configured)
 Analyzing: 707 targets (0 packages loaded, 0 targets configured)
 
 INFO: Analyzed 707 targets (0 packages loaded, 0 targets configured).
-[121 / 123] [Prepa] Creating symlink feature/comics/comics_credits/architecture_test
-[281 / 283] [Prepa] Creating symlink utility/mc_feature_flow/flow_navigation_channel_test
-[465 / 475] [Prepa] Creating symlink feature/stories/stories_details/architecture_test ... (5 actions, 0 running)
-[665 / 669] [Prepa] Creating symlink utility/mc_api_client/no_flutter_test ... (2 actions, 0 running)
 INFO: Found 707 targets...
-INFO: Elapsed time: 5.993s, Critical Path: 0.17s
-INFO: 430 processes: 430 internal.
-INFO: Build completed successfully, 430 total actions
+INFO: Elapsed time: 1.003s, Critical Path: 0.00s
+INFO: 1 process: 1 internal.
+INFO: Build completed successfully, 1 total action

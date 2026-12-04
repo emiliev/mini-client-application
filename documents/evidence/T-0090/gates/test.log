@@ -1,34 +1,34 @@
 Starting local Bazel server (9.3.0) and connecting to it...
-INFO: Invocation ID: 5aa15bc4-e9dc-4d81-b724-eac820b122b1
+INFO: Invocation ID: f02d2b54-bf7b-4f6b-9f14-0b7dd037c744
 Computing main repo mapping: 
 Loading: 
 Loading: 1 packages loaded
 Analyzing: 707 targets (144 packages loaded, 6 targets configured)
 Analyzing: 707 targets (144 packages loaded, 6 targets configured)
 
-Analyzing: 707 targets (289 packages loaded, 10058 targets configured)
+Analyzing: 707 targets (361 packages loaded, 23318 targets configured)
 [72 / 72] no actions running
-Analyzing: 707 targets (377 packages loaded, 23947 targets configured, 993 aspect applications)
-[116 / 118] [Scann] Compiling Dart kernel module ../ai_rules_flutter++flutter+pub_deps__analyzer/analyzer.kmod
-Analyzing: 707 targets (378 packages loaded, 24129 targets configured, 2090 aspect applications)
-[3,400 / 4,139] [Prepa] Creating symlink external/ai_rules_flutter++flutter+pub_deps__async/async.flutter.kmod.4568c0fd.stage/external/ai_rules_flutter++flutter+pub_deps__async/lib/src/result/future.dart ... (5 actions, 0 running)
-Analyzing: 707 targets (378 packages loaded, 24231 targets configured, 2567 aspect applications)
-[8,545 / 9,778] Writing file feature/series/series_details/series_details.dart_analyze.summary.proj/.dart_tool/package_config.json; 0s local ... (11 actions, 3 running)
-Analyzing: 707 targets (378 packages loaded, 24286 targets configured, 2838 aspect applications)
-[13,290 / 14,294] Writing repo mapping manifest for //utility/mc_forms:wizard_controller_test; 0s local ... (13 actions, 2 running)
-Analyzing: 707 targets (378 packages loaded, 24348 targets configured, 3022 aspect applications)
-[18,270 / 18,828] [Prepa] Creating symlink feature/trivia/trivia_quiz/bdd_test.flutter_entry.kmod.efba3359.stage/feature/trivia/trivia_quiz/test/feature/step/i_answer_after_milliseconds.dart ... (13 actions, 0 running)
-Analyzing: 707 targets (378 packages loaded, 24404 targets configured, 3237 aspect applications)
-[22,159 / 22,186] 287 / 288 tests; Testing //feature/stories/stories_arcs:architecture_test; 0s disk-cache ... (10 actions, 0 running)
-Analyzing: 707 targets (378 packages loaded, 24458 targets configured, 3519 aspect applications)
-[26,012 / 26,032] 339 / 342 tests; Writing file utility/mc_ds_media/golden_test.dart_analyze.format_manifest; 0s local ... (14 actions, 1 running)
-Analyzing: 707 targets (378 packages loaded, 24520 targets configured, 3769 aspect applications)
-[30,229 / 30,229] 403 / 403 tests; no actions running
+Analyzing: 707 targets (378 packages loaded, 24083 targets configured, 1910 aspect applications)
+[3,194 / 3,887] checking cached actions
+Analyzing: 707 targets (378 packages loaded, 24168 targets configured, 2293 aspect applications)
+[10,310 / 10,310] 66 / 66 tests; no actions running
+Analyzing: 707 targets (378 packages loaded, 24238 targets configured, 2696 aspect applications)
+[17,702 / 17,702] 122 / 122 tests; no actions running
+Analyzing: 707 targets (378 packages loaded, 24311 targets configured, 2994 aspect applications)
+[21,751 / 21,754] 194 / 195 tests; checking cached actions
+Analyzing: 707 targets (378 packages loaded, 24379 targets configured, 3276 aspect applications)
+[25,933 / 25,935] 261 / 262 tests; checking cached actions
+Analyzing: 707 targets (378 packages loaded, 24446 targets configured, 3500 aspect applications)
+[28,784 / 28,784] 330 / 330 tests; no actions running
+Analyzing: 707 targets (378 packages loaded, 24489 targets configured, 3683 aspect applications)
+[30,005 / 30,005] 370 / 370 tests; no actions running
+Analyzing: 707 targets (378 packages loaded, 24530 targets configured, 3834 aspect applications)
+[31,163 / 31,163] 411 / 411 tests; no actions running
 INFO: Analyzed 707 targets (378 packages loaded, 24545 targets configured, 3884 aspect applications).
 INFO: Found 278 targets and 429 test targets...
-INFO: Elapsed time: 12.348s, Critical Path: 0.56s
-INFO: 31695 processes: 4325 disk cache hit, 27370 internal.
-INFO: Build completed successfully, 31695 total actions
+INFO: Elapsed time: 11.555s, Critical Path: 0.19s
+INFO: 1 process: 31694 action cache hit, 1 internal.
+INFO: Build completed successfully, 1 total action
 //app/mini_client:analytics_screens_test                        (cached) PASSED in 4.4s
 //app/mini_client:app_test                                      (cached) PASSED in 2.0s
 //app/mini_client:bdd_test                                      (cached) PASSED in 1.4s

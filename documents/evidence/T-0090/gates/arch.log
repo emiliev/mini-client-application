@@ -1,14 +1,14 @@
-INFO: Invocation ID: c0e67fd9-d24d-442b-96fa-cb5cb0e48348
+INFO: Invocation ID: e2083c4f-29e7-4ad6-9be9-4fe348a66e6e
 Computing main repo mapping: 
 Loading: 
 Loading: 0 packages loaded
-Analyzing: target //tool/mc_arch_check:bin (3 packages loaded, 2 targets configured)
-Analyzing: target //tool/mc_arch_check:bin (3 packages loaded, 2 targets configured)
+Analyzing: target //tool/mc_arch_check:bin (0 packages loaded, 0 targets configured)
+Analyzing: target //tool/mc_arch_check:bin (0 packages loaded, 0 targets configured)
 
-INFO: Analyzed target //tool/mc_arch_check:bin (109 packages loaded, 6430 targets configured, 183 aspect applications).
+INFO: Analyzed target //tool/mc_arch_check:bin (1 packages loaded, 0 targets configured).
 INFO: Found 1 target...
-INFO: Elapsed time: 1.482s, Critical Path: 0.01s
-INFO: 1 process: 933 action cache hit, 1 internal.
+INFO: Elapsed time: 1.073s, Critical Path: 0.00s
+INFO: 1 process: 1 internal.
 INFO: Build completed successfully, 1 total action
 INFO: Running command line: bazel-bin/tool/mc_arch_check/bin
 mc_arch_check: OK (<home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839)
