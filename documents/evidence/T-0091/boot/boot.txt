@@ -1,0 +1,9 @@
+  bazel-bin/app/mini_client/mini_client_ios.ipa
+INFO: Build completed successfully, 8 total actions
+app: mini_client_ios.app, bundle id com.emiliev.miniclient
+created mc-T-0091-engineer (62BFF4E6-063A-4195-B4D5-2DB3A6052112)
+installed
+launched pid 8563
+running after 12 s: yes
+screenshot: boot-dev.png (1200 px high)
+deleted mc-T-0091-engineer (62BFF4E6-063A-4195-B4D5-2DB3A6052112)

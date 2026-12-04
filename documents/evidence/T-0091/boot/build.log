@@ -1,0 +1,8 @@
+INFO: Invocation ID: fedf221f-f8f0-447a-8070-30c7b88d1899
+INFO: Analyzed target //app/mini_client:mini_client_ios (341 packages loaded, 24229 targets configured, 915 aspect applications).
+INFO: Found 1 target...
+Target //app/mini_client:mini_client_ios up-to-date:
+  bazel-bin/app/mini_client/mini_client_ios.ipa
+INFO: Elapsed time: 3.249s, Critical Path: 0.45s
+INFO: 8 processes: 669 action cache hit, 6 disk cache hit, 2 internal.
+INFO: Build completed successfully, 8 total actions
