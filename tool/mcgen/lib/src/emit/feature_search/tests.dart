@@ -290,9 +290,8 @@ DartLibrary _architectureTest(SrModel m) {
   final tag = m.tag('architecture');
   final text = tpl(
     r'''
-/// A path in this package: the test runs in the package's directory (rules_dart
-/// >= 0.29, T-0091), under Bazel (`pure_srcs.txt` is a genrule output there)
-/// and under `dart test`.
+/// A path in this package. Bazel only (`pure_srcs.txt` is a genrule output):
+/// the test runs in the package's directory (rules_dart >= 0.29, T-0091).
 String _path(String rel) => rel;
 
 /// One export directive, in either quote style, with an optional `show`.

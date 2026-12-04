@@ -102,7 +102,7 @@
       "ownership": "managed"
     },
     "test/architecture/architecture_test.dart": {
-      "hash": "b6e4826c816ef0dc5dd8c195cbb0ede43ab5bbad5e701a6859617ba699c06a28",
+      "hash": "ef0ae3e03b730d0bf84b14b60d23d63d52f17d24e84804aff430b1b5f5260680",
       "ownership": "managed"
     },
     "test/feature/events_details.feature": {
