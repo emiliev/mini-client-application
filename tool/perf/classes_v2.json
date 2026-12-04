@@ -6,7 +6,6 @@
  ["kernel_worker", ["kernel_worker"]],
  ["kernel_module", ["kernel_module"]],
  ["analyzer", ["analyzer_summary", "analyze_worker", "dart_analyze", "summary_worker"]],
- ["codegen", ["codegen", "_shim", "/shim", "combining_shim", "injectable", "freezed", "json_serializable", "retrofit", "go_router", "bdd"]],
  ["dart_other", ["dartvm", "dartaotruntime", "dart-sdk/bin/dart"]],
  ["native", ["swift-frontend", "swiftc", "clang", "/ld ", "ld64", "libtool", "ibtool", "actool", "codesign"]],
  ["wrapper", ["sandbox-exec", "process-wrapper", "bazelisk", "/bazel "]],

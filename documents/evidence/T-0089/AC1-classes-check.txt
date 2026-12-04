@@ -1,0 +1,29 @@
+# T-0089 item 6: classes_v2.json against the processes builds start (counts-only, shared machine; peak bytes are tooling numbers, not results)
+# The check passes when no cell has more than 5 % of its peak bytes in `other`.
+old pins, series smoke T0089-counts-smoke-1 (B1, B2, B3 warm cells; origin/main f9c92c37): 45 builds, other overall 3.09 %, worst 10.75 % (T0089-counts-smoke-1/B3-D/warm/E01/warmup), over 5 %: 9, classes matching nothing: ['gen_snapshot', 'kernel_module']
+   over: T0089-counts-smoke-1/B1-D/warm/restore 9.7 %
+   over: T0089-counts-smoke-1/B3-D/warm/E01/v2 9.1 %
+   over: T0089-counts-smoke-1/B3-D/warm/E01/warmup 10.8 %
+   over: T0089-counts-smoke-1/B3-D/warm/E03/v2 7.5 %
+   over: T0089-counts-smoke-1/B3-D/warm/E07/v2 8.8 %
+   over: T0089-counts-smoke-1/B3-D/warm/E07/warmup 5.8 %
+   over: T0089-counts-smoke-1/B3-D/warm/E09/v2 9.7 %
+   over: T0089-counts-smoke-1/B3-D/warm/E09/warmup 8.1 %
+   over: T0089-counts-smoke-1/B3-D/warm/restore 5.1 %
+old pins, ab side A (origin/main f9c92c37: B1 warm, B1/B2/B3 clean): 13 builds, other overall 0.28 %, worst 0.81 % (T0089-ab-counts-1/AB/A/B3/C/p0), over 5 %: 0, classes matching nothing: ['gen_snapshot', 'kernel_module']
+NEW pins, ab side B (fleet/T-0091-rules-migration 1a84bdad: B1 warm, B1/B2/B3 clean): 13 builds, other overall 0.48 %, worst 1.86 % (T0089-ab-counts-1/AB/B/B3/C/p0), over 5 %: 0, classes matching nothing: ['gen_snapshot', 'kernel_module', 'kernel_worker']
+
+# ab mode proof, run T0089-ab-counts-1: A = origin/main f9c92c37, B = fleet/T-0091-rules-migration 1a84bdad, two private clones, ABBA, every record carries its built commit
+# executed spawns per cell, A then B (counts are valid on a shared machine; no timing is reported):
+B1-C: A [672], B [516]
+B1-E01: A [6], B [5]
+B1-E07: A [7], B [5]
+B1-E11: A [4], B [4]
+B1-N: A [0], B [0]
+B1-NR: A [0], B [0]
+B2-C: A [316], B [154]
+B3-C: A [4594], B [4454]
+# at-peak Sigma footprint by class, B3 clean (MiB), A then B; NOT a result:
+A: {'analyzer': 1192, 'bazel-server': 1691, 'codegen': 230, 'dart_other': 1164, 'flutter_tester': 1946, 'kernel_worker': 5288, 'other': 93, 'wrapper': 8}
+B: {'analyzer': 1176, 'bazel-server': 1328, 'codegen': 157, 'dart_other': 4179, 'flutter_tester': 1498, 'other': 158, 'wrapper': 11}
+Reading: under the new pins no process is a kernel_worker; the largest workers (about 1 GiB each at B3 peak) land in dart_other, and their kept argv (300 characters) was cut before the snapshot name. Since this run the sampler keeps 1,200 characters and the codegen class (dead since ADR-0019, matching bdd test paths) is retired; a module-compiler class is to be added once T-0091 is on main.

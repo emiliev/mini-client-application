@@ -1057,10 +1057,12 @@ def ab_summary(records, control=AB_CONTROL, limit=AB_CONTROL_LIMIT, invocation=N
         if invocation is not None and r.get("invocation") != invocation:
             continue
         st = r["stats"]
-        if st.get("contaminated") or st.get("exit") != 0:
+        if st.get("exit") != 0:
             continue
+        # A contaminated repeat still counts spawns; only its timings are invalid.
+        valid = r.get("timing_valid", True) is not False and not st.get("contaminated")
         key = (r["ab"]["cell"], r["ab"]["pair"])
-        pairs.setdefault(key, {})[r["ab"]["side"]] = (st, r.get("timing_valid", True) is not False)
+        pairs.setdefault(key, {})[r["ab"]["side"]] = (st, valid)
     cells, counts = {}, {}
     for (cell, _pair), sides in sorted(pairs.items()):
         if "A" not in sides or "B" not in sides:

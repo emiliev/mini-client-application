@@ -47,6 +47,7 @@ MACH_TO_NS = _timebase()
 
 _TLS = threading.local()  # per-thread ctypes buffers: no sharing between the two sampler threads
 _RU_STRUCT = struct.Struct("<48Q")
+ARGV_KEEP = 1200  # characters of argv kept per process incarnation (keep_argv)
 _NS_TO_S = 1e-9
 
 
@@ -241,7 +242,9 @@ class Sampler:
                 a = argv_of(p)
                 self.cls[p] = classify(a, self.classes)
                 if self.keep_argv:
-                    self.procs.setdefault((p, start), [self.cls[p], 0, a[:300]])
+                    # T-0089: 1,200 characters, so a worker's snapshot name survives the long
+                    # output-base paths in front of it (300 cut the new rules' workers).
+                    self.procs.setdefault((p, start), [self.cls[p], 0, a[:ARGV_KEEP]])
             self.max_fp[p] = max(self.max_fp.get(p, 0), lmax, fp)
             if self.keep_argv:
                 rec = self.procs.setdefault((p, start), [self.cls[p], 0, ""])
