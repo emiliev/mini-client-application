@@ -1,0 +1,23 @@
+fork EXIT 0 (0s)
+rootpubget EXIT 0 (1s)
+gen_check_all EXIT 0 (369s)
+test EXIT 0 (7s)
+lint EXIT 0 (1s)
+arch EXIT 0 (2s)
+sim EXIT 0 (7s)
+format EXIT 0 (4s)
+provenance EXIT 0 (2s)
+mcgen_gates EXIT 0 (305s)
+perf_unittest EXIT 0 (48s)
+loc_tests EXIT 0 (5s)
+wire EXIT 0 (2s)
+buildgen EXIT 0 (2s)
+checkall EXIT 0 (4s)
+lintall EXIT 0 (2s)
+fixtures EXIT 0 (1s)
+gencheck EXIT 0 (5s)
+dirty files: 0
+Executed 0 out of 429 tests: 429 tests pass.
+**PASS T-0065-AC5**
+rc=0
+Run on a clone of 571ee470 (the branch HEAD then), output base /tmp/mc-ob-T-0091-gates.
