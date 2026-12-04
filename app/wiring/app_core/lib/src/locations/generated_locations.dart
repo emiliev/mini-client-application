@@ -133,6 +133,36 @@ abstract final class GeneratedLocations {
   /// news_feed's flow, in chronicle_wiring.
   static const String newsFeed = '/news-feed';
 
+  /// community_comments's flow, in commerce_wiring.
+  static const String communityComments = '/community-comments';
+
+  /// community_leaderboard's flow, in commerce_wiring.
+  static const String communityLeaderboard = '/community-leaderboard';
+
+  /// community_review_compose's flow, in commerce_wiring.
+  static const String communityReviewCompose = '/me/community-review-compose';
+
+  /// community_reviews's flow, in commerce_wiring.
+  static const String communityReviews = '/community-reviews';
+
+  /// store_catalog's flow, in commerce_wiring.
+  static const String storeCatalog = '/store-catalog';
+
+  /// store_checkout's flow, in commerce_wiring.
+  static const String storeCheckout = '/me/store-checkout';
+
+  /// store_order_details's flow, in commerce_wiring.
+  static String storeOrderDetails(int id) => '/store-order-details/$id';
+
+  /// store_orders's flow, in commerce_wiring.
+  static const String storeOrders = '/store-orders';
+
+  /// store_product_details's flow, in commerce_wiring.
+  static String storeProductDetails(int id) => '/store-product-details/$id';
+
+  /// store_promotions's flow, in commerce_wiring.
+  static const String storePromotions = '/store-promotions';
+
   /// insights_reading_stats's flow, in library_wiring.
   static const String insightsReadingStats = '/insights-reading-stats';
 
@@ -198,4 +228,14 @@ abstract final class GeneratedFlows {
   /// ended without one).
   static Future<String?> comicsFilterPicker(GoRouter router) =>
       AppFlows.open<String>(router, GeneratedLocations.comicsFilterPicker);
+
+  /// Opens community_review_compose's flow and waits for its result (null when it
+  /// ended without one).
+  static Future<String?> communityReviewCompose(GoRouter router) =>
+      AppFlows.open<String>(router, GeneratedLocations.communityReviewCompose);
+
+  /// Opens store_checkout's flow and waits for its result (null when it
+  /// ended without one).
+  static Future<String?> storeCheckout(GoRouter router) =>
+      AppFlows.open<String>(router, GeneratedLocations.storeCheckout);
 }

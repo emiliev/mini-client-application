@@ -34,6 +34,7 @@ List<RouteBase> get wiringRoutes => [
   ...chronicleRoutes,
   ...chronicleGeneratedRoutes,
   ...commerceRoutes,
+  ...commerceGeneratedRoutes,
   ...libraryRoutes,
   ...libraryGeneratedRoutes,
   ...accountRoutes,
@@ -113,6 +114,28 @@ const List<CatalogueEntry> catalogueEntries = [
   CatalogueEntry(module: 'events_search', location: '/events-search'),
   CatalogueEntry(module: 'news_article', location: '/news-article/450054'),
   CatalogueEntry(module: 'news_feed', location: '/news-feed'),
+  CatalogueEntry(module: 'community_comments', location: '/community-comments'),
+  CatalogueEntry(
+    module: 'community_leaderboard',
+    location: '/community-leaderboard',
+  ),
+  CatalogueEntry(
+    module: 'community_review_compose',
+    location: '/me/community-review-compose',
+  ),
+  CatalogueEntry(module: 'community_reviews', location: '/community-reviews'),
+  CatalogueEntry(module: 'store_catalog', location: '/store-catalog'),
+  CatalogueEntry(module: 'store_checkout', location: '/me/store-checkout'),
+  CatalogueEntry(
+    module: 'store_order_details',
+    location: '/store-order-details/550008',
+  ),
+  CatalogueEntry(module: 'store_orders', location: '/store-orders'),
+  CatalogueEntry(
+    module: 'store_product_details',
+    location: '/store-product-details/540018',
+  ),
+  CatalogueEntry(module: 'store_promotions', location: '/store-promotions'),
   CatalogueEntry(
     module: 'insights_reading_stats',
     location: '/insights-reading-stats',

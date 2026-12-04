@@ -7,12 +7,49 @@
     "lib/commerce_wiring.dart",
     "lib/src/di/commerce_wiring_di_initializer.dart",
     "lib/src/di/di_initializer.dart",
+    "lib/src/routes/commerce_generated_routes.dart",
+    "lib/src/routes/commerce_generated_targets.dart",
     "lib/src/routes/route_targets.dart",
     "lib/src/routes/route_targets_impl.dart",
     "lib/src/routes/store_routes.dart",
-    "pubspec.yaml"
+    "pubspec.yaml",
+    "test/generated_routes_test.dart"
   ],
-  "modules": [],
-  "owned": {},
+  "modules": [
+    "community_comments",
+    "community_leaderboard",
+    "community_review_compose",
+    "community_reviews",
+    "store_catalog",
+    "store_checkout",
+    "store_order_details",
+    "store_orders",
+    "store_product_details",
+    "store_promotions"
+  ],
+  "owned": {
+    "lib/src/navigators/community_comments_navigator_impl.dart": "0c0ae4ac79f385448c675be341ee118ddb13dd42a79a1237f4abecc6860c9300",
+    "lib/src/navigators/community_leaderboard_navigator_impl.dart": "0c67e515c4ec20f2d97e4a1c33fbfc63b6211b634814b768a2c9ac6091ed4994",
+    "lib/src/navigators/community_review_compose_navigator_impl.dart": "08ca7e0c8ef3ef5e372aba8f486b7a8bd4041ecf3ad4730e8276d6c1ca8474dc",
+    "lib/src/navigators/community_reviews_navigator_impl.dart": "f5dca2bfbab8027b2e6208685e614810c117909265985ed93f15d6d0595ed6d2",
+    "lib/src/navigators/store_catalog_navigator_impl.dart": "e63a6f951d0ccfce54396487b9a4645bc9994807b1a4202a16ae5e58a2e912f1",
+    "lib/src/navigators/store_checkout_navigator_impl.dart": "e9859157bf67c491f2dedf924a70d1261df8d153cc8accfd0322021de207cf07",
+    "lib/src/navigators/store_order_details_navigator_impl.dart": "5d85ecbea6442df128f99dbe31c8e644932f46f4c744be0a548bc6e5f7e36b06",
+    "lib/src/navigators/store_orders_navigator_impl.dart": "07d8aa08105be36eccccce6fcbcc1d9e0f53be1c86b376a373a07a6471950b63",
+    "lib/src/navigators/store_product_details_navigator_impl.dart": "4dff45a756c9f58064e90f26521be7468f18c5b1926fab0f50744a2dcf2c4648",
+    "lib/src/navigators/store_promotions_navigator_impl.dart": "d324d463a826099e7d8cbfcb231592a5d1683c84334075da5ecf6100e080abf9"
+  },
+  "deps": [
+    "community_comments",
+    "community_leaderboard",
+    "community_review_compose",
+    "community_reviews",
+    "store_catalog",
+    "store_checkout",
+    "store_order_details",
+    "store_orders",
+    "store_product_details",
+    "store_promotions"
+  ],
   "spec": "routes.yaml"
 }

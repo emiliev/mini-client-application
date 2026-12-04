@@ -33,6 +33,10 @@ workspace:
   - feature/comics/comics_release_calendar
   - feature/comics/comics_search
   - feature/comics/comics_variants
+  - feature/community/community_comments
+  - feature/community/community_leaderboard
+  - feature/community/community_review_compose
+  - feature/community/community_reviews
   - feature/creators/creators_bibliography
   - feature/creators/creators_details
   - feature/creators/creators_list
@@ -72,7 +76,13 @@ workspace:
   - feature/settings/settings_language
   - feature/settings/settings_notifications
   - feature/settings/settings_privacy
+  - feature/store/store_catalog
+  - feature/store/store_checkout
   - feature/store/store_home
+  - feature/store/store_order_details
+  - feature/store/store_orders
+  - feature/store/store_product_details
+  - feature/store/store_promotions
   - feature/stories/stories_arcs
   - feature/stories/stories_details
   - feature/stories/stories_list
