@@ -1,14 +1,22 @@
 """Scenario runner, lite (T-0082; plan 04 §5, §6). Python 3.9 stdlib; run as `python3 -I`.
 
-  python3 -I tool/perf/run_matrix.py resolve  --run-id ID            # expected sets, before measuring
-  python3 -I tool/perf/run_matrix.py run      --run-id ID --cells G…  # timed cells (needs a perf window)
+  python3 -I tool/perf/run_matrix.py resolve  --run-id ID [--tree REF]   # expected sets, before measuring
+  python3 -I tool/perf/run_matrix.py run      --run-id ID --tree REF --cells G…  # timed (a perf window)
+  python3 -I tool/perf/run_matrix.py ab       --run-id ID --base REF --head REF …  # ABBA, two clones
+  python3 -I tool/perf/run_matrix.py regen-check --run-id ID --tree REF  # the regenerating edits
   python3 -I tool/perf/run_matrix.py revert-all                        # emergency: restore edited files
+
+T-0089: `--tree REF` builds a private clone of REF made under a run-owned directory (removed at the
+end), never the checkout; every record carries the ref and the commit read from the clone, and a build
+whose tree moved or is another commit fails its cell. Timed `run`s require it.
 
 Cell groups (`--cells`):
   series:B1 … series:B4   warm server: clean (unmeasured), N ×5, NR ×3, then each edit: one warm-up
                           variant and `repeats` measured variants (B1 E01 ×10 is the noise cell)
+  devsession:B1           E01 and E03 with nothing running, with the task's Simulator and the app
+                          running (the resident load sampled on its own), and with nothing again
   e16:B1, e16:B3          E16 control: apply E01, build, revert, build with a private disk cache
-  clean:B1:D …            `--batch`, fresh output base, no disk cache, ×3
+  clean:B1:D …            fresh server, fresh output base, no disk cache, ×3
   o1                      two clones at different paths share a fresh disk cache; B1 and B3 clean
 
 Every Bazel call goes through tool/bazelw with its own output base under /tmp/mc-perf-T-0082-*, and
@@ -340,9 +348,13 @@ def build_argv(bz, build, arm, d, explain=False, disk_cache=None, extra=(), bare
 
 
 def run_build(bz, build, arm, d, perf_lock=None, explain=False, disk_cache=None, classes=None,
-              keep_outputs=False, poll=1.0, bare=False):
+              keep_outputs=False, poll=1.0, bare=False, resident_fn=None):
     """One measured Bazel invocation. Returns the stats dict (also written to d/stats.json).
     `bare`: no profile, BEP or exec log (the instrument-overhead control).
+    `resident_fn` (T-0089, the dev-session cell): a callable returning the root pids of a resident
+    load (the task's Simulator and the app). Its tree is sampled on its own (`resident` in the
+    stats: peak, mean, CPU, and the peak of Bazel tree + resident summed per sample); it is neither
+    part of the Bazel tree's numbers nor foreign CPU.
     If `d` already holds a measurement (a re-run under the same run id), a fresh `d-aN` is used."""
     d = fresh_dir(d)
     argv = build_argv(bz, build, arm, d, explain, disk_cache, bare=bare)
@@ -363,9 +375,15 @@ def run_build(bz, build, arm, d, perf_lock=None, explain=False, disk_cache=None,
         return r + ([s] if s else [])
 
     smp = samplermod.Sampler(roots, d, classes=classes, keep_argv=True)
-    watch = ForeignCpuWatch(lambda: smp._tree)
+    res = None
+    if resident_fn:
+        res = samplermod.Sampler(resident_fn, os.path.join(d, "resident"), classes=RESIDENT_CLASSES,
+                                 group="resident", keep_argv=True)
+    watch = ForeignCpuWatch(lambda: smp._tree | (res._tree if res else set()))
     ev0 = len(perf_lock.events) if perf_lock else 0
     log = open(os.path.join(d, "bazel.log"), "w")
+    if res:
+        res.start()
     smp.start()
     t0 = time.time()
     p = subprocess.Popen(argv, cwd=bz.repo, stdout=log, stderr=subprocess.STDOUT, env=bz.env)
@@ -392,6 +410,7 @@ def run_build(bz, build, arm, d, perf_lock=None, explain=False, disk_cache=None,
     srv_after = bz.server_pid()
     cpu_srv = (tree_cpu(srv_after) - cpu_srv0) if srv_after else 0.0
     peaks = smp.stop()
+    res_stats = resident_stats(smp, res.stop(), res) if res else None
     cpu_client = ru.ru_utime + ru.ru_stime
     cont = (perf_lock.events[ev0:] if perf_lock else []) + watch.events
     power1 = power_state()
@@ -408,7 +427,8 @@ def run_build(bz, build, arm, d, perf_lock=None, explain=False, disk_cache=None,
              "helper_max_cores": dict(watch.helper_max_cores),
              "sampler_t0": smp._t0, "dir": d, "bare": bare, "tree_commit": head1,
              "tree_moved": [head0, head1] if head0 != head1 else None,
-             "exec_log_present": bare or os.path.exists(os.path.join(d, "exec.json"))}
+             "exec_log_present": bare or os.path.exists(os.path.join(d, "exec.json")),
+             "resident": res_stats}
     stats.update(derive(d, peaks, smp, keep_outputs))
     # Issue 1: everything the report needs is fixed in the record at measure time, so a re-run that
     # reuses a cell name can never pair an old record with new raw files.
@@ -419,6 +439,37 @@ def run_build(bz, build, arm, d, perf_lock=None, explain=False, disk_cache=None,
     with open(os.path.join(d, "stats.json"), "w") as f:
         json.dump(stats, f, indent=1, sort_keys=True)
     return stats
+
+
+# The resident load of a dev session (T-0089): the app, then the Simulator's own processes.
+RESIDENT_CLASSES = [["app", ["mini_client_ios"]],
+                    ["springboard", ["SpringBoard"]],
+                    ["simulator", ["launchd_sim", "CoreSimulator", "RuntimeRoot"]]]
+
+
+def resident_stats(smp, rpeaks, res):
+    """The resident load beside one build: its own peak and mean Σfootprint, its CPU, and the peak
+    over time of Bazel tree + resident (samples paired by wall-clock time, nearest neighbour)."""
+    rows = res.tree  # (t, Σfp, Σrss, n), t relative to res._t0
+    if not rows:
+        return {"peak_footprint": 0, "mean_footprint": 0, "samples": 0, "total_peak_footprint": None}
+    off = res._t0 - smp._t0
+    rt = [(t + off, fp) for t, fp, _r, _n in rows]
+    j, total = 0, 0
+    for t, fp, _r, _n in smp.tree:
+        while j + 1 < len(rt) and abs(rt[j + 1][0] - t) <= abs(rt[j][0] - t):
+            j += 1
+        total = max(total, fp + rt[j][1])
+    cpu = {}
+    for _t, p, _pp, _c, _fp, _rss, cpu_s in res.rows:
+        cpu.setdefault(p, [cpu_s, cpu_s])[1] = cpu_s
+    return {"peak_footprint": max(fp for _t, fp in rt),
+            "mean_footprint": int(sum(fp for _t, fp in rt) / len(rt)), "samples": len(rt),
+            "total_peak_footprint": total or None,
+            "class_peak_footprint": {k: v["peak_footprint"]
+                                     for k, v in (rpeaks or {}).get("by_class", {}).items()},
+            "cpu_s": round(sum(b - a for a, b in cpu.values()), 2),
+            "top_processes": (rpeaks or {}).get("top_processes", [])[:8]}
 
 
 def derive(d, peaks, smp, keep_outputs=False):
@@ -487,6 +538,7 @@ class Run:
         self.invocation = "%d-%d" % (int(time.time() * 1000), os.getpid())
         # T-0089 (--tree): the ref asked for and the commit of the private clone that is built.
         self.tree = None  # {"ref", "commit", "root"} when the run builds a private clone
+        self.extra_own_pids = []  # the dev-session cell's own launchd_sim: never an intruder
         self.dir = os.path.join(OUT_ROOT, run_id)
         os.makedirs(self.dir, exist_ok=True)
         self.editor = editsmod.Editor(repo, os.path.join(self.dir, editsmod.STATE_NAME))
@@ -544,7 +596,7 @@ class Run:
                 "actions_executed", "action_cache_hits", "inputs_total", "max_inputs",
                 "exec_wall_s_by_mnemonic", "spawn_runners", "top_processes", "helper_cpu_s",
                 "pairs_executed", "wall_precise_s", "launch_s", "helper_max_cores",
-                "exec_log_present", "bare", "tree_commit", "tree_moved")
+                "exec_log_present", "bare", "tree_commit", "tree_moved", "resident")
         out = {k: s.get(k) for k in keep}
         if s.get("dir"):
             out["dir"] = os.path.relpath(s["dir"], self.dir)
@@ -697,6 +749,105 @@ def run_e16(run, build, perf_lock, repeats=5, arm="D"):
         bz.shutdown()
         rm_tree(ob)
         rm_tree(dc)
+
+
+DEV_EDITS = ("E01", "E03")
+DEV_PHASES = ("quiet", "dev", "quiet2")  # quiet twin, resident load, quiet twin again (drift control)
+
+
+def find_ipa(output_base):
+    import glob
+    hits = sorted(glob.glob(os.path.join(output_base, "execroot", "_main", "bazel-out", "*", "bin",
+                                         "app", "mini_client", "mini_client_ios.ipa")))
+    if not hits:
+        raise SeriesFailure("no mini_client_ios.ipa in %s" % output_base)
+    return hits[-1]
+
+
+def run_devsession(run, perf_lock, edit_ids=DEV_EDITS, repeats=3, sim_factory=None,
+                   install_and_launch=None, settle_s=20):
+    """T-0089 item 8, plan 04 B5 and §7's resident load: B1 edits while the task's Simulator and the
+    app run, against the same edits with nothing running, on one warm server.
+
+    Order: clean (unmeasured), a null build that must execute 0 actions, one warm-up variant per
+    edit; then `repeats` fresh variants of each edit per phase: `quiet` (no Simulator), `dev`
+    (`mc-T-0089-perf` booted, the app this build produced installed and launched; its tree is the
+    resident load, sampled apart from Bazel's), `quiet2` (Simulator deleted again). Records:
+    `B1-D-<edit>-<phase>`; a dev record's `stats.resident` has the resident peak and the total
+    (Bazel tree + resident) peak. Hot reload is not measured: the rules' dev tool is gone (plan 06
+    delta 17), so a dev-session edit is a rebuild."""
+    import appmem as appmemmod
+    build, arm = "B1", "D"
+    ob = OB_PREFIX + "%s-%s-dev" % (run.id, build)
+    rm_tree(ob)
+    bz = Bazel(ob, run.repo, startup=ARMS[arm][0])
+    sim = (sim_factory or appmemmod.Simulator)()
+    roots = []
+    k = {}
+
+    def launch(udid, ipa):
+        app = appmemmod.unpack(ipa, run.cell_dir(build + "-" + arm, "dev", "app-bundle"))
+        appmemmod.simctl("install", udid, app)
+        out = appmemmod.simctl("launch", udid, appmemmod.BUNDLE_ID)
+        return int(out.strip().rsplit(":", 1)[-1])
+
+    try:
+        s = run_build(bz, build, arm, run.cell_dir(build + "-" + arm, "dev", "clean"), perf_lock,
+                      classes=run.classes)
+        require_ok(s, "dev session clean build")
+        s = run_build(bz, build, arm, run.cell_dir(build + "-" + arm, "dev", "null"), perf_lock,
+                      explain=True, classes=run.classes)
+        require_ok(s, "dev session null build")
+        check_null(s, "dev session null build")
+        ipa = find_ipa(ob)
+        for eid in edit_ids:
+            k[eid] = 1
+            apply_edit(run.editor, editsmod.EDITS[eid], 1)
+            require_ok(run_build(bz, build, arm, run.cell_dir(build + "-" + arm, "dev", eid, "warmup"),
+                                 perf_lock, explain=True, classes=run.classes), "dev %s warm-up" % eid)
+        for phase in DEV_PHASES:
+            if phase == "dev":
+                udid = sim.create()
+                pid = (install_and_launch or launch)(udid, ipa)
+                time.sleep(settle_s)
+                lsim = appmemmod.launchd_sim_pid(udid)
+                roots[:] = [lsim] if lsim else []
+                run.extra_own_pids[:] = roots  # our own Simulator is not an intruder
+                run.record({"cell": "%s-%s-dev-resident" % (build, arm), "udid": udid, "app_pid": pid,
+                            "launchd_sim": lsim, "app": appmemmod.footprint(pid) if pid else None,
+                            "simulator": appmemmod.simulator_memory(udid, pid)})
+            elif phase == "quiet2":
+                sim.delete()
+                roots[:] = []
+                run.extra_own_pids[:] = []
+            for eid in edit_ids:
+                for i in range(repeats):
+                    k[eid] += 1
+                    regen = apply_edit(run.editor, editsmod.EDITS[eid], k[eid])
+                    st = run_build(bz, build, arm,
+                                   run.cell_dir(build + "-" + arm, "dev", phase, eid, "v%d" % k[eid]),
+                                   perf_lock, explain=True, classes=run.classes,
+                                   resident_fn=(lambda: list(roots)) if phase == "dev" else None)
+                    require_ok(st, "dev %s %s v%d" % (phase, eid, k[eid]))
+                    rec = dict({"cell": "%s-%s-%s-%s" % (build, arm, eid, phase), "repeat": i,
+                                "variant": k[eid], "stats": run.lean(st)}, **regen)
+                    if st["contaminated"] and not (run.smoke or run.counts_only):
+                        rec = dict(rec, discarded="contaminated", contamination=st["contamination"])
+                    run.record(rec)
+        run.editor.revert_all()
+        s = run_build(bz, build, arm, run.cell_dir(build + "-" + arm, "dev", "restore"), perf_lock,
+                      classes=run.classes)
+        require_ok(s, "dev session restore build")
+        s = run_build(bz, build, arm, run.cell_dir(build + "-" + arm, "dev", "restore-null"), perf_lock,
+                      explain=True, classes=run.classes)
+        require_ok(s, "dev session null build after the restore")
+        check_null(s, "dev session null build after the series was reverted")
+    finally:
+        run.editor.revert_all()
+        run.extra_own_pids[:] = []
+        sim.delete()
+        bz.shutdown()
+        rm_tree(ob)
 
 
 def du_kb(path):
@@ -1187,7 +1338,8 @@ def resolve(run_id, repo=REPO, tree=None, clone_fn=None):
         pairs = {b: aquery_pairs(bz, b) for b in BUILDS}
         out = {"bench_version": BENCH_VERSION, "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
                "groups": editsmod.GROUPS, "edits": {}, "terms": {}, "pair_counts": {},
-               "rules": editsmod.RULES, "commit": git_head(repo),
+               "rules": editsmod.RULES, "bounds_version": editsmod.BOUNDS_VERSION,
+               "commit": git_head(repo),
                "tree": {"ref": run.tree["ref"], "commit": run.tree["commit"]} if run.tree else None}
         for b, ps in pairs.items():
             out["pair_counts"][b] = len(ps)
@@ -1313,9 +1465,26 @@ def non_exclusive_lock(own, probe=True):
 LOCK_PATH = lockmod.LOCK_PATH
 
 
+def use_bounds(run, path):
+    """T-0089-AC1: the K4 bounds come from a committed file (written and committed before the edit
+    cells run), copied into the run with its SHA-256; minimality is computed against it."""
+    with open(path, "rb") as f:
+        raw = f.read()
+    data = json.loads(raw)
+    if data.get("bounds_version") != editsmod.BOUNDS_VERSION:
+        raise ValueError("%s has bounds_version %s; this corpus is %s" % (
+            path, data.get("bounds_version"), editsmod.BOUNDS_VERSION))
+    data["source"] = {"path": os.path.relpath(os.path.abspath(path), REPO),
+                      "sha256": hashlib.sha256(raw).hexdigest()}
+    with open(os.path.join(run.dir, "expected.json"), "w") as f:
+        json.dump(data, f, indent=1, sort_keys=True)
+    run.expected = data
+    return data
+
+
 def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, n_nr=NR_REPEATS,
               clean_repeats=CLEAN_REPEATS, smoke=False, counts_only=False, ab_opts=None,
-              shared_machine=False, tree=None, clone_fn=None, sim_device=None):
+              shared_machine=False, tree=None, clone_fn=None, sim_device=None, bounds=None):
     if any(c.partition(":")[0] == "ab" for c in cells) and not (ab_opts or {}).get("base_ref"):
         # P-135 d: `run --cells ab` has no base ref; the `ab` subcommand is the way in.
         print("REFUSED: the A/B cell needs a base ref: use `run_matrix.py ab --run-id ID --base REF "
@@ -1328,6 +1497,8 @@ def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, 
         # Timed cells keep the exclusive-machine gate exactly as it is.
         raise ValueError("--shared-machine is only accepted together with --counts-only")
     run.shared_machine = shared_machine
+    if bounds:
+        use_bounds(run, bounds)
     if tree:
         try:
             setup_tree(run, tree, clone_fn)
@@ -1382,7 +1553,7 @@ def _run_cells(run, cells, repeats, edits_filter, n_null, n_nr, clean_repeats, s
         own_bases = own
 
         def own_pids():
-            pids = []
+            pids = list(run.extra_own_pids)
             for ob in list(own_bases):
                 p = lockmod.server_pid(ob)
                 if p:
@@ -1400,6 +1571,15 @@ def _run_cells(run, cells, repeats, edits_filter, n_null, n_nr, clean_repeats, s
                     ids = SERIES_EDITS[b] if not edits_filter else [e for e in SERIES_EDITS[b]
                                                                     if e in edits_filter]
                     run_series(run, b, "D", lk, ids, repeats, n_null, n_nr)
+                elif kind == "devsession":
+                    if rest not in ("", "B1"):
+                        raise SeriesFailure("the dev-session cell is B1 only (plan 04 B5)")
+                    ob = OB_PREFIX + "%s-B1-dev" % run.id
+                    own_bases.extend([ob, os.path.realpath(ob)])
+                    ids = [e for e in DEV_EDITS if not edits_filter or e in edits_filter]
+                    run_devsession(run, lk, ids, repeats or 3,
+                                   sim_factory=(lambda: __import__("appmem").Simulator(device=sim_device))
+                                   if sim_device else None)
                 elif kind == "e16":
                     ob = OB_PREFIX + "%s-%s-e16" % (run.id, rest)
                     own_bases.extend([ob, os.path.realpath(ob)])
@@ -1443,6 +1623,37 @@ def _run_cells(run, cells, repeats, edits_filter, n_null, n_nr, clean_repeats, s
     return 0
 
 
+def regen_check(run_id, tree, clone_fn=None, verify_fn=None):
+    """T-0089-AC1 evidence (runs the code generators, no Bazel): on a private clone of `tree`, every
+    regenerating edit applies, regenerates (timed), passes `tool/gen.sh --check`, reverts byte for
+    byte and passes `--check` again. Untimed: the regeneration times are tooling numbers."""
+    run = Run(run_id)
+    setup_tree(run, tree, clone_fn)
+    log_path = os.path.join(run.dir, "regen-check.log")
+    lines = []
+
+    def log(msg):
+        lines.append(msg)
+        print(msg)
+        with open(log_path, "a") as f:
+            f.write(msg + "\n")
+    try:
+        log("tree %s = %s, clone %s" % (tree, run.tree["commit"], run.repo))
+        if verify_fn is None:
+            p = subprocess.run(["fvm", "dart", "pub", "get", "--offline"], cwd=run.repo,
+                               capture_output=True, text=True)
+            log("fvm dart pub get --offline: exit %d" % p.returncode)
+        problems = (verify_fn or editsmod.verify_regen)(run.repo, log=log)
+        for pr in problems:
+            log("PROBLEM: " + pr)
+        log("RESULT: %s" % ("OK" if not problems else "%d problem(s)" % len(problems)))
+        return 0 if not problems else 1
+    finally:
+        dirty = teardown_tree(run)
+        if dirty:
+            log("PROBLEM: clone not clean at teardown: %s" % dirty[:10])
+
+
 TREE_HELP = ("build a private clone of this git ref (made under a run-owned directory, removed at "
              "the end), never the checkout; every record carries the commit read from the clone. "
              "Required for timed runs")
@@ -1454,6 +1665,7 @@ def main(argv=None):
     r = sub.add_parser("resolve")
     r.add_argument("--run-id", required=True)
     r.add_argument("--tree", default=None, help="resolve on a private clone of this ref")
+    r.add_argument("--out", default=None, help="also write the bounds here (to commit)")
     r = sub.add_parser("run")
     r.add_argument("--run-id", required=True)
     r.add_argument("--cells", nargs="+", required=True)
@@ -1472,6 +1684,8 @@ def main(argv=None):
     r.add_argument("--smoke", action="store_true",
                    help="untimed smoke: no exclusive lock; numbers are never reported")
     r.add_argument("--sim-device", default=None, help="devsession: the simulator device type")
+    r.add_argument("--bounds", default=None,
+                   help="a committed bounds file (tool/perf/bounds/*.json) for K4 minimality")
     b = sub.add_parser("ab", help="ABBA A/B: --base (A) against --head (B), two private clones")
     b.add_argument("--run-id", required=True)
     b.add_argument("--base", required=True, help="side A: a git ref (the 'before')")
@@ -1489,8 +1703,14 @@ def main(argv=None):
     b.add_argument("--smoke", action="store_true", help="untimed: proves the tooling only")
     b.add_argument("--counts-only", action="store_true")
     b.add_argument("--shared-machine", action="store_true")
+    g = sub.add_parser("regen-check", help="the regenerating edits on a private clone (runs the "
+                                           "code generators, no Bazel, untimed)")
+    g.add_argument("--run-id", required=True)
+    g.add_argument("--tree", required=True)
     sub.add_parser("revert-all")
     a = ap.parse_args(argv)
+    if a.cmd == "regen-check":
+        return regen_check(a.run_id, a.tree)
     if a.cmd == "ab":
         clean = None if a.clean is None else [tuple(c.split(":", 1)) if ":" in c else (c, "D")
                                               for c in a.clean]
@@ -1509,6 +1729,10 @@ def main(argv=None):
             return 2
     if a.cmd == "resolve":
         out = resolve(a.run_id, tree=a.tree)
+        if a.out:
+            with open(a.out, "w") as f:
+                json.dump(out, f, indent=1, sort_keys=True)
+                f.write("\n")
         print(json.dumps({e: {b: (len(v["lo"]), len(v["hi"])) for b, v in bs.items()}
                           for e, bs in out["edits"].items()}, indent=1))
         return 0
@@ -1521,7 +1745,7 @@ def main(argv=None):
         try:
             return run_cells(a.run_id, a.cells, a.repeats, a.edits, a.n_null, a.n_nr, a.clean_repeats,
                              a.smoke, a.counts_only, shared_machine=a.shared_machine, tree=a.tree,
-                             sim_device=a.sim_device)
+                             sim_device=a.sim_device, bounds=a.bounds)
         except lockmod.LockBusy as e:
             print("REFUSED: %s" % e, file=sys.stderr)
             return 2

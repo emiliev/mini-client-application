@@ -1,0 +1,18 @@
+tree origin/main = f9c92c3735ca330c5d5e9dc94bd8d447b1c0837f, clone /tmp/mc-perf-T-0082-T0089-regen-check-1-tree/src
+fvm dart pub get --offline: exit 0
+E07 v1: tool/gen.sh feature/trivia/trivia_quiz 86.5 s, exit 0, changed feature/trivia/trivia_quiz/lib/src/domain/model/trivia_dto.freezed.dart, feature/trivia/trivia_quiz/lib/src/domain/model/trivia_dto.g.dart
+E07 v1: tool/gen.sh --check after apply: exit 0 (41.0 s)
+E07 v2: tool/gen.sh feature/trivia/trivia_quiz 33.9 s, exit 0, changed feature/trivia/trivia_quiz/lib/src/domain/model/trivia_dto.freezed.dart, feature/trivia/trivia_quiz/lib/src/domain/model/trivia_dto.g.dart
+E07 v2: tool/gen.sh --check after apply: exit 0 (39.1 s)
+E07 revert: git status clean; tool/gen.sh --check exit 0
+E09 v1: tool/gen.sh feature/trivia/trivia_quiz 31.2 s, exit 0, changed feature/trivia/trivia_quiz/lib/src/l10n/trivia_quiz_l10n.dart, feature/trivia/trivia_quiz/lib/src/l10n/trivia_quiz_l10n_en.dart
+E09 v1: tool/gen.sh --check after apply: exit 0 (30.1 s)
+E09 v2: tool/gen.sh feature/trivia/trivia_quiz 23.6 s, exit 0, changed feature/trivia/trivia_quiz/lib/src/l10n/trivia_quiz_l10n.dart, feature/trivia/trivia_quiz/lib/src/l10n/trivia_quiz_l10n_en.dart
+E09 v2: tool/gen.sh --check after apply: exit 0 (39.1 s)
+E09 revert: git status clean; tool/gen.sh --check exit 0
+E13 v1: tool/gen.sh feature/trivia/trivia_quiz 31.9 s, exit 0, changed feature/trivia/trivia_quiz/test/feature/trivia_quiz_timer_test.dart
+E13 v1: tool/gen.sh --check after apply: exit 0 (34.2 s)
+E13 v2: tool/gen.sh feature/trivia/trivia_quiz 30.2 s, exit 0, changed feature/trivia/trivia_quiz/test/feature/trivia_quiz_timer_test.dart
+E13 v2: tool/gen.sh --check after apply: exit 0 (34.7 s)
+E13 revert: git status clean; tool/gen.sh --check exit 0
+RESULT: OK

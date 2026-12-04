@@ -387,11 +387,11 @@ def _corpus():
         probe="asset precision")
 
     # E13: BDD scenario, regenerated. A new scenario in F's timer feature that reuses existing steps;
-    # tool/gen.sh rewrites test/feature/trivia_quiz_timer_test.dart, a source of :bdd_test.
+    # tool/gen.sh rewrites test/feature/trivia_quiz_timer_test.dart, a source of :bdd_test. The
+    # `.feature` itself is no Bazel input (no target declares it since ADR-0019).
     gen = fsrc("test/feature/trivia_quiz_timer_test.dart")
     lo = [("K", F_BDD), ("IC", F_BDD), ("L", F_BDD), ("TR", F_BDD)]
-    test = {"lo": lo, "hi": lo + [("Az", F_BDD), ("Fmt", F_BDD), ("LT", F_BDD),
-                                  ("TR", direct_tests(fsrc("test/feature/trivia_quiz_timer.feature")))]}
+    test = {"lo": lo, "hi": lo + [("Az", F_BDD), ("Fmt", F_BDD), ("LT", F_BDD)]}
     E["E13"] = Edit(
         "E13", "BDD scenario", F_DIR + "/test/feature/trivia_quiz_timer.feature",
         [Append("\n  @T-0064-AC4\n"
