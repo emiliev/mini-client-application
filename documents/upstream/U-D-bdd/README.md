@@ -1,5 +1,7 @@
 # U-D-bdd (plan U-D3): `ext: hermetic bdd_widget_test generator (dart/ext/bdd)`
 
+> **Against rules_dart-v0.38.0 (T-0091): obsolete.** `dart/ext`, `builder_shim`, `dart_codegen` and the per-builder shims this draft extends are removed upstream (`33b92b7e`); stock builders, this generator's included, run in `dart_build_runner`. The patch cannot apply there (plan 06 §3) and is not in our queue (ADR-0019). Kept for the record.
+
 > **No longer in our queue (ADR-0019, T-0086, 2026-12-03).** The repository commits its generated
 > code and Bazel runs no code generator, so this patch left `third_party/rules_patches/`.
 > The patch file is kept here, unchanged: [`0003-ext-bdd-generator.patch`](0003-ext-bdd-generator.patch). It was the queue's 0003: it applies with `git am` on

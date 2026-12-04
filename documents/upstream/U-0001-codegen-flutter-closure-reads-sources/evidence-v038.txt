@@ -1,0 +1,17 @@
+# U-0001 re-test on rules_dart-v0.38.0 / rules_flutter-v0.42.0 (T-0091, 2026-12-04)
+# repro/run_v038.sh, Bazel 9.3.0, Flutter 3.47.7, macOS arm64, disk cache off. Counts only.
+
+== workspace: <tmp>
+== pub get
+== clean build
+INFO: 4 processes: 1 internal, 1 darwin-sandbox, 2 worker.
+INFO: Build completed successfully, 4 total actions
+== body edit 1 in core:  return 'item v1 $n';
+INFO: 3 processes: 1 internal, 2 worker.
+  DartBuildRunner spawns executed: {'//model_pure:gen': 1, '//model_ui:gen': 1}
+== body edit 2 in core:  return 'item v2 $n';
+INFO: 3 processes: 1 internal, 2 worker.
+  DartBuildRunner spawns executed: {'//model_pure:gen': 1, '//model_ui:gen': 1}
+== body edit 3 in core:  return 'item v3 $n';
+INFO: 3 processes: 1 internal, 2 worker.
+  DartBuildRunner spawns executed: {'//model_pure:gen': 1, '//model_ui:gen': 1}
