@@ -25,6 +25,16 @@
 6. **After ADR-0019 a `.feature` file is no Bazel target.** `bazel query` on it fails, so E13's bounds name the generated test. An ARB is an input only to `//tool/l10n_check:workspace_gate_test`. E09's regeneration rewrites both `trivia_quiz_l10n_en.dart` and the template `trivia_quiz_l10n.dart`, whose doc comments quote the English string.
 7. **A review can move a checkout under a run** (journal 2026-12-04). Every build now records the commit read from its tree before and after, and fails if the two differ. Timed runs build only private clones (`--tree`).
 
+## `budget16` under the new pins (T-0089 step 0)
+- `DartKernel` workers are now singleplex, so `--worker_max_multiplex_instances=DartKernel` has no effect. Neither does `--worker_max_instances=FlutterKernelCompile`: it no longer runs as a worker.
+- The new `DartFormat` pool is uncapped on both trees: about 0.6 GiB on `NEW`, and about 1.35 GiB at the B3/B4 peak on `OLD`.
+- **Proposal for plan 04 §7.2, not applied:**
+  - drop the two dead flags;
+  - add `--worker_max_instances=DartFormat=2`;
+  - have the worker sweep vary the singleplex `--worker_max_instances=DartKernel`.
+- For the old-against-new comparison each tree keeps its own `.bazelrc` (TL decision), so arm T means different caps on the two trees.
+- Evidence: [`step0-budget16-on-new-pins.txt`](../evidence/T-0089/step0-budget16-on-new-pins.txt).
+
 ## Implications / actions
 - AC4 as first written ("debug and profile") cannot be met on a simulator. **Decided (TL, 2026-12-04):** AC4 is the debug build on the simulator; profile and release need a device, and the TL has asked the PO (Q-014). Every table of app memory says that debug-mode memory overstates a release app's; `appmem.py` writes that caveat into every result.
 - Phase 2 should measure the Simulator's resident set on a quiet machine before reading anything into the 5.65 GiB. If it holds, plan 04 §7's 16 GB budget for a dev session must count it, and a smaller device type or runtime may be a lever worth a card.

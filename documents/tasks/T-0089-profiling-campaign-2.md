@@ -114,6 +114,23 @@ Clean builds ×3 for B1 (arms D and T), B2, B3 (arms D and T) and B4, plus the b
     - The new `DartFormat` pool (4 workers, about 0.6 GiB together) is uncapped.
     - On `OLD` the multiplex flag is the live one, so arm T means different caps on the two trees.
 
+- 2026-12-04 (Engineer, step 0 review round; TL `/code-review` low of `origin/main...6091787f`). The tests are in `tool/perf/tests/test_t0089_ac1_classes.py`.
+  1. **`resolve` fails on a missing label** unless the bounds file declares it absent.
+     - `--expect-absent LABEL` writes the label into `expected_absent`; any other missing label fails, naming the term and the label (`test_T_0089_AC1_only_a_declared_absent_label_resolves_to_empty`).
+     - Both files were re-resolved, with rebuilt sets byte-identical to v4. Only `old-pins-f676eb0.json` declares a label: the E13 `.feature`.
+  2. **`classes_check --reclassify-all` only refines:** it never moves a classified process into `other` or `dart_other` (`test_T_0089_AC1_reclassify_all_never_moves_a_classified_process_into_dart_other`).
+  3. **Argv is matched per incarnation:** the sampler records each incarnation's start time and sample window, and `classes_check` matches a peak row to the incarnation alive then. On older runs, a pid listed twice is not re-classified (`test_T_0089_AC1_a_reused_pid_never_takes_another_incarnations_argv`).
+  - Nit, done: `other_processes` caps `other` and `dart_other` separately, `other` first (`test_T_0089_AC1_sampler_reports_incarnations_and_caps_other_apart`).
+  - **Re-check:** the `other` shares are unchanged (`NEW` smoke 0.00/0.00 % and 0.25/0.64 %, clean 0.14/0.36 %, `OLD` 0.17/0.25 %; overall/worst).
+  - **New:** the dry run's side A names `OLD`'s former ~1.4 GiB of `dart_other`. It is the `DartFormat` workers (about 1.35 GiB at the B3/B4 peak, arm T included, since `budget16` caps them on neither tree) and `kernel_link`.
+  - **The stray Bazel server was not from `tool/perf`.** I ran each Bazel-using test module alone (`test_ac1_flags`, `test_ac3_env`, `test_ac4_execlog`, `test_ac5_profile`) and none left a server. All of them run in a copy of `testdata/genrule_ws`, with output bases under `/tmp` (`/tmp/mc-perf-flags-<pid>`, `/tmp/mc-t0016-ws-*/obase`), and shut them down. The stray server's workspace was the TL worktree root on its default output base, which no `tool/perf` test uses. The merge gates' Bazel calls all pass `--output_base=$OB`; the source is still open.
+  - **These tests still use the bare Homebrew `bazel` 9.2.0, on purpose.** Under `tool/bazelw`, bazelisk would pick a Bazel version for the genrule workspace (which has no `.bazelversion`) from the network, and the AC1 and AC5 tests check that version's flag and command set. Left as is.
+  - **Dedicated checkout: nothing assumes the usual one.**
+    - `REPO` and `perf-out` come from the script's own location, and edit states record their tree.
+    - Machine-wide, by design: the lock `/tmp/mc-perf.lock`, the scratch prefixes `/tmp/mc-perf-T-0082-<run id>` and `/tmp/mc-ob-T-0089-appmem-<run id>` (so run ids must be unique across checkouts), and the simulator name `mc-T-0089-perf` (one at a time).
+    - `--tree` and `--base`/`--head` refs resolve in the checkout that runs the tool, so use the fixed commits.
+    - `appmem.py`'s app build uses the shared disk cache: it measures the app, not the build.
+
 ### Phase 2 commands (final; for the TL: AC power, lid open, nothing else running, from a worktree nothing else uses)
 `OLD` = `f676eb0b`, `NEW` = `f35ec4eb`, both fixed commits. Estimates are for a quiet machine, scaled from F-0089, the 2026-12-04 previews and the untimed regeneration (about 21 s per E07/E09 variant), and include the 60 s cool-downs. No invocation should run past about 100 min. Use a fresh `--run-id` for each.
 
@@ -131,8 +148,10 @@ Clean builds ×3 for B1 (arms D and T), B2, B3 (arms D and T) and B4, plus the b
 | 10 | New tree in depth, B4 series (10) | `… --run-id <id>-s-b4 … --cells series:B4` | ~55 min |
 
 - Rows 1 to 4 replace the lost "before" point.
+- **Arm T (TL decision): `--config=budget16` exactly as each tree's `.bazelrc` has it**, "the capped configuration each tree ships". The caps differ, and every arm T table must say so: the multiplex `DartKernel` cap bites only on `OLD`, the singleplex `DartKernel=2` cap bites on both, and `DartFormat` is uncapped on both.
 - Rows 7 to 10 run on `NEW` with the v4 bounds.
 - The worker sweep (item 10, AC3) is designed after row 4. Under the new pins it should vary `--worker_max_instances=DartKernel` (singleplex) and `DartFormat`, not the multiplex flag ([evidence](../evidence/T-0089/step0-budget16-on-new-pins.txt)).
+- Run every window from a worktree of `origin/main` that nothing else touches (TL), with a fresh `--run-id` per invocation.
 - Every timed `run` refuses without `--tree`, and every timed run refuses while another Bazel server or simulator exists. During step 0 a server on the TL worktree's default output base was alive (pid 59699, workspace `orca/workspaces/mini-client/tang`, not started by `tool/perf`); it had exited by the end of step 0. Check `ps` for any `A-server.jar` before a window.
 - The dev-session and app-memory tools make their own simulator and delete it, also on SIGTERM.
 - If a job is killed, run `run_matrix.py revert-all` and re-run with a new `--run-id`; a re-run with the same id discards the old clone's edit state.
