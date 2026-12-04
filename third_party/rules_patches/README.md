@@ -40,7 +40,12 @@ tool/rules_fork.sh status
     )
     ```
 
-    `commit` must be the commit the archive was cut from (the tag's commit). `subdir` is optional; without it the module is the repository root. Without the comment, `check` fails and prints the format, even with an empty queue.
+    - `commit` must be the commit the archive was cut from (the tag's commit). `check` enforces this: the first url must be a release download (`…/releases/download/<tag>/…`), and `<tag>` must resolve to `commit` in the pin clone. When the clone lacks the tag, the tool fetches it once from `remote`. A bumped url with a stale comment fails, naming the tag and both commits. Bazel itself ties `integrity` to the url.
+    - `subdir` is optional; without it the module is the repository root.
+    - Values hold no spaces. For a subdirectory with a space, use `git_override(strip_prefix = …)`, which handles it.
+    - Without the comment, or with a url that names no tag, `check` fails and prints what it needs, even with an empty queue.
+  - **What `check` does with an empty queue** (the planned state after T-0091): it validates the pin's format, and it never fetches. If a fork dir or the pin cache already has the commit, it also verifies that the commit and the subdirectory exist and that the url tag is the commit. Its second output line says which of these it verified. It proves nothing about patches, because there are none.
+  - **Moving a pin to another repository** (for example `ai_rules_flutter` from `Mivr/ai_rules_flutter` to `Mivr/ai_rules_dart`): the pin cache is repointed to the remote `MODULE.bazel` names now, and the commit is fetched from there. A fork dir is used only if it already has the commit; otherwise run `checkout` again.
   - Then `checkout` (it fails naming the first patch that no longer applies), fix in the fork, `export`, and `check`.
   - **With a subdirectory**, the fork dir is the whole repository, and `.bazelrc.user` points at `<fork>/<subdir>`. Queue patches stay **relative to the module directory**: Bazel applies them after `strip_prefix`. `check` and `checkout` re-root them with `git am --directory=<subdir>`, and `export` writes them with `format-patch --relative=<subdir>`. `export` refuses a fork commit that touches files outside the subdirectory, naming them.
   - `status` prints a `form:` line (override form, remote, module subdir) only for an `archive_override` or a subdirectory. A plain `git_override` reports exactly what it did before T-0090.

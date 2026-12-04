@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Handed off for TL review (2026-12-05) |
+| Status | Fix round done, handed off for TL review (2026-12-04) |
 | Owner | crew: Engineer (Opus, reusing the T-0088 engineer) |
 | Verification | ADR-0015: `/code-review`, one fix round, TL merge gates |
 | Branch | `fleet/T-0090-rules-fork-new-layout` |
@@ -50,7 +50,7 @@
     2. Add the T-0090-AC2 and AC3 fixture tests to `tool/test/rules_fork_test.sh`: a monorepo fixture with `rules_x/`, in `git_override(strip_prefix)` and `archive_override` (a `file://` tarball) forms; an empty-queue check, a good patch, a bad patch named, an export round trip; plus one Bazel build per form proving the patches apply after `strip_prefix`.
     3. Update the README section "To move the pin", run `tool/checks/tl_merge_gates.sh`, and hand off.
   - No Bazel server was started for T-0090. No newer upstream tags were inspected yet for T-0091 (the TL names `rules_dart-v0.38.0` / `rules_flutter-v0.42.0`; not checked).
-- 2026-12-05 (Engineer, resumed):
+- 2026-12-04, later (Engineer, resumed):
   - The T-0024 suite found one behaviour change: `status` died for a module with no override, where it used to print an empty pin. Fixed; `status` now reports the empty pin as before.
   - **AC1:** `check`, `status`, `checkout`, the written `.bazelrc.user`, the fork's commit list and its tree are byte-identical to the baseline.
   - Added `tool/test/rules_fork_monorepo_test.sh` (20 cases, both forms, 2 real Bazel builds).
@@ -79,4 +79,21 @@
 | T-0090-AC3 | the same suite: `T-0090-AC3_{G,A}_checkout_overrides_module_subdir`, `_export_writes_module_relative_patch`, `_check_accepts_exported_patch`, `_checkout_replays_queue_into_subdir`, `_export_refuses_change_outside_subdir` |
 | T-0090-AC4 | `documents/evidence/T-0090/gates/summary.txt` (all gates EXIT 0, 429 tests, dirty files 0); README section updated |
 
-- **Not done:** `tool/README.md` (the `rules_fork.sh` section) still names only the T-0024 test. The task file does not list it, so it is left for the TL.
+- **Scope added by the TL in review:** `tool/README.md`, the `rules_fork.sh` section (done in the fix round).
+
+### Fix round (TL `/code-review`, 2026-12-04)
+| # | Finding | Fix | Test (`tool/test/rules_fork_monorepo_test.sh`) |
+|---|---|---|---|
+| 1 | A pin cache keeps the `origin` it was cloned from, so a pin moved to another repository fails "cannot fetch pin" | `pin_clone` repoints the cache's `origin` to the remote `MODULE.bazel` names now and fetches from that remote; a fork dir is used only if it already has the commit | `T-0090-AC2_check_repoints_stale_pin_cache_to_new_remote` |
+| 2 | With `archive_override`, nothing tied the comment's `commit` to `urls`/`integrity` | **Chosen:** the first url must be a release download (`…/releases/download/<tag>/…`), and `<tag>` must resolve to `commit` in the pin clone. **Cost:** no network when the clone has the tag; one `git fetch <remote> tag <tag>` otherwise (never for an empty queue, which reports "not verified" instead). **Not covered:** a tag force-moved upstream after the archive was cut. The archive bytes are not compared with the tree, because Bazel ties `integrity` to the url and release archives omit test directories, so a tree comparison would need an exclusion list | `T-0090-AC2_archive_bumped_url_with_stale_comment_fails_naming_both`, `_archive_url_tag_matching_comment_passes`, `_empty_queue_check_catches_stale_comment_offline`, `_archive_url_without_tag_is_refused` |
+| 3 | A move from outside the subdir into it exported a partial patch | `git log --no-renames` | `T-0090-AC3_export_refuses_move_from_outside_into_subdir` |
+| 4 | Non-ASCII paths inside the subdir were refused (C-quoted) | `git log -z`, NUL-split | `T-0090-AC3_export_accepts_non_ascii_name_in_subdir` |
+| 5 | An empty-queue `check` validated nothing | Validates the format; offline, with a local clone, checks that the commit and subdir exist and that the url tag is the commit; never fetches; a second line says what was verified | `T-0090-AC2_empty_queue_check_verifies_pin_in_local_clone`, `_says_tag_not_verified_offline`, `_fails_on_missing_subdir`, `_says_not_verified_and_never_fetches` |
+| 6 | A subdir with a space broke `git am`; `for kv in $meta` split and globbed | `AM_ARGS` array, quoted; `read -r -a` for the comment (values hold no spaces, as documented; use `git_override` for such a subdir) | `T-0090-AC2_subdir_with_space_checkout_and_check` |
+| 7 | The subdir prefix was matched as a regex | Fixed-string prefix test | `T-0090-AC3_export_subdir_prefix_is_a_fixed_string` (subdir `r.x y`, sibling `rAx y/`) |
+| 8 | The export hint was hard-coded to `git_override` | Prints the form in use | `T-0090-AC3_{G,A}_export_hint_names_the_override_form` |
+| 9 | Hand-off date | 2026-12-04 | — |
+| 10 | `tool/README.md` | Updated | — |
+
+- **AC1 after the fix round** (`T-0090-AC1_compare.txt`): `status`, `checkout`, `.bazelrc.user`, the fork's commits and its tree are IDENTICAL. `check` adds one line under the empty `ai_rules_flutter` queue, "(pin format valid; commit not verified: no local clone has pin 876e263d65ca)", which is finding 5's requested report; the first line is verbatim.
+- **Suites:** monorepo 35/35, T-0024 21/21.

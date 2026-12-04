@@ -214,6 +214,24 @@ tool/rules_fork.sh export ai_rules_dart     # fork commits (pin..HEAD) -> NNNN-s
 tool/rules_fork.sh status
 ```
 
-Test: `tool/test/rules_fork_test.sh` (local fake upstream, real Bazel, no network).
+**Pins and module directories** ([T-0090](../documents/tasks/T-0090-rules-fork-new-layout.md), plan 06):
+- **The pin is read from either override form.**
+  - `git_override(commit, remote, strip_prefix?)`: `strip_prefix` is the module's subdirectory, for example `rules_dart` in the `Mivr/ai_rules_dart` monorepo.
+  - `archive_override(urls, integrity, strip_prefix)`, with exactly one comment inside the block: `# rules_fork: remote=<git url> commit=<40-hex sha> subdir=<module dir>`.
+- **`check` ties that comment to the archive.** The url's release tag (`…/releases/download/<tag>/…`) must resolve to `commit`.
+- **With a subdirectory, the fork dir is the whole repository.**
+  - `.bazelrc.user` points at `<fork>/<subdir>`.
+  - Patches stay relative to the module directory, because Bazel applies them after `strip_prefix`. `check` and `checkout` re-root them with `git am --directory`.
+  - `export` writes them with `format-patch --relative` and refuses fork commits that touch files outside the subdirectory. That includes a move into it, and the check handles any file name.
+- **`status`** adds a `form:` line for an archive pin or a subdirectory.
+- The format, the empty-queue behaviour and how to move a pin: [third_party/rules_patches/README.md](../third_party/rules_patches/README.md) ("To move the pin").
 
-**`check` must run before merging any queue change.** `tool/rules_fork.sh check [<repo>]` replays every queued patch on the pinned commit with `git am` (strict, no fuzz) and exits non-zero naming the first bad patch. Bazel's own patcher is lenient and can silently drop a stale hunk (F-0022), so a green build proves nothing about the queue. It uses the fork dir or a pin cache (`~/.cache/mc-bazel/pins`, `MC_PIN_CACHE`) and fetches the pin only when neither has it. The TL wires it into the verify gate.
+Tests, all local with real Bazel and no network:
+- `tool/test/rules_fork_test.sh` (T-0024, fake upstream);
+- `tool/test/rules_fork_monorepo_test.sh` (T-0090, fake monorepo in both forms; a pin cache moved between remotes; a stale archive comment; renames; non-ASCII and spaced paths).
+
+**`check` must run before merging any queue change.**
+- `tool/rules_fork.sh check [<repo>]` replays every queued patch on the pinned commit with `git am` (strict, no fuzz) and exits non-zero naming the first bad patch. Bazel's own patcher is lenient and can silently drop a stale hunk (F-0022), so a green build proves nothing about the queue.
+- It uses the fork dir or a pin cache (`~/.cache/mc-bazel/pins`, `MC_PIN_CACHE`), and fetches the pin from the remote `MODULE.bazel` names now (a cache cloned from an older remote is repointed) only when neither has it.
+- With an empty queue it never fetches, and says what it could verify offline.
+- The TL wires it into the verify gate.
