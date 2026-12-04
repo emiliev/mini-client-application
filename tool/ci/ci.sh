@@ -50,7 +50,10 @@ g_mcgen() {
   done
   cd "$ROOT/tool/mcgen" || return 1
   "${dart[@]}" analyze --fatal-infos || return 1
-  "${dart[@]}" test --reporter=expanded || return 1
+  # T-0092: not the `generators` tests: they run the stock code generators (the analyze step), which
+  # need the generator packages in the pub cache; CI runs no code generator (ADR-0019). The local
+  # gate (tool/checks/T-0065-AC5_gates.sh) runs them.
+  "${dart[@]}" test --reporter=expanded --exclude-tags generators || return 1
   # T-0074: the wire-owned files and the BUILD files buildgen covers equal a
   # fresh regeneration (plan 02 section 2.8: never edited by hand).
   "${dart[@]}" run bin/mcgen.dart wire --check --root "$ROOT" || return 1

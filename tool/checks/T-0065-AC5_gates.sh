@@ -6,7 +6,8 @@
 #      nested .dart_tool/package_config.json files on purpose: P-117.
 #   2. the shared format gate passes with them there (P-117 fixed)
 #   3. `fvm dart analyze` in tool/mcgen: no issues
-#   4. `fvm dart test` in tool/mcgen: every test passes (T-0065-AC1..AC5)
+#   4. `fvm dart test` in tool/mcgen: every test passes (T-0065-AC1..AC5), then the
+#      `generators` tag again with --run-skipped: at least 5 ran, none skipped (T-0092)
 #   5. pubspec.lock and MODULE.bazel.lock equal origin/main's; a lock that
 #      changed together with the rules patch queue (MODULE.bazel's patches or
 #      third_party/rules_patches/) is reported as such, not as drift
@@ -38,6 +39,23 @@ step "dart test tool/mcgen" bash -c 'cd tool/mcgen && fvm dart test --reporter=e
 if grep -aqE "All tests passed|Some tests failed" "$log"; then
   report "  - $(grep -aE 'All tests passed|Some tests failed' "$log" | tail -1)"
 fi
+# T-0092: the `generators` tests (the analyze step runs the stock code generators) are out of CI
+# (ci.sh gate 6 excludes the tag), so this gate is where they run. A skip is an error here (it was
+# silent when the root had no pub get, P-131 f): --run-skipped runs them, and the JSON stream must
+# show at least $min_gen of them, none skipped, none failed.
+min_gen=5
+gen_json="$(mktemp)"
+step "T-0092 the generators-tagged tests run, none skipped" bash -c '
+  cd tool/mcgen && fvm dart test -t generators --run-skipped --reporter json > "$1"; rc=$?
+  read -r ran skipped bad < <(python3 -I -c "
+import json, sys
+done = [e for e in map(json.loads, open(sys.argv[1])) if e.get(\"type\") == \"testDone\" and not e.get(\"hidden\")]
+print(len(done), sum(1 for e in done if e.get(\"skipped\")), sum(1 for e in done if e[\"result\"] != \"success\"))
+" "$1")
+  echo "ran=$ran skipped=$skipped not-success=$bad exit=$rc"
+  [[ $rc -eq 0 && $skipped -eq 0 && $bad -eq 0 && $ran -ge "$2" ]]
+' _ "$gen_json" "$min_gen"
+rm -f "$gen_json"
 step "pubspec.lock unchanged against origin/main" \
   git diff --quiet origin/main -- pubspec.lock
 if git diff --quiet origin/main -- MODULE.bazel.lock; then

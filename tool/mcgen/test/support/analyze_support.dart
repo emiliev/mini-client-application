@@ -124,6 +124,11 @@ GenInRepo genInRepo(
   return GenInRepo(code, '$out', '$err');
 }
 
+/// The `dart test` tag of the tests that run the stock code generators through
+/// tool/build_runner_overlay. CI excludes it (ADR-0019, T-0092); the local gate
+/// runs it and refuses a skip. Declared in dart_test.yaml.
+const generatorsTag = 'generators';
+
 /// Whether the repo has what the analysis needs (a resolved workspace).
 final bool canAnalyzeRepo = File(
   p.join(repoRoot, '.dart_tool', 'package_config.json'),
