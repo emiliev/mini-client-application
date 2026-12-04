@@ -260,9 +260,12 @@ flutter_test(
 
 # T-0074 (P2-08 AC1): every generated flow opens from `/catalogue`. It reads
 # the list `mcgen wire` writes, so a new generated flow needs no edit here.
+# Medium, not small: it boots the app once per generated flow, so its time
+# grows with the catalogue. With 73 flows it takes about 22 s on the dev Mac
+# and passed the 60 s of a small test on the CI runner (T-0087 wave 5).
 flutter_test(
     name = "catalogue_test",
-    size = "small",
+    size = "medium",
     package_name = _PKG,
     language_version = _LANG,
     data = [
