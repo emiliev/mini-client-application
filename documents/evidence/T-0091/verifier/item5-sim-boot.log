@@ -1,0 +1,27 @@
+runtime com.apple.CoreSimulator.SimRuntime.iOS-26-2, device type com.apple.CoreSimulator.SimDeviceType.iPhone-17
+created mc-T-0091-verifier
+booted
+bundle id read from Info.plist
+install exit 0
+<bundle id>: <pid>
+running after 15 s: yes
+screenshot sim-1-home.png 552 1200 
+openurl /characters exit 0
+screenshot sim-2-characters.png 552 1200 
+openurl /catalogue exit 0
+screenshot sim-3-catalogue.png 552 1200 
+openurl /characters-powers/360008 exit 0
+screenshot sim-4-generated-flow.png 552 1200 
+still running at the end: yes
+app log lines matching asset/font/exception/error: 9
+0x2f5d9a   Default     0x0                  22937  0    mini_client_ios: (BoardServices) [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+0x2f5d8e   Default     0x0                  22937  0    mini_client_ios: (BoardServices) [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+0x2f5d8e   Error       0x0                  22937  0    mini_client_ios: (UIKitCore) [com.apple.UIKit:UIFocus] FlutterView implements focusItemsInRect: - caching for linear focus movement is limited as long as this view is on screen.
+0x2f5d8e   Error       0x0                  22937  0    mini_client_ios: (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+0x2f5d8e   Error       0x0                  22937  0    mini_client_ios: (libCoreFSCache.dylib) Errors found! Invalidating cache...
+0x2f5d8e   Error       0x0                  22937  0    mini_client_ios: (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+0x2f5d8e   Error       0x0                  22937  0    mini_client_ios: (libCoreFSCache.dylib) Errors found! Invalidating cache...
+0x2f5d98   Default     0x0                  22937  0    mini_client_ios: (libxpc.dylib) [com.apple.xpc:connection] [0x117104080] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+0x2f5d8e   Error       0x0                  22937  0    mini_client_ios: (UIKitCore) [com.apple.UIKit:UIFocus] FlutterSemanticsScrollView implements focusItemsInRect: - caching for linear focus movement is limited as long as this view is on screen.
+deleted mc-T-0091-verifier
+simctl before/after: IDENTICAL

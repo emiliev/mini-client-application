@@ -1,0 +1,55 @@
+# Item 5: tool/checks/T-0091-AC3_library_pubspec_data.sh, real tree and probes
+## real tree
+exit 0
+# T-0091-AC3: flutter_library targets list their own pubspec.yaml in data
+
+- checked 118 flutter_library target(s) in packages with a pubspec.yaml; 0 without their own pubspec.yaml in data
+
+**PASS T-0091-AC3_library_pubspec_data**
+
+## probe 1: creators_search library without pubspec.yaml in data
+ feature/creators/creators_search/BUILD.bazel | 1 -
+ 1 file changed, 1 deletion(-)
+exit 1
+# T-0091-AC3: flutter_library targets list their own pubspec.yaml in data
+
+- checked 118 flutter_library target(s) in packages with a pubspec.yaml; 1 without their own pubspec.yaml in data
+  - MISSING  //feature/creators/creators_search:creators_search  (no //feature/creators/creators_search:pubspec.yaml in data)
+
+**FAIL T-0091-AC3_library_pubspec_data**
+
+## probe 2: mc_ds_lists library listing another package's pubspec
+ utility/mc_ds_lists/BUILD.bazel | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+exit 1
+# T-0091-AC3: flutter_library targets list their own pubspec.yaml in data
+
+- checked 118 flutter_library target(s) in packages with a pubspec.yaml; 1 without their own pubspec.yaml in data
+  - WRONG    //utility/mc_ds_lists:mc_ds_lists  (lists //utility/mc_ds_media:pubspec.yaml, not its own //utility/mc_ds_lists:pubspec.yaml)
+
+**FAIL T-0091-AC3_library_pubspec_data**
+
+## probe 3: both at once
+exit 1
+# T-0091-AC3: flutter_library targets list their own pubspec.yaml in data
+
+- checked 118 flutter_library target(s) in packages with a pubspec.yaml; 2 without their own pubspec.yaml in data
+  - MISSING  //feature/creators/creators_search:creators_search  (no //feature/creators/creators_search:pubspec.yaml in data)
+  - WRONG    //utility/mc_ds_lists:mc_ds_lists  (lists //utility/mc_ds_media:pubspec.yaml, not its own //utility/mc_ds_lists:pubspec.yaml)
+
+**FAIL T-0091-AC3_library_pubspec_data**
+## restored; git status --porcelain:
+?? documents/evidence/T-0091/verifier/
+## tool/ci/ci.sh --list
+1. rules_fork.sh check
+2. bazel test //...
+3. bazel build lint //...
+4. mc_arch_check
+5. format gate
+6. mcgen analyze, test, wire and buildgen --check
+7. l10n_check
+8. flow_builder provenance
+9. no direct overlays
+10. sim app build
+11. app-tagged tests
+12. flutter_library pubspec in data

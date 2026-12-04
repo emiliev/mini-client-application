@@ -1,0 +1,14 @@
+## merge-base of branch and f6a8cf2a: f6a8cf2aca2b1702d074aa43ed843652c6a3d015
+## f6a8cf2a is ancestor of branch? yes
+merge exit 0
+merge commit 52a9fb87c52c1d813ae88da9712d1e4384a30aad
+## merge tree equals branch tree? yes
+revert exit 0
+## git diff --stat f6a8cf2a HEAD -- . ':!documents'
+lines: 0
+## git diff --stat f6a8cf2a HEAD (everything, incl. documents)
+## the removed 0004 patch returns? queue files after revert:
+third_party/rules_patches/README.md
+third_party/rules_patches/ai_rules_dart/0004-perf-analyze-stage-each-external-package-once-shared.patch
+third_party/rules_patches/ai_rules_dart/BUILD.bazel
+third_party/rules_patches/ai_rules_flutter/BUILD.bazel

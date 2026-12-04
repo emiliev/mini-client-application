@@ -1,0 +1,6 @@
+# Item 5 probe: a stale IDE copy of assets/app_config.json (env e2e) in the source tree, Bazel builds env=dev
+git check-ignore: app/mini_client/assets/app_config.json
+build exit 0
+bundled env: dev
+restored; git status --porcelain:
+?? documents/evidence/T-0091/verifier/

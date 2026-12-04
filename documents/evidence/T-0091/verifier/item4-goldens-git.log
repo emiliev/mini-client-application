@@ -1,0 +1,6 @@
+# Item 4: golden / image files changed f6a8cf2a..HEAD outside documents/
+## git diff --name-status f6a8cf2a HEAD -- . ':!documents' | grep -iE 'golden|\.png$|\.jpg$|\.jpeg$|\.webp$|\.otf$|\.ttf$'
+count: 0
+## binary files changed (numstat '-') outside documents/
+## golden PNG count at HEAD and at base
+HEAD: 824  base: 824

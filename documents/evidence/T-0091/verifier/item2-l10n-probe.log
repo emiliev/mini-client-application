@@ -1,0 +1,51 @@
+# Item 2 probe: l10n.yaml in feature/creators/creators_search (a copy of its l10n.gen.yaml)
+## before: generator-ish mnemonics in deps(//feature/creators/creators_search:creators_search): 0
+## git status
+?? documents/evidence/T-0091/verifier/
+?? feature/creators/creators_search/l10n.yaml
+
+## (1) build --lockfile_mode=error //feature/creators/creators_search:creators_search
+exit 0
+  bazel-bin/utility/mc_l10n_core/mc_l10n_core.dart_analyzer_summary.sum
+  bazel-bin/feature/creators/creators_search/_l10n.dart_analyzer_summary.sum
+
+## (2) build with the default --lockfile_mode=update (a developer's build), then: does the lock change?
+exit 0
+  bazel-bin/utility/mc_l10n_core/mc_l10n_core.dart_analyzer_summary.sum
+  bazel-bin/feature/creators/creators_search/_l10n.dart_analyzer_summary.sum
+
+## (3) aquery deps(//feature/creators/creators_search:creators_search): mnemonics now
+   1 FlutterGenL10n
+generator-ish mnemonics: 1
+   1 action 'Generating the localizations of //feature/creators/creators_search:_gen_l10n'
+   1 action 'Summarizing Dart library //feature/creators/creators_search:_l10n'
+   1 action 'Summarizing Dart library //utility/mc_l10n_core:mc_l10n_core'
+   1 action 'Summarizing Dart library @@ai_rules_flutter++flutter+pub_deps__flutter_localizations//:flutter_localizations'
+
+## (4) query: generated l10n targets in the package
+//feature/creators/creators_search:_gen_l10n
+//feature/creators/creators_search:_l10n
+
+## (5) tests of the package with the lock as updated in (2), as CI would run them (--config=ci = lockfile error)
+exit 0
+Executed 4 out of 4 tests: 4 tests pass.
+
+## (6) tool/gen.sh --check feature/creators/creators_search
+exit 0
+GEN_CHECK ok packages=1
+
+## (7) tool/ci/ci.sh --only 7 (l10n_check), --only 12 (pubspec), --only 6 (mcgen, wire and buildgen --check)
+gate 7 exit 0
+gate 12 exit 1
+gate 6 exit 0
+
+## (8) mcgen check / gen --check for the module
+check exit 0
+gen --check exit 0
+mcgen check: 1 module(s), 0 drift, 0 error(s)
+feature/creators/creators_search: up to date
+
+## restore
+?? documents/evidence/T-0091/verifier/
+build --lockfile_mode=error after restore: exit 0
+after restore: generator-ish mnemonics: 0
