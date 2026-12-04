@@ -50,3 +50,9 @@ Clean builds ×3 for B1 (arms D and T), B2, B3 (arms D and T) and B4, plus the b
 - 2026-12-03 (TL): growth point 2 after T-0087 wave 2 (100 packages): F-0089 §Growth point 2, with the first exponents over three sizes. App builds 0.36 to 0.44, tests 0.66 (arm D) and 1.02 (arm T), lint 1.11; memory flat.
 - 2026-12-03 (TL): growth point 3 after T-0087 wave 3 (114 packages): F-0089 §Growth point 3. Four sizes: app builds 0.39 to 0.48, tests 0.55 (arm D) and 0.95 (arm T), lint 1.01; memory flat.
 - 2026-12-03 (TL): growth point 4 after wave 4 (124 packages) is partial: B1 clean 58.4 s and 4.1 GiB, null build 0.30 s. The Mac was unplugged at 23:16 and restarted; B2, B3 and B4 were not measured at this size.
+- 2026-12-04 (TL): **a perf window was lost to a TL mistake.** The "before" point on the 144-package tree was started at 09:26 in the TL worktree; at 09:26:48 a `/code-review` of T-0091 checked that branch out in the same worktree, so the run measured the migration branch (124 packages, new rules) from then on. The run is renamed `INVALID-20261204T0930-mixed-tree` and is not used.
+  - **Rules for the rest of the campaign:**
+    - perf windows run from a dedicated worktree that nothing else uses;
+    - no review or gate run is started in the measured worktree;
+    - "before" (the last commit on the old pins) and "after" (the migration merge) are measured back to back in one window, interleaved, since both trees stay in git.
+  - **Unplanned preview, not a result:** the repeats that ran entirely on the migration branch `cb55832a` (124 packages, `rules_dart-v0.38.0` / `rules_flutter-v0.42.0`, quiet machine, AC) were B1 clean 34.8 and 34.7 s with a 3.0 GiB peak (the old rules at the same package count: 58.4 s, 4.1 GiB); B2 clean 22.0 s ×3 with 1.7 GiB; B4 clean 59.6 s with 7.2 GiB, n = 1 (the old rules at 114 packages: 98.6 s, 10.7 GiB). The trees differ in more than the rules, so the controlled comparison is still to do.
