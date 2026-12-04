@@ -20,13 +20,15 @@ The move to `rules_dart-v0.38.0` and `rules_flutter-v0.42.0` (`archive_override`
 ## Evidence
 - `documents/evidence/T-0091/`:
   - `before/` (origin/main `cb301529`) and `after/` (this branch): test targets, JUnit cases, manifests per environment, action counts.
-  - `T-0091-AC3_gates_a_c_compare.txt`: (a) 500 targets and 4,568 cases identical to `f6a8cf2a` (round 1: 429 and 4,289 against `cb301529`, in `round1-cb301529/`).
+  - `T-0091-AC3_gates_a_c_compare.txt`: (a) 500 targets and 5,593 cases identical to `f6a8cf2a`, read from **every** `bazel-out/*/testlogs` directory (pure-Dart tests write theirs under a `-ST-*` configuration; reading one directory saw only 343 targets, the Verifier's D2).
   - `T-0091-AC3_gate_c_vs_stock.txt` and `stock/`: for dev, e2e and perf, both manifests equal stock `flutter build bundle`'s; the old rules' did not. The TL accepted "equals stock" as gate (c)'s oracle.
   - `T-0091-AC6_action_counts.md`: B4 193,751 → 11,506 actions after wave 5; the lock 23,840 → 1,600 lines.
 - The `mc_fixtures_media` images: the before/after bundle lists in the T-0091 log. T-0088's spike showed that `app_core` alone, listing its pubspec, restored them.
 - U-0001 on the new rules: `documents/upstream/U-0001-codegen-flutter-closure-reads-sources/evidence-v038.txt`. `dart_build_runner` re-runs on every body-only edit in a dependency, for a pure-Dart closure as well.
 
 ## Implications / actions
+- **gen-l10n comes back silently with an `l10n.yaml`** (the Verifier's D1): the build and the tests stay green, and only the generator guard (CI gate 13, `tool/checks/T-0091-AC3_no_generator_in_build.sh`) and `tool/gen.sh` refuse it.
+- **Test logs live in more than one configuration directory**: a script that reads `bazel info bazel-testlogs` sees only one; read `$(bazel info output_path)/*/testlogs`.
 - New hand-written Flutter packages need `data = ["pubspec.yaml"]` on their library. `buildgen`-generated modules get it automatically, and CI gate 12 catches a library without its own pubspec.
 - Tests must not read workspace paths relative to the current directory: use package-relative paths, or `$TEST_SRCDIR/_main/...`.
 - Gate (c) for a future rules bump: compare the app's manifests with stock `fvm flutter build bundle`, not only with the previous pin.

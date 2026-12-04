@@ -1,8 +1,28 @@
-# T-0091-AC3 gate (a): test targets and JUnit cases
-IDENTICAL  test targets (test-targets.txt, 500 lines)
-IDENTICAL  JUnit cases (target, name, status) (junit-cases.txt, 4568 lines)
+# T-0091-AC3 gate (a): test targets and JUnit cases, before (f6a8cf2a) and after (this branch)
+# D2 (Verifier): cases are read from EVERY bazel-out/*/testlogs directory; the first version of this
+# file read only darwin_arm64-fastbuild (343 targets) and missed the 157 pure-Dart tests under -ST-*.
+
+IDENTICAL  test targets (500)
+IDENTICAL  JUnit cases (target, name, status): 5593
 non-ok cases after: 0
-Executed 351 out of 500 tests: 500 tests pass.
+
+## testlogs directories, before
+  testlogs darwin_arm64-fastbuild: 343 target(s)
+  testlogs darwin_arm64-fastbuild-ST-bdcb722b2755: 157 target(s)
+  targets with a test.xml: 500 of 500; without: 0; in more than one testlogs dir: 0
+## testlogs directories, after
+  testlogs darwin_arm64-fastbuild: 343 target(s)
+  testlogs darwin_arm64-fastbuild-ST-5d9b44f4dbf9: 157 target(s)
+  targets with a test.xml: 500 of 500; without: 0; in more than one testlogs dir: 0
+
+## the tests whose source T-0091 changed (cases after)
+  //utility/mc_config:bundled_config_test: 1 case(s), 1 ok
+  //tool/l10n_check:workspace_gate_test: 10 case(s), 10 ok
+  //feature/trivia/trivia_quiz:outline_matches_contract_test: 3 case(s), 3 ok
+  //feature/trivia/trivia_quiz:architecture_test: 6 case(s), 6 ok
+  //feature/auth/auth_signin:architecture_test: 3 case(s), 3 ok
+
+Executed 0 out of 500 tests: 500 tests pass.
 test exit=0
 
 # T-0091-AC3 gate (c): app bundle per environment

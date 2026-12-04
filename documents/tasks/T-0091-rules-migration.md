@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | FIXED: fix round done on the tree after wave 5, handed off for the CI run and the Verifier (2026-12-04) |
+| Status | VERIFIED-FIXED: Verifier PASS (two defects, both fixed), handed off for the CI run (2026-12-04) |
 | Owner | crew: Engineer (Opus, the T-0088 and T-0090 engineer) |
 | Verification | ADR-0015 **exception (rules)**: `/code-review`, one fix round, a narrow Verifier (Opus), then the TL merge gates and a green CI run on the pushed branch |
 | Branch | `fleet/T-0091-rules-migration` |
@@ -87,7 +87,7 @@
 |---|---|
 | T-0091-AC1 | Log above. Plan 06 header note, and §2 rows 23 to 25 (13 commits after `e82c860a`, 0 breaking) |
 | T-0091-AC2 | `T-0091-AC2_rules_fork.txt`: `check` and `status` pass on the new pins with an empty queue. With a clone of the monorepo, it shows that the commit and subdir exist and that the URL tag is the commit. No `.bazelrc.user` exists |
-| T-0091-AC3 (a) | `T-0091-AC3_gates_a_c_compare.txt`: **500** test targets and **4,568** JUnit cases (target, name, status) are IDENTICAL to `f6a8cf2a`'s (wave 5 merged), and all pass (`before/`, `after/`, split `junit-cases.part-*` with SHA-256). Round 1 (429 and 4,289 against `cb301529`) is in `round1-cb301529/` |
+| T-0091-AC3 (a) | `T-0091-AC3_gates_a_c_compare.txt`: **500** test targets and **5,593** JUnit cases (target, name, status) are IDENTICAL to `f6a8cf2a`'s (wave 5 merged), and all pass (read from every `bazel-out/*/testlogs` directory: 343 Flutter tests under `darwin_arm64-fastbuild`, 157 pure-Dart tests under `darwin_arm64-fastbuild-ST-*`; the earlier figure, 4,568, came from the first directory only, D2 of the Verifier) (`before/`, `after/`, split `junit-cases.part-*` with SHA-256). Round 1 (429 targets against `cb301529`) is in `round1-cb301529/`; its case count, 4,289, read the first testlogs directory only and is superseded |
 | T-0091-AC3 (b) | `T-0091-AC3_gate_b_goldens.txt`: 0 golden or PNG files changed against `f6a8cf2a` outside `documents/`; 18 golden targets pass |
 | T-0091-AC3 (c) | `T-0091-AC3_gates_a_c_compare.txt` and `T-0091-AC3_gate_c_vs_stock.txt`. `app_config.json` is identical for dev, e2e and perf. `FontManifest` holds the same families, now in stock order. `AssetManifest` **differs from `origin/main`** but **equals stock Flutter 3.47.7 `flutter build bundle`** (77 keys). The old rules' own copy differed from stock in two ways: it left out the `2.0x/` and `3.0x/` files as their own keys, and it listed MaterialIcons and the two framework shaders. The bundled files are the same set, except that `AssetManifest.bin.json` is gone and `NativeAssetsManifest.json` is new, as in stock. See F-0091 §3 |
 | T-0091-AC3 (d) | `gates/gen_check_all.log` (`tool/gen.sh --check --all` passes). `after/generator-actions.txt`: 0 generator mnemonics. `query kind(dart_build_runner\|l10n\|codegen\|build_runner)` and `attr(name, _gen_l10n)` are empty; there is no `l10n.yaml` |
@@ -124,3 +124,14 @@
   - (d): 0 generator mnemonics, no generator rule kind or l10n target, no `l10n.yaml`.
   - (e) and (f): see the e2e and gate logs.
   - Action counts against `f6a8cf2a`: B1 11,241 → 1,657; B2 4,953 → 522; B3 153,405 → 9,857; B4 193,751 → 11,506 (`T-0091-AC6_action_counts.md`).
+
+### Verifier defects (narrow Verifier on `1a84bdad`: PASS with two defects; report `f99a21f4`, merged)
+| # | Defect | Fix | Evidence |
+|---|---|---|---|
+| D1 | Nothing deliberate stopped gen-l10n from returning: an `l10n.yaml` added a `FlutterGenL10n` action, and only gate 12 failed, by accident | New guard `tool/checks/T-0091-AC3_no_generator_in_build.sh` (verdicts in `tool/checks/lib/no_generator_in_build.py`), CI gate 13 and a TL merge gate. It fails, naming the file or target and citing ADR-0019, on any `l10n.yaml` (no exceptions); on any target of `flutter_gen_l10n`, `dart_build_runner_rule`, `build_runner_entry`, `build_runner_tool`, `build_runner_facts`, `build_runner_sdk_summary` or `build_runner_unavailable` (the generator rules in the pinned rules' source); and on any `FlutterGenL10n` or `DartBuildRunner*` action in `aquery --config=sim deps(//app/mini_client:mini_client_ios)`. That aquery reuses the analysis of the sim app build (gate 10) and runs no actions. `tool/gen.sh` also refuses a package with an `l10n.yaml`, in both modes (`T-0091-AC3_gen_refuses_l10n_yaml` in `tool/gen/test/gen_test.dart`) | `generator-guard/`: the clean tree PASS. The Verifier's reproduction (`creators_search/l10n.yaml`) FAILS on all three probes: the file, `//feature/creators/creators_search:_gen_l10n`, `FlutterGenL10n: 2`. A declared `dart_build_runner` FAILS naming `//spike/t0091_gen_probe:gen`. `tool/gen.sh --check` refuses. `tool/test/no_generator_in_build_test.sh` 9/9 |
+| D2 | Gate (a) compared 343 of 500 targets (one testlogs directory) | The collection reads every `bazel-out/*/testlogs` directory and checks that all 500 targets have exactly one `test.xml` | `T-0091-AC3_gates_a_c_compare.txt`: 500 targets and **5,593** cases identical, all ok; the per-directory counts are in `before/` and `after/junit-testlogs-dirs.txt` |
+
+- **Not fixed, for the TL** (Verifier notes):
+  - `/characters-powers/360008` shows "Power not found" in the catalogue on the baseline too.
+  - `workspace_gate_test` reads 12 of the 85 ARB sets, while `ci.sh` gate 7 checks all of them.
+  - `rules_dart-v0.39.0` and `rules_flutter-v0.43.0` exist upstream; T-0091 stays on its fixed target.

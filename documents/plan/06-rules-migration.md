@@ -2,7 +2,7 @@
 
 _Engineer (T-0088), 2026-12-03. Planning and a feasibility spike only: nothing in the build changed. Evidence: [`documents/evidence/T-0088/`](../evidence/T-0088/). ADR: [ADR-0020](../adr/0020-rules-monorepo-release-pins.md)._
 
-> **Executed in T-0091 (2026-12-04)** on the then-latest releases, **`rules_dart-v0.38.0` (`54e90085`) and `rules_flutter-v0.42.0` (`9330ed6e`)**, re-pointed as §1 describes. From `e82c860a` to those tags there are 13 commits and none is breaking. They include the library-outline invalidation of §5 M5. Rows 23 to 25 of §2 are what the execution found beyond this plan (counts as of the tree after T-0087 wave 5: 144 packages, 118 Flutter libraries, 500 test targets); evidence is in [`documents/evidence/T-0091/`](../evidence/T-0091/).
+> **Executed in T-0091 (2026-12-04)** on the then-latest releases, **`rules_dart-v0.38.0` (`54e90085`) and `rules_flutter-v0.42.0` (`9330ed6e`)**, re-pointed as §1 describes. From `e82c860a` to those tags there are 13 commits and none is breaking. They include the library-outline invalidation of §5 M5. Rows 23 to 25 of §2 are what the execution found beyond this plan (counts as of the tree after T-0087 wave 5: 144 packages, 118 Flutter libraries, 500 test targets, 5,593 JUnit cases); the ADR-0019 guard is CI gate 13; evidence is in [`documents/evidence/T-0091/`](../evidence/T-0091/).
 
 ## 0. Summary
 - **The new version exists and is released.** Since 2026-11-23 both rule sets live in one repository, `Mivr/ai_rules_dart`, under `rules_dart/` and `rules_flutter/`. Each is released on its own tag line: `rules_dart-v<x>` and `rules_flutter-v<x>`.
