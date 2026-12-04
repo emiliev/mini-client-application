@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress (started 2026-12-04, before wave 5 by TL decision) |
+| Status | READY: handed off for TL review (2026-12-04); wave 5 not merged yet |
 | Owner | crew: Engineer (Opus, the T-0088 and T-0090 engineer) |
 | Verification | ADR-0015 **exception (rules)**: `/code-review`, one fix round, a narrow Verifier (Opus), then the TL merge gates and a green CI run on the pushed branch |
 | Branch | `fleet/T-0091-rules-migration` |
@@ -79,7 +79,7 @@
 
 ## Outcome
 - **Status:** READY for TL review (`/code-review`), a narrow Opus Verifier and the CI run (gate g). Wave 5 had not merged at hand-off.
-  - When it merges: merge `origin/main`, then run `bash` over the regeneration (`mcgen gen` for all modules, `mcgen wire`, `mcgen buildgen`), then `tool/checks/T-0091-AC3_library_pubspec_data.sh`, then the gates.
+  - When it merges: merge `origin/main`, then regenerate (`mcgen gen` for every `mcgen.yaml` module, `mcgen wire`, `mcgen buildgen`), then `tool/checks/T-0091-AC3_library_pubspec_data.sh`, then the gates.
   - The templates and emitters cover new modules. A wave-5 module from the ST or developer skeleton gets the new helper, because the skeleton emitter is fixed.
 - **Target:** `rules_dart-v0.38.0` (`54e90085`) and `rules_flutter-v0.42.0` (`9330ed6e`), with `archive_override`. The `git_override` fallback was not needed.
 
