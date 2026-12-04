@@ -32,7 +32,13 @@ List<_Row> outlineRows(String feature, String prefix) => [
     (m[1]!, m[2]!, m[3]!, int.parse(m[4]!), int.parse(m[5]!)),
 ];
 
-String _read(String path) => File(path).readAsStringSync();
+/// Reads [path] from the runfiles root: the test runs in its package's
+/// directory under rules_dart >= 0.29 (T-0091), and both files are paths in the
+/// workspace.
+String _read(String path) {
+  final srcdir = Platform.environment['TEST_SRCDIR'];
+  return File(srcdir == null ? path : '$srcdir/_main/$path').readAsStringSync();
+}
 
 void main() {
   final contract = _read('utility/mc_fixtures_editorial/CONTRACT.md');

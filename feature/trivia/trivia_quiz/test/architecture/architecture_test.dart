@@ -6,11 +6,10 @@ import 'dart:io';
 
 import 'package:test/test.dart';
 
-/// Bazel only (the lists are genrule outputs): the test runs at the
-/// runfiles root, where the package sits at its workspace path.
-const String _pkg = 'feature/trivia/trivia_quiz';
-
-String _path(String rel) => '$_pkg/$rel';
+/// A path in this package: the test runs in the package's directory (rules_dart
+/// >= 0.29, T-0091), under Bazel (the lists are genrule outputs there) and
+/// under `dart test`.
+String _path(String rel) => rel;
 
 /// One export directive, in either quote style, with an optional `show`.
 final RegExp _export = RegExp(
@@ -189,9 +188,11 @@ void main() {
   test('T-0064-AC7 src/ is imported only from test/contract and test/unit '
       '(R7; plain unit tests of pure logic are allowed, ADR-0015)', () {
     final offenders = [
+      // Paths are package-relative (`test/unit/...`), so match from a leading
+      // `/` (T-0091).
       for (final f in _dartFiles('test'))
-        if (!f.path.contains('/test/contract/') &&
-            !f.path.contains('/test/unit/') &&
+        if (!'/${f.path}'.contains('/test/contract/') &&
+            !'/${f.path}'.contains('/test/unit/') &&
             _directive
                 .allMatches(f.readAsStringSync())
                 .any((m) => m.group(2)!.startsWith('package:trivia_quiz/src/')))

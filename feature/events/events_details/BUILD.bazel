@@ -72,6 +72,7 @@ _FLUTTER_DEPS = [
 flutter_library(
     name = "events_details",
     srcs = glob(["lib/**/*.dart"]),
+    data = ["pubspec.yaml"],
     language_version = _LANG,
     package_name = _PKG,
     # The committed gen-l10n output is unformatted (F-0023, F-0086);
