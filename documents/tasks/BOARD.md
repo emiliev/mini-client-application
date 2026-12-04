@@ -5,9 +5,9 @@ _Owned by Tech Lead. Last updated 2026-11-24._ Status values and lifecycle: [fle
 ## Active and recent
 | ID | Title | Status | Owner | Depends on | Branch |
 |---|---|---|---|---|---|
-| [T-0092](T-0092-ci-green-again.md) | CI green again: gate 6 must not need the code generators (URGENT) | **In Progress** | Engineer (Sonnet) / ADR-0015 + a green CI run | — | `fleet/T-0092-ci-green-again` |
+| [T-0092](T-0092-ci-green-again.md) | CI green again: gate 6 must not need the code generators (URGENT) | Done (`d88ec38e`; CI run 47276815261 green) | Engineer (Sonnet) / ADR-0015 + a green CI run | — | `fleet/T-0092-ci-green-again` |
 | [T-0091](T-0091-rules-migration.md) | Move the rules pins to the latest releases (plan 06 M2, M3) | **Queued** (after wave 5 and T-0090) | Engineer (Opus) / ADR-0015 + Verifier + CI | T-0090, T-0087 wave 5 | `fleet/T-0091-rules-migration` |
-| [T-0090](T-0090-rules-fork-new-layout.md) | `tool/rules_fork.sh` for the monorepo layout and `archive_override` (plan 06 M1) | **In Progress** | Engineer (Opus) / ADR-0015 | T-0088 | `fleet/T-0090-rules-fork-new-layout` |
+| [T-0090](T-0090-rules-fork-new-layout.md) | `tool/rules_fork.sh` for the monorepo layout and `archive_override` (plan 06 M1) | Done (`8042cf16`) | Engineer (Opus) / ADR-0015 | T-0088 | `fleet/T-0090-rules-fork-new-layout` |
 | [T-0089](T-0089-profiling-campaign-2.md) | Profiling campaign 2: build time and memory without Bazel codegen, app memory at run time, a dev session | **Started** (clean cells done by the TL, F-0089); the rest queued | TL windows + Engineer (Opus) / ADR-0015 | T-0086 | `fleet/T-0089-profiling-campaign-2` |
 | [T-0088](T-0088-rules-migration-plan.md) | Plan the migration to the new `ai_rules_dart` / `ai_rules_flutter` versions (plan and spike only) | Done (`df0acacb`; plan 06, ADR-0020 Proposed) | Engineer (Opus) / TL review | — | `fleet/T-0088-rules-migration-plan` |
 | [T-0087](T-0087-mass-package-generation.md) | Mass-generate packages: catalogue, `mcgen spec synth`, first waves | **In Progress**: waves 1 to 4 merged (`8985358a`; 53 modules; 124 packages, 64 features); wave 5 next | Engineer (Opus) / ADR-0015 | T-0086 for the waves | `fleet/T-0087-mass-package-generation` |

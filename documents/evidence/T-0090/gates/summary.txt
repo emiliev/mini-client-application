@@ -1,0 +1,22 @@
+fork EXIT 0 (1s)
+rootpubget EXIT 0 (1s)
+gen_check_all EXIT 0 (961s)
+test EXIT 0 (12s)
+lint EXIT 0 (1s)
+arch EXIT 0 (2s)
+sim EXIT 0 (2s)
+format EXIT 0 (4s)
+provenance EXIT 0 (1s)
+mcgen_gates EXIT 0 (180s)
+perf_unittest EXIT 0 (49s)
+loc_tests EXIT 0 (3s)
+wire EXIT 0 (2s)
+buildgen EXIT 0 (2s)
+checkall EXIT 0 (6s)
+lintall EXIT 0 (1s)
+fixtures EXIT 0 (2s)
+gencheck EXIT 0 (5s)
+dirty files: 0
+Executed 0 out of 429 tests: 429 tests pass.
+**PASS T-0065-AC5**
+rc=0

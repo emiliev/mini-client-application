@@ -1,0 +1,9 @@
+DIFFERS   check.txt
+2a3
+>   (pin format valid; commit not verified: no local clone has pin 876e263d65ca)
+IDENTICAL status.txt
+IDENTICAL checkout.txt
+IDENTICAL bazelrc.user
+IDENTICAL fork-log.txt
+IDENTICAL fork-tree.txt
+files with personal paths: 0

@@ -191,7 +191,7 @@ tool/ci/ci.sh --only 6   # one gate by number
 | 3 | `bazel build --config=ci --config=lint //...` |
 | 4 | `bazel run //tool/mc_arch_check:bin` |
 | 5 | the format gate (`checks/lib/format_gate.sh`) |
-| 6 | `tool/mcgen`: `pub get` (also in `tool/loc`), `dart analyze --fatal-infos`, `dart test` (standalone package, not built by Bazel, F-0065) |
+| 6 | `tool/mcgen`: `pub get` (also in `tool/loc`), `dart analyze --fatal-infos`, `dart test --exclude-tags generators` (standalone package, not built by Bazel, F-0065; the generator tests are excluded, see below) |
 | 7 | `bazel run //tool/l10n_check:bin` |
 | 8 | `checks/T-0035-AC4_provenance.sh` (needs network) |
 | 9 | `checks/T-0058-AC4_no_direct_overlays.sh` |
@@ -199,6 +199,8 @@ tool/ci/ci.sh --only 6   # one gate by number
 | 11 | the `app`-tagged tests, in their own `--config=app` invocation (a no-op while none exist) |
 
 Environment switches (all optional): `MC_BAZEL_STARTUP` (e.g. `--output_base=/tmp/x`), `MC_CI_CACHE_DIR` (own disk and repository caches, for a cold and measurable run), `MC_CI_LOG_DIR`, `MC_BAZELISK`, `MC_DART`.
+
+**What CI does not run (T-0092).** CI runs no code generator ([ADR-0019](../documents/adr/0019-committed-generated-code.md)). Five `tool/mcgen` tests (the `T-0080-AC1` ones in `analyze_sc_test.dart`, `analyze_st_test.dart` and `analyze_fw_test.dart` that run `mcgen gen` with the analysis on and lint switched off) run the stock generators through `tool/build_runner_overlay`, which needs freezed, json_serializable and the rest in the pub cache; a clean runner has none, so the overlay's `pub get --offline` fails. They carry the `generators` tag (`tool/mcgen/dart_test.yaml`, `generatorsTag` in `test/support/analyze_support.dart`) and gate 6 excludes it. They run in the local gate `tool/checks/T-0065-AC5_gates.sh`, which fails if one is skipped (it reruns the tag with `--run-skipped` and needs at least 5 run, none skipped). `tool/checks/T-0092-AC1_generators_tag.sh` proves the split with an empty pub cache: the untagged suite passes, every tagged test fails. A new test that reaches the overlay must carry the tag. `tool/gen`'s tests are out of CI for the same reason. Gate durations of the first green run are in `documents/tasks/T-0092-ci-green-again.md`; the figures in F-0068 predate T-0080 and are stale.
 
 Portability to a clean machine: `tool/bazelw` falls back to a `bazelisk` on PATH when the Homebrew one is missing; the format gate runs `$MC_DART` (the runner has Flutter 3.47.7 cloned from the `.fvmrc` version, no FVM) and does an online `pub get`. Without `MC_DART`, `ci.sh` uses `fvm dart` when `fvm` exists, else `dart` on PATH.
 
@@ -214,6 +216,24 @@ tool/rules_fork.sh export ai_rules_dart     # fork commits (pin..HEAD) -> NNNN-s
 tool/rules_fork.sh status
 ```
 
-Test: `tool/test/rules_fork_test.sh` (local fake upstream, real Bazel, no network).
+**Pins and module directories** ([T-0090](../documents/tasks/T-0090-rules-fork-new-layout.md), plan 06):
+- **The pin is read from either override form.**
+  - `git_override(commit, remote, strip_prefix?)`: `strip_prefix` is the module's subdirectory, for example `rules_dart` in the `Mivr/ai_rules_dart` monorepo.
+  - `archive_override(urls, integrity, strip_prefix)`, with exactly one comment inside the block: `# rules_fork: remote=<git url> commit=<40-hex sha> subdir=<module dir>`.
+- **`check` ties that comment to the archive.** The url's release tag (`…/releases/download/<tag>/…`) must resolve to `commit`.
+- **With a subdirectory, the fork dir is the whole repository.**
+  - `.bazelrc.user` points at `<fork>/<subdir>`.
+  - Patches stay relative to the module directory, because Bazel applies them after `strip_prefix`. `check` and `checkout` re-root them with `git am --directory`.
+  - `export` writes them with `format-patch --relative` and refuses fork commits that touch files outside the subdirectory. That includes a move into it, and the check handles any file name.
+- **`status`** adds a `form:` line for an archive pin or a subdirectory.
+- The format, the empty-queue behaviour and how to move a pin: [third_party/rules_patches/README.md](../third_party/rules_patches/README.md) ("To move the pin").
 
-**`check` must run before merging any queue change.** `tool/rules_fork.sh check [<repo>]` replays every queued patch on the pinned commit with `git am` (strict, no fuzz) and exits non-zero naming the first bad patch. Bazel's own patcher is lenient and can silently drop a stale hunk (F-0022), so a green build proves nothing about the queue. It uses the fork dir or a pin cache (`~/.cache/mc-bazel/pins`, `MC_PIN_CACHE`) and fetches the pin only when neither has it. The TL wires it into the verify gate.
+Tests, all local with real Bazel and no network:
+- `tool/test/rules_fork_test.sh` (T-0024, fake upstream);
+- `tool/test/rules_fork_monorepo_test.sh` (T-0090, fake monorepo in both forms; a pin cache moved between remotes; a stale archive comment; renames; non-ASCII and spaced paths).
+
+**`check` must run before merging any queue change.**
+- `tool/rules_fork.sh check [<repo>]` replays every queued patch on the pinned commit with `git am` (strict, no fuzz) and exits non-zero naming the first bad patch. Bazel's own patcher is lenient and can silently drop a stale hunk (F-0022), so a green build proves nothing about the queue.
+- It uses the fork dir or a pin cache (`~/.cache/mc-bazel/pins`, `MC_PIN_CACHE`), and fetches the pin from the remote `MODULE.bazel` names now (a cache cloned from an older remote is repointed) only when neither has it.
+- With an empty queue it never fetches, and says what it could verify offline.
+- The TL wires it into the verify gate.

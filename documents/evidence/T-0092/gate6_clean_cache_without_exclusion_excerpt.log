@@ -1,0 +1,4 @@
+    Actual: 'mcgen gen: cannot analyse: `dart pub get --offline` in tool/build_runner_overlay failed (the generator packages are not in the pub cache):\n'
+    Actual: <1>
+00:32 +477 -5: Some tests failed.
+===== FAIL [6] mcgen analyze, test, wire and buildgen --check (35s, exit 1) =====

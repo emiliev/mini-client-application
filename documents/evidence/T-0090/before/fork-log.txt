@@ -1,0 +1,1 @@
+perf(analyze): stage each external package once, shared by every analyzed target
