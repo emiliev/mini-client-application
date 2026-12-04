@@ -191,7 +191,7 @@ tool/ci/ci.sh --only 6   # one gate by number
 | 3 | `bazel build --config=ci --config=lint //...` |
 | 4 | `bazel run //tool/mc_arch_check:bin` |
 | 5 | the format gate (`checks/lib/format_gate.sh`) |
-| 6 | `tool/mcgen`: `pub get` (also in `tool/loc`), `dart analyze --fatal-infos`, `dart test` (standalone package, not built by Bazel, F-0065) |
+| 6 | `tool/mcgen`: `pub get` (also in `tool/loc`), `dart analyze --fatal-infos`, `dart test --exclude-tags generators` (standalone package, not built by Bazel, F-0065; the generator tests are excluded, see below) |
 | 7 | `bazel run //tool/l10n_check:bin` |
 | 8 | `checks/T-0035-AC4_provenance.sh` (needs network) |
 | 9 | `checks/T-0058-AC4_no_direct_overlays.sh` |
@@ -199,6 +199,8 @@ tool/ci/ci.sh --only 6   # one gate by number
 | 11 | the `app`-tagged tests, in their own `--config=app` invocation (a no-op while none exist) |
 
 Environment switches (all optional): `MC_BAZEL_STARTUP` (e.g. `--output_base=/tmp/x`), `MC_CI_CACHE_DIR` (own disk and repository caches, for a cold and measurable run), `MC_CI_LOG_DIR`, `MC_BAZELISK`, `MC_DART`.
+
+**What CI does not run (T-0092).** CI runs no code generator ([ADR-0019](../documents/adr/0019-committed-generated-code.md)). Five `tool/mcgen` tests (the `T-0080-AC1` ones in `analyze_sc_test.dart`, `analyze_st_test.dart` and `analyze_fw_test.dart` that run `mcgen gen` with the analysis on and lint switched off) run the stock generators through `tool/build_runner_overlay`, which needs freezed, json_serializable and the rest in the pub cache; a clean runner has none, so the overlay's `pub get --offline` fails. They carry the `generators` tag (`tool/mcgen/dart_test.yaml`, `generatorsTag` in `test/support/analyze_support.dart`) and gate 6 excludes it. They run in the local gate `tool/checks/T-0065-AC5_gates.sh`, which fails if one is skipped (it reruns the tag with `--run-skipped` and needs at least 5 run, none skipped). `tool/checks/T-0092-AC1_generators_tag.sh` proves the split with an empty pub cache: the untagged suite passes, every tagged test fails. A new test that reaches the overlay must carry the tag. `tool/gen`'s tests are out of CI for the same reason. Gate durations of the first green run are in `documents/tasks/T-0092-ci-green-again.md`; the figures in F-0068 predate T-0080 and are stale.
 
 Portability to a clean machine: `tool/bazelw` falls back to a `bazelisk` on PATH when the Homebrew one is missing; the format gate runs `$MC_DART` (the runner has Flutter 3.47.7 cloned from the `.fvmrc` version, no FVM) and does an online `pub get`. Without `MC_DART`, `ci.sh` uses `fvm dart` when `fvm` exists, else `dart` on PATH.
 

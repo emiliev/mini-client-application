@@ -1,0 +1,779 @@
+ci.sh: repo /Users/emililiev/projects/flutter/mini-client/.claude/worktrees/agent-aa6699ec9a99f5bf6, logs /tmp/mc-T0092-g6
+::group::[6/11] mcgen analyze, test, wire and buildgen --check
+===== [6/11] mcgen analyze, test, wire and buildgen --check =====
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 91.0.0 (111.0.0 available)
+  analyzer 8.4.1 (14.7.0 available)
+  cli_util 0.6.1 (0.6.2 available)
+  coverage 1.16.1 (1.16.2 available)
+  package_config 2.2.0 (3.0.0 available)
+  test 1.31.1 (1.33.0 available)
+  test_api 0.7.12 (0.7.15 available)
+  test_core 0.6.18 (0.6.21 available)
+Got dependencies!
+8 packages have newer versions incompatible with dependency constraints.
+Try `dart pub outdated` for more information.
+Resolving dependencies...
+Downloading packages...
+  cli_util 0.6.1 (0.6.2 available)
+  mustache_template 2.0.5 (2.0.6 available)
+Got dependencies!
+2 packages have newer versions incompatible with dependency constraints.
+Try `dart pub outdated` for more information.
+Analyzing mcgen...
+No issues found!
+00:00 +0: loading test/fixtures_gen_test.dart
+00:00 +0: test/fixtures_gen_test.dart: T-0087 fixtures: a second run writes nothing and --check is clean
+00:00 +1: test/fixtures_gen_test.dart: T-0087 fixtures: a second run writes nothing and --check is clean
+00:00 +2: test/fixtures_gen_test.dart: T-0087 fixtures: a second run writes nothing and --check is clean
+00:00 +3: test/fixtures_gen_test.dart: T-0087 fixtures: a second run writes nothing and --check is clean
+00:00 +4: test/fixtures_gen_test.dart: T-0087 fixtures: a second run writes nothing and --check is clean
+00:00 +5: test/fixtures_gen_test.dart: T-0087 fixtures: a second run writes nothing and --check is clean
+00:00 +6: test/fixtures_gen_test.dart: T-0087 fixtures: a second run writes nothing and --check is clean
+00:00 +7: test/fixtures_gen_test.dart: T-0087 fixtures: a second run writes nothing and --check is clean
+00:00 +8: test/fixtures_gen_test.dart: T-0087 fixtures: a second run writes nothing and --check is clean
+00:00 +9: test/fixtures_gen_test.dart: T-0087 fixtures: a second run writes nothing and --check is clean
+00:00 +10: test/fixtures_gen_test.dart: T-0087 fixtures: a second run writes nothing and --check is clean
+00:00 +11: test/fixtures_gen_test.dart: T-0087 fixtures: a second run writes nothing and --check is clean
+00:00 +12: test/fixtures_gen_test.dart: T-0087 fixtures: a second run writes nothing and --check is clean
+00:00 +13: test/fixtures_gen_test.dart: T-0087 fixtures: a second run writes nothing and --check is clean
+00:00 +14: test/fixtures_gen_test.dart: T-0087 fixtures: a second run writes nothing and --check is clean
+00:00 +15: test/fixtures_gen_test.dart: T-0087 fixtures: a second run writes nothing and --check is clean
+00:00 +16: test/fixtures_gen_test.dart: T-0087 fixtures: a second run writes nothing and --check is clean
+00:00 +17: test/fixtures_gen_test.dart: T-0087 fixtures: a second run writes nothing and --check is clean
+00:00 +18: test/fixtures_gen_test.dart: T-0087 fixtures: a second run writes nothing and --check is clean
+00:01 +19: test/fixtures_gen_test.dart: T-0087 fixtures: a second run writes nothing and --check is clean
+00:01 +20: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:01 +21: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:01 +22: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:01 +23: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:01 +24: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:01 +25: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:01 +26: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:01 +27: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:02 +28: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:02 +29: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:02 +30: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
+00:02 +31: test/dashboard_test.dart: T-0076-AC1 the exemplar round-trips T-0076-AC1 mcgen gen store_home --check exits 0 against the exemplar
+00:02 +32: test/dashboard_test.dart: T-0076-AC1 the exemplar round-trips T-0076-AC1 mcgen gen store_home --check exits 0 against the exemplar
+00:02 +33: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:02 +34: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:02 +35: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:02 +36: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:02 +37: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:02 +38: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:02 +39: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:02 +40: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:02 +41: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:03 +42: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:03 +43: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:03 +44: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:03 +45: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:03 +46: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:03 +47: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:03 +48: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:03 +49: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:03 +50: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:03 +51: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:03 +52: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:03 +53: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:03 +54: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:03 +55: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:03 +56: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:03 +57: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:04 +58: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:04 +59: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:04 +60: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:04 +61: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:04 +62: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:04 +63: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:04 +64: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:04 +65: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:04 +66: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:04 +67: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:04 +68: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:04 +69: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:04 +70: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:05 +71: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:05 +72: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:05 +73: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:05 +74: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:05 +75: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:05 +76: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:05 +77: test/buildgen_test.dart: T-0074-AC1 buildgen agrees with every feature BUILD file T-0074-AC1 buildgen --check exits 0 on the repo: every feature BUILD file is up to date
+00:05 +78: test/buildgen_test.dart: T-0074-AC1 buildgen agrees with every feature BUILD file T-0074-AC1 buildgen --check exits 0 on the repo: every feature BUILD file is up to date
+00:05 +79: test/buildgen_test.dart: T-0074-AC1 buildgen agrees with every feature BUILD file T-0074-AC1 buildgen --check exits 0 on the repo: every feature BUILD file is up to date
+00:06 +80: test/buildgen_test.dart: T-0074-AC1 buildgen agrees with every feature BUILD file T-0074-AC1 buildgen --check exits 0 on the repo: every feature BUILD file is up to date
+00:06 +81: test/buildgen_test.dart: T-0074-AC1 buildgen agrees with every feature BUILD file T-0074-AC1 buildgen --check exits 0 on the repo: every feature BUILD file is up to date
+00:06 +82: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 mcgen gen characters_search --check exits 0 against the exemplar
+00:06 +83: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:06 +84: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:06 +85: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:06 +86: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:06 +87: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:06 +88: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:06 +89: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:06 +90: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:06 +91: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:06 +92: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:06 +93: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:06 +94: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:06 +95: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:06 +96: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:07 +97: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:07 +98: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:07 +99: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:07 +100: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:07 +101: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:07 +102: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:07 +103: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:07 +104: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:07 +105: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:07 +106: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:07 +107: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:07 +108: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:07 +109: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:07 +110: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:07 +111: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:07 +112: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:07 +113: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:07 +114: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:07 +115: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:07 +116: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:08 +117: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:08 +118: test/section_detail_test.dart: T-0072-AC1 characters_details round-trips T-0072-AC1 mcgen gen characters_details --check exits 0 against the merged exemplar
+00:08 +119: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:08 +120: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:08 +121: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:08 +122: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:08 +123: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:08 +124: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:08 +125: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:08 +126: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:08 +127: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 an edit inside the keep region keeps --check green; an edit outside one fails it
+00:08 +128: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:08 +129: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:08 +130: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:08 +131: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:08 +132: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:08 +133: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:08 +134: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:08 +135: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:08 +136: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:08 +137: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:08 +138: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:08 +139: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:08 +140: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:08 +141: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:08 +142: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:08 +143: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:08 +144: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:08 +145: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:08 +146: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:08 +147: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:09 +148: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:09 +149: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:09 +150: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:09 +151: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:09 +152: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:09 +153: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:09 +154: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:09 +155: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:09 +156: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:09 +157: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:09 +158: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:09 +159: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:09 +160: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:09 +161: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:09 +162: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:09 +163: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:09 +164: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:09 +165: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +166: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +167: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +168: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +169: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +170: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +171: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +172: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +173: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +174: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +175: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +176: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +177: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +178: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +179: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +180: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +181: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +182: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +183: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +184: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +185: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +186: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +187: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +188: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +189: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +190: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +191: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +192: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +193: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +194: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +195: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +196: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +197: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:10 +198: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +199: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +200: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +201: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +202: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +203: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +204: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +205: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +206: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +207: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +208: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +209: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +210: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +211: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +212: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +213: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +214: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +215: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +216: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +217: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +218: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +219: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +220: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +221: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +222: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +223: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +224: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +225: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +226: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +227: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +228: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +229: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +230: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +231: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +232: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:11 +233: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:11 +234: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:11 +235: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +236: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +237: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +238: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +239: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +240: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +241: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +242: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +243: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +244: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +245: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +246: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +247: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +248: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +249: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +250: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +251: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +252: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +253: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +254: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +255: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +256: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +257: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +258: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +259: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +260: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +261: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +262: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +263: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +264: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +265: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +266: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +267: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +268: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +269: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +270: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +271: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +272: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:12 +273: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +274: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +275: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +276: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +277: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +278: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +279: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +280: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +281: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +282: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +283: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +284: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +285: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +286: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +287: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +288: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +289: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +290: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +291: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +292: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +293: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +294: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:13 +295: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:14 +296: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:14 +297: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:14 +298: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:14 +299: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:14 +300: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:14 +301: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:14 +302: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:14 +303: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:14 +304: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:15 +305: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:15 +306: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:15 +307: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:15 +308: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:15 +309: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:15 +310: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:15 +311: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:15 +312: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:15 +313: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:15 +314: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:15 +315: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:15 +316: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:15 +317: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:15 +318: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:16 +319: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:16 +320: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:16 +321: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:16 +322: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:16 +323: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:16 +324: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:16 +325: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:16 +326: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:16 +327: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +328: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +329: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +330: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +331: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +332: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +333: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +334: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +335: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +336: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +337: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +338: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +339: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +340: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +341: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +342: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +343: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +344: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +345: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +346: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +347: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +348: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +349: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +350: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +351: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +352: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +353: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:17 +354: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:17 +355: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:17 +356: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:17 +357: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:17 +358: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:17 +359: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:17 +360: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:17 +361: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:17 +362: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:17 +363: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:17 +364: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:17 +365: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:17 +366: test/list_detail_test.dart: T-0069-AC1 the exemplar round-trips T-0069-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:17 +367: test/t0087_review_test.dart: T-0087-AC4 generated navigators are working defaults (wave 2 review) T-0087-AC4 the group test calls every intent of every generated navigator
+00:18 +368: test/t0087_review_test.dart: T-0087-AC4 generated navigators are working defaults (wave 2 review) T-0087-AC4 the group test calls every intent of every generated navigator
+00:18 +369: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +370: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +371: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +372: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +373: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +374: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +375: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +376: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +377: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +378: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +379: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +380: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +381: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +382: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +383: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +384: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +385: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +386: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +387: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +388: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +389: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +390: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +391: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +392: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +393: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +394: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +395: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +396: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +397: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +398: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:18 +399: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +400: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +401: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +402: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +403: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +404: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +405: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +406: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +407: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +408: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +409: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +410: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +411: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +412: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +413: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +414: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +415: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +416: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:19 +417: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +418: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +419: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +420: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +421: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +422: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +423: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +424: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +425: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +426: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +427: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +428: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +429: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +430: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +431: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +432: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +433: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +434: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:20 +435: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +436: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +437: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +438: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +439: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +440: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +441: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +442: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +443: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +444: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +445: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +446: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +447: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +448: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +449: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +450: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +451: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +452: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:21 +453: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:22 +454: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:22 +455: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:22 +456: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:22 +457: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:22 +458: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:22 +459: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:22 +460: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:22 +461: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:22 +462: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:22 +463: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:23 +464: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:23 +465: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:23 +466: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:23 +467: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:23 +468: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:23 +469: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:24 +470: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:25 +471: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:25 +472: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:25 +473: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:25 +474: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:25 +475: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:28 +476: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:30 +477: All tests passed!
+app/mini_client/lib/src/wirings.dart: up to date
+app/mini_client/pubspec.yaml: up to date
+app/mini_client/wirings.bzl: up to date
+app/wiring/account_wiring/.mcgen/wire.json: up to date
+app/wiring/account_wiring/lib/account_wiring.dart: up to date
+app/wiring/account_wiring/lib/src/di/account_wiring_di_initializer.dart: up to date
+app/wiring/account_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/account_wiring/lib/src/navigators/developer_feature_flags_navigator_impl.dart: up to date (owned)
+app/wiring/account_wiring/lib/src/navigators/developer_menu_navigator_impl.dart: up to date (owned)
+app/wiring/account_wiring/lib/src/navigators/developer_network_inspector_navigator_impl.dart: up to date (owned)
+app/wiring/account_wiring/lib/src/navigators/profile_achievements_navigator_impl.dart: up to date (owned)
+app/wiring/account_wiring/lib/src/navigators/profile_avatar_picker_navigator_impl.dart: up to date (owned)
+app/wiring/account_wiring/lib/src/navigators/profile_overview_navigator_impl.dart: up to date (owned)
+app/wiring/account_wiring/lib/src/navigators/settings_accessibility_navigator_impl.dart: up to date (owned)
+app/wiring/account_wiring/lib/src/navigators/settings_language_navigator_impl.dart: up to date (owned)
+app/wiring/account_wiring/lib/src/navigators/settings_notifications_navigator_impl.dart: up to date (owned)
+app/wiring/account_wiring/lib/src/navigators/settings_privacy_navigator_impl.dart: up to date (owned)
+app/wiring/account_wiring/lib/src/routes/account_generated_routes.dart: up to date
+app/wiring/account_wiring/lib/src/routes/account_generated_targets.dart: up to date
+app/wiring/account_wiring/lib/src/routes/auth_routes.dart: up to date
+app/wiring/account_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/account_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/account_wiring/lib/src/routes/settings_routes.dart: up to date
+app/wiring/account_wiring/pubspec.yaml: up to date
+app/wiring/account_wiring/test/generated_routes_test.dart: up to date
+app/wiring/app_core/lib/src/locations/app_locations.dart: up to date
+app/wiring/app_core/lib/src/locations/generated_locations.dart: up to date
+app/wiring/chronicle_wiring/.mcgen/wire.json: up to date
+app/wiring/chronicle_wiring/lib/chronicle_wiring.dart: up to date
+app/wiring/chronicle_wiring/lib/src/di/chronicle_wiring_di_initializer.dart: up to date
+app/wiring/chronicle_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/chronicle_wiring/lib/src/navigators/events_chronology_navigator_impl.dart: up to date (owned)
+app/wiring/chronicle_wiring/lib/src/navigators/events_details_navigator_impl.dart: up to date (owned)
+app/wiring/chronicle_wiring/lib/src/navigators/events_list_navigator_impl.dart: up to date (owned)
+app/wiring/chronicle_wiring/lib/src/navigators/events_participants_navigator_impl.dart: up to date (owned)
+app/wiring/chronicle_wiring/lib/src/navigators/events_search_navigator_impl.dart: up to date (owned)
+app/wiring/chronicle_wiring/lib/src/navigators/news_article_navigator_impl.dart: up to date (owned)
+app/wiring/chronicle_wiring/lib/src/navigators/news_feed_navigator_impl.dart: up to date (owned)
+app/wiring/chronicle_wiring/lib/src/routes/chronicle_generated_routes.dart: up to date
+app/wiring/chronicle_wiring/lib/src/routes/chronicle_generated_targets.dart: up to date
+app/wiring/chronicle_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/chronicle_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/chronicle_wiring/lib/src/routes/trivia_routes.dart: up to date
+app/wiring/chronicle_wiring/pubspec.yaml: up to date
+app/wiring/chronicle_wiring/test/generated_routes_test.dart: up to date
+app/wiring/commerce_wiring/.mcgen/wire.json: up to date
+app/wiring/commerce_wiring/lib/commerce_wiring.dart: up to date
+app/wiring/commerce_wiring/lib/src/di/commerce_wiring_di_initializer.dart: up to date
+app/wiring/commerce_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/commerce_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/commerce_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/commerce_wiring/lib/src/routes/store_routes.dart: up to date
+app/wiring/commerce_wiring/pubspec.yaml: up to date
+app/wiring/discovery_wiring/.mcgen/wire.json: up to date
+app/wiring/discovery_wiring/lib/discovery_wiring.dart: up to date
+app/wiring/discovery_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/discovery_wiring/lib/src/di/discovery_wiring_di_initializer.dart: up to date
+app/wiring/discovery_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/discovery_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/discovery_wiring/lib/src/routes/search_routes.dart: up to date
+app/wiring/discovery_wiring/pubspec.yaml: up to date
+app/wiring/library_wiring/.mcgen/wire.json: up to date
+app/wiring/library_wiring/lib/library_wiring.dart: up to date
+app/wiring/library_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/library_wiring/lib/src/di/library_wiring_di_initializer.dart: up to date
+app/wiring/library_wiring/lib/src/navigators/insights_reading_stats_navigator_impl.dart: up to date (owned)
+app/wiring/library_wiring/lib/src/navigators/library_collection_stats_navigator_impl.dart: up to date (owned)
+app/wiring/library_wiring/lib/src/navigators/library_collections_navigator_impl.dart: up to date (owned)
+app/wiring/library_wiring/lib/src/navigators/library_favourites_navigator_impl.dart: up to date (owned)
+app/wiring/library_wiring/lib/src/navigators/library_history_navigator_impl.dart: up to date (owned)
+app/wiring/library_wiring/lib/src/navigators/library_reading_lists_navigator_impl.dart: up to date (owned)
+app/wiring/library_wiring/lib/src/navigators/offline_downloads_navigator_impl.dart: up to date (owned)
+app/wiring/library_wiring/lib/src/routes/library_generated_routes.dart: up to date
+app/wiring/library_wiring/lib/src/routes/library_generated_targets.dart: up to date
+app/wiring/library_wiring/lib/src/routes/reading_lists_routes.dart: up to date
+app/wiring/library_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/library_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/library_wiring/pubspec.yaml: up to date
+app/wiring/library_wiring/test/generated_routes_test.dart: up to date
+app/wiring/publishing_wiring/.mcgen/wire.json: up to date
+app/wiring/publishing_wiring/lib/publishing_wiring.dart: up to date
+app/wiring/publishing_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/publishing_wiring/lib/src/di/publishing_wiring_di_initializer.dart: up to date
+app/wiring/publishing_wiring/lib/src/navigators/comics_cast_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/comics_credits_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/comics_filter_picker_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/comics_list_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/comics_release_calendar_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/comics_search_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/comics_variants_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/creators_bibliography_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/creators_details_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/creators_list_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/creators_search_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/series_details_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/series_issues_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/series_list_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/series_progress_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/series_search_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/stories_arcs_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/stories_details_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/stories_list_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/stories_search_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/routes/comics_routes.dart: up to date
+app/wiring/publishing_wiring/lib/src/routes/creators_routes.dart: up to date
+app/wiring/publishing_wiring/lib/src/routes/publishing_generated_routes.dart: up to date
+app/wiring/publishing_wiring/lib/src/routes/publishing_generated_targets.dart: up to date
+app/wiring/publishing_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/publishing_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/publishing_wiring/pubspec.yaml: up to date
+app/wiring/publishing_wiring/test/generated_routes_test.dart: up to date
+app/wiring/universe_wiring/.mcgen/wire.json: up to date
+app/wiring/universe_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/universe_wiring/lib/src/di/universe_wiring_di_initializer.dart: up to date
+app/wiring/universe_wiring/lib/src/navigators/characters_appearances_navigator_impl.dart: up to date (owned)
+app/wiring/universe_wiring/lib/src/navigators/characters_powers_navigator_impl.dart: up to date (owned)
+app/wiring/universe_wiring/lib/src/navigators/characters_timeline_navigator_impl.dart: up to date (owned)
+app/wiring/universe_wiring/lib/src/navigators/locations_details_navigator_impl.dart: up to date (owned)
+app/wiring/universe_wiring/lib/src/navigators/locations_list_navigator_impl.dart: up to date (owned)
+app/wiring/universe_wiring/lib/src/navigators/teams_builder_navigator_impl.dart: up to date (owned)
+app/wiring/universe_wiring/lib/src/navigators/teams_details_navigator_impl.dart: up to date (owned)
+app/wiring/universe_wiring/lib/src/navigators/teams_list_navigator_impl.dart: up to date (owned)
+app/wiring/universe_wiring/lib/src/navigators/teams_roster_navigator_impl.dart: up to date (owned)
+app/wiring/universe_wiring/lib/src/routes/characters_routes.dart: up to date
+app/wiring/universe_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/universe_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/universe_wiring/lib/src/routes/universe_generated_routes.dart: up to date
+app/wiring/universe_wiring/lib/src/routes/universe_generated_targets.dart: up to date
+app/wiring/universe_wiring/lib/universe_wiring.dart: up to date
+app/wiring/universe_wiring/pubspec.yaml: up to date
+app/wiring/universe_wiring/test/generated_routes_test.dart: up to date
+feature/auth/auth_signin/lib/src/di/flow_scope.dart: up to date
+feature/characters/characters_appearances/lib/src/di/flow_scope.dart: up to date
+feature/characters/characters_details/lib/src/di/flow_scope.dart: up to date
+feature/characters/characters_list/lib/src/di/flow_scope.dart: up to date
+feature/characters/characters_powers/lib/src/di/flow_scope.dart: up to date
+feature/characters/characters_search/lib/src/di/flow_scope.dart: up to date
+feature/characters/characters_timeline/lib/src/di/flow_scope.dart: up to date
+feature/comics/comics_cast/lib/src/di/flow_scope.dart: up to date
+feature/comics/comics_credits/lib/src/di/flow_scope.dart: up to date
+feature/comics/comics_details/lib/src/di/flow_scope.dart: up to date
+feature/comics/comics_filter_picker/lib/src/di/flow_scope.dart: up to date
+feature/comics/comics_list/lib/src/di/flow_scope.dart: up to date
+feature/comics/comics_release_calendar/lib/src/di/flow_scope.dart: up to date
+feature/comics/comics_search/lib/src/di/flow_scope.dart: up to date
+feature/comics/comics_variants/lib/src/di/flow_scope.dart: up to date
+feature/creators/creators_bibliography/lib/src/di/flow_scope.dart: up to date
+feature/creators/creators_details/lib/src/di/flow_scope.dart: up to date
+feature/creators/creators_list/lib/src/di/flow_scope.dart: up to date
+feature/creators/creators_search/lib/src/di/flow_scope.dart: up to date
+feature/developer/developer_feature_flags/lib/src/di/flow_scope.dart: up to date
+feature/developer/developer_menu/lib/src/di/flow_scope.dart: up to date
+feature/developer/developer_network_inspector/lib/src/di/flow_scope.dart: up to date
+feature/discovery/discovery_search/lib/src/di/flow_scope.dart: up to date
+feature/events/events_chronology/lib/src/di/flow_scope.dart: up to date
+feature/events/events_details/lib/src/di/flow_scope.dart: up to date
+feature/events/events_list/lib/src/di/flow_scope.dart: up to date
+feature/events/events_participants/lib/src/di/flow_scope.dart: up to date
+feature/events/events_search/lib/src/di/flow_scope.dart: up to date
+feature/insights/insights_reading_stats/lib/src/di/flow_scope.dart: up to date
+feature/library/library_collection_stats/lib/src/di/flow_scope.dart: up to date
+feature/library/library_collections/lib/src/di/flow_scope.dart: up to date
+feature/library/library_favourites/lib/src/di/flow_scope.dart: up to date
+feature/library/library_history/lib/src/di/flow_scope.dart: up to date
+feature/library/library_reading_list_editor/lib/src/di/flow_scope.dart: up to date
+feature/library/library_reading_lists/lib/src/di/flow_scope.dart: up to date
+feature/locations/locations_details/lib/src/di/flow_scope.dart: up to date
+feature/locations/locations_list/lib/src/di/flow_scope.dart: up to date
+feature/news/news_article/lib/src/di/flow_scope.dart: up to date
+feature/news/news_feed/lib/src/di/flow_scope.dart: up to date
+feature/offline/offline_downloads/lib/src/di/flow_scope.dart: up to date
+feature/profile/profile_achievements/lib/src/di/flow_scope.dart: up to date
+feature/profile/profile_avatar_picker/lib/src/di/flow_scope.dart: up to date
+feature/profile/profile_overview/lib/src/di/flow_scope.dart: up to date
+feature/series/series_details/lib/src/di/flow_scope.dart: up to date
+feature/series/series_issues/lib/src/di/flow_scope.dart: up to date
+feature/series/series_list/lib/src/di/flow_scope.dart: up to date
+feature/series/series_progress/lib/src/di/flow_scope.dart: up to date
+feature/series/series_search/lib/src/di/flow_scope.dart: up to date
+feature/settings/settings_accessibility/lib/src/di/flow_scope.dart: up to date
+feature/settings/settings_appearance/lib/src/di/flow_scope.dart: up to date
+feature/settings/settings_home/lib/src/di/flow_scope.dart: up to date
+feature/settings/settings_language/lib/src/di/flow_scope.dart: up to date
+feature/settings/settings_notifications/lib/src/di/flow_scope.dart: up to date
+feature/settings/settings_privacy/lib/src/di/flow_scope.dart: up to date
+feature/store/store_home/lib/src/di/flow_scope.dart: up to date
+feature/stories/stories_arcs/lib/src/di/flow_scope.dart: up to date
+feature/stories/stories_details/lib/src/di/flow_scope.dart: up to date
+feature/stories/stories_list/lib/src/di/flow_scope.dart: up to date
+feature/stories/stories_search/lib/src/di/flow_scope.dart: up to date
+feature/teams/teams_builder/lib/src/di/flow_scope.dart: up to date
+feature/teams/teams_details/lib/src/di/flow_scope.dart: up to date
+feature/teams/teams_list/lib/src/di/flow_scope.dart: up to date
+feature/teams/teams_roster/lib/src/di/flow_scope.dart: up to date
+feature/trivia/trivia_quiz/lib/src/di/flow_scope.dart: up to date
+pubspec.yaml: up to date
+mcgen wire: 196 file(s), 0 out of date
+app/wiring/account_wiring/BUILD.bazel: up to date
+app/wiring/chronicle_wiring/BUILD.bazel: up to date
+app/wiring/commerce_wiring/BUILD.bazel: up to date
+app/wiring/discovery_wiring/BUILD.bazel: up to date
+app/wiring/library_wiring/BUILD.bazel: up to date
+app/wiring/publishing_wiring/BUILD.bazel: up to date
+app/wiring/universe_wiring/BUILD.bazel: up to date
+feature/auth/auth_signin/BUILD.bazel: up to date
+feature/characters/characters_appearances/BUILD.bazel: up to date
+feature/characters/characters_details/BUILD.bazel: up to date
+feature/characters/characters_list/BUILD.bazel: up to date
+feature/characters/characters_powers/BUILD.bazel: up to date
+feature/characters/characters_search/BUILD.bazel: up to date
+feature/characters/characters_timeline/BUILD.bazel: up to date
+feature/comics/comics_cast/BUILD.bazel: up to date
+feature/comics/comics_credits/BUILD.bazel: up to date
+feature/comics/comics_details/BUILD.bazel: up to date
+feature/comics/comics_filter_picker/BUILD.bazel: up to date
+feature/comics/comics_list/BUILD.bazel: up to date
+feature/comics/comics_release_calendar/BUILD.bazel: up to date
+feature/comics/comics_search/BUILD.bazel: up to date
+feature/comics/comics_variants/BUILD.bazel: up to date
+feature/creators/creators_bibliography/BUILD.bazel: up to date
+feature/creators/creators_details/BUILD.bazel: up to date
+feature/creators/creators_list/BUILD.bazel: up to date
+feature/creators/creators_search/BUILD.bazel: up to date
+feature/developer/developer_feature_flags/BUILD.bazel: up to date
+feature/developer/developer_menu/BUILD.bazel: up to date
+feature/developer/developer_network_inspector/BUILD.bazel: up to date
+feature/discovery/discovery_search/BUILD.bazel: up to date
+feature/events/events_chronology/BUILD.bazel: up to date
+feature/events/events_details/BUILD.bazel: up to date
+feature/events/events_list/BUILD.bazel: up to date
+feature/events/events_participants/BUILD.bazel: up to date
+feature/events/events_search/BUILD.bazel: up to date
+feature/insights/insights_reading_stats/BUILD.bazel: up to date
+feature/library/library_collection_stats/BUILD.bazel: up to date
+feature/library/library_collections/BUILD.bazel: up to date
+feature/library/library_favourites/BUILD.bazel: up to date
+feature/library/library_history/BUILD.bazel: up to date
+feature/library/library_reading_list_editor/BUILD.bazel: up to date
+feature/library/library_reading_lists/BUILD.bazel: up to date
+feature/locations/locations_details/BUILD.bazel: up to date
+feature/locations/locations_list/BUILD.bazel: up to date
+feature/news/news_article/BUILD.bazel: up to date
+feature/news/news_feed/BUILD.bazel: up to date
+feature/offline/offline_downloads/BUILD.bazel: up to date
+feature/profile/profile_achievements/BUILD.bazel: up to date
+feature/profile/profile_avatar_picker/BUILD.bazel: up to date
+feature/profile/profile_overview/BUILD.bazel: up to date
+feature/series/series_details/BUILD.bazel: up to date
+feature/series/series_issues/BUILD.bazel: up to date
+feature/series/series_list/BUILD.bazel: up to date
+feature/series/series_progress/BUILD.bazel: up to date
+feature/series/series_search/BUILD.bazel: up to date
+feature/settings/settings_accessibility/BUILD.bazel: up to date
+feature/settings/settings_appearance/BUILD.bazel: up to date
+feature/settings/settings_home/BUILD.bazel: up to date
+feature/settings/settings_language/BUILD.bazel: up to date
+feature/settings/settings_notifications/BUILD.bazel: up to date
+feature/settings/settings_privacy/BUILD.bazel: up to date
+feature/store/store_home/BUILD.bazel: up to date
+feature/stories/stories_arcs/BUILD.bazel: up to date
+feature/stories/stories_details/BUILD.bazel: up to date
+feature/stories/stories_list/BUILD.bazel: up to date
+feature/stories/stories_search/BUILD.bazel: up to date
+feature/teams/teams_builder/BUILD.bazel: up to date
+feature/teams/teams_details/BUILD.bazel: up to date
+feature/teams/teams_list/BUILD.bazel: up to date
+feature/teams/teams_roster/BUILD.bazel: up to date
+feature/trivia/trivia_quiz/BUILD.bazel: up to date
+mcgen buildgen: 71 BUILD file(s), 0 out of date
+::endgroup::
+===== PASS [6] mcgen analyze, test, wire and buildgen --check (47s) =====
+| # | Gate | Result | Seconds |
+|---|---|---|---|
+| 6 | mcgen analyze, test, wire and buildgen --check | PASS | 47 |
+| | total | PASS | 47 |
