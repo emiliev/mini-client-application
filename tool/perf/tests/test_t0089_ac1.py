@@ -129,6 +129,13 @@ class AbSummaryTest(unittest.TestCase):
         self.assertTrue(rm.ab_summary(rs, requested={"B1-E11": 1, "B1-E03": 1})["verdict"]
                         .startswith("conclusive"))
 
+    def test_T_0089_AC1_contaminated_repeats_keep_their_counts_never_their_timings(self):
+        a, b = rec("B1-C", 0, "A", 60.0, spawns=672), rec("B1-C", 0, "B", 35.0, spawns=516)
+        b["stats"]["contaminated"] = True
+        s = rm.ab_summary([a, b], control=None)
+        self.assertEqual(s["cells"], {})
+        self.assertEqual(s["counts"]["B1-C"]["executed_spawns"], {"A": [672], "B": [516]})
+
     def test_T_0089_AC1_old_against_new_rules_runs_without_a_control_cell(self):
         rs = [rec("B1-C", 0, "A", 60.0), rec("B1-C", 0, "B", 35.0)]
         s = rm.ab_summary(rs, control=None, requested={"B1-C": 1})

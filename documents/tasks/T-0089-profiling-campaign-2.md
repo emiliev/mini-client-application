@@ -67,6 +67,32 @@ Clean builds ×3 for B1 (arms D and T), B2, B3 (arms D and T) and B4, plus the b
   - **Item 7:** `appmem.py`, with a proof of 3 launches on `f9c92c37` ([evidence](../evidence/T-0089/appmem-proof-1/)). Profile mode is impossible on a simulator ([evidence](../evidence/T-0089/profile-on-simulator-refused.txt), F-0090).
   - **Item 8:** `devsession:B1`.
   - Finding: [F-0090](../findings/F-0090-runtime-memory-harness-gotchas.md).
+  - **Proof runs** (counts only; evidence in `documents/evidence/T-0089/`):
+    - Counts smoke of B1, B2 and B3: precision 1.0 and recall 1.0 against the demanded bounds in every cell but the first E03A ([AC1-counts-smoke-1-minimality.txt](../evidence/T-0089/AC1-counts-smoke-1-minimality.txt)).
+    - Dev-session smoke ([devsession-smoke-1.txt](../evidence/T-0089/devsession-smoke-1.txt)).
+    - An `ab` counts run of `origin/main` against the T-0091 head; the classes check covers both rule generations ([AC1-classes-check.txt](../evidence/T-0089/AC1-classes-check.txt)).
+  - **TL request:** `test_T_0016_AC4_peak_rss_bounded_on_synthetic_large_log` now measures the reader's growth over a baseline taken in the same subprocess. A new negative control, `test_T_0089_AC1_whole_file_reader_fails_the_streaming_bound`, checks that a reader which loads the whole file fails.
+  - **Changed behaviour:**
+    - `ab --base` is required; it used to default to `origin/main`.
+    - The `codegen` sampler class is gone.
+
+### Phase 2 commands (for the TL; AC power, nothing else running, run from a worktree nothing else uses)
+`OLD` = the last commit on the old pins (the first parent of the T-0091 merge); `NEW` = the merge commit. Estimates are for a quiet machine, scaled from F-0089 and the untimed regeneration (about 25 s per E07/E09 variant).
+1. **Before that, on `NEW` (Engineer, untimed):** resolve and commit the bounds for the new rules, extend the bounds' groups and the sampler classes for them, and re-run `regen-check`. Then:
+   `python3 -I tool/perf/run_matrix.py resolve --run-id <id>-resolve-new --tree NEW --out tool/perf/bounds/new-pins-<sha7>.json`
+   This takes about 10 min.
+2. **Old against new, clean cells (item 9), about 80 min:** 7 cells × 2 pairs × 2 sides, plus a 60 s cool-down each:
+   `python3 -I tool/perf/run_matrix.py ab --run-id <id>-ab-clean --base OLD --head NEW --no-control --builds --clean B1:D B1:T B2:D B3:D B3:T B4:D B4:T --clean-pairs 2`
+3. **Old against new, warm cells (item 9), about 90 to 110 min:**
+   `python3 -I tool/perf/run_matrix.py ab --run-id <id>-ab-warm --base OLD --head NEW --no-control --builds B1 B3 --edits E01 E03 E04 E07 E09 --pairs 4 --null-pairs 4 --nr-pairs 3 --clean`
+   - B1 takes about 20 min and B3 about 70 min; E03 and E04 re-run several hundred test spawns on B3.
+   - Steps 2 and 3 are separate invocations, because one background job is capped at 2 h.
+4. **App memory at run time (item 10, AC4), about 10 min:**
+   `python3 -I tool/perf/appmem.py run --run-id <id>-appmem --tree NEW --launches 3 --idle-s 60 --screenshots`
+5. **Dev session (item 10, AC5), about 25 min with 5 repeats:**
+   `python3 -I tool/perf/run_matrix.py run --run-id <id>-dev --tree NEW --bounds tool/perf/bounds/new-pins-<sha7>.json --cells devsession:B1 --repeats 5`
+- Every timed `run` refuses without `--tree`.
+- A run refuses while any other Bazel server or simulator exists. The dev-session and app-memory tools make their own simulator and delete it.
 
 ## Update 2026-12-04 (TL): the order of work, after the PO's decision
 The PO: "Complete wave 5, then bump rules to latest available version. Then stop and start working on the profiling." Wave 5 is merged (144 packages, 84 features, 500 tests). The migration (T-0091) is in its fix round. So campaign 2 measures **the old pins against the new pins on the same tree**, and then profiles the new-rules tree in depth.

@@ -27,3 +27,7 @@ B3-C: A [4594], B [4454]
 A: {'analyzer': 1192, 'bazel-server': 1691, 'codegen': 230, 'dart_other': 1164, 'flutter_tester': 1946, 'kernel_worker': 5288, 'other': 93, 'wrapper': 8}
 B: {'analyzer': 1176, 'bazel-server': 1328, 'codegen': 157, 'dart_other': 4179, 'flutter_tester': 1498, 'other': 158, 'wrapper': 11}
 Reading: under the new pins no process is a kernel_worker; the largest workers (about 1 GiB each at B3 peak) land in dart_other, and their kept argv (300 characters) was cut before the snapshot name. Since this run the sampler keeps 1,200 characters and the codegen class (dead since ADR-0019, matching bdd test paths) is retired; a module-compiler class is to be added once T-0091 is on main.
+
+# Re-check after naming the rest (run T0089-counts-b3-2: B3 clean, null, E01 warm-up and one variant on origin/main f9c92c37, sampler keeping every other process argv):
+# the 67-84 MB processes left in other were the test launchers (<test>.runfiles/_main/...): class test_launcher added at the end of classes_v2.json.
+with the final table: T0089-counts-b3-2 other overall 0.17 %, worst 0.25 %; ab side A (old pins) overall 0.08 %, worst 0.47 %; ab side B (NEW pins) overall 0.48 %, worst 1.86 %; no cell over 5 %.

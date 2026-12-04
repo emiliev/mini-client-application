@@ -9,5 +9,6 @@
  ["dart_other", ["dartvm", "dartaotruntime", "dart-sdk/bin/dart"]],
  ["native", ["swift-frontend", "swiftc", "clang", "/ld ", "ld64", "libtool", "ibtool", "actool", "codesign"]],
  ["wrapper", ["sandbox-exec", "process-wrapper", "bazelisk", "/bazel "]],
- ["py_tool", ["python3", "bundletool"]]
+ ["py_tool", ["python3", "bundletool"]],
+ ["test_launcher", [".runfiles/_main/"]]
 ]}
