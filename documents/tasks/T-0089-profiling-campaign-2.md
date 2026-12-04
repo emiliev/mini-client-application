@@ -40,7 +40,7 @@ Clean builds ×3 for B1 (arms D and T), B2, B3 (arms D and T) and B4, plus the b
 - **T-0089-AC1:** the `ab` fixes and the regeneration step have unit tests named `test_T_0089_AC1_*`; the rebuilt-set bounds for the new tree are committed before the edit cells run.
 - **T-0089-AC2:** the build matrix is complete with no contaminated cell aggregated.
 - **T-0089-AC3:** the worker sweep table and the proposed `.bazelrc` change, with byte identity and all tests passing under it.
-- **T-0089-AC4:** app memory at launch, after the journey and at idle, for debug and profile builds, with the simulator created and deleted by the task (`simctl list` before and after in the evidence).
+- **T-0089-AC4** (changed by the TL, 2026-12-04): app memory at launch, after the journey and at idle, **debug build on the simulator; profile and release need a device (Q-014, asked of the PO)**, with the simulator created and deleted by the task (`simctl list` before and after in the evidence). Every table of it says that debug-mode memory (JIT, the VM service on, asserts on) overstates what a release app uses.
 - **T-0089-AC5:** the dev-session cells against their quiet twins.
 - **T-0089-AC6:** the finding and the run summaries; the gates pass.
 
@@ -75,6 +75,18 @@ Clean builds ×3 for B1 (arms D and T), B2, B3 (arms D and T) and B4, plus the b
   - **Changed behaviour:**
     - `ab --base` is required; it used to default to `origin/main`.
     - The `codegen` sampler class is gone.
+
+- 2026-12-04 (Engineer, review fix round; TL `/code-review` of `origin/main...7dc43703`). The tests are in `tool/perf/tests/test_t0089_ac1_review.py`.
+  1. `revert-all` skips plain files, reverts the top-level state, and reports a broken state without stopping.
+  2. `rm_tree` accepts appmem's prefix. A re-run replaces a leftover clone, and a failed clone or build is reported as an error.
+  3. On a re-run with the same id, the old clone's edit state is discarded; a state that names no tree is refused.
+  4. A SIGTERM handler is installed first thing in both tools. Two tests send a real SIGTERM to a child process: the simulator is deleted, Bazel is shut down and the edits are reverted.
+  5. `appmem` (shared for a proof, exclusive for a result), `regen-check` and `resolve` take the perf lock.
+  6. `regen-check` fails when `pub get` fails or the clone is dirty at teardown.
+  7. A failing `git status` is never a clean tree.
+  - E03A re-checked in a counts run: `FlutterAotMacho` runs, precision and recall 1.0 ([evidence](../evidence/T-0089/AC1-e03a-recheck.txt)).
+  - AC4 is changed per the TL's decision, and the debug caveat is added to every table.
+  - Correction: the Simulator's own footprint in the proof was 5.65 GiB (5,770 to 5,790 MiB), not 5.8 GiB. I had read MiB as GiB.
 
 ### Phase 2 commands (for the TL; AC power, nothing else running, run from a worktree nothing else uses)
 `OLD` = the last commit on the old pins (the first parent of the T-0091 merge); `NEW` = the merge commit. Estimates are for a quiet machine, scaled from F-0089 and the untimed regeneration (about 25 s per E07/E09 variant).
@@ -121,6 +133,6 @@ The PO: "Complete wave 5, then bump rules to latest available version. Then stop
 - **T-0089-AC1:** items 1 to 6 with unit tests named `test_T_0089_AC1_*`; the rebuilt-set bounds are committed before the edit cells run.
 - **T-0089-AC2:** item 9 complete, no contaminated cell aggregated, every record carrying the built commit.
 - **T-0089-AC3:** the worker sweep and the proposed `.bazelrc` change, with all tests passing under it.
-- **T-0089-AC4:** app memory at launch, after the journey and at idle, debug and profile, with `simctl list` before and after in the evidence.
+- **T-0089-AC4:** app memory at launch, after the journey and at idle: debug build on the simulator; profile and release need a device (Q-014, asked of the PO). `simctl list` before and after in the evidence. Debug-mode memory (JIT, the VM service on, asserts on) overstates what a release app uses; every table says so.
 - **T-0089-AC5:** the dev-session cells against their quiet twins.
 - **T-0089-AC6:** the finding and the run summaries; the gates pass.

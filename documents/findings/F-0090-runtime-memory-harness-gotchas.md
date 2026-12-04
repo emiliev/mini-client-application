@@ -8,7 +8,7 @@
 ## Summary
 - **Profile-mode app memory cannot be measured on a simulator.** The rules refuse a profile or `-c opt` simulator app ("The iOS simulator runs debug builds only"), as Flutter runs AOT on devices only. T-0089-AC4's profile half needs a physical device (Q-014, out of scope). The tool measures debug (JIT) builds.
 - **A scripted journey needs no taps and no product code.** The Dart VM service of a Bazel-built debug app answers plain HTTP GET (`http://127.0.0.1:<port>/<token>/getVM`). `getInstances` finds the app's `GoRouter`, `invoke` calls `push` and `pop` on it, and builds the location Strings in the app's heap. The URL is in the device log (`simctl spawn <udid> log show`, by pid).
-- **Tooling proof only, not a result** (shared machine, another engineer building): the debug app's `phys_footprint` was about 140 MiB at launch, 190 to 210 MiB after the journey and the same at idle (Dart heap 73 → 94 MiB). The Simulator's own processes (iOS 26.2, iPhone 17 Pro) summed to about **5.8 GiB over 280 processes**. If that holds on a quiet machine, the Simulator, not the app, is the dev session's resident load, and it alone uses a third of a 16 GB laptop.
+- **Tooling proof only, not a result** (shared machine, another engineer building). These are debug-mode figures: JIT, with the VM service and asserts on. They overstate what a release app uses. The debug app's `phys_footprint` was about 140 MiB at launch, 193 to 201 MiB after the journey and 193 to 202 MiB at idle (Dart heap 73 → 94 MiB). The Simulator's own processes (iOS 26.2, iPhone 17 Pro) summed to about **5.65 GiB (5,770 to 5,790 MiB) over 280 processes**. If that holds on a quiet machine, the Simulator, not the app, is the dev session's resident load, and it alone uses a third of a 16 GB laptop.
 - **Edits to generator inputs now cost a generator run.** One `tool/gen.sh feature/trivia/trivia_quiz` took 24 to 34 s on a busy machine (87 s the first time, which compiles the build script). This is untimed, but it is far more than the old in-Bazel codegen action, so phase 2 times it separately for E07, E09 and E13.
 
 ## Evidence
@@ -26,6 +26,6 @@
 7. **A review can move a checkout under a run** (journal 2026-12-04). Every build now records the commit read from its tree before and after, and fails if the two differ. Timed runs build only private clones (`--tree`).
 
 ## Implications / actions
-- AC4 as written ("debug and profile") cannot be met on a simulator. The TL should decide whether a debug-only AC4 is enough, or whether a device run is wanted (Q-014).
-- Phase 2 should measure the Simulator's resident set on a quiet machine before reading anything into the 5.8 GiB. If it holds, plan 04 §7's 16 GB budget for a dev session must count it, and a smaller device type or runtime may be a lever worth a card.
+- AC4 as first written ("debug and profile") cannot be met on a simulator. **Decided (TL, 2026-12-04):** AC4 is the debug build on the simulator; profile and release need a device, and the TL has asked the PO (Q-014). Every table of app memory says that debug-mode memory overstates a release app's; `appmem.py` writes that caveat into every result.
+- Phase 2 should measure the Simulator's resident set on a quiet machine before reading anything into the 5.65 GiB. If it holds, plan 04 §7's 16 GB budget for a dev session must count it, and a smaller device type or runtime may be a lever worth a card.
 - The regeneration cost belongs in the dev-loop KPIs for E07, E09 and E13 (K3.1): edit-to-build time is now `regen_s + wall_s`.

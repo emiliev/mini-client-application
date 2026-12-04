@@ -1,0 +1,5 @@
+# T-0089 review: E03A re-checked after it moved to Success.fold (c9b71a7b).
+# Run T0089-e03a-check-1: --counts-only --shared-machine; tree HEAD 7dc43703 (a private clone); bounds old-pins-f9c92c3.json.
+B2-D-E03A: executed 6 spawns, built 7dc43703; executed by mnemonic {DartImportCheck: 1, DartKernel: 1, FlutterKernelCompile: 1, FlutterAotMacho: 1, FlutterIOSRetagDylib: 1, FlutterConstFinder: 1}; minimality O 6, E_lo 4, E_hi 7, precision 1.0, recall 1.0, missing [], over []
+B2-D-restored: the null build after the revert executed 0 spawns, built 7dc43703
+Reading: FlutterAotMacho (gen_snapshot) and FlutterIOSRetagDylib re-run, so E03A survives AOT.

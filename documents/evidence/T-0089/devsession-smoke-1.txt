@@ -1,5 +1,6 @@
 # T-0089 item 8: dev-session cell smoke, run T0089-devsession-smoke-1 (--counts-only --shared-machine; NOT a result: another engineer was building, every repeat is contaminated by foreign servers)
 # tree origin/main f9c92c37 (private clone); repeats 1; simulator mc-T-0089-perf created and deleted by the cell (simctl lists before/after beside this file)
+# The app is a debug build (JIT, the VM service on, asserts on): its memory overstates what a release app uses.
 cell | executed spawns | Bazel tree peak MiB | resident peak MiB | Bazel+resident peak MiB | largest resident process per class MiB | built commit
 B1-D-E01-quiet | 6 | 3973 | 0 | 0 | {} | f9c92c37
 B1-D-E03-quiet | 6 | 3965 | 0 | 0 | {} | f9c92c37
