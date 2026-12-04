@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress: waves 1 to 4 merged (53 modules; **124 packages, 64 features**); wave 5 next |
+| Status | Done: waves 1 to 5 merged (73 generated modules; **144 packages, 84 features, 500 tests**). Generation stopped by the PO on 2026-12-04; the remaining catalogue is in P-140 and P-142 |
 | Owner | crew: Engineer (Opus, worktree) |
 | Verification | ADR-0015: `/code-review`, one fix round, TL merge gates |
 | Branch | `fleet/T-0087-mass-package-generation` |
@@ -216,3 +216,23 @@ Go from 69 packages to the catalogue's size quickly. One command turns a catalog
   - the tree is clean.
 - The engineer's 20-run uncached flake check on 39 targets passed.
 - Noted for the PO or a later task: the developer menu, feature flags and network inspector are public routes in every build, with no debug-only gate (P-140).
+
+## Merge of wave 5 (TL), and the end of the task
+- 2026-12-04: wave 5 (`b7b1e5d1`) adds 20 modules:
+  - 10 in `commerce`: `store_catalog`, `store_product_details`, `store_checkout`, `store_orders`, `store_order_details`, `store_promotions`, `community_reviews`, `community_review_compose`, `community_comments`, `community_leaderboard`;
+  - 10 in `discovery`: `discovery_home`, `discovery_explore`, `discovery_trending`, `discovery_recommendations`, `notifications_inbox`, `notifications_details`, `help_center`, `help_contact`, `help_glossary`, `system_status`.
+
+  Not generated: `store_cart` (edits an existing record, P-140) and `community_polls` (IX). The exemplars `store_home` and `discovery_search` are untouched.
+- The wave 4 review fix is in (`--check --since` uses `--no-renames`).
+- Two generator fixes with tests: `spec synth` refuses a resource whose class name an imported library already uses (`Order` against injectable's `@Order`), and a form example that the fixture data already contains.
+- `/code-review` (low): one unconfirmed nit (`wave.sh --copy --logs` with a relative directory). The reviewer read the tool changes and sampled the generated modules.
+- Integrity checks passed: no stub navigators, no test removed or skipped, the lockfiles and patch queue unchanged, no `l10n.yaml`.
+- The TL merged `--no-ff` (`19eec4f3`). `tool/checks/tl_merge_gates.sh` on the merge result: every gate passes, with `tool/gen.sh --check --all` (868 s) and **500/500** tests; the tree is clean.
+- The engineer's 20-run uncached flake check on 98 targets passed.
+- **Final tree:** 144 packages, 84 features (11 hand-built exemplars, 73 generated). Source: 36,827 hand and 44,704 scaffold. Tests: 66,597 hand and 29,296 scaffold. Committed generated code is about 140,000 lines, 23,157 of them generated fixtures.
+- **Not built, by the PO's decision to stop generating:**
+  - 8 form flows that the archetype cannot express: P-140's six, plus `store_cart`, and `help_contact` if it must work signed out;
+  - 13 interactive modules that need hand-written engines.
+- Limits of the generated modules, filed as P-142:
+  - every section-detail page has a favourite toggle, whatever it shows;
+  - the generated orders list and notifications inbox read public routes, outside the sign-in guard.
