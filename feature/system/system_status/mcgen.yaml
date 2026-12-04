@@ -1,0 +1,142 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F100: Maintenance / forced-update / degraded-service screens
+# Archetype SC/S, the shape of zz_sc_plain: a page by id and its favourite.
+# Seed 0xf41d75dd2aa6667e. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: system_status
+tier: feature
+archetype: section_detail
+ownership: mixed
+size_class: S
+description: "Maintenance / forced-update / degraded-service screens (synthesised from the catalogue, resource services)."
+dev_deps: [mc_mocked_backend]
+entities:
+  - name: Service
+    doc: A service as this page shows it.
+    fields:
+      - {name: id, type: ServiceId}
+      - {name: name, type: String}
+      - {name: state, type: String}
+      - {name: uptime, type: int}
+      - {name: latencyMs, type: int}
+  - name: ServiceDto
+    json: true
+    doc: "One service as `GET /v1/services/:id` sends it (`mcgen fixtures`, resource services), as the page reads it."
+    fields:
+      - {name: id, type: int}
+      - {name: name, type: String}
+      - {name: state, type: String}
+      - {name: uptime, type: int}
+      - {name: latencyMs, type: int}
+navigator:
+  name: SystemStatusNavigator
+  doc: What system_status needs from outside.
+  outbound: ["requestSignIn() -> bool"]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: systemStatusTitle
+      description: Title of the service page before the service has loaded.
+      text: {en: System status, de: Systemstatus}
+    - key: systemStatusLoading
+      description: Screen-reader label while the service loads.
+      text: {en: Loading the service, de: "Dienst: wird geladen"}
+    - key: systemStatusErrorTitle
+      description: "Title when the service fails to load; the reason and Retry follow."
+      text: {en: The service could not be loaded, de: Dienst konnte nicht geladen werden}
+    - key: systemStatusNotFoundTitle
+      description: Title when no service has the requested id.
+      text: {en: Service not found, de: Dienst nicht gefunden}
+    - key: systemStatusNotFoundMessage
+      description: Message below the not-found title.
+      text: {en: This service does not exist., de: Das gibt es nicht.}
+    - key: systemStatusFavouriteAdd
+      description: Favourite toggle while the service is not a favourite.
+      text: {en: Add to favourites, de: "Zu Favoriten hinzufügen"}
+    - key: systemStatusFavouriteRemove
+      description: Favourite toggle while the service is a favourite.
+      text: {en: Remove from favourites, de: Aus Favoriten entfernen}
+    - key: systemStatusFavouriteSaveFailed
+      description: Inline error below the toggle after a failed write.
+      text:
+        en: Your favourites could not be updated.
+        de: Deine Favoriten konnten nicht aktualisiert werden.
+    - key: systemStatusFavouriteLoadFailed
+      description: Inline error below the toggle when reading the favourite failed.
+      text: {en: Your favourites could not be checked., de: "Deine Favoriten konnten nicht geprüft werden."}
+bdd:
+  - feature: system_status
+    title: A service's page
+    description: |-
+      Maintenance / forced-update / degraded-service screens. Fans open one
+      service, see it and favourite it.
+    background:
+      - "Given the backend serves {'platform.services'}"
+      - "And the backend serves {'identity.default'}"
+    scenarios:
+      - id: MC-system_status-01
+        title: The page loads the service
+        tags: [smoke]
+        steps:
+          - "When I open service {620019}"
+          - "Then the backend received {'GET /v1/services/620019'}"
+          - "And I see {'Library index'}"
+          - "And I see {'Add to favourites'}"
+      - id: MC-system_status-02
+        title: An unknown service says so
+        steps: ["When I open service {628138}", "Then I see {'Service not found'}"]
+      - id: MC-system_status-03
+        title: A failed load offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/services/620019'} with {'server_error'}"
+          - "When I open service {620019}"
+          - "Then I see {'The service could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Library index'}"
+      - id: MC-system_status-04
+        title: A signed-in reader favourites the service
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open service {620019}"
+          - "And I tap {'Add to favourites'}"
+          - "Then I see {'Remove from favourites'}"
+          - "And the favourite toggle shows {'Remove from favourites'} enabled and on"
+          - "And service {620019} is a favourite of {'collector@mini-client.test'}"
+          - "And the app announced {1} change to {'favourites'}"
+      - id: MC-system_status-05
+        title: Backing out of sign-in changes nothing and sends nothing
+        steps:
+          - "When I open service {620019}"
+          - "And I tap {'Add to favourites'}"
+          - And signing in is cancelled
+          - "Then I see {'Add to favourites'}"
+          - "And the app was asked to sign in {1} time"
+          - "And the backend received {0} requests for {'* /v1/me/favourites/:kind/:id'}"
+      - id: MC-system_status-06
+        title: In German the toggle comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - "When I open service {620019}"
+          - "Then I see {'Zu Favoriten hinzufügen'}"
+      - id: MC-system_status-07
+        title: Two pages of the same service agree on the favourite
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open service {620019} on two pages"
+          - "And I tap {'Add to favourites'} on page {1}"
+          - "Then page {2} shows {'Remove from favourites'}"
+options:
+  item: service
+  items: services
+  prefix: SystemStatus
+  ids:
+    - {name: ServiceId, type: int}
+  entity: Service
+  title: name
+  item_path: "v1/services/{id}"
+  favourite_kind: service
+  tests:
+    fixture_sets: [platform.services]
+    env: {fixture_packages: mc_fixtures_platform, fixture_set_lists: platformFixtureSets, sample_id: "620019"}

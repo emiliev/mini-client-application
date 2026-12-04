@@ -1,0 +1,12 @@
+{
+  "@@locale": "en_XA",
+  "storeOrderDetailsTitle": "[Óŕðéŕ ~~]",
+  "storeOrderDetailsLoading": "[Ļóàðíñĝ ţĥé þúŕçĥàšé ~~~~~~~~]",
+  "storeOrderDetailsErrorTitle": "[Ţĥé þúŕçĥàšé çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~~~]",
+  "storeOrderDetailsNotFoundTitle": "[Púŕçĥàšé ñóţ fóúñð ~~~~~~~~]",
+  "storeOrderDetailsNotFoundMessage": "[Ţĥíš þúŕçĥàšé ðóéš ñóţ éẋíšţ. ~~~~~~~~~~~~]",
+  "storeOrderDetailsFavouriteAdd": "[Àðð ţó fàṽóúŕíţéš ~~~~~~~]",
+  "storeOrderDetailsFavouriteRemove": "[Réɱóṽé fŕóɱ fàṽóúŕíţéš ~~~~~~~~~]",
+  "storeOrderDetailsFavouriteSaveFailed": "[Ýóúŕ fàṽóúŕíţéš çóúļð ñóţ ƀé úþðàţéð. ~~~~~~~~~~~~~~~]",
+  "storeOrderDetailsFavouriteLoadFailed": "[Ýóúŕ fàṽóúŕíţéš çóúļð ñóţ ƀé çĥéçķéð. ~~~~~~~~~~~~~~~]"
+}

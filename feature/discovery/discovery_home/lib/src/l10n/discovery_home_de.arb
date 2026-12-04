@@ -1,0 +1,14 @@
+{
+  "@@locale": "de",
+  "discoveryHomeTitle": "Entdecken",
+  "discoveryHomeSectionLoading": "Wird geladen: {section}",
+  "discoveryHomeEvents": "Crossover-Ereignisse",
+  "discoveryHomeEventsError": "Ereignisse konnten nicht geladen werden.",
+  "discoveryHomeEventsEmpty": "Gerade keine Ereignisse.",
+  "discoveryHomeIssues": "Neue Ausgaben",
+  "discoveryHomeIssuesError": "Ausgaben konnten nicht geladen werden.",
+  "discoveryHomeIssuesEmpty": "Gerade keine Ausgaben.",
+  "discoveryHomeNews": "Neueste Nachrichten",
+  "discoveryHomeNewsError": "Artikel konnten nicht geladen werden.",
+  "discoveryHomeNewsEmpty": "Gerade keine Artikel."
+}

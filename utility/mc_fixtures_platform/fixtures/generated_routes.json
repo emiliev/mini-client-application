@@ -15,6 +15,21 @@
         "platform.requests",
         "platform.requests_empty"
       ]
+    },
+    {
+      "domain": "services",
+      "routes": [
+        "GET /v1/services",
+        "GET /v1/services/:id"
+      ],
+      "scenarios": [
+        "services.empty",
+        "services.server_error"
+      ],
+      "fixture_sets": [
+        "platform.services",
+        "platform.services_empty"
+      ]
     }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "@@locale": "en_XA",
+  "helpContactTitle": "[Çóñţàçţ šúþþóŕţ ~~~~~~]",
+  "helpContactStep": "[Šţéþ {step} óf {total} ~~~~~~~~~]",
+  "helpContactBack": "[Bàçķ ~~]",
+  "helpContactNext": "[Ñéẋţ ~~]",
+  "helpContactCreate": "[Šéñð ţíçķéţ ~~~~~]",
+  "helpContactBlockedHint": "[Fíļļ íñ ţĥé fóŕɱ ţó çóñţíñúé. ~~~~~~~~~~~~]",
+  "helpContactSessionEndedTitle": "[Ýóú àŕé ñó ļóñĝéŕ šíĝñéð íñ àš ƀéfóŕé ~~~~~~~~~~~~~~~]",
+  "helpContactSessionEndedMessage": "[Ţĥé àççóúñţ çĥàñĝéð, šó ñóţĥíñĝ ɱóŕé ŵàš šàṽéð. ~~~~~~~~~~~~~~~~~~~]",
+  "helpContactSaving": "[Šàṽíñĝ ţĥé ţíçķéţ ~~~~~~~]",
+  "helpContactSubjectLabel": "[Šúƀĵéçţ ~~~]",
+  "helpContactSubjectRequired": "[Éñţéŕ à šúƀĵéçţ. ~~~~~~~]",
+  "helpContactSubjectTooLong": "[Úšé àţ ɱóšţ {max} çĥàŕàçţéŕš. ~~~~~~~~~~~~]",
+  "helpContactSubjectRefused": "[Ţĥíš šúƀĵéçţ ŵàš ñóţ àççéþţéð. ~~~~~~~~~~~~]",
+  "helpContactMessageLabel": "[Méššàĝé ~~~]",
+  "helpContactMessageRequired": "[Éñţéŕ à ɱéššàĝé. ~~~~~~~]",
+  "helpContactMessageTooLong": "[Úšé àţ ɱóšţ {max} çĥàŕàçţéŕš. ~~~~~~~~~~~~]",
+  "helpContactMessageRefused": "[Ţĥíš ɱéššàĝé ŵàš ñóţ àççéþţéð. ~~~~~~~~~~~~]"
+}

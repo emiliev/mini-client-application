@@ -1,0 +1,12 @@
+{
+  "@@locale": "en_XA",
+  "systemStatusTitle": "[Šýšţéɱ šţàţúš ~~~~~~]",
+  "systemStatusLoading": "[Ļóàðíñĝ ţĥé šéŕṽíçé ~~~~~~~~]",
+  "systemStatusErrorTitle": "[Ţĥé šéŕṽíçé çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~~~]",
+  "systemStatusNotFoundTitle": "[Šéŕṽíçé ñóţ fóúñð ~~~~~~~]",
+  "systemStatusNotFoundMessage": "[Ţĥíš šéŕṽíçé ðóéš ñóţ éẋíšţ. ~~~~~~~~~~~~]",
+  "systemStatusFavouriteAdd": "[Àðð ţó fàṽóúŕíţéš ~~~~~~~]",
+  "systemStatusFavouriteRemove": "[Réɱóṽé fŕóɱ fàṽóúŕíţéš ~~~~~~~~~]",
+  "systemStatusFavouriteSaveFailed": "[Ýóúŕ fàṽóúŕíţéš çóúļð ñóţ ƀé úþðàţéð. ~~~~~~~~~~~~~~~]",
+  "systemStatusFavouriteLoadFailed": "[Ýóúŕ fàṽóúŕíţéš çóúļð ñóţ ƀé çĥéçķéð. ~~~~~~~~~~~~~~~]"
+}

@@ -1,0 +1,135 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F083: Order status timeline and items
+# Archetype SC/M, the shape of zz_sc_plain: a page by id and its favourite.
+# Seed 0x2e5a4aeceef83e05. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: store_order_details
+tier: feature
+archetype: section_detail
+ownership: mixed
+size_class: M
+description: "Order status timeline and items (synthesised from the catalogue, resource purchases)."
+dev_deps: [mc_mocked_backend]
+entities:
+  - name: Purchase
+    doc: A purchase as this page shows it.
+    fields:
+      - {name: id, type: PurchaseId}
+      - {name: reference, type: String}
+      - {name: status, type: String}
+      - {name: items, type: int}
+      - {name: total, type: int}
+  - name: PurchaseDto
+    json: true
+    doc: "One purchase as `GET /v1/purchases/:id` sends it (`mcgen fixtures`, resource purchases), as the page reads it."
+    fields:
+      - {name: id, type: int}
+      - {name: reference, type: String}
+      - {name: status, type: String}
+      - {name: items, type: int}
+      - {name: total, type: int}
+navigator:
+  name: StoreOrderDetailsNavigator
+  doc: What store_order_details needs from outside.
+  outbound: ["requestSignIn() -> bool"]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: storeOrderDetailsTitle
+      description: Title of the purchase page before the purchase has loaded.
+      text: {en: Order, de: Bestellung}
+    - key: storeOrderDetailsLoading
+      description: Screen-reader label while the purchase loads.
+      text: {en: Loading the purchase, de: "Bestellung: wird geladen"}
+    - key: storeOrderDetailsErrorTitle
+      description: "Title when the purchase fails to load; the reason and Retry follow."
+      text: {en: The purchase could not be loaded, de: Bestellung konnte nicht geladen werden}
+    - key: storeOrderDetailsNotFoundTitle
+      description: Title when no purchase has the requested id.
+      text: {en: Purchase not found, de: Bestellung nicht gefunden}
+    - key: storeOrderDetailsNotFoundMessage
+      description: Message below the not-found title.
+      text: {en: This purchase does not exist., de: Das gibt es nicht.}
+    - key: storeOrderDetailsFavouriteAdd
+      description: Favourite toggle while the purchase is not a favourite.
+      text: {en: Add to favourites, de: "Zu Favoriten hinzufügen"}
+    - key: storeOrderDetailsFavouriteRemove
+      description: Favourite toggle while the purchase is a favourite.
+      text: {en: Remove from favourites, de: Aus Favoriten entfernen}
+    - key: storeOrderDetailsFavouriteSaveFailed
+      description: Inline error below the toggle after a failed write.
+      text:
+        en: Your favourites could not be updated.
+        de: Deine Favoriten konnten nicht aktualisiert werden.
+    - key: storeOrderDetailsFavouriteLoadFailed
+      description: Inline error below the toggle when reading the favourite failed.
+      text: {en: Your favourites could not be checked., de: "Deine Favoriten konnten nicht geprüft werden."}
+bdd:
+  - feature: store_order_details
+    title: A purchase's page
+    description: |-
+      Order status timeline and items. Fans open one purchase, see it and
+      favourite it.
+    background:
+      - "Given the backend serves {'commerce.purchases'}"
+      - "And the backend serves {'identity.default'}"
+    scenarios:
+      - id: MC-store_order_details-01
+        title: The page loads the purchase
+        tags: [smoke]
+        steps:
+          - "When I open purchase {550008}"
+          - "Then the backend received {'GET /v1/purchases/550008'}"
+          - "And I see {'Club bundle'}"
+          - "And I see {'Add to favourites'}"
+      - id: MC-store_order_details-02
+        title: An unknown purchase says so
+        steps: ["When I open purchase {555646}", "Then I see {'Purchase not found'}"]
+      - id: MC-store_order_details-03
+        title: A failed load offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/purchases/550008'} with {'server_error'}"
+          - "When I open purchase {550008}"
+          - "Then I see {'The purchase could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Club bundle'}"
+      - id: MC-store_order_details-04
+        title: A signed-in reader favourites the purchase
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open purchase {550008}"
+          - "And I tap {'Add to favourites'}"
+          - "Then I see {'Remove from favourites'}"
+          - "And the favourite toggle shows {'Remove from favourites'} enabled and on"
+          - "And purchase {550008} is a favourite of {'collector@mini-client.test'}"
+          - "And the app announced {1} change to {'favourites'}"
+      - id: MC-store_order_details-05
+        title: Backing out of sign-in changes nothing and sends nothing
+        steps:
+          - "When I open purchase {550008}"
+          - "And I tap {'Add to favourites'}"
+          - And signing in is cancelled
+          - "Then I see {'Add to favourites'}"
+          - "And the app was asked to sign in {1} time"
+          - "And the backend received {0} requests for {'* /v1/me/favourites/:kind/:id'}"
+      - id: MC-store_order_details-06
+        title: In German the toggle comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - "When I open purchase {550008}"
+          - "Then I see {'Zu Favoriten hinzufügen'}"
+options:
+  item: purchase
+  items: purchases
+  prefix: StoreOrderDetails
+  ids:
+    - {name: PurchaseId, type: int}
+  entity: Purchase
+  title: reference
+  item_path: "v1/purchases/{id}"
+  favourite_kind: purchase
+  tests:
+    fixture_sets: [commerce.purchases]
+    env: {fixture_packages: mc_fixtures_commerce, fixture_set_lists: commerceFixtureSets, sample_id: "550008"}

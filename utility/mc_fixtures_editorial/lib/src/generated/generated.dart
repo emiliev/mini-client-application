@@ -2,7 +2,9 @@
 // catalogue and run `mcgen fixtures` again, never this file (T-0087).
 
 import 'package:mc_fixtures_editorial/src/generated/articles.dart';
+import 'package:mc_fixtures_editorial/src/generated/terms.dart';
 import 'package:mc_fixtures_editorial/src/generated/tickets.dart';
+import 'package:mc_fixtures_editorial/src/generated/topics.dart';
 import 'package:mc_mocked_backend/mc_mocked_backend.dart';
 
 export 'package:mc_fixtures_editorial/src/generated/articles.dart'
@@ -12,6 +14,8 @@ export 'package:mc_fixtures_editorial/src/generated/articles.dart'
         articleRecords,
         articlesDomainSets,
         findArticle;
+export 'package:mc_fixtures_editorial/src/generated/terms.dart'
+    show TermRecord, TermsMockDomain, findTerm, termRecords, termsDomainSets;
 export 'package:mc_fixtures_editorial/src/generated/tickets.dart'
     show
         TicketRecord,
@@ -19,10 +23,19 @@ export 'package:mc_fixtures_editorial/src/generated/tickets.dart'
         findTicket,
         ticketRecords,
         ticketsDomainSets;
+export 'package:mc_fixtures_editorial/src/generated/topics.dart'
+    show
+        TopicRecord,
+        TopicsMockDomain,
+        findTopic,
+        topicRecords,
+        topicsDomainSets;
 
 /// The fixture sets of every generated domain of this package, which its own
 /// `editorialFixtureSets` includes.
 const Map<String, MockDomain Function()> editorialGeneratedFixtureSets = {
   ...articlesDomainSets,
+  ...termsDomainSets,
   ...ticketsDomainSets,
+  ...topicsDomainSets,
 };

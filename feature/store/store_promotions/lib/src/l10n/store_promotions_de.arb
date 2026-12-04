@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "storePromotionsTitle": "Aktionen",
+  "storePromotionsLoading": "Aktionen werden geladen",
+  "storePromotionsEmptyTitle": "Noch keine Aktionen",
+  "storePromotionsEmptyMessage": "Neue Aktionen erscheinen hier.",
+  "storePromotionsErrorTitle": "Aktionen konnten nicht geladen werden",
+  "storePromotionsLoadMoreFailed": "Weitere Aktionen konnten nicht geladen werden.",
+  "storePromotionsPreviewOpenDetails": "Details öffnen"
+}

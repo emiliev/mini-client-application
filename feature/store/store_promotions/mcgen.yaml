@@ -1,0 +1,173 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F084: Active promotions
+# Archetype LD/S, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0xf60a8f0e07aee248. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: store_promotions
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: S
+description: "Active promotions (synthesised from the catalogue, resource promotions)."
+entities:
+  - name: Promotion
+    fields:
+      - {name: id, type: PromotionId}
+      - {name: name, type: String}
+      - {name: banner, type: ApiImage}
+  - name: PromotionDto
+    json: true
+    doc: "One promotion as `GET /v1/promotions` sends it (`mcgen fixtures`, resource promotions)."
+    fields:
+      - {name: id, type: int}
+      - {name: name, type: String}
+      - {name: banner, type: PromotionBannerDto}
+      - {name: discount, type: int}
+      - {name: endsInDays, type: int}
+      - {name: membersOnly, type: bool}
+  - name: PromotionBannerDto
+    json: true
+    doc: The banner as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getPromotions
+    method: GET
+    path: v1/promotions
+    returns: "ApiPage<PromotionDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 24}
+navigator:
+  name: StorePromotionsNavigator
+  doc: What store_promotions needs from outside.
+  outbound: [openPromotion(PromotionId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: storePromotionsTitle
+      description: Title of the promotions list.
+      text: {en: Promotions, de: Aktionen}
+    - key: storePromotionsLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading promotions, de: Aktionen werden geladen}
+    - key: storePromotionsEmptyTitle
+      description: Title of the empty list.
+      text: {en: No promotions yet, de: Noch keine Aktionen}
+    - key: storePromotionsEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New promotions will show up here., de: Neue Aktionen erscheinen hier.}
+    - key: storePromotionsErrorTitle
+      description: Title when the first page fails.
+      text: {en: Promotions could not be loaded, de: Aktionen konnten nicht geladen werden}
+    - key: storePromotionsLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more promotions., de: Weitere Aktionen konnten nicht geladen werden.}
+    - key: storePromotionsPreviewOpenDetails
+      description: Button on the preview that opens the promotion's page.
+      text: {en: Open details, de: "Details öffnen"}
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a promotion previews that promotion.
+    examples:
+      - {tap: Autumn Double Points, expect: Autumn Double Points}
+      - {tap: Autumn Clearance, expect: Autumn Clearance}
+bdd:
+  - feature: store_promotions
+    title: Browse promotions
+    description: |-
+      Active promotions. Fans page through the promotions, preview one and open
+      it.
+    background: "Given the backend serves {'commerce.promotions'}"
+    scenarios:
+      - id: MC-store_promotions-01
+        title: The first page lists 24 promotions in name order
+        tags: [smoke]
+        steps:
+          - When I open the promotions list
+          - "Then I see {'Promotions'}"
+          - "And the backend received {'GET /v1/promotions?offset=0&limit=24'}"
+          - "And I see the first {24} promotions in name order with their bundled art"
+      - id: MC-store_promotions-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the promotions list
+          - And I scroll the promotions list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/promotions?offset=24&limit=24'}"
+          - "And the promotions list shows {48} promotions"
+      - id: MC-store_promotions-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the promotions list
+          - "And I tap {'Autumn Clearance'}"
+          - "Then I see the promotion preview for {'Autumn Clearance'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open promotion {'Autumn Clearance'}"
+      - id: MC-store_promotions-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the promotions list
+          - "And I scroll the promotions list until I see {'Midnight Markdown'}"
+          - "And I tap {'Midnight Markdown'}"
+          - When I swipe back
+          - Then I don't see the promotion preview
+          - And the promotions list keeps its scroll position
+      - id: MC-store_promotions-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/promotions'} with {'server_error'}"
+          - When I open the promotions list
+          - "Then I see {'Promotions could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Autumn Bonus Week'}"
+      - id: MC-store_promotions-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the promotions list
+          - "And I tap {'Autumn Clearance'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-store_promotions-08
+        rule: previewTitle
+        title: Tapping a promotion previews that promotion
+        steps:
+          - When I open the promotions list
+          - "And I tap {<tap>}"
+          - "Then I see the promotion preview for {<expect>}"
+  - feature: store_promotions_empty
+    title: No promotions
+    scenarios:
+      - id: MC-store_promotions-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'commerce.promotions_empty'}"
+          - When I open the promotions list
+          - "Then I see {'No promotions yet'}"
+options:
+  item: promotion
+  items: promotions
+  ids:
+    - {name: PromotionId, type: int}
+  list: {entity: Promotion, endpoint: getPromotions, page_size: 24, title: name, image: banner}
+  mappers:
+    - {dto: PromotionDto, to: Promotion}
+    - dto: PromotionBannerDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openPromotion, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [commerce.promotions]
+    record: {title: name, image: banner}
+    env:
+      fixture_packages: mc_fixtures_commerce
+      fixture_set_lists: commerceFixtureSets
+      record_type: PromotionRecord
+      records: promotionRecords
+      mock_domain: PromotionsMockDomain

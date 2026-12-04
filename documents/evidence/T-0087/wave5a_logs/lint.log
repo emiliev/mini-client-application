@@ -1,0 +1,13 @@
+INFO: Invocation ID: df801f1a-443c-4077-8b5e-46d42300e356
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 66 targets (10 packages loaded, 0 targets configured)
+Analyzing: 66 targets (10 packages loaded, 302 targets configured, 11 aspect applications)
+
+INFO: Analyzed 66 targets (10 packages loaded, 543 targets configured, 238 aspect applications).
+[2,313 / 2,315] [Prepa] Linking Dart kernel @@//feature/store/store_checkout:bdd_test
+INFO: Found 66 targets...
+INFO: Elapsed time: 1.964s, Critical Path: 1.20s
+INFO: 10 processes: 2305 action cache hit, 6 internal, 1 darwin-sandbox, 3 worker.
+INFO: Build completed successfully, 10 total actions

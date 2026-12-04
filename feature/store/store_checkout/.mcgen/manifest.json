@@ -1,0 +1,131 @@
+{
+  "archetype": "form_wizard",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "b1d2a3d9f282d34a81e2799607bd1a7724c26471dea95c6b5c3aaab86f0209c4",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "c3fd3841853672cf951abb5ab5f32d1245fe000eb5f04a6beaf414c63401bb4d",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/purchase_id.dart": {
+      "hash": "3c3bad4efc79ddaa592d0980aab9d6ed02360bf0e9aa0125f4b9dbd3466e1fd2",
+      "ownership": "owned"
+    },
+    "lib/src/domain/repository/store_checkout_repository.dart": {
+      "hash": "b769af280680093a272137c2077204db3599fa67b8d3c0f1b3b169d760a2c3bf",
+      "ownership": "owned"
+    },
+    "lib/src/flow/store_checkout_flow.dart": {
+      "hash": "45ae2b3af7d574b83b2e486c01311265ec8892c990779576391ce2b658a50df6",
+      "ownership": "managed"
+    },
+    "lib/src/flow/store_checkout_flow_state.dart": {
+      "hash": "5fc16a79c68ccc491a83720a2bb93b08f820b78aeacb8fcf64f1c49dc24ba38b",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/store_checkout_de.arb": {
+      "hash": "7df5f5fc0ea685e10a8073f140dcc94612b624978dddeb2b2781de05506de4b7",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/store_checkout_en.arb": {
+      "hash": "ddc7b7b71573dc5ee942a489502fe5be2d040483ab9755b4b3a25f72855497c2",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/store_checkout_en_XA.arb": {
+      "hash": "e69a243f5834dcb6d261bea5ee3f3cbcac2c426464a9ed0934f698922678e33a",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/store_checkout_navigator.dart": {
+      "hash": "4c1f21457fb514c40a9989e058171f0d63d83092c075d0c617c1a2aa56c28f55",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/store_checkout_bloc.dart": {
+      "hash": "fa86254e6d50c3df755d9f2c6d164ecf0bfa4971685a1852d0b50a08b9e538b9",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/bloc/store_checkout_event.dart": {
+      "hash": "897ad5b022d6a31db602a1d69c10ee73ddad06e63c05e1c672bb7878f857a443",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/bloc/store_checkout_state.dart": {
+      "hash": "37f2013c96a6c139de17837bd818c68be311ad9ea486db2481e91e4f1bc71072",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/form/store_checkout_form.dart": {
+      "hash": "8d6769f4a85ad17fb5814d20038319f481f9aaf4fff5adaad084c886f754c597",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/page/store_checkout_step_page.dart": {
+      "hash": "2d25021618eea3b6b61f4b6195789d80a61e58bab9896188cb215f03782239a8",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/widget/messages.dart": {
+      "hash": "adcace36e09d0bcdb556d7f347bf2408b3fc4a2ca283254a6080f7bdbb2406eb",
+      "ownership": "owned"
+    },
+    "lib/store_checkout.dart": {
+      "hash": "82be994f8f2ac4091dbce5ba3514467129aadd0aba445d78c99b910aa466e281",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "cb8063f07080504905c2ae2ee7d532501d87e14f97b1c536994d266ce3fb6aa5",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "54b0d8438bfc878ce0efe64ce028ac2822bc5298f5712c4194083821ac7682c1",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_am_on_step.dart": {
+      "hash": "65bce88c7009af37978fe7f21149d7d030d240bd9e9d0725d2342d9f81ef7a8c",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_enter_in_the_field.dart": {
+      "hash": "3db0d5d2601f0718585277844975efbb151607c87933649fde3730e8c4fc4f3c",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_open_the_purchase_flow.dart": {
+      "hash": "62720e6036d6d2fa8503b6c58e7c2204f262847d4354bd778e28e6ef8b71a65e",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_error_shows_under_the_field.dart": {
+      "hash": "b647b14562fae601ff6f96fbfe490fcdf4550def6c9c72953702609d044fe9d5",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_field_shows.dart": {
+      "hash": "b568ffac79fade610d4cffc5a0a2c37d83c8ee54ed87453ce47b9b9f5a2afdd1",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_flow_completed_with.dart": {
+      "hash": "901e168638b61532fc9d17371a69c956f69cce761f9fd15a0ece228175c9a5e4",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_flow_has_not_completed.dart": {
+      "hash": "7756a2a1977d1d793be4e661fffe37f0b5f536839c2bfd8f1f0cefeb20c6c3c1",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_session_ends_elsewhere.dart": {
+      "hash": "95a529165d2b2f4019cfdc0cd17749e3b5a8ad14d57c25e1fb8b668cf0bd9978",
+      "ownership": "owned"
+    },
+    "test/feature/store_checkout.feature": {
+      "hash": "be35397efb78e301826f0090c6ad020dfcd071ccacdd4ec5b5da72be8402fe8c",
+      "ownership": "managed"
+    },
+    "test/feature/util/store_checkout_env.dart": {
+      "hash": "1a9c0173d4cced1b3fc441f26b04aadc3b872ea014d50bb30ba32849b536363f",
+      "ownership": "owned"
+    },
+    "test/flow_scope_test.dart": {
+      "hash": "3aa59bc0bfa0c376bb2e54f19879608236fc17fca63912608cc5d7af148ef1f1",
+      "ownership": "owned"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "store_checkout",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0x4954fc80b559b4ea",
+  "spec_hash": "3437f8e42a72fdc470198f9a1ad6c4262d05445b0f9da6df0ce32b8475be24f7"
+}

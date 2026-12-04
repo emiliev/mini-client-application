@@ -1,0 +1,46 @@
+{
+  "@@locale": "en",
+  "storeCheckoutTitle": "Checkout",
+  "@storeCheckoutTitle": {"description": "App bar title of the form."},
+  "storeCheckoutStep": "Step {step} of {total}",
+  "@storeCheckoutStep": {
+    "description": "The step indicator.",
+    "placeholders": {"step": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "storeCheckoutBack": "Back",
+  "@storeCheckoutBack": {"description": "The Back button."},
+  "storeCheckoutNext": "Next",
+  "@storeCheckoutNext": {"description": "The Next button."},
+  "storeCheckoutCreate": "Send purchase",
+  "@storeCheckoutCreate": {"description": "The submit button."},
+  "storeCheckoutBlockedHint": "Fill in the form to continue.",
+  "@storeCheckoutBlockedHint": {"description": "Why the submit button is off."},
+  "storeCheckoutSessionEndedTitle": "You are no longer signed in as before",
+  "@storeCheckoutSessionEndedTitle": {"description": "Title when the session ended while the form was open."},
+  "storeCheckoutSessionEndedMessage": "The account changed, so nothing more was saved.",
+  "@storeCheckoutSessionEndedMessage": {"description": "Message below the session-ended title."},
+  "storeCheckoutSaving": "Saving the purchase",
+  "@storeCheckoutSaving": {"description": "Screen-reader label while the save runs."},
+  "storeCheckoutReferenceLabel": "Order reference",
+  "@storeCheckoutReferenceLabel": {"description": "Label of the order reference field."},
+  "storeCheckoutReferenceRequired": "Enter a order reference.",
+  "@storeCheckoutReferenceRequired": {"description": "Error under an empty order reference."},
+  "storeCheckoutReferenceTooLong": "Use at most {max} characters.",
+  "@storeCheckoutReferenceTooLong": {
+    "description": "Error under a order reference that is too long.",
+    "placeholders": {"max": {"type": "int"}}
+  },
+  "storeCheckoutReferenceRefused": "This order reference was not accepted.",
+  "@storeCheckoutReferenceRefused": {"description": "Error under a order reference the backend refused."},
+  "storeCheckoutNoteLabel": "Note for the store",
+  "@storeCheckoutNoteLabel": {"description": "Label of the note for the store field."},
+  "storeCheckoutNoteRequired": "Enter a note for the store.",
+  "@storeCheckoutNoteRequired": {"description": "Error under an empty note for the store."},
+  "storeCheckoutNoteTooLong": "Use at most {max} characters.",
+  "@storeCheckoutNoteTooLong": {
+    "description": "Error under a note for the store that is too long.",
+    "placeholders": {"max": {"type": "int"}}
+  },
+  "storeCheckoutNoteRefused": "This note for the store was not accepted.",
+  "@storeCheckoutNoteRefused": {"description": "Error under a note for the store the backend refused."}
+}

@@ -50,6 +50,8 @@ void main() {
       'commerce.category_products_error',
       'commerce.featured_error',
       'commerce.cart_error',
+      // T-0087: the generated domains' sets follow (`mcgen fixtures`).
+      ...commerceGeneratedFixtureSets.keys,
     ]);
     expect(
       commerceFixtureSets['commerce.default']!(),
@@ -65,10 +67,17 @@ void main() {
     );
     expect(
       commerceSections.keys.map((k) => 'commerce.${k}_error'),
-      commerceFixtureSets.keys.skip(3),
+      commerceFixtureSets.keys
+          .skip(3)
+          .where((k) => !commerceGeneratedFixtureSets.containsKey(k)),
     );
     expect(commerceRouteManifest, CommerceMockDomain.routeManifest);
-    for (final set in commerceFixtureSets.values) {
+    // The hand-written sets. The generated ones (T-0087) are covered by
+    // `mcgen fixtures`' tests and the generated modules' contract tests.
+    for (final set in [
+      for (final e in commerceFixtureSets.entries)
+        if (!commerceGeneratedFixtureSets.containsKey(e.key)) e.value,
+    ]) {
       expect(
         set().scenarios,
         set() is CommerceMockDomain ? isNotEmpty : isEmpty,

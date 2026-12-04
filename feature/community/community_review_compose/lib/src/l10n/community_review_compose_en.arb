@@ -1,0 +1,46 @@
+{
+  "@@locale": "en",
+  "communityReviewComposeTitle": "Write a review",
+  "@communityReviewComposeTitle": {"description": "App bar title of the form."},
+  "communityReviewComposeStep": "Step {step} of {total}",
+  "@communityReviewComposeStep": {
+    "description": "The step indicator.",
+    "placeholders": {"step": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "communityReviewComposeBack": "Back",
+  "@communityReviewComposeBack": {"description": "The Back button."},
+  "communityReviewComposeNext": "Next",
+  "@communityReviewComposeNext": {"description": "The Next button."},
+  "communityReviewComposeCreate": "Send review",
+  "@communityReviewComposeCreate": {"description": "The submit button."},
+  "communityReviewComposeBlockedHint": "Fill in the form to continue.",
+  "@communityReviewComposeBlockedHint": {"description": "Why the submit button is off."},
+  "communityReviewComposeSessionEndedTitle": "You are no longer signed in as before",
+  "@communityReviewComposeSessionEndedTitle": {"description": "Title when the session ended while the form was open."},
+  "communityReviewComposeSessionEndedMessage": "The account changed, so nothing more was saved.",
+  "@communityReviewComposeSessionEndedMessage": {"description": "Message below the session-ended title."},
+  "communityReviewComposeSaving": "Saving the review",
+  "@communityReviewComposeSaving": {"description": "Screen-reader label while the save runs."},
+  "communityReviewComposeHeadlineLabel": "Headline",
+  "@communityReviewComposeHeadlineLabel": {"description": "Label of the headline field."},
+  "communityReviewComposeHeadlineRequired": "Enter a headline.",
+  "@communityReviewComposeHeadlineRequired": {"description": "Error under an empty headline."},
+  "communityReviewComposeHeadlineTooLong": "Use at most {max} characters.",
+  "@communityReviewComposeHeadlineTooLong": {
+    "description": "Error under a headline that is too long.",
+    "placeholders": {"max": {"type": "int"}}
+  },
+  "communityReviewComposeHeadlineRefused": "This headline was not accepted.",
+  "@communityReviewComposeHeadlineRefused": {"description": "Error under a headline the backend refused."},
+  "communityReviewComposeBodyLabel": "Review",
+  "@communityReviewComposeBodyLabel": {"description": "Label of the review field."},
+  "communityReviewComposeBodyRequired": "Enter a review.",
+  "@communityReviewComposeBodyRequired": {"description": "Error under an empty review."},
+  "communityReviewComposeBodyTooLong": "Use at most {max} characters.",
+  "@communityReviewComposeBodyTooLong": {
+    "description": "Error under a review that is too long.",
+    "placeholders": {"max": {"type": "int"}}
+  },
+  "communityReviewComposeBodyRefused": "This review was not accepted.",
+  "@communityReviewComposeBodyRefused": {"description": "Error under a review the backend refused."}
+}

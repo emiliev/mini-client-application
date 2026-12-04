@@ -1,0 +1,24 @@
+Starting local Bazel server (9.3.0) and connecting to it...
+INFO: Invocation ID: 8f18f157-d958-433b-a99f-7a869eb80922
+Computing main repo mapping: 
+Loading: 
+Loading: 1 packages loaded
+Analyzing: 63 targets (15 packages loaded, 6 targets configured)
+Analyzing: 63 targets (15 packages loaded, 6 targets configured)
+
+Analyzing: 63 targets (285 packages loaded, 17298 targets configured, 96 aspect applications)
+[11 / 11] no actions running
+Analyzing: 63 targets (288 packages loaded, 17470 targets configured, 1067 aspect applications)
+[2,309 / 2,862] Bundling Flutter assets @@//feature/help/help_glossary:bdd_test; 0s disk-cache, darwin-sandbox ... (10 actions, 6 running)
+INFO: Analyzed 63 targets (288 packages loaded, 17501 targets configured, 1322 aspect applications).
+[7,090 / 7,467] Compiling Dart kernel module feature/discovery/discovery_explore/discovery_explore.flutter.kmod; 0s disk-cache, worker ... (7 actions, 5 running)
+[7,491 / 7,631] Compiling Dart kernel module feature/discovery/discovery_explore/discovery_explore.flutter.kmod; 1s disk-cache, worker ... (14 actions, 9 running)
+[7,525 / 7,631] Compiling Dart kernel module feature/discovery/discovery_explore/discovery_explore.flutter.kmod; 2s disk-cache, worker ... (14 actions, 10 running)
+[7,544 / 7,631] Compiling Dart kernel module feature/discovery/discovery_recommendations/discovery_recommendations.flutter.kmod; 0s disk-cache, worker ... (14 actions, 8 running)
+[7,561 / 7,631] Compiling Dart kernel module feature/notifications/notifications_inbox/bdd_test.flutter_entry.kmod; 0s disk-cache, worker ... (14 actions, 4 running)
+[7,597 / 7,631] Compiling Dart kernel module feature/discovery/discovery_recommendations/bdd_test.flutter_entry.kmod; 0s disk-cache, worker ... (11 actions, 4 running)
+[7,625 / 7,631] Compiling Dart kernel module feature/discovery/discovery_trending/bdd_test.flutter_entry.kmod; 0s disk-cache, worker ... (2 actions running)
+INFO: Found 63 targets...
+INFO: Elapsed time: 11.152s, Critical Path: 5.60s
+INFO: 2327 processes: 5304 action cache hit, 22 disk cache hit, 2053 internal, 108 darwin-sandbox, 144 worker.
+INFO: Build completed successfully, 2327 total actions

@@ -1,0 +1,169 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F099: Marvel glossary A to Z
+# Archetype LD/S, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0x59fe042fc4babe5a. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: help_glossary
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: S
+description: "Marvel glossary A to Z (synthesised from the catalogue, resource terms)."
+entities:
+  - name: Term
+    fields:
+      - {name: id, type: TermId}
+      - {name: term, type: String}
+      - {name: picture, type: ApiImage}
+  - name: TermDto
+    json: true
+    doc: "One term as `GET /v1/terms` sends it (`mcgen fixtures`, resource terms)."
+    fields:
+      - {name: id, type: int}
+      - {name: term, type: String}
+      - {name: picture, type: TermPictureDto}
+      - {name: since, type: int}
+      - {name: related, type: int}
+  - name: TermPictureDto
+    json: true
+    doc: The picture as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getTerms
+    method: GET
+    path: v1/terms
+    returns: "ApiPage<TermDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 24}
+navigator:
+  name: HelpGlossaryNavigator
+  doc: What help_glossary needs from outside.
+  outbound: [openTerm(TermId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: helpGlossaryTitle
+      description: Title of the terms list.
+      text: {en: Glossary, de: Glossar}
+    - key: helpGlossaryLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading terms, de: Begriffe werden geladen}
+    - key: helpGlossaryEmptyTitle
+      description: Title of the empty list.
+      text: {en: No terms yet, de: Noch keine Begriffe}
+    - key: helpGlossaryEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New terms will show up here., de: Neue Begriffe erscheinen hier.}
+    - key: helpGlossaryErrorTitle
+      description: Title when the first page fails.
+      text: {en: Terms could not be loaded, de: Begriffe konnten nicht geladen werden}
+    - key: helpGlossaryLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more terms., de: Weitere Begriffe konnten nicht geladen werden.}
+    - key: helpGlossaryPreviewOpenDetails
+      description: Button on the preview that opens the term's page.
+      text: {en: Open details, de: "Details öffnen"}
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a term previews that term.
+    examples:
+      - {tap: Annual arc, expect: Annual arc}
+      - {tap: Annual cover, expect: Annual cover}
+bdd:
+  - feature: help_glossary
+    title: Browse terms
+    description: |-
+      Marvel glossary A to Z. Fans page through the terms, preview one and open
+      it.
+    background: "Given the backend serves {'editorial.terms'}"
+    scenarios:
+      - id: MC-help_glossary-01
+        title: The first page lists 24 terms in term order
+        tags: [smoke]
+        steps:
+          - When I open the terms list
+          - "Then I see {'Glossary'}"
+          - "And the backend received {'GET /v1/terms?offset=0&limit=24'}"
+          - "And I see the first {24} terms in term order with their bundled art"
+      - id: MC-help_glossary-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the terms list
+          - And I scroll the terms list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/terms?offset=24&limit=24'}"
+          - "And the terms list shows {48} terms"
+      - id: MC-help_glossary-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the terms list
+          - "And I tap {'Annual cover'}"
+          - "Then I see the term preview for {'Annual cover'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open term {'Annual cover'}"
+      - id: MC-help_glossary-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the terms list
+          - "And I scroll the terms list until I see {'Legacy edition'}"
+          - "And I tap {'Legacy edition'}"
+          - When I swipe back
+          - Then I don't see the term preview
+          - And the terms list keeps its scroll position
+      - id: MC-help_glossary-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/terms'} with {'server_error'}"
+          - When I open the terms list
+          - "Then I see {'Terms could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Annual arc'}"
+      - id: MC-help_glossary-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the terms list
+          - "And I tap {'Annual cover'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-help_glossary-08
+        rule: previewTitle
+        title: Tapping a term previews that term
+        steps: [When I open the terms list, "And I tap {<tap>}", "Then I see the term preview for {<expect>}"]
+  - feature: help_glossary_empty
+    title: No terms
+    scenarios:
+      - id: MC-help_glossary-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'editorial.terms_empty'}"
+          - When I open the terms list
+          - "Then I see {'No terms yet'}"
+options:
+  item: term
+  items: terms
+  ids:
+    - {name: TermId, type: int}
+  list: {entity: Term, endpoint: getTerms, page_size: 24, title: term, image: picture}
+  mappers:
+    - {dto: TermDto, to: Term}
+    - dto: TermPictureDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openTerm, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [editorial.terms]
+    record: {title: term, image: picture}
+    env:
+      fixture_packages: mc_fixtures_editorial
+      fixture_set_lists: editorialFixtureSets
+      record_type: TermRecord
+      records: termRecords
+      mock_domain: TermsMockDomain

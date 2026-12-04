@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "storePromotionsTitle": "Promotions",
+  "@storePromotionsTitle": {"description": "Title of the promotions list."},
+  "storePromotionsLoading": "Loading promotions",
+  "@storePromotionsLoading": {"description": "Screen-reader label while the first page loads."},
+  "storePromotionsEmptyTitle": "No promotions yet",
+  "@storePromotionsEmptyTitle": {"description": "Title of the empty list."},
+  "storePromotionsEmptyMessage": "New promotions will show up here.",
+  "@storePromotionsEmptyMessage": {"description": "Message below the empty-list title."},
+  "storePromotionsErrorTitle": "Promotions could not be loaded",
+  "@storePromotionsErrorTitle": {"description": "Title when the first page fails."},
+  "storePromotionsLoadMoreFailed": "Could not load more promotions.",
+  "@storePromotionsLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "storePromotionsPreviewOpenDetails": "Open details",
+  "@storePromotionsPreviewOpenDetails": {"description": "Button on the preview that opens the promotion's page."}
+}

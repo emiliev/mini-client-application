@@ -1,0 +1,217 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F086: Write a review: rating, text, spoiler flag
+# Archetype FW/M, the shape of zz_fw_probe: one step per field, a review, one POST.
+# Seed 0x81f017bc8f8de8b9. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: community_review_compose
+tier: feature
+archetype: form_wizard
+ownership: mixed
+size_class: M
+description: "Write a review, rating, text, spoiler flag (synthesised from the catalogue, resource reviews)."
+deps: [mc_api_client]
+dev_deps: [mc_fixtures_community, mc_fixtures_identity, mc_mocked_backend]
+navigator:
+  name: CommunityReviewComposeNavigator
+  doc: |-
+    What community_review_compose needs from outside. It has no outbound methods: the
+    flow ends with its result (`CommunityReviewComposeFlow.onComplete`).
+  outbound: []
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: communityReviewComposeTitle
+      description: App bar title of the form.
+      text: {en: Write a review, de: Rezension schreiben}
+    - key: communityReviewComposeStep
+      description: The step indicator.
+      placeholders:
+        step: {type: int}
+        total: {type: int}
+      text: {en: "Step {step} of {total}", de: "Schritt {step} von {total}"}
+    - key: communityReviewComposeBack
+      description: The Back button.
+      text: {en: Back, de: "Zurück"}
+    - key: communityReviewComposeNext
+      description: The Next button.
+      text: {en: Next, de: Weiter}
+    - key: communityReviewComposeCreate
+      description: The submit button.
+      text: {en: Send review, de: Rezension senden}
+    - key: communityReviewComposeBlockedHint
+      description: Why the submit button is off.
+      text: {en: Fill in the form to continue., de: "Fülle das Formular aus, um fortzufahren."}
+    - key: communityReviewComposeSessionEndedTitle
+      description: Title when the session ended while the form was open.
+      text: {en: You are no longer signed in as before, de: Du bist nicht mehr wie zuvor angemeldet}
+    - key: communityReviewComposeSessionEndedMessage
+      description: Message below the session-ended title.
+      text:
+        en: "The account changed, so nothing more was saved."
+        de: "Das Konto hat sich geändert, deshalb wurde nichts mehr gespeichert."
+    - key: communityReviewComposeSaving
+      description: Screen-reader label while the save runs.
+      text: {en: Saving the review, de: Rezension wird gespeichert}
+    - key: communityReviewComposeHeadlineLabel
+      description: Label of the headline field.
+      text: {en: Headline, de: "Überschrift"}
+    - key: communityReviewComposeHeadlineRequired
+      description: Error under an empty headline.
+      text: {en: Enter a headline., de: Gib etwas ein.}
+    - key: communityReviewComposeHeadlineTooLong
+      description: Error under a headline that is too long.
+      placeholders:
+        max: {type: int}
+      text: {en: "Use at most {max} characters.", de: "Verwende höchstens {max} Zeichen."}
+    - key: communityReviewComposeHeadlineRefused
+      description: Error under a headline the backend refused.
+      text: {en: This headline was not accepted., de: Das wurde nicht akzeptiert.}
+    - key: communityReviewComposeBodyLabel
+      description: Label of the review field.
+      text: {en: Review, de: Rezension}
+    - key: communityReviewComposeBodyRequired
+      description: Error under an empty review.
+      text: {en: Enter a review., de: Gib etwas ein.}
+    - key: communityReviewComposeBodyTooLong
+      description: Error under a review that is too long.
+      placeholders:
+        max: {type: int}
+      text: {en: "Use at most {max} characters.", de: "Verwende höchstens {max} Zeichen."}
+    - key: communityReviewComposeBodyRefused
+      description: Error under a review the backend refused.
+      text: {en: This review was not accepted., de: Das wurde nicht akzeptiert.}
+bdd:
+  - feature: community_review_compose
+    title: Create a review in 3 steps
+    description: |-
+      Write a review: rating, text, spoiler flag. A review is created field by
+      field and a review. The wizard keeps every value, sends one request and ends
+      with the new review's id.
+    background:
+      - "Given the backend serves {'identity.default'}"
+      - "And the backend serves {'community.reviews'}"
+      - "And I am signed in as {'collector@mini-client.test'}"
+    scenarios:
+      - id: MC-community_review_compose-01
+        title: The first step opens with an empty headline
+        tags: [smoke]
+        steps:
+          - When I open the review flow
+          - "Then I am on step {1}"
+          - "And I see {'Write a review'}"
+          - "And the field {'Headline'} shows {''}"
+      - id: MC-community_review_compose-02
+        title: An empty headline blocks the first step
+        steps:
+          - When I open the review flow
+          - "And I tap {'Next'}"
+          - "Then the error {'Enter a headline.'} shows under the field {'Headline'}"
+          - "And I am on step {1}"
+      - id: MC-community_review_compose-03
+        title: Back keeps what was entered
+        steps:
+          - When I open the review flow
+          - "And I enter {'A slow burn that pays off'} in the field {'Headline'}"
+          - "And I tap {'Next'}"
+          - "Then I am on step {2}"
+          - "When I tap {'Back'}"
+          - "Then I am on step {1}"
+          - "And the field {'Headline'} shows {'A slow burn that pays off'}"
+      - id: MC-community_review_compose-04
+        title: Finishing sends one request and ends with the new id
+        steps:
+          - When I open the review flow
+          - "And I enter {'A slow burn that pays off'} in the field {'Headline'}"
+          - "And I tap {'Next'}"
+          - "And I enter {'The last page changes how the whole run reads.'} in the field {'Review'}"
+          - "And I tap {'Next'}"
+          - "Then I am on step {3}"
+          - "And I see {'Headline: A slow burn that pays off'}"
+          - "When I tap {'Send review'}"
+          - "Then the backend received {1} requests for {'POST /v1/me/reviews'}"
+          - "And the flow completed with {'rv-1'}"
+      - id: MC-community_review_compose-05
+        title: A double tap on the last step sends one request
+        steps:
+          - When I open the review flow
+          - "And I enter {'A slow burn that pays off'} in the field {'Headline'}"
+          - "And I tap {'Next'}"
+          - "And I enter {'The last page changes how the whole run reads.'} in the field {'Review'}"
+          - "And I tap {'Next'}"
+          - "And I tap {'Send review'} twice in quick succession"
+          - "Then the backend received {1} requests for {'POST /v1/me/reviews'}"
+          - "And the flow completed with {'rv-1'}"
+      - id: MC-community_review_compose-06
+        title: A headline the backend refuses takes the wizard back to the first step
+        steps:
+          - When I open the review flow
+          - "And I enter {'Such a clever return'} in the field {'Headline'}"
+          - "And I tap {'Next'}"
+          - "And I enter {'The last page changes how the whole run reads.'} in the field {'Review'}"
+          - "And I tap {'Next'}"
+          - "When I tap {'Send review'}"
+          - "Then the backend answered {'POST /v1/me/reviews'} with {400}"
+          - "And I am on step {1}"
+          - "And the error {'This headline was not accepted.'} shows under the field {'Headline'}"
+          - And the flow has not completed
+      - id: MC-community_review_compose-07
+        title: A too long headline is refused before a request is spent on it
+        steps:
+          - When I open the review flow
+          - "And I enter {'ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd'} in the field {'Headline'}"
+          - "Then the error {'Use at most 80 characters.'} shows under the field {'Headline'}"
+      - id: MC-community_review_compose-08
+        title: A session that ends while the save runs hands out no result
+        steps:
+          - When I open the review flow
+          - "And I enter {'A slow burn that pays off'} in the field {'Headline'}"
+          - "And I tap {'Next'}"
+          - "And I enter {'The last page changes how the whole run reads.'} in the field {'Review'}"
+          - "And I tap {'Next'}"
+          - "Given the backend holds {'POST /v1/me/reviews'}"
+          - "And I tap {'Send review'}"
+          - "And the app sends {'POST /v1/me/reviews'}"
+          - And the session ends elsewhere
+          - "And the backend releases {'POST /v1/me/reviews'}"
+          - "Then I see {'You are no longer signed in as before'}"
+          - And the flow has not completed
+    outlines: []
+options:
+  pascal: CommunityReviewCompose
+  arb: block_placeholders
+  types:
+    ReviewId: domain/model/review_id.dart
+    CommunityReviewComposeStepPage: presentation/page/community_review_compose_step_page.dart
+  barrel: [ReviewId]
+  flow:
+    result: {type: ReviewId?, cast: result as ReviewId?}
+    state: const CommunityReviewComposeFlowState()
+    pages:
+      - {name: headline, widget: "CommunityReviewComposeStepPage(step: 0)", const: true}
+      - {name: body, widget: "CommunityReviewComposeStepPage(step: 1)", const: true, when: "state.step >= 1"}
+      - name: review
+        widget: "CommunityReviewComposeStepPage(step: 2)"
+        const: true
+        when: "state.step >= 2"
+  flow_state:
+    fields:
+      - name: step
+        type: int
+        default: "0"
+        doc: The deepest open step page (0 to 2). The bloc mirrors the wizard's step here.
+  architecture: {tag: F086, pure_files_over: 8}
+  skeleton:
+    noun: review
+    result: {name: ReviewId, file: review_id.dart}
+    submit: {path: v1/me/reviews}
+    signed_in: "collector@mini-client.test"
+    fixtures: [identity.default, community.reviews]
+    steps:
+      - id: headline
+        fields:
+          - {name: headline, label: Headline, required: true, max: 80, trim: true}
+      - id: body
+        fields:
+          - {name: body, label: Review, required: true, max: 600, trim: true}
+      - {id: review}

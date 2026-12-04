@@ -20,7 +20,10 @@
 # tests passed, and LOC by class (tool/loc). Counts only, no times.
 #
 #   tool/mcgen/tool/wave.sh [--copy] [--keep-copy] [--resynth] [--seed N] [--app]
-#       [--plan] [--base REF] [--output-base DIR] [--out FILE] (<module>... | --group <group>)
+#       [--plan] [--base REF] [--output-base DIR] [--out FILE] [--logs DIR]
+#       (<module>... | --group <group>)
+#
+# --logs DIR copies every step's log there when the wave ends, stopped or not.
 #
 # --plan lists the modules and what the wave would do with each, and writes
 # nothing (the copy is not made).
@@ -35,12 +38,13 @@ REPO="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 cd "$REPO" || exit 2
 read -r -a DART <<< "${MC_DART:-fvm dart}"
 
-COPY=0; KEEP=0; RESYNTH=0; APP=0; PLAN=0; BASE=""; SEED=""; OUT=""; GROUP=""; OB=""
+COPY=0; KEEP=0; RESYNTH=0; APP=0; PLAN=0; BASE=""; SEED=""; OUT=""; GROUP=""; OB=""; LOGS=""
 MODULES=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --copy) COPY=1; shift ;;
     --keep-copy) KEEP=1; shift ;;
+    --logs) LOGS="$2"; shift 2 ;;
     --resynth) RESYNTH=1; shift ;;
     --plan) PLAN=1; shift ;;
     --app) APP=1; shift ;;
@@ -71,6 +75,10 @@ cleanup() {
     (cd "$ROOT" 2>/dev/null && "$REPO/tool/bazelw" --output_base="$OB" shutdown >/dev/null 2>&1)
   fi
   if [[ "$COPY" == 1 && "$KEEP" == 0 ]]; then rm -rf "$ROOT"; fi
+  # --logs: the step logs outlive the run, a stopped one too.
+  if [[ -n "$LOGS" ]]; then
+    mkdir -p "$LOGS" && cp "$LOG"/*.log "$LOG"/*.md "$LOGS"/ 2>/dev/null
+  fi
   rm -rf "$LOG"
 }
 trap cleanup EXIT

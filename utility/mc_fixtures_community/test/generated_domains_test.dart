@@ -51,6 +51,148 @@ String _contract() {
 }
 
 void main() {
+  group('comments', () {
+    const domain = CommentsMockDomain();
+
+    test('the first page lists 20 of 64 in line order', () async {
+      final r = await _send(domain, 'GET', '/v1/comments');
+      expect(r.statusCode, 200);
+      expect((r.data! as Map<String, Object?>)['total'], 64);
+      expect(_results(r), hasLength(20));
+      expect(
+        (_results(r).first! as Map<String, Object?>)['line'],
+        'Called that cameo',
+      );
+    });
+
+    test('lineStartsWith and orderBy narrow and turn the list', () async {
+      final r = await _send(
+        domain,
+        'GET',
+        '/v1/comments',
+        query: {'lineStartsWith': 'called', 'orderBy': '-line'},
+      );
+      expect(_results(r), hasLength(8));
+      expect(
+        (_results(r).first! as Map<String, Object?>)['line'],
+        'Called the twist',
+      );
+    });
+
+    test('one comment by id, and 404 for an unknown id', () async {
+      final found = await _send(domain, 'GET', '/v1/comments/570000');
+      expect(found.statusCode, 200);
+      expect(
+        (found.data! as Map<String, Object?>)['line'],
+        'Called that cameo',
+      );
+      final missing = await _send(domain, 'GET', '/v1/comments/570064');
+      expect(missing.statusCode, 404);
+    });
+
+    test(
+      'the empty set lists nothing, and the server_error scenario fails',
+      () async {
+        expect(
+          _results(
+            await _send(
+              communityFixtureSets['community.comments_empty']!(),
+              'GET',
+              '/v1/comments',
+            ),
+          ),
+          isEmpty,
+        );
+        final failed = await _send(
+          domain,
+          'GET',
+          '/v1/comments',
+          scenario: 'comments.server_error',
+        );
+        expect(failed.statusCode, 500);
+      },
+    );
+
+    test('CONTRACT.md documents the routes and the fixture sets', () {
+      final doc = _contract();
+      for (final route in CommentsMockDomain.routeManifest) {
+        expect(doc, contains('`$route`'));
+      }
+      expect(doc, contains('`community.comments`'));
+      expect(doc, contains('`community.comments_empty`'));
+    });
+  });
+  group('leaders', () {
+    const domain = LeadersMockDomain();
+
+    test('the first page lists 20 of 64 in handle order', () async {
+      final r = await _send(domain, 'GET', '/v1/leaders');
+      expect(r.statusCode, 200);
+      expect((r.data! as Map<String, Object?>)['total'], 64);
+      expect(_results(r), hasLength(20));
+      expect(
+        (_results(r).first! as Map<String, Object?>)['handle'],
+        'Amber Collector',
+      );
+    });
+
+    test('handleStartsWith and orderBy narrow and turn the list', () async {
+      final r = await _send(
+        domain,
+        'GET',
+        '/v1/leaders',
+        query: {'handleStartsWith': 'amber', 'orderBy': '-handle'},
+      );
+      expect(_results(r), hasLength(8));
+      expect(
+        (_results(r).first! as Map<String, Object?>)['handle'],
+        'Amber Scout',
+      );
+    });
+
+    test('one leader by id, and 404 for an unknown id', () async {
+      final found = await _send(domain, 'GET', '/v1/leaders/580000');
+      expect(found.statusCode, 200);
+      expect(
+        (found.data! as Map<String, Object?>)['handle'],
+        'Amber Collector',
+      );
+      final missing = await _send(domain, 'GET', '/v1/leaders/580064');
+      expect(missing.statusCode, 404);
+    });
+
+    test(
+      'the empty set lists nothing, and the server_error scenario fails',
+      () async {
+        expect(
+          _results(
+            await _send(
+              communityFixtureSets['community.leaders_empty']!(),
+              'GET',
+              '/v1/leaders',
+            ),
+          ),
+          isEmpty,
+        );
+        final failed = await _send(
+          domain,
+          'GET',
+          '/v1/leaders',
+          scenario: 'leaders.server_error',
+        );
+        expect(failed.statusCode, 500);
+      },
+    );
+
+    test('CONTRACT.md documents the routes and the fixture sets', () {
+      final doc = _contract();
+      for (final route in LeadersMockDomain.routeManifest) {
+        expect(doc, contains('`$route`'));
+      }
+      expect(doc, contains('`community.leaders`'));
+      expect(doc, contains('`community.leaders_empty`'));
+    });
+  });
   group('reviews', () {
     const domain = ReviewsMockDomain();
 

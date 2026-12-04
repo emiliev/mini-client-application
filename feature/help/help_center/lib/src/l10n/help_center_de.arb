@@ -1,0 +1,19 @@
+{
+  "@@locale": "de",
+  "helpCenterTitle": "Hilfe",
+  "helpCenterFieldLabel": "Hilfethemen suchen",
+  "helpCenterClearQuery": "Suche löschen",
+  "helpCenterSortLabel": "Sortieren nach",
+  "helpCenterSortTitleAscending": "A–Z",
+  "helpCenterSortTitleDescending": "Z–A",
+  "helpCenterSearching": "Suche läuft",
+  "helpCenterEmptyTitle": "Keine Hilfethemen gefunden",
+  "helpCenterEmptyMessage": "Nichts beginnt mit „{query}“. Prüfe die Schreibweise.",
+  "helpCenterErrorTitle": "Die Suche ist fehlgeschlagen",
+  "helpCenterLoadMoreFailed": "Weitere Hilfethemen konnten nicht geladen werden.",
+  "helpCenterLoading": "Hilfethemen werden geladen",
+  "helpCenterRecent": "Letzte Suchen",
+  "helpCenterClearRecent": "Löschen",
+  "helpCenterClearFailed": "Deine letzten Suchen konnten nicht gelöscht werden. Bitte versuche es erneut.",
+  "helpCenterNoRecent": "Suche Hilfethemen nach dem Anfang des Namens."
+}

@@ -1,0 +1,14 @@
+{
+  "@@locale": "de",
+  "discoveryExploreTitle": "Entdecken",
+  "discoveryExploreSectionLoading": "Wird geladen: {section}",
+  "discoveryExploreTeams": "Teams",
+  "discoveryExploreTeamsError": "Teams konnten nicht geladen werden.",
+  "discoveryExploreTeamsEmpty": "Gerade keine Teams.",
+  "discoveryExploreLocations": "Orte",
+  "discoveryExploreLocationsError": "Orte konnten nicht geladen werden.",
+  "discoveryExploreLocationsEmpty": "Gerade keine Orte.",
+  "discoveryExploreCreators": "Kreative",
+  "discoveryExploreCreatorsError": "Kreative konnten nicht geladen werden.",
+  "discoveryExploreCreatorsEmpty": "Gerade keine Kreative."
+}

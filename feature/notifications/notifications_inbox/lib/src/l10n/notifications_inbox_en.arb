@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "notificationsInboxTitle": "Inbox",
+  "@notificationsInboxTitle": {"description": "Title of the alerts list."},
+  "notificationsInboxLoading": "Loading alerts",
+  "@notificationsInboxLoading": {"description": "Screen-reader label while the first page loads."},
+  "notificationsInboxEmptyTitle": "No alerts yet",
+  "@notificationsInboxEmptyTitle": {"description": "Title of the empty list."},
+  "notificationsInboxEmptyMessage": "New alerts will show up here.",
+  "@notificationsInboxEmptyMessage": {"description": "Message below the empty-list title."},
+  "notificationsInboxErrorTitle": "Alerts could not be loaded",
+  "@notificationsInboxErrorTitle": {"description": "Title when the first page fails."},
+  "notificationsInboxLoadMoreFailed": "Could not load more alerts.",
+  "@notificationsInboxLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "notificationsInboxPreviewOpenDetails": "Open details",
+  "@notificationsInboxPreviewOpenDetails": {"description": "Button on the preview that opens the alert's page."}
+}

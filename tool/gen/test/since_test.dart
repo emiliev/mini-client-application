@@ -224,6 +224,31 @@ void main() {
       },
     );
 
+    test('T-0087-AC4_since_rename: a generator input moved between two packages checks both', () async {
+      // c and a are unrelated: only the move connects them. git sees a
+      // rename; without --no-renames it lists only the new path, and c, which
+      // lost its feature and keeps its generated test, would not be checked.
+      final root = await _checkout();
+      _git(root, [
+        'mv',
+        'pkg/c/test/feature/c.feature',
+        'pkg/a/test/feature/c.feature',
+      ]);
+      expect(
+        changedSince(root.path, 'HEAD'),
+        containsAll([
+          'pkg/a/test/feature/c.feature',
+          'pkg/c/test/feature/c.feature',
+        ]),
+      );
+      expect(await _run(root, since: 'HEAD'), 1, reason: '$_log');
+      expect(
+        '$_log',
+        contains('2 changed package(s), 3 with their dependents, of 3'),
+      );
+      expect('$_log', contains('pkg/c/'));
+    });
+
     test('an unknown ref is a usage error', () async {
       final root = await _checkout();
       expect(await _run(root, since: 'no-such-ref'), 2);

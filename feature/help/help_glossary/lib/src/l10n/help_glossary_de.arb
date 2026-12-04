@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "helpGlossaryTitle": "Glossar",
+  "helpGlossaryLoading": "Begriffe werden geladen",
+  "helpGlossaryEmptyTitle": "Noch keine Begriffe",
+  "helpGlossaryEmptyMessage": "Neue Begriffe erscheinen hier.",
+  "helpGlossaryErrorTitle": "Begriffe konnten nicht geladen werden",
+  "helpGlossaryLoadMoreFailed": "Weitere Begriffe konnten nicht geladen werden.",
+  "helpGlossaryPreviewOpenDetails": "Details öffnen"
+}

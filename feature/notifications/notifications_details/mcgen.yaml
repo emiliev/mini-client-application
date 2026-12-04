@@ -1,0 +1,142 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F076: Notification details and deep-link action
+# Archetype SC/S, the shape of zz_sc_plain: a page by id and its favourite.
+# Seed 0xf344b7beb98c3dd3. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: notifications_details
+tier: feature
+archetype: section_detail
+ownership: mixed
+size_class: S
+description: "Notification details and deep-link action (synthesised from the catalogue, resource alerts)."
+dev_deps: [mc_mocked_backend]
+entities:
+  - name: Alert
+    doc: A alert as this page shows it.
+    fields:
+      - {name: id, type: AlertId}
+      - {name: headline, type: String}
+      - {name: topic, type: String}
+      - {name: ageHours, type: int}
+      - {name: read, type: bool}
+  - name: AlertDto
+    json: true
+    doc: "One alert as `GET /v1/alerts/:id` sends it (`mcgen fixtures`, resource alerts), as the page reads it."
+    fields:
+      - {name: id, type: int}
+      - {name: headline, type: String}
+      - {name: topic, type: String}
+      - {name: ageHours, type: int}
+      - {name: read, type: bool}
+navigator:
+  name: NotificationsDetailsNavigator
+  doc: What notifications_details needs from outside.
+  outbound: ["requestSignIn() -> bool"]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: notificationsDetailsTitle
+      description: Title of the alert page before the alert has loaded.
+      text: {en: Notification, de: Benachrichtigung}
+    - key: notificationsDetailsLoading
+      description: Screen-reader label while the alert loads.
+      text: {en: Loading the alert, de: "Benachrichtigung: wird geladen"}
+    - key: notificationsDetailsErrorTitle
+      description: "Title when the alert fails to load; the reason and Retry follow."
+      text: {en: The alert could not be loaded, de: Benachrichtigung konnte nicht geladen werden}
+    - key: notificationsDetailsNotFoundTitle
+      description: Title when no alert has the requested id.
+      text: {en: Alert not found, de: Benachrichtigung nicht gefunden}
+    - key: notificationsDetailsNotFoundMessage
+      description: Message below the not-found title.
+      text: {en: This alert does not exist., de: Das gibt es nicht.}
+    - key: notificationsDetailsFavouriteAdd
+      description: Favourite toggle while the alert is not a favourite.
+      text: {en: Add to favourites, de: "Zu Favoriten hinzufügen"}
+    - key: notificationsDetailsFavouriteRemove
+      description: Favourite toggle while the alert is a favourite.
+      text: {en: Remove from favourites, de: Aus Favoriten entfernen}
+    - key: notificationsDetailsFavouriteSaveFailed
+      description: Inline error below the toggle after a failed write.
+      text:
+        en: Your favourites could not be updated.
+        de: Deine Favoriten konnten nicht aktualisiert werden.
+    - key: notificationsDetailsFavouriteLoadFailed
+      description: Inline error below the toggle when reading the favourite failed.
+      text: {en: Your favourites could not be checked., de: "Deine Favoriten konnten nicht geprüft werden."}
+bdd:
+  - feature: notifications_details
+    title: A alert's page
+    description: |-
+      Notification details and deep-link action. Fans open one alert, see it and
+      favourite it.
+    background:
+      - "Given the backend serves {'identity.alerts'}"
+      - "And the backend serves {'identity.default'}"
+    scenarios:
+      - id: MC-notifications_details-01
+        title: The page loads the alert
+        tags: [smoke]
+        steps:
+          - "When I open alert {590023}"
+          - "Then the backend received {'GET /v1/alerts/590023'}"
+          - "And I see {'New issue tonight'}"
+          - "And I see {'Add to favourites'}"
+      - id: MC-notifications_details-02
+        title: An unknown alert says so
+        steps: ["When I open alert {591880}", "Then I see {'Alert not found'}"]
+      - id: MC-notifications_details-03
+        title: A failed load offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/alerts/590023'} with {'server_error'}"
+          - "When I open alert {590023}"
+          - "Then I see {'The alert could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'New issue tonight'}"
+      - id: MC-notifications_details-04
+        title: A signed-in reader favourites the alert
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open alert {590023}"
+          - "And I tap {'Add to favourites'}"
+          - "Then I see {'Remove from favourites'}"
+          - "And the favourite toggle shows {'Remove from favourites'} enabled and on"
+          - "And alert {590023} is a favourite of {'collector@mini-client.test'}"
+          - "And the app announced {1} change to {'favourites'}"
+      - id: MC-notifications_details-05
+        title: Backing out of sign-in changes nothing and sends nothing
+        steps:
+          - "When I open alert {590023}"
+          - "And I tap {'Add to favourites'}"
+          - And signing in is cancelled
+          - "Then I see {'Add to favourites'}"
+          - "And the app was asked to sign in {1} time"
+          - "And the backend received {0} requests for {'* /v1/me/favourites/:kind/:id'}"
+      - id: MC-notifications_details-06
+        title: In German the toggle comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - "When I open alert {590023}"
+          - "Then I see {'Zu Favoriten hinzufügen'}"
+      - id: MC-notifications_details-07
+        title: Two pages of the same alert agree on the favourite
+        steps:
+          - "Given I am signed in as {'collector@mini-client.test'}"
+          - "When I open alert {590023} on two pages"
+          - "And I tap {'Add to favourites'} on page {1}"
+          - "Then page {2} shows {'Remove from favourites'}"
+options:
+  item: alert
+  items: alerts
+  prefix: NotificationsDetails
+  ids:
+    - {name: AlertId, type: int}
+  entity: Alert
+  title: headline
+  item_path: "v1/alerts/{id}"
+  favourite_kind: alert
+  tests:
+    fixture_sets: [identity.alerts]
+    env: {fixture_packages: mc_fixtures_identity, fixture_set_lists: identityFixtureSets, sample_id: "590023"}

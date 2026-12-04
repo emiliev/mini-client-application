@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "communityCommentsTitle": "Comments",
+  "@communityCommentsTitle": {"description": "Title of the comments list."},
+  "communityCommentsLoading": "Loading comments",
+  "@communityCommentsLoading": {"description": "Screen-reader label while the first page loads."},
+  "communityCommentsEmptyTitle": "No comments yet",
+  "@communityCommentsEmptyTitle": {"description": "Title of the empty list."},
+  "communityCommentsEmptyMessage": "New comments will show up here.",
+  "@communityCommentsEmptyMessage": {"description": "Message below the empty-list title."},
+  "communityCommentsErrorTitle": "Comments could not be loaded",
+  "@communityCommentsErrorTitle": {"description": "Title when the first page fails."},
+  "communityCommentsLoadMoreFailed": "Could not load more comments.",
+  "@communityCommentsLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "communityCommentsPreviewOpenDetails": "Open details",
+  "@communityCommentsPreviewOpenDetails": {"description": "Button on the preview that opens the comment's page."},
+  "communityCommentsShown": "{count, plural, =0{No comments} =1{One comment} other{{count} comments}}",
+  "@communityCommentsShown": {"description": "How many comments the list holds (not shown yet; checks gen-l10n takes the plural).", "placeholders": {"count":{"type":"int"}}}
+}

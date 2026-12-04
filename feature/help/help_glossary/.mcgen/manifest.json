@@ -1,0 +1,174 @@
+{
+  "archetype": "list_detail",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "72f12da0f1f84652f00a5b47c54244db413b34af1cd2ecc24569342d979483a8",
+      "ownership": "managed"
+    },
+    "lib/help_glossary.dart": {
+      "hash": "9ee1ea66df59d9a6cfa15215361a08bd0253619fec3f2b22c6463a6dbf7c6eb7",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "5b6d25c0343fcc84e463874c635123349d29a2697a6223d00de4458874f2153c",
+      "ownership": "managed"
+    },
+    "lib/src/domain/api/help_glossary_api.dart": {
+      "hash": "587c4604090d9f19772bfdbfab1b552f85303d97beee0257b72b523bd4e1ebf3",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/term.dart": {
+      "hash": "c704ee31706150904deb54bdf85e70840eda7a78bb5fe935810dc5e3bbc2a963",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/term_dto.dart": {
+      "hash": "3ffd657c0eaffc6a44b84921477ee57f8f7444e63889ec9a7dbd4ed8fc68955d",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/term_id.dart": {
+      "hash": "82bd625097cf8dc226f06cf0bf57b1a74ab3500d9e0fcae5e3484c40b3a3ca2f",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/term_mapper.dart": {
+      "hash": "860b75e9419b8adbaa07668cb226eb20fe02dbb23b786f9b323196c4950875e3",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/terms_query.dart": {
+      "hash": "7f5426f61dd225fc2a3172a2511e73c5fc800b1967d64ede01e40b598b71899c",
+      "ownership": "managed"
+    },
+    "lib/src/domain/repository/help_glossary_repository.dart": {
+      "hash": "bfa5850101226ae0b102d219262e01ce8c32cfeaefe7119ab8fd89b900616a4c",
+      "ownership": "managed"
+    },
+    "lib/src/flow/help_glossary_flow.dart": {
+      "hash": "5c9df88b64badd12a3e2210d2bc46677f86b3b273b152bd65a4de9354832cebe",
+      "ownership": "managed"
+    },
+    "lib/src/flow/help_glossary_flow_state.dart": {
+      "hash": "40d38416d4ff4b3106ce84f148ba4cf64c896a3221d3dde6e5daff8ea6e8e6aa",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/help_glossary_de.arb": {
+      "hash": "0738eb5fb9d3e6e4f39fc8bf2bc001004bf685bf91e30e5495845ba5cd5c4f74",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/help_glossary_en.arb": {
+      "hash": "d055438a19e67122ecff1d91e673e99f9471282c3ef2f726857e86be8306588c",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/help_glossary_en_XA.arb": {
+      "hash": "ccf23c1b344811659d9a70a55be613ed14fda89d7928316d8acb820026901470",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/help_glossary_navigator.dart": {
+      "hash": "6d4620a89c445b73b0834f5680dee8bc984a7a339a8791410cdf04592a7efa32",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/help_glossary_bloc.dart": {
+      "hash": "50e0550f31970cbf80d91a2ad8ffb4f85a198e4efd7d6330f1d7d716882e40c2",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/help_glossary_event.dart": {
+      "hash": "01f4520d5b6d5dc930989f06bf8d4d8127c3a439d10adde3237a17575e1b02f5",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/help_glossary_state.dart": {
+      "hash": "c1d1c8370e5a5369236e0bc46d3a155a707c3884cb38543c0ba9e0f5bc02f866",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/term_preview_bloc.dart": {
+      "hash": "60ab592172a2baaa9cdc7b190891c46052d39f2f12de5891c3cbfd038b3f11b5",
+      "keep": {
+        "preview.openDetails": "9dd6ef6e314bad65f4b03d4884185e0e8d8914be57e0557b668000a34ec9c8ca"
+      },
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/help_glossary_page.dart": {
+      "hash": "304e661107756b07a14c606e32c58b9364b534bc93a5215e221d7856d488a172",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/term_preview_page.dart": {
+      "hash": "cce3ec8ccf0cdbbad26721a4c6496c4bf2820ab2119b3f4b5341b07ea3a9fa1b",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/failure_message.dart": {
+      "hash": "55a9263276146b080e393607892b65eb5b5f87272c11915809ad49a7e260ee1d",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/term_tile.dart": {
+      "hash": "17bec72f4de692e7951fdaa698663d92aa0db91824f29f6c2672936019e3a0fd",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "dd684987480ff43ab0369cf1584be42b2c7f4d936e95c734bc689796ea83e596",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "e5f5213a4c905eef04fc9ba236d8d2e8a06faf8a1cff7797a4c2b08ea10b9fdd",
+      "ownership": "managed"
+    },
+    "test/contract/terms_api_contract_test.dart": {
+      "hash": "3315595845f7c2b07e5f1e2fddfe580a6275d741c1060a4f5b27f19cd06735ac",
+      "ownership": "owned"
+    },
+    "test/feature/help_glossary.feature": {
+      "hash": "3467b95a9e61b9a6868cba7fbbcb579d2f0a2f138f553f89fd8955dfbf403f8f",
+      "ownership": "managed"
+    },
+    "test/feature/help_glossary_empty.feature": {
+      "hash": "315c01cec0a59c188e100acc2eedb0f8e33e70dddf627906298f62fc5b47ad23",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_dont_see_the_term_preview.dart": {
+      "hash": "88d4273daac39f8b4d11749b96dd3587ab074d5ffcb1d9432aaf6a57696b6771",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_the_terms_list.dart": {
+      "hash": "75fd531559bfe66f22f3958e9da5d9d7e02e4275cbd7f364ccdca2b667eda13a",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_scroll_the_terms_list_until_i_see.dart": {
+      "hash": "c6aeb3839d94a38cca734113f7eff34a1901069d2f999758cbc08ffb5264a73a",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_scroll_the_terms_list_until_the_next_page_loads.dart": {
+      "hash": "70fa9a529c8ac198f81c58d363d1cfbb77736cd406fb69f92391eebc411b3a1d",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_see_the_first_terms_in_term_order_with_their_bundled_art.dart": {
+      "hash": "b4393ec8771b2f42883b22606bb40d573ba1e502ba773f22b97593ba9d96a391",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_see_the_term_preview_for.dart": {
+      "hash": "83751cc59609e4e8c981678fcf280b07ec11063e0ecb3468f15c7fae3de848c0",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_was_asked_to_open_term.dart": {
+      "hash": "1ecca887ef4d1dee5751f0b17d8836d9a826172d5dc23e41c3b02e9a8a08303e",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_terms_list_keeps_its_scroll_position.dart": {
+      "hash": "bda60a26ee3f1df483648720d070f83972150ea3643f8f6489a615536eca1b2f",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_terms_list_shows_terms.dart": {
+      "hash": "ac95f056e5fc57eb84265574bf1ed720ff798881a372a45dbba62a277644c9e2",
+      "ownership": "managed"
+    },
+    "test/feature/util/help_glossary_env.dart": {
+      "hash": "8f4f0098ea40a3635b60d29711f001494834a8f8f838374ce5455be2e39f507f",
+      "ownership": "owned"
+    },
+    "test/flow_scope_test.dart": {
+      "hash": "b3acca4a2923a4d04e5119547a284a21246d2c01660c5a90496126b912ec5a63",
+      "ownership": "managed"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "help_glossary",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0x59fe042fc4babe5a",
+  "spec_hash": "ec9d0708adc48028301d25abc983ee032cbaff64942fd307ddf362f5e3a17a0b"
+}

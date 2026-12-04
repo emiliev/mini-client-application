@@ -1,0 +1,174 @@
+{
+  "archetype": "list_detail",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "ef465bfee20ced3bc3e9658e8d34eb108d3ba8760e9a88efd47c18ed6b9654f8",
+      "ownership": "managed"
+    },
+    "lib/notifications_inbox.dart": {
+      "hash": "f13a7af4e607c7580c8ec1a2c2ee67ddd862e455438e31f9bd715c717bb2e5c8",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "3a146eb2646b1b9064b6f7909fab684bd0823cf1d53fd78cfd0d95b7cfbfbac7",
+      "ownership": "managed"
+    },
+    "lib/src/domain/api/notifications_inbox_api.dart": {
+      "hash": "9c8cb81d742c888ff81a5a31e602a647cd2a1db288d81d42f4940f14cf04e505",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/alert.dart": {
+      "hash": "9e9cea5844fcd387678dd75f09bae84d3cf9a18eb0316279c7cb495f178e1859",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/alert_dto.dart": {
+      "hash": "77c64d51b4421e1fcd1baeea581d185184afed0475f468db46c61a5240381c54",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/alert_id.dart": {
+      "hash": "5ea769f2a9b618390e2493e24a9c405ada18f47065a33aabd56801a7bc410169",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/alert_mapper.dart": {
+      "hash": "f54b5e77662415d938266d89394700ba54b3edc3c7901f314f3b34540dc80559",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/alerts_query.dart": {
+      "hash": "57129bed3ec2104947e75baf37ceeda77314f8aedbc6cb53edc7e5172669654b",
+      "ownership": "managed"
+    },
+    "lib/src/domain/repository/notifications_inbox_repository.dart": {
+      "hash": "8920e08001be44cf3a61a7e649344a4e2d67d7f6793b6e7d16d87e1f689c7be1",
+      "ownership": "managed"
+    },
+    "lib/src/flow/notifications_inbox_flow.dart": {
+      "hash": "98679184d967601b0fb1d6c64894a76cdfdc8b25a6aa175a9a56ca5a116d6233",
+      "ownership": "managed"
+    },
+    "lib/src/flow/notifications_inbox_flow_state.dart": {
+      "hash": "d5bb32b1cd7206db96524fb33dbbc1d44a5d586cf1068b5cc9d2343eec8b5590",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/notifications_inbox_de.arb": {
+      "hash": "6bf828d4b7baea5c11dfe4223d8b169f3780451b8a5a8eab62b0878441cf8334",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/notifications_inbox_en.arb": {
+      "hash": "80afd526323f70f93365e267ffa4e554adf8a1a45fe9ba20c99b2e1f359ddad2",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/notifications_inbox_en_XA.arb": {
+      "hash": "f4136e2ecc253bd126780909882bc2e8e494f850b9366678fa276b5e3e4bd5b4",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/notifications_inbox_navigator.dart": {
+      "hash": "f9cb26f2319638a693b263270fe55933875966c9f65e14b425f96ffef92d40ea",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/alert_preview_bloc.dart": {
+      "hash": "686ba2e0329069fdfc40785077698ba40fed669fcda822f14b3ada2788a99b57",
+      "keep": {
+        "preview.openDetails": "37ee68b2165f15db725d32efbe06ecf41f5193b940bceabff9fc9a4ba0d1621a"
+      },
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/notifications_inbox_bloc.dart": {
+      "hash": "2f4a41c6f404bf5acd96576686c106601c9a5c5a6110814df388a32b054a5d2a",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/notifications_inbox_event.dart": {
+      "hash": "45588e989c5fa5bbace465a511bb51874642d4a5d5e47b36bbb0a8926f276fec",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/notifications_inbox_state.dart": {
+      "hash": "bfb91d754484b09816e71c0f897905ed156e4c0b28abb218f8cf2c0f713bcc26",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/alert_preview_page.dart": {
+      "hash": "848a59659e304cef7352c8fcba860ae0f04cc270cee838f6b0a5b63cebf55be6",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/notifications_inbox_page.dart": {
+      "hash": "e34a35e7a0e3f5549e946f4e16a7acec0594e564f88d990f68e52e8ac14a3fd7",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/alert_tile.dart": {
+      "hash": "e1e9932389a8d068741366e0a60c25649c383cc36621545ab09b687e04e3aa56",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/failure_message.dart": {
+      "hash": "55a9263276146b080e393607892b65eb5b5f87272c11915809ad49a7e260ee1d",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "2e85f3c92f5a61c3e86eaf4a7c76aab5f2c4e02e6a03d7443da647b229c89a86",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "78373b4eab6d27ca1f82c12240edbebfc8077cdd9d26d5a9eae174eb320bc6fd",
+      "ownership": "managed"
+    },
+    "test/contract/alerts_api_contract_test.dart": {
+      "hash": "40b0945ddaafa20479164dd98b5f55b170216a0436317d1b55becd8441d0b49d",
+      "ownership": "owned"
+    },
+    "test/feature/notifications_inbox.feature": {
+      "hash": "849cbecbe7f1797eb332c5a6c4dc0d41450c89a8216c2afba941a88e5fae5811",
+      "ownership": "managed"
+    },
+    "test/feature/notifications_inbox_empty.feature": {
+      "hash": "1cbc186636613156be6f13189aef35d4bbecab08db21a7ce3e18b18a135d448e",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_dont_see_the_alert_preview.dart": {
+      "hash": "9ce5a8de2f47cde3310bb9ebf1643c0cab77b0e85661efd6c7db9f6b247dcb6c",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_the_alerts_list.dart": {
+      "hash": "3ae146e60513965b8b5b29d60c9a2f5a2d8a8c6a8e04421f2d02f1f00523418e",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_scroll_the_alerts_list_until_i_see.dart": {
+      "hash": "4469ddb6f9aa0b2c67b58c2392dad127924e5800f6c5f814c5f4fe9b2683d435",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_scroll_the_alerts_list_until_the_next_page_loads.dart": {
+      "hash": "a3326b2c54a0c36d13ec8bdba20231a14724faa0744867b301418168c3631d53",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_see_the_alert_preview_for.dart": {
+      "hash": "1d553a954c26689d3b7c77c1080f02253e1b27aec00589f9ff92dc2d4cd05aaf",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_see_the_first_alerts_in_headline_order_with_their_bundled_art.dart": {
+      "hash": "5570b2d31b3f532356ef4f658b654156bec70312241f4880366d998263c7d6a5",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_alerts_list_keeps_its_scroll_position.dart": {
+      "hash": "15ccc313548d6ee763d543a6142361f662ac95070f933a7c0fd183dee658ac01",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_alerts_list_shows_alerts.dart": {
+      "hash": "0f962357c1a45185ad135f51906aff0fe9efc5916d55795c4afd28c44af6f9ff",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_was_asked_to_open_alert.dart": {
+      "hash": "168bfc7a5e18bbbdb6fa60aad746d538c1e6cf1f38d80895303cda04251a9a6e",
+      "ownership": "managed"
+    },
+    "test/feature/util/notifications_inbox_env.dart": {
+      "hash": "fbceea7896b9b39724f017b8dac52a294e841216926decfcceb36948db9b3489",
+      "ownership": "owned"
+    },
+    "test/flow_scope_test.dart": {
+      "hash": "a0db4d19564611041e1cd35ae547c0fa0003504fd946893457700c87d25724e7",
+      "ownership": "managed"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "notifications_inbox",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0x3190509a0e35ea59",
+  "spec_hash": "402557c5ab27990b0f16c6d1a090d885f7c7c888fdf49b9e414c692a9de434bf"
+}

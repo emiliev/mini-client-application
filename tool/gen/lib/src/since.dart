@@ -51,7 +51,10 @@ List<String> changedSince(String root, String ref) {
   }
 
   return {
-    ...git(['diff', '--name-only', ref, '--']),
+    // --no-renames: a file moved between packages is listed under both
+    // paths, so the package it left (which may now hold stale or orphaned
+    // generated files) is checked too.
+    ...git(['diff', '--no-renames', '--name-only', ref, '--']),
     ...git(['ls-files', '--others', '--exclude-standard']),
   }.toList()..sort();
 }

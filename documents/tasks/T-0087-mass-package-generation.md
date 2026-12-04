@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress: waves 1 to 4 merged (53 modules; **124 packages, 64 features**); wave 5 next |
+| Status | Done: waves 1 to 5 merged (73 generated modules; **144 packages, 84 features, 500 tests**). Generation stopped by the PO on 2026-12-04; the remaining catalogue is in P-140 and P-142 |
 | Owner | crew: Engineer (Opus, worktree) |
 | Verification | ADR-0015: `/code-review`, one fix round, TL merge gates |
 | Branch | `fleet/T-0087-mass-package-generation` |
@@ -81,6 +81,30 @@ Go from 69 packages to the catalogue's size quickly. One command turns a catalog
   - **Test changes, none weakened:**
     - the identity and platform set tests take the generated sets; the provider contract tests compare only the hand-written sets with `routes.json`;
     - the identity `favourite_invalid_kind` snapshot lists `avatar`.
+- 2026-12-04 (Engineer, wave 5: commerce and discovery, the last generation wave):
+  - **The wave 4 review fix:** `--since` runs `git diff --no-renames`. Test: `T-0087-AC4_since_rename`.
+  - **20 modules generated and green** (F-0087 §13):
+    - commerce, 10 ([wave5a_commerce.md](../evidence/T-0087/wave5a_commerce.md));
+    - discovery, 10 ([wave5b_discovery.md](../evidence/T-0087/wave5b_discovery.md)).
+
+    The step logs are in `wave5a_logs/` and `wave5b_logs/`. `store_home` and `discovery_search` are untouched.
+  - **Not generated:** `store_cart` (an edit, so P-140) and `community_polls` (IX).
+  - **The pause:** the WIP commit of 2026-12-03 was replaced. The branch was reset to before it (it was never pushed), and the commerce wave was rerun after the fixes below. The failing log that led to the second fix is in `wave5a_store_checkout_bdd_test.log`.
+  - **Two generator fixes, each with a test that failed before it:**
+    - `spec synth` refuses a resource whose entity clashes with an imported name (`Order`, from injectable), so the resource is `purchases`;
+    - FW synth refuses a create example that is already a record title ("Holiday haul").
+  - **`wave.sh --logs DIR`** keeps the step logs.
+  - **Test changes, none weakened:**
+    - the commerce set test takes the generated sets, and its section and scenario checks cover only the hand-written sets;
+    - the identity `favourite_invalid_kind` snapshot lists the new kinds;
+    - the LD no-image review test edits `help_glossary`'s new hint instead of adding one.
+  - **Gates:** `tl_merge_gates.sh` is green ([wave5_merge_gates.txt](../evidence/T-0087/wave5_merge_gates.txt)), with 500/500 tests and a clean tree. It ran its generated-code check `--since HEAD`, because `--check --all` had passed on the same tree at the end of the discovery wave (918 s).
+  - **Flake check:** 98 of 98 new and affected targets pass 20 uncached runs each ([wave5_flake_20.log](../evidence/T-0087/wave5_flake_20.log)).
+  - **For T-0092's tag:** no new test runs the analyze step or `tool/gen.sh`. The new mcgen tests call `synthesise` only, and `T-0087-AC4_since_rename` runs `runGen` on a BDD-only temp checkout, as the other `since_test` tests do.
+  - **After merging `origin/main` (`cb301529`: T-0090, T-0092):** `tl_merge_gates.sh` is green again on the merge ([wave5_merge_gates_after_origin.txt](../evidence/T-0087/wave5_merge_gates_after_origin.txt)).
+  - **T-0092's tag check** (`T-0092-AC1_generators_tag.sh`) failed here, but not because of this branch:
+    - its first check, the untagged suite with an empty pub cache, passes: 481 tests, the new ones included;
+    - its second check reads `dart test --reporter json` with `2>&1`, so when the parallel analyze tests contend for the analysis lock, mcgen's stderr notice ("waiting for another analysis …") lands in the JSON stream and the parser stops (`JSONDecodeError`). It depends on timing; I did not change the script and did not retry it. Reported to the TL for T-0092.
 
 ## Merge of part 1 (TL)
 - 2026-12-03: `/code-review` (medium) on `origin/main...4f381260` found 8 important issues, in `wave.sh`, the SR, FW and LD synthesisers, `spec synth`'s write order, the fixtures cleanup and the dashboard bound. The engineer had also found three generator bugs that would have blocked the waves:
@@ -192,3 +216,23 @@ Go from 69 packages to the catalogue's size quickly. One command turns a catalog
   - the tree is clean.
 - The engineer's 20-run uncached flake check on 39 targets passed.
 - Noted for the PO or a later task: the developer menu, feature flags and network inspector are public routes in every build, with no debug-only gate (P-140).
+
+## Merge of wave 5 (TL), and the end of the task
+- 2026-12-04: wave 5 (`b7b1e5d1`) adds 20 modules:
+  - 10 in `commerce`: `store_catalog`, `store_product_details`, `store_checkout`, `store_orders`, `store_order_details`, `store_promotions`, `community_reviews`, `community_review_compose`, `community_comments`, `community_leaderboard`;
+  - 10 in `discovery`: `discovery_home`, `discovery_explore`, `discovery_trending`, `discovery_recommendations`, `notifications_inbox`, `notifications_details`, `help_center`, `help_contact`, `help_glossary`, `system_status`.
+
+  Not generated: `store_cart` (edits an existing record, P-140) and `community_polls` (IX). The exemplars `store_home` and `discovery_search` are untouched.
+- The wave 4 review fix is in (`--check --since` uses `--no-renames`).
+- Two generator fixes with tests: `spec synth` refuses a resource whose class name an imported library already uses (`Order` against injectable's `@Order`), and a form example that the fixture data already contains.
+- `/code-review` (low): one unconfirmed nit (`wave.sh --copy --logs` with a relative directory). The reviewer read the tool changes and sampled the generated modules.
+- Integrity checks passed: no stub navigators, no test removed or skipped, the lockfiles and patch queue unchanged, no `l10n.yaml`.
+- The TL merged `--no-ff` (`19eec4f3`). `tool/checks/tl_merge_gates.sh` on the merge result: every gate passes, with `tool/gen.sh --check --all` (868 s) and **500/500** tests; the tree is clean.
+- The engineer's 20-run uncached flake check on 98 targets passed.
+- **Final tree:** 144 packages, 84 features (11 hand-built exemplars, 73 generated). Source: 36,827 hand and 44,704 scaffold. Tests: 66,597 hand and 29,296 scaffold. Committed generated code is about 140,000 lines, 23,157 of them generated fixtures.
+- **Not built, by the PO's decision to stop generating:**
+  - 8 form flows that the archetype cannot express: P-140's six, plus `store_cart`, and `help_contact` if it must work signed out;
+  - 13 interactive modules that need hand-written engines.
+- Limits of the generated modules, filed as P-142:
+  - every section-detail page has a favourite toggle, whatever it shows;
+  - the generated orders list and notifications inbox read public routes, outside the sign-in guard.

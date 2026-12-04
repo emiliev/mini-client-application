@@ -1,0 +1,11 @@
+{
+  "@@locale": "de",
+  "discoveryRecommendationsTitle": "Für dich empfohlen",
+  "discoveryRecommendationsLoading": "Reihen werden geladen",
+  "discoveryRecommendationsEmptyTitle": "Noch keine Reihen",
+  "discoveryRecommendationsEmptyMessage": "Neue Reihen erscheinen hier.",
+  "discoveryRecommendationsErrorTitle": "Reihen konnten nicht geladen werden",
+  "discoveryRecommendationsLoadMoreFailed": "Weitere Reihen konnten nicht geladen werden.",
+  "discoveryRecommendationsPreviewOpenDetails": "Details öffnen",
+  "discoveryRecommendationsShown": "{count, plural, =0{Keine Reihen} =1{1 Reihe} other{{count} Reihen}}"
+}

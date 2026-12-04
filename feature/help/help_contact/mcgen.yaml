@@ -1,0 +1,214 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F098: Support ticket form
+# Archetype FW/S, the shape of zz_fw_probe: one step per field, a review, one POST.
+# Seed 0x0bed034912c73cbc. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: help_contact
+tier: feature
+archetype: form_wizard
+ownership: mixed
+size_class: S
+description: "Support ticket form (synthesised from the catalogue, resource tickets)."
+deps: [mc_api_client]
+dev_deps: [mc_fixtures_editorial, mc_fixtures_identity, mc_mocked_backend]
+navigator:
+  name: HelpContactNavigator
+  doc: |-
+    What help_contact needs from outside. It has no outbound methods: the
+    flow ends with its result (`HelpContactFlow.onComplete`).
+  outbound: []
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: helpContactTitle
+      description: App bar title of the form.
+      text: {en: Contact support, de: Support kontaktieren}
+    - key: helpContactStep
+      description: The step indicator.
+      placeholders:
+        step: {type: int}
+        total: {type: int}
+      text: {en: "Step {step} of {total}", de: "Schritt {step} von {total}"}
+    - key: helpContactBack
+      description: The Back button.
+      text: {en: Back, de: "Zurück"}
+    - key: helpContactNext
+      description: The Next button.
+      text: {en: Next, de: Weiter}
+    - key: helpContactCreate
+      description: The submit button.
+      text: {en: Send ticket, de: Anfrage senden}
+    - key: helpContactBlockedHint
+      description: Why the submit button is off.
+      text: {en: Fill in the form to continue., de: "Fülle das Formular aus, um fortzufahren."}
+    - key: helpContactSessionEndedTitle
+      description: Title when the session ended while the form was open.
+      text: {en: You are no longer signed in as before, de: Du bist nicht mehr wie zuvor angemeldet}
+    - key: helpContactSessionEndedMessage
+      description: Message below the session-ended title.
+      text:
+        en: "The account changed, so nothing more was saved."
+        de: "Das Konto hat sich geändert, deshalb wurde nichts mehr gespeichert."
+    - key: helpContactSaving
+      description: Screen-reader label while the save runs.
+      text: {en: Saving the ticket, de: Anfrage wird gespeichert}
+    - key: helpContactSubjectLabel
+      description: Label of the subject field.
+      text: {en: Subject, de: Betreff}
+    - key: helpContactSubjectRequired
+      description: Error under an empty subject.
+      text: {en: Enter a subject., de: Gib etwas ein.}
+    - key: helpContactSubjectTooLong
+      description: Error under a subject that is too long.
+      placeholders:
+        max: {type: int}
+      text: {en: "Use at most {max} characters.", de: "Verwende höchstens {max} Zeichen."}
+    - key: helpContactSubjectRefused
+      description: Error under a subject the backend refused.
+      text: {en: This subject was not accepted., de: Das wurde nicht akzeptiert.}
+    - key: helpContactMessageLabel
+      description: Label of the message field.
+      text: {en: Message, de: Nachricht}
+    - key: helpContactMessageRequired
+      description: Error under an empty message.
+      text: {en: Enter a message., de: Gib etwas ein.}
+    - key: helpContactMessageTooLong
+      description: Error under a message that is too long.
+      placeholders:
+        max: {type: int}
+      text: {en: "Use at most {max} characters.", de: "Verwende höchstens {max} Zeichen."}
+    - key: helpContactMessageRefused
+      description: Error under a message the backend refused.
+      text: {en: This message was not accepted., de: Das wurde nicht akzeptiert.}
+bdd:
+  - feature: help_contact
+    title: Create a ticket in 3 steps
+    description: |-
+      Support ticket form. A ticket is created field by field and a review. The
+      wizard keeps every value, sends one request and ends with the new ticket's
+      id.
+    background:
+      - "Given the backend serves {'identity.default'}"
+      - "And the backend serves {'editorial.tickets'}"
+      - "And I am signed in as {'collector@mini-client.test'}"
+    scenarios:
+      - id: MC-help_contact-01
+        title: The first step opens with an empty subject
+        tags: [smoke]
+        steps:
+          - When I open the ticket flow
+          - "Then I am on step {1}"
+          - "And I see {'Contact support'}"
+          - "And the field {'Subject'} shows {''}"
+      - id: MC-help_contact-02
+        title: An empty subject blocks the first step
+        steps:
+          - When I open the ticket flow
+          - "And I tap {'Next'}"
+          - "Then the error {'Enter a subject.'} shows under the field {'Subject'}"
+          - "And I am on step {1}"
+      - id: MC-help_contact-03
+        title: Back keeps what was entered
+        steps:
+          - When I open the ticket flow
+          - "And I enter {'My downloads stopped'} in the field {'Subject'}"
+          - "And I tap {'Next'}"
+          - "Then I am on step {2}"
+          - "When I tap {'Back'}"
+          - "Then I am on step {1}"
+          - "And the field {'Subject'} shows {'My downloads stopped'}"
+      - id: MC-help_contact-04
+        title: Finishing sends one request and ends with the new id
+        steps:
+          - When I open the ticket flow
+          - "And I enter {'My downloads stopped'} in the field {'Subject'}"
+          - "And I tap {'Next'}"
+          - "And I enter {'The reader stops after page three.'} in the field {'Message'}"
+          - "And I tap {'Next'}"
+          - "Then I am on step {3}"
+          - "And I see {'Subject: My downloads stopped'}"
+          - "When I tap {'Send ticket'}"
+          - "Then the backend received {1} requests for {'POST /v1/me/tickets'}"
+          - "And the flow completed with {'tk-1'}"
+      - id: MC-help_contact-05
+        title: A double tap on the last step sends one request
+        steps:
+          - When I open the ticket flow
+          - "And I enter {'My downloads stopped'} in the field {'Subject'}"
+          - "And I tap {'Next'}"
+          - "And I enter {'The reader stops after page three.'} in the field {'Message'}"
+          - "And I tap {'Next'}"
+          - "And I tap {'Send ticket'} twice in quick succession"
+          - "Then the backend received {1} requests for {'POST /v1/me/tickets'}"
+          - "And the flow completed with {'tk-1'}"
+      - id: MC-help_contact-06
+        title: A subject the backend refuses takes the wizard back to the first step
+        steps:
+          - When I open the ticket flow
+          - "And I enter {'Library question'} in the field {'Subject'}"
+          - "And I tap {'Next'}"
+          - "And I enter {'The reader stops after page three.'} in the field {'Message'}"
+          - "And I tap {'Next'}"
+          - "When I tap {'Send ticket'}"
+          - "Then the backend answered {'POST /v1/me/tickets'} with {400}"
+          - "And I am on step {1}"
+          - "And the error {'This subject was not accepted.'} shows under the field {'Subject'}"
+          - And the flow has not completed
+      - id: MC-help_contact-07
+        title: A too long subject is refused before a request is spent on it
+        steps:
+          - When I open the ticket flow
+          - "And I enter {'ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd'} in the field {'Subject'}"
+          - "Then the error {'Use at most 60 characters.'} shows under the field {'Subject'}"
+      - id: MC-help_contact-08
+        title: A session that ends while the save runs hands out no result
+        steps:
+          - When I open the ticket flow
+          - "And I enter {'My downloads stopped'} in the field {'Subject'}"
+          - "And I tap {'Next'}"
+          - "And I enter {'The reader stops after page three.'} in the field {'Message'}"
+          - "And I tap {'Next'}"
+          - "Given the backend holds {'POST /v1/me/tickets'}"
+          - "And I tap {'Send ticket'}"
+          - "And the app sends {'POST /v1/me/tickets'}"
+          - And the session ends elsewhere
+          - "And the backend releases {'POST /v1/me/tickets'}"
+          - "Then I see {'You are no longer signed in as before'}"
+          - And the flow has not completed
+    outlines: []
+options:
+  pascal: HelpContact
+  arb: block_placeholders
+  types:
+    TicketId: domain/model/ticket_id.dart
+    HelpContactStepPage: presentation/page/help_contact_step_page.dart
+  barrel: [TicketId]
+  flow:
+    result: {type: TicketId?, cast: result as TicketId?}
+    state: const HelpContactFlowState()
+    pages:
+      - {name: subject, widget: "HelpContactStepPage(step: 0)", const: true}
+      - {name: message, widget: "HelpContactStepPage(step: 1)", const: true, when: "state.step >= 1"}
+      - {name: review, widget: "HelpContactStepPage(step: 2)", const: true, when: "state.step >= 2"}
+  flow_state:
+    fields:
+      - name: step
+        type: int
+        default: "0"
+        doc: The deepest open step page (0 to 2). The bloc mirrors the wizard's step here.
+  architecture: {tag: F098, pure_files_over: 8}
+  skeleton:
+    noun: ticket
+    result: {name: TicketId, file: ticket_id.dart}
+    submit: {path: v1/me/tickets}
+    signed_in: "collector@mini-client.test"
+    fixtures: [identity.default, editorial.tickets]
+    steps:
+      - id: subject
+        fields:
+          - {name: subject, label: Subject, required: true, max: 60, trim: true}
+      - id: message
+        fields:
+          - {name: message, label: Message, required: true, max: 400, trim: true}
+      - {id: review}

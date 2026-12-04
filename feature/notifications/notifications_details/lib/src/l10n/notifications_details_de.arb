@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "notificationsDetailsTitle": "Benachrichtigung",
+  "notificationsDetailsLoading": "Benachrichtigung: wird geladen",
+  "notificationsDetailsErrorTitle": "Benachrichtigung konnte nicht geladen werden",
+  "notificationsDetailsNotFoundTitle": "Benachrichtigung nicht gefunden",
+  "notificationsDetailsNotFoundMessage": "Das gibt es nicht.",
+  "notificationsDetailsFavouriteAdd": "Zu Favoriten hinzufügen",
+  "notificationsDetailsFavouriteRemove": "Aus Favoriten entfernen",
+  "notificationsDetailsFavouriteSaveFailed": "Deine Favoriten konnten nicht aktualisiert werden.",
+  "notificationsDetailsFavouriteLoadFailed": "Deine Favoriten konnten nicht geprüft werden."
+}

@@ -27,6 +27,7 @@ const List<McDIInitializer> wiringInitializers = [
 /// home (`nestUnderHome`, T-0049).
 List<RouteBase> get wiringRoutes => [
   ...discoveryRoutes,
+  ...discoveryGeneratedRoutes,
   ...universeRoutes,
   ...universeGeneratedRoutes,
   ...publishingRoutes,
@@ -34,6 +35,7 @@ List<RouteBase> get wiringRoutes => [
   ...chronicleRoutes,
   ...chronicleGeneratedRoutes,
   ...commerceRoutes,
+  ...commerceGeneratedRoutes,
   ...libraryRoutes,
   ...libraryGeneratedRoutes,
   ...accountRoutes,
@@ -44,6 +46,25 @@ List<RouteBase> get wiringRoutes => [
 /// (T-0074): each opens from there. A flow wire could not route is
 /// listed with the reason, and does not open.
 const List<CatalogueEntry> catalogueEntries = [
+  CatalogueEntry(module: 'discovery_explore', location: '/discovery-explore'),
+  CatalogueEntry(module: 'discovery_home', location: '/discovery-home'),
+  CatalogueEntry(
+    module: 'discovery_recommendations',
+    location: '/discovery-recommendations',
+  ),
+  CatalogueEntry(module: 'discovery_trending', location: '/discovery-trending'),
+  CatalogueEntry(module: 'help_center', location: '/help-center'),
+  CatalogueEntry(module: 'help_contact', location: '/me/help-contact'),
+  CatalogueEntry(module: 'help_glossary', location: '/help-glossary'),
+  CatalogueEntry(
+    module: 'notifications_details',
+    location: '/notifications-details/590023',
+  ),
+  CatalogueEntry(
+    module: 'notifications_inbox',
+    location: '/notifications-inbox',
+  ),
+  CatalogueEntry(module: 'system_status', location: '/system-status/620019'),
   CatalogueEntry(
     module: 'characters_appearances',
     location: '/characters-appearances',
@@ -113,6 +134,28 @@ const List<CatalogueEntry> catalogueEntries = [
   CatalogueEntry(module: 'events_search', location: '/events-search'),
   CatalogueEntry(module: 'news_article', location: '/news-article/450054'),
   CatalogueEntry(module: 'news_feed', location: '/news-feed'),
+  CatalogueEntry(module: 'community_comments', location: '/community-comments'),
+  CatalogueEntry(
+    module: 'community_leaderboard',
+    location: '/community-leaderboard',
+  ),
+  CatalogueEntry(
+    module: 'community_review_compose',
+    location: '/me/community-review-compose',
+  ),
+  CatalogueEntry(module: 'community_reviews', location: '/community-reviews'),
+  CatalogueEntry(module: 'store_catalog', location: '/store-catalog'),
+  CatalogueEntry(module: 'store_checkout', location: '/me/store-checkout'),
+  CatalogueEntry(
+    module: 'store_order_details',
+    location: '/store-order-details/550008',
+  ),
+  CatalogueEntry(module: 'store_orders', location: '/store-orders'),
+  CatalogueEntry(
+    module: 'store_product_details',
+    location: '/store-product-details/540018',
+  ),
+  CatalogueEntry(module: 'store_promotions', location: '/store-promotions'),
   CatalogueEntry(
     module: 'insights_reading_stats',
     location: '/insights-reading-stats',

@@ -1,0 +1,61 @@
+INFO: Invocation ID: a2fb3e40-19ce-43e2-b2d9-f8988ff2056f
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 63 targets (0 packages loaded, 0 targets configured)
+Analyzing: 63 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 63 targets (0 packages loaded, 56 targets configured, 153 aspect applications).
+[4,630 / 4,644] Testing //feature/discovery/discovery_trending:contract_test; 0s darwin-sandbox ... (14 actions, 9 running)
+[7,621 / 7,654] 4 / 33 tests; Testing //feature/discovery/discovery_recommendations:flow_scope_test; 2s darwin-sandbox ... (14 actions, 8 running)
+[7,631 / 7,661] 5 / 33 tests; Testing //feature/help/help_contact:bdd_test; 3s darwin-sandbox ... (14 actions, 8 running)
+[7,632 / 7,661] 6 / 33 tests; Testing //feature/help/help_contact:bdd_test; 4s darwin-sandbox ... (14 actions, 8 running)
+[7,634 / 7,661] 8 / 33 tests; Testing //feature/help/help_contact:bdd_test; 5s darwin-sandbox ... (14 actions, 8 running)
+[7,635 / 7,661] 9 / 33 tests; Testing //feature/help/help_contact:bdd_test; 6s darwin-sandbox ... (14 actions, 8 running)
+[7,636 / 7,661] 10 / 33 tests; Testing //feature/help/help_contact:bdd_test; 7s darwin-sandbox ... (14 actions, 8 running)
+[7,646 / 7,664] 15 / 33 tests; Testing //feature/help/help_center:bdd_test; 5s darwin-sandbox ... (14 actions, 8 running)
+[7,649 / 7,664] 18 / 33 tests; Testing //feature/help/help_center:bdd_test; 6s darwin-sandbox ... (14 actions, 8 running)
+[7,653 / 7,664] 22 / 33 tests; Testing //feature/help/help_center:bdd_test; 7s darwin-sandbox ... (11 actions, 8 running)
+[7,660 / 7,664] 29 / 33 tests; Testing //feature/help/help_center:bdd_test; 8s darwin-sandbox ... (4 actions running)
+[7,663 / 7,664] 32 / 33 tests; Testing //feature/help/help_center:bdd_test; 9s darwin-sandbox
+[7,663 / 7,664] 33 / 33 tests; Testing //feature/help/help_center:bdd_test; 11s darwin-sandbox
+INFO: Found 30 targets and 33 test targets...
+INFO: Elapsed time: 14.762s, Critical Path: 14.04s
+INFO: 34 processes: 1332 action cache hit, 1 internal, 33 darwin-sandbox.
+INFO: Build completed successfully, 34 total actions
+//feature/discovery/discovery_explore:architecture_test                  PASSED in 0.3s
+//feature/discovery/discovery_explore:bdd_test                           PASSED in 3.8s
+//feature/discovery/discovery_home:architecture_test                     PASSED in 0.3s
+//feature/discovery/discovery_home:bdd_test                              PASSED in 4.9s
+//feature/discovery/discovery_recommendations:architecture_test          PASSED in 0.3s
+//feature/discovery/discovery_recommendations:bdd_test                   PASSED in 7.3s
+//feature/discovery/discovery_recommendations:contract_test              PASSED in 0.4s
+//feature/discovery/discovery_recommendations:flow_scope_test            PASSED in 2.6s
+//feature/discovery/discovery_trending:architecture_test                 PASSED in 0.3s
+//feature/discovery/discovery_trending:bdd_test                          PASSED in 7.3s
+//feature/discovery/discovery_trending:contract_test                     PASSED in 0.9s
+//feature/discovery/discovery_trending:flow_scope_test                   PASSED in 3.3s
+//feature/help/help_center:architecture_test                             PASSED in 0.2s
+//feature/help/help_center:bdd_test                                      PASSED in 11.4s
+//feature/help/help_center:contract_test                                 PASSED in 0.5s
+//feature/help/help_center:flow_scope_test                               PASSED in 5.4s
+//feature/help/help_contact:architecture_test                            PASSED in 0.3s
+//feature/help/help_contact:bdd_test                                     PASSED in 7.9s
+//feature/help/help_contact:flow_scope_test                              PASSED in 4.2s
+//feature/help/help_glossary:architecture_test                           PASSED in 0.3s
+//feature/help/help_glossary:bdd_test                                    PASSED in 6.3s
+//feature/help/help_glossary:contract_test                               PASSED in 0.8s
+//feature/help/help_glossary:flow_scope_test                             PASSED in 2.9s
+//feature/notifications/notifications_details:architecture_test          PASSED in 0.3s
+//feature/notifications/notifications_details:bdd_test                   PASSED in 3.2s
+//feature/notifications/notifications_details:flow_scope_test            PASSED in 1.9s
+//feature/notifications/notifications_inbox:architecture_test            PASSED in 0.3s
+//feature/notifications/notifications_inbox:bdd_test                     PASSED in 7.7s
+//feature/notifications/notifications_inbox:contract_test                PASSED in 0.8s
+//feature/notifications/notifications_inbox:flow_scope_test              PASSED in 2.1s
+//feature/system/system_status:architecture_test                         PASSED in 0.3s
+//feature/system/system_status:bdd_test                                  PASSED in 4.3s
+//feature/system/system_status:flow_scope_test                           PASSED in 2.6s
+
+Executed 33 out of 33 tests: 33 tests pass.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.

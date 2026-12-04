@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "communityReviewsTitle": "Rezensionen",
+  "communityReviewsLoading": "Rezensionen werden geladen",
+  "communityReviewsEmptyTitle": "Noch keine Rezensionen",
+  "communityReviewsEmptyMessage": "Neue Rezensionen erscheinen hier.",
+  "communityReviewsErrorTitle": "Rezensionen konnten nicht geladen werden",
+  "communityReviewsLoadMoreFailed": "Weitere Rezensionen konnten nicht geladen werden.",
+  "communityReviewsPreviewOpenDetails": "Details öffnen"
+}

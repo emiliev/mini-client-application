@@ -1,0 +1,23 @@
+INFO: Invocation ID: 471c91bd-89b9-4a5b-a097-5fe1f95f441c
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build options --compilation_mode and --ios_multi_cpus have changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: target //app/mini_client:mini_client_ios (1 packages loaded, 0 targets configured)
+Analyzing: target //app/mini_client:mini_client_ios (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //app/mini_client:mini_client_ios (202 packages loaded, 14848 targets configured, 861 aspect applications).
+[201 / 605] Checking Dart imports of //app/wiring/app_core:app_core; 0s disk-cache, darwin-sandbox ... (5 actions, 4 running)
+[5,900 / 5,923] Compiling Dart kernel module feature/system/system_status/system_status.app_debug.flutter.kmod; 1s disk-cache, worker ... (10 actions, 5 running)
+[5,904 / 5,923] Compiling Dart kernel module app/wiring/app_core/app_core.app_debug.flutter.kmod; 1s disk-cache, worker ... (6 actions, 5 running)
+[5,908 / 5,923] Compiling Dart kernel module feature/discovery/discovery_explore/discovery_explore.app_debug.flutter.kmod; 1s disk-cache, worker ... (8 actions, 4 running)
+[5,912 / 5,923] Compiling Dart kernel module app/wiring/library_wiring/library_wiring.app_debug.flutter.kmod; 0s disk-cache, worker ... (5 actions, 4 running)
+[5,914 / 5,923] Compiling Dart kernel module app/wiring/universe_wiring/universe_wiring.app_debug.flutter.kmod; 1s disk-cache, worker ... (3 actions running)
+[5,916 / 5,923] Compiling Dart kernel module app/wiring/publishing_wiring/publishing_wiring.app_debug.flutter.kmod; 2s disk-cache, worker
+[5,918 / 5,923] Linking Dart kernel @@//app/mini_client:mini_client_app; 0s disk-cache, worker
+INFO: Found 1 target...
+Target //app/mini_client:mini_client_ios up-to-date:
+  bazel-bin/app/mini_client/mini_client_ios.ipa
+INFO: Elapsed time: 10.174s, Critical Path: 8.10s
+INFO: 399 processes: 5524 action cache hit, 3 disk cache hit, 352 internal, 26 darwin-sandbox, 18 worker.
+INFO: Build completed successfully, 399 total actions

@@ -1,0 +1,46 @@
+{
+  "@@locale": "en",
+  "helpContactTitle": "Contact support",
+  "@helpContactTitle": {"description": "App bar title of the form."},
+  "helpContactStep": "Step {step} of {total}",
+  "@helpContactStep": {
+    "description": "The step indicator.",
+    "placeholders": {"step": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "helpContactBack": "Back",
+  "@helpContactBack": {"description": "The Back button."},
+  "helpContactNext": "Next",
+  "@helpContactNext": {"description": "The Next button."},
+  "helpContactCreate": "Send ticket",
+  "@helpContactCreate": {"description": "The submit button."},
+  "helpContactBlockedHint": "Fill in the form to continue.",
+  "@helpContactBlockedHint": {"description": "Why the submit button is off."},
+  "helpContactSessionEndedTitle": "You are no longer signed in as before",
+  "@helpContactSessionEndedTitle": {"description": "Title when the session ended while the form was open."},
+  "helpContactSessionEndedMessage": "The account changed, so nothing more was saved.",
+  "@helpContactSessionEndedMessage": {"description": "Message below the session-ended title."},
+  "helpContactSaving": "Saving the ticket",
+  "@helpContactSaving": {"description": "Screen-reader label while the save runs."},
+  "helpContactSubjectLabel": "Subject",
+  "@helpContactSubjectLabel": {"description": "Label of the subject field."},
+  "helpContactSubjectRequired": "Enter a subject.",
+  "@helpContactSubjectRequired": {"description": "Error under an empty subject."},
+  "helpContactSubjectTooLong": "Use at most {max} characters.",
+  "@helpContactSubjectTooLong": {
+    "description": "Error under a subject that is too long.",
+    "placeholders": {"max": {"type": "int"}}
+  },
+  "helpContactSubjectRefused": "This subject was not accepted.",
+  "@helpContactSubjectRefused": {"description": "Error under a subject the backend refused."},
+  "helpContactMessageLabel": "Message",
+  "@helpContactMessageLabel": {"description": "Label of the message field."},
+  "helpContactMessageRequired": "Enter a message.",
+  "@helpContactMessageRequired": {"description": "Error under an empty message."},
+  "helpContactMessageTooLong": "Use at most {max} characters.",
+  "@helpContactMessageTooLong": {
+    "description": "Error under a message that is too long.",
+    "placeholders": {"max": {"type": "int"}}
+  },
+  "helpContactMessageRefused": "This message was not accepted.",
+  "@helpContactMessageRefused": {"description": "Error under a message the backend refused."}
+}

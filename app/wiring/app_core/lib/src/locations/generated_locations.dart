@@ -10,6 +10,39 @@ import 'package:go_router/go_router.dart';
 /// `test/routes_test.dart` checks. The hand-written groups' locations are
 /// `AppLocations`.
 abstract final class GeneratedLocations {
+  /// discovery_explore's flow, in discovery_wiring.
+  static const String discoveryExplore = '/discovery-explore';
+
+  /// discovery_home's flow, in discovery_wiring.
+  static const String discoveryHome = '/discovery-home';
+
+  /// discovery_recommendations's flow, in discovery_wiring.
+  static const String discoveryRecommendations = '/discovery-recommendations';
+
+  /// discovery_trending's flow, in discovery_wiring.
+  static const String discoveryTrending = '/discovery-trending';
+
+  /// help_center's flow, in discovery_wiring.
+  static String helpCenter([String? query]) => Uri(
+    path: '/help-center',
+    queryParameters: query == null ? null : {'q': query},
+  ).toString();
+
+  /// help_contact's flow, in discovery_wiring.
+  static const String helpContact = '/me/help-contact';
+
+  /// help_glossary's flow, in discovery_wiring.
+  static const String helpGlossary = '/help-glossary';
+
+  /// notifications_details's flow, in discovery_wiring.
+  static String notificationsDetails(int id) => '/notifications-details/$id';
+
+  /// notifications_inbox's flow, in discovery_wiring.
+  static const String notificationsInbox = '/notifications-inbox';
+
+  /// system_status's flow, in discovery_wiring.
+  static String systemStatus(int id) => '/system-status/$id';
+
   /// characters_appearances's flow, in universe_wiring.
   static const String charactersAppearances = '/characters-appearances';
 
@@ -133,6 +166,36 @@ abstract final class GeneratedLocations {
   /// news_feed's flow, in chronicle_wiring.
   static const String newsFeed = '/news-feed';
 
+  /// community_comments's flow, in commerce_wiring.
+  static const String communityComments = '/community-comments';
+
+  /// community_leaderboard's flow, in commerce_wiring.
+  static const String communityLeaderboard = '/community-leaderboard';
+
+  /// community_review_compose's flow, in commerce_wiring.
+  static const String communityReviewCompose = '/me/community-review-compose';
+
+  /// community_reviews's flow, in commerce_wiring.
+  static const String communityReviews = '/community-reviews';
+
+  /// store_catalog's flow, in commerce_wiring.
+  static const String storeCatalog = '/store-catalog';
+
+  /// store_checkout's flow, in commerce_wiring.
+  static const String storeCheckout = '/me/store-checkout';
+
+  /// store_order_details's flow, in commerce_wiring.
+  static String storeOrderDetails(int id) => '/store-order-details/$id';
+
+  /// store_orders's flow, in commerce_wiring.
+  static const String storeOrders = '/store-orders';
+
+  /// store_product_details's flow, in commerce_wiring.
+  static String storeProductDetails(int id) => '/store-product-details/$id';
+
+  /// store_promotions's flow, in commerce_wiring.
+  static const String storePromotions = '/store-promotions';
+
   /// insights_reading_stats's flow, in library_wiring.
   static const String insightsReadingStats = '/insights-reading-stats';
 
@@ -189,6 +252,11 @@ abstract final class GeneratedLocations {
 /// The generated result routes (plan 01 §4.3), each pushed and awaited as
 /// the hand-written groups' `AppFlows` helpers are (T-0079).
 abstract final class GeneratedFlows {
+  /// Opens help_contact's flow and waits for its result (null when it
+  /// ended without one).
+  static Future<String?> helpContact(GoRouter router) =>
+      AppFlows.open<String>(router, GeneratedLocations.helpContact);
+
   /// Opens teams_builder's flow and waits for its result (null when it
   /// ended without one).
   static Future<String?> teamsBuilder(GoRouter router) =>
@@ -198,4 +266,14 @@ abstract final class GeneratedFlows {
   /// ended without one).
   static Future<String?> comicsFilterPicker(GoRouter router) =>
       AppFlows.open<String>(router, GeneratedLocations.comicsFilterPicker);
+
+  /// Opens community_review_compose's flow and waits for its result (null when it
+  /// ended without one).
+  static Future<String?> communityReviewCompose(GoRouter router) =>
+      AppFlows.open<String>(router, GeneratedLocations.communityReviewCompose);
+
+  /// Opens store_checkout's flow and waits for its result (null when it
+  /// ended without one).
+  static Future<String?> storeCheckout(GoRouter router) =>
+      AppFlows.open<String>(router, GeneratedLocations.storeCheckout);
 }

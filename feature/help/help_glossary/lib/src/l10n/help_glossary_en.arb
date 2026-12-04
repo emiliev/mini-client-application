@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "helpGlossaryTitle": "Glossary",
+  "@helpGlossaryTitle": {"description": "Title of the terms list."},
+  "helpGlossaryLoading": "Loading terms",
+  "@helpGlossaryLoading": {"description": "Screen-reader label while the first page loads."},
+  "helpGlossaryEmptyTitle": "No terms yet",
+  "@helpGlossaryEmptyTitle": {"description": "Title of the empty list."},
+  "helpGlossaryEmptyMessage": "New terms will show up here.",
+  "@helpGlossaryEmptyMessage": {"description": "Message below the empty-list title."},
+  "helpGlossaryErrorTitle": "Terms could not be loaded",
+  "@helpGlossaryErrorTitle": {"description": "Title when the first page fails."},
+  "helpGlossaryLoadMoreFailed": "Could not load more terms.",
+  "@helpGlossaryLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "helpGlossaryPreviewOpenDetails": "Open details",
+  "@helpGlossaryPreviewOpenDetails": {"description": "Button on the preview that opens the term's page."}
+}

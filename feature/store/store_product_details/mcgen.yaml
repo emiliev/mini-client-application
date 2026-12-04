@@ -1,0 +1,142 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F079: Product page, variants, add to cart
+# Archetype SC/M, the shape of zz_sc_plain: a page by id and its favourite.
+# Seed 0x1c9c3f151690a7f2. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: store_product_details
+tier: feature
+archetype: section_detail
+ownership: mixed
+size_class: M
+description: "Product page, variants, add to cart (synthesised from the catalogue, resource products)."
+dev_deps: [mc_mocked_backend]
+entities:
+  - name: Product
+    doc: A product as this page shows it.
+    fields:
+      - {name: id, type: ProductId}
+      - {name: name, type: String}
+      - {name: price, type: int}
+      - {name: stock, type: int}
+      - {name: digital, type: bool}
+  - name: ProductDto
+    json: true
+    doc: "One product as `GET /v1/products/:id` sends it (`mcgen fixtures`, resource products), as the page reads it."
+    fields:
+      - {name: id, type: int}
+      - {name: name, type: String}
+      - {name: price, type: int}
+      - {name: stock, type: int}
+      - {name: digital, type: bool}
+navigator:
+  name: StoreProductDetailsNavigator
+  doc: What store_product_details needs from outside.
+  outbound: ["requestSignIn() -> bool"]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: storeProductDetailsTitle
+      description: Title of the product page before the product has loaded.
+      text: {en: Product, de: Produkt}
+    - key: storeProductDetailsLoading
+      description: Screen-reader label while the product loads.
+      text: {en: Loading the product, de: "Produkt: wird geladen"}
+    - key: storeProductDetailsErrorTitle
+      description: "Title when the product fails to load; the reason and Retry follow."
+      text: {en: The product could not be loaded, de: Produkt konnte nicht geladen werden}
+    - key: storeProductDetailsNotFoundTitle
+      description: Title when no product has the requested id.
+      text: {en: Product not found, de: Produkt nicht gefunden}
+    - key: storeProductDetailsNotFoundMessage
+      description: Message below the not-found title.
+      text: {en: This product does not exist., de: Das gibt es nicht.}
+    - key: storeProductDetailsFavouriteAdd
+      description: Favourite toggle while the product is not a favourite.
+      text: {en: Add to favourites, de: "Zu Favoriten hinzufügen"}
+    - key: storeProductDetailsFavouriteRemove
+      description: Favourite toggle while the product is a favourite.
+      text: {en: Remove from favourites, de: Aus Favoriten entfernen}
+    - key: storeProductDetailsFavouriteSaveFailed
+      description: Inline error below the toggle after a failed write.
+      text:
+        en: Your favourites could not be updated.
+        de: Deine Favoriten konnten nicht aktualisiert werden.
+    - key: storeProductDetailsFavouriteLoadFailed
+      description: Inline error below the toggle when reading the favourite failed.
+      text: {en: Your favourites could not be checked., de: "Deine Favoriten konnten nicht geprüft werden."}
+bdd:
+  - feature: store_product_details
+    title: A product's page
+    description: |-
+      Product page, variants, add to cart. Fans open one product, see it and
+      favourite it.
+    background:
+      - "Given the backend serves {'commerce.products'}"
+      - "And the backend serves {'identity.default'}"
+    scenarios:
+      - id: MC-store_product_details-01
+        title: The page loads the product
+        tags: [smoke]
+        steps:
+          - "When I open product {540018}"
+          - "Then the backend received {'GET /v1/products/540018'}"
+          - "And I see {'Deluxe Bundle'}"
+          - "And I see {'Add to favourites'}"
+      - id: MC-store_product_details-02
+        title: An unknown product says so
+        steps: ["When I open product {545655}", "Then I see {'Product not found'}"]
+      - id: MC-store_product_details-03
+        title: A failed load offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/products/540018'} with {'server_error'}"
+          - "When I open product {540018}"
+          - "Then I see {'The product could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Deluxe Bundle'}"
+      - id: MC-store_product_details-04
+        title: A signed-in reader favourites the product
+        steps:
+          - "Given I am signed in as {'reader@mini-client.test'}"
+          - "When I open product {540018}"
+          - "And I tap {'Add to favourites'}"
+          - "Then I see {'Remove from favourites'}"
+          - "And the favourite toggle shows {'Remove from favourites'} enabled and on"
+          - "And product {540018} is a favourite of {'reader@mini-client.test'}"
+          - "And the app announced {1} change to {'favourites'}"
+      - id: MC-store_product_details-05
+        title: Backing out of sign-in changes nothing and sends nothing
+        steps:
+          - "When I open product {540018}"
+          - "And I tap {'Add to favourites'}"
+          - And signing in is cancelled
+          - "Then I see {'Add to favourites'}"
+          - "And the app was asked to sign in {1} time"
+          - "And the backend received {0} requests for {'* /v1/me/favourites/:kind/:id'}"
+      - id: MC-store_product_details-06
+        title: In German the toggle comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - "When I open product {540018}"
+          - "Then I see {'Zu Favoriten hinzufügen'}"
+      - id: MC-store_product_details-07
+        title: Two pages of the same product agree on the favourite
+        steps:
+          - "Given I am signed in as {'reader@mini-client.test'}"
+          - "When I open product {540018} on two pages"
+          - "And I tap {'Add to favourites'} on page {1}"
+          - "Then page {2} shows {'Remove from favourites'}"
+options:
+  item: product
+  items: products
+  prefix: StoreProductDetails
+  ids:
+    - {name: ProductId, type: int}
+  entity: Product
+  title: name
+  item_path: "v1/products/{id}"
+  favourite_kind: product
+  tests:
+    fixture_sets: [commerce.products]
+    env: {fixture_packages: mc_fixtures_commerce, fixture_set_lists: commerceFixtureSets, sample_id: "540018"}
