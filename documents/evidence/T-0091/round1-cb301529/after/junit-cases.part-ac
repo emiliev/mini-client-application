@@ -1,0 +1,1100 @@
+//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values release path (injected flag) T-0059-AC3 release: only bad values leave the empty state	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values release path (injected flag) T-0059-AC3 release: unsupported shapes are reported, not thrown	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values release path (injected flag) T-0059-AC3 the default reporter is FlutterError.reportError	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 degenerate but valid data T-0059-AC3 a single bar, positive and negative	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 degenerate but valid data T-0059-AC3 a single donut segment	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 degenerate but valid data T-0059-AC3 a single timeline event	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 degenerate but valid data T-0059-AC3 all-zero bars (both orientations)	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 degenerate but valid data T-0059-AC3 all-zero donut shows an empty ring	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 degenerate but valid data T-0059-AC3 an all-zero and a single-axis-value radar	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 degenerate but valid data T-0059-AC3 constant, single-point and all-zero lines	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 empty data shows the empty state T-0059-AC3 bar	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 empty data shows the empty state T-0059-AC3 data arriving replaces the empty state	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 empty data shows the empty state T-0059-AC3 donut	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 empty data shows the empty state T-0059-AC3 line (no labels)	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 empty data shows the empty state T-0059-AC3 line (no series)	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 empty data shows the empty state T-0059-AC3 line (series without values)	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 empty data shows the empty state T-0059-AC3 radar (no axes)	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 empty data shows the empty state T-0059-AC3 radar (no series)	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 empty data shows the empty state T-0059-AC3 the empty title is the callers	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 empty data shows the empty state T-0059-AC3 timeline	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 legends and updates T-0059-AC3 a radar with two series has a legend	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 legends and updates T-0059-AC3 a single line series has no legend; two do	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 legends and updates T-0059-AC3 new data reaches the painter	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 legends and updates T-0059-AC3 the donut legend can be turned off	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 legends and updates T-0059-AC3 the min sweep of the donut is the callers	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 legends and updates T-0059-AC3 value classes compare by value	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 timeline layout T-0059-AC3 events run top to bottom in the given order	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 timeline layout T-0059-AC3 it scrolls inside the callers scroll view	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 timeline layout T-0059-AC3 marker colours come from the roles	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 timeline layout T-0059-AC3 rails fill the row, only the ends are trimmed	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 unsupported shapes throw in debug T-0059-AC3 a line series longer than its labels	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 unsupported shapes throw in debug T-0059-AC3 a radar series of the wrong length	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 unsupported shapes throw in debug T-0059-AC3 a radar with 2 axes	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 unsupported shapes throw in debug T-0059-AC3 a radar with 9 axes	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 unsupported shapes throw in debug T-0059-AC3 a radar with three series	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 unsupported shapes throw in debug T-0059-AC3 more than three line series	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC3 unsupported shapes throw in debug T-0059-AC3 three to eight axes and one or two series are fine	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics T-0059-AC4 bar chart: summary first, then each bar in order	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics T-0059-AC4 donut: summary, then segments; legend and centre hidden	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics T-0059-AC4 every drawn series and role colour is 3:1 on the surface	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics T-0059-AC4 horizontal bars keep the data order	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics T-0059-AC4 line chart: one node per series, legend hidden	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics T-0059-AC4 many bars: every bar has a node, in order	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics T-0059-AC4 painted output is not read as text	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics T-0059-AC4 radar: one node per series	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics T-0059-AC4 the caller formats values	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics T-0059-AC4 the data order wins over the visual order	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics T-0059-AC4 timeline: summary then events in order	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in dark T-0059-AC4 bar	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in dark T-0059-AC4 bar highlighted	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in dark T-0059-AC4 bar negative	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in dark T-0059-AC4 donut	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in dark T-0059-AC4 empty	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in dark T-0059-AC4 line	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in dark T-0059-AC4 radar	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in dark T-0059-AC4 timeline	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in highContrast T-0059-AC4 bar	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in highContrast T-0059-AC4 bar highlighted	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in highContrast T-0059-AC4 bar negative	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in highContrast T-0059-AC4 donut	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in highContrast T-0059-AC4 empty	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in highContrast T-0059-AC4 line	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in highContrast T-0059-AC4 radar	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in highContrast T-0059-AC4 timeline	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in highContrastDark T-0059-AC4 bar	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in highContrastDark T-0059-AC4 bar highlighted	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in highContrastDark T-0059-AC4 bar negative	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in highContrastDark T-0059-AC4 donut	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in highContrastDark T-0059-AC4 empty	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in highContrastDark T-0059-AC4 line	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in highContrastDark T-0059-AC4 radar	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in highContrastDark T-0059-AC4 timeline	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in light T-0059-AC4 bar	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in light T-0059-AC4 bar highlighted	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in light T-0059-AC4 bar negative	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in light T-0059-AC4 donut	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in light T-0059-AC4 empty	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in light T-0059-AC4 line	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in light T-0059-AC4 radar	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC4 semantics meetsGuideline in light T-0059-AC4 timeline	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC5 animation T-0059-AC5 Reduce Motion turned off does not replay	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC5 animation T-0059-AC5 bars grow over the animation and settle	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC5 animation T-0059-AC5 changed data restarts it, equal data does not	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC5 animation T-0059-AC5 every CurvedAnimation is disposed with its controller	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC5 animation T-0059-AC5 leaving mid-animation disposes the controller	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC5 animation T-0059-AC5 off by default: full size at once, no ticker	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC5 animation T-0059-AC5 reduced motion skips the animation	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC5 animation T-0059-AC5 switching animate off stops the ticker	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC5 animation T-0059-AC5 switching animate on later does not replay	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC5 animation T-0059-AC5 the donut sweeps in	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC5 animation T-0059-AC5 the empty state does not animate	ok
+//utility/mc_ds_charts/charts_test	T-0059-AC5 animation T-0059-AC5 the line and the radar draw in	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 bar extents T-0059-AC2 a negative-only range keeps zero at the top	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 bar extents T-0059-AC2 horizontal bars grow right and left of the zero line	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 bar extents T-0059-AC2 many bars stay at least one logical pixel wide	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 bar extents T-0059-AC2 negative values hang below the zero line	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 bar extents T-0059-AC2 no bars still lays out	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 bar extents T-0059-AC2 progress scales the bar length	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 bar extents T-0059-AC2 tick positions follow the ticks	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 bar extents T-0059-AC2 vertical bars rise from the bottom for positive data	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 donut sweeps T-0059-AC2 a single value is a full turn	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 donut sweeps T-0059-AC2 a tiny segment is raised to the minimum sweep	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 donut sweeps T-0059-AC2 a value above the minimum is not raised	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 donut sweeps T-0059-AC2 all-zero and empty data have no sweep	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 donut sweeps T-0059-AC2 arcs run clockwise from 12 oclock	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 donut sweeps T-0059-AC2 raising one segment can push another under; it repeats	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 donut sweeps T-0059-AC2 sums hold for many random-ish inputs	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 donut sweeps T-0059-AC2 sweeps are proportional and sum to 360 degrees	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 donut sweeps T-0059-AC2 the default minimum is 4 degrees	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 donut sweeps T-0059-AC2 too many segments for the minimum share the turn	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 donut sweeps T-0059-AC2 zero values stay at zero sweep	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 label helpers T-0059-AC2 doubles compare with NaN equal to NaN	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 label helpers T-0059-AC2 slot centres and label stride	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 nice ticks T-0059-AC2 1-2-5 steps for a spread of ranges	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 nice ticks T-0059-AC2 a single value gets its own range	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 nice ticks T-0059-AC2 bad bounds are rejected	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 nice ticks T-0059-AC2 huge and tiny ranges	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 nice ticks T-0059-AC2 negative ranges include the zero	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 nice ticks T-0059-AC2 target ticks change the density	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 nice ticks T-0059-AC2 the scale maps values to fractions	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 nice ticks T-0059-AC2 the step helper rounds up to 1, 2, 5 or 10	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 nice ticks T-0059-AC2 tick and value formatting	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 nice ticks T-0059-AC2 tick count follows the room, between 3 and 6	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 nice ticks T-0059-AC2 ticks cover the data and stay on the step	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 nice ticks T-0059-AC2 zero data gives 0..1 on 0.5 steps	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 radar vertices T-0059-AC2 axis 0 points up and the axes run clockwise	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 radar vertices T-0059-AC2 the value scales the distance from the centre	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 radar vertices T-0059-AC2 the vertices of 3 to 8 axes sit on the rim, evenly	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC2 radar vertices T-0059-AC2 values are clamped to 0..1	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC4 colour roles T-0059-AC4 every series and role colour reaches 3:1 on the surface	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC4 colour roles T-0059-AC4 roles resolve to the palette fields	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC4 colour roles T-0059-AC4 the default cycle starts with the series colours	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC4 colour roles T-0059-AC4 the palette interpolates its series colours	ok
+//utility/mc_ds_charts/geometry_test	T-0059-AC4 colour roles T-0059-AC4 the three series colours differ in every theme	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_all_zero golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_all_zero golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_all_zero golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_all_zero golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_all_zero golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_all_zero golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_all_zero golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_all_zero golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_empty golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_empty golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_empty golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_empty golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_empty golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_empty golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_empty golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_empty golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_empty_german golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_empty_german golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_empty_german golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_empty_german golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_empty_german golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_empty_german golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_empty_german golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_empty_german golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_german_labels golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_german_labels golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_german_labels golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_german_labels golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_german_labels golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_german_labels golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_german_labels golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_german_labels golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_horizontal golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_horizontal golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_horizontal golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_horizontal golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_horizontal golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_horizontal golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_horizontal golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_horizontal golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_horizontal_german_negative golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_horizontal_german_negative golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_horizontal_german_negative golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_horizontal_german_negative golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_horizontal_german_negative golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_horizontal_german_negative golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_horizontal_german_negative golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_horizontal_german_negative golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_negative golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_negative golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_negative golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_negative golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_negative golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_negative golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_negative golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_negative golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_roles_highlight golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_roles_highlight golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_roles_highlight golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_roles_highlight golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_roles_highlight golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_roles_highlight golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_roles_highlight golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_roles_highlight golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_single golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_single golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_single golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_single golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_single golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_single golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_single golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_single golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_thirty golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_thirty golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_thirty golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_thirty golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_thirty golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_thirty golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_thirty golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_thirty golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_vertical golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_vertical golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_vertical golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_vertical golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_vertical golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_vertical golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_vertical golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 bar_vertical golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_all_zero golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_all_zero golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_all_zero golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_all_zero golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_all_zero golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_all_zero golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_all_zero golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_all_zero golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_basic golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_basic golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_basic golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_basic golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_basic golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_basic golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_basic golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_basic golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_empty golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_empty golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_empty golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_empty golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_empty golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_empty golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_empty golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_empty golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_german golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_german golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_german golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_german golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_german golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_german golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_german golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_german golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_single golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_single golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_single golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_single golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_single golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_single golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_single golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_single golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_tiny_segments golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_tiny_segments golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_tiny_segments golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_tiny_segments golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_tiny_segments golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_tiny_segments golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_tiny_segments golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 donut_tiny_segments golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_empty golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_empty golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_empty golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_empty golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_empty golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_empty golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_empty golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_empty golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_negative_gap_german golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_negative_gap_german golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_negative_gap_german golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_negative_gap_german golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_negative_gap_german golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_negative_gap_german golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_negative_gap_german golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_negative_gap_german golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_one_series golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_one_series golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_one_series golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_one_series golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_one_series golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_one_series golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_one_series golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_one_series golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_single_point golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_single_point golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_single_point golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_single_point golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_single_point golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_single_point golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_single_point golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_single_point golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_three_series golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_three_series golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_three_series golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_three_series golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_three_series golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_three_series golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_three_series golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 line_three_series golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_empty golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_empty golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_empty golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_empty golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_empty golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_empty golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_empty golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_empty golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_one_series golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_one_series golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_one_series golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_one_series golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_one_series golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_one_series golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_one_series golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_one_series golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_three_axes_german golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_three_axes_german golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_three_axes_german golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_three_axes_german golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_three_axes_german golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_three_axes_german golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_three_axes_german golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_three_axes_german golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_two_series_eight_axes golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_two_series_eight_axes golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_two_series_eight_axes golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_two_series_eight_axes golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_two_series_eight_axes golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_two_series_eight_axes golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_two_series_eight_axes golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 radar_two_series_eight_axes golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_basic golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_basic golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_basic golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_basic golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_basic golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_basic golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_basic golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_basic golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_empty golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_empty golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_empty golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_empty golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_empty golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_empty golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_empty golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_empty golden light x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_german_single golden dark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_german_single golden dark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_german_single golden highContrast x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_german_single golden highContrast x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_german_single golden highContrastDark x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_german_single golden highContrastDark x2	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_german_single golden light x1	ok
+//utility/mc_ds_charts/golden_test	T-0059-AC1 timeline_german_single golden light x2	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 bar painter T-0059-AC2 a single datum is one bar	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 bar painter T-0059-AC2 a single negative datum hangs below the zero line	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 bar painter T-0059-AC2 a thinned-out label at the edge stays on the canvas	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 bar painter T-0059-AC2 all-zero data draws no bar and no non-finite number	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 bar painter T-0059-AC2 bar colours come from the roles	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 bar painter T-0059-AC2 bars are drawn from the zero line, in data order	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 bar painter T-0059-AC2 category labels never overlap or leave the canvas	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 bar painter T-0059-AC2 empty data paints nothing	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 bar painter T-0059-AC2 few bars keep every label	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 bar painter T-0059-AC2 grid lines sit on the ticks, not on the zero tick	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 bar painter T-0059-AC2 horizontal bars grow from a vertical zero line	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 bar painter T-0059-AC2 large text still lays out inside the canvas	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 bar painter T-0059-AC2 progress shortens the bars	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 bar painter T-0059-AC2 repaint and semantics rebuild only on change	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 bar painter T-0059-AC2 the highlight outlines only the chosen bar	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 bar painter T-0059-AC2 the zero line is drawn over the bars	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 bar painter T-0059-AC2 thirty bars: one rect each, labels thinned out	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 bar painter T-0059-AC2 tiny canvas does not break the layout	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 bar painter T-0059-AC4 each bar is a semantics node in data order	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 bar painter T-0059-AC4 horizontal bars are nodes top to bottom	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 donut painter T-0059-AC2 a single segment is a closed ring without a gap	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 donut painter T-0059-AC2 all-zero data draws the empty track ring	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 donut painter T-0059-AC2 colours come from the roles, then the cycle	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 donut painter T-0059-AC2 progress shrinks the swept angle	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 donut painter T-0059-AC2 repaint rules	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 donut painter T-0059-AC2 the drawn arcs plus their gaps make a full turn	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 donut painter T-0059-AC2 the minimum sweep keeps a tiny segment visible	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 donut painter T-0059-AC2 the ring is a centred stroke of the right width	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 donut painter T-0059-AC2 zero segments are skipped	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 donut painter T-0059-AC4 segments are semantics nodes in data order	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 line painter T-0059-AC2 a gap breaks the line and draws no marker	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 line painter T-0059-AC2 a range through zero draws the zero line	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 line painter T-0059-AC2 a single point draws a marker and no line	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 line painter T-0059-AC2 constant data does not divide by zero	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 line painter T-0059-AC2 one marker per point at the laid out position	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 line painter T-0059-AC2 progress lifts the points from the bottom	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 line painter T-0059-AC2 repaint rules	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 line painter T-0059-AC2 series differ in marker shape	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 line painter T-0059-AC2 x labels are thinned when they do not fit	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 line painter T-0059-AC4 each series is a semantics node with its values	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 radar painter T-0059-AC2 3 and 8 axes both close	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 radar painter T-0059-AC2 a short series is padded with zeros	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 radar painter T-0059-AC2 out-of-range and non-finite values stay on the chart	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 radar painter T-0059-AC2 progress pulls the polygon to the centre	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 radar painter T-0059-AC2 repaint rules	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 radar painter T-0059-AC2 rings, spokes and the series polygon	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 radar painter T-0059-AC2 the fill is translucent and the outline solid	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 radar painter T-0059-AC2 the rim leaves room for labels and never collapses	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 radar painter T-0059-AC2 two series use the first two series colours	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 radar painter T-0059-AC4 each series is a semantics node in order	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 timeline rail painter T-0059-AC2 a middle event has a full-height line	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 timeline rail painter T-0059-AC2 repaint rules	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 timeline rail painter T-0059-AC2 the first line starts at its marker, the last ends there	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 timeline rail painter T-0059-AC2 the marker is a ring and a dot in the role colour	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 zero lines T-0059-AC2 bars: the zero line exists for all-positive and all-negative data	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 zero lines T-0059-AC2 line: a zero line whenever 0 is on the axis	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC2 zero lines T-0059-AC2 line: none when 0 is off the axis	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC4 radar semantics T-0059-AC4 every axis is read, a missing value as 0 like the painter	ok
+//utility/mc_ds_charts/painter_test	T-0059-AC4 value text T-0059-AC4 no negative zero in value text	ok
+//utility/mc_ds_feedback/feedback_test	T-0019-AC1 empty view shows its message	ok
+//utility/mc_ds_feedback/feedback_test	T-0019-AC1 loading shows a progress indicator with a label	ok
+//utility/mc_ds_feedback/feedback_test	T-0019-AC2 Retry fires onRetry exactly once	ok
+//utility/mc_ds_feedback/feedback_test	T-0019-AC2 custom retry label and title are honoured	ok
+//utility/mc_ds_feedback/feedback_test	T-0019-AC2 error view has a semantics label	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 empty_view golden dark x1	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 empty_view golden dark x2	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 empty_view golden highContrast x1	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 empty_view golden highContrast x2	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 empty_view golden highContrastDark x1	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 empty_view golden highContrastDark x2	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 empty_view golden light x1	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 empty_view golden light x2	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 error_view golden dark x1	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 error_view golden dark x2	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 error_view golden highContrast x1	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 error_view golden highContrast x2	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 error_view golden highContrastDark x1	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 error_view golden highContrastDark x2	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 error_view golden light x1	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 error_view golden light x2	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 loading golden dark x1	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 loading golden dark x2	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 loading golden highContrast x1	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 loading golden highContrast x2	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 loading golden highContrastDark x1	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 loading golden highContrastDark x2	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 loading golden light x1	ok
+//utility/mc_ds_feedback/golden_test	T-0019-AC1 loading golden light x2	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 fields bound to the form state T-0045-AC3 Next is disabled and no error shows before touch	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 fields bound to the form state T-0045-AC3 a field shows its initial value	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 fields bound to the form state T-0045-AC3 a valid value clears the error and enables Next	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 fields bound to the form state T-0045-AC3 a value set from outside updates the text	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 fields bound to the form state T-0045-AC3 the error shows under the field after it is left	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 fields bound to the form state T-0045-AC3 the field error is announced	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 fields bound to the form state T-0045-AC3 the group title is a semantics header	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 fields bound to the form state T-0045-AC3 touch is reported once when focus leaves	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 form scaffold T-0045-AC3 a null onSubmit disables the button	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 form scaffold T-0045-AC3 a short body leaves the bar at the bottom	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 form scaffold T-0045-AC3 a tall body scrolls and the bar stays	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 form scaffold T-0045-AC3 an error shows above the button and is announced	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 form scaffold T-0045-AC3 busy shows a spinner and blocks taps	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 form scaffold T-0045-AC3 dragging the body dismisses the keyboard	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 form scaffold T-0045-AC3 no error text without an error	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 form scaffold T-0045-AC3 the busy bar at 1.0x does not overflow	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 form scaffold T-0045-AC3 the busy bar at 2.0x does not overflow	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 form scaffold T-0045-AC3 the busy bar at 3.0x does not overflow	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 form scaffold T-0045-AC3 the submit button calls onSubmit	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 review fixes T-0045-AC3 a busy scaffold disables its bound fields	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 review fixes T-0045-AC3 a changed value keeps a clamped cursor	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 review fixes T-0045-AC3 a disabled Next without a callback ignores taps	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 review fixes T-0045-AC3 a field bound to a live FormController	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 review fixes T-0045-AC3 a field that starts touched never reports it	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 review fixes T-0045-AC3 a rebuild with an unchanged value keeps the text and the cursor	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 review fixes T-0045-AC3 a value set before any edit puts the cursor last	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 review fixes T-0045-AC3 an enabled Next keeps its tap action	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 review fixes T-0045-AC3 bound fields are disabled in a disabled group	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 review fixes T-0045-AC3 no blocked tap while completing	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 review fixes T-0045-AC3 onTouched fires once and a reset re-arms it	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 review fixes T-0045-AC3 tapping a disabled Next shows the errors	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 review fixes T-0045-AC3 tapping a disabled submit calls the blocked hook	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 wizard stepper T-0045-AC3 Back is disabled when its callback is null	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 wizard stepper T-0045-AC3 Next and Back call back when enabled	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 wizard stepper T-0045-AC3 Next is disabled when its callback is null	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 wizard stepper T-0045-AC3 every tap target is at least 44 pt	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 wizard stepper T-0045-AC3 fromState: a valid step enables Next	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 wizard stepper T-0045-AC3 fromState: an invalid step disables Next	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 wizard stepper T-0045-AC3 fromState: both buttons are off while completing	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 wizard stepper T-0045-AC3 fromState: the last step shows Finish	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 wizard stepper T-0045-AC3 long German labels at 1.0x do not overflow	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 wizard stepper T-0045-AC3 long German labels at 2.0x do not overflow	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 wizard stepper T-0045-AC3 long German labels at 3.0x do not overflow	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 wizard stepper T-0045-AC3 the indicator announces "Step n of m"	ok
+//utility/mc_ds_forms/forms_test	T-0045-AC3 wizard stepper T-0045-AC3 the indicator paints one segment per step	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_busy golden dark x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_busy golden dark x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_busy golden highContrast x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_busy golden highContrast x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_busy golden highContrastDark x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_busy golden highContrastDark x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_busy golden light x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_busy golden light x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_disabled_errors golden dark x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_disabled_errors golden dark x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_disabled_errors golden highContrast x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_disabled_errors golden highContrast x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_disabled_errors golden highContrastDark x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_disabled_errors golden highContrastDark x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_disabled_errors golden light x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_disabled_errors golden light x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_enabled golden dark x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_enabled golden dark x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_enabled golden highContrast x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_enabled golden highContrast x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_enabled golden highContrastDark x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_enabled golden highContrastDark x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_enabled golden light x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_enabled golden light x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_failed golden dark x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_failed golden dark x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_failed golden highContrast x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_failed golden highContrast x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_failed golden highContrastDark x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_failed golden highContrastDark x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_failed golden light x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 form_scaffold_failed golden light x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_invalid golden dark x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_invalid golden dark x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_invalid golden highContrast x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_invalid golden highContrast x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_invalid golden highContrastDark x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_invalid golden highContrastDark x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_invalid golden light x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_invalid golden light x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_last_long_labels golden dark x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_last_long_labels golden dark x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_last_long_labels golden highContrast x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_last_long_labels golden highContrast x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_last_long_labels golden highContrastDark x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_last_long_labels golden highContrastDark x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_last_long_labels golden light x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_last_long_labels golden light x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_middle golden dark x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_middle golden dark x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_middle golden highContrast x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_middle golden highContrast x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_middle golden highContrastDark x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_middle golden highContrastDark x2	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_middle golden light x1	ok
+//utility/mc_ds_forms/golden_test	T-0045-AC3 wizard_stepper_middle golden light x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_disabled golden dark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_disabled golden dark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_disabled golden highContrast x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_disabled golden highContrast x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_disabled golden highContrastDark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_disabled golden highContrastDark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_disabled golden light x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_disabled golden light x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_multi golden dark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_multi golden dark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_multi golden highContrast x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_multi golden highContrast x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_multi golden highContrastDark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_multi golden highContrastDark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_multi golden light x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_multi golden light x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_single golden dark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_single golden dark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_single golden highContrast x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_single golden highContrast x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_single golden highContrastDark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_single golden highContrastDark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_single golden light x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_group_single golden light x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_states golden dark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_states golden dark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_states golden highContrast x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_states golden highContrast x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_states golden highContrastDark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_states golden highContrastDark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_states golden light x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 chip_states golden light x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_disabled golden dark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_disabled golden dark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_disabled golden highContrast x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_disabled golden highContrast x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_disabled golden highContrastDark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_disabled golden highContrastDark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_disabled golden light x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_disabled golden light x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_empty golden dark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_empty golden dark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_empty golden highContrast x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_empty golden highContrast x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_empty golden highContrastDark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_empty golden highContrastDark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_empty golden light x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_empty golden light x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_filled golden dark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_filled golden dark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_filled golden highContrast x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_filled golden highContrast x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_filled golden highContrastDark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_filled golden highContrastDark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_filled golden light x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_filled golden light x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_focused golden dark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_focused golden dark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_focused golden highContrast x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_focused golden highContrast x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_focused golden highContrastDark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_focused golden highContrastDark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_focused golden light x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 search_field_focused golden light x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_2 golden dark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_2 golden dark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_2 golden highContrast x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_2 golden highContrast x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_2 golden highContrastDark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_2 golden highContrastDark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_2 golden light x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_2 golden light x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_5 golden dark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_5 golden dark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_5 golden highContrast x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_5 golden highContrast x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_5 golden highContrastDark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_5 golden highContrastDark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_5 golden light x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_5 golden light x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_disabled golden dark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_disabled golden dark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_disabled golden highContrast x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_disabled golden highContrast x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_disabled golden highContrastDark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_disabled golden highContrastDark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_disabled golden light x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_disabled golden light x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_german golden dark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_german golden dark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_german golden highContrast x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_german golden highContrast x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_german golden highContrastDark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_german golden highContrastDark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_german golden light x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 segmented_german golden light x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 stepper_states golden dark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 stepper_states golden dark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 stepper_states golden highContrast x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 stepper_states golden highContrast x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 stepper_states golden highContrastDark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 stepper_states golden highContrastDark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 stepper_states golden light x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 stepper_states golden light x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_affixes golden dark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_affixes golden dark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_affixes golden highContrast x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_affixes golden highContrast x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_affixes golden highContrastDark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_affixes golden highContrastDark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_affixes golden light x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_affixes golden light x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_disabled golden dark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_disabled golden dark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_disabled golden highContrast x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_disabled golden highContrast x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_disabled golden highContrastDark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_disabled golden highContrastDark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_disabled golden light x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_disabled golden light x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_empty golden dark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_empty golden dark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_empty golden highContrast x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_empty golden highContrast x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_empty golden highContrastDark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_empty golden highContrastDark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_empty golden light x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_empty golden light x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_error golden dark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_error golden dark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_error golden highContrast x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_error golden highContrast x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_error golden highContrastDark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_error golden highContrastDark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_error golden light x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_error golden light x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_filled golden dark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_filled golden dark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_filled golden highContrast x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_filled golden highContrast x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_filled golden highContrastDark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_filled golden highContrastDark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_filled golden light x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_filled golden light x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_focused golden dark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_focused golden dark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_focused golden highContrast x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_focused golden highContrast x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_focused golden highContrastDark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_focused golden highContrastDark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_focused golden light x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_focused golden light x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_german golden dark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_german golden dark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_german golden highContrast x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_german golden highContrast x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_german golden highContrastDark x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_german golden highContrastDark x2	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_german golden light x1	ok
+//utility/mc_ds_inputs/golden_test	T-0044-AC1 text_field_german golden light x2	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC1 intrinsic sizing T-0044-AC1 a text field under IntrinsicWidth is 280 pt wide	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC1 intrinsic sizing T-0044-AC1 every input lays out under AlertDialog without throwing	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC1 intrinsic sizing T-0044-AC1 every input lays out under IntrinsicHeight without throwing	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC1 intrinsic sizing T-0044-AC1 every input lays out under IntrinsicWidth without throwing	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC1 intrinsic sizing T-0044-AC1 segmented under IntrinsicWidth keeps equal cells	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC1 intrinsic sizing T-0044-AC1 the drawn chip pill, not the 44 pt box, takes the ripple	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC1 no overflow T-0044-AC1 a chip or segment inside a ListView does not scroll it	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC1 no overflow T-0044-AC1 a long stepper number scales down to fit	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC1 no overflow T-0044-AC1 an unbounded width (Row without Expanded) does not throw	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC1 no overflow T-0044-AC1 every widget lays out in a narrow 280 pt column	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC1 no overflow T-0044-AC1 every widget with long German labels at 1.0x does not overflow	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC1 no overflow T-0044-AC1 every widget with long German labels at 2.0x does not overflow	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC1 no overflow T-0044-AC1 every widget with long German labels at 3.0x does not overflow	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC1 no overflow T-0044-AC1 segment labels are capped at 1.5x so five fit a phone at 3x	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC1 no overflow T-0044-AC1 small widgets keep their height in a loose Scaffold body	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC2 behaviour T-0044-AC2 a chip group with no handler is disabled	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC2 behaviour T-0044-AC2 a disabled segmented control reports nothing	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC2 behaviour T-0044-AC2 a disabled text field takes no input	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC2 behaviour T-0044-AC2 a lone chip reports the value it would take	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC2 behaviour T-0044-AC2 an external value change updates every widget without calling back	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC2 behaviour T-0044-AC2 multi-select chip group toggles and copies the set	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC2 behaviour T-0044-AC2 search clear button appears only with text and clears	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC2 behaviour T-0044-AC2 search field submits and reacts to the controller	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC2 behaviour T-0044-AC2 segmented reports the tapped index	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC2 behaviour T-0044-AC2 single-select allowDeselect clears the selection	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC2 behaviour T-0044-AC2 single-select chip group deselects the previous chip	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC2 behaviour T-0044-AC2 stepper clamps at min and max and disables buttons	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC2 behaviour T-0044-AC2 stepper with no handler is disabled and a value outside the range steps back into it	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC2 behaviour T-0044-AC2 text field is controlled, reports user edits only	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC2 behaviour T-0044-AC2 text field shows a prefix and a tappable suffix	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC2 behaviour T-0044-AC2 text field shows helper, error replaces it, counter, obscure, action	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC3 semantics T-0044-AC3 chips are buttons with a selected state	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC3 semantics T-0044-AC3 disabled outlines are not dimmed in high contrast	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC3 semantics T-0044-AC3 every tap target is at least 44 pt	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC3 semantics T-0044-AC3 meetsGuideline (tap target, label, contrast) dark	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC3 semantics T-0044-AC3 meetsGuideline (tap target, label, contrast) highContrast	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC3 semantics T-0044-AC3 meetsGuideline (tap target, label, contrast) highContrastDark	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC3 semantics T-0044-AC3 meetsGuideline (tap target, label, contrast) light	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC3 semantics T-0044-AC3 search field is a labelled text field	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC3 semantics T-0044-AC3 segments are buttons in an exclusive group with a selected state	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC3 semantics T-0044-AC3 stepper buttons are named increase and decrease, the group carries the value	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC3 semantics T-0044-AC3 tap targets hold when the text is scaled down	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC3 semantics T-0044-AC3 text field colours reach 4.5:1 dark	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC3 semantics T-0044-AC3 text field colours reach 4.5:1 highContrast	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC3 semantics T-0044-AC3 text field colours reach 4.5:1 highContrastDark	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC3 semantics T-0044-AC3 text field colours reach 4.5:1 light	ok
+//utility/mc_ds_inputs/inputs_test	T-0044-AC3 semantics T-0044-AC3 text field has a label and announces its error	ok
+//utility/mc_ds_layout/golden_test	T-0019-AC1 adaptive_grid_1024 golden dark x1	ok
+//utility/mc_ds_layout/golden_test	T-0019-AC1 adaptive_grid_1024 golden dark x2	ok
+//utility/mc_ds_layout/golden_test	T-0019-AC1 adaptive_grid_1024 golden highContrast x1	ok
+//utility/mc_ds_layout/golden_test	T-0019-AC1 adaptive_grid_1024 golden highContrast x2	ok
+//utility/mc_ds_layout/golden_test	T-0019-AC1 adaptive_grid_1024 golden highContrastDark x1	ok
+//utility/mc_ds_layout/golden_test	T-0019-AC1 adaptive_grid_1024 golden highContrastDark x2	ok
+//utility/mc_ds_layout/golden_test	T-0019-AC1 adaptive_grid_1024 golden light x1	ok
+//utility/mc_ds_layout/golden_test	T-0019-AC1 adaptive_grid_1024 golden light x2	ok
+//utility/mc_ds_layout/golden_test	T-0019-AC1 adaptive_grid_375 golden dark x1	ok
+//utility/mc_ds_layout/golden_test	T-0019-AC1 adaptive_grid_375 golden dark x2	ok
+//utility/mc_ds_layout/golden_test	T-0019-AC1 adaptive_grid_375 golden highContrast x1	ok
+//utility/mc_ds_layout/golden_test	T-0019-AC1 adaptive_grid_375 golden highContrast x2	ok
+//utility/mc_ds_layout/golden_test	T-0019-AC1 adaptive_grid_375 golden highContrastDark x1	ok
+//utility/mc_ds_layout/golden_test	T-0019-AC1 adaptive_grid_375 golden highContrastDark x2	ok
+//utility/mc_ds_layout/golden_test	T-0019-AC1 adaptive_grid_375 golden light x1	ok
+//utility/mc_ds_layout/golden_test	T-0019-AC1 adaptive_grid_375 golden light x2	ok
+//utility/mc_ds_layout/layout_test	T-0019-AC1 a11y: McA11y.duration is zero under reduced motion	ok
+//utility/mc_ds_layout/layout_test	T-0019-AC3 breakpoints: 599 compact, 600 medium, 1024 expanded	ok
+//utility/mc_ds_layout/layout_test	T-0019-AC3 grid in unbounded width falls back to the screen	ok
+//utility/mc_ds_layout/layout_test	T-0019-AC3 grid shows 2 columns at width 375	ok
+//utility/mc_ds_layout/layout_test	T-0019-AC3 grid shows 4 columns at width 1024	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_empty golden dark x1	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_empty golden dark x2	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_empty golden highContrast x1	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_empty golden highContrast x2	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_empty golden highContrastDark x1	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_empty golden highContrastDark x2	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_empty golden light x1	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_empty golden light x2	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_error_footer golden dark x1	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_error_footer golden dark x2	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_error_footer golden highContrast x1	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_error_footer golden highContrast x2	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_error_footer golden highContrastDark x1	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_error_footer golden highContrastDark x2	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_error_footer golden light x1	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_error_footer golden light x2	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_loaded golden dark x1	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_loaded golden dark x2	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_loaded golden highContrast x1	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_loaded golden highContrast x2	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_loaded golden highContrastDark x1	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_loaded golden highContrastDark x2	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_loaded golden light x1	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_loaded golden light x2	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_loading golden dark x1	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_loading golden dark x2	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_loading golden highContrast x1	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_loading golden highContrast x2	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_loading golden highContrastDark x1	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_loading golden highContrastDark x2	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_loading golden light x1	ok
+//utility/mc_ds_lists/golden_test	T-0031-AC4 grid_loading golden light x2	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC1 McPagedGrid load more T-0031-AC1: a dropped request is asked again by scrolling	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC1 McPagedGrid load more T-0031-AC1: a list shorter than the viewport asks once	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC1 McPagedGrid load more T-0031-AC1: asks again after the state changed	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC1 McPagedGrid load more T-0031-AC1: asks once past 80 % and not just below it	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC1 McPagedGrid load more T-0031-AC1: never asks after a failure	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC1 McPagedGrid load more T-0031-AC1: never asks at the end	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC1 McPagedGrid load more T-0031-AC1: never asks while a load is in flight	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC1 McPagedGrid load more T-0031-AC1: pull to refresh calls onRefresh once	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC1 McPagedGrid short pages T-0031-AC1: a list still short after page 2 asks for page 3 (with skeletons)	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC1 McPagedGrid short pages T-0031-AC1: a list still short after page 2 asks for page 3 (without skeletons)	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC1 McPagedGrid short pages T-0031-AC1: a short first page asks for the next one (with skeletons)	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC1 McPagedGrid short pages T-0031-AC1: a short first page asks for the next one (without skeletons)	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC1: McPagedGrid has 2, 3 and 4 columns by width	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC2 McPagedGrid states T-0031-AC2: a failure keeps the items and offers Retry once	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC2 McPagedGrid states T-0031-AC2: a first-load failure shows the error view	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC2 McPagedGrid states T-0031-AC2: a state before the first load shows skeletons	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC2 McPagedGrid states T-0031-AC2: an empty settled state shows the empty view	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC2 McPagedGrid states T-0031-AC2: loading more shows a row under the items	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC2 McPagedGrid states T-0031-AC2: the first load shows the skeletons	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC2 McPagedGrid states T-0031-AC2: the skeleton announces one Loading	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC4: a card title is not clipped in its cell at scale 1.0	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC4: a card title is not clipped in its cell at scale 2.0	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC4: the cell height follows the text scale callback	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList load more T-0031-AC1: a dropped request is asked again by scrolling	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList load more T-0031-AC1: a list shorter than the viewport asks once	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList load more T-0031-AC1: asks again after the state changed	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList load more T-0031-AC1: asks once past 80 % and not just below it	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList load more T-0031-AC1: never asks after a failure	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList load more T-0031-AC1: never asks at the end	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList load more T-0031-AC1: never asks while a load is in flight	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList load more T-0031-AC1: pull to refresh calls onRefresh once	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList short pages T-0031-AC1: a list still short after page 2 asks for page 3 (with skeletons)	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList short pages T-0031-AC1: a list still short after page 2 asks for page 3 (without skeletons)	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList short pages T-0031-AC1: a short first page asks for the next one (with skeletons)	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList short pages T-0031-AC1: a short first page asks for the next one (without skeletons)	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1: McPagedList builds each item with its index	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC2 McPagedList states T-0031-AC2: a failure keeps the items and offers Retry once	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC2 McPagedList states T-0031-AC2: a first-load failure shows the error view	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC2 McPagedList states T-0031-AC2: a state before the first load shows skeletons	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC2 McPagedList states T-0031-AC2: an empty settled state shows the empty view	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC2 McPagedList states T-0031-AC2: loading more shows a row under the items	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC2 McPagedList states T-0031-AC2: the first load shows the skeletons	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC2 McPagedList states T-0031-AC2: the skeleton announces one Loading	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC2: McPagedList without a skeleton shows a spinner	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_fallback golden dark x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_fallback golden dark x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_fallback golden highContrast x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_fallback golden highContrast x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_fallback golden highContrastDark x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_fallback golden highContrastDark x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_fallback golden light x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_fallback golden light x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_loaded golden dark x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_loaded golden dark x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_loaded golden highContrast x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_loaded golden highContrast x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_loaded golden highContrastDark x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_loaded golden highContrastDark x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_loaded golden light x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_loaded golden light x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_placeholder golden dark x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_placeholder golden dark x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_placeholder golden highContrast x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_placeholder golden highContrast x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_placeholder golden highContrastDark x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_placeholder golden highContrastDark x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_placeholder golden light x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_placeholder golden light x2	ok
+//utility/mc_ds_media/image_test	T-0031-AC3 McAvatar T-0031-AC3: an avatar is a circle of the given size	ok
+//utility/mc_ds_media/image_test	T-0031-AC3 McImage states T-0031-AC3: UnresolvedImageException shows the fallback and does not throw	ok
+//utility/mc_ds_media/image_test	T-0031-AC3 McImage states T-0031-AC3: a cached image shows at once, no placeholder	ok
+//utility/mc_ds_media/image_test	T-0031-AC3 McImage states T-0031-AC3: a file that fails to load shows the fallback	ok
+//utility/mc_ds_media/image_test	T-0031-AC3 McImage states T-0031-AC3: a resolver that throws an Exception shows the fallback	ok
+//utility/mc_ds_media/image_test	T-0031-AC3 McImage states T-0031-AC3: an Error from a resolver is not swallowed	ok
+//utility/mc_ds_media/image_test	T-0031-AC3 McImage states T-0031-AC3: each ResolvedImage case maps to its ImageProvider	ok
+//utility/mc_ds_media/image_test	T-0031-AC3 McImage states T-0031-AC3: placeholder first, then the resolved bundled image	ok
+//utility/mc_ds_media/image_test	T-0031-AC3 McImage states T-0031-AC3: reduced motion skips the cross-fade	ok
+//utility/mc_ds_media/image_test	T-0031-AC3 McImage states T-0031-AC3: without a McMediaScope a FlutterError names it	ok
+//utility/mc_ds_media/image_test	T-0031-AC5 McImage semantics and size T-0031-AC3: explicit width and height win	ok
+//utility/mc_ds_media/image_test	T-0031-AC5 McImage semantics and size T-0031-AC3: the variant sets the aspect ratio	ok
+//utility/mc_ds_media/image_test	T-0031-AC5 McImage semantics and size T-0031-AC5: an image with a label announces it once	ok
+//utility/mc_ds_media/image_test	T-0031-AC5 McImage semantics and size T-0031-AC5: an image without a label is not in semantics	ok
+//utility/mc_ds_media/media_scope_test	T-0030-AC6 T-0031-AC6: a new resolver rebuilds dependents only	ok
+//utility/mc_ds_media/media_scope_test	T-0030-AC6 T-0031-AC6: of(context) returns the scope resolver	ok
+//utility/mc_ds_media/media_scope_test	T-0030-AC6 T-0031-AC6: of(context) without a scope throws FlutterError	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_actions golden dark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_actions golden dark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_actions golden highContrast x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_actions golden highContrast x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_actions golden highContrastDark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_actions golden highContrastDark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_actions golden light x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_actions golden light x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_large_title golden dark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_large_title golden dark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_large_title golden highContrast x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_large_title golden highContrast x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_large_title golden highContrastDark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_large_title golden highContrastDark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_large_title golden light x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_large_title golden light x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title golden dark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title golden dark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title golden highContrast x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title golden highContrast x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title golden highContrastDark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title golden highContrastDark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title golden light x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title golden light x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title_large golden dark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title_large golden dark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title_large golden highContrast x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title_large golden highContrast x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title_large golden highContrastDark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title_large golden highContrastDark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title_large golden light x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title_large golden light x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_plain golden dark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_plain golden dark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_plain golden highContrast x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_plain golden highContrast x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_plain golden highContrastDark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_plain golden highContrastDark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_plain golden light x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_plain golden light x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header golden dark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header golden dark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header golden highContrast x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header golden highContrast x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header golden highContrastDark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header golden highContrastDark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header golden light x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header golden light x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header_action golden dark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header_action golden dark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header_action golden highContrast x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header_action golden highContrast x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header_action golden highContrastDark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header_action golden highContrastDark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header_action golden light x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header_action golden light x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_2 golden dark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_2 golden dark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_2 golden highContrast x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_2 golden highContrast x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_2 golden highContrastDark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_2 golden highContrastDark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_2 golden light x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_2 golden light x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_5 golden dark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_5 golden dark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_5 golden highContrast x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_5 golden highContrast x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_5 golden highContrastDark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_5 golden highContrastDark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_5 golden light x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_5 golden light x2	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 behaviour T-0040-AC1 five tabs scroll when they do not fit	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 behaviour T-0040-AC1 tapping a tab reports its index	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 behaviour T-0040-AC1 the section action fires once	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 behaviour T-0040-AC1 the selected tab is scrolled into view	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 behaviour T-0040-AC1 two tabs share the width	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 a long German action label at 3x does not overflow	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 a parent rebuild with the same index does not snap the bar	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 a tab bar inside a vertical ListView leaves the page offset	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 a tall text scale keeps the tabs 48 pt	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 an unbounded width does not crash	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 currentIndex out of range is asserted	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 fitting tabs fill the width, so gaps select a tab	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 the first build in a ListView does not scroll the page	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 the high-contrast divider has no alpha	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 the tab bar is 49 pt high as a page body	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 the tab bar is 49 pt high in a Column	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 the tab bar is 49 pt high in a tall box	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 the tab bar works as AppBar.bottom and McAppBar.bottom	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 the tab bar works without a Scaffold	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 no overflow T-0040-AC1 long titles at 1.0x do not overflow	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 no overflow T-0040-AC1 long titles at 2.0x do not overflow	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 no overflow T-0040-AC1 long titles at 3.0x do not overflow	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 the large title adds a fixed band to the height	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 the large title stays inside its band at 3x	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC2 fix round T-0040-AC2 a tab keeps its button flag	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC2 fix round T-0040-AC2 the large title names the route	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC2 semantics T-0040-AC2 every tap target is at least 44 pt	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC2 semantics T-0040-AC2 meetsGuideline (tap target, label, contrast) dark	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC2 semantics T-0040-AC2 meetsGuideline (tap target, label, contrast) highContrast	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC2 semantics T-0040-AC2 meetsGuideline (tap target, label, contrast) highContrastDark	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC2 semantics T-0040-AC2 meetsGuideline (tap target, label, contrast) light	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC2 semantics T-0040-AC2 tabs are selectable tabs with their labels	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC2 semantics T-0040-AC2 the McAppBar title is a header	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC2 semantics T-0040-AC2 the McSectionHeader title is a header	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC3 leading slot T-0040-AC3 a null leading gives the automatic back button	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC3 leading slot T-0040-AC3 the leading widget fills the slot	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_long golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_long golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_long golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_long golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_long golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_long golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_long golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_long golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_none golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_none golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_none golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_none golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_none golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_none golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_none golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_none golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_selected golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_selected golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_selected golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_selected golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_selected golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_selected golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_selected golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_selected golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_default golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_default golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_default golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_default golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_default golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_default golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_default golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_default golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_destructive golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_destructive golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_destructive golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_destructive golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_destructive golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_destructive golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_destructive golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_destructive golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_long golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_long golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_long golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_long golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_long golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_long golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_long golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_long golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_three_actions_disabled golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_three_actions_disabled golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_three_actions_disabled golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_three_actions_disabled golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_three_actions_disabled golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_three_actions_disabled golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_three_actions_disabled golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_three_actions_disabled golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open_long golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open_long golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open_long golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open_long golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open_long golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open_long golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open_long golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open_long golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_default golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_default golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_default golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_default golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_default golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_default golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_default golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_default golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_keyboard golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_keyboard golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_keyboard golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_keyboard golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_keyboard golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_keyboard golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_keyboard golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_keyboard golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_long golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_long golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_long golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_long golden highContrast x2	ok

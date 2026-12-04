@@ -11,8 +11,8 @@ CppLink: 1
 CppModuleMap: 116
 CreateCombinedDossierZip: 1
 DartCompile: 11
-DartImportCheck: 125
-DartKernel: 295
+DartImportCheck: 145
+DartKernel: 315
 DartKernelLink: 1
 DartModuleCompilerKernel: 2
 DartModuleCompilerSnapshot: 2

@@ -1,3 +1,100 @@
+//feature/community/community_comments/flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/community/community_leaderboard/bdd_test	community_leaderboard Browse leaders A failed first page offers Retry [MC-community_leaderboard-05]	ok
+//feature/community/community_leaderboard/bdd_test	community_leaderboard Browse leaders Going back from the preview keeps the list where I left it [MC-community_leaderboard-04]	ok
+//feature/community/community_leaderboard/bdd_test	community_leaderboard Browse leaders In German the preview button comes from the German strings [MC-community_leaderboard-06]	ok
+//feature/community/community_leaderboard/bdd_test	community_leaderboard Browse leaders Scrolling loads the next page once [MC-community_leaderboard-02]	ok
+//feature/community/community_leaderboard/bdd_test	community_leaderboard Browse leaders Tapping a leader previews that leader ('Amber Fox', 'Amber Fox') [MC-community_leaderboard-08]	ok
+//feature/community/community_leaderboard/bdd_test	community_leaderboard Browse leaders Tapping a leader previews that leader ('Amber Lou', 'Amber Lou') [MC-community_leaderboard-08]	ok
+//feature/community/community_leaderboard/bdd_test	community_leaderboard Browse leaders The first page lists 20 leaders in handle order [MC-community_leaderboard-01]	ok
+//feature/community/community_leaderboard/bdd_test	community_leaderboard Browse leaders The preview hands over to the app exactly once [MC-community_leaderboard-03]	ok
+//feature/community/community_leaderboard/bdd_test	community_leaderboard_empty No leaders An empty list says so [MC-community_leaderboard-07]	ok
+//feature/community/community_leaderboard/contract_test	LeaderDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/community/community_leaderboard/contract_test	LeaderDto against the fixture JSON the mapper keeps the id, the handle and the image	ok
+//feature/community/community_leaderboard/flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/community/community_leaderboard/flow_scope_test	the flow's container resolves every registration	ok
+//feature/community/community_leaderboard/flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/community/community_review_compose/bdd_test	community_review_compose Create a review in 3 steps A double tap on the last step sends one request [MC-community_review_compose-05]	ok
+//feature/community/community_review_compose/bdd_test	community_review_compose Create a review in 3 steps A headline the backend refuses takes the wizard back to the first step [MC-community_review_compose-06]	ok
+//feature/community/community_review_compose/bdd_test	community_review_compose Create a review in 3 steps A session that ends while the save runs hands out no result [MC-community_review_compose-08]	ok
+//feature/community/community_review_compose/bdd_test	community_review_compose Create a review in 3 steps A too long headline is refused before a request is spent on it [MC-community_review_compose-07]	ok
+//feature/community/community_review_compose/bdd_test	community_review_compose Create a review in 3 steps An empty headline blocks the first step [MC-community_review_compose-02]	ok
+//feature/community/community_review_compose/bdd_test	community_review_compose Create a review in 3 steps Back keeps what was entered [MC-community_review_compose-03]	ok
+//feature/community/community_review_compose/bdd_test	community_review_compose Create a review in 3 steps Finishing sends one request and ends with the new id [MC-community_review_compose-04]	ok
+//feature/community/community_review_compose/bdd_test	community_review_compose Create a review in 3 steps The first step opens with an empty headline [MC-community_review_compose-01]	ok
+//feature/community/community_review_compose/flow_scope_test	F086 a root without a forwarded type fails naming it	ok
+//feature/community/community_review_compose/flow_scope_test	F086 every step page uses McAppBar with McFlowBackButton as leading	ok
+//feature/community/community_review_compose/flow_scope_test	F086 the flow's container resolves every registration	ok
+//feature/community/community_reviews/bdd_test	community_reviews Browse reviews A failed first page offers Retry [MC-community_reviews-05]	ok
+//feature/community/community_reviews/bdd_test	community_reviews Browse reviews Going back from the preview keeps the list where I left it [MC-community_reviews-04]	ok
+//feature/community/community_reviews/bdd_test	community_reviews Browse reviews In German the preview button comes from the German strings [MC-community_reviews-06]	ok
+//feature/community/community_reviews/bdd_test	community_reviews Browse reviews Scrolling loads the next page once [MC-community_reviews-02]	ok
+//feature/community/community_reviews/bdd_test	community_reviews Browse reviews Tapping a review previews that review ('A bold first issue', 'A bold first issue') [MC-community_reviews-08]	ok
+//feature/community/community_reviews/bdd_test	community_reviews Browse reviews Tapping a review previews that review ('A bold page turner', 'A bold page turner') [MC-community_reviews-08]	ok
+//feature/community/community_reviews/bdd_test	community_reviews Browse reviews The first page lists 20 reviews in headline order [MC-community_reviews-01]	ok
+//feature/community/community_reviews/bdd_test	community_reviews Browse reviews The preview hands over to the app exactly once [MC-community_reviews-03]	ok
+//feature/community/community_reviews/bdd_test	community_reviews_empty No reviews An empty list says so [MC-community_reviews-07]	ok
+//feature/community/community_reviews/contract_test	ReviewDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/community/community_reviews/contract_test	ReviewDto against the fixture JSON the mapper keeps the id, the headline and the image	ok
+//feature/community/community_reviews/flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/community/community_reviews/flow_scope_test	the flow's container resolves every registration	ok
+//feature/community/community_reviews/flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/creators/creators_bibliography/bdd_test	creators_bibliography Browse issues A failed first page offers Retry [MC-creators_bibliography-05]	ok
+//feature/creators/creators_bibliography/bdd_test	creators_bibliography Browse issues Going back from the preview keeps the list where I left it [MC-creators_bibliography-04]	ok
+//feature/creators/creators_bibliography/bdd_test	creators_bibliography Browse issues In German the preview button comes from the German strings [MC-creators_bibliography-06]	ok
+//feature/creators/creators_bibliography/bdd_test	creators_bibliography Browse issues Scrolling loads the next page once [MC-creators_bibliography-02]	ok
+//feature/creators/creators_bibliography/bdd_test	creators_bibliography Browse issues Tapping a issue previews that issue ('Ashgrove #10', 'Ashgrove #10') [MC-creators_bibliography-08]	ok
+//feature/creators/creators_bibliography/bdd_test	creators_bibliography Browse issues Tapping a issue previews that issue ('Ashgrove #12', 'Ashgrove #12') [MC-creators_bibliography-08]	ok
+//feature/creators/creators_bibliography/bdd_test	creators_bibliography Browse issues The first page lists 20 issues in title order [MC-creators_bibliography-01]	ok
+//feature/creators/creators_bibliography/bdd_test	creators_bibliography Browse issues The preview hands over to the app exactly once [MC-creators_bibliography-03]	ok
+//feature/creators/creators_bibliography/bdd_test	creators_bibliography_empty No issues An empty list says so [MC-creators_bibliography-07]	ok
+//feature/creators/creators_bibliography/contract_test	IssueDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/creators/creators_bibliography/contract_test	IssueDto against the fixture JSON the mapper keeps the id, the title and the image	ok
+//feature/creators/creators_bibliography/flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/creators/creators_bibliography/flow_scope_test	the flow's container resolves every registration	ok
+//feature/creators/creators_bibliography/flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/creators/creators_details/bdd_test	creators_details A creator's page A failed load offers Retry [MC-creators_details-03]	ok
+//feature/creators/creators_details/bdd_test	creators_details A creator's page A signed-in reader favourites the creator [MC-creators_details-04]	ok
+//feature/creators/creators_details/bdd_test	creators_details A creator's page An unknown creator says so [MC-creators_details-02]	ok
+//feature/creators/creators_details/bdd_test	creators_details A creator's page Backing out of sign-in changes nothing and sends nothing [MC-creators_details-05]	ok
+//feature/creators/creators_details/bdd_test	creators_details A creator's page In German the toggle comes from the German strings [MC-creators_details-06]	ok
+//feature/creators/creators_details/bdd_test	creators_details A creator's page The page loads the creator [MC-creators_details-01]	ok
+//feature/creators/creators_details/bdd_test	creators_details A creator's page Two pages of the same creator agree on the favourite [MC-creators_details-07]	ok
+//feature/creators/creators_details/flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/creators/creators_details/flow_scope_test	the details page uses McAppBar with McFlowBackButton	ok
+//feature/creators/creators_details/flow_scope_test	the flow's container resolves every registration	ok
+//feature/creators/creators_list/bdd_test	creators_list Browse creators A failed first page offers Retry [MC-creators_list-05]	ok
+//feature/creators/creators_list/bdd_test	creators_list Browse creators Going back from the preview keeps the list where I left it [MC-creators_list-04]	ok
+//feature/creators/creators_list/bdd_test	creators_list Browse creators In German the preview button comes from the German strings [MC-creators_list-06]	ok
+//feature/creators/creators_list/bdd_test	creators_list Browse creators Scrolling loads the next page once [MC-creators_list-02]	ok
+//feature/creators/creators_list/bdd_test	creators_list Browse creators Tapping a creator previews that creator ('Ada Calloway', 'Ada Calloway') [MC-creators_list-08]	ok
+//feature/creators/creators_list/bdd_test	creators_list Browse creators Tapping a creator previews that creator ('Ada Everly', 'Ada Everly') [MC-creators_list-08]	ok
+//feature/creators/creators_list/bdd_test	creators_list Browse creators The first page lists 20 creators in name order [MC-creators_list-01]	ok
+//feature/creators/creators_list/bdd_test	creators_list Browse creators The preview hands over to the app exactly once [MC-creators_list-03]	ok
+//feature/creators/creators_list/bdd_test	creators_list_empty No creators An empty list says so [MC-creators_list-07]	ok
+//feature/creators/creators_list/contract_test	CreatorDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/creators/creators_list/contract_test	CreatorDto against the fixture JSON the mapper keeps the id, the name and the image	ok
+//feature/creators/creators_list/flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/creators/creators_list/flow_scope_test	the flow's container resolves every registration	ok
+//feature/creators/creators_list/flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/creators/creators_search/bdd_test	creators_search Search creators by name A double tap on a result hands it over once [MC-creators_search-07]	ok
+//feature/creators/creators_search/bdd_test	creators_search Search creators by name A failed search explains the problem and retries [MC-creators_search-03]	ok
+//feature/creators/creators_search/bdd_test	creators_search Search creators by name A one-letter query sends nothing and shows the recent searches [MC-creators_search-08]	ok
+//feature/creators/creators_search/bdd_test	creators_search Search creators by name A prefix nothing matches shows the empty state [MC-creators_search-02]	ok
+//feature/creators/creators_search/bdd_test	creators_search Search creators by name A sort chip searches the same query again from the first page [MC-creators_search-05]	ok
+//feature/creators/creators_search/bdd_test	creators_search Search creators by name Scrolling to the end of the first page loads the second once [MC-creators_search-04]	ok
+//feature/creators/creators_search/bdd_test	creators_search Search creators by name The recent searches keep what was found, and the facets wait for a query [MC-creators_search-06]	ok
+//feature/creators/creators_search/bdd_test	creators_search Search creators by name Typing a prefix shows the matching creators in name order [MC-creators_search-01]	ok
+//feature/creators/creators_search/contract_test	CreatorsSearchRepository over the fixture backend a prefix page is the fixture records, in order, with its total	ok
+//feature/creators/creators_search/flow_scope_test	F032 a new initialQuery builds a new flow that searches it	ok
+//feature/creators/creators_search/flow_scope_test	F032 a root without a forwarded type fails naming it	ok
+//feature/creators/creators_search/flow_scope_test	F032 the flow's container resolves every registration	ok
+//feature/creators/creators_search/flow_scope_test	F032 the search page uses McAppBar with McFlowBackButton as leading	ok
+//feature/developer/developer_feature_flags/bdd_test	developer_feature_flags Feature flags A tap on a row asks the app to open it once [MC-developer_feature_flags-02]	ok
+//feature/developer/developer_feature_flags/bdd_test	developer_feature_flags Feature flags In German the rows come from the German strings [MC-developer_feature_flags-03]	ok
+//feature/developer/developer_feature_flags/bdd_test	developer_feature_flags Feature flags The index shows its title and its rows [MC-developer_feature_flags-01]	ok
+//feature/developer/developer_menu/bdd_test	developer_menu Developer menu A tap on a row asks the app to open it once [MC-developer_menu-02]	ok
+//feature/developer/developer_menu/bdd_test	developer_menu Developer menu In German the rows come from the German strings [MC-developer_menu-03]	ok
+//feature/developer/developer_menu/bdd_test	developer_menu Developer menu The index shows its title and its rows [MC-developer_menu-01]	ok
 //feature/developer/developer_network_inspector/bdd_test	developer_network_inspector Browse requests A failed first page offers Retry [MC-developer_network_inspector-05]	ok
 //feature/developer/developer_network_inspector/bdd_test	developer_network_inspector Browse requests Going back from the preview keeps the list where I left it [MC-developer_network_inspector-04]	ok
 //feature/developer/developer_network_inspector/bdd_test	developer_network_inspector Browse requests In German the preview button comes from the German strings [MC-developer_network_inspector-06]	ok
@@ -12,6 +109,30 @@
 //feature/developer/developer_network_inspector/flow_scope_test	a root without a forwarded type fails naming it	ok
 //feature/developer/developer_network_inspector/flow_scope_test	the flow's container resolves every registration	ok
 //feature/developer/developer_network_inspector/flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/discovery/discovery_explore/bdd_test	discovery_explore Explore A failing section shows its own error and Retry recovers only it [MC-discovery_explore-02]	ok
+//feature/discovery/discovery_explore/bdd_test	discovery_explore Explore A tap hands the team over to the app, once [MC-discovery_explore-03]	ok
+//feature/discovery/discovery_explore/bdd_test	discovery_explore Explore In German the headers come from the German strings [MC-discovery_explore-04]	ok
+//feature/discovery/discovery_explore/bdd_test	discovery_explore Explore The sections show in order, each from its own request [MC-discovery_explore-01]	ok
+//feature/discovery/discovery_explore/bdd_test	discovery_explore_empty A section with nothing to show An empty section says so and the others still show [MC-discovery_explore-05]	ok
+//feature/discovery/discovery_home/bdd_test	discovery_home Discover A failing section shows its own error and Retry recovers only it [MC-discovery_home-02]	ok
+//feature/discovery/discovery_home/bdd_test	discovery_home Discover A tap hands the issue over to the app, once [MC-discovery_home-03]	ok
+//feature/discovery/discovery_home/bdd_test	discovery_home Discover In German the headers come from the German strings [MC-discovery_home-04]	ok
+//feature/discovery/discovery_home/bdd_test	discovery_home Discover The sections show in order, each from its own request [MC-discovery_home-01]	ok
+//feature/discovery/discovery_home/bdd_test	discovery_home_empty A section with nothing to show An empty section says so and the others still show [MC-discovery_home-05]	ok
+//feature/discovery/discovery_recommendations/bdd_test	discovery_recommendations Browse runs A failed first page offers Retry [MC-discovery_recommendations-05]	ok
+//feature/discovery/discovery_recommendations/bdd_test	discovery_recommendations Browse runs Going back from the preview keeps the list where I left it [MC-discovery_recommendations-04]	ok
+//feature/discovery/discovery_recommendations/bdd_test	discovery_recommendations Browse runs In German the preview button comes from the German strings [MC-discovery_recommendations-06]	ok
+//feature/discovery/discovery_recommendations/bdd_test	discovery_recommendations Browse runs Scrolling loads the next page once [MC-discovery_recommendations-02]	ok
+//feature/discovery/discovery_recommendations/bdd_test	discovery_recommendations Browse runs Tapping a run previews that run ('Lanternfall Adventures', 'Lanternfall Adventures') [MC-discovery_recommendations-08]	ok
+//feature/discovery/discovery_recommendations/bdd_test	discovery_recommendations Browse runs Tapping a run previews that run ('Lanternfall Diaries', 'Lanternfall Diaries') [MC-discovery_recommendations-08]	ok
+//feature/discovery/discovery_recommendations/bdd_test	discovery_recommendations Browse runs The first page lists 24 runs in title order [MC-discovery_recommendations-01]	ok
+//feature/discovery/discovery_recommendations/bdd_test	discovery_recommendations Browse runs The preview hands over to the app exactly once [MC-discovery_recommendations-03]	ok
+//feature/discovery/discovery_recommendations/bdd_test	discovery_recommendations_empty No runs An empty list says so [MC-discovery_recommendations-07]	ok
+//feature/discovery/discovery_recommendations/contract_test	RunDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/discovery/discovery_recommendations/contract_test	RunDto against the fixture JSON the mapper keeps the id, the title and the image	ok
+//feature/discovery/discovery_recommendations/flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/discovery/discovery_recommendations/flow_scope_test	the flow's container resolves every registration	ok
+//feature/discovery/discovery_recommendations/flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
 //feature/discovery/discovery_search/bdd_test	discovery_search Search characters and comics A double Retry sends one request [T-0046-AC2]	ok
 //feature/discovery/discovery_search/bdd_test	discovery_search Search characters and comics A double tap on a result hands it over once [T-0046-AC3]	ok
 //feature/discovery/discovery_search/bdd_test	discovery_search Search characters and comics A failed search explains the problem, and Retry searches the same query again ('malformed', 'Something went wrong.') [T-0046-AC2]	ok
@@ -81,6 +202,20 @@
 //feature/discovery/discovery_search/golden_test	T-0046-AC2 golden: nothing found	ok
 //feature/discovery/discovery_search/golden_test	T-0046-AC2 golden: the search failed	ok
 //feature/discovery/discovery_search/golden_test	T-0046-AC6 golden: the recent searches	ok
+//feature/discovery/discovery_trending/bdd_test	discovery_trending Browse issues A failed first page offers Retry [MC-discovery_trending-05]	ok
+//feature/discovery/discovery_trending/bdd_test	discovery_trending Browse issues Going back from the preview keeps the list where I left it [MC-discovery_trending-04]	ok
+//feature/discovery/discovery_trending/bdd_test	discovery_trending Browse issues In German the preview button comes from the German strings [MC-discovery_trending-06]	ok
+//feature/discovery/discovery_trending/bdd_test	discovery_trending Browse issues Scrolling loads the next page once [MC-discovery_trending-02]	ok
+//feature/discovery/discovery_trending/bdd_test	discovery_trending Browse issues Tapping a issue previews that issue ('Ashgrove #1', 'Ashgrove #1') [MC-discovery_trending-08]	ok
+//feature/discovery/discovery_trending/bdd_test	discovery_trending Browse issues Tapping a issue previews that issue ('Ashgrove #12', 'Ashgrove #12') [MC-discovery_trending-08]	ok
+//feature/discovery/discovery_trending/bdd_test	discovery_trending Browse issues The first page lists 20 issues in title order [MC-discovery_trending-01]	ok
+//feature/discovery/discovery_trending/bdd_test	discovery_trending Browse issues The preview hands over to the app exactly once [MC-discovery_trending-03]	ok
+//feature/discovery/discovery_trending/bdd_test	discovery_trending_empty No issues An empty list says so [MC-discovery_trending-07]	ok
+//feature/discovery/discovery_trending/contract_test	IssueDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/discovery/discovery_trending/contract_test	IssueDto against the fixture JSON the mapper keeps the id, the title and the image	ok
+//feature/discovery/discovery_trending/flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/discovery/discovery_trending/flow_scope_test	the flow's container resolves every registration	ok
+//feature/discovery/discovery_trending/flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
 //feature/events/events_chronology/bdd_test	events_chronology Browse events A failed first page offers Retry [MC-events_chronology-05]	ok
 //feature/events/events_chronology/bdd_test	events_chronology Browse events Going back from the preview keeps the list where I left it [MC-events_chronology-04]	ok
 //feature/events/events_chronology/bdd_test	events_chronology Browse events In German the preview button comes from the German strings [MC-events_chronology-06]	ok
@@ -142,6 +277,44 @@
 //feature/events/events_search/flow_scope_test	F026 a root without a forwarded type fails naming it	ok
 //feature/events/events_search/flow_scope_test	F026 the flow's container resolves every registration	ok
 //feature/events/events_search/flow_scope_test	F026 the search page uses McAppBar with McFlowBackButton as leading	ok
+//feature/help/help_center/bdd_test	help_center Search topics by title A double tap on a result hands it over once [MC-help_center-07]	ok
+//feature/help/help_center/bdd_test	help_center Search topics by title A failed search explains the problem and retries [MC-help_center-03]	ok
+//feature/help/help_center/bdd_test	help_center Search topics by title A one-letter query sends nothing and shows the recent searches [MC-help_center-08]	ok
+//feature/help/help_center/bdd_test	help_center Search topics by title A prefix nothing matches shows the empty state [MC-help_center-02]	ok
+//feature/help/help_center/bdd_test	help_center Search topics by title A sort chip searches the same query again from the first page [MC-help_center-05]	ok
+//feature/help/help_center/bdd_test	help_center Search topics by title Scrolling to the end of the first page loads the second once [MC-help_center-04]	ok
+//feature/help/help_center/bdd_test	help_center Search topics by title The recent searches keep what was found, and the facets wait for a query [MC-help_center-06]	ok
+//feature/help/help_center/bdd_test	help_center Search topics by title Typing a prefix shows the matching topics in title order [MC-help_center-01]	ok
+//feature/help/help_center/contract_test	HelpCenterRepository over the fixture backend a prefix page is the fixture records, in order, with its total	ok
+//feature/help/help_center/flow_scope_test	F097 a new initialQuery builds a new flow that searches it	ok
+//feature/help/help_center/flow_scope_test	F097 a root without a forwarded type fails naming it	ok
+//feature/help/help_center/flow_scope_test	F097 the flow's container resolves every registration	ok
+//feature/help/help_center/flow_scope_test	F097 the search page uses McAppBar with McFlowBackButton as leading	ok
+//feature/help/help_contact/bdd_test	help_contact Create a ticket in 3 steps A double tap on the last step sends one request [MC-help_contact-05]	ok
+//feature/help/help_contact/bdd_test	help_contact Create a ticket in 3 steps A session that ends while the save runs hands out no result [MC-help_contact-08]	ok
+//feature/help/help_contact/bdd_test	help_contact Create a ticket in 3 steps A subject the backend refuses takes the wizard back to the first step [MC-help_contact-06]	ok
+//feature/help/help_contact/bdd_test	help_contact Create a ticket in 3 steps A too long subject is refused before a request is spent on it [MC-help_contact-07]	ok
+//feature/help/help_contact/bdd_test	help_contact Create a ticket in 3 steps An empty subject blocks the first step [MC-help_contact-02]	ok
+//feature/help/help_contact/bdd_test	help_contact Create a ticket in 3 steps Back keeps what was entered [MC-help_contact-03]	ok
+//feature/help/help_contact/bdd_test	help_contact Create a ticket in 3 steps Finishing sends one request and ends with the new id [MC-help_contact-04]	ok
+//feature/help/help_contact/bdd_test	help_contact Create a ticket in 3 steps The first step opens with an empty subject [MC-help_contact-01]	ok
+//feature/help/help_contact/flow_scope_test	F098 a root without a forwarded type fails naming it	ok
+//feature/help/help_contact/flow_scope_test	F098 every step page uses McAppBar with McFlowBackButton as leading	ok
+//feature/help/help_contact/flow_scope_test	F098 the flow's container resolves every registration	ok
+//feature/help/help_glossary/bdd_test	help_glossary Browse terms A failed first page offers Retry [MC-help_glossary-05]	ok
+//feature/help/help_glossary/bdd_test	help_glossary Browse terms Going back from the preview keeps the list where I left it [MC-help_glossary-04]	ok
+//feature/help/help_glossary/bdd_test	help_glossary Browse terms In German the preview button comes from the German strings [MC-help_glossary-06]	ok
+//feature/help/help_glossary/bdd_test	help_glossary Browse terms Scrolling loads the next page once [MC-help_glossary-02]	ok
+//feature/help/help_glossary/bdd_test	help_glossary Browse terms Tapping a term previews that term ('Annual arc', 'Annual arc') [MC-help_glossary-08]	ok
+//feature/help/help_glossary/bdd_test	help_glossary Browse terms Tapping a term previews that term ('Annual cover', 'Annual cover') [MC-help_glossary-08]	ok
+//feature/help/help_glossary/bdd_test	help_glossary Browse terms The first page lists 24 terms in term order [MC-help_glossary-01]	ok
+//feature/help/help_glossary/bdd_test	help_glossary Browse terms The preview hands over to the app exactly once [MC-help_glossary-03]	ok
+//feature/help/help_glossary/bdd_test	help_glossary_empty No terms An empty list says so [MC-help_glossary-07]	ok
+//feature/help/help_glossary/contract_test	TermDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/help/help_glossary/contract_test	TermDto against the fixture JSON the mapper keeps the id, the term and the image	ok
+//feature/help/help_glossary/flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/help/help_glossary/flow_scope_test	the flow's container resolves every registration	ok
+//feature/help/help_glossary/flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
 //feature/insights/insights_reading_stats/bdd_test	insights_reading_stats Reading stats A failing section shows its own error and Retry recovers only it [MC-insights_reading_stats-02]	ok
 //feature/insights/insights_reading_stats/bdd_test	insights_reading_stats Reading stats A tap hands the download over to the app, once [MC-insights_reading_stats-03]	ok
 //feature/insights/insights_reading_stats/bdd_test	insights_reading_stats Reading stats In German the headers come from the German strings [MC-insights_reading_stats-04]	ok
@@ -345,6 +518,30 @@
 //feature/news/news_feed/flow_scope_test	a root without a forwarded type fails naming it	ok
 //feature/news/news_feed/flow_scope_test	the flow's container resolves every registration	ok
 //feature/news/news_feed/flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/notifications/notifications_details/bdd_test	notifications_details A alert's page A failed load offers Retry [MC-notifications_details-03]	ok
+//feature/notifications/notifications_details/bdd_test	notifications_details A alert's page A signed-in reader favourites the alert [MC-notifications_details-04]	ok
+//feature/notifications/notifications_details/bdd_test	notifications_details A alert's page An unknown alert says so [MC-notifications_details-02]	ok
+//feature/notifications/notifications_details/bdd_test	notifications_details A alert's page Backing out of sign-in changes nothing and sends nothing [MC-notifications_details-05]	ok
+//feature/notifications/notifications_details/bdd_test	notifications_details A alert's page In German the toggle comes from the German strings [MC-notifications_details-06]	ok
+//feature/notifications/notifications_details/bdd_test	notifications_details A alert's page The page loads the alert [MC-notifications_details-01]	ok
+//feature/notifications/notifications_details/bdd_test	notifications_details A alert's page Two pages of the same alert agree on the favourite [MC-notifications_details-07]	ok
+//feature/notifications/notifications_details/flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/notifications/notifications_details/flow_scope_test	the details page uses McAppBar with McFlowBackButton	ok
+//feature/notifications/notifications_details/flow_scope_test	the flow's container resolves every registration	ok
+//feature/notifications/notifications_inbox/bdd_test	notifications_inbox Browse alerts A failed first page offers Retry [MC-notifications_inbox-05]	ok
+//feature/notifications/notifications_inbox/bdd_test	notifications_inbox Browse alerts Going back from the preview keeps the list where I left it [MC-notifications_inbox-04]	ok
+//feature/notifications/notifications_inbox/bdd_test	notifications_inbox Browse alerts In German the preview button comes from the German strings [MC-notifications_inbox-06]	ok
+//feature/notifications/notifications_inbox/bdd_test	notifications_inbox Browse alerts Scrolling loads the next page once [MC-notifications_inbox-02]	ok
+//feature/notifications/notifications_inbox/bdd_test	notifications_inbox Browse alerts Tapping a alert previews that alert ('Club news for you', 'Club news for you') [MC-notifications_inbox-08]	ok
+//feature/notifications/notifications_inbox/bdd_test	notifications_inbox Browse alerts Tapping a alert previews that alert ('Club news in your shelf', 'Club news in your shelf') [MC-notifications_inbox-08]	ok
+//feature/notifications/notifications_inbox/bdd_test	notifications_inbox Browse alerts The first page lists 24 alerts in headline order [MC-notifications_inbox-01]	ok
+//feature/notifications/notifications_inbox/bdd_test	notifications_inbox Browse alerts The preview hands over to the app exactly once [MC-notifications_inbox-03]	ok
+//feature/notifications/notifications_inbox/bdd_test	notifications_inbox_empty No alerts An empty list says so [MC-notifications_inbox-07]	ok
+//feature/notifications/notifications_inbox/contract_test	AlertDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/notifications/notifications_inbox/contract_test	AlertDto against the fixture JSON the mapper keeps the id, the headline and the image	ok
+//feature/notifications/notifications_inbox/flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/notifications/notifications_inbox/flow_scope_test	the flow's container resolves every registration	ok
+//feature/notifications/notifications_inbox/flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
 //feature/offline/offline_downloads/bdd_test	offline_downloads Browse downloads A failed first page offers Retry [MC-offline_downloads-05]	ok
 //feature/offline/offline_downloads/bdd_test	offline_downloads Browse downloads Going back from the preview keeps the list where I left it [MC-offline_downloads-04]	ok
 //feature/offline/offline_downloads/bdd_test	offline_downloads Browse downloads In German the preview button comes from the German strings [MC-offline_downloads-06]	ok
@@ -536,6 +733,31 @@
 //feature/settings/settings_privacy/bdd_test	settings_privacy Privacy A tap on a row asks the app to open it once [MC-settings_privacy-02]	ok
 //feature/settings/settings_privacy/bdd_test	settings_privacy Privacy In German the rows come from the German strings [MC-settings_privacy-03]	ok
 //feature/settings/settings_privacy/bdd_test	settings_privacy Privacy The index shows its title and its rows [MC-settings_privacy-01]	ok
+//feature/store/store_catalog/bdd_test	store_catalog Browse products A failed first page offers Retry [MC-store_catalog-05]	ok
+//feature/store/store_catalog/bdd_test	store_catalog Browse products Going back from the preview keeps the list where I left it [MC-store_catalog-04]	ok
+//feature/store/store_catalog/bdd_test	store_catalog Browse products In German the preview button comes from the German strings [MC-store_catalog-06]	ok
+//feature/store/store_catalog/bdd_test	store_catalog Browse products Scrolling loads the next page once [MC-store_catalog-02]	ok
+//feature/store/store_catalog/bdd_test	store_catalog Browse products Tapping a product previews that product ('Anniversary Box Set', 'Anniversary Box Set') [MC-store_catalog-08]	ok
+//feature/store/store_catalog/bdd_test	store_catalog Browse products Tapping a product previews that product ('Anniversary Bundle', 'Anniversary Bundle') [MC-store_catalog-08]	ok
+//feature/store/store_catalog/bdd_test	store_catalog Browse products The first page lists 20 products in name order [MC-store_catalog-01]	ok
+//feature/store/store_catalog/bdd_test	store_catalog Browse products The preview hands over to the app exactly once [MC-store_catalog-03]	ok
+//feature/store/store_catalog/bdd_test	store_catalog_empty No products An empty list says so [MC-store_catalog-07]	ok
+//feature/store/store_catalog/contract_test	ProductDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/store/store_catalog/contract_test	ProductDto against the fixture JSON the mapper keeps the id, the name and the image	ok
+//feature/store/store_catalog/flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/store/store_catalog/flow_scope_test	the flow's container resolves every registration	ok
+//feature/store/store_catalog/flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/store/store_checkout/bdd_test	store_checkout Create a purchase in 3 steps A double tap on the last step sends one request [MC-store_checkout-05]	ok
+//feature/store/store_checkout/bdd_test	store_checkout Create a purchase in 3 steps A order reference the backend refuses takes the wizard back to the first step [MC-store_checkout-06]	ok
+//feature/store/store_checkout/bdd_test	store_checkout Create a purchase in 3 steps A session that ends while the save runs hands out no result [MC-store_checkout-08]	ok
+//feature/store/store_checkout/bdd_test	store_checkout Create a purchase in 3 steps A too long order reference is refused before a request is spent on it [MC-store_checkout-07]	ok
+//feature/store/store_checkout/bdd_test	store_checkout Create a purchase in 3 steps An empty order reference blocks the first step [MC-store_checkout-02]	ok
+//feature/store/store_checkout/bdd_test	store_checkout Create a purchase in 3 steps Back keeps what was entered [MC-store_checkout-03]	ok
+//feature/store/store_checkout/bdd_test	store_checkout Create a purchase in 3 steps Finishing sends one request and ends with the new id [MC-store_checkout-04]	ok
+//feature/store/store_checkout/bdd_test	store_checkout Create a purchase in 3 steps The first step opens with an empty order reference [MC-store_checkout-01]	ok
+//feature/store/store_checkout/flow_scope_test	F081 a root without a forwarded type fails naming it	ok
+//feature/store/store_checkout/flow_scope_test	F081 every step page uses McAppBar with McFlowBackButton as leading	ok
+//feature/store/store_checkout/flow_scope_test	F081 the flow's container resolves every registration	ok
 //feature/store/store_home/bdd_test	store_home The store front A category banner opens the category inside the store and names it [T-0056-AC3]	ok
 //feature/store/store_home/bdd_test	store_home The store front A category opens inside the store, and the next page loads at the end of the list [T-0056-AC3]	ok
 //feature/store/store_home/bdd_test	store_home The store front A comic banner opens its comic, a search banner the search [T-0056-AC3]	ok
@@ -649,6 +871,53 @@
 //feature/store/store_home/golden_test	T-0056-AC4 golden: the store home in highContrastDark	ok
 //feature/store/store_home/golden_test	T-0056-AC4 golden: the store home in light	ok
 //feature/store/store_home/golden_test	T-0056-AC6 golden: every section loading	ok
+//feature/store/store_order_details/bdd_test	store_order_details A purchase's page A failed load offers Retry [MC-store_order_details-03]	ok
+//feature/store/store_order_details/bdd_test	store_order_details A purchase's page A signed-in reader favourites the purchase [MC-store_order_details-04]	ok
+//feature/store/store_order_details/bdd_test	store_order_details A purchase's page An unknown purchase says so [MC-store_order_details-02]	ok
+//feature/store/store_order_details/bdd_test	store_order_details A purchase's page Backing out of sign-in changes nothing and sends nothing [MC-store_order_details-05]	ok
+//feature/store/store_order_details/bdd_test	store_order_details A purchase's page In German the toggle comes from the German strings [MC-store_order_details-06]	ok
+//feature/store/store_order_details/bdd_test	store_order_details A purchase's page The page loads the purchase [MC-store_order_details-01]	ok
+//feature/store/store_order_details/flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/store/store_order_details/flow_scope_test	the details page uses McAppBar with McFlowBackButton	ok
+//feature/store/store_order_details/flow_scope_test	the flow's container resolves every registration	ok
+//feature/store/store_orders/bdd_test	store_orders Browse purchases A failed first page offers Retry [MC-store_orders-05]	ok
+//feature/store/store_orders/bdd_test	store_orders Browse purchases Going back from the preview keeps the list where I left it [MC-store_orders-04]	ok
+//feature/store/store_orders/bdd_test	store_orders Browse purchases In German the preview button comes from the German strings [MC-store_orders-06]	ok
+//feature/store/store_orders/bdd_test	store_orders Browse purchases Scrolling loads the next page once [MC-store_orders-02]	ok
+//feature/store/store_orders/bdd_test	store_orders Browse purchases Tapping a purchase previews that purchase ('Birthday haul', 'Birthday haul') [MC-store_orders-08]	ok
+//feature/store/store_orders/bdd_test	store_orders Browse purchases Tapping a purchase previews that purchase ('Birthday picks', 'Birthday picks') [MC-store_orders-08]	ok
+//feature/store/store_orders/bdd_test	store_orders Browse purchases The first page lists 24 purchases in reference order [MC-store_orders-01]	ok
+//feature/store/store_orders/bdd_test	store_orders Browse purchases The preview hands over to the app exactly once [MC-store_orders-03]	ok
+//feature/store/store_orders/bdd_test	store_orders_empty No purchases An empty list says so [MC-store_orders-07]	ok
+//feature/store/store_orders/contract_test	PurchaseDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/store/store_orders/contract_test	PurchaseDto against the fixture JSON the mapper keeps the id, the reference and the image	ok
+//feature/store/store_orders/flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/store/store_orders/flow_scope_test	the flow's container resolves every registration	ok
+//feature/store/store_orders/flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/store/store_product_details/bdd_test	store_product_details A product's page A failed load offers Retry [MC-store_product_details-03]	ok
+//feature/store/store_product_details/bdd_test	store_product_details A product's page A signed-in reader favourites the product [MC-store_product_details-04]	ok
+//feature/store/store_product_details/bdd_test	store_product_details A product's page An unknown product says so [MC-store_product_details-02]	ok
+//feature/store/store_product_details/bdd_test	store_product_details A product's page Backing out of sign-in changes nothing and sends nothing [MC-store_product_details-05]	ok
+//feature/store/store_product_details/bdd_test	store_product_details A product's page In German the toggle comes from the German strings [MC-store_product_details-06]	ok
+//feature/store/store_product_details/bdd_test	store_product_details A product's page The page loads the product [MC-store_product_details-01]	ok
+//feature/store/store_product_details/bdd_test	store_product_details A product's page Two pages of the same product agree on the favourite [MC-store_product_details-07]	ok
+//feature/store/store_product_details/flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/store/store_product_details/flow_scope_test	the details page uses McAppBar with McFlowBackButton	ok
+//feature/store/store_product_details/flow_scope_test	the flow's container resolves every registration	ok
+//feature/store/store_promotions/bdd_test	store_promotions Browse promotions A failed first page offers Retry [MC-store_promotions-05]	ok
+//feature/store/store_promotions/bdd_test	store_promotions Browse promotions Going back from the preview keeps the list where I left it [MC-store_promotions-04]	ok
+//feature/store/store_promotions/bdd_test	store_promotions Browse promotions In German the preview button comes from the German strings [MC-store_promotions-06]	ok
+//feature/store/store_promotions/bdd_test	store_promotions Browse promotions Scrolling loads the next page once [MC-store_promotions-02]	ok
+//feature/store/store_promotions/bdd_test	store_promotions Browse promotions Tapping a promotion previews that promotion ('Autumn Clearance', 'Autumn Clearance') [MC-store_promotions-08]	ok
+//feature/store/store_promotions/bdd_test	store_promotions Browse promotions Tapping a promotion previews that promotion ('Autumn Double Points', 'Autumn Double Points') [MC-store_promotions-08]	ok
+//feature/store/store_promotions/bdd_test	store_promotions Browse promotions The first page lists 24 promotions in name order [MC-store_promotions-01]	ok
+//feature/store/store_promotions/bdd_test	store_promotions Browse promotions The preview hands over to the app exactly once [MC-store_promotions-03]	ok
+//feature/store/store_promotions/bdd_test	store_promotions_empty No promotions An empty list says so [MC-store_promotions-07]	ok
+//feature/store/store_promotions/contract_test	PromotionDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/store/store_promotions/contract_test	PromotionDto against the fixture JSON the mapper keeps the id, the name and the image	ok
+//feature/store/store_promotions/flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/store/store_promotions/flow_scope_test	the flow's container resolves every registration	ok
+//feature/store/store_promotions/flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
 //feature/stories/stories_arcs/bdd_test	stories_arcs Browse arcs A failed first page offers Retry [MC-stories_arcs-05]	ok
 //feature/stories/stories_arcs/bdd_test	stories_arcs Browse arcs Going back from the preview keeps the list where I left it [MC-stories_arcs-04]	ok
 //feature/stories/stories_arcs/bdd_test	stories_arcs Browse arcs In German the preview button comes from the German strings [MC-stories_arcs-06]	ok
@@ -699,6 +968,16 @@
 //feature/stories/stories_search/flow_scope_test	F036 a root without a forwarded type fails naming it	ok
 //feature/stories/stories_search/flow_scope_test	F036 the flow's container resolves every registration	ok
 //feature/stories/stories_search/flow_scope_test	F036 the search page uses McAppBar with McFlowBackButton as leading	ok
+//feature/system/system_status/bdd_test	system_status A service's page A failed load offers Retry [MC-system_status-03]	ok
+//feature/system/system_status/bdd_test	system_status A service's page A signed-in reader favourites the service [MC-system_status-04]	ok
+//feature/system/system_status/bdd_test	system_status A service's page An unknown service says so [MC-system_status-02]	ok
+//feature/system/system_status/bdd_test	system_status A service's page Backing out of sign-in changes nothing and sends nothing [MC-system_status-05]	ok
+//feature/system/system_status/bdd_test	system_status A service's page In German the toggle comes from the German strings [MC-system_status-06]	ok
+//feature/system/system_status/bdd_test	system_status A service's page The page loads the service [MC-system_status-01]	ok
+//feature/system/system_status/bdd_test	system_status A service's page Two pages of the same service agree on the favourite [MC-system_status-07]	ok
+//feature/system/system_status/flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/system/system_status/flow_scope_test	the details page uses McAppBar with McFlowBackButton	ok
+//feature/system/system_status/flow_scope_test	the flow's container resolves every registration	ok
 //feature/teams/teams_builder/bdd_test	teams_builder Create a team in 3 steps A double tap on the last step sends one request [MC-teams_builder-05]	ok
 //feature/teams/teams_builder/bdd_test	teams_builder Create a team in 3 steps A session that ends while the save runs hands out no result [MC-teams_builder-08]	ok
 //feature/teams/teams_builder/bdd_test	teams_builder Create a team in 3 steps A team name the backend refuses takes the wizard back to the first step [MC-teams_builder-06]	ok
@@ -819,282 +1098,3 @@
 //feature/trivia/trivia_quiz/contract_test	T-0064-AC7 every trivia route round-trips through its DTO T-0064-AC7 categories	ok
 //feature/trivia/trivia_quiz/contract_test	T-0064-AC7 every trivia route round-trips through its DTO T-0064-AC7 the round all/easy/42	ok
 //feature/trivia/trivia_quiz/contract_test	T-0064-AC7 every trivia route round-trips through its DTO T-0064-AC7 the round characters/medium/1	ok
-//feature/trivia/trivia_quiz/contract_test	T-0064-AC7 every trivia route round-trips through its DTO T-0064-AC7 the round comics/hard/2147483647	ok
-//feature/trivia/trivia_quiz/contract_test	T-0064-AC7 every trivia route round-trips through its DTO T-0064-AC7 the round creators/easy/0	ok
-//feature/trivia/trivia_quiz/contract_test	T-0064-AC7 the mapper T-0064-AC7 a result and the best scores map to the domain	ok
-//feature/trivia/trivia_quiz/contract_test	T-0064-AC7 the mapper T-0064-AC7 a round maps to the domain: limits in ms, images, comic ids, choices in shown order	ok
-//feature/trivia/trivia_quiz/contract_test	T-0064-AC7 the mapper T-0064-AC7 a round of an unknown difficulty is malformed	ok
-//feature/trivia/trivia_quiz/contract_test	T-0064-AC7 the mapper T-0064-AC7 the request sends every choiceId (null too), and hint only when used	ok
-//feature/trivia/trivia_quiz/flow_scope_test	T-0064-AC1 a setup built under another screen loads nothing until it is shown, then once; covered and shown again it reads no categories again	ok
-//feature/trivia/trivia_quiz/flow_scope_test	T-0064-AC5 a linked round without a seed draws one from the seed source, once: a Retry plays the same round	ok
-//feature/trivia/trivia_quiz/flow_scope_test	T-0064-AC6 a round covered by another screen stops its countdown, and it goes on when the round is shown again	ok
-//feature/trivia/trivia_quiz/flow_scope_test	T-0064-AC6 the hint experiment is read once per round: a change during the round changes nothing	ok
-//feature/trivia/trivia_quiz/flow_scope_test	T-0064-AC6 under another screen the hint is disabled; shown again it is offered and works	ok
-//feature/trivia/trivia_quiz/flow_scope_test	T-0064-AC7 a root without AnalyticsTracker fails naming it	ok
-//feature/trivia/trivia_quiz/flow_scope_test	T-0064-AC7 a root without Dio fails naming it	ok
-//feature/trivia/trivia_quiz/flow_scope_test	T-0064-AC7 a root without FeatureFlagsReader fails naming it	ok
-//feature/trivia/trivia_quiz/flow_scope_test	T-0064-AC7 a root without Monitoring fails naming it	ok
-//feature/trivia/trivia_quiz/flow_scope_test	T-0064-AC7 a root without SessionReader fails naming it	ok
-//feature/trivia/trivia_quiz/flow_scope_test	T-0064-AC7 the flow's container resolves every registration	ok
-//feature/trivia/trivia_quiz/flow_scope_test	T-0064-AC7 the setup and the results use McAppBar with McFlowBackButton; the round has its own close button	ok
-//feature/trivia/trivia_quiz/painter_test	T-0064-AC4 the countdown ring in dark: a full turn at the start, the share left after 5 s, urgent at a quarter, no arc at the end	ok
-//feature/trivia/trivia_quiz/painter_test	T-0064-AC4 the countdown ring in highContrast: a full turn at the start, the share left after 5 s, urgent at a quarter, no arc at the end	ok
-//feature/trivia/trivia_quiz/painter_test	T-0064-AC4 the countdown ring in highContrastDark: a full turn at the start, the share left after 5 s, urgent at a quarter, no arc at the end	ok
-//feature/trivia/trivia_quiz/painter_test	T-0064-AC4 the countdown ring in light: a full turn at the start, the share left after 5 s, urgent at a quarter, no arc at the end	ok
-//feature/trivia/trivia_quiz/painter_test	T-0064-AC4 the four themes draw the ring and the meter in their own colours	ok
-//feature/trivia/trivia_quiz/painter_test	T-0064-AC4 the results breakdown: one donut arc per outcome in proportion, and the points per question as bars	ok
-//feature/trivia/trivia_quiz/painter_test	T-0064-AC4 the streak meter in dark lights one pill per correct answer in a row, and none after a miss	ok
-//feature/trivia/trivia_quiz/painter_test	T-0064-AC4 the streak meter in highContrast lights one pill per correct answer in a row, and none after a miss	ok
-//feature/trivia/trivia_quiz/painter_test	T-0064-AC4 the streak meter in highContrastDark lights one pill per correct answer in a row, and none after a miss	ok
-//feature/trivia/trivia_quiz/painter_test	T-0064-AC4 the streak meter in light lights one pill per correct answer in a row, and none after a miss	ok
-//spike/bdd_sample/bdd_test	greeting_browse Greeting Tapping the button says goodbye [T-0029-AC1]	ok
-//spike/bdd_sample/bdd_test	greeting_browse Greeting The greeting is shown [T-0001-AC1]	ok
-//spike/bdd_sample/bdd_test	greeting_table Greeting texts Every label is on screen [T-0029-AC4]	ok
-//spike/hello/widget_test	T-0014-AC2 hello app renders and counts under Bazel	ok
-//spike/hello/widget_test	T-0014-AC6 state.when / maybeWhen / map on a private-case union	ok
-//spike/hello/widget_test	T-0014-AC7 generated $appRoutes navigates to the typed DetailRoute	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 a switch to denied stops delivery at once T-0053-AC1 a sink that denies in the middle of a flush stops the rest	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 a switch to denied stops delivery at once T-0053-AC1 a sink that moves consent back to unknown in the middle of a flush stops the rest, which stays buffered	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 a switch to denied stops delivery at once T-0053-AC1 an event tracked in the same turn, after the switch (the save still pending), is not delivered	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 a switch to denied stops delivery at once T-0053-AC1 an event tracked in the same turn, before the switch, is not delivered	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 a switch to denied stops delivery at once T-0053-AC1 entries delivered before the switch stay delivered	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 a switch to denied stops delivery at once T-0053-AC1 granted back to unknown holds what was queued	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 a switch to denied stops delivery at once T-0053-AC1 granted then denied in one turn delivers nothing of the buffer	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 consent changes and persistence T-0053-AC1 a damaged or unrecognised saved value never grants	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 consent changes and persistence T-0053-AC1 a failed save is reported and the choice still applies	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 consent changes and persistence T-0053-AC1 a save that cannot write throws the storage failure	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 consent changes and persistence T-0053-AC1 consent persists across restarts	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 consent changes and persistence T-0053-AC1 consentChanges emits each change, not a repeat	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 consent changes and persistence T-0053-AC1 nothing saved gives the fallback	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 consent changes and persistence T-0053-AC1 reset drops what waits and keeps consent	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 consent changes and persistence T-0053-AC1 the default consent is unknown	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 consent changes and persistence T-0053-AC1 two choices in one turn: the last one is the one saved	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 nothing reaches a sink without consent T-0053-AC1 denied: track, screen and user property deliver 0	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 nothing reaches a sink without consent T-0053-AC1 granted delivers, one microtask later	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 nothing reaches a sink without consent T-0053-AC1 the monitoring sink gets nothing either	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 nothing reaches a sink without consent T-0053-AC1 unknown: track, screen and user property deliver 0	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 reset keeps what was already queued T-0053-AC1 denied: nothing is queued, nothing is delivered	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 reset keeps what was already queued T-0053-AC1 granted: track then reset in one turn still delivers it	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 reset keeps what was already queued T-0053-AC1 unknown: the buffer that waits for a choice is dropped	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 the buffer holds 100, the oldest dropped T-0053-AC1 100 entries fit: nothing dropped	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 the buffer holds 100, the oldest dropped T-0053-AC1 a later unknown period is reported afresh	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 the buffer holds 100, the oldest dropped T-0053-AC1 going back to unknown trims what was queued to 100	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 the buffer holds 100, the oldest dropped T-0053-AC1 the 101st drops the oldest and reports the count	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 the buffer holds 100, the oldest dropped T-0053-AC1 the total dropped is reported when consent is chosen	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 unknown to denied discards T-0053-AC1 denied, then tracked: dropped at once	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 unknown to denied discards T-0053-AC1 the buffer is discarded and a later grant does not bring it back	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 unknown to granted flushes in order T-0053-AC1 a session that rotated while buffered keeps both ids and counts each from 1	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 unknown to granted flushes in order T-0053-AC1 an entry tracked after the switch follows the buffer	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 unknown to granted flushes in order T-0053-AC1 events flush once: a second grant delivers nothing	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC1 unknown to granted flushes in order T-0053-AC1 order, session and seq are kept	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC3 a disposed Analytics does nothing T-0053-AC3 an invalid entry after dispose does not throw	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC3 a disposed Analytics does nothing T-0053-AC3 queued entries are not delivered after dispose	ok
-//utility/mc_analytics/consent_gate_test	T-0053-AC3 a disposed Analytics does nothing T-0053-AC3 track, screen, user property, reset and consent are no-ops, and nothing is saved	ok
-//utility/mc_analytics/di_test	T-0053-AC1 a saved denial beats a granted config default across a restart	ok
-//utility/mc_analytics/di_test	T-0053-AC1 a saved grant beats an unknown default	ok
-//utility/mc_analytics/di_test	T-0053-AC1 an unrecognised config value does not grant	ok
-//utility/mc_analytics/di_test	T-0053-AC1 boot reads no file when nothing was saved	ok
-//utility/mc_analytics/di_test	T-0053-AC1 the config default applies: granted in dev and e2e	ok
-//utility/mc_analytics/di_test	T-0053-AC1 the default consent is unknown without a config value	ok
-//utility/mc_analytics/di_test	T-0053-AC1 the initializer needs config, monitoring and storage	ok
-//utility/mc_analytics/di_test	T-0053-AC3 a second initializer fails and leaves no lifecycle observer behind	ok
-//utility/mc_analytics/di_test	T-0053-AC3 disposing the container stops observing the lifecycle	ok
-//utility/mc_analytics/di_test	T-0053-AC3 observeLifecycle false never observes it	ok
-//utility/mc_analytics/di_test	T-0053-AC3 the app lifecycle rotates the session	ok
-//utility/mc_analytics/di_test	T-0053-AC3 the default sink forwards to monitoring	ok
-//utility/mc_analytics/di_test	T-0056-AC7 the blocs' AnalyticsTracker is the same Analytics, behind the same gate and validation	ok
-//utility/mc_analytics/di_test	T-0056-AC7 the tracker delivers nothing without consent	ok
-//utility/mc_analytics/flow_observer_test	T-0056-AC7 a first page named unlike its route is tracked too (name the first page as the route)	ok
-//utility/mc_analytics/flow_observer_test	T-0056-AC7 a flow page changed under a popup is tracked when the popup closes, once	ok
-//utility/mc_analytics/flow_observer_test	T-0056-AC7 a page the flow changes while another screen is on top is tracked when the route comes back, once	ok
-//utility/mc_analytics/flow_observer_test	T-0056-AC7 an unnamed or invalid flow page is not a screen, and coming back to its route does not report the page before it	ok
-//utility/mc_analytics/flow_observer_test	T-0056-AC7 coming back to the route tracks the page its flow shows, not the route's name	ok
-//utility/mc_analytics/flow_observer_test	T-0056-AC7 outside an observed route the first page is tracked, then each change	ok
-//utility/mc_analytics/flow_observer_test	T-0056-AC7 popups inside the flow are ignored, unnamed and invalid page names are not tracked, and no Analytics tracks nothing	ok
-//utility/mc_analytics/flow_observer_test	T-0056-AC7 store, category, back: the flow's first page is not tracked twice, its pushed page is, and Back tracks the first again	ok
-//utility/mc_analytics/flow_observer_test	T-0056-AC7 the flow observer looks its host up without a dependency: the flow navigator does not depend on the host route, and covering the host rebuilds no flow page	ok
-//utility/mc_analytics/no_third_party_test	T-0053-AC3 lib imports no network client and no third-party SDK (P-004)	ok
-//utility/mc_analytics/no_third_party_test	T-0053-AC3 the scan sees an import that is not allowed (control)	ok
-//utility/mc_analytics/route_observer_test	T-0053-AC4 a bottom sheet is ignored too	ok
-//utility/mc_analytics/route_observer_test	T-0053-AC4 a dialog is ignored, opening and closing it	ok
-//utility/mc_analytics/route_observer_test	T-0053-AC4 a dialog over a pushed page does not repeat it	ok
-//utility/mc_analytics/route_observer_test	T-0053-AC4 a lazy observer looks Analytics up at the first screen, not when it is made	ok
-//utility/mc_analytics/route_observer_test	T-0053-AC4 a nested page, then back to its parent	ok
-//utility/mc_analytics/route_observer_test	T-0053-AC4 a rebuild with no route change tracks nothing	ok
-//utility/mc_analytics/route_observer_test	T-0053-AC4 a replacement tracks the new page	ok
-//utility/mc_analytics/route_observer_test	T-0053-AC4 an observer with no Analytics never breaks navigation	ok
-//utility/mc_analytics/route_observer_test	T-0053-AC4 an unnamed page is not tracked, but coming back to the page below is	ok
-//utility/mc_analytics/route_observer_test	T-0053-AC4 declared screen names T-0053-AC4 an unnamed nested route is not tracked under its path, a named one is	ok
-//utility/mc_analytics/route_observer_test	T-0053-AC4 declared screen names T-0053-AC4 without declared names a path-like name that looks valid is tracked (why the app passes them)	ok
-//utility/mc_analytics/route_observer_test	T-0053-AC4 go replaces the stack and tracks the target once	ok
-//utility/mc_analytics/route_observer_test	T-0053-AC4 push then pop records home, list, home	ok
-//utility/mc_analytics/route_observer_test	T-0053-AC4 pushing the same screen twice tracks it twice	ok
-//utility/mc_analytics/route_observer_test	T-0053-AC4 the first page is tracked	ok
-//utility/mc_analytics/route_observer_test	T-0053-AC4 with a plain Navigator T-0053-AC4 names that are not screen names are skipped	ok
-//utility/mc_analytics/route_observer_test	T-0053-AC4 with a plain Navigator T-0053-AC4 push, pop, replace and remove	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 a session rotates after 30 minutes in the background T-0053-AC3 29:59 keeps the session	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 a session rotates after 30 minutes in the background T-0053-AC3 30:00 starts a new session	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 a session rotates after 30 minutes in the background T-0053-AC3 a clock that went backwards does not rotate	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 a session rotates after 30 minutes in the background T-0053-AC3 a second backgrounding keeps the first time	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 a session rotates after 30 minutes in the background T-0053-AC3 coming back resets the timer: a second short absence does not rotate	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 a session rotates after 30 minutes in the background T-0053-AC3 foreground without a background does nothing	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 a session rotates after 30 minutes in the background T-0053-AC3 hours away rotates once	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 a session rotates after 30 minutes in the background T-0053-AC3 the lifecycle states map to background and foreground	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 cold start, ids and seq T-0053-AC3 every cold start is a new session	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 cold start, ids and seq T-0053-AC3 reset after delivery: the next entries are in the new session from 1	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 cold start, ids and seq T-0053-AC3 reset starts a new session and drops what waited	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 cold start, ids and seq T-0053-AC3 seq restarts at 1 in a new session	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 cold start, ids and seq T-0053-AC3 seq starts at 1 and has no gaps	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 cold start, ids and seq T-0053-AC3 the id comes from the injected random	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 cold start, ids and seq T-0053-AC3 the kit emits mc_session_start first, with its reason	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 sinks T-0053-AC3 MonitoringAnalyticsSink forwards events as EventEntry	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 sinks T-0053-AC3 MonitoringAnalyticsSink forwards user properties	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 sinks T-0053-AC3 a removed sink gets nothing more	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 sinks T-0053-AC3 a sink listed after a throwing one still gets every entry	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 sinks T-0053-AC3 a sink that throws does not stop the other sinks	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 sinks T-0053-AC3 a throwing sink is reported once, not per entry	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 sinks T-0053-AC3 an added sink is still behind the gate	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 sinks T-0053-AC3 each throwing sink is reported once	ok
-//utility/mc_analytics/sessions_sinks_test	T-0053-AC3 sinks T-0053-AC3 the in-memory sink keeps order, screens and clears	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 debug mode throws an AssertionError T-0053-AC2 an invalid entry throws even while consent is denied	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 debug mode throws an AssertionError T-0053-AC2 nothing is delivered for the rejected entry	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 debug mode throws an AssertionError T-0053-AC2 screen	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 debug mode throws an AssertionError T-0053-AC2 setUserProperty	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 debug mode throws an AssertionError T-0053-AC2 track	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 messages T-0053-AC2 a rejected entry says what is wrong	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 names T-0053-AC2 1 and 40 characters are valid, 41 is not	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 names T-0053-AC2 every reserved prefix is rejected, the kit may use them	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 names T-0053-AC2 only snake_case passes	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 names T-0053-AC2 the empty name is not valid	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 params T-0053-AC2 25 params are valid, 26 are not	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 params T-0053-AC2 NaN and infinity are rejected	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 params T-0053-AC2 String, int, double and bool values are valid	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 params T-0053-AC2 a string is 100 characters at most, counted as characters	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 params T-0053-AC2 any other value type is rejected	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 params T-0053-AC2 every broken rule is listed, not only the first	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 params T-0053-AC2 param keys follow the name rules, 40 characters at most	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 params T-0053-AC2 the keys the kit adds cannot be passed	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 release mode drops and reports once T-0053-AC2 a valid event after an invalid one is delivered, with no gap in seq	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 release mode drops and reports once T-0053-AC2 an invalid event is dropped and reported exactly once	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 release mode drops and reports once T-0053-AC2 one report per invalid entry, however many rules it breaks	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 release mode drops and reports once T-0053-AC2 screen and user property are dropped and reported too	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 release mode drops and reports once T-0053-AC2 the debug default follows the build mode	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 the screen_name param counts towards the cap T-0053-AC2 24 params and screen_name are accepted	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 the screen_name param counts towards the cap T-0053-AC2 25 params and screen_name are rejected	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 the screen_name param counts towards the cap T-0053-AC2 the release path drops it and reports once	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 what is accepted T-0053-AC2 a screen is the kit event with screen_name	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 what is accepted T-0053-AC2 a screen name may start with a reserved prefix	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 what is accepted T-0053-AC2 a user property keeps its typed value	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 what is accepted T-0053-AC2 a valid event keeps its typed params	ok
-//utility/mc_analytics/validation_test	T-0053-AC2 what is accepted T-0053-AC2 later edits to the caller's map do not reach the sink	ok
-//utility/mc_ds_buttons/buttons_test	T-0019-AC1 buttons: each variant fires onPressed once	ok
-//utility/mc_ds_buttons/buttons_test	T-0019-AC1 buttons: expand works in a Row without throwing	ok
-//utility/mc_ds_buttons/buttons_test	T-0019-AC1 buttons: icon button exposes its semantic label	ok
-//utility/mc_ds_buttons/buttons_test	T-0019-AC1 buttons: null onPressed disables the button	ok
-//utility/mc_ds_buttons/buttons_test	T-0019-AC1 buttons: tap targets are at least 44x44	ok
-//utility/mc_ds_buttons/buttons_test	T-0019-AC2 buttons: disabled icon button has no tap action	ok
-//utility/mc_ds_buttons/buttons_test	T-0019-AC2 buttons: one node has label, button flag and tap	ok
-//utility/mc_ds_buttons/golden_test	T-0019-AC1 buttons golden dark x1	ok
-//utility/mc_ds_buttons/golden_test	T-0019-AC1 buttons golden dark x2	ok
-//utility/mc_ds_buttons/golden_test	T-0019-AC1 buttons golden highContrast x1	ok
-//utility/mc_ds_buttons/golden_test	T-0019-AC1 buttons golden highContrast x2	ok
-//utility/mc_ds_buttons/golden_test	T-0019-AC1 buttons golden highContrastDark x1	ok
-//utility/mc_ds_buttons/golden_test	T-0019-AC1 buttons golden highContrastDark x2	ok
-//utility/mc_ds_buttons/golden_test	T-0019-AC1 buttons golden light x1	ok
-//utility/mc_ds_buttons/golden_test	T-0019-AC1 buttons golden light x2	ok
-//utility/mc_ds_cards/card_test	T-0031-AC2: the skeleton card has no content, tap or semantics	ok
-//utility/mc_ds_cards/card_test	T-0031-AC4: a long title does not overflow at the large scale	ok
-//utility/mc_ds_cards/card_test	T-0031-AC4: heightFor grows with the text scale and the width	ok
-//utility/mc_ds_cards/card_test	T-0031-AC5: tapping the card calls onTap once	ok
-//utility/mc_ds_cards/card_test	T-0031-AC5: the card is a button labelled with its title	ok
-//utility/mc_ds_cards/card_test	T-0031-AC5: the image adds no semantics node of its own	ok
-//utility/mc_ds_cards/card_test	T-0031-AC5: the tap target is at least 44 x 44	ok
-//utility/mc_ds_cards/card_test	T-0031-AC5: without onTap the card is not a button	ok
-//utility/mc_ds_cards/card_test	T-0034-AC5 a card without a subtitle fits the shorter height, at every text scale	ok
-//utility/mc_ds_cards/card_test	T-0034-AC5 heightFor without a subtitle is shorter by the subtitle line, and fewer title lines are shorter again	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_long_title golden dark x1	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_long_title golden dark x2	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_long_title golden highContrast x1	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_long_title golden highContrast x2	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_long_title golden highContrastDark x1	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_long_title golden highContrastDark x2	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_long_title golden light x1	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_long_title golden light x2	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_normal golden dark x1	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_normal golden dark x2	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_normal golden highContrast x1	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_normal golden highContrast x2	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_normal golden highContrastDark x1	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_normal golden highContrastDark x2	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_normal golden light x1	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_normal golden light x2	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_skeleton golden dark x1	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_skeleton golden dark x2	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_skeleton golden highContrast x1	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_skeleton golden highContrast x2	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_skeleton golden highContrastDark x1	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_skeleton golden highContrastDark x2	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_skeleton golden light x1	ok
-//utility/mc_ds_cards/golden_test	T-0031-AC4 card_skeleton golden light x2	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 a 3x probe on a narrow column	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 a horizontal chart grows with its bars	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 a vertical chart takes the height asked for	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 an unbounded width falls back to a default	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 bar 30 at 1.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 bar 30 at 2.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 bar 30 at 3.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 bar at 1.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 bar at 2.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 bar at 3.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 bar horizontal at 1.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 bar horizontal at 2.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 bar horizontal at 3.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 donut at 1.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 donut at 2.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 donut at 3.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 line at 1.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 line at 2.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 line at 3.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 radar at 1.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 radar at 2.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 radar at 3.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 the donut shrinks to a narrow parent	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 timeline at 1.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 timeline at 2.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 layout at large text T-0059-AC1 timeline at 3.0x has no overflow	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 review round T-0059-AC3 a changed highlight alone updates the chart	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 review round T-0059-AC3 a donut of more than four default roles throws in debug	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 review round T-0059-AC3 release: a fourth series is dropped, the first three stay	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 review round T-0059-AC3 release: default segments never repeat a neighbour, ring included	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 review round T-0059-AC3 release: donut colours stay put past a skipped segment	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 review round T-0059-AC3 release: only the fourth series has data, so it is empty	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 review round T-0059-AC3 release: the highlight follows its bar past a skipped one	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 review round T-0059-AC3 role resolution: a default avoids a named role after it	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 review round T-0059-AC3 role resolution: explicit roles are kept and respected	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 review round T-0059-AC3 role resolution: ring neighbours differ for any length	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 review round T-0059-AC3 role resolution: up to four defaults are the cycle	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC1 review round T-0059-AC4 release: a radar with 5 axes and 3 values reads the missing as 0	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values T-0059-AC3 check returns true when fine and never reports	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values T-0059-AC3 debug sanitize throws and reports nothing	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values T-0059-AC3 debug: a negative donut value is an ArgumentError	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values T-0059-AC3 debug: bar with -Infinity is an ArgumentError	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values T-0059-AC3 debug: bar with Infinity is an ArgumentError	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values T-0059-AC3 debug: bar with NaN is an ArgumentError	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values T-0059-AC3 debug: donut with -Infinity is an ArgumentError	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values T-0059-AC3 debug: donut with Infinity is an ArgumentError	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values T-0059-AC3 debug: donut with NaN is an ArgumentError	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values T-0059-AC3 debug: line with -Infinity is an ArgumentError	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values T-0059-AC3 debug: line with Infinity is an ArgumentError	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values T-0059-AC3 debug: line with NaN is an ArgumentError	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values T-0059-AC3 debug: radar with -Infinity is an ArgumentError	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values T-0059-AC3 debug: radar with Infinity is an ArgumentError	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values T-0059-AC3 debug: radar with NaN is an ArgumentError	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values T-0059-AC3 debug: the message names the chart	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values T-0059-AC3 release sanitize drops the bad and reports once	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values T-0059-AC3 sanitize returns the same list when all is well	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values T-0059-AC3 the mode follows kReleaseMode unless injected	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values release path (injected flag) T-0059-AC3 release: a donut skips bad and negative values	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values release path (injected flag) T-0059-AC3 release: a line draws a gap and reports once	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values release path (injected flag) T-0059-AC3 release: a line of only NaN is empty	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values release path (injected flag) T-0059-AC3 release: a radar draws a bad value as 0	ok
-//utility/mc_ds_charts/charts_test	T-0059-AC3 NaN and infinite values release path (injected flag) T-0059-AC3 release: bars skip the bad value and report once	ok

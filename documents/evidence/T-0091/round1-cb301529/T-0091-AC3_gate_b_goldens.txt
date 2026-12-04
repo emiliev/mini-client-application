@@ -1,0 +1,23 @@
+# T-0091-AC3 gate (b): goldens
+- golden or PNG files changed between cb301529 and the branch (git diff --name-only): 0
+- committed golden images (git ls-files '*goldens/*.png'): 884
+- golden test targets PASSED on the new pins: 18, not passed: 0
+
+  //feature/characters/characters_list:golden_test
+  //feature/comics/comics_details:golden_test
+  //feature/discovery/discovery_search:golden_test
+  //feature/library/library_reading_list_editor:golden_test
+  //feature/store/store_home:golden_test
+  //utility/mc_ds_buttons:golden_test
+  //utility/mc_ds_cards:golden_test
+  //utility/mc_ds_charts:golden_test
+  //utility/mc_ds_feedback:golden_test
+  //utility/mc_ds_forms:golden_test
+  //utility/mc_ds_inputs:golden_test
+  //utility/mc_ds_layout:golden_test
+  //utility/mc_ds_lists:golden_test
+  //utility/mc_ds_media:golden_test
+  //utility/mc_ds_navigation:golden_test
+  //utility/mc_ds_overlays:golden_test
+  //utility/mc_ds_theme:golden_test
+  //utility/mc_test_utils:golden_test

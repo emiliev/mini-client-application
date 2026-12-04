@@ -1,57 +1,12 @@
-# T-0091-AC3 gate (c): the app's AssetManifest against stock Flutter 3.47.7
-# stock = `fvm flutter build bundle` in app/mini_client, on a scratch clone of this branch (dev config)
-AFTER (this branch) == STOCK: identical decoded entries (77 keys)
-BEFORE (origin/main, rules 0.28.3/0.30.2) != STOCK:
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/000.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/001.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/002.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/003.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/004.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/005.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/006.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/007.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/008.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/009.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/010.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/011.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/012.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/013.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/014.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/015.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/016.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/017.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/018.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/019.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/020.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/021.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/022.png
-     1 < packages/mc_fixtures_media/assets/characters/2.0x/023.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/000.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/001.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/002.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/003.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/004.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/005.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/006.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/007.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/008.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/009.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/010.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/011.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/012.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/013.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/014.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/015.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/016.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/017.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/018.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/019.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/020.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/021.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/022.png
-     1 < packages/mc_fixtures_media/assets/characters/3.0x/023.png
-     1 > fonts/MaterialIcons-Regular.otf
-     1 > shaders/ink_sparkle.frag
-     1 > shaders/stretch_effect.frag
-
-FontManifest families: stock ['MaterialIcons', 'packages/mc_ds_theme/Inter']
+# T-0091-AC3 gate (c): the app bundle against stock Flutter 3.47.7 (the oracle since the TL's decision, fix round)
+# stock = `fvm flutter build bundle` in app/mini_client of a clone of the branch, with tool/bazel/config/<env>.json as assets/app_config.json
+# after = the branch's --config=sim .ipa per --//tool/bazel/config:env; before = origin/main f6a8cf2a (rules 0.28.3 / 0.30.2)
+dev AssetManifest: after IDENTICAL to stock (77 lines); before (old rules) differs from stock
+dev FontManifest: after IDENTICAL to stock (30 lines); before (old rules) differs from stock
+dev assets/app_config.json: identical before and after
+e2e AssetManifest: after IDENTICAL to stock (77 lines); before (old rules) differs from stock
+e2e FontManifest: after IDENTICAL to stock (30 lines); before (old rules) differs from stock
+e2e assets/app_config.json: identical before and after
+perf AssetManifest: after IDENTICAL to stock (77 lines); before (old rules) differs from stock
+perf FontManifest: after IDENTICAL to stock (30 lines); before (old rules) differs from stock
+perf assets/app_config.json: identical before and after

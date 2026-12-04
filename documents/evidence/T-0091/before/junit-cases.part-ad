@@ -1,3 +1,282 @@
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC1 McPagedGrid load more T-0031-AC1: never asks while a load is in flight	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC1 McPagedGrid load more T-0031-AC1: pull to refresh calls onRefresh once	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC1 McPagedGrid short pages T-0031-AC1: a list still short after page 2 asks for page 3 (with skeletons)	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC1 McPagedGrid short pages T-0031-AC1: a list still short after page 2 asks for page 3 (without skeletons)	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC1 McPagedGrid short pages T-0031-AC1: a short first page asks for the next one (with skeletons)	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC1 McPagedGrid short pages T-0031-AC1: a short first page asks for the next one (without skeletons)	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC1: McPagedGrid has 2, 3 and 4 columns by width	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC2 McPagedGrid states T-0031-AC2: a failure keeps the items and offers Retry once	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC2 McPagedGrid states T-0031-AC2: a first-load failure shows the error view	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC2 McPagedGrid states T-0031-AC2: a state before the first load shows skeletons	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC2 McPagedGrid states T-0031-AC2: an empty settled state shows the empty view	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC2 McPagedGrid states T-0031-AC2: loading more shows a row under the items	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC2 McPagedGrid states T-0031-AC2: the first load shows the skeletons	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC2 McPagedGrid states T-0031-AC2: the skeleton announces one Loading	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC4: a card title is not clipped in its cell at scale 1.0	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC4: a card title is not clipped in its cell at scale 2.0	ok
+//utility/mc_ds_lists/paged_grid_test	T-0031-AC4: the cell height follows the text scale callback	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList load more T-0031-AC1: a dropped request is asked again by scrolling	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList load more T-0031-AC1: a list shorter than the viewport asks once	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList load more T-0031-AC1: asks again after the state changed	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList load more T-0031-AC1: asks once past 80 % and not just below it	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList load more T-0031-AC1: never asks after a failure	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList load more T-0031-AC1: never asks at the end	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList load more T-0031-AC1: never asks while a load is in flight	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList load more T-0031-AC1: pull to refresh calls onRefresh once	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList short pages T-0031-AC1: a list still short after page 2 asks for page 3 (with skeletons)	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList short pages T-0031-AC1: a list still short after page 2 asks for page 3 (without skeletons)	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList short pages T-0031-AC1: a short first page asks for the next one (with skeletons)	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1 McPagedList short pages T-0031-AC1: a short first page asks for the next one (without skeletons)	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC1: McPagedList builds each item with its index	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC2 McPagedList states T-0031-AC2: a failure keeps the items and offers Retry once	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC2 McPagedList states T-0031-AC2: a first-load failure shows the error view	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC2 McPagedList states T-0031-AC2: a state before the first load shows skeletons	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC2 McPagedList states T-0031-AC2: an empty settled state shows the empty view	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC2 McPagedList states T-0031-AC2: loading more shows a row under the items	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC2 McPagedList states T-0031-AC2: the first load shows the skeletons	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC2 McPagedList states T-0031-AC2: the skeleton announces one Loading	ok
+//utility/mc_ds_lists/paged_list_test	T-0031-AC2: McPagedList without a skeleton shows a spinner	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_fallback golden dark x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_fallback golden dark x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_fallback golden highContrast x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_fallback golden highContrast x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_fallback golden highContrastDark x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_fallback golden highContrastDark x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_fallback golden light x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_fallback golden light x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_loaded golden dark x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_loaded golden dark x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_loaded golden highContrast x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_loaded golden highContrast x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_loaded golden highContrastDark x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_loaded golden highContrastDark x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_loaded golden light x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_loaded golden light x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_placeholder golden dark x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_placeholder golden dark x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_placeholder golden highContrast x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_placeholder golden highContrast x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_placeholder golden highContrastDark x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_placeholder golden highContrastDark x2	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_placeholder golden light x1	ok
+//utility/mc_ds_media/golden_test	T-0031-AC4 image_placeholder golden light x2	ok
+//utility/mc_ds_media/image_test	T-0031-AC3 McAvatar T-0031-AC3: an avatar is a circle of the given size	ok
+//utility/mc_ds_media/image_test	T-0031-AC3 McImage states T-0031-AC3: UnresolvedImageException shows the fallback and does not throw	ok
+//utility/mc_ds_media/image_test	T-0031-AC3 McImage states T-0031-AC3: a cached image shows at once, no placeholder	ok
+//utility/mc_ds_media/image_test	T-0031-AC3 McImage states T-0031-AC3: a file that fails to load shows the fallback	ok
+//utility/mc_ds_media/image_test	T-0031-AC3 McImage states T-0031-AC3: a resolver that throws an Exception shows the fallback	ok
+//utility/mc_ds_media/image_test	T-0031-AC3 McImage states T-0031-AC3: an Error from a resolver is not swallowed	ok
+//utility/mc_ds_media/image_test	T-0031-AC3 McImage states T-0031-AC3: each ResolvedImage case maps to its ImageProvider	ok
+//utility/mc_ds_media/image_test	T-0031-AC3 McImage states T-0031-AC3: placeholder first, then the resolved bundled image	ok
+//utility/mc_ds_media/image_test	T-0031-AC3 McImage states T-0031-AC3: reduced motion skips the cross-fade	ok
+//utility/mc_ds_media/image_test	T-0031-AC3 McImage states T-0031-AC3: without a McMediaScope a FlutterError names it	ok
+//utility/mc_ds_media/image_test	T-0031-AC5 McImage semantics and size T-0031-AC3: explicit width and height win	ok
+//utility/mc_ds_media/image_test	T-0031-AC5 McImage semantics and size T-0031-AC3: the variant sets the aspect ratio	ok
+//utility/mc_ds_media/image_test	T-0031-AC5 McImage semantics and size T-0031-AC5: an image with a label announces it once	ok
+//utility/mc_ds_media/image_test	T-0031-AC5 McImage semantics and size T-0031-AC5: an image without a label is not in semantics	ok
+//utility/mc_ds_media/media_scope_test	T-0030-AC6 T-0031-AC6: a new resolver rebuilds dependents only	ok
+//utility/mc_ds_media/media_scope_test	T-0030-AC6 T-0031-AC6: of(context) returns the scope resolver	ok
+//utility/mc_ds_media/media_scope_test	T-0030-AC6 T-0031-AC6: of(context) without a scope throws FlutterError	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_actions golden dark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_actions golden dark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_actions golden highContrast x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_actions golden highContrast x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_actions golden highContrastDark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_actions golden highContrastDark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_actions golden light x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_actions golden light x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_large_title golden dark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_large_title golden dark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_large_title golden highContrast x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_large_title golden highContrast x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_large_title golden highContrastDark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_large_title golden highContrastDark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_large_title golden light x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_large_title golden light x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title golden dark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title golden dark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title golden highContrast x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title golden highContrast x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title golden highContrastDark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title golden highContrastDark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title golden light x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title golden light x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title_large golden dark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title_large golden dark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title_large golden highContrast x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title_large golden highContrast x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title_large golden highContrastDark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title_large golden highContrastDark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title_large golden light x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_long_title_large golden light x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_plain golden dark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_plain golden dark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_plain golden highContrast x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_plain golden highContrast x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_plain golden highContrastDark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_plain golden highContrastDark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_plain golden light x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 app_bar_plain golden light x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header golden dark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header golden dark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header golden highContrast x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header golden highContrast x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header golden highContrastDark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header golden highContrastDark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header golden light x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header golden light x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header_action golden dark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header_action golden dark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header_action golden highContrast x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header_action golden highContrast x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header_action golden highContrastDark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header_action golden highContrastDark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header_action golden light x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 section_header_action golden light x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_2 golden dark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_2 golden dark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_2 golden highContrast x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_2 golden highContrast x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_2 golden highContrastDark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_2 golden highContrastDark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_2 golden light x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_2 golden light x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_5 golden dark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_5 golden dark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_5 golden highContrast x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_5 golden highContrast x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_5 golden highContrastDark x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_5 golden highContrastDark x2	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_5 golden light x1	ok
+//utility/mc_ds_navigation/golden_test	T-0040-AC1 tab_bar_5 golden light x2	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 behaviour T-0040-AC1 five tabs scroll when they do not fit	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 behaviour T-0040-AC1 tapping a tab reports its index	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 behaviour T-0040-AC1 the section action fires once	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 behaviour T-0040-AC1 the selected tab is scrolled into view	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 behaviour T-0040-AC1 two tabs share the width	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 a long German action label at 3x does not overflow	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 a parent rebuild with the same index does not snap the bar	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 a tab bar inside a vertical ListView leaves the page offset	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 a tall text scale keeps the tabs 48 pt	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 an unbounded width does not crash	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 currentIndex out of range is asserted	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 fitting tabs fill the width, so gaps select a tab	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 the first build in a ListView does not scroll the page	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 the high-contrast divider has no alpha	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 the tab bar is 49 pt high as a page body	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 the tab bar is 49 pt high in a Column	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 the tab bar is 49 pt high in a tall box	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 the tab bar works as AppBar.bottom and McAppBar.bottom	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 fix round T-0040-AC1 the tab bar works without a Scaffold	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 no overflow T-0040-AC1 long titles at 1.0x do not overflow	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 no overflow T-0040-AC1 long titles at 2.0x do not overflow	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 no overflow T-0040-AC1 long titles at 3.0x do not overflow	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 the large title adds a fixed band to the height	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC1 the large title stays inside its band at 3x	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC2 fix round T-0040-AC2 a tab keeps its button flag	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC2 fix round T-0040-AC2 the large title names the route	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC2 semantics T-0040-AC2 every tap target is at least 44 pt	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC2 semantics T-0040-AC2 meetsGuideline (tap target, label, contrast) dark	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC2 semantics T-0040-AC2 meetsGuideline (tap target, label, contrast) highContrast	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC2 semantics T-0040-AC2 meetsGuideline (tap target, label, contrast) highContrastDark	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC2 semantics T-0040-AC2 meetsGuideline (tap target, label, contrast) light	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC2 semantics T-0040-AC2 tabs are selectable tabs with their labels	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC2 semantics T-0040-AC2 the McAppBar title is a header	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC2 semantics T-0040-AC2 the McSectionHeader title is a header	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC3 leading slot T-0040-AC3 a null leading gives the automatic back button	ok
+//utility/mc_ds_navigation/navigation_test	T-0040-AC3 leading slot T-0040-AC3 the leading widget fills the slot	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_long golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_long golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_long golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_long golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_long golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_long golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_long golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_long golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_none golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_none golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_none golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_none golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_none golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_none golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_none golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_none golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_selected golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_selected golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_selected golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_selected golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_selected golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_selected golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_selected golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 choice_sheet_selected golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_default golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_default golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_default golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_default golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_default golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_default golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_default golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_default golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_destructive golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_destructive golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_destructive golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_destructive golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_destructive golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_destructive golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_destructive golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_destructive golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_long golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_long golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_long golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_long golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_long golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_long golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_long golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_long golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_three_actions_disabled golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_three_actions_disabled golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_three_actions_disabled golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_three_actions_disabled golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_three_actions_disabled golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_three_actions_disabled golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_three_actions_disabled golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 dialog_three_actions_disabled golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open_long golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open_long golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open_long golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open_long golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open_long golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open_long golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open_long golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 menu_open_long golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_default golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_default golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_default golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_default golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_default golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_default golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_default golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_default golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_keyboard golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_keyboard golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_keyboard golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_keyboard golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_keyboard golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_keyboard golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_keyboard golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_keyboard golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_long golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_long golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_long golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_long golden highContrast x2	ok
 //utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_long golden highContrastDark x1	ok
 //utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_long golden highContrastDark x2	ok
 //utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_long golden light x1	ok
@@ -819,171 +1098,3 @@
 //utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: roundId "r-all-easy-2147483648" is unknown_round	ok
 //utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: roundId "r-all-easy-42 " is unknown_round	ok
 //utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: roundId "r-all-easy-42-extra" is unknown_round	ok
-//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: roundId "r-all-extreme-42" is unknown_round	ok
-//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: roundId "r-nothing-easy-42" is unknown_round	ok
-//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: the checks run in order: body, round, count, question, duplicate, choice, elapsed	ok
-//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0064-AC6: a hint that is a number is invalid_body	ok
-//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0064-AC6: a hint that is a string is invalid_body	ok
-//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0064-AC6: a hint that is null is invalid_body	ok
-//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0064-AC6: too_many_hints comes after invalid_elapsed, and a rejected hint changes nothing	ok
-//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0064-AC6: two hinted answers are too_many_hints; one, or a hint of false, is accepted	ok
-//utility/mc_fixtures_library/fixture_sets_test	T-0047-AC4 library.default seeds lists for both users	ok
-//utility/mc_fixtures_library/fixture_sets_test	T-0047-AC4 library.empty has no lists, but auth and writes work	ok
-//utility/mc_fixtures_library/fixture_sets_test	T-0047-AC4 library.server_error answers 500 on every route	ok
-//utility/mc_fixtures_library/fixture_sets_test	T-0047-AC4 switching library.empty off never aliases a created id onto a seeded list	ok
-//utility/mc_fixtures_library/fixture_sets_test	T-0047-AC4 the empty scenario is empty even after the default set was used	ok
-//utility/mc_fixtures_library/fixture_sets_test	T-0047-AC4 the empty set and scenario answer the same bodies	ok
-//utility/mc_fixtures_library/fixture_sets_test	T-0047-AC4 the fixture sets are default, empty, server_error	ok
-//utility/mc_fixtures_library/fixture_sets_test	T-0047-AC4 the server_error set and scenario answer the same body	ok
-//utility/mc_fixtures_library/library_test	T-0047-AC1 determinism T-0047-AC1 replaying after reset() gives the same bytes	ok
-//utility/mc_fixtures_library/library_test	T-0047-AC1 determinism T-0047-AC1 the same requests give byte-identical responses for seed 42	ok
-//utility/mc_fixtures_library/library_test	T-0047-AC2 CRUD T-0047-AC2 GET one returns the items as comic summaries in order	ok
-//utility/mc_fixtures_library/library_test	T-0047-AC2 CRUD T-0047-AC2 a user creates lists that only that user sees	ok
-//utility/mc_fixtures_library/library_test	T-0047-AC2 CRUD T-0047-AC2 create returns 201 with an id and the list then appears in GET /v1/me/lists	ok
-//utility/mc_fixtures_library/library_test	T-0047-AC2 CRUD T-0047-AC2 delete removes the list	ok
-//utility/mc_fixtures_library/library_test	T-0047-AC2 CRUD T-0047-AC2 every write persists until reset(), which restores the seed	ok
-//utility/mc_fixtures_library/library_test	T-0047-AC2 CRUD T-0047-AC2 reordering keeps exactly the submitted order	ok
-//utility/mc_fixtures_library/library_test	T-0047-AC2 CRUD T-0047-AC2 the default set seeds the two users with 0 to 3 lists each	ok
-//utility/mc_fixtures_library/library_test	T-0047-AC2 CRUD T-0047-AC2 the most recently edited list sorts first	ok
-//utility/mc_fixtures_library/library_test	T-0047-AC2 CRUD T-0047-AC2 update persists name, description and visibility, and keeps the items	ok
-//utility/mc_fixtures_library/library_test	T-0047-AC2 CRUD T-0047-AC2 user A lists are invisible to user B (404) on every route	ok
-//utility/mc_fixtures_library/library_test	T-0047-AC3 auth T-0047-AC3 a non-bearer scheme is 401 on every route, whatever the body	ok
-//utility/mc_fixtures_library/library_test	T-0047-AC3 auth T-0047-AC3 a refresh token as bearer is 401 on every route, whatever the body	ok
-//utility/mc_fixtures_library/library_test	T-0047-AC3 auth T-0047-AC3 a token minted without signing in is accepted, and so is one for the other user	ok
-//utility/mc_fixtures_library/library_test	T-0047-AC3 auth T-0047-AC3 an expired bearer is 401 on every route, whatever the body	ok
-//utility/mc_fixtures_library/library_test	T-0047-AC3 auth T-0047-AC3 an unknown user is 401 on every route, whatever the body	ok
-//utility/mc_fixtures_library/library_test	T-0047-AC3 auth T-0047-AC3 no bearer is 401 on every route, whatever the body	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 links to the comics domain T-0047-AC4 seed 42: every item id resolves on GET /v1/comics/{id}, with the same title and cover	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 links to the comics domain T-0047-AC4 seed 42: the library.empty scenario answers what the empty set answers, with the comics endpoint's titles and covers	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 links to the comics domain T-0047-AC4 seed 7: every item id resolves on GET /v1/comics/{id}, with the same title and cover	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 links to the comics domain T-0047-AC4 seed 7: the library.empty scenario answers what the empty set answers, with the comics endpoint's titles and covers	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 links to the comics domain T-0047-AC4: every thumbnail resolves to a bundled asset	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 links to the comics domain T-0047-AC4: the resolver rejects a thumbnail outside the set (negative control)	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: CONTRACT.md documents every route, scenario, set and error code	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: create matches its snapshot	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: delete matches its snapshot	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: duplicate_comic matches its snapshot	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: every route and every error code has a snapshot	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: expired_token matches its snapshot	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: get matches its snapshot	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: get_empty_list matches its snapshot	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: get_foreign_list matches its snapshot	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: get_unknown_list matches its snapshot	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: invalid_body matches its snapshot	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: invalid_description matches its snapshot	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: invalid_name matches its snapshot	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: invalid_visibility matches its snapshot	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: lists matches its snapshot	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: lists_other_user matches its snapshot	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: no snapshot file lacks a case	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: replace_items matches its snapshot	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: the route manifest, the domain and the scenarios agree	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: too_many_comics matches its snapshot	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: unauthenticated matches its snapshot	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: unknown_comic matches its snapshot	ok
-//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: update matches its snapshot	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 body and order of checks T-0047-AC3 a body that is not an object is invalid_body	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 body and order of checks T-0047-AC3 a rejected create does not consume an id	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 body and order of checks T-0047-AC3 an unknown or foreign list is 404 before the body is checked	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 body and order of checks T-0047-AC3 fields are checked in the order name, description, visibility, comicIds	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 comicIds: known, no duplicates, at most 100 T-0047-AC3 101 comics are too_many_comics, 100 are valid	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 comicIds: known, no duplicates, at most 100 T-0047-AC3 a missing, non-list or non-integer comicIds is invalid_body	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 comicIds: known, no duplicates, at most 100 T-0047-AC3 a repeated comic id is duplicate_comic	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 comicIds: known, no duplicates, at most 100 T-0047-AC3 an empty list is valid	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 comicIds: known, no duplicates, at most 100 T-0047-AC3 an unknown comic id is unknown_comic and is named	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 comicIds: known, no duplicates, at most 100 T-0047-AC3 count, duplicates and unknown ids are checked in that order	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 description: at most 280 characters T-0047-AC3 0, 280 characters, absent and null are valid	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 description: at most 280 characters T-0047-AC3 281 characters are too long	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 description: at most 280 characters T-0047-AC3 a non-string description is invalid_description	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 description: at most 280 characters T-0047-AC3 characters are counted, not UTF-16 units	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 name: 1 to 60 characters after trimming T-0047-AC3 1 and 60 characters are valid	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 name: 1 to 60 characters after trimming T-0047-AC3 61 characters are too long	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 name: 1 to 60 characters after trimming T-0047-AC3 a blank name is invalid_name	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 name: 1 to 60 characters after trimming T-0047-AC3 a missing name is invalid_name	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 name: 1 to 60 characters after trimming T-0047-AC3 a non-string name is invalid_name	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 name: 1 to 60 characters after trimming T-0047-AC3 an empty name is invalid_name	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 name: 1 to 60 characters after trimming T-0047-AC3 characters are counted, not UTF-16 units	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 name: 1 to 60 characters after trimming T-0047-AC3 the limit is measured after trimming	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 the limits the contract documents are the ones in code	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 visibility: private or public T-0047-AC3 a missing visibility is invalid_visibility	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 visibility: private or public T-0047-AC3 anything else is invalid_visibility	ok
-//utility/mc_fixtures_library/validation_test	T-0047-AC3 visibility: private or public T-0047-AC3 private and public are valid	ok
-//utility/mc_fixtures_library/validation_test	T-0048-AC2 duplicate_name: a user's list names are unique T-0048-AC2 a malformed name is reported before a duplicate one	ok
-//utility/mc_fixtures_library/validation_test	T-0048-AC2 duplicate_name: a user's list names are unique T-0048-AC2 another user's list name is free	ok
-//utility/mc_fixtures_library/validation_test	T-0048-AC2 duplicate_name: a user's list names are unique T-0048-AC2 creating a list with a name the user has is refused, case-insensitively after trimming	ok
-//utility/mc_fixtures_library/validation_test	T-0048-AC2 duplicate_name: a user's list names are unique T-0048-AC2 renaming to another of the lists is refused; keeping the own name is not	ok
-//utility/mc_fixtures_library/validation_test	T-0048-AC2 lengths count grapheme clusters, as the form does T-0048-AC2 a description of 280 flags is valid, 281 is too long	ok
-//utility/mc_fixtures_library/validation_test	T-0048-AC2 lengths count grapheme clusters, as the form does T-0048-AC2 a name of 60 flags is valid, 61 is too long	ok
-//utility/mc_fixtures_media/bundled_image_resolver_test	T-0018-AC7 image resolution T-0018-AC7: ApiImage JSON round-trips	ok
-//utility/mc_fixtures_media/bundled_image_resolver_test	T-0018-AC7 image resolution T-0018-AC7: every placeholder id resolves to files that exist	ok
-//utility/mc_fixtures_media/bundled_image_resolver_test	T-0018-AC7 image resolution T-0018-AC7: path and variant resolve to a package asset key	ok
-//utility/mc_fixtures_media/bundled_image_resolver_test	T-0018-AC7 image resolution T-0018-AC7: unknown sets, ids and schemes are rejected	ok
-//utility/mc_fixtures_media/media_contract_test	T-0030-AC6: BundledImageResolver is an McImageResolver	ok
-//utility/mc_fixtures_media/media_contract_test	T-0030-AC6: a resolved bundled image is a ResolvedImage	ok
-//utility/mc_l10n_core/l10n_test	T-0025-AC1 de resolves the common strings in German	ok
-//utility/mc_l10n_core/l10n_test	T-0025-AC1 en resolves the English strings	ok
-//utility/mc_l10n_core/l10n_test	T-0025-AC1 en_XA renders the pseudo-localised strings	ok
-//utility/mc_l10n_core/l10n_test	T-0025-AC1 release locales exclude the pseudo-locale (R24)	ok
-//utility/mc_test_steps/analytics_steps_test	T-0053-AC4 no analytics event was tracked	ok
-//utility/mc_test_steps/analytics_steps_test	T-0053-AC4 the analytics event {name} was tracked	ok
-//utility/mc_test_steps/analytics_steps_test	T-0053-AC4 the analytics event {name} was tracked with a table of params	ok
-//utility/mc_test_steps/analytics_steps_test	T-0053-AC4 the screen {name} was tracked	ok
-//utility/mc_test_steps/analytics_steps_test	T-0053-AC4 the screens tracked are {names}, in order	ok
-//utility/mc_test_steps/analytics_steps_test	T-0053-AC4 the steps see nothing while consent is denied	ok
-//utility/mc_test_steps/data_table_test	DataTable tolerates an empty table and short rows	ok
-//utility/mc_test_steps/data_table_test	T-0029-AC4 DataTable keeps the generated const shape	ok
-//utility/mc_test_steps/flag_steps_test	T-0056-AC7 negative controls: no step is the default, another key changes nothing, a wrong type is the default	ok
-//utility/mc_test_steps/flag_steps_test	T-0056-AC7 the flag {key} is {value}: literals and JSON text reach the feature	ok
-//utility/mc_test_steps/overlay_steps_test	T-0058-AC4 I cancel the dialog	ok
-//utility/mc_test_steps/overlay_steps_test	T-0058-AC4 I choose {option} in the sheet	ok
-//utility/mc_test_steps/overlay_steps_test	T-0058-AC4 I choose {option} in the sheet is exact	ok
-//utility/mc_test_steps/overlay_steps_test	T-0058-AC4 I choose {option} in the sheet only taps choice rows	ok
-//utility/mc_test_steps/overlay_steps_test	T-0058-AC4 I confirm the dialog	ok
-//utility/mc_test_steps/overlay_steps_test	T-0058-AC4 the toast {text} is shown	ok
-//utility/mc_test_utils/auth_container_test	T-0039-AC5 a test starts signed out: the previous test signed in	ok
-//utility/mc_test_utils/auth_container_test	T-0039-AC5 the test container carries a signed-in user: sign in, then the bearer reaches the backend	ok
-//utility/mc_test_utils/auth_container_test	T-0041-AC6 the harness records each request with its headers, the bearer the auth interceptor added included	ok
-//utility/mc_test_utils/flags_container_test	T-0056-AC7 a set value is decoded with the flag's codec; a wrong type or a removed value is the default	ok
-//utility/mc_test_utils/flags_container_test	T-0056-AC7 an experiment is its control unless a declared variant is forced	ok
-//utility/mc_test_utils/flags_container_test	T-0056-AC7 the container registers the session's stub as the FeatureFlagsReader and sends no request	ok
-//utility/mc_test_utils/flags_container_test	T-0056-AC7 watch gives the value, then each distinct change, until cancelled	ok
-//utility/mc_test_utils/fonts_test	T-0019-AC1 fonts: McTypeScale renders Inter, not Ahem	ok
-//utility/mc_test_utils/fonts_test	T-0019-AC1 fonts: harness registers the name the app resolves	ok
-//utility/mc_test_utils/formatters_container_test	T-0041-AC4 the test container loads the formatters, as the app's root list does	ok
-//utility/mc_test_utils/golden_test	T-0026-AC4 probe golden dark x1	ok
-//utility/mc_test_utils/golden_test	T-0026-AC4 probe golden dark x2	ok
-//utility/mc_test_utils/golden_test	T-0026-AC4 probe golden highContrast x1	ok
-//utility/mc_test_utils/golden_test	T-0026-AC4 probe golden highContrast x2	ok
-//utility/mc_test_utils/golden_test	T-0026-AC4 probe golden highContrastDark x1	ok
-//utility/mc_test_utils/golden_test	T-0026-AC4 probe golden highContrastDark x2	ok
-//utility/mc_test_utils/golden_test	T-0026-AC4 probe golden light x1	ok
-//utility/mc_test_utils/golden_test	T-0026-AC4 probe golden light x2	ok
-//utility/mc_test_utils/harness_test	MockMonitoring records; createMockMonitoring is fresh	ok
-//utility/mc_test_utils/harness_test	T-0026-AC1 an endpoint with no fixture set fails by route	ok
-//utility/mc_test_utils/harness_test	T-0026-AC1 malformed URLs reach the engine, which answers 400	ok
-//utility/mc_test_utils/harness_test	T-0026-AC1 session is unavailable outside mcTestWidgets	ok
-//utility/mc_test_utils/harness_test	T-0026-AC3 a failed unrouted path is answered, not unmatched	ok
-//utility/mc_test_utils/harness_test	T-0026-AC3 a held request honours cancellation	ok
-//utility/mc_test_utils/harness_test	T-0026-AC3 fail(times: 1) fails once, the retry succeeds	ok
-//utility/mc_test_utils/harness_test	T-0026-AC3 fixture-set scenarios are selectable	ok
-//utility/mc_test_utils/harness_test	T-0026-AC3 hold keeps loading observable until release	ok
-//utility/mc_test_utils/harness_test	T-0032-AC2 recover() ends injected failures on the engine and in the harness, so an unrouted request is reported again	ok
-//utility/mc_test_utils/harness_test	T-0032-AC2 recover() ends the scenario and keeps the store, the traffic and the recorded requests	ok
-//utility/mc_test_utils/harness_test	T-0056-AC6 an unreleased holdNext fails the test too	ok
-//utility/mc_test_utils/harness_test	T-0056-AC6 holdNext holds only the next request: a later one is answered at once, and the held one after release	ok
-//utility/mc_test_utils/harness_test	an unreleased hold fails the test	ok
-//utility/mc_test_utils/harness_test	fail() with a query subset only fails matching requests	ok
-//utility/mc_test_utils/harness_test	fixture set answers; recorded requests and routes	ok
-//utility/mc_test_utils/harness_test	mcSettle outside a session just settles	ok
-//utility/mc_test_utils/harness_test	route syntax and unknown names are rejected	ok
-//utility/mc_test_utils/harness_test	tags: T-/MC- tags go into the name, the rest stay Dart tags	ok
-//utility/mc_test_utils/init_flow_test	T-0026-AC4 initFlow gives the DS theme, en and iOS	ok
-//utility/mc_test_utils/init_flow_test	T-0032-AC4 initFlow in de has Flutter's German strings	ok
-//utility/mc_test_utils/init_flow_test	initFlow honours the session text scale and variant	ok
-//utility/mc_test_utils/init_flow_test	the flow reaches the root monitoring double	ok
-//utility/mc_test_utils/isolation_test	T-0026-AC2 externals need an explicit, unclaimed type	ok
-//utility/mc_test_utils/isolation_test	T-0026-AC2 isolation, first	ok
-//utility/mc_test_utils/isolation_test	T-0026-AC2 isolation, second	ok
-//utility/mc_test_utils/isolation_test	T-0063-AC7 by default the appearance does not follow the account: a change sends nothing and the status stays local	ok
-//utility/mc_test_utils/isolation_test	container initialises once per test	ok
-//utility/mc_test_utils/isolation_test	every root service of the production list is present	ok

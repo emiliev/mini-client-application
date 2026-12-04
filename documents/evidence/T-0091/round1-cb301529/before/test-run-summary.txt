@@ -1,0 +1,2 @@
+Executed 0 out of 429 tests: 429 tests pass.
+test exit=0

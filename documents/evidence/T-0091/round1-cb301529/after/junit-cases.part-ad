@@ -1,0 +1,989 @@
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_long golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_long golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_long golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 sheet_long golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast_action golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast_action golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast_action golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast_action golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast_action golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast_action golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast_action golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast_action golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast_long golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast_long golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast_long golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast_long golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast_long golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast_long golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast_long golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 toast_long golden light x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 tooltip_shown golden dark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 tooltip_shown golden dark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 tooltip_shown golden highContrast x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 tooltip_shown golden highContrast x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 tooltip_shown golden highContrastDark x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 tooltip_shown golden highContrastDark x2	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 tooltip_shown golden light x1	ok
+//utility/mc_ds_overlays/golden_test	T-0058-AC1 tooltip_shown golden light x2	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 keyboard T-0058-AC1 the field and the actions stay above a 300 pt keyboard and take taps	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 keyboard T-0058-AC1 with the keyboard up at 2.0x nothing overflows, the body scrolls and the actions are reachable	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 keyboard T-0058-AC1 with the keyboard up at 3.0x nothing overflows, the body scrolls and the actions are reachable	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 keyboard T-0058-AC1 without a keyboard the sheet sits at the bottom with the safe-area inset	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 a dialog and a sheet lay out under IntrinsicWidth and IntrinsicHeight (no LayoutBuilder, F-0043)	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 a dialog with a very tall body scrolls instead of overflowing	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 a sheet with a very tall body scrolls instead of overflowing	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 choice sheet with long German text at 1.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 choice sheet with long German text at 1.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 choice sheet with long German text at 1.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 choice sheet with long German text at 1.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 choice sheet with long German text at 2.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 choice sheet with long German text at 2.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 choice sheet with long German text at 2.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 choice sheet with long German text at 2.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 choice sheet with long German text at 3.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 choice sheet with long German text at 3.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 choice sheet with long German text at 3.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 choice sheet with long German text at 3.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 destructive dialog with long German text at 1.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 destructive dialog with long German text at 1.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 destructive dialog with long German text at 1.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 destructive dialog with long German text at 1.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 destructive dialog with long German text at 2.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 destructive dialog with long German text at 2.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 destructive dialog with long German text at 2.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 destructive dialog with long German text at 2.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 destructive dialog with long German text at 3.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 destructive dialog with long German text at 3.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 destructive dialog with long German text at 3.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 destructive dialog with long German text at 3.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 dialog with long German text at 1.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 dialog with long German text at 1.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 dialog with long German text at 1.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 dialog with long German text at 1.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 dialog with long German text at 2.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 dialog with long German text at 2.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 dialog with long German text at 2.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 dialog with long German text at 2.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 dialog with long German text at 3.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 dialog with long German text at 3.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 dialog with long German text at 3.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 dialog with long German text at 3.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 menu with long German text at 1.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 menu with long German text at 1.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 menu with long German text at 1.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 menu with long German text at 1.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 menu with long German text at 2.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 menu with long German text at 2.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 menu with long German text at 2.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 menu with long German text at 2.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 menu with long German text at 3.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 menu with long German text at 3.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 menu with long German text at 3.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 menu with long German text at 3.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 sheet with long German text at 1.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 sheet with long German text at 1.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 sheet with long German text at 1.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 sheet with long German text at 1.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 sheet with long German text at 2.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 sheet with long German text at 2.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 sheet with long German text at 2.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 sheet with long German text at 2.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 sheet with long German text at 3.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 sheet with long German text at 3.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 sheet with long German text at 3.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 sheet with long German text at 3.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with action with long German text at 1.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with action with long German text at 1.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with action with long German text at 1.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with action with long German text at 1.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with action with long German text at 2.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with action with long German text at 2.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with action with long German text at 2.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with action with long German text at 2.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with action with long German text at 3.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with action with long German text at 3.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with action with long German text at 3.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with action with long German text at 3.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with long German text at 1.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with long German text at 1.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with long German text at 1.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with long German text at 1.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with long German text at 2.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with long German text at 2.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with long German text at 2.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with long German text at 2.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with long German text at 3.0x dark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with long German text at 3.0x highContrast does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with long German text at 3.0x highContrastDark does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 no overflow T-0058-AC1 toast with long German text at 3.0x light does not overflow	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC1 the sheet body hosts anything T-0058-AC1 McSheet keeps the bottom safe-area inset	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 McMenuButton T-0058-AC2 a disabled item ignores taps and keeps the menu open	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 McMenuButton T-0058-AC2 destructive and disabled rows are styled	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 McMenuButton T-0058-AC2 dismissing the menu reports nothing	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 McMenuButton T-0058-AC2 reports the picked value	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 a sheet that may not be dismissed T-0058-AC2 a dismissible sheet keeps its handle	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 a sheet that may not be dismissed T-0058-AC2 a standalone McSheet keeps its handle	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 a sheet that may not be dismissed T-0058-AC2 with enableDrag: false the handle tap, the screen reader and the barrier leave the sheet open	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 a sheet that may not be dismissed T-0058-AC2 with isDismissible: false the handle tap, the screen reader and the barrier leave the sheet open	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 a sheet that may not be dismissed T-0062-AC4 a handle tap on a sheet whose content has PopScope(canPop: false) leaves it open	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 root and nearest navigator T-0058-AC2 a choice sheet: root by default, nearest on request	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 root and nearest navigator T-0058-AC2 a dialog covers the nested navigator by default	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 root and nearest navigator T-0058-AC2 a dialog with the nearest navigator stays inside it	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 root and nearest navigator T-0058-AC2 a menu: root by default, nearest on request	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 root and nearest navigator T-0058-AC2 a sheet: root by default, nearest on request	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 root and nearest navigator T-0058-AC2 showMcDialog: root by default, nearest on request	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 showMcChoiceSheet T-0058-AC2 a barrier tap answers null	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 showMcChoiceSheet T-0058-AC2 a swipe down answers null	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 showMcChoiceSheet T-0058-AC2 answers the tapped value	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 showMcChoiceSheet T-0058-AC2 shows a check on the current option only	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 showMcChoiceSheet T-0058-AC2 system back answers null	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 showMcChoiceSheet T-0058-AC2 tapping the current option answers it again	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 showMcChoiceSheet T-0058-AC2 the handle dismisses the sheet	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 showMcChoiceSheet T-0058-AC2 the selected option is announced as selected	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 showMcConfirm T-0058-AC2 a barrier tap answers false, not null	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 showMcConfirm T-0058-AC2 a plain confirm is filled in the primary colour	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 showMcConfirm T-0058-AC2 cancel answers false	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 showMcConfirm T-0058-AC2 confirm answers true	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 showMcConfirm T-0058-AC2 destructive draws the confirm outlined in the error colour and still answers true	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 showMcConfirm T-0058-AC2 system back answers false, not null	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 showMcDialog T-0058-AC2 a dialog needs one to three actions	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 showMcDialog T-0058-AC2 a disabled action takes no tap	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 showMcDialog T-0058-AC2 answers the popped value and null on dismiss	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 toasts T-0058-AC2 a second toast replaces the first	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 toasts T-0058-AC2 a toast without an action stays 4 s, with an action 8 s	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 toasts T-0058-AC2 an explicit duration wins	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 toasts T-0058-AC2 the toast action fires once	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 toasts T-0058-AC2 the toast closes through its controller	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC2 toasts T-0062-AC4 a plain toast is still up at 3.9 s and gone after 4.1 s	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 a dialog barrier carries the dismiss label	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 a dialog names its route with the title	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 a screen reader can open the menu and dismiss a sheet through the semantics tap action	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 a sheet names its route and has a dismiss label	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 a tooltip shows on long press and on hover, and is on the child semantics	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 every tap target is at least 44 pt	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) choice sheet dark	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) choice sheet highContrast	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) choice sheet highContrastDark	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) choice sheet light	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) destructive dialog dark	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) destructive dialog highContrast	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) destructive dialog highContrastDark	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) destructive dialog light	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) dialog dark	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) dialog highContrast	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) dialog highContrastDark	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) dialog light	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) menu dark	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) menu highContrast	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) menu highContrastDark	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) menu light	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) sheet dark	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) sheet highContrast	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) sheet highContrastDark	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) sheet light	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) toast dark	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) toast highContrast	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) toast highContrastDark	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) toast light	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) toast with action dark	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) toast with action highContrast	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) toast with action highContrastDark	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 meetsGuideline (tap target, label, contrast) toast with action light	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 the menu button and its rows are named	ok
+//utility/mc_ds_overlays/overlays_test	T-0058-AC3 semantics T-0058-AC3 the toast is a live region	ok
+//utility/mc_ds_theme/golden_test	T-0019-AC1 theme_sheet golden dark x1	ok
+//utility/mc_ds_theme/golden_test	T-0019-AC1 theme_sheet golden dark x2	ok
+//utility/mc_ds_theme/golden_test	T-0019-AC1 theme_sheet golden highContrast x1	ok
+//utility/mc_ds_theme/golden_test	T-0019-AC1 theme_sheet golden highContrast x2	ok
+//utility/mc_ds_theme/golden_test	T-0019-AC1 theme_sheet golden highContrastDark x1	ok
+//utility/mc_ds_theme/golden_test	T-0019-AC1 theme_sheet golden highContrastDark x2	ok
+//utility/mc_ds_theme/golden_test	T-0019-AC1 theme_sheet golden light x1	ok
+//utility/mc_ds_theme/golden_test	T-0019-AC1 theme_sheet golden light x2	ok
+//utility/mc_ds_theme/theme_test	T-0019-AC1 theme: context.mcPalette resolves from the tree	ok
+//utility/mc_ds_theme/theme_test	T-0019-AC1 theme: each variant carries its palette and font	ok
+//utility/mc_ds_theme/theme_test	T-0019-AC1 theme: extension lerp interpolates the palette	ok
+//utility/mc_ds_theme/theme_test	T-0019-AC1 theme: high contrast respects brightness	ok
+//utility/mc_ds_theme/theme_test	T-0019-AC1 theme: mode controller notifies on change only	ok
+//utility/mc_ds_theme/theme_test	T-0019-AC1 theme: variantFor honours high contrast first	ok
+//utility/mc_ds_theme/theme_test	T-0063-AC4 theme: the density is the platform's unless given, and compact when asked for, in every variant	ok
+//utility/mc_ds_tokens/tokens_test	T-0019-AC1 tokens: McPalette has value equality	ok
+//utility/mc_ds_tokens/tokens_test	T-0019-AC1 tokens: dark high contrast is dark and distinct	ok
+//utility/mc_ds_tokens/tokens_test	T-0019-AC1 tokens: every type style resolves to the package font	ok
+//utility/mc_ds_tokens/tokens_test	T-0019-AC1 tokens: palette lerp interpolates colours	ok
+//utility/mc_ds_tokens/tokens_test	T-0019-AC1 tokens: scales are ordered and use the bundled family	ok
+//utility/mc_ds_tokens/tokens_test	T-0019-AC1 tokens: text pairs meet WCAG AA, high contrast meets AAA	ok
+//utility/mc_feature_flow/feature_flow_test	T-0022-AC1 no flowInitializer renders the first page	ok
+//utility/mc_feature_flow/feature_flow_test	T-0022-AC2 a throwing initializer shows Retry and records	ok
+//utility/mc_feature_flow/feature_flow_test	T-0022-AC3 complete(r) calls onComplete once with r	ok
+//utility/mc_feature_flow/feature_flow_test	T-0022-AC4 two flows in an IndexedStack own their controllers	ok
+//utility/mc_feature_flow/feature_flow_test	T-0022-AC5 a filter changed on the list survives push and edge swipe	ok
+//utility/mc_feature_flow/feature_flow_test	T-0022-AC5 an in-place update then an edge swipe keeps state and pages in step	ok
+//utility/mc_feature_flow/feature_flow_test	T-0022-AC5 iOS edge swipe pops a named page and reverts state	ok
+//utility/mc_feature_flow/feature_flow_test	T-0022-AC5 two pushes then two edge swipes restore each level	ok
+//utility/mc_feature_flow/feature_flow_test	T-0022-AC6 an unregistered root import fails naming its type	ok
+//utility/mc_feature_flow/feature_flow_test	T-0022-AC6 debugResolveAll names both types	ok
+//utility/mc_feature_flow/feature_flow_test	T-0056-AC7 a flow builds its first page a frame after it is built itself, so a router observer sees the route first (the order ADR-0012 relies on)	ok
+//utility/mc_feature_flow/feature_flow_test	T-0056-AC7 a nested flow is visible only while the flow around it is: covering the app route or the outer flow's page flips the inner scope (Verifier D3)	ok
+//utility/mc_feature_flow/feature_flow_test	T-0056-AC7 observers watch the flow's own navigator, and are read once	ok
+//utility/mc_feature_flow/feature_flow_test	T-0056-AC7 the scope publishes the flow's route and whether it is current, and a page that depends on it sees each flip	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037 review round T-0037-AC1 a route pushed above the flow does not rebuild the flow navigator	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037 review round T-0037-AC1 an app-root flow whose own outer route holds a local history entry has no button (isFirst, not canPop)	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037 review round T-0037-AC2 outside a flow a history entry that does not imply dismissal gives no back button (as AppBar)	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037 review round T-0037-AC3 an open drawer keeps the DrawerButton while it opens, is open and closes (its own history entry is ignored)	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037 review round T-0037-AC3 an open endDrawer does not turn the leading into a back arrow	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037 review round T-0037-AC3 the first route of a navigator nested in a flow page follows the AppBar default, not the flow root branch	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037-AC1 the button follows the routes below the flow T-0037-AC1 a rebuilt stack [home, flow] under the same flow page key shows the button, which pops back home	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037-AC1 the button follows the routes below the flow T-0037-AC1 removing the route below a pushed flow (removeRoute) removes the button	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037-AC1 the button follows the routes below the flow T-0037-AC1 removing the routes below a pushed flow (page stack) removes the button	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037-AC2 outside any FeatureFlow T-0037-AC2 a first route with a drawer shows the DrawerButton	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037-AC2 outside any FeatureFlow T-0037-AC2 a first route without a drawer builds empty, without an error	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037-AC2 outside any FeatureFlow T-0037-AC2 a pushed route outside a flow keeps the automatic back button	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037-AC3 precedence on the flow root T-0037-AC3 a drawer on a flow that is the app root shows the DrawerButton	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037-AC3 precedence on the flow root T-0037-AC3 a drawer on a pushed flow root shows the DrawerButton, not the back button	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037-AC3 precedence on the flow root T-0037-AC3 a local history entry shows the button even when the flow is the app root	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037-AC3 precedence on the flow root T-0037-AC3 a local history entry wins: back removes the sheet and stays in the flow	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037-AC3 precedence on the flow root T-0037-AC3 flow_builder keeps one PopScope mounted whatever its canPop	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037-AC3 precedence on the flow root T-0037-AC3 otherwise the flow back button shows and leaves the flow	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037-AC3 precedence on the flow root T-0037-AC3 the root button respects the outer route's PopScope	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037-AC4 flow_builder and the gates T-0037-AC4 a FlowBuilder driven by state from its parent accepts the next pop after two pages become one	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037-AC4 flow_builder and the gates T-0037-AC4 a FlowBuilder whose parent swaps its controller accepts the next pop after two pages become one	ok
+//utility/mc_feature_flow/flow_back_button_test	T-0037-AC4 flow_builder and the gates T-0037-AC4 outside any route the widget renders an empty box of its own	ok
+//utility/mc_feature_flow/flow_kit_test	T-0034-AC1 FlowScope.of outside a flow names the problem	ok
+//utility/mc_feature_flow/flow_kit_test	T-0034-AC1 context.di inside BlocProvider.create does not throw and creates the bloc once	ok
+//utility/mc_feature_flow/flow_kit_test	T-0034-AC1 context.di registers no dependency on the scope and a new scope does not recreate the bloc	ok
+//utility/mc_feature_flow/flow_kit_test	T-0034-AC2 a host MaterialLocalizations override survives inside the flow, and the flow still adds its own strings	ok
+//utility/mc_feature_flow/flow_kit_test	T-0034-AC2 a host without core or Flutter delegates gets them from the flow	ok
+//utility/mc_feature_flow/flow_kit_test	T-0034-AC2 changing localizationsDelegates keeps the pushed page and its state	ok
+//utility/mc_feature_flow/flow_kit_test	T-0034-AC2 localizationsDelegates resolve the flow strings in en and de	ok
+//utility/mc_feature_flow/flow_kit_test	T-0034-AC2 provide: is registered before flowInitializer runs	ok
+//utility/mc_feature_flow/flow_kit_test	T-0034-AC2 provide: resolves inside the flow and nowhere outside it	ok
+//utility/mc_feature_flow/flow_kit_test	T-0034-AC2 without localizationsDelegates the host decides	ok
+//utility/mc_feature_flow/flow_kit_test	T-0034-AC6 flowStateOf fails on another state type and outside a flow	ok
+//utility/mc_feature_flow/flow_kit_test	T-0034-AC6 flowStateOf fails when the scope has no controller	ok
+//utility/mc_feature_flow/flow_kit_test	T-0034-AC6 flowStateOf reads the flow state through the controller	ok
+//utility/mc_feature_flow/flow_kit_test	T-0036-AC1 the back button is present after the root page rebuilds under an inner page	ok
+//utility/mc_feature_flow/flow_kit_test	T-0036-AC1 the iOS edge swipe leaves the flow after a state-driven return to the root	ok
+//utility/mc_feature_flow/flow_kit_test	T-0036-AC2 McFlowBackButton on a page that is not the flow root T-0036-AC2 a drawer gives the DrawerButton, not a back button	ok
+//utility/mc_feature_flow/flow_kit_test	T-0036-AC2 McFlowBackButton on a page that is not the flow root T-0036-AC2 a fullscreen dialog gives the CloseButton	ok
+//utility/mc_feature_flow/flow_kit_test	T-0036-AC2 McFlowBackButton on a page that is not the flow root T-0036-AC2 outside any route it is empty	ok
+//utility/mc_feature_flow/flow_kit_test	T-0036-AC2 the flow root page can leave the flow T-0036-AC2 a page pushed inside the flow keeps the automatic back button, which pops that page only	ok
+//utility/mc_feature_flow/flow_kit_test	T-0036-AC2 the flow root page can leave the flow T-0036-AC2 absent when the flow is the root	ok
+//utility/mc_feature_flow/flow_kit_test	T-0036-AC2 the flow root page can leave the flow T-0036-AC2 present when pushed, and tapping it pops the flow	ok
+//utility/mc_feature_flow/flow_navigation_channel_test	T-0035-AC1 a deep link reaches the router while a FeatureFlow is mounted, query and fragment intact, and is answered true	ok
+//utility/mc_feature_flow/flow_navigation_channel_test	T-0035-AC1 the legacy pushRoute message also reaches the router while a flow is mounted	ok
+//utility/mc_feature_flow/flow_navigation_channel_test	T-0035-AC2 a flow nested inside another flow keeps links and popRoute working	ok
+//utility/mc_feature_flow/flow_navigation_channel_test	T-0035-AC2 after the flow is disposed, the replies equal the framework's own	ok
+//utility/mc_feature_flow/flow_navigation_channel_test	T-0035-AC2 an unknown navigation method is answered like the framework does (false) while a flow is mounted	ok
+//utility/mc_feature_flow/flow_navigation_channel_test	T-0035-AC2 popRoute pops a pushed flow page before the router sees it (answered true), and falls through at the flow root	ok
+//utility/mc_feature_flow/framework_navigation_baseline_test	T-0035-AC1 control: a link reaches the router with no flow mounted	ok
+//utility/mc_feature_flow/framework_navigation_baseline_test	T-0035-AC2 baseline: the framework answers the script as recorded, with no flow ever mounted	ok
+//utility/mc_fixtures_characters/characters_test	T-0018-AC6 detail and universe T-0018-AC6: detail by id, 404 for an unknown id	ok
+//utility/mc_fixtures_characters/characters_test	T-0018-AC6 detail and universe T-0018-AC6: ids and paging values are strict decimal digits	ok
+//utility/mc_fixtures_characters/characters_test	T-0018-AC6 detail and universe T-0018-AC6: names are unique and the cast is 1,500	ok
+//utility/mc_fixtures_characters/characters_test	T-0018-AC6 detail and universe T-0018-AC6: scenarios empty and server_error	ok
+//utility/mc_fixtures_characters/characters_test	T-0018-AC6 detail and universe T-0018-AC6: the empty scenario validates like the normal handler	ok
+//utility/mc_fixtures_characters/characters_test	T-0018-AC6 detail and universe T-0018-AC6: the seed changes details but not the catalogue of names	ok
+//utility/mc_fixtures_characters/characters_test	T-0018-AC6 detail and universe T-0067-AC1: every character has 0 to 2 distinct aliases other than its own name and six stats from 1 to 100	ok
+//utility/mc_fixtures_characters/characters_test	T-0018-AC6 detail and universe T-0067-AC1: stats depend on the seed, aliases too	ok
+//utility/mc_fixtures_characters/characters_test	T-0018-AC6 detail and universe T-0067-AC1: the detail serves aliases and six stats, exactly	ok
+//utility/mc_fixtures_characters/characters_test	T-0018-AC6 detail and universe T-0067-AC1: the new fields moved nothing that was served before	ok
+//utility/mc_fixtures_characters/characters_test	T-0018-AC6 detail and universe T-0067-AC1: the synthetic cast serves stats and no aliases, as a function of the index	ok
+//utility/mc_fixtures_characters/characters_test	T-0018-AC6 pagination T-0018-AC6: invalid paging parameters are 400	ok
+//utility/mc_fixtures_characters/characters_test	T-0018-AC6 pagination T-0018-AC6: offset 30 limit 30 is page 2 of 1,500	ok
+//utility/mc_fixtures_characters/characters_test	T-0018-AC6 pagination T-0018-AC6: the last page is short and past the end is empty	ok
+//utility/mc_fixtures_characters/characters_test	T-0018-AC6 pagination T-0018-AC6: the order is stable, sorted and covers every character	ok
+//utility/mc_fixtures_characters/characters_test	T-0018-AC6 search T-0018-AC6: nameStartsWith=spi matches names starting with spi, ignoring case	ok
+//utility/mc_fixtures_characters/characters_test	T-0018-AC6 search T-0018-AC6: orderBy -name reverses and ties break on id	ok
+//utility/mc_fixtures_characters/characters_test	T-0018-AC6 search T-0018-AC6: other prefixes do not leak in (Sparrow is not spi)	ok
+//utility/mc_fixtures_characters/characters_test	T-0071-AC3 the team filter T-0071-AC3: an unknown team matches nothing; an empty one filters nothing; the synthetic cast has no team	ok
+//utility/mc_fixtures_characters/characters_test	T-0071-AC3 the team filter T-0071-AC3: team combines with a name prefix and an order	ok
+//utility/mc_fixtures_characters/characters_test	T-0071-AC3 the team filter T-0071-AC3: team keeps exactly that team, case-insensitively, and counts the matches	ok
+//utility/mc_fixtures_characters/fixture_sets_test	T-0032-AC1 characters.empty answers a well-formed empty page	ok
+//utility/mc_fixtures_characters/fixture_sets_test	T-0032-AC1 synthetic sets keep the list validation	ok
+//utility/mc_fixtures_characters/fixture_sets_test	T-0032-AC1 the fixture sets are characters.default, paged_45, empty	ok
+//utility/mc_fixtures_characters/fixture_sets_test	T-0032-AC5 a synthetic cast past 99 still pages in name order	ok
+//utility/mc_fixtures_characters/fixture_sets_test	T-0032-AC5 a synthetic hero has bundled art and a detail	ok
+//utility/mc_fixtures_characters/fixture_sets_test	T-0032-AC5 characters.paged_45 pages 45 heroes as 30 then 15	ok
+//utility/mc_fixtures_characters/provider_contract_test	T-0018-AC7 images in responses T-0018-AC7: every ApiImage in all 1,500 responses resolves to an existing asset	ok
+//utility/mc_fixtures_characters/provider_contract_test	T-0018-AC7 provider contract snapshots T-0018-AC7: CONTRACT.md documents every route and scenario	ok
+//utility/mc_fixtures_characters/provider_contract_test	T-0018-AC7 provider contract snapshots T-0018-AC7: detail matches its snapshot	ok
+//utility/mc_fixtures_characters/provider_contract_test	T-0018-AC7 provider contract snapshots T-0018-AC7: detail_not_found matches its snapshot	ok
+//utility/mc_fixtures_characters/provider_contract_test	T-0018-AC7 provider contract snapshots T-0018-AC7: list_first_page matches its snapshot	ok
+//utility/mc_fixtures_characters/provider_contract_test	T-0018-AC7 provider contract snapshots T-0018-AC7: list_invalid_limit matches its snapshot	ok
+//utility/mc_fixtures_characters/provider_contract_test	T-0018-AC7 provider contract snapshots T-0018-AC7: list_offset_30 matches its snapshot	ok
+//utility/mc_fixtures_characters/provider_contract_test	T-0018-AC7 provider contract snapshots T-0018-AC7: list_order_desc matches its snapshot	ok
+//utility/mc_fixtures_characters/provider_contract_test	T-0018-AC7 provider contract snapshots T-0018-AC7: list_search_spi matches its snapshot	ok
+//utility/mc_fixtures_characters/provider_contract_test	T-0018-AC7 provider contract snapshots T-0018-AC7: no snapshot file lacks a case	ok
+//utility/mc_fixtures_characters/provider_contract_test	T-0018-AC7 provider contract snapshots T-0018-AC7: the documented nameStartsWith=spi count equals the real one	ok
+//utility/mc_fixtures_characters/provider_contract_test	T-0018-AC7 provider contract snapshots T-0018-AC7: the route manifest, the domain and the scenarios agree	ok
+//utility/mc_fixtures_characters/provider_contract_test	T-0041-AC1 characterArtCount equals the bundled characters art set, so the pure-Dart constant cannot drift	ok
+//utility/mc_fixtures_comics/comics_test	T-0038-AC1 determinism T-0038-AC1: another seed changes the data, not the titles	ok
+//utility/mc_fixtures_comics/comics_test	T-0038-AC1 determinism T-0038-AC1: seed 42 gives byte-identical responses on two backends	ok
+//utility/mc_fixtures_comics/comics_test	T-0038-AC1 determinism T-0038-AC1: seed 42 pins the first comic	ok
+//utility/mc_fixtures_comics/comics_test	T-0038-AC2 details T-0038-AC2: GET /v1/comics/{unknown} is a 404 naming the id	ok
+//utility/mc_fixtures_comics/comics_test	T-0038-AC2 details T-0038-AC2: GET /v1/series/{unknown} is a 404 naming the id	ok
+//utility/mc_fixtures_comics/comics_test	T-0038-AC2 details T-0038-AC2: a comic detail has everything the screen needs	ok
+//utility/mc_fixtures_comics/comics_test	T-0038-AC2 details T-0038-AC2: a series detail lists its comics in issue order	ok
+//utility/mc_fixtures_comics/comics_test	T-0038-AC2 details T-0038-AC2: universe facts hold	ok
+//utility/mc_fixtures_comics/comics_test	T-0038-AC2 paging T-0038-AC2: a bad query value is a 400 naming the parameter	ok
+//utility/mc_fixtures_comics/comics_test	T-0038-AC2 paging T-0038-AC2: characterId returns exactly the comics featuring it	ok
+//utility/mc_fixtures_comics/comics_test	T-0038-AC2 paging T-0038-AC2: equal sort keys break on id, ascending, both ways	ok
+//utility/mc_fixtures_comics/comics_test	T-0038-AC2 paging T-0038-AC2: every order is a total order over all comics	ok
+//utility/mc_fixtures_comics/comics_test	T-0038-AC2 paging T-0038-AC2: the last page is short and past the end is empty	ok
+//utility/mc_fixtures_comics/comics_test	T-0038-AC2 paging T-0038-AC2: the order is stable, sorted and covers every comic	ok
+//utility/mc_fixtures_comics/comics_test	T-0038-AC2 paging T-0038-AC2: title order lists a series by issue number, not text	ok
+//utility/mc_fixtures_comics/comics_test	T-0038-AC2 paging T-0038-AC2: titleStartsWith is a case-insensitive prefix	ok
+//utility/mc_fixtures_comics/comics_test	T-0038-AC2 scenarios T-0038-AC2: comics.empty empties every endpoint	ok
+//utility/mc_fixtures_comics/comics_test	T-0038-AC2 scenarios T-0038-AC2: comics.server_error fails every endpoint with 500	ok
+//utility/mc_fixtures_comics/fixture_sets_test	T-0038-AC2 a synthetic catalogue past 99 still pages in title order	ok
+//utility/mc_fixtures_comics/fixture_sets_test	T-0038-AC2 a synthetic issue has art, a detail and a series	ok
+//utility/mc_fixtures_comics/fixture_sets_test	T-0038-AC2 comics.default serves all three endpoints	ok
+//utility/mc_fixtures_comics/fixture_sets_test	T-0038-AC2 comics.empty is well formed on every endpoint	ok
+//utility/mc_fixtures_comics/fixture_sets_test	T-0038-AC2 comics.paged_45 pages 45 issues as 30 then 15	ok
+//utility/mc_fixtures_comics/fixture_sets_test	T-0038-AC2 comics.server_error answers 500 on every endpoint	ok
+//utility/mc_fixtures_comics/fixture_sets_test	T-0038-AC2 the fixture sets are default, paged_45, empty, server_error	ok
+//utility/mc_fixtures_comics/fixture_sets_test	T-0038-AC2 the server_error set and scenario answer the same body	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 images in responses T-0038-AC3: every cover ApiImage in all responses resolves to an existing asset	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 images in responses T-0038-AC3: the resolver rejects a cover outside the set (negative control)	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 links to the other fixture domains T-0038-AC3: a characterId filter finds a real character's comics	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 links to the other fixture domains T-0038-AC3: a seed other than 42 still links to real characters	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 links to the other fixture domains T-0038-AC3: every characterId a comic references resolves	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 links to the other fixture domains T-0038-AC3: the ID contract constants match the real packages	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 links to the other fixture domains T-0041-AC1 seed 42: every served cast summary equals what the characters domain serves for that id	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 links to the other fixture domains T-0041-AC1 seed 7: every served cast summary equals what the characters domain serves for that id	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 provider contract snapshots T-0038-AC3: CONTRACT.md documents every route, scenario and set	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 provider contract snapshots T-0038-AC3: detail matches its snapshot	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 provider contract snapshots T-0038-AC3: detail_not_found matches its snapshot	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 provider contract snapshots T-0038-AC3: list_by_character matches its snapshot	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 provider contract snapshots T-0038-AC3: list_first_page matches its snapshot	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 provider contract snapshots T-0038-AC3: list_invalid_character_id matches its snapshot	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 provider contract snapshots T-0038-AC3: list_invalid_limit matches its snapshot	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 provider contract snapshots T-0038-AC3: list_offset_40 matches its snapshot	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 provider contract snapshots T-0038-AC3: list_order_release_desc matches its snapshot	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 provider contract snapshots T-0038-AC3: list_title_spi matches its snapshot	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 provider contract snapshots T-0038-AC3: no snapshot file lacks a case	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 provider contract snapshots T-0038-AC3: series_detail matches its snapshot	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 provider contract snapshots T-0038-AC3: series_not_found matches its snapshot	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 provider contract snapshots T-0038-AC3: the documented counts equal the real ones	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 provider contract snapshots T-0038-AC3: the route manifest, the domain and the scenarios agree	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 vocabulary T-0038-AC3: no series title uses a trademarked single word	ok
+//utility/mc_fixtures_comics/provider_contract_test	T-0038-AC3 vocabulary T-0038-AC3: the whole creator pool is reachable, all 10 surnames	ok
+//utility/mc_fixtures_commerce/cart_test	T-0051-AC3 cart arithmetic T-0051-AC3: 20 seeded carts: total = sum of line totals, equal to the oracle	ok
+//utility/mc_fixtures_commerce/cart_test	T-0051-AC3 cart arithmetic T-0051-AC3: the oracle itself is right on a worked example	ok
+//utility/mc_fixtures_commerce/cart_test	T-0051-AC3 cart lines T-0051-AC3: a deal product is charged at its deal price	ok
+//utility/mc_fixtures_commerce/cart_test	T-0051-AC3 cart lines T-0051-AC3: a line holds the quantity it was last set to; 0 removes it; lines keep their order	ok
+//utility/mc_fixtures_commerce/cart_test	T-0051-AC3 cart lines T-0051-AC3: an empty cart is all zeros, and emptying it drops its codes	ok
+//utility/mc_fixtures_commerce/cart_test	T-0051-AC3 cart lines T-0051-AC3: removing codes one at a time or all at once	ok
+//utility/mc_fixtures_commerce/cart_test	T-0051-AC3 promotions and the stacking order, pinned T-0051-AC3: buy-2-get-1 makes the cheapest of every three units free	ok
+//utility/mc_fixtures_commerce/cart_test	T-0051-AC3 promotions and the stacking order, pinned T-0051-AC3: buy-2-get-1 only counts its own category	ok
+//utility/mc_fixtures_commerce/cart_test	T-0051-AC3 promotions and the stacking order, pinned T-0051-AC3: buy-2-get-1 ties go to the earlier line	ok
+//utility/mc_fixtures_commerce/cart_test	T-0051-AC3 promotions and the stacking order, pinned T-0051-AC3: each promotion code is worth the documented amount through the API	ok
+//utility/mc_fixtures_commerce/cart_test	T-0051-AC3 promotions and the stacking order, pinned T-0051-AC3: fixed-off is checked against what is left after the earlier steps	ok
+//utility/mc_fixtures_commerce/cart_test	T-0051-AC3 promotions and the stacking order, pinned T-0051-AC3: fixed-off needs its minimum, reached or exceeded	ok
+//utility/mc_fixtures_commerce/cart_test	T-0051-AC3 promotions and the stacking order, pinned T-0051-AC3: percent-off takes its share of every line, rounded half-up per line	ok
+//utility/mc_fixtures_commerce/cart_test	T-0051-AC3 promotions and the stacking order, pinned T-0051-AC3: the fixed amount is shared by what is left, the odd cents to the largest remainders	ok
+//utility/mc_fixtures_commerce/cart_test	T-0051-AC3 promotions and the stacking order, pinned T-0051-AC3: the fixed minimum is checked after the percent step	ok
+//utility/mc_fixtures_commerce/cart_test	T-0051-AC3 promotions and the stacking order, pinned T-0051-AC3: the stacking order is buy-2-get-1, then percent, then fixed, whatever the order the codes are applied in	ok
+//utility/mc_fixtures_commerce/cart_test	T-0051-AC3 the stacking order through the API T-0051-AC3: a fixed code stops being eligible once a percent code takes the total below its minimum	ok
+//utility/mc_fixtures_commerce/cart_test	T-0051-AC3 the stacking order through the API T-0051-AC3: buy-2-get-1 is not eligible below three units and eligible from three	ok
+//utility/mc_fixtures_commerce/cart_test	T-0051-AC3 the stacking order through the API T-0051-AC3: the minimum of a fixed code is checked after the percent code already on the cart	ok
+//utility/mc_fixtures_commerce/fixture_sets_test	T-0051-AC2: an unknown section is an ArgumentError listing the valid ones	ok
+//utility/mc_fixtures_commerce/fixture_sets_test	T-0051-AC2: commerce.banners_error and store.banners_error answer the same bodies, failing only that section	ok
+//utility/mc_fixtures_commerce/fixture_sets_test	T-0051-AC2: commerce.cart_error and store.cart_error answer the same bodies, failing only that section	ok
+//utility/mc_fixtures_commerce/fixture_sets_test	T-0051-AC2: commerce.categories_error and store.categories_error answer the same bodies, failing only that section	ok
+//utility/mc_fixtures_commerce/fixture_sets_test	T-0051-AC2: commerce.category_products_error and store.category_products_error answer the same bodies, failing only that section	ok
+//utility/mc_fixtures_commerce/fixture_sets_test	T-0051-AC2: commerce.deals_error and store.deals_error answer the same bodies, failing only that section	ok
+//utility/mc_fixtures_commerce/fixture_sets_test	T-0051-AC2: commerce.empty has nothing to show and nothing to buy, but auth and validation work	ok
+//utility/mc_fixtures_commerce/fixture_sets_test	T-0051-AC2: commerce.empty set and scenario answer the same bodies	ok
+//utility/mc_fixtures_commerce/fixture_sets_test	T-0051-AC2: commerce.featured_error and store.featured_error answer the same bodies, failing only that section	ok
+//utility/mc_fixtures_commerce/fixture_sets_test	T-0051-AC2: commerce.server_error answers 500 on every route, with the scenario's body	ok
+//utility/mc_fixtures_commerce/fixture_sets_test	T-0051-AC2: each section failure is its own scenario, none is shared	ok
+//utility/mc_fixtures_commerce/fixture_sets_test	T-0051-AC2: the default set serves every section and the cart	ok
+//utility/mc_fixtures_commerce/fixture_sets_test	T-0051-AC2: the fixture sets are default, empty, server_error and one per section	ok
+//utility/mc_fixtures_commerce/money_test	T-0051-AC3 money is integer cents T-0051-AC3: a full cart of 99 units of the dearest line stays exact	ok
+//utility/mc_fixtures_commerce/money_test	T-0051-AC3 money is integer cents T-0051-AC3: every money value of every response is an int and every money key ends in Cents	ok
+//utility/mc_fixtures_commerce/money_test	T-0051-AC3 money is integer cents T-0051-AC3: no source file of the package uses a double, a rounding call or a division	ok
+//utility/mc_fixtures_commerce/money_test	T-0051-AC3 money is integer cents T-0051-AC3: the deal price is the list price minus the half-up discount	ok
+//utility/mc_fixtures_commerce/money_test	T-0051-AC3 money is integer cents T-0051-AC3: the documented rounding is half-up, on the line, in integers	ok
+//utility/mc_fixtures_commerce/money_test	T-0051-AC3 money is integer cents T-0051-AC3: the scanner finds a double, a mis-named money key and a stray decimal (negative controls)	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 links to the comics domain T-0051-AC5 seed 42: every product id resolves on GET /v1/comics/{id}, with the same title and cover	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 links to the comics domain T-0051-AC5 seed 7: every product id resolves on GET /v1/comics/{id}, with the same title and cover	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 links to the comics domain T-0051-AC5: commerce.empty serves no products while the comics domain still serves its comics	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 links to the comics domain T-0051-AC5: every image the store serves resolves to a bundled asset	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 links to the comics domain T-0051-AC5: the resolver rejects an image outside the set (negative control)	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: CONTRACT.md documents every route, scenario, set, code and promotion	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: banners matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: cart_deal_line matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: cart_empty matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: cart_one_line matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: cart_other_user matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: cart_stacked matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: categories matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: category_invalid_limit matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: category_products matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: category_products_page matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: category_unknown matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: deals matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: deals_error matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: every route, error code and promotion kind has a snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: expired_token matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: featured matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: invalid_body matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: invalid_quantity matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: no snapshot file lacks a case	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: out_of_stock_over matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: out_of_stock_sold_out matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: promo_already_applied matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: promo_buy_2_get_1 matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: promo_empty_cart matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: promo_fixed matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: promo_kind_already_applied matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: promo_minimum_not_met matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: promo_no_matching_items matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: promo_not_applied matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: promo_percent matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: promo_removed_all matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: promo_removed_one matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: put_item matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: put_item_remove matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: the route manifest, the domain and the scenarios agree	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: unauthenticated matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: unknown_product matches its snapshot	ok
+//utility/mc_fixtures_commerce/provider_contract_test	T-0051-AC5 provider contract snapshots T-0051-AC5: unknown_promo matches its snapshot	ok
+//utility/mc_fixtures_commerce/store_test	T-0051-AC1 determinism T-0051-AC1: a different seed changes prices and stock, not ids or titles	ok
+//utility/mc_fixtures_commerce/store_test	T-0051-AC1 determinism T-0051-AC1: no clock or counter leaks into a body (ends-at is the fixed clock)	ok
+//utility/mc_fixtures_commerce/store_test	T-0051-AC1 determinism T-0051-AC1: the same requests give byte-identical bodies (seed 42)	ok
+//utility/mc_fixtures_commerce/store_test	T-0051-AC2 category paging T-0051-AC2: a page past the end is empty, with the total kept	ok
+//utility/mc_fixtures_commerce/store_test	T-0051-AC2 category paging T-0051-AC2: paging is stable and total for every category and several page sizes	ok
+//utility/mc_fixtures_commerce/store_test	T-0051-AC2 category paging T-0051-AC2: the default page is 20 and products belong to the category	ok
+//utility/mc_fixtures_commerce/store_test	T-0051-AC2 sections work on their own T-0051-AC2: banners are 3 to 5, each with a target of a known kind	ok
+//utility/mc_fixtures_commerce/store_test	T-0051-AC2 sections work on their own T-0051-AC2: categories list name, count and image; counts add up to the products	ok
+//utility/mc_fixtures_commerce/store_test	T-0051-AC2 sections work on their own T-0051-AC2: deals show the original and the deal price, both in cents	ok
+//utility/mc_fixtures_commerce/store_test	T-0051-AC2 sections work on their own T-0051-AC2: every section answers 200 with its own key	ok
+//utility/mc_fixtures_commerce/store_test	T-0051-AC2 sections work on their own T-0051-AC2: featured returns 6 products	ok
+//utility/mc_fixtures_commerce/store_test	T-0051-AC2 sections work on their own T-0051-AC2: only the deals route fails with store.deals_error; the others render	ok
+//utility/mc_fixtures_commerce/store_test	T-0051-AC2 sections work on their own T-0051-AC2: store.banners_error fails its routes and nothing else	ok
+//utility/mc_fixtures_commerce/store_test	T-0051-AC2 sections work on their own T-0051-AC2: store.cart_error fails its routes and nothing else	ok
+//utility/mc_fixtures_commerce/store_test	T-0051-AC2 sections work on their own T-0051-AC2: store.categories_error fails its routes and nothing else	ok
+//utility/mc_fixtures_commerce/store_test	T-0051-AC2 sections work on their own T-0051-AC2: store.category_products_error fails its routes and nothing else	ok
+//utility/mc_fixtures_commerce/store_test	T-0051-AC2 sections work on their own T-0051-AC2: store.deals_error fails its routes and nothing else	ok
+//utility/mc_fixtures_commerce/store_test	T-0051-AC2 sections work on their own T-0051-AC2: store.featured_error fails its routes and nothing else	ok
+//utility/mc_fixtures_commerce/store_test	T-0051-AC2 the documented facts of the default set T-0051-AC2: stock, deals and featured sit at the positions CONTRACT.md names	ok
+//utility/mc_fixtures_commerce/store_test	T-0051-AC2: a product category follows the comics series id base	ok
+//utility/mc_fixtures_commerce/validation_test	T-0051-AC4 auth T-0051-AC4: a malformed, expired or refresh token, a wrong scheme or an unknown user is a 401	ok
+//utility/mc_fixtures_commerce/validation_test	T-0051-AC4 auth T-0051-AC4: auth is checked before the product and the body	ok
+//utility/mc_fixtures_commerce/validation_test	T-0051-AC4 auth T-0051-AC4: every cart route answers 401 without a bearer	ok
+//utility/mc_fixtures_commerce/validation_test	T-0051-AC4 auth T-0051-AC4: the store sections need no bearer	ok
+//utility/mc_fixtures_commerce/validation_test	T-0051-AC4 per-user carts that persist until reset() T-0051-AC4: a cart persists across requests	ok
+//utility/mc_fixtures_commerce/validation_test	T-0051-AC4 per-user carts that persist until reset() T-0051-AC4: another user's cart is never visible or touched	ok
+//utility/mc_fixtures_commerce/validation_test	T-0051-AC4 per-user carts that persist until reset() T-0051-AC4: reset() clears every cart	ok
+//utility/mc_fixtures_commerce/validation_test	T-0051-AC4 per-user carts that persist until reset() T-0051-AC4: the empty store keeps its own carts, so no line names a missing product	ok
+//utility/mc_fixtures_commerce/validation_test	T-0051-AC4 per-user carts that persist until reset() T-0051-AC4: the same user with a refreshed token keeps the cart	ok
+//utility/mc_fixtures_commerce/validation_test	T-0051-AC4 typed codes T-0051-AC4: DELETE promo with a blank code is invalid_parameter (400)	ok
+//utility/mc_fixtures_commerce/validation_test	T-0051-AC4 typed codes T-0051-AC4: an overlong or zero-padded product id is unknown_product, never a 500	ok
+//utility/mc_fixtures_commerce/validation_test	T-0051-AC4 typed codes T-0051-AC4: invalid_body (400) for a body that is not an object	ok
+//utility/mc_fixtures_commerce/validation_test	T-0051-AC4 typed codes T-0051-AC4: invalid_quantity (400) outside 0 to 99 or not a whole number	ok
+//utility/mc_fixtures_commerce/validation_test	T-0051-AC4 typed codes T-0051-AC4: out_of_stock (409) above the stock, with the stock named	ok
+//utility/mc_fixtures_commerce/validation_test	T-0051-AC4 typed codes T-0051-AC4: promo_not_applicable (409) names its reason and changes nothing	ok
+//utility/mc_fixtures_commerce/validation_test	T-0051-AC4 typed codes T-0051-AC4: unknown_product (404) for an id that is not sold	ok
+//utility/mc_fixtures_commerce/validation_test	T-0051-AC4 typed codes T-0051-AC4: unknown_promo (404), and codes are trimmed and case-insensitive	ok
+//utility/mc_fixtures_discovery/fixture_sets_test	T-0043-AC4 discovery.default serves both endpoints	ok
+//utility/mc_fixtures_discovery/fixture_sets_test	T-0043-AC4 discovery.empty is well formed on both endpoints	ok
+//utility/mc_fixtures_discovery/fixture_sets_test	T-0043-AC4 discovery.empty still validates like the real handler	ok
+//utility/mc_fixtures_discovery/fixture_sets_test	T-0043-AC4 discovery.server_error answers 500 on every endpoint	ok
+//utility/mc_fixtures_discovery/fixture_sets_test	T-0043-AC4 the default domain declares exactly the two scenarios	ok
+//utility/mc_fixtures_discovery/fixture_sets_test	T-0043-AC4 the empty set and scenario answer the same bodies	ok
+//utility/mc_fixtures_discovery/fixture_sets_test	T-0043-AC4 the fixture sets are default, empty, server_error	ok
+//utility/mc_fixtures_discovery/fixture_sets_test	T-0043-AC4 the server_error set and scenario answer the same body	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 images in responses T-0043-AC3: every thumbnail in the results resolves to an existing asset	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 images in responses T-0043-AC3: the resolver rejects a thumbnail outside the set (negative control)	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 links to the other fixture domains T-0043-AC3 seed 42: every result id resolves on its own domain's detail endpoint, with the same title and image	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 links to the other fixture domains T-0043-AC3 seed 7: every result id resolves on its own domain's detail endpoint, with the same title and image	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 links to the other fixture domains T-0043-AC3: no title is shared between two ids of one type	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 links to the other fixture domains T-0043-AC3: the index covers every character and comic exactly once, by its exact title	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 provider contract snapshots T-0043-AC3: CONTRACT.md documents every route, scenario and set	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 provider contract snapshots T-0043-AC3: no snapshot file lacks a case	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 provider contract snapshots T-0043-AC3: search_comic_only matches its snapshot	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 provider contract snapshots T-0043-AC3: search_diacritics matches its snapshot	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 provider contract snapshots T-0043-AC3: search_exact_character matches its snapshot	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 provider contract snapshots T-0043-AC3: search_invalid_limit matches its snapshot	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 provider contract snapshots T-0043-AC3: search_invalid_types matches its snapshot	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 provider contract snapshots T-0043-AC3: search_missing_query matches its snapshot	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 provider contract snapshots T-0043-AC3: search_no_match matches its snapshot	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 provider contract snapshots T-0043-AC3: search_spi matches its snapshot	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 provider contract snapshots T-0043-AC3: search_substring matches its snapshot	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 provider contract snapshots T-0043-AC3: search_too_short matches its snapshot	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 provider contract snapshots T-0043-AC3: search_word_prefix matches its snapshot	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 provider contract snapshots T-0043-AC3: suggestions_none matches its snapshot	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 provider contract snapshots T-0043-AC3: suggestions_spi matches its snapshot	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 provider contract snapshots T-0043-AC3: suggestions_too_short matches its snapshot	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 provider contract snapshots T-0043-AC3: the documented counts equal the real ones	ok
+//utility/mc_fixtures_discovery/provider_contract_test	T-0043-AC3 provider contract snapshots T-0043-AC3: the route manifest, the domain and the scenarios agree	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 folding T-0043-AC2: a query with other case or marks finds the title	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 folding T-0043-AC2: an entry with an unknown type is refused	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 folding T-0043-AC2: case and diacritics are ignored	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 folding T-0043-AC2: comma-below, Vietnamese and Extended Additional fold	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 folding T-0043-AC2: whitespace runs collapse and the ends are trimmed	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 index T-0043-AC2: an entry serialises without a missing subtitle	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 index T-0043-AC2: the empty index matches nothing	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 index T-0043-AC2: types filter keeps only the asked types	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 tie-breaks T-0043-AC2: the order does not depend on the input order	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 tie-breaks T-0043-AC2: the same title and type is ordered by id	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 tie-breaks T-0043-AC2: the same title in two types puts characters first	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 tie-breaks T-0043-AC2: the title is compared as written (case counts)	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 tie-breaks T-0043-AC2: within a tier the title decides, not the id	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 tiers T-0043-AC2: a non-BMP letter before the match is not a boundary	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 tiers T-0043-AC2: a word boundary is any non-letter, non-digit	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 tiers T-0043-AC2: all four tiers in one search come out in tier order	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 tiers T-0043-AC2: exact ranks before prefix, though its title sorts later	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 tiers T-0043-AC2: matchTier classifies the four tiers	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 tiers T-0043-AC2: prefix ranks before word-prefix, though its title sorts later	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 tiers T-0043-AC2: the query may span words ("amber chr")	ok
+//utility/mc_fixtures_discovery/ranking_test	T-0043-AC2 tiers T-0043-AC2: word-prefix ranks before substring, though its title sorts later	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC1 determinism T-0043-AC1: seed 42 gives byte-identical responses on two backends	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC1 determinism T-0043-AC1: the seed changes only what depends on it	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC2 ranking through the endpoint T-0043-AC2: "amber chronicles #1" is ranked like the independent oracle (tier, title, id) in both groups	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC2 ranking through the endpoint T-0043-AC2: "ber" is ranked like the independent oracle (tier, title, id) in both groups	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC2 ranking through the endpoint T-0043-AC2: "chron" is ranked like the independent oracle (tier, title, id) in both groups	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC2 ranking through the endpoint T-0043-AC2: "co" is ranked like the independent oracle (tier, title, id) in both groups	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC2 ranking through the endpoint T-0043-AC2: "spi" is ranked like the independent oracle (tier, title, id) in both groups	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC2 ranking through the endpoint T-0043-AC2: "war" is ranked like the independent oracle (tier, title, id) in both groups	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC2 ranking through the endpoint T-0043-AC2: P1-10 AC5 a curated name returns hits from both domains, ranked the same way every time	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC2 ranking through the endpoint T-0043-AC2: a group is present, with total 0, when nothing matches	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC2 ranking through the endpoint T-0043-AC2: a result has id, type, title, subtitle and thumbnail	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC2 ranking through the endpoint T-0043-AC2: all four tiers show up in order on the real data	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC2 ranking through the endpoint T-0043-AC2: case, diacritics and padding in q do not change the results	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC2 ranking through the endpoint T-0043-AC2: groups keep the fixed order whatever order types asks	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC2 ranking through the endpoint T-0043-AC2: q=spi gives character then comic groups, all matching	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC2 ranking through the endpoint T-0043-AC2: the facts CONTRACT.md lists for seed 42 hold	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC2 suggestions T-0043-AC2: suggestions come from both domains when both match	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC2 suggestions T-0043-AC2: the top 5 titles across types match the oracle	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC2 tie-breaks through the endpoint T-0043-AC2: same-tier results go by title, then id, then type	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC2 tie-breaks through the endpoint T-0043-AC2: suggestions rank across types by tier, title and type	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC2 tie-breaks through the endpoint T-0043-AC2: suggestions stop at five and skip repeated titles	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: /v1/search is 400 query_too_short	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: /v1/search/suggestions is 400 query_too_short	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: /v1/search/suggestions?q=%CC%81%CC%81 is 400 query_too_short	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: /v1/search/suggestions?q=a is 400 query_too_short	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: /v1/search/suggestions?q=e%CC%81 is 400 query_too_short	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: /v1/search?q= is 400 query_too_short	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: /v1/search?q=%20%20%20 is 400 query_too_short	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: /v1/search?q=%20%CC%81%20 is 400 query_too_short	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: /v1/search?q=%20s%20 is 400 query_too_short	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: /v1/search?q=%C3%A9 is 400 query_too_short	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: /v1/search?q=%CC%81%CC%81 is 400 query_too_short	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: /v1/search?q=e%CC%81 is 400 query_too_short	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: /v1/search?q=s is 400 query_too_short	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: a path outside the domain is the engine's 404	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: limit 1 and 100 are accepted and apply per group	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: limit="" is 400 invalid_parameter	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: limit="%2B5" is 400 invalid_parameter	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: limit="-1" is 400 invalid_parameter	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: limit="0" is 400 invalid_parameter	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: limit="0x10" is 400 invalid_parameter	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: limit="1.5" is 400 invalid_parameter	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: limit="101" is 400 invalid_parameter	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: limit="x" is 400 invalid_parameter	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: the first problem reported is q, then types, then limit	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: the library entries serve only matching types	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: two characters are enough, counted after trimming	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: types="" is 400 invalid_parameter	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: types="," is 400 invalid_parameter	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: types="Character" is 400 invalid_parameter	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: types="character,film" is 400 invalid_parameter	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: types="comic," is 400 invalid_parameter	ok
+//utility/mc_fixtures_discovery/search_test	T-0043-AC4 validation T-0043-AC4: types="film" is 400 invalid_parameter	ok
+//utility/mc_fixtures_editorial/determinism_test	T-0060-AC1 determinism T-0060-AC1: a round has 10 questions of the asked category and difficulty, none twice, over 200 seeds	ok
+//utility/mc_fixtures_editorial/determinism_test	T-0060-AC1 determinism T-0060-AC1: a round of category all mixes the categories	ok
+//utility/mc_fixtures_editorial/determinism_test	T-0060-AC1 determinism T-0060-AC1: another backend seed has other questions but the same shape and ids	ok
+//utility/mc_fixtures_editorial/determinism_test	T-0060-AC1 determinism T-0060-AC1: every question has 4 distinct choices c1 to c4 and exactly one is correct	ok
+//utility/mc_fixtures_editorial/determinism_test	T-0060-AC1 determinism T-0060-AC1: over 1000 seeded rounds each position of the correct choice is 20 to 30 percent	ok
+//utility/mc_fixtures_editorial/determinism_test	T-0060-AC1 determinism T-0060-AC1: rounds for seeds 42 and 43 differ	ok
+//utility/mc_fixtures_editorial/determinism_test	T-0060-AC1 determinism T-0060-AC1: seed 42 gives byte-identical bodies, on one backend and on a fresh one, for every category and difficulty	ok
+//utility/mc_fixtures_editorial/determinism_test	T-0060-AC1 determinism T-0060-AC1: the bank holds at least 120 questions, 24 per template, with every (category, difficulty) pool at least 10 deep	ok
+//utility/mc_fixtures_editorial/determinism_test	T-0060-AC1 determinism T-0060-AC1: the cached questions cannot be changed	ok
+//utility/mc_fixtures_editorial/determinism_test	T-0060-AC1 determinism T-0060-AC1: the choice order follows the round seed (one question is shown in several orders)	ok
+//utility/mc_fixtures_editorial/determinism_test	T-0060-AC1 determinism T-0060-AC1: the round seed changes the questions and the round id	ok
+//utility/mc_fixtures_editorial/fixture_sets_test	T-0060-AC4 the empty scenario is empty even after the default set was used, and switching it off restores the default	ok
+//utility/mc_fixtures_editorial/fixture_sets_test	T-0060-AC4 the empty set and scenario answer the same bodies	ok
+//utility/mc_fixtures_editorial/fixture_sets_test	T-0060-AC4 the fixture sets are default, empty, server_error	ok
+//utility/mc_fixtures_editorial/fixture_sets_test	T-0060-AC4 the server_error set and scenario answer the same body	ok
+//utility/mc_fixtures_editorial/fixture_sets_test	T-0060-AC4 the slow scenario covers all four routes, 2 s each	ok
+//utility/mc_fixtures_editorial/fixture_sets_test	T-0060-AC4 trivia.default serves the categories, rounds and seeded bests	ok
+//utility/mc_fixtures_editorial/fixture_sets_test	T-0060-AC4 trivia.empty has no categories and no rounds, but auth and validation work	ok
+//utility/mc_fixtures_editorial/fixture_sets_test	T-0060-AC4 trivia.server_error answers 500 on every route	ok
+//utility/mc_fixtures_editorial/fixture_sets_test	T-0060-AC4 trivia.slow answers normally after the extra delay, and a shorter receive timeout times out	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 categories T-0060-AC4: the bank has the shape the contract states	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 categories T-0060-AC4: the categories list their question counts	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 images resolve to bundled assets T-0060-AC4: every question image and category image resolves	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 images resolve to bundled assets T-0060-AC4: the resolver rejects an image outside the set (negative control)	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: CONTRACT.md documents every route, scenario, set, error code and template	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: answer_count_mismatch matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: best matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: best_other_user matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: categories matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: duplicate_answer matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: every route and every error code has a snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: expired_token matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: invalid_body matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: invalid_elapsed matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: no snapshot file lacks a case	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: result_below_seeded_best matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: result_hard_time_bonus matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: result_hint matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: result_mixed_streaks matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: result_zero_first_for_collector matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: round_all_easy_42 matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: round_characters_medium_1 matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: round_comics_hard_max_seed matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: round_creators_easy_0 matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: round_invalid_difficulty matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: round_invalid_seed matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: round_unknown_category matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: the route manifest, the domain and the scenarios agree	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: too_many_hints matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: unauthenticated matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: unknown_choice matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: unknown_question matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 provider contract snapshots T-0060-AC4: unknown_round matches its snapshot	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 the facts agree with the endpoints (backend seed 4) T-0060-AC4 seed 4: a served round is made of bank questions	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 the facts agree with the endpoints (backend seed 4) T-0060-AC4 seed 4: each question's image is its subject's own picture	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 the facts agree with the endpoints (backend seed 4) T-0060-AC4 seed 4: every one of the bank's questions is true on the characters and comics endpoints	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 the facts agree with the endpoints (backend seed 4) T-0060-AC4 seed 4: the checker catches a false fact (negative control)	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 the facts agree with the endpoints (backend seed 4) T-0064-AC3 seed 4: a question about one comic names it on the wire (comicId), and that comic exists	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 the facts agree with the endpoints (backend seed 42) T-0060-AC4 seed 42: a served round is made of bank questions	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 the facts agree with the endpoints (backend seed 42) T-0060-AC4 seed 42: each question's image is its subject's own picture	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 the facts agree with the endpoints (backend seed 42) T-0060-AC4 seed 42: every one of the bank's questions is true on the characters and comics endpoints	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 the facts agree with the endpoints (backend seed 42) T-0060-AC4 seed 42: the checker catches a false fact (negative control)	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 the facts agree with the endpoints (backend seed 42) T-0064-AC3 seed 42: a question about one comic names it on the wire (comicId), and that comic exists	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 the facts agree with the endpoints (backend seed 7) T-0060-AC4 seed 7: a served round is made of bank questions	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 the facts agree with the endpoints (backend seed 7) T-0060-AC4 seed 7: each question's image is its subject's own picture	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 the facts agree with the endpoints (backend seed 7) T-0060-AC4 seed 7: every one of the bank's questions is true on the characters and comics endpoints	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 the facts agree with the endpoints (backend seed 7) T-0060-AC4 seed 7: the checker catches a false fact (negative control)	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4 the facts agree with the endpoints (backend seed 7) T-0064-AC3 seed 7: a question about one comic names it on the wire (comicId), and that comic exists	ok
+//utility/mc_fixtures_editorial/provider_contract_test	T-0060-AC4: every first-comic question is about a character with at least two comics, over 12 backend seeds	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: boundaries and rules T-0060-AC2: a claimed score in the request is never read	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: boundaries and rules T-0060-AC2: easy a wrong answer at the limit is a timeout and one just inside is wrong	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: boundaries and rules T-0060-AC2: easy correct at 0 ms (limit 20000) is correct, 150 points	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: boundaries and rules T-0060-AC2: easy correct at 19999 ms (limit 20000) is correct, 100 points	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: boundaries and rules T-0060-AC2: easy correct at 20000 ms (limit 20000) is timeout, 0 points	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: boundaries and rules T-0060-AC2: easy correct at 20001 ms (limit 20000) is timeout, 0 points	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: boundaries and rules T-0060-AC2: hard a wrong answer at the limit is a timeout and one just inside is wrong	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: boundaries and rules T-0060-AC2: hard correct at 0 ms (limit 10000) is correct, 150 points	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: boundaries and rules T-0060-AC2: hard correct at 10000 ms (limit 10000) is timeout, 0 points	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: boundaries and rules T-0060-AC2: hard correct at 10001 ms (limit 10000) is timeout, 0 points	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: boundaries and rules T-0060-AC2: hard correct at 9999 ms (limit 10000) is correct, 100 points	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: boundaries and rules T-0060-AC2: medium a wrong answer at the limit is a timeout and one just inside is wrong	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: boundaries and rules T-0060-AC2: medium correct at 0 ms (limit 15000) is correct, 150 points	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: boundaries and rules T-0060-AC2: medium correct at 14999 ms (limit 15000) is correct, 100 points	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: boundaries and rules T-0060-AC2: medium correct at 15000 ms (limit 15000) is timeout, 0 points	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: boundaries and rules T-0060-AC2: medium correct at 15001 ms (limit 15000) is timeout, 0 points	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: boundaries and rules T-0060-AC2: the constants of the rules are 100, 50 and 25	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: boundaries and rules T-0060-AC2: the order of the answers array does not matter; the streak follows the round order	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: boundaries and rules T-0060-AC2: the same answers on every category and difficulty score the same	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: boundaries and rules T-0060-AC2: the time bonus floors, at every step of a medium round	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: the oracle against the server T-0060-AC2: 50 seeded rounds with random answers and timings give the oracle's score and correct count	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: the oracle against the server T-0060-AC2: the oracle itself matches hand-computed values	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: the worked examples of CONTRACT.md T-0060-AC2: CONTRACT.md has at least 8 worked examples	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: the worked examples of CONTRACT.md T-0060-AC2: E1 easy C0 W0x9 scores 150 (1 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: the worked examples of CONTRACT.md T-0060-AC2: E10 easy N0x10 scores 0 (0 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: the worked examples of CONTRACT.md T-0060-AC2: E11 easy C0 C0 W0x8 scores 325 (2 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: the worked examples of CONTRACT.md T-0060-AC2: E12 easy C0 C0 C0 W0 C0 C0 N0 C0 C0 C0 scores 1375 (8 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: the worked examples of CONTRACT.md T-0060-AC2: E13 easy C0x10 scores 2625 (10 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: the worked examples of CONTRACT.md T-0060-AC2: E14 hard C1000 C2000 C3000 W0x7 scores 495 (3 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: the worked examples of CONTRACT.md T-0060-AC2: E15 medium C14999x10 scores 2125 (10 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: the worked examples of CONTRACT.md T-0060-AC2: E16 easy C0 C20000 C0 C0 W0x6 scores 475 (3 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: the worked examples of CONTRACT.md T-0060-AC2: E17 easy C0 C0 W19999 C0 W0x6 scores 475 (3 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: the worked examples of CONTRACT.md T-0060-AC2: E2 easy C5000 W0x9 scores 137 (1 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: the worked examples of CONTRACT.md T-0060-AC2: E3 easy C10000 W0x9 scores 125 (1 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: the worked examples of CONTRACT.md T-0060-AC2: E4 easy C19999 W0x9 scores 100 (1 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: the worked examples of CONTRACT.md T-0060-AC2: E5 easy C20000 W0x9 scores 0 (0 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: the worked examples of CONTRACT.md T-0060-AC2: E6 easy C20001 W0x9 scores 0 (0 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: the worked examples of CONTRACT.md T-0060-AC2: E7 medium C7000 W0x9 scores 126 (1 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: the worked examples of CONTRACT.md T-0060-AC2: E8 hard C3333 W0x9 scores 133 (1 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0060-AC2 scoring: the worked examples of CONTRACT.md T-0060-AC2: E9 easy W0x10 scores 0 (0 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0064-AC6 scoring: the hint examples of CONTRACT.md T-0064-AC6: CONTRACT.md has 5 hint examples, and still 17 scoring examples	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0064-AC6 scoring: the hint examples of CONTRACT.md T-0064-AC6: H1 easy C0h W0x9 scores 100 (1 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0064-AC6 scoring: the hint examples of CONTRACT.md T-0064-AC6: H2 easy C0 C0h C0 W0x7 scores 475 (3 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0064-AC6 scoring: the hint examples of CONTRACT.md T-0064-AC6: H3 easy W0h C0 W0x8 scores 150 (1 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0064-AC6 scoring: the hint examples of CONTRACT.md T-0064-AC6: H4 hard C9999h W0x9 scores 50 (1 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0064-AC6 scoring: the hint examples of CONTRACT.md T-0064-AC6: H5 easy N0h C0x9 scores 2250 (9 correct)	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0064-AC6 scoring: the hint examples of CONTRACT.md T-0064-AC6: a hint of false scores as no hint	ok
+//utility/mc_fixtures_editorial/scoring_test	T-0064-AC6 scoring: the hint examples of CONTRACT.md T-0064-AC6: the hint penalty is 50 and the hint is once per round	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 auth T-0060-AC3: GET /v1/me/trivia/best with empty bearer is 401	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 auth T-0060-AC3: GET /v1/me/trivia/best with expired token is 401	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 auth T-0060-AC3: GET /v1/me/trivia/best with garbage is 401	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 auth T-0060-AC3: GET /v1/me/trivia/best with no bearer is 401	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 auth T-0060-AC3: GET /v1/me/trivia/best with refresh token is 401	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 auth T-0060-AC3: GET /v1/me/trivia/best with unknown user is 401	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 auth T-0060-AC3: GET /v1/me/trivia/best with wrong scheme is 401	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 auth T-0060-AC3: POST /v1/me/trivia/results with empty bearer is 401	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 auth T-0060-AC3: POST /v1/me/trivia/results with expired token is 401	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 auth T-0060-AC3: POST /v1/me/trivia/results with garbage is 401	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 auth T-0060-AC3: POST /v1/me/trivia/results with no bearer is 401	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 auth T-0060-AC3: POST /v1/me/trivia/results with refresh token is 401	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 auth T-0060-AC3: POST /v1/me/trivia/results with unknown user is 401	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 auth T-0060-AC3: POST /v1/me/trivia/results with wrong scheme is 401	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 auth T-0060-AC3: a 401 stores nothing	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 auth T-0060-AC3: auth is checked before the body	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 results are per user and persist until reset T-0060-AC3: a first result of 0 is not a new best but is listed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 results are per user and persist until reset T-0060-AC3: against a seeded best, only a higher score is new	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 results are per user and persist until reset T-0060-AC3: bests persist across requests and clients until reset	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 results are per user and persist until reset T-0060-AC3: isNewBest is true only on a strictly higher score	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 results are per user and persist until reset T-0060-AC3: one user's results are never visible to another	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 results are per user and persist until reset T-0060-AC3: the best is per category and shared by the difficulties of a category	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 results are per user and persist until reset T-0060-AC3: the best list is sorted by category	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 results are per user and persist until reset T-0060-AC3: the default set starts u-100 with two bests and u-101 with none	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: a rejected request is a 400 with no questions	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: category " all" is unknown_category	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: category "" is unknown_category	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: category "ALL" is unknown_category	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: category "All" is unknown_category	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: category "comic" is unknown_category	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: category "nope" is unknown_category	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: category missing is unknown_category	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: difficulty "" is invalid_difficulty	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: difficulty "EASY" is invalid_difficulty	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: difficulty "Easy" is invalid_difficulty	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: difficulty "all" is invalid_difficulty	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: difficulty "extreme" is invalid_difficulty	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: difficulty missing is invalid_difficulty	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: seed " 5" is invalid_seed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: seed "" is invalid_seed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: seed "+5" is invalid_seed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: seed "-1" is invalid_seed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: seed "007" is invalid_seed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: seed "0x10" is invalid_seed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: seed "1e3" is invalid_seed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: seed "2147483648" is invalid_seed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: seed "4.5" is invalid_seed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: seed "5 " is invalid_seed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: seed "99999999999999999999" is invalid_seed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: seed "abc" is invalid_seed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: seed 0 is accepted	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: seed 1 is accepted	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: seed 2147483647 is accepted	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: seed 42 is accepted	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: seed missing is invalid_seed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: the checks run in the order category, difficulty, seed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: the rounds and categories routes need no bearer	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of GET rounds T-0060-AC3: the unknown_category message lists the categories	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: 0 answers is answer_count_mismatch	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: 1 answers is answer_count_mismatch	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: 11 answers is answer_count_mismatch	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: 20 answers is answer_count_mismatch	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: 9 answers is answer_count_mismatch	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: a choice that is not one of the question's is unknown_choice	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: a choiceID key of the wrong case is invalid_body	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: a list is invalid_body	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: a numeric choiceId is invalid_body	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: a numeric roundId is invalid_body	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: a question of another round is unknown_question	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: a question that is not in the round is unknown_question	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: a rejected result changes nothing	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: a round that was never requested can be scored	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: a string is invalid_body	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: an answer that is not an object is invalid_body	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: an answer with no choiceId key is invalid_body	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: an answer with no questionId is invalid_body	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: answering a question twice is duplicate_answer	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: answers not a list is invalid_body	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: elapsedMs 0 and a huge value are accepted	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: elapsedMs a boolean is invalid_elapsed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: elapsedMs a decimal is invalid_elapsed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: elapsedMs a string is invalid_elapsed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: elapsedMs is checked for an unanswered question too	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: elapsedMs negative is invalid_elapsed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: elapsedMs null is invalid_elapsed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: elapsedMs very negative is invalid_elapsed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: no answers is invalid_body	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: no body is invalid_body	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: no roundId is invalid_body	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: roundId " r-all-easy-42" is unknown_round	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: roundId "" is unknown_round	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: roundId "R-all-easy-42" is unknown_round	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: roundId "nope" is unknown_round	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: roundId "r-all-easy" is unknown_round	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: roundId "r-all-easy-" is unknown_round	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: roundId "r-all-easy--1" is unknown_round	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: roundId "r-all-easy-007" is unknown_round	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: roundId "r-all-easy-2147483648" is unknown_round	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: roundId "r-all-easy-42 " is unknown_round	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: roundId "r-all-easy-42-extra" is unknown_round	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: roundId "r-all-extreme-42" is unknown_round	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: roundId "r-nothing-easy-42" is unknown_round	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0060-AC3: the checks run in order: body, round, count, question, duplicate, choice, elapsed	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0064-AC6: a hint that is a number is invalid_body	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0064-AC6: a hint that is a string is invalid_body	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0064-AC6: a hint that is null is invalid_body	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0064-AC6: too_many_hints comes after invalid_elapsed, and a rejected hint changes nothing	ok
+//utility/mc_fixtures_editorial/validation_test	T-0060-AC3 validation of POST results T-0064-AC6: two hinted answers are too_many_hints; one, or a hint of false, is accepted	ok
+//utility/mc_fixtures_library/fixture_sets_test	T-0047-AC4 library.default seeds lists for both users	ok
+//utility/mc_fixtures_library/fixture_sets_test	T-0047-AC4 library.empty has no lists, but auth and writes work	ok
+//utility/mc_fixtures_library/fixture_sets_test	T-0047-AC4 library.server_error answers 500 on every route	ok
+//utility/mc_fixtures_library/fixture_sets_test	T-0047-AC4 switching library.empty off never aliases a created id onto a seeded list	ok
+//utility/mc_fixtures_library/fixture_sets_test	T-0047-AC4 the empty scenario is empty even after the default set was used	ok
+//utility/mc_fixtures_library/fixture_sets_test	T-0047-AC4 the empty set and scenario answer the same bodies	ok
+//utility/mc_fixtures_library/fixture_sets_test	T-0047-AC4 the fixture sets are default, empty, server_error	ok
+//utility/mc_fixtures_library/fixture_sets_test	T-0047-AC4 the server_error set and scenario answer the same body	ok
+//utility/mc_fixtures_library/library_test	T-0047-AC1 determinism T-0047-AC1 replaying after reset() gives the same bytes	ok
+//utility/mc_fixtures_library/library_test	T-0047-AC1 determinism T-0047-AC1 the same requests give byte-identical responses for seed 42	ok
+//utility/mc_fixtures_library/library_test	T-0047-AC2 CRUD T-0047-AC2 GET one returns the items as comic summaries in order	ok
+//utility/mc_fixtures_library/library_test	T-0047-AC2 CRUD T-0047-AC2 a user creates lists that only that user sees	ok
+//utility/mc_fixtures_library/library_test	T-0047-AC2 CRUD T-0047-AC2 create returns 201 with an id and the list then appears in GET /v1/me/lists	ok
+//utility/mc_fixtures_library/library_test	T-0047-AC2 CRUD T-0047-AC2 delete removes the list	ok
+//utility/mc_fixtures_library/library_test	T-0047-AC2 CRUD T-0047-AC2 every write persists until reset(), which restores the seed	ok
+//utility/mc_fixtures_library/library_test	T-0047-AC2 CRUD T-0047-AC2 reordering keeps exactly the submitted order	ok
+//utility/mc_fixtures_library/library_test	T-0047-AC2 CRUD T-0047-AC2 the default set seeds the two users with 0 to 3 lists each	ok
+//utility/mc_fixtures_library/library_test	T-0047-AC2 CRUD T-0047-AC2 the most recently edited list sorts first	ok
+//utility/mc_fixtures_library/library_test	T-0047-AC2 CRUD T-0047-AC2 update persists name, description and visibility, and keeps the items	ok
+//utility/mc_fixtures_library/library_test	T-0047-AC2 CRUD T-0047-AC2 user A lists are invisible to user B (404) on every route	ok
+//utility/mc_fixtures_library/library_test	T-0047-AC3 auth T-0047-AC3 a non-bearer scheme is 401 on every route, whatever the body	ok
+//utility/mc_fixtures_library/library_test	T-0047-AC3 auth T-0047-AC3 a refresh token as bearer is 401 on every route, whatever the body	ok
+//utility/mc_fixtures_library/library_test	T-0047-AC3 auth T-0047-AC3 a token minted without signing in is accepted, and so is one for the other user	ok
+//utility/mc_fixtures_library/library_test	T-0047-AC3 auth T-0047-AC3 an expired bearer is 401 on every route, whatever the body	ok
+//utility/mc_fixtures_library/library_test	T-0047-AC3 auth T-0047-AC3 an unknown user is 401 on every route, whatever the body	ok
+//utility/mc_fixtures_library/library_test	T-0047-AC3 auth T-0047-AC3 no bearer is 401 on every route, whatever the body	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 links to the comics domain T-0047-AC4 seed 42: every item id resolves on GET /v1/comics/{id}, with the same title and cover	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 links to the comics domain T-0047-AC4 seed 42: the library.empty scenario answers what the empty set answers, with the comics endpoint's titles and covers	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 links to the comics domain T-0047-AC4 seed 7: every item id resolves on GET /v1/comics/{id}, with the same title and cover	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 links to the comics domain T-0047-AC4 seed 7: the library.empty scenario answers what the empty set answers, with the comics endpoint's titles and covers	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 links to the comics domain T-0047-AC4: every thumbnail resolves to a bundled asset	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 links to the comics domain T-0047-AC4: the resolver rejects a thumbnail outside the set (negative control)	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: CONTRACT.md documents every route, scenario, set and error code	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: create matches its snapshot	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: delete matches its snapshot	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: duplicate_comic matches its snapshot	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: every route and every error code has a snapshot	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: expired_token matches its snapshot	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: get matches its snapshot	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: get_empty_list matches its snapshot	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: get_foreign_list matches its snapshot	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: get_unknown_list matches its snapshot	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: invalid_body matches its snapshot	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: invalid_description matches its snapshot	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: invalid_name matches its snapshot	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: invalid_visibility matches its snapshot	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: lists matches its snapshot	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: lists_other_user matches its snapshot	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: no snapshot file lacks a case	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: replace_items matches its snapshot	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: the route manifest, the domain and the scenarios agree	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: too_many_comics matches its snapshot	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: unauthenticated matches its snapshot	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: unknown_comic matches its snapshot	ok
+//utility/mc_fixtures_library/provider_contract_test	T-0047-AC4 provider contract snapshots T-0047-AC4: update matches its snapshot	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 body and order of checks T-0047-AC3 a body that is not an object is invalid_body	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 body and order of checks T-0047-AC3 a rejected create does not consume an id	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 body and order of checks T-0047-AC3 an unknown or foreign list is 404 before the body is checked	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 body and order of checks T-0047-AC3 fields are checked in the order name, description, visibility, comicIds	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 comicIds: known, no duplicates, at most 100 T-0047-AC3 101 comics are too_many_comics, 100 are valid	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 comicIds: known, no duplicates, at most 100 T-0047-AC3 a missing, non-list or non-integer comicIds is invalid_body	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 comicIds: known, no duplicates, at most 100 T-0047-AC3 a repeated comic id is duplicate_comic	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 comicIds: known, no duplicates, at most 100 T-0047-AC3 an empty list is valid	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 comicIds: known, no duplicates, at most 100 T-0047-AC3 an unknown comic id is unknown_comic and is named	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 comicIds: known, no duplicates, at most 100 T-0047-AC3 count, duplicates and unknown ids are checked in that order	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 description: at most 280 characters T-0047-AC3 0, 280 characters, absent and null are valid	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 description: at most 280 characters T-0047-AC3 281 characters are too long	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 description: at most 280 characters T-0047-AC3 a non-string description is invalid_description	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 description: at most 280 characters T-0047-AC3 characters are counted, not UTF-16 units	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 name: 1 to 60 characters after trimming T-0047-AC3 1 and 60 characters are valid	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 name: 1 to 60 characters after trimming T-0047-AC3 61 characters are too long	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 name: 1 to 60 characters after trimming T-0047-AC3 a blank name is invalid_name	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 name: 1 to 60 characters after trimming T-0047-AC3 a missing name is invalid_name	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 name: 1 to 60 characters after trimming T-0047-AC3 a non-string name is invalid_name	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 name: 1 to 60 characters after trimming T-0047-AC3 an empty name is invalid_name	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 name: 1 to 60 characters after trimming T-0047-AC3 characters are counted, not UTF-16 units	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 name: 1 to 60 characters after trimming T-0047-AC3 the limit is measured after trimming	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 the limits the contract documents are the ones in code	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 visibility: private or public T-0047-AC3 a missing visibility is invalid_visibility	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 visibility: private or public T-0047-AC3 anything else is invalid_visibility	ok
+//utility/mc_fixtures_library/validation_test	T-0047-AC3 visibility: private or public T-0047-AC3 private and public are valid	ok
+//utility/mc_fixtures_library/validation_test	T-0048-AC2 duplicate_name: a user's list names are unique T-0048-AC2 a malformed name is reported before a duplicate one	ok
+//utility/mc_fixtures_library/validation_test	T-0048-AC2 duplicate_name: a user's list names are unique T-0048-AC2 another user's list name is free	ok
+//utility/mc_fixtures_library/validation_test	T-0048-AC2 duplicate_name: a user's list names are unique T-0048-AC2 creating a list with a name the user has is refused, case-insensitively after trimming	ok
+//utility/mc_fixtures_library/validation_test	T-0048-AC2 duplicate_name: a user's list names are unique T-0048-AC2 renaming to another of the lists is refused; keeping the own name is not	ok
+//utility/mc_fixtures_library/validation_test	T-0048-AC2 lengths count grapheme clusters, as the form does T-0048-AC2 a description of 280 flags is valid, 281 is too long	ok
+//utility/mc_fixtures_library/validation_test	T-0048-AC2 lengths count grapheme clusters, as the form does T-0048-AC2 a name of 60 flags is valid, 61 is too long	ok
+//utility/mc_fixtures_media/bundled_image_resolver_test	T-0018-AC7 image resolution T-0018-AC7: ApiImage JSON round-trips	ok
+//utility/mc_fixtures_media/bundled_image_resolver_test	T-0018-AC7 image resolution T-0018-AC7: every placeholder id resolves to files that exist	ok
+//utility/mc_fixtures_media/bundled_image_resolver_test	T-0018-AC7 image resolution T-0018-AC7: path and variant resolve to a package asset key	ok
+//utility/mc_fixtures_media/bundled_image_resolver_test	T-0018-AC7 image resolution T-0018-AC7: unknown sets, ids and schemes are rejected	ok
+//utility/mc_fixtures_media/media_contract_test	T-0030-AC6: BundledImageResolver is an McImageResolver	ok
+//utility/mc_fixtures_media/media_contract_test	T-0030-AC6: a resolved bundled image is a ResolvedImage	ok
+//utility/mc_l10n_core/l10n_test	T-0025-AC1 de resolves the common strings in German	ok
+//utility/mc_l10n_core/l10n_test	T-0025-AC1 en resolves the English strings	ok
+//utility/mc_l10n_core/l10n_test	T-0025-AC1 en_XA renders the pseudo-localised strings	ok
+//utility/mc_l10n_core/l10n_test	T-0025-AC1 release locales exclude the pseudo-locale (R24)	ok
+//utility/mc_test_steps/analytics_steps_test	T-0053-AC4 no analytics event was tracked	ok
+//utility/mc_test_steps/analytics_steps_test	T-0053-AC4 the analytics event {name} was tracked	ok
+//utility/mc_test_steps/analytics_steps_test	T-0053-AC4 the analytics event {name} was tracked with a table of params	ok
+//utility/mc_test_steps/analytics_steps_test	T-0053-AC4 the screen {name} was tracked	ok
+//utility/mc_test_steps/analytics_steps_test	T-0053-AC4 the screens tracked are {names}, in order	ok
+//utility/mc_test_steps/analytics_steps_test	T-0053-AC4 the steps see nothing while consent is denied	ok
+//utility/mc_test_steps/data_table_test	DataTable tolerates an empty table and short rows	ok
+//utility/mc_test_steps/data_table_test	T-0029-AC4 DataTable keeps the generated const shape	ok
+//utility/mc_test_steps/flag_steps_test	T-0056-AC7 negative controls: no step is the default, another key changes nothing, a wrong type is the default	ok
+//utility/mc_test_steps/flag_steps_test	T-0056-AC7 the flag {key} is {value}: literals and JSON text reach the feature	ok
+//utility/mc_test_steps/overlay_steps_test	T-0058-AC4 I cancel the dialog	ok
+//utility/mc_test_steps/overlay_steps_test	T-0058-AC4 I choose {option} in the sheet	ok
+//utility/mc_test_steps/overlay_steps_test	T-0058-AC4 I choose {option} in the sheet is exact	ok
+//utility/mc_test_steps/overlay_steps_test	T-0058-AC4 I choose {option} in the sheet only taps choice rows	ok
+//utility/mc_test_steps/overlay_steps_test	T-0058-AC4 I confirm the dialog	ok
+//utility/mc_test_steps/overlay_steps_test	T-0058-AC4 the toast {text} is shown	ok
+//utility/mc_test_utils/auth_container_test	T-0039-AC5 a test starts signed out: the previous test signed in	ok
+//utility/mc_test_utils/auth_container_test	T-0039-AC5 the test container carries a signed-in user: sign in, then the bearer reaches the backend	ok
+//utility/mc_test_utils/auth_container_test	T-0041-AC6 the harness records each request with its headers, the bearer the auth interceptor added included	ok
+//utility/mc_test_utils/flags_container_test	T-0056-AC7 a set value is decoded with the flag's codec; a wrong type or a removed value is the default	ok
+//utility/mc_test_utils/flags_container_test	T-0056-AC7 an experiment is its control unless a declared variant is forced	ok
+//utility/mc_test_utils/flags_container_test	T-0056-AC7 the container registers the session's stub as the FeatureFlagsReader and sends no request	ok
+//utility/mc_test_utils/flags_container_test	T-0056-AC7 watch gives the value, then each distinct change, until cancelled	ok
+//utility/mc_test_utils/fonts_test	T-0019-AC1 fonts: McTypeScale renders Inter, not Ahem	ok
+//utility/mc_test_utils/fonts_test	T-0019-AC1 fonts: harness registers the name the app resolves	ok
+//utility/mc_test_utils/formatters_container_test	T-0041-AC4 the test container loads the formatters, as the app's root list does	ok
+//utility/mc_test_utils/golden_test	T-0026-AC4 probe golden dark x1	ok
+//utility/mc_test_utils/golden_test	T-0026-AC4 probe golden dark x2	ok
+//utility/mc_test_utils/golden_test	T-0026-AC4 probe golden highContrast x1	ok
+//utility/mc_test_utils/golden_test	T-0026-AC4 probe golden highContrast x2	ok
+//utility/mc_test_utils/golden_test	T-0026-AC4 probe golden highContrastDark x1	ok
+//utility/mc_test_utils/golden_test	T-0026-AC4 probe golden highContrastDark x2	ok
+//utility/mc_test_utils/golden_test	T-0026-AC4 probe golden light x1	ok
+//utility/mc_test_utils/golden_test	T-0026-AC4 probe golden light x2	ok
+//utility/mc_test_utils/harness_test	MockMonitoring records; createMockMonitoring is fresh	ok
+//utility/mc_test_utils/harness_test	T-0026-AC1 an endpoint with no fixture set fails by route	ok
+//utility/mc_test_utils/harness_test	T-0026-AC1 malformed URLs reach the engine, which answers 400	ok
+//utility/mc_test_utils/harness_test	T-0026-AC1 session is unavailable outside mcTestWidgets	ok
+//utility/mc_test_utils/harness_test	T-0026-AC3 a failed unrouted path is answered, not unmatched	ok
+//utility/mc_test_utils/harness_test	T-0026-AC3 a held request honours cancellation	ok
+//utility/mc_test_utils/harness_test	T-0026-AC3 fail(times: 1) fails once, the retry succeeds	ok
+//utility/mc_test_utils/harness_test	T-0026-AC3 fixture-set scenarios are selectable	ok
+//utility/mc_test_utils/harness_test	T-0026-AC3 hold keeps loading observable until release	ok
+//utility/mc_test_utils/harness_test	T-0032-AC2 recover() ends injected failures on the engine and in the harness, so an unrouted request is reported again	ok
+//utility/mc_test_utils/harness_test	T-0032-AC2 recover() ends the scenario and keeps the store, the traffic and the recorded requests	ok
+//utility/mc_test_utils/harness_test	T-0056-AC6 an unreleased holdNext fails the test too	ok
+//utility/mc_test_utils/harness_test	T-0056-AC6 holdNext holds only the next request: a later one is answered at once, and the held one after release	ok
+//utility/mc_test_utils/harness_test	an unreleased hold fails the test	ok
+//utility/mc_test_utils/harness_test	fail() with a query subset only fails matching requests	ok
+//utility/mc_test_utils/harness_test	fixture set answers; recorded requests and routes	ok
+//utility/mc_test_utils/harness_test	mcSettle outside a session just settles	ok
+//utility/mc_test_utils/harness_test	route syntax and unknown names are rejected	ok
+//utility/mc_test_utils/harness_test	tags: T-/MC- tags go into the name, the rest stay Dart tags	ok
+//utility/mc_test_utils/init_flow_test	T-0026-AC4 initFlow gives the DS theme, en and iOS	ok
+//utility/mc_test_utils/init_flow_test	T-0032-AC4 initFlow in de has Flutter's German strings	ok
+//utility/mc_test_utils/init_flow_test	initFlow honours the session text scale and variant	ok
+//utility/mc_test_utils/init_flow_test	the flow reaches the root monitoring double	ok
+//utility/mc_test_utils/isolation_test	T-0026-AC2 externals need an explicit, unclaimed type	ok
+//utility/mc_test_utils/isolation_test	T-0026-AC2 isolation, first	ok
+//utility/mc_test_utils/isolation_test	T-0026-AC2 isolation, second	ok
+//utility/mc_test_utils/isolation_test	T-0063-AC7 by default the appearance does not follow the account: a change sends nothing and the status stays local	ok
+//utility/mc_test_utils/isolation_test	container initialises once per test	ok
+//utility/mc_test_utils/isolation_test	every root service of the production list is present	ok

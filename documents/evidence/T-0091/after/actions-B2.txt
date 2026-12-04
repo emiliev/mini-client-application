@@ -1,8 +1,8 @@
 
 DartAnalyzerSdkSummary: 1
-DartAnalyzerSummary: 147
+DartAnalyzerSummary: 167
 DartCompile: 9
-DartImportCheck: 123
+DartImportCheck: 143
 DartKernel: 111
 DartModuleCompilerKernel: 2
 DartModuleCompilerSnapshot: 2

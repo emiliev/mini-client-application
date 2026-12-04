@@ -37,6 +37,10 @@
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens comics_release_calendar at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens comics_search at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens comics_variants at its route, and Back returns to the catalogue	ok
+//app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens community_comments at its route, and Back returns to the catalogue	ok
+//app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens community_leaderboard at its route, and Back returns to the catalogue	ok
+//app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens community_review_compose at its route, and Back returns to the catalogue	ok
+//app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens community_reviews at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens creators_bibliography at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens creators_details at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens creators_list at its route, and Back returns to the catalogue	ok
@@ -44,11 +48,18 @@
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens developer_feature_flags at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens developer_menu at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens developer_network_inspector at its route, and Back returns to the catalogue	ok
+//app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens discovery_explore at its route, and Back returns to the catalogue	ok
+//app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens discovery_home at its route, and Back returns to the catalogue	ok
+//app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens discovery_recommendations at its route, and Back returns to the catalogue	ok
+//app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens discovery_trending at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens events_chronology at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens events_details at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens events_list at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens events_participants at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens events_search at its route, and Back returns to the catalogue	ok
+//app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens help_center at its route, and Back returns to the catalogue	ok
+//app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens help_contact at its route, and Back returns to the catalogue	ok
+//app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens help_glossary at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens insights_reading_stats at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens library_collection_stats at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens library_collections at its route, and Back returns to the catalogue	ok
@@ -59,6 +70,8 @@
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens locations_list at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens news_article at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens news_feed at its route, and Back returns to the catalogue	ok
+//app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens notifications_details at its route, and Back returns to the catalogue	ok
+//app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens notifications_inbox at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens offline_downloads at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens profile_achievements at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens profile_avatar_picker at its route, and Back returns to the catalogue	ok
@@ -72,10 +85,17 @@
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens settings_language at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens settings_notifications at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens settings_privacy at its route, and Back returns to the catalogue	ok
+//app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens store_catalog at its route, and Back returns to the catalogue	ok
+//app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens store_checkout at its route, and Back returns to the catalogue	ok
+//app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens store_order_details at its route, and Back returns to the catalogue	ok
+//app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens store_orders at its route, and Back returns to the catalogue	ok
+//app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens store_product_details at its route, and Back returns to the catalogue	ok
+//app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens store_promotions at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens stories_arcs at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens stories_details at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens stories_list at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens stories_search at its route, and Back returns to the catalogue	ok
+//app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens system_status at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens teams_builder at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens teams_details at its route, and Back returns to the catalogue	ok
 //app/mini_client/catalogue_test	T-0074-AC3 the catalogue opens teams_list at its route, and Back returns to the catalogue	ok
@@ -500,6 +520,18 @@
 //app/wiring/chronicle_wiring/routes_test	T-0064-AC5 the link forms normalise to the trivia routes	ok
 //app/wiring/chronicle_wiring/routes_test	T-0064-AC5 the wiring initializer registers the navigator and route targets that build the real flow	ok
 //app/wiring/chronicle_wiring/routes_test	T-0066-AC3 requestSignIn: the trivia quiz signs in on the screen and gets true only once a session exists	ok
+//app/wiring/commerce_wiring/generated_routes_test	T-0087-AC4 every intent of community_comments's navigator pushes a route	ok
+//app/wiring/commerce_wiring/generated_routes_test	T-0087-AC4 every intent of community_leaderboard's navigator pushes a route	ok
+//app/wiring/commerce_wiring/generated_routes_test	T-0087-AC4 every intent of community_reviews's navigator pushes a route	ok
+//app/wiring/commerce_wiring/generated_routes_test	T-0087-AC4 every intent of store_catalog's navigator pushes a route	ok
+//app/wiring/commerce_wiring/generated_routes_test	T-0087-AC4 every intent of store_order_details's navigator pushes a route	ok
+//app/wiring/commerce_wiring/generated_routes_test	T-0087-AC4 every intent of store_orders's navigator pushes a route	ok
+//app/wiring/commerce_wiring/generated_routes_test	T-0087-AC4 every intent of store_product_details's navigator pushes a route	ok
+//app/wiring/commerce_wiring/generated_routes_test	T-0087-AC4 every intent of store_promotions's navigator pushes a route	ok
+//app/wiring/commerce_wiring/generated_routes_test	every GeneratedLocations entry of the commerce group equals its typed route	ok
+//app/wiring/commerce_wiring/generated_routes_test	every route of the commerce group is named and absolute	ok
+//app/wiring/commerce_wiring/generated_routes_test	the community_review_compose route returns its flow's result to the caller (GeneratedFlows)	ok
+//app/wiring/commerce_wiring/generated_routes_test	the store_checkout route returns its flow's result to the caller (GeneratedFlows)	ok
 //app/wiring/commerce_wiring/routes_test	T-0056-AC3 T-0066-AC3 requestSignIn: signed in it answers true at once, with no sign-in screen	ok
 //app/wiring/commerce_wiring/routes_test	T-0056-AC3 T-0066-AC3 requestSignIn: signed out it opens the sign-in screen for the cart, and Not now answers false	ok
 //app/wiring/commerce_wiring/routes_test	T-0056-AC3 openCart pushes the cart placeholder, and Back returns to the store	ok
@@ -514,6 +546,18 @@
 //app/wiring/commerce_wiring/routes_test	T-0056-AC5 the wiring initializer registers the navigator and route targets that build the real flow, on the backend clock	ok
 //app/wiring/commerce_wiring/routes_test	T-0056-AC5 without a mocked backend the store counts down against the device time	ok
 //app/wiring/commerce_wiring/routes_test	T-0066-AC3 requestSignIn: the store signs in on the screen and gets true only once a session exists	ok
+//app/wiring/discovery_wiring/generated_routes_test	T-0087-AC4 every intent of discovery_explore's navigator pushes a route	ok
+//app/wiring/discovery_wiring/generated_routes_test	T-0087-AC4 every intent of discovery_home's navigator pushes a route	ok
+//app/wiring/discovery_wiring/generated_routes_test	T-0087-AC4 every intent of discovery_recommendations's navigator pushes a route	ok
+//app/wiring/discovery_wiring/generated_routes_test	T-0087-AC4 every intent of discovery_trending's navigator pushes a route	ok
+//app/wiring/discovery_wiring/generated_routes_test	T-0087-AC4 every intent of help_center's navigator pushes a route	ok
+//app/wiring/discovery_wiring/generated_routes_test	T-0087-AC4 every intent of help_glossary's navigator pushes a route	ok
+//app/wiring/discovery_wiring/generated_routes_test	T-0087-AC4 every intent of notifications_details's navigator pushes a route	ok
+//app/wiring/discovery_wiring/generated_routes_test	T-0087-AC4 every intent of notifications_inbox's navigator pushes a route	ok
+//app/wiring/discovery_wiring/generated_routes_test	T-0087-AC4 every intent of system_status's navigator pushes a route	ok
+//app/wiring/discovery_wiring/generated_routes_test	every GeneratedLocations entry of the discovery group equals its typed route	ok
+//app/wiring/discovery_wiring/generated_routes_test	every route of the discovery group is named and absolute	ok
+//app/wiring/discovery_wiring/generated_routes_test	the help_contact route returns its flow's result to the caller (GeneratedFlows)	ok
 //app/wiring/discovery_wiring/routes_test	T-0046-AC3 openCharacter pushes the character location, and Back returns to the search	ok
 //app/wiring/discovery_wiring/routes_test	T-0046-AC3 openComic pushes the comic location, and Back returns to the search	ok
 //app/wiring/discovery_wiring/routes_test	T-0046-AC5 /search?q= hands the query "Spire Warden" to the flow	ok
@@ -1041,60 +1085,16 @@
 //feature/comics/comics_variants/flow_scope_test	a root without a forwarded type fails naming it	ok
 //feature/comics/comics_variants/flow_scope_test	the details page uses McAppBar with McFlowBackButton	ok
 //feature/comics/comics_variants/flow_scope_test	the flow's container resolves every registration	ok
-//feature/creators/creators_bibliography/bdd_test	creators_bibliography Browse issues A failed first page offers Retry [MC-creators_bibliography-05]	ok
-//feature/creators/creators_bibliography/bdd_test	creators_bibliography Browse issues Going back from the preview keeps the list where I left it [MC-creators_bibliography-04]	ok
-//feature/creators/creators_bibliography/bdd_test	creators_bibliography Browse issues In German the preview button comes from the German strings [MC-creators_bibliography-06]	ok
-//feature/creators/creators_bibliography/bdd_test	creators_bibliography Browse issues Scrolling loads the next page once [MC-creators_bibliography-02]	ok
-//feature/creators/creators_bibliography/bdd_test	creators_bibliography Browse issues Tapping a issue previews that issue ('Ashgrove #10', 'Ashgrove #10') [MC-creators_bibliography-08]	ok
-//feature/creators/creators_bibliography/bdd_test	creators_bibliography Browse issues Tapping a issue previews that issue ('Ashgrove #12', 'Ashgrove #12') [MC-creators_bibliography-08]	ok
-//feature/creators/creators_bibliography/bdd_test	creators_bibliography Browse issues The first page lists 20 issues in title order [MC-creators_bibliography-01]	ok
-//feature/creators/creators_bibliography/bdd_test	creators_bibliography Browse issues The preview hands over to the app exactly once [MC-creators_bibliography-03]	ok
-//feature/creators/creators_bibliography/bdd_test	creators_bibliography_empty No issues An empty list says so [MC-creators_bibliography-07]	ok
-//feature/creators/creators_bibliography/contract_test	IssueDto against the fixture JSON every served item round-trips byte for byte	ok
-//feature/creators/creators_bibliography/contract_test	IssueDto against the fixture JSON the mapper keeps the id, the title and the image	ok
-//feature/creators/creators_bibliography/flow_scope_test	a root without a forwarded type fails naming it	ok
-//feature/creators/creators_bibliography/flow_scope_test	the flow's container resolves every registration	ok
-//feature/creators/creators_bibliography/flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
-//feature/creators/creators_details/bdd_test	creators_details A creator's page A failed load offers Retry [MC-creators_details-03]	ok
-//feature/creators/creators_details/bdd_test	creators_details A creator's page A signed-in reader favourites the creator [MC-creators_details-04]	ok
-//feature/creators/creators_details/bdd_test	creators_details A creator's page An unknown creator says so [MC-creators_details-02]	ok
-//feature/creators/creators_details/bdd_test	creators_details A creator's page Backing out of sign-in changes nothing and sends nothing [MC-creators_details-05]	ok
-//feature/creators/creators_details/bdd_test	creators_details A creator's page In German the toggle comes from the German strings [MC-creators_details-06]	ok
-//feature/creators/creators_details/bdd_test	creators_details A creator's page The page loads the creator [MC-creators_details-01]	ok
-//feature/creators/creators_details/bdd_test	creators_details A creator's page Two pages of the same creator agree on the favourite [MC-creators_details-07]	ok
-//feature/creators/creators_details/flow_scope_test	a root without a forwarded type fails naming it	ok
-//feature/creators/creators_details/flow_scope_test	the details page uses McAppBar with McFlowBackButton	ok
-//feature/creators/creators_details/flow_scope_test	the flow's container resolves every registration	ok
-//feature/creators/creators_list/bdd_test	creators_list Browse creators A failed first page offers Retry [MC-creators_list-05]	ok
-//feature/creators/creators_list/bdd_test	creators_list Browse creators Going back from the preview keeps the list where I left it [MC-creators_list-04]	ok
-//feature/creators/creators_list/bdd_test	creators_list Browse creators In German the preview button comes from the German strings [MC-creators_list-06]	ok
-//feature/creators/creators_list/bdd_test	creators_list Browse creators Scrolling loads the next page once [MC-creators_list-02]	ok
-//feature/creators/creators_list/bdd_test	creators_list Browse creators Tapping a creator previews that creator ('Ada Calloway', 'Ada Calloway') [MC-creators_list-08]	ok
-//feature/creators/creators_list/bdd_test	creators_list Browse creators Tapping a creator previews that creator ('Ada Everly', 'Ada Everly') [MC-creators_list-08]	ok
-//feature/creators/creators_list/bdd_test	creators_list Browse creators The first page lists 20 creators in name order [MC-creators_list-01]	ok
-//feature/creators/creators_list/bdd_test	creators_list Browse creators The preview hands over to the app exactly once [MC-creators_list-03]	ok
-//feature/creators/creators_list/bdd_test	creators_list_empty No creators An empty list says so [MC-creators_list-07]	ok
-//feature/creators/creators_list/contract_test	CreatorDto against the fixture JSON every served item round-trips byte for byte	ok
-//feature/creators/creators_list/contract_test	CreatorDto against the fixture JSON the mapper keeps the id, the name and the image	ok
-//feature/creators/creators_list/flow_scope_test	a root without a forwarded type fails naming it	ok
-//feature/creators/creators_list/flow_scope_test	the flow's container resolves every registration	ok
-//feature/creators/creators_list/flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
-//feature/creators/creators_search/bdd_test	creators_search Search creators by name A double tap on a result hands it over once [MC-creators_search-07]	ok
-//feature/creators/creators_search/bdd_test	creators_search Search creators by name A failed search explains the problem and retries [MC-creators_search-03]	ok
-//feature/creators/creators_search/bdd_test	creators_search Search creators by name A one-letter query sends nothing and shows the recent searches [MC-creators_search-08]	ok
-//feature/creators/creators_search/bdd_test	creators_search Search creators by name A prefix nothing matches shows the empty state [MC-creators_search-02]	ok
-//feature/creators/creators_search/bdd_test	creators_search Search creators by name A sort chip searches the same query again from the first page [MC-creators_search-05]	ok
-//feature/creators/creators_search/bdd_test	creators_search Search creators by name Scrolling to the end of the first page loads the second once [MC-creators_search-04]	ok
-//feature/creators/creators_search/bdd_test	creators_search Search creators by name The recent searches keep what was found, and the facets wait for a query [MC-creators_search-06]	ok
-//feature/creators/creators_search/bdd_test	creators_search Search creators by name Typing a prefix shows the matching creators in name order [MC-creators_search-01]	ok
-//feature/creators/creators_search/contract_test	CreatorsSearchRepository over the fixture backend a prefix page is the fixture records, in order, with its total	ok
-//feature/creators/creators_search/flow_scope_test	F032 a new initialQuery builds a new flow that searches it	ok
-//feature/creators/creators_search/flow_scope_test	F032 a root without a forwarded type fails naming it	ok
-//feature/creators/creators_search/flow_scope_test	F032 the flow's container resolves every registration	ok
-//feature/creators/creators_search/flow_scope_test	F032 the search page uses McAppBar with McFlowBackButton as leading	ok
-//feature/developer/developer_feature_flags/bdd_test	developer_feature_flags Feature flags A tap on a row asks the app to open it once [MC-developer_feature_flags-02]	ok
-//feature/developer/developer_feature_flags/bdd_test	developer_feature_flags Feature flags In German the rows come from the German strings [MC-developer_feature_flags-03]	ok
-//feature/developer/developer_feature_flags/bdd_test	developer_feature_flags Feature flags The index shows its title and its rows [MC-developer_feature_flags-01]	ok
-//feature/developer/developer_menu/bdd_test	developer_menu Developer menu A tap on a row asks the app to open it once [MC-developer_menu-02]	ok
-//feature/developer/developer_menu/bdd_test	developer_menu Developer menu In German the rows come from the German strings [MC-developer_menu-03]	ok
-//feature/developer/developer_menu/bdd_test	developer_menu Developer menu The index shows its title and its rows [MC-developer_menu-01]	ok
+//feature/community/community_comments/bdd_test	community_comments Browse comments A failed first page offers Retry [MC-community_comments-05]	ok
+//feature/community/community_comments/bdd_test	community_comments Browse comments Going back from the preview keeps the list where I left it [MC-community_comments-04]	ok
+//feature/community/community_comments/bdd_test	community_comments Browse comments In German the preview button comes from the German strings [MC-community_comments-06]	ok
+//feature/community/community_comments/bdd_test	community_comments Browse comments Scrolling loads the next page once [MC-community_comments-02]	ok
+//feature/community/community_comments/bdd_test	community_comments Browse comments Tapping a comment previews that comment ('Called that cameo', 'Called that cameo') [MC-community_comments-08]	ok
+//feature/community/community_comments/bdd_test	community_comments Browse comments Tapping a comment previews that comment ('Called that panel', 'Called that panel') [MC-community_comments-08]	ok
+//feature/community/community_comments/bdd_test	community_comments Browse comments The first page lists 20 comments in line order [MC-community_comments-01]	ok
+//feature/community/community_comments/bdd_test	community_comments Browse comments The preview hands over to the app exactly once [MC-community_comments-03]	ok
+//feature/community/community_comments/bdd_test	community_comments_empty No comments An empty list says so [MC-community_comments-07]	ok
+//feature/community/community_comments/contract_test	CommentDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/community/community_comments/contract_test	CommentDto against the fixture JSON the mapper keeps the id, the line and the image	ok
+//feature/community/community_comments/flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/community/community_comments/flow_scope_test	the flow's container resolves every registration	ok
