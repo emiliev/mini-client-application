@@ -113,3 +113,9 @@ May we install a VM tool, and is a 16 GB machine available for final sign-off?
 **Correction, same day (T-0088):** the TL's first reading was wrong. The new releases exist; their tags carry a prefix, which the first tag listing missed. Since 2026-11-23 both rule sets live in one repository, `Mivr/ai_rules_dart`, under `rules_dart/` and `rules_flutter/`. The newest releases on 2026-12-03 are **`rules_dart-v0.36.0`** and **`rules_flutter-v0.41.0`**, both built from commit `e82c860a` (evidence: `documents/evidence/T-0088/target.txt`). Upstream is releasing several times a day (v0.29 to v0.36 in nine days).
 **Default:** plan 06 targets those two releases and says how to re-point to a newer one.
 **Answer, 2026-12-04:** "Complete wave 5, then bump rules to latest available version. Then stop and start working on the profiling." So: the target is the latest release when the migration task starts (`rules_dart-v0.38.0` and `rules_flutter-v0.42.0` on 2026-12-04); the migration runs after wave 5 (T-0090, T-0091); generation stops after it; campaign 2 (T-0089) follows on the new rules.
+
+### Q-016
+**App memory in a release build needs a physical device. Do you want that run?** Asked 2026-12-04. You asked for RAM usage "while the app is running". The rules refuse to build a profile or release app for the simulator ("the iOS simulator runs debug builds only"), so on the simulator we can only measure the **debug** app: JIT-compiled, with assertions and the VM service on, which uses noticeably more memory than a release app. A representative number needs the release (AOT) app on a real iPhone, and Q-014 put physical devices out of scope until you call for them (it also needs an Apple Developer team for signing).
+**Default:** campaign 2 measures the debug app on a task-owned simulator and labels the numbers as debug-only upper bounds; the Simulator's own footprint is reported separately.
+**Answer:** _pending_
+
