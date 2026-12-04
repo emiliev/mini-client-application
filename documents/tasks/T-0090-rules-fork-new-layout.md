@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress |
+| Status | Handed off for TL review (2026-12-05) |
 | Owner | crew: Engineer (Opus, reusing the T-0088 engineer) |
 | Verification | ADR-0015: `/code-review`, one fix round, TL merge gates |
 | Branch | `fleet/T-0090-rules-fork-new-layout` |
@@ -50,3 +50,33 @@
     2. Add the T-0090-AC2 and AC3 fixture tests to `tool/test/rules_fork_test.sh`: a monorepo fixture with `rules_x/`, in `git_override(strip_prefix)` and `archive_override` (a `file://` tarball) forms; an empty-queue check, a good patch, a bad patch named, an export round trip; plus one Bazel build per form proving the patches apply after `strip_prefix`.
     3. Update the README section "To move the pin", run `tool/checks/tl_merge_gates.sh`, and hand off.
   - No Bazel server was started for T-0090. No newer upstream tags were inspected yet for T-0091 (the TL names `rules_dart-v0.38.0` / `rules_flutter-v0.42.0`; not checked).
+- 2026-12-05 (Engineer, resumed):
+  - The T-0024 suite found one behaviour change: `status` died for a module with no override, where it used to print an empty pin. Fixed; `status` now reports the empty pin as before.
+  - **AC1:** `check`, `status`, `checkout`, the written `.bazelrc.user`, the fork's commit list and its tree are byte-identical to the baseline.
+  - Added `tool/test/rules_fork_monorepo_test.sh` (20 cases, both forms, 2 real Bazel builds).
+  - Updated the README section.
+  - Ran `tool/checks/tl_merge_gates.sh` after merging `origin/main` `01dd54eb`: all gates pass.
+  - Real-world check: the new `rules_fork.sh` against a scratch copy of the tree with both modules on `archive_override` (rules_dart-v0.38.0 / rules_flutter-v0.42.0) re-roots `0004` under `rules_dart/` and names it as not applying. With the queue empty, `check` and `status` pass.
+
+## Outcome
+- **Status:** Done, handed off for TL review.
+- **Changes:**
+  - `tool/rules_fork.sh`:
+    - `override_block` and `load_pin` replace `pin_field` and read both override forms;
+    - archive pins carry one in-block comment, `# rules_fork: remote=<url> commit=<40-hex> subdir=<dir>`;
+    - `git am --directory` in `checkout` and `check`;
+    - the override path is `<fork>/<subdir>`;
+    - `export` uses `--relative=<subdir>` and refuses changes outside the subdir;
+    - `status` prints a `form:` line only for the new layouts.
+  - `tool/test/rules_fork_monorepo_test.sh` (new).
+  - `third_party/rules_patches/README.md`, "To move the pin".
+- **Tests:** the existing T-0024 suite is unchanged and passes 21/21; none was deleted, skipped or weakened.
+
+| AC | Evidence |
+|---|---|
+| T-0090-AC1 | `documents/evidence/T-0090/T-0090-AC1_compare.txt` (6 outputs IDENTICAL; `before/` and `after/`); `T-0024-suite.txt` (21 passed) |
+| T-0090-AC2 | `tool/test/rules_fork_monorepo_test.sh`: `T-0090-AC2_{G,A}_check_passes_with_empty_queue`, `_status_reports_form_and_subdir`, `_bazel_applies_patch_after_strip_prefix`, `_check_rejects_bad_patch_naming_it`, `T-0090-AC2_archive_override_without_comment_fails_with_format`, `T-0090-AC2_missing_subdir_fails_naming_it`; log `T-0090-AC2-AC3_monorepo_suite.txt` (20 passed); real pins: `T-0090-AC2_real_new_pins_check.txt` |
+| T-0090-AC3 | the same suite: `T-0090-AC3_{G,A}_checkout_overrides_module_subdir`, `_export_writes_module_relative_patch`, `_check_accepts_exported_patch`, `_checkout_replays_queue_into_subdir`, `_export_refuses_change_outside_subdir` |
+| T-0090-AC4 | `documents/evidence/T-0090/gates/summary.txt` (all gates EXIT 0, 429 tests, dirty files 0); README section updated |
+
+- **Not done:** `tool/README.md` (the `rules_fork.sh` section) still names only the T-0024 test. The task file does not list it, so it is left for the TL.

@@ -1,0 +1,42 @@
+rules_fork: patch 0004-perf-analyze-stage-each-external-package-once-shared.patch does not apply strictly on pin 54e900855345 (ai_rules_dart):
+  error: patch failed: rules_dart/dart/private/BUILD.bazel:84
+  error: rules_dart/dart/private/BUILD.bazel: patch does not apply
+  error: patch failed: rules_dart/dart/private/dart_analyze_aspect.bzl:503
+  error: rules_dart/dart/private/dart_analyze_aspect.bzl: patch does not apply
+  error: patch failed: rules_dart/dart/private/project_staging.bzl:27
+  error: rules_dart/dart/private/project_staging.bzl: patch does not apply
+  error: patch failed: rules_dart/dart/tests/BUILD.bazel:63
+  error: rules_dart/dart/tests/BUILD.bazel: patch does not apply
+  hint: Use 'git am --show-current-patch=diff' to see the failed patch
+  hint: When you have resolved this problem, run "git am --continue".
+  hint: If you prefer to skip this patch, run "git am --skip" instead.
+  hint: To restore the original branch and stop patching, run "git am --abort".
+  hint: Disable this message with "git config set advice.mergeConflict false"
+  Patch failed at 0001 perf(analyze): stage each external package once, shared by every analyzed target
+check ai_rules_flutter: queue empty, OK
+check rc=1
+ai_rules_dart: pin 54e900855345, queue 1 patch(es)
+  form: archive_override, remote https://github.com/Mivr/ai_rules_dart.git, module subdir 'rules_dart', strip_prefix 'rules_dart-0.38.0'
+  MODULE.bazel: MISMATCH. queue: [0004-perf-analyze-stage-each-external-package-once-shared.patch ] listed: []
+  fork: none (run: tool/rules_fork.sh checkout ai_rules_dart)
+  override: none (builds use pin + queue)
+ai_rules_flutter: pin 9330ed6eb02f, queue 0 patch(es)
+  form: archive_override, remote https://github.com/Mivr/ai_rules_dart.git, module subdir 'rules_flutter', strip_prefix 'rules_flutter-0.42.0'
+  MODULE.bazel: patches match the queue (names and order)
+  fork: none (run: tool/rules_fork.sh checkout ai_rules_flutter)
+  override: none (builds use pin + queue)
+status rc=1
+check ai_rules_dart: queue empty, OK
+check ai_rules_flutter: queue empty, OK
+check rc=0
+ai_rules_dart: pin 54e900855345, queue 0 patch(es)
+  form: archive_override, remote https://github.com/Mivr/ai_rules_dart.git, module subdir 'rules_dart', strip_prefix 'rules_dart-0.38.0'
+  MODULE.bazel: patches match the queue (names and order)
+  fork: none (run: tool/rules_fork.sh checkout ai_rules_dart)
+  override: none (builds use pin + queue)
+ai_rules_flutter: pin 9330ed6eb02f, queue 0 patch(es)
+  form: archive_override, remote https://github.com/Mivr/ai_rules_dart.git, module subdir 'rules_flutter', strip_prefix 'rules_flutter-0.42.0'
+  MODULE.bazel: patches match the queue (names and order)
+  fork: none (run: tool/rules_fork.sh checkout ai_rules_flutter)
+  override: none (builds use pin + queue)
+status rc=0

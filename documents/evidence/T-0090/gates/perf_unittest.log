@@ -1,0 +1,46 @@
+................................s..............................SERIES FAILURE in series:B1: boom
+FAILED cell groups: series:B1
+..........................staging_ab: no first-party outputs under /var/folders/fj/1dh73k217x5gx70k2qwdlzr80000gn/T/mc-perf-T-0084-wktc59i0/empty/execroot/_main/bazel-out (app, feature, utility)
+......
+----------------------------------------------------------------------
+Ran 95 tests in 56.742s
+
+OK (skipped=1)
+{
+ "compared": 2,
+ "differing": 1,
+ "differing_files": [
+  "cfg/bin/utility/u/u.kmod"
+ ],
+ "only_in_1": [],
+ "only_in_2": [],
+ "bundle_sets_match": true,
+ "bundles": {},
+ "differing_unexplained": [
+  "cfg/bin/utility/u/u.kmod"
+ ],
+ "identical": false
+}
+{
+ "compared": 2,
+ "differing": 0,
+ "differing_files": [],
+ "only_in_1": [],
+ "only_in_2": [],
+ "bundle_sets_match": true,
+ "bundles": {},
+ "differing_unexplained": [],
+ "identical": true
+}
+{
+ "compared": 0,
+ "differing": 0,
+ "differing_files": [],
+ "only_in_1": [],
+ "only_in_2": [],
+ "bundle_sets_match": true,
+ "bundles": {},
+ "differing_unexplained": [],
+ "identical": false,
+ "error": "nothing compared"
+}
