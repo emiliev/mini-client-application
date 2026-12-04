@@ -66,6 +66,9 @@ g_sim()         { bzc build --config=ci --config=sim //app/mini_client:mini_clie
 # T-0091: every first-party flutter_library lists its own pubspec.yaml in `data`, or the app's asset
 # tool skips it and everything behind it without an error (F-0091). A query, no generator.
 g_pubspec_data() { "$ROOT/tool/checks/T-0091-AC3_library_pubspec_data.sh"; }
+# T-0091 / ADR-0019: no code generator in the build (no l10n.yaml, no generator rule kind, no generator
+# action in the app's graph). Queries only; the aquery reuses gate 10's analysis.
+g_no_generator() { "$ROOT/tool/checks/T-0091-AC3_no_generator_in_build.sh"; }
 g_apptests() {
   local q
   q="$(bz query 'attr(tags, "\bapp\b", tests(//...))' 2>/dev/null)" || return 1
@@ -75,8 +78,8 @@ g_apptests() {
 
 NAMES=("rules_fork.sh check" "bazel test //..." "bazel build lint //..." "mc_arch_check" "format gate" "mcgen analyze, test, wire and buildgen --check" \
        "l10n_check" "flow_builder provenance" "no direct overlays" "sim app build" "app-tagged tests" \
-       "flutter_library pubspec in data")
-FUNCS=(g_rules_fork g_test g_lint g_arch g_format g_mcgen g_l10n g_provenance g_overlays g_sim g_apptests g_pubspec_data)
+       "flutter_library pubspec in data" "no code generator in the build")
+FUNCS=(g_rules_fork g_test g_lint g_arch g_format g_mcgen g_l10n g_provenance g_overlays g_sim g_apptests g_pubspec_data g_no_generator)
 
 only=""
 case "${1:-}" in

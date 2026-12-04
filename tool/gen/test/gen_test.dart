@@ -183,6 +183,17 @@ void main() {
       },
     );
 
+    test('T-0091-AC3_gen_refuses_l10n_yaml: an l10n.yaml fails generate and --check, naming it (ADR-0019)', () async {
+      File(file('l10n.yaml')).writeAsStringSync('arb-dir: lib/src/l10n\n');
+      for (final check in [false, true]) {
+        final errors = _Sink();
+        final (code, _) = await _gen(root, check: check, errors: errors);
+        expect(code, 1, reason: 'check: $check');
+        expect(errors.text, contains('pkg/greeting/l10n.yaml'));
+        expect(errors.text, contains('ADR-0019'));
+      }
+    });
+
     test('a missing step fails generation, naming it', () async {
       File(file('test/feature/step/the_app_is_running.dart')).deleteSync();
       final errors = _Sink();
