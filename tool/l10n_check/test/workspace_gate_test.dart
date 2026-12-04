@@ -12,7 +12,8 @@ void main() {
   setUpAll(() {
     final srcdir = Platform.environment['TEST_SRCDIR'];
     if (srcdir != null) {
-      Directory.current = '$srcdir/${Platform.environment['TEST_WORKSPACE'] ?? '_main'}';
+      Directory.current =
+          '$srcdir/${Platform.environment['TEST_WORKSPACE'] ?? '_main'}';
     }
   });
 
