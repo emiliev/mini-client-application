@@ -7,6 +7,7 @@ package(default_visibility = ["//visibility:public"])
 flutter_library(
     name = "flow_builder",
     srcs = glob(["lib/**/*.dart"]),
+    data = ["pubspec.yaml"],
     language_version = "3.13",
     package_name = "flow_builder",
     # Vendored upstream source keeps upstream's formatting and lints (VENDORED.md),
