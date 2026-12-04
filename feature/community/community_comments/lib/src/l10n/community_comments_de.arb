@@ -1,0 +1,11 @@
+{
+  "@@locale": "de",
+  "communityCommentsTitle": "Kommentare",
+  "communityCommentsLoading": "Kommentare werden geladen",
+  "communityCommentsEmptyTitle": "Noch keine Kommentare",
+  "communityCommentsEmptyMessage": "Neue Kommentare erscheinen hier.",
+  "communityCommentsErrorTitle": "Kommentare konnten nicht geladen werden",
+  "communityCommentsLoadMoreFailed": "Weitere Kommentare konnten nicht geladen werden.",
+  "communityCommentsPreviewOpenDetails": "Details öffnen",
+  "communityCommentsShown": "{count, plural, =0{Keine Kommentare} =1{1 Kommentar} other{{count} Kommentare}}"
+}

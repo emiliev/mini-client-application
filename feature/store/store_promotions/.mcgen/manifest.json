@@ -1,0 +1,174 @@
+{
+  "archetype": "list_detail",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "c8e85804c761d6f955f6e29f932a518e898d803b66dc160629c33b0fb41c3081",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "f66fc150271138b0d6b52461c7801a02848a5b1947ee19d7456aacd05c85c173",
+      "ownership": "managed"
+    },
+    "lib/src/domain/api/store_promotions_api.dart": {
+      "hash": "838f1211ec067dd444d356446a8664221c6bcca356ad14b92b69dce1ce326b86",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/promotion.dart": {
+      "hash": "d934874acdd737c89784a8b52aa5fccb09fe0f315ed1fa26912cccc1d6ad5d3b",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/promotion_dto.dart": {
+      "hash": "ac971edd21e8ae6b48da7ecb444095ff107629472088581122c410ae1f5b8bb0",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/promotion_id.dart": {
+      "hash": "ed2c9f74b24b373bebbe60a2a2b3cec0fb62985ea9483bd946bd048d703ea3c3",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/promotion_mapper.dart": {
+      "hash": "df03630e029221085e650066e41cf9bfc52499ce0abdab917ea479593d50177d",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/promotions_query.dart": {
+      "hash": "7c0cd97c38654e9a5cdfc202b1ecffe050f8035439310ae81fbac1ac43b469cf",
+      "ownership": "managed"
+    },
+    "lib/src/domain/repository/store_promotions_repository.dart": {
+      "hash": "e81ab9b5f1d9f6793ac88e36711126190d16fbe84314f42963291440b899abfc",
+      "ownership": "managed"
+    },
+    "lib/src/flow/store_promotions_flow.dart": {
+      "hash": "6eab30cf626303560fddd907561c782fbf24813a2f78fc63ccc261e05301082a",
+      "ownership": "managed"
+    },
+    "lib/src/flow/store_promotions_flow_state.dart": {
+      "hash": "f8ba6b590807efc07b0e37987b8c8995edcf4308492a3e5bfe51b674abac1407",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/store_promotions_de.arb": {
+      "hash": "d64983036d261be51a88e2d7d1eab1cc13765ed34bfac5f92778d6b385326afa",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/store_promotions_en.arb": {
+      "hash": "f5207765b8aea5620bfb1197e6946941eeccc42f39e3b0edc34bf803133f1e61",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/store_promotions_en_XA.arb": {
+      "hash": "df533c1e593df49186c0d73713231b1bd6918d5f3fe2a998b984261d9fde74f5",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/store_promotions_navigator.dart": {
+      "hash": "85925874358e8fb08ad2cd1ab0e69c731416dae791cbd8f686299f77ec08c32c",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/promotion_preview_bloc.dart": {
+      "hash": "669e1374b73aafe94a54c520926d77705d786735d874efc14249ae1487c778fb",
+      "keep": {
+        "preview.openDetails": "fa9bf59c975efb6eb1d4eb84e1a63d63a1494da33bcf0dc2ccf029e035235483"
+      },
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/store_promotions_bloc.dart": {
+      "hash": "9204da48e92d3174902c82bf16a20d3f7a499e1745fd6be92aa398194884d7a6",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/store_promotions_event.dart": {
+      "hash": "156ca5ae6ce30f4c9915d2311eac8f5e7c665ba29691b9a0fa024c6b54c76b53",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/store_promotions_state.dart": {
+      "hash": "8363167f863d0ff51c7dcca8418506eb67d5b286dab1e4591574c5d87618f1ed",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/promotion_preview_page.dart": {
+      "hash": "f79fbea9b2178659deb5b7bdc50d3d1babe046f68802122d657665d82f291254",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/store_promotions_page.dart": {
+      "hash": "5fa36d1a8489935afca9c4fe6431924efee5f3e5e5cbd7485d64f6411d9cf119",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/failure_message.dart": {
+      "hash": "55a9263276146b080e393607892b65eb5b5f87272c11915809ad49a7e260ee1d",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/promotion_tile.dart": {
+      "hash": "5ce41ca5f02ff3b32f67304264736b233ed6dbb2ca61ebc4a4db0aff3585b22f",
+      "ownership": "managed"
+    },
+    "lib/store_promotions.dart": {
+      "hash": "12024b959495a11a866a42224b789c6f5a9aeb37d05b0dbd46959d6863aab8b5",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "6b7c67d6bed8cbdcd6b14770f3e6da12c9893a4ae31bb3093cb73ecba9106ab5",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "f577ff823b8b6bfaaa386564bd4be037bf92f903af3dc7372139997ce335d499",
+      "ownership": "managed"
+    },
+    "test/contract/promotions_api_contract_test.dart": {
+      "hash": "3ae7d50dc7ffe8d38dfd5c8a465ee0dc9d46ba0666dc37f09fb2bb516458690f",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_dont_see_the_promotion_preview.dart": {
+      "hash": "3da636d0e0ef96a757c8abde755949b3f360b8ebe15fadb0a46c87012b31db75",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_the_promotions_list.dart": {
+      "hash": "3099bdf7f2254cea8065134123023c7f7a40da46b776501936714d49fd344414",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_scroll_the_promotions_list_until_i_see.dart": {
+      "hash": "00d4b673e24331a41a98ec78fc33c5e839d39f663d9fc968cf9398d91a1eb61d",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_scroll_the_promotions_list_until_the_next_page_loads.dart": {
+      "hash": "672260f67e4d3a350b1d49291bdc24ed9d1aa36f4a3548edb8c0ccb178223eaa",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_see_the_first_promotions_in_name_order_with_their_bundled_art.dart": {
+      "hash": "b672b854e45ac38159796c30bf467dd3633a37ce9ffefb03e23b8caabe4ba4ab",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_see_the_promotion_preview_for.dart": {
+      "hash": "084c470eb11f9e4c6edcd8de3babb63e2714bc3918069bdeffa4887aebf66c7f",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_was_asked_to_open_promotion.dart": {
+      "hash": "d8fad3a4b3eb540008ad8c6fdf1d91c0e77bc4ccf18c609f44a21b764e95317f",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_promotions_list_keeps_its_scroll_position.dart": {
+      "hash": "c8c42bf233e2434a40c8bf1fbf4538819c66800ce910c0a47cdf8688fead308c",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_promotions_list_shows_promotions.dart": {
+      "hash": "f9c3133203e27875477d47811e3807364372eb8619e51e9ad0e08b8cabbc852a",
+      "ownership": "managed"
+    },
+    "test/feature/store_promotions.feature": {
+      "hash": "03adb1ff0ac6352a4ff6ba76d7a85fa1e53a908e1ba8ee0abcb62b8f36f19899",
+      "ownership": "managed"
+    },
+    "test/feature/store_promotions_empty.feature": {
+      "hash": "55246c1242701dcb68034a0c86be539fe75f1879bfc002d35d6ad86e971724a4",
+      "ownership": "managed"
+    },
+    "test/feature/util/store_promotions_env.dart": {
+      "hash": "05c8a445bc6ef2da74a214cae580dd2530b3480826725e9dac58221d91a42cac",
+      "ownership": "owned"
+    },
+    "test/flow_scope_test.dart": {
+      "hash": "5436ae3f1b04606cda92ca3454afbf5c9780d95f41f63416485d582c58adc516",
+      "ownership": "managed"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "store_promotions",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0xf60a8f0e07aee248",
+  "spec_hash": "cccb3f18c8c86411913dccdb13fb38859532b595b7ff10fe319629de76619818"
+}

@@ -1,0 +1,173 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F078: Product catalogue with filters
+# Archetype LD/L, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0xb46eda7946e108bb. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: store_catalog
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: L
+description: "Product catalogue with filters (synthesised from the catalogue, resource products)."
+entities:
+  - name: Product
+    fields:
+      - {name: id, type: ProductId}
+      - {name: name, type: String}
+      - {name: cover, type: ApiImage}
+  - name: ProductDto
+    json: true
+    doc: "One product as `GET /v1/products` sends it (`mcgen fixtures`, resource products)."
+    fields:
+      - {name: id, type: int}
+      - {name: name, type: String}
+      - {name: cover, type: ProductCoverDto}
+      - {name: price, type: int}
+      - {name: stock, type: int}
+      - {name: digital, type: bool}
+  - name: ProductCoverDto
+    json: true
+    doc: The cover as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getProducts
+    method: GET
+    path: v1/products
+    returns: "ApiPage<ProductDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 20}
+navigator:
+  name: StoreCatalogNavigator
+  doc: What store_catalog needs from outside.
+  outbound: [openProduct(ProductId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: storeCatalogTitle
+      description: Title of the products list.
+      text: {en: Catalogue, de: Katalog}
+    - key: storeCatalogLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading products, de: Produkte werden geladen}
+    - key: storeCatalogEmptyTitle
+      description: Title of the empty list.
+      text: {en: No products yet, de: Noch keine Produkte}
+    - key: storeCatalogEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New products will show up here., de: Neue Produkte erscheinen hier.}
+    - key: storeCatalogErrorTitle
+      description: Title when the first page fails.
+      text: {en: Products could not be loaded, de: Produkte konnten nicht geladen werden}
+    - key: storeCatalogLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more products., de: Weitere Produkte konnten nicht geladen werden.}
+    - key: storeCatalogPreviewOpenDetails
+      description: Button on the preview that opens the product's page.
+      text: {en: Open details, de: "Details öffnen"}
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a product previews that product.
+    examples:
+      - {tap: Anniversary Bundle, expect: Anniversary Bundle}
+      - {tap: Anniversary Box Set, expect: Anniversary Box Set}
+bdd:
+  - feature: store_catalog
+    title: Browse products
+    description: |-
+      Product catalogue with filters. Fans page through the products, preview one
+      and open it.
+    background: "Given the backend serves {'commerce.products'}"
+    scenarios:
+      - id: MC-store_catalog-01
+        title: The first page lists 20 products in name order
+        tags: [smoke]
+        steps:
+          - When I open the products list
+          - "Then I see {'Catalogue'}"
+          - "And the backend received {'GET /v1/products?offset=0&limit=20'}"
+          - "And I see the first {20} products in name order with their bundled art"
+      - id: MC-store_catalog-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the products list
+          - And I scroll the products list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/products?offset=20&limit=20'}"
+          - "And the products list shows {40} products"
+      - id: MC-store_catalog-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the products list
+          - "And I tap {'Anniversary Edition'}"
+          - "Then I see the product preview for {'Anniversary Edition'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open product {'Anniversary Edition'}"
+      - id: MC-store_catalog-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the products list
+          - "And I scroll the products list until I see {'Omnibus Art Print'}"
+          - "And I tap {'Omnibus Art Print'}"
+          - When I swipe back
+          - Then I don't see the product preview
+          - And the products list keeps its scroll position
+      - id: MC-store_catalog-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/products'} with {'server_error'}"
+          - When I open the products list
+          - "Then I see {'Products could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Anniversary Art Print'}"
+      - id: MC-store_catalog-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the products list
+          - "And I tap {'Anniversary Edition'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-store_catalog-08
+        rule: previewTitle
+        title: Tapping a product previews that product
+        steps:
+          - When I open the products list
+          - "And I tap {<tap>}"
+          - "Then I see the product preview for {<expect>}"
+  - feature: store_catalog_empty
+    title: No products
+    scenarios:
+      - id: MC-store_catalog-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'commerce.products_empty'}"
+          - When I open the products list
+          - "Then I see {'No products yet'}"
+options:
+  item: product
+  items: products
+  ids:
+    - {name: ProductId, type: int}
+  list: {entity: Product, endpoint: getProducts, page_size: 20, title: name, image: cover}
+  mappers:
+    - {dto: ProductDto, to: Product}
+    - dto: ProductCoverDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openProduct, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [commerce.products]
+    record: {title: name, image: cover}
+    env:
+      fixture_packages: mc_fixtures_commerce
+      fixture_set_lists: commerceFixtureSets
+      record_type: ProductRecord
+      records: productRecords
+      mock_domain: ProductsMockDomain

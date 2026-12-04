@@ -1,0 +1,214 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F081: Address, shipping, mock payment, review, confirm; completes with order id
+# Archetype FW/L, the shape of zz_fw_probe: one step per field, a review, one POST.
+# Seed 0x4954fc80b559b4ea. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: store_checkout
+tier: feature
+archetype: form_wizard
+ownership: mixed
+size_class: L
+description: "Address, shipping, mock payment, review, confirm; completes with order id (synthesised from the catalogue, resource purchases)."
+deps: [mc_api_client]
+dev_deps: [mc_fixtures_commerce, mc_fixtures_identity, mc_mocked_backend]
+navigator:
+  name: StoreCheckoutNavigator
+  doc: |-
+    What store_checkout needs from outside. It has no outbound methods: the
+    flow ends with its result (`StoreCheckoutFlow.onComplete`).
+  outbound: []
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: storeCheckoutTitle
+      description: App bar title of the form.
+      text: {en: Checkout, de: Kasse}
+    - key: storeCheckoutStep
+      description: The step indicator.
+      placeholders:
+        step: {type: int}
+        total: {type: int}
+      text: {en: "Step {step} of {total}", de: "Schritt {step} von {total}"}
+    - key: storeCheckoutBack
+      description: The Back button.
+      text: {en: Back, de: "Zurück"}
+    - key: storeCheckoutNext
+      description: The Next button.
+      text: {en: Next, de: Weiter}
+    - key: storeCheckoutCreate
+      description: The submit button.
+      text: {en: Send purchase, de: Bestellung senden}
+    - key: storeCheckoutBlockedHint
+      description: Why the submit button is off.
+      text: {en: Fill in the form to continue., de: "Fülle das Formular aus, um fortzufahren."}
+    - key: storeCheckoutSessionEndedTitle
+      description: Title when the session ended while the form was open.
+      text: {en: You are no longer signed in as before, de: Du bist nicht mehr wie zuvor angemeldet}
+    - key: storeCheckoutSessionEndedMessage
+      description: Message below the session-ended title.
+      text:
+        en: "The account changed, so nothing more was saved."
+        de: "Das Konto hat sich geändert, deshalb wurde nichts mehr gespeichert."
+    - key: storeCheckoutSaving
+      description: Screen-reader label while the save runs.
+      text: {en: Saving the purchase, de: Bestellung wird gespeichert}
+    - key: storeCheckoutReferenceLabel
+      description: Label of the order reference field.
+      text: {en: Order reference, de: Bestellreferenz}
+    - key: storeCheckoutReferenceRequired
+      description: Error under an empty order reference.
+      text: {en: Enter a order reference., de: Gib etwas ein.}
+    - key: storeCheckoutReferenceTooLong
+      description: Error under a order reference that is too long.
+      placeholders:
+        max: {type: int}
+      text: {en: "Use at most {max} characters.", de: "Verwende höchstens {max} Zeichen."}
+    - key: storeCheckoutReferenceRefused
+      description: Error under a order reference the backend refused.
+      text: {en: This order reference was not accepted., de: Das wurde nicht akzeptiert.}
+    - key: storeCheckoutNoteLabel
+      description: Label of the note for the store field.
+      text: {en: Note for the store, de: "Hinweis für den Shop"}
+    - key: storeCheckoutNoteRequired
+      description: Error under an empty note for the store.
+      text: {en: Enter a note for the store., de: Gib etwas ein.}
+    - key: storeCheckoutNoteTooLong
+      description: Error under a note for the store that is too long.
+      placeholders:
+        max: {type: int}
+      text: {en: "Use at most {max} characters.", de: "Verwende höchstens {max} Zeichen."}
+    - key: storeCheckoutNoteRefused
+      description: Error under a note for the store the backend refused.
+      text: {en: This note for the store was not accepted., de: Das wurde nicht akzeptiert.}
+bdd:
+  - feature: store_checkout
+    title: Create a purchase in 3 steps
+    description: |-
+      Address, shipping, mock payment, review, confirm; completes with order id. A
+      purchase is created field by field and a review. The wizard keeps every
+      value, sends one request and ends with the new purchase's id.
+    background:
+      - "Given the backend serves {'identity.default'}"
+      - "And the backend serves {'commerce.purchases'}"
+      - "And I am signed in as {'reader@mini-client.test'}"
+    scenarios:
+      - id: MC-store_checkout-01
+        title: The first step opens with an empty order reference
+        tags: [smoke]
+        steps:
+          - When I open the purchase flow
+          - "Then I am on step {1}"
+          - "And I see {'Checkout'}"
+          - "And the field {'Order reference'} shows {''}"
+      - id: MC-store_checkout-02
+        title: An empty order reference blocks the first step
+        steps:
+          - When I open the purchase flow
+          - "And I tap {'Next'}"
+          - "Then the error {'Enter a order reference.'} shows under the field {'Order reference'}"
+          - "And I am on step {1}"
+      - id: MC-store_checkout-03
+        title: Back keeps what was entered
+        steps:
+          - When I open the purchase flow
+          - "And I enter {'Gift for Ada'} in the field {'Order reference'}"
+          - "And I tap {'Next'}"
+          - "Then I am on step {2}"
+          - "When I tap {'Back'}"
+          - "Then I am on step {1}"
+          - "And the field {'Order reference'} shows {'Gift for Ada'}"
+      - id: MC-store_checkout-04
+        title: Finishing sends one request and ends with the new id
+        steps:
+          - When I open the purchase flow
+          - "And I enter {'Gift for Ada'} in the field {'Order reference'}"
+          - "And I tap {'Next'}"
+          - "And I enter {'Please wrap the omnibus.'} in the field {'Note for the store'}"
+          - "And I tap {'Next'}"
+          - "Then I am on step {3}"
+          - "And I see {'Order reference: Gift for Ada'}"
+          - "When I tap {'Send purchase'}"
+          - "Then the backend received {1} requests for {'POST /v1/me/purchases'}"
+          - "And the flow completed with {'od-1'}"
+      - id: MC-store_checkout-05
+        title: A double tap on the last step sends one request
+        steps:
+          - When I open the purchase flow
+          - "And I enter {'Gift for Ada'} in the field {'Order reference'}"
+          - "And I tap {'Next'}"
+          - "And I enter {'Please wrap the omnibus.'} in the field {'Note for the store'}"
+          - "And I tap {'Next'}"
+          - "And I tap {'Send purchase'} twice in quick succession"
+          - "Then the backend received {1} requests for {'POST /v1/me/purchases'}"
+          - "And the flow completed with {'od-1'}"
+      - id: MC-store_checkout-06
+        title: A order reference the backend refuses takes the wizard back to the first step
+        steps:
+          - When I open the purchase flow
+          - "And I enter {'Weekend restock'} in the field {'Order reference'}"
+          - "And I tap {'Next'}"
+          - "And I enter {'Please wrap the omnibus.'} in the field {'Note for the store'}"
+          - "And I tap {'Next'}"
+          - "When I tap {'Send purchase'}"
+          - "Then the backend answered {'POST /v1/me/purchases'} with {400}"
+          - "And I am on step {1}"
+          - "And the error {'This order reference was not accepted.'} shows under the field {'Order reference'}"
+          - And the flow has not completed
+      - id: MC-store_checkout-07
+        title: A too long order reference is refused before a request is spent on it
+        steps:
+          - When I open the purchase flow
+          - "And I enter {'ddddddddddddddddddddddddddddddddddddddddddddddddd'} in the field {'Order reference'}"
+          - "Then the error {'Use at most 40 characters.'} shows under the field {'Order reference'}"
+      - id: MC-store_checkout-08
+        title: A session that ends while the save runs hands out no result
+        steps:
+          - When I open the purchase flow
+          - "And I enter {'Gift for Ada'} in the field {'Order reference'}"
+          - "And I tap {'Next'}"
+          - "And I enter {'Please wrap the omnibus.'} in the field {'Note for the store'}"
+          - "And I tap {'Next'}"
+          - "Given the backend holds {'POST /v1/me/purchases'}"
+          - "And I tap {'Send purchase'}"
+          - "And the app sends {'POST /v1/me/purchases'}"
+          - And the session ends elsewhere
+          - "And the backend releases {'POST /v1/me/purchases'}"
+          - "Then I see {'You are no longer signed in as before'}"
+          - And the flow has not completed
+    outlines: []
+options:
+  pascal: StoreCheckout
+  arb: block_placeholders
+  types:
+    PurchaseId: domain/model/purchase_id.dart
+    StoreCheckoutStepPage: presentation/page/store_checkout_step_page.dart
+  barrel: [PurchaseId]
+  flow:
+    result: {type: PurchaseId?, cast: result as PurchaseId?}
+    state: const StoreCheckoutFlowState()
+    pages:
+      - {name: reference, widget: "StoreCheckoutStepPage(step: 0)", const: true}
+      - {name: note, widget: "StoreCheckoutStepPage(step: 1)", const: true, when: "state.step >= 1"}
+      - {name: review, widget: "StoreCheckoutStepPage(step: 2)", const: true, when: "state.step >= 2"}
+  flow_state:
+    fields:
+      - name: step
+        type: int
+        default: "0"
+        doc: The deepest open step page (0 to 2). The bloc mirrors the wizard's step here.
+  architecture: {tag: F081, pure_files_over: 8}
+  skeleton:
+    noun: purchase
+    result: {name: PurchaseId, file: purchase_id.dart}
+    submit: {path: v1/me/purchases}
+    signed_in: "reader@mini-client.test"
+    fixtures: [identity.default, commerce.purchases]
+    steps:
+      - id: reference
+        fields:
+          - {name: reference, label: Order reference, required: true, max: 40, trim: true}
+      - id: note
+        fields:
+          - {name: note, label: Note for the store, required: true, max: 200, trim: true}
+      - {id: review}

@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "storeProductDetailsTitle": "Produkt",
+  "storeProductDetailsLoading": "Produkt: wird geladen",
+  "storeProductDetailsErrorTitle": "Produkt konnte nicht geladen werden",
+  "storeProductDetailsNotFoundTitle": "Produkt nicht gefunden",
+  "storeProductDetailsNotFoundMessage": "Das gibt es nicht.",
+  "storeProductDetailsFavouriteAdd": "Zu Favoriten hinzufügen",
+  "storeProductDetailsFavouriteRemove": "Aus Favoriten entfernen",
+  "storeProductDetailsFavouriteSaveFailed": "Deine Favoriten konnten nicht aktualisiert werden.",
+  "storeProductDetailsFavouriteLoadFailed": "Deine Favoriten konnten nicht geprüft werden."
+}

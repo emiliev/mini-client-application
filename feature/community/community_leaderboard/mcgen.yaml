@@ -1,0 +1,180 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F089: Trivia and activity leaderboard
+# Archetype LD/S, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0x350254e8ce386c2f. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: community_leaderboard
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: S
+description: "Trivia and activity leaderboard (synthesised from the catalogue, resource leaders)."
+entities:
+  - name: Leader
+    fields:
+      - {name: id, type: LeaderId}
+      - {name: handle, type: String}
+      - {name: avatar, type: ApiImage}
+  - name: LeaderDto
+    json: true
+    doc: "One leader as `GET /v1/leaders` sends it (`mcgen fixtures`, resource leaders)."
+    fields:
+      - {name: id, type: int}
+      - {name: handle, type: String}
+      - {name: avatar, type: LeaderAvatarDto}
+      - {name: points, type: int}
+      - {name: streakDays, type: int}
+      - {name: moderator, type: bool}
+  - name: LeaderAvatarDto
+    json: true
+    doc: The avatar as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getLeaders
+    method: GET
+    path: v1/leaders
+    returns: "ApiPage<LeaderDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 20}
+navigator:
+  name: CommunityLeaderboardNavigator
+  doc: What community_leaderboard needs from outside.
+  outbound: [openLeader(LeaderId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: communityLeaderboardTitle
+      description: Title of the leaders list.
+      text: {en: Leaderboard, de: Bestenliste}
+    - key: communityLeaderboardLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading leaders, de: Platzierungen werden geladen}
+    - key: communityLeaderboardEmptyTitle
+      description: Title of the empty list.
+      text: {en: No leaders yet, de: Noch keine Platzierungen}
+    - key: communityLeaderboardEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New leaders will show up here., de: Neue Platzierungen erscheinen hier.}
+    - key: communityLeaderboardErrorTitle
+      description: Title when the first page fails.
+      text: {en: Leaders could not be loaded, de: Platzierungen konnten nicht geladen werden}
+    - key: communityLeaderboardLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more leaders., de: Weitere Platzierungen konnten nicht geladen werden.}
+    - key: communityLeaderboardPreviewOpenDetails
+      description: Button on the preview that opens the leader's page.
+      text: {en: Open details, de: "Details öffnen"}
+    - key: communityLeaderboardShown
+      description: "How many leaders the list holds (not shown yet; checks gen-l10n takes the plural)."
+      placeholders:
+        count: {type: int}
+      text:
+        en: "{count, plural, =0{No leaders} =1{One leader} other{{count} leaders}}"
+        de: "{count, plural, =0{Keine Platzierungen} =1{1 Platzierung} other{{count} Platzierungen}}"
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a leader previews that leader.
+    examples:
+      - {tap: Amber Fox, expect: Amber Fox}
+      - {tap: Amber Lou, expect: Amber Lou}
+bdd:
+  - feature: community_leaderboard
+    title: Browse leaders
+    description: |-
+      Trivia and activity leaderboard. Fans page through the leaders, preview one
+      and open it.
+    background: "Given the backend serves {'community.leaders'}"
+    scenarios:
+      - id: MC-community_leaderboard-01
+        title: The first page lists 20 leaders in handle order
+        tags: [smoke]
+        steps:
+          - When I open the leaders list
+          - "Then I see {'Leaderboard'}"
+          - "And the backend received {'GET /v1/leaders?offset=0&limit=20'}"
+          - "And I see the first {20} leaders in handle order with their bundled art"
+      - id: MC-community_leaderboard-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the leaders list
+          - And I scroll the leaders list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/leaders?offset=20&limit=20'}"
+          - "And the leaders list shows {40} leaders"
+      - id: MC-community_leaderboard-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the leaders list
+          - "And I tap {'Amber Lou'}"
+          - "Then I see the leader preview for {'Amber Lou'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open leader {'Amber Lou'}"
+      - id: MC-community_leaderboard-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the leaders list
+          - "And I scroll the leaders list until I see {'Midnight Owl'}"
+          - "And I tap {'Midnight Owl'}"
+          - When I swipe back
+          - Then I don't see the leader preview
+          - And the leaders list keeps its scroll position
+      - id: MC-community_leaderboard-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/leaders'} with {'server_error'}"
+          - When I open the leaders list
+          - "Then I see {'Leaders could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Amber Collector'}"
+      - id: MC-community_leaderboard-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the leaders list
+          - "And I tap {'Amber Lou'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-community_leaderboard-08
+        rule: previewTitle
+        title: Tapping a leader previews that leader
+        steps:
+          - When I open the leaders list
+          - "And I tap {<tap>}"
+          - "Then I see the leader preview for {<expect>}"
+  - feature: community_leaderboard_empty
+    title: No leaders
+    scenarios:
+      - id: MC-community_leaderboard-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'community.leaders_empty'}"
+          - When I open the leaders list
+          - "Then I see {'No leaders yet'}"
+options:
+  item: leader
+  items: leaders
+  ids:
+    - {name: LeaderId, type: int}
+  list: {entity: Leader, endpoint: getLeaders, page_size: 20, title: handle, image: avatar}
+  mappers:
+    - {dto: LeaderDto, to: Leader}
+    - dto: LeaderAvatarDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openLeader, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [community.leaders]
+    record: {title: handle, image: avatar}
+    env:
+      fixture_packages: mc_fixtures_community
+      fixture_set_lists: communityFixtureSets
+      record_type: LeaderRecord
+      records: leaderRecords
+      mock_domain: LeadersMockDomain

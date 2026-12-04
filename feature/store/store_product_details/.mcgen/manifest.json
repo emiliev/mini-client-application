@@ -1,0 +1,167 @@
+{
+  "archetype": "section_detail",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "a7cdc9e71107c985fad6c5f71f4182de0b1f5d03b26e59c17f43bdea8ee8ef09",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "6352e833c75bc585ea82a6a2d61e4393d2446eeaf92ed1ba65a5a829abbec3de",
+      "ownership": "managed"
+    },
+    "lib/src/domain/api/store_product_details_api.dart": {
+      "hash": "216ddf72c2e51b9a64c1056d0006bd566b4c685202b01ba851a0045e94854e2b",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/product.dart": {
+      "hash": "c36cf649f6458aae1cb7a9db24afddd2ec9acf25feba962fe73c6572f4bf3442",
+      "ownership": "owned"
+    },
+    "lib/src/domain/model/product_dto.dart": {
+      "hash": "42977417e7fc39ecc787c8c0f409b7a402d338649576b1efde61f3c51d302ff1",
+      "ownership": "owned"
+    },
+    "lib/src/domain/model/product_id.dart": {
+      "hash": "4b1650a3ee40c2830a23682c6c3c3bd2c8dc074ae632a1f51a8ebc80c6111392",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/product_mapper.dart": {
+      "hash": "bc30c1fd8419a5d0ed874f1bf4b7fd378a340cca7ef0fae067ac4700835e8124",
+      "ownership": "owned"
+    },
+    "lib/src/domain/repository/store_product_details_repository.dart": {
+      "hash": "2134c4a1842aae0202e8763d492316cf70e20183035911fbd8129d2a2fd19146",
+      "ownership": "managed"
+    },
+    "lib/src/flow/store_product_details_flow.dart": {
+      "hash": "aa2cc96f987bdd3a62769c646036bac18eb815d2d591b9ebc4dfd649ca1cf22d",
+      "ownership": "managed"
+    },
+    "lib/src/flow/store_product_details_flow_state.dart": {
+      "hash": "86c4eb6a54f3cc85c13d9b7743b4d76f5a406e05858a8a31594fca087f70ca8a",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/store_product_details_de.arb": {
+      "hash": "6a8311b55ac293e3edbdc4153ce1d33e814b304623f12022f7f55905a9f39eef",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/store_product_details_en.arb": {
+      "hash": "cefb4e2b30fc8df3cd153340f4fee475418bf56e00141c763d8e636cab41c64d",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/store_product_details_en_XA.arb": {
+      "hash": "38850371fc223a5dae7aa2a4fc3517a857e2aa63aa23a64777333683df2011d0",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/store_product_details_navigator.dart": {
+      "hash": "4be2b1a90868c1cf55e548dd6c61a2a21087e71a947bbaaa987e596ac7c9cec1",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/product_details_bloc.dart": {
+      "hash": "31ccde76912e898ab948b51ed25d638b3785c1c1a53bc3d13fa128b7307f6a7e",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/product_details_event.dart": {
+      "hash": "b25de8afc273845b4063584c7f42af9494a1ead47fd3c168102499f78b282d83",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/product_details_state.dart": {
+      "hash": "bd27f380f1e1cef14eaae0670f33ded59bd2da265345611d4e7c056f4bca4d30",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/product_favourite_bloc.dart": {
+      "hash": "a70882ed711e953edbcdec2a7e7768e8843d041e79710b7c35d395802c5d3968",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/product_favourite_event.dart": {
+      "hash": "49e6bfb2ae6b5d079546492efa1c221559c195859932e505f61c82037bbf1d6e",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/product_favourite_state.dart": {
+      "hash": "5ad208245cf153eea93c483bb19b8a248d8685565a501c5ccc43c339e1d8b44b",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/product_details_page.dart": {
+      "hash": "3e662796335fd2bcaf7917ec4d7b41369f478e89fa8331901b0f474c046d052b",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/widget/failure_message.dart": {
+      "hash": "55a9263276146b080e393607892b65eb5b5f87272c11915809ad49a7e260ee1d",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/favourite_toggle.dart": {
+      "hash": "844f5181a1696f5ab05d8462f91ac3e53de6f0fbb9e8d0d01fc26860ff2ae268",
+      "ownership": "managed"
+    },
+    "lib/store_product_details.dart": {
+      "hash": "04a6fabf9b2cc3d0888e85ecdf913a4a1d83d09ff2ff971e919273f9531346af",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "362d931633fb7e62660d519fc33b603288ad72d5eca7b26386da19f26fcadc18",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "1c5c102b6bd9f83a977476ad964231f774b6295f42b3e4dda3c17ed9a886472e",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_product.dart": {
+      "hash": "f233751664cf6497a6fe56b996b5c3a6339573e9e1ff35fbafbf5016f4190c81",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_product_on_two_pages.dart": {
+      "hash": "1f024133e5a3ecaca7e52a2080b6ce98ee5d0b6387f9691d194810276a05d7a2",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_tap_on_page.dart": {
+      "hash": "70cab852a9d14488133f0f185c001c097227c8a0bff1b01f1628601b253ebc44",
+      "ownership": "managed"
+    },
+    "test/feature/step/page_shows.dart": {
+      "hash": "6b83bba7c189d9c63cd1fae54397709f87ca735d94097c18a5c335be19829451",
+      "ownership": "managed"
+    },
+    "test/feature/step/product_is_a_favourite_of.dart": {
+      "hash": "722d1a4b503757c7c5b5772e2dc93ff4bcf1c44b33d067e97dbc7cef577af5c3",
+      "ownership": "managed"
+    },
+    "test/feature/step/signing_in_is_cancelled.dart": {
+      "hash": "3013b7291381c994117c43668b2fb32c7a8677ebdc0335868bb6b43bb046ac1e",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_announced_change_to.dart": {
+      "hash": "ba8931abcffffddc68f0ebbce21679945f0b60472edde948e4f5f79c548b6df0",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_was_asked_to_sign_in_time.dart": {
+      "hash": "eb59e9131522ba4a9645467b290eaec4d1aca0dca8dbf8cfdaa123825a9ed511",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_favourite_toggle_shows_enabled_and_on.dart": {
+      "hash": "a6868b2c6fbada851a7b05aac4c7ff3769124d9501695b18506a9bf3e5b2c494",
+      "ownership": "managed"
+    },
+    "test/feature/store_product_details.feature": {
+      "hash": "34682c5774e5bea07a67b60f6ff1629547f7ae4e10732caf925df7ecec712a37",
+      "ownership": "managed"
+    },
+    "test/feature/util/favourites_probe.dart": {
+      "hash": "be0d3c92326f0e22bbddc5f45e50c80e87e8706b9ffc60b300cccc3c54a6689c",
+      "ownership": "managed"
+    },
+    "test/feature/util/store_product_details_env.dart": {
+      "hash": "7fd8664ab68f86fe05b3da7503d8296ca6f3de4a86fc6ff82edffa936d000053",
+      "ownership": "owned"
+    },
+    "test/flow_scope_test.dart": {
+      "hash": "ad9f527a74fdb99d78c7771009d9bacc344ed87c2bd6f7b4dc803e2e8da2953e",
+      "ownership": "owned"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "store_product_details",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0x1c9c3f151690a7f2",
+  "spec_hash": "50b72b9cdb8d9b81de3835883fc18f875699f9956528e3d00ca77212a590a7e5"
+}

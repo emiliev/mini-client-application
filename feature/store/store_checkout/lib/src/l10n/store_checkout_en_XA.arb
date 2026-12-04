@@ -1,0 +1,20 @@
+{
+  "@@locale": "en_XA",
+  "storeCheckoutTitle": "[Çĥéçķóúţ ~~~~]",
+  "storeCheckoutStep": "[Šţéþ {step} óf {total} ~~~~~~~~~]",
+  "storeCheckoutBack": "[Bàçķ ~~]",
+  "storeCheckoutNext": "[Ñéẋţ ~~]",
+  "storeCheckoutCreate": "[Šéñð þúŕçĥàšé ~~~~~~]",
+  "storeCheckoutBlockedHint": "[Fíļļ íñ ţĥé fóŕɱ ţó çóñţíñúé. ~~~~~~~~~~~~]",
+  "storeCheckoutSessionEndedTitle": "[Ýóú àŕé ñó ļóñĝéŕ šíĝñéð íñ àš ƀéfóŕé ~~~~~~~~~~~~~~~]",
+  "storeCheckoutSessionEndedMessage": "[Ţĥé àççóúñţ çĥàñĝéð, šó ñóţĥíñĝ ɱóŕé ŵàš šàṽéð. ~~~~~~~~~~~~~~~~~~~]",
+  "storeCheckoutSaving": "[Šàṽíñĝ ţĥé þúŕçĥàšé ~~~~~~~~]",
+  "storeCheckoutReferenceLabel": "[Óŕðéŕ ŕéféŕéñçé ~~~~~~]",
+  "storeCheckoutReferenceRequired": "[Éñţéŕ à óŕðéŕ ŕéféŕéñçé. ~~~~~~~~~~]",
+  "storeCheckoutReferenceTooLong": "[Úšé àţ ɱóšţ {max} çĥàŕàçţéŕš. ~~~~~~~~~~~~]",
+  "storeCheckoutReferenceRefused": "[Ţĥíš óŕðéŕ ŕéféŕéñçé ŵàš ñóţ àççéþţéð. ~~~~~~~~~~~~~~~~]",
+  "storeCheckoutNoteLabel": "[Ñóţé fóŕ ţĥé šţóŕé ~~~~~~~~]",
+  "storeCheckoutNoteRequired": "[Éñţéŕ à ñóţé fóŕ ţĥé šţóŕé. ~~~~~~~~~~~]",
+  "storeCheckoutNoteTooLong": "[Úšé àţ ɱóšţ {max} çĥàŕàçţéŕš. ~~~~~~~~~~~~]",
+  "storeCheckoutNoteRefused": "[Ţĥíš ñóţé fóŕ ţĥé šţóŕé ŵàš ñóţ àççéþţéð. ~~~~~~~~~~~~~~~~~]"
+}

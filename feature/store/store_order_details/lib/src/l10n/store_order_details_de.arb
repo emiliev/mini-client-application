@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "storeOrderDetailsTitle": "Bestellung",
+  "storeOrderDetailsLoading": "Bestellung: wird geladen",
+  "storeOrderDetailsErrorTitle": "Bestellung konnte nicht geladen werden",
+  "storeOrderDetailsNotFoundTitle": "Bestellung nicht gefunden",
+  "storeOrderDetailsNotFoundMessage": "Das gibt es nicht.",
+  "storeOrderDetailsFavouriteAdd": "Zu Favoriten hinzufügen",
+  "storeOrderDetailsFavouriteRemove": "Aus Favoriten entfernen",
+  "storeOrderDetailsFavouriteSaveFailed": "Deine Favoriten konnten nicht aktualisiert werden.",
+  "storeOrderDetailsFavouriteLoadFailed": "Deine Favoriten konnten nicht geprüft werden."
+}
