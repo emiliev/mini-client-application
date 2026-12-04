@@ -307,3 +307,70 @@ Of 100 features, 11 are built; 89 are not.
   - `T-0065-AC5_gates.sh` passes: the format gate, mcgen 482 tests, tool/gen 52 tests, and the lockfiles unchanged. The `tool/loc` tests pass.
   - mcgen: `check --all`, `spec lint --all` (64 specs), `wire`, `buildgen`, `fixtures` and `gen --check --all` are clean.
 - **Flake check:** 39 of 39 new and affected targets pass 20 uncached runs each ([wave4_flake_20.log](../evidence/T-0087/wave4_flake_20.log)).
+
+## 13. Wave 5: commerce and discovery (the last generation wave)
+- **Growth point 4** (TL, partial: the Mac lost power): at 124 packages the sim app's clean build is 58.4 s, with a 4.1 GiB peak, and the null build 0.30 s. The other builds were not measured at that size.
+- **The wave 4 review fix:** `--since` runs `git diff --no-renames`. With rename detection, a file moved from package A to package B was listed only under B, so A was never checked. Test: `T-0087-AC4_since_rename` in `tool/gen/test/since_test.dart`. It failed before the fix.
+- **20 modules generated, all green:**
+  - **Commerce, 10** ([wave5a_commerce.md](../evidence/T-0087/wave5a_commerce.md), with its step logs in `wave5a_logs/`):
+    - store ×6: `store_catalog`, `store_orders` and `store_promotions` LD; `store_product_details` and `store_order_details` SC; `store_checkout` FW;
+    - community ×4: `community_reviews`, `community_comments` and `community_leaderboard` LD; `community_review_compose` FW.
+  - **Discovery, 10** ([wave5b_discovery.md](../evidence/T-0087/wave5b_discovery.md), with its step logs in `wave5b_logs/`):
+    - `discovery_home` and `discovery_explore` DB; `discovery_trending` and `discovery_recommendations` LD;
+    - `notifications_inbox` LD and `notifications_details` SC;
+    - `help_center` SR, `help_contact` FW and `help_glossary` LD;
+    - `system_status` SC.
+  - The hand-built `store_home` and `discovery_search` are untouched, and the generated flows are wired next to them.
+- **Not generated:**
+  - `store_cart` edits the existing cart, so it goes on the P-140 list.
+  - `community_polls` is IX.
+  - `help_contact` is generated as a signed-in form, like the TL's examples. A reader who cannot sign in cannot reach it; if support must take that case, it belongs with the signed-out forms of P-140.
+- **New resources:**
+  - commerce: products, purchases (with create) and promotions;
+  - community: comments and leaders;
+  - identity: alerts (not `notifications`, so the class cannot clash with Flutter's `Notification`);
+  - editorial: topics and terms;
+  - platform: services.
+
+  Products, purchases, alerts and services are new favourite kinds.
+- **Navigation (intent targets, P-139 d):**
+  - `store_catalog` opens `store_product_details`, `store_orders` opens `store_order_details` and `notifications_inbox` opens `notifications_details`;
+  - `discovery_home` opens `events_details`, `news_article` and `comics_cast`; `discovery_trending` opens `comics_cast`; `discovery_recommendations` opens `series_details`;
+  - promotions, reviews, comments, leaders, topics and terms have no details module, so they open the labelled placeholder.
+  - Issues open `comics_cast` because it is the only section-detail flow over issues; the hand-built comic page takes another id type.
+- **The tree:** before wave 5 (wave 4 merged): 124 packages (64 features), source 34,755 hand / 33,525 scaffold, tests 65,186 hand / 21,666 scaffold, generated fixtures 17,083, generated freezed 55,276. After it, 144 packages (84 features):
+
+  | class | after commerce | after discovery |
+  |---|---|---|
+  | packages | 134 (74 features) | 144 (84 features) |
+  | source hand / scaffold | 35,309 / 38,946 | 36,827 / 44,704 |
+  | test hand / scaffold | 65,675 / 25,581 | 66,597 / 29,296 |
+  | generated freezed | 62,027 | 68,973 |
+  | generated fixtures | 23,157 | 23,157 |
+  | generated l10n | 12,290 | 13,801 |
+  | generated BDD | 18,152 | 19,355 |
+
+  The hand-written source grows mainly through the DB owned first writes (about 485 lines a dashboard).
+- **Wave step times** (shared machine, on battery):
+
+  | step | commerce | discovery |
+  |---|---|---|
+  | `gen` with analysis | 282 s | 170 s |
+  | `tool/gen.sh` on 17 packages | 237 s | 155 s |
+  | Bazel lint, tests, sim app, `//app/...` | 20 s | 76 s |
+  | `--check --since` | 805 s (111 of 143 packages) | 196 s (20 of 153) |
+  | `--check --all` | 1,060 s | 918 s |
+
+  - **The two `--since` runs differ by base.** The commerce base (`6c1d52ca`) is before the wave's fixtures, and most features depend on a fixture package. The discovery base is the end of the commerce series, after those fixtures, so only discovery's own packages and their dependents were checked.
+  - **Commerce's Bazel steps were mostly cached.** Its lint and app steps (2 s each) hit the cache from the morning's diagnosis run of the same output.
+- **What the generator got wrong (fixed, small and local, each with a test that failed before the fix):**
+  1. **A clash with an imported name.** The `orders` resource gave an `Order` entity, and injectable's `@Order` made an `ambiguous_import` in every bloc and repository of `store_orders` and `store_order_details`. `spec synth` now refuses such a resource and names the library (`tool/mcgen/lib/src/spec_synth/imported_names.dart`: injectable, bloc, flutter_bloc, freezed_annotation, json_annotation, retrofit and Flutter's one-word classes). The resource is now `purchases`. The analysis after `gen` is still the backstop for a name the list misses. Tests: `T-0087-AC2 a resource whose entity is a name the generated files import (order)` and `(banner)`.
+  2. **A form example that is already a record.** `store_checkout`'s example reference, "Holiday haul", was one of the purchases the words make ("Holiday" × "haul"). The backend refused it as a duplicate, so the submit scenarios never completed (MC-store_checkout-04 and -05; [log](../evidence/T-0087/wave5a_store_checkout_bdd_test.log)). FW synth now refuses such an example, and the example is "Gift for Ada". Tests:
+     - `T-0087-AC2 FW: a create example that is already a record title is a SynthError`;
+     - `T-0087-AC2 every hinted catalogue module synthesises: no entity clash, no taken create example`, which synthesises every hinted module of the real catalogue.
+- **Limits of the archetypes, not fixed:**
+  - **Every section-detail page has a favourite toggle** (the SC archetype requires a `favourite_kind`). So orders, notifications and services can be favourited, which a product owner may not want.
+  - **The generated lists are public.** `store_orders` and `notifications_inbox` read `GET /v1/purchases` and `GET /v1/alerts`, not a per-user `/v1/me/…` route, and are not behind the guard.
+- **`wave.sh --logs DIR`** copies every step's log there when the wave ends, even when the run is stopped. Without it, a run stopped for the pause on 2026-12-03 lost the logs of its failing tests.
+- **Gates on HEAD** (`tool/checks/tl_merge_gates.sh`, [wave5_merge_gates.txt](../evidence/T-0087/wave5_merge_gates.txt)): every gate passes, with **500/500** tests and a clean tree. The generated-code check ran `--since HEAD`, because `--check --all` had passed on the same tree at the end of the discovery wave.
+- **Flake check:** 98 of 98 new and affected targets pass 20 uncached runs each ([wave5_flake_20.log](../evidence/T-0087/wave5_flake_20.log)).

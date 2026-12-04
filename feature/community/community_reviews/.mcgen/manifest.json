@@ -1,0 +1,174 @@
+{
+  "archetype": "list_detail",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "3242b7e592a18dea24613b996a4ab52459db7df9d3d5b6e75b188030c4bfe2c7",
+      "ownership": "managed"
+    },
+    "lib/community_reviews.dart": {
+      "hash": "d1274b8ba25d8186ddaca5948f5e2931530e9bbf1343927cf24eaf7504694b38",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "2516f9efe0f165f2e812d19d8e377188b9238fa80cc6662481479dfc35dee53b",
+      "ownership": "managed"
+    },
+    "lib/src/domain/api/community_reviews_api.dart": {
+      "hash": "62ef2205bb3c712ca775035c573352a9fa7fce7d19ec0a35fed8b3a2cc9c35dd",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/review.dart": {
+      "hash": "7dbe03d7c172247ff8616b2840b9ebbbcfa0784fef30f5d92e8533e73faf5370",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/review_dto.dart": {
+      "hash": "bdafd03341ed043ac7f566878257d49f87f7d372757907b2c0f6836c55edf328",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/review_id.dart": {
+      "hash": "a5896b5e12689c2803a19dca68f3e795266194e8527d0db17c66d66fcba60110",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/review_mapper.dart": {
+      "hash": "f307032978db189ad439bb9b37895d990f5b1cf20c069b8b861f022c0b4f0412",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/reviews_query.dart": {
+      "hash": "aece4820898fdd961d806e46c37201b607b42c5e11e2fd966a905c4a21803339",
+      "ownership": "managed"
+    },
+    "lib/src/domain/repository/community_reviews_repository.dart": {
+      "hash": "5c3e98447cc3dd9d376691ed1d02087d952d2a4990fea9182d8297f537cb87ea",
+      "ownership": "managed"
+    },
+    "lib/src/flow/community_reviews_flow.dart": {
+      "hash": "25902a804a8fd4092c0d8e54f316ba2d6790c16844230b756bafcb811a3bfad3",
+      "ownership": "managed"
+    },
+    "lib/src/flow/community_reviews_flow_state.dart": {
+      "hash": "5049aed349b9e0ddc16a62c781108e807d68727c6efde1979c640f9700dfe615",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/community_reviews_de.arb": {
+      "hash": "c85b309d6676c1264c51b101b4a6ae59871ae2474f574f4312bde66de3e24fb2",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/community_reviews_en.arb": {
+      "hash": "ecf625b75e3921af5604bc96fab32b0e20f575a8eb457c9b9ad556c5980d8c88",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/community_reviews_en_XA.arb": {
+      "hash": "cac4aed06a5e79d406bdc7dd9971950948297715064be8498b8642be3b22f612",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/community_reviews_navigator.dart": {
+      "hash": "2c765af3346ad15825b606698a6ed66355946b22c10a92c3b8f92905f11a372c",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/community_reviews_bloc.dart": {
+      "hash": "8b361f53a6fc93fb52a740a3950fd60ebf5f1f5c56b3a0d68b074e6e79b6b588",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/community_reviews_event.dart": {
+      "hash": "189dd1a9edc285831f8fe068f2612fd5628c931a18f5e81321e8032268cb2013",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/community_reviews_state.dart": {
+      "hash": "6be9d5cc67f089ca50bfa2b7667c258646412e04e10ba5b13e34cdc860f7f3fc",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/review_preview_bloc.dart": {
+      "hash": "62b6ec9565aa5db199fa320c61f8d920cc75910024659f64406f914b90a5aad4",
+      "keep": {
+        "preview.openDetails": "ae42e3e63b1db981399f7c0297db81e823c930c093938b84932c6fa496f978c6"
+      },
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/community_reviews_page.dart": {
+      "hash": "993d88b3ce1830467b6a991b1084013f5c0e5d6930cfd33f7a756df510119d68",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/review_preview_page.dart": {
+      "hash": "58ce3469f5e1f0cc90818b26e8a4b9b5f73232d8515d6b714aa0c3e113e903e0",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/failure_message.dart": {
+      "hash": "55a9263276146b080e393607892b65eb5b5f87272c11915809ad49a7e260ee1d",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/review_tile.dart": {
+      "hash": "b3efb4aebb0d1e4490a8a92d3d62fe0df041bdefcdf0f6f3c052aaa1270e994c",
+      "ownership": "managed"
+    },
+    "pubspec.yaml": {
+      "hash": "33a783112ffdf2892af57cb937869eb0efbbde1d9df342d3e948271794bf18b1",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "00da1e6b2f06e2b31e07408f2a8cfdc8de2aee2a069ae2f23b679169fa6d6305",
+      "ownership": "managed"
+    },
+    "test/contract/reviews_api_contract_test.dart": {
+      "hash": "c1236a4d4f9efd8c1ced64998128254344e6cbfba0322fdac6f71b488f462cbb",
+      "ownership": "owned"
+    },
+    "test/feature/community_reviews.feature": {
+      "hash": "2da00aa7198d835aef187e43a7925f178e8786456f87044d6b300d5e383f14b8",
+      "ownership": "managed"
+    },
+    "test/feature/community_reviews_empty.feature": {
+      "hash": "09a63b1e9eb4ef2406ed547702d1439cb860859549412418346fd2d92ecfbb6b",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_dont_see_the_review_preview.dart": {
+      "hash": "bbb72492fb6ae962fa1f598ac10daec8fbcfc1b16457b8144a023f544f25555a",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_the_reviews_list.dart": {
+      "hash": "0bdc102cbf5de45184caca8382df2582a5903b13dab9b58ae1d432e37d128bf6",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_scroll_the_reviews_list_until_i_see.dart": {
+      "hash": "2daf11f36d37546d61daede652d23732e835d11beb006d3b956325a90992b4c7",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_scroll_the_reviews_list_until_the_next_page_loads.dart": {
+      "hash": "11e8995fa2aadc7c0d6f80ed0b102657231441a1a4260f80a7a32f65664c65b5",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_see_the_first_reviews_in_headline_order_with_their_bundled_art.dart": {
+      "hash": "cd1f202d83a2d51528b591b96df7f1fcf23737a5df947ced333de5070f0c5745",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_see_the_review_preview_for.dart": {
+      "hash": "11acd984dbf3fd425b05aecca7ffe75e74dccad28a4f1c91df70a901fb847f63",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_was_asked_to_open_review.dart": {
+      "hash": "cce175e5519e867ba04227aa9d4512b52dd740031701f031e706fd3fe84d70b3",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_reviews_list_keeps_its_scroll_position.dart": {
+      "hash": "a0f91e97c691f722efdb7f3cb137f76020cb74a8e409eff608d5bd1fab38f430",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_reviews_list_shows_reviews.dart": {
+      "hash": "2a53bcc2a84ebac3949d3e9854e7091c4bca92b2422de36b941dad8d60f4d6bb",
+      "ownership": "managed"
+    },
+    "test/feature/util/community_reviews_env.dart": {
+      "hash": "8997802612c4cce7fab131d41c1fd826b6ba0ee44f77e25817b6b0d0263bcba9",
+      "ownership": "owned"
+    },
+    "test/flow_scope_test.dart": {
+      "hash": "7dca2c2ca59e6da2ccf6d8351e388b484a8c4f095a33f050503b065796b0d801",
+      "ownership": "managed"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "community_reviews",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0x6063799e4d84c325",
+  "spec_hash": "d137184b9b29ea19fb52aa5c2fb3ec60da6acae237b949985dc2f3cea2c7c71a"
+}

@@ -102,4 +102,15 @@ A request the mocked backend answered, as the network inspector lists it. 64 rec
 | `GET /v1/requests/:id` | one `RequestRecord.toJson()` |
 
 Scenarios: `requests.empty`, `requests.server_error`. Fixture sets: `platform.requests`, `platform.requests_empty`.
+
+### `services` (`ServicesMockDomain`)
+
+A backend service the status page reports on, with its uptime in percent. 64 records, ids 620000 to 620063 in `name` order, from `Catalogue API` to `Trivia worker`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/services` | the page envelope of `ServiceRecord.toJson()` |
+| `GET /v1/services/:id` | one `ServiceRecord.toJson()` |
+
+Scenarios: `services.empty`, `services.server_error`. Fixture sets: `platform.services`, `platform.services_empty`.
 <!-- mcgen fixtures: end -->

@@ -1,0 +1,93 @@
+INFO: Invocation ID: b3600f3f-550c-4236-a311-48c741a36a54
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build options --compilation_mode and --ios_multi_cpus have changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: 56 targets (1 packages loaded, 0 targets configured)
+Analyzing: 56 targets (1 packages loaded, 0 targets configured)
+
+Analyzing: 56 targets (1 packages loaded, 2000 targets configured, 1297 aspect applications)
+[8,457 / 8,564] Compiling Dart kernel module app/wiring/app_core/app_core.flutter.kmod; 0s disk-cache, worker ... (14 actions, 8 running)
+Analyzing: 56 targets (1 packages loaded, 2014 targets configured, 1371 aspect applications)
+[9,736 / 9,906] Compiling Dart kernel module app/wiring/app_core/app_core.flutter.kmod; 1s disk-cache, worker ... (14 actions, 6 running)
+INFO: Analyzed 56 targets (1 packages loaded, 2014 targets configured, 1382 aspect applications).
+[11,438 / 11,611] Compiling Dart kernel module app/wiring/app_core/boot_test.flutter_entry.kmod; 0s disk-cache, worker ... (14 actions, 9 running)
+[11,467 / 11,614] Compiling Dart kernel module app/wiring/commerce_wiring/commerce_wiring.flutter.kmod; 0s disk-cache, worker ... (14 actions, 8 running)
+[11,479 / 11,615] 1 / 44 tests; Compiling Dart kernel module app/wiring/commerce_wiring/commerce_wiring.flutter.kmod; 2s disk-cache, worker ... (14 actions, 7 running)
+[11,495 / 11,617] 3 / 44 tests; Testing //app/wiring/app_core:sign_in_guard_router_test; 1s disk-cache, darwin-sandbox ... (14 actions, 6 running)
+[11,519 / 11,624] 4 / 44 tests; Compiling Dart kernel module app/wiring/chronicle_wiring/chronicle_wiring.flutter.kmod; 1s disk-cache, worker ... (14 actions, 6 running)
+[11,533 / 11,629] 5 / 44 tests; Testing //app/wiring/app_core:flow_results_test; 1s disk-cache, darwin-sandbox ... (14 actions, 10 running)
+[11,542 / 11,631] 8 / 44 tests; Testing //app/wiring/app_core:flow_results_test; 2s disk-cache, darwin-sandbox ... (14 actions, 12 running)
+[11,554 / 11,634] 9 / 44 tests; Testing //app/wiring/app_core:flow_results_test; 3s disk-cache, darwin-sandbox ... (14 actions, 12 running)
+[11,567 / 11,636] 15 / 44 tests; Compiling Dart kernel module app/wiring/publishing_wiring/publishing_wiring.flutter.kmod; 4s disk-cache, worker ... (13 actions, 12 running)
+[11,577 / 11,638] 18 / 44 tests; Testing //app/wiring/discovery_wiring:generated_routes_test; 2s disk-cache, darwin-sandbox ... (12 actions, 11 running)
+[11,587 / 11,640] 22 / 44 tests; Testing //app/wiring/universe_wiring:routes_test; 2s disk-cache, darwin-sandbox ... (8 actions running)
+[11,591 / 11,640] 25 / 44 tests; Testing //app/wiring/account_wiring:generated_routes_test; 2s disk-cache, darwin-sandbox ... (14 actions, 8 running)
+[11,593 / 11,640] 26 / 44 tests; Testing //app/wiring/account_wiring:routes_test; 2s disk-cache, darwin-sandbox ... (13 actions, 7 running)
+[11,606 / 11,644] 28 / 44 tests; Testing //app/wiring/account_wiring:routes_test; 3s disk-cache, darwin-sandbox ... (14 actions, 7 running)
+[11,618 / 11,648] 28 / 44 tests; Testing //app/wiring/account_wiring:routes_test; 4s disk-cache, darwin-sandbox ... (14 actions, 11 running)
+[11,619 / 11,648] 28 / 44 tests; Testing //app/wiring/account_wiring:routes_test; 5s disk-cache, darwin-sandbox ... (13 actions, 11 running)
+[11,631 / 11,652] 28 / 44 tests; Testing //app/wiring/account_wiring:routes_test; 7s disk-cache, darwin-sandbox ... (14 actions, 10 running)
+[11,640 / 11,655] 29 / 44 tests; Testing //app/wiring/account_wiring:routes_test; 8s disk-cache, darwin-sandbox ... (14 actions, 8 running)
+[11,641 / 11,655] 30 / 44 tests; Testing //app/wiring/account_wiring:routes_test; 9s disk-cache, darwin-sandbox ... (14 actions, 8 running)
+[11,642 / 11,655] 31 / 44 tests; Testing //app/mini_client:deep_link_back_stack_test; 7s disk-cache, darwin-sandbox ... (13 actions, 8 running)
+[11,643 / 11,655] 32 / 44 tests; Testing //app/mini_client:deep_link_back_stack_test; 9s disk-cache, darwin-sandbox ... (12 actions, 9 running)
+[11,646 / 11,655] 35 / 44 tests; Testing //app/mini_client:catalogue_test; 9s disk-cache, darwin-sandbox ... (9 actions, 8 running)
+[11,648 / 11,655] 37 / 44 tests; Testing //app/mini_client:catalogue_test; 10s disk-cache, darwin-sandbox ... (7 actions running)
+[11,648 / 11,655] 38 / 44 tests; Testing //app/mini_client:catalogue_test; 12s disk-cache, darwin-sandbox ... (7 actions running)
+[11,650 / 11,655] 40 / 44 tests; Testing //app/mini_client:catalogue_test; 13s disk-cache, darwin-sandbox ... (5 actions running)
+[11,652 / 11,655] 41 / 44 tests; Testing //app/mini_client:catalogue_test; 14s disk-cache, darwin-sandbox ... (3 actions running)
+[11,653 / 11,655] 42 / 44 tests; Testing //app/mini_client:catalogue_test; 15s disk-cache, darwin-sandbox ... (2 actions running)
+[11,654 / 11,655] 43 / 44 tests; Testing //app/mini_client:catalogue_test; 16s disk-cache, darwin-sandbox
+[11,654 / 11,655] 44 / 44 tests; Testing //app/mini_client:catalogue_test; 21s disk-cache, darwin-sandbox
+INFO: Found 12 targets and 44 test targets...
+INFO: Elapsed time: 39.340s, Critical Path: 34.12s
+INFO: 472 processes: 11183 action cache hit, 1 disk cache hit, 237 internal, 53 darwin-sandbox, 181 worker.
+INFO: Build completed successfully, 472 total actions
+//app/mini_client:analytics_screens_test                                 PASSED in 10.0s
+//app/mini_client:app_test                                               PASSED in 4.7s
+//app/mini_client:bdd_test                                               PASSED in 3.6s
+//app/mini_client:catalogue_test                                         PASSED in 21.6s
+//app/mini_client:characters_search_route_test                           PASSED in 5.6s
+//app/mini_client:comic_route_test                                       PASSED in 4.3s
+//app/mini_client:deep_link_back_stack_test                              PASSED in 9.9s
+//app/mini_client:links_after_flow_test                                  PASSED in 2.3s
+//app/mini_client:not_found_test                                         PASSED in 7.9s
+//app/mini_client:reading_list_route_test                                PASSED in 8.6s
+//app/mini_client:search_route_test                                      PASSED in 4.8s
+//app/mini_client:settings_route_test                                    PASSED in 7.3s
+//app/mini_client:sign_in_guard_app_test                                 PASSED in 8.4s
+//app/mini_client:store_route_test                                       PASSED in 5.2s
+//app/mini_client:trivia_route_test                                      PASSED in 5.4s
+//app/sandbox/universe_sandbox:universe_sandbox_links_test               PASSED in 1.8s
+//app/sandbox/universe_sandbox:universe_sandbox_router_test              PASSED in 1.3s
+//app/wiring/account_wiring:generated_routes_test                        PASSED in 2.2s
+//app/wiring/account_wiring:routes_test                                  PASSED in 9.9s
+//app/wiring/app_core:app_layer_test                                     PASSED in 1.5s
+//app/wiring/app_core:appearance_shell_test                              PASSED in 3.0s
+//app/wiring/app_core:boot_test                                          PASSED in 1.1s
+//app/wiring/app_core:feature_flags_boot_test                            PASSED in 1.9s
+//app/wiring/app_core:flow_results_hardening_test                        PASSED in 2.3s
+//app/wiring/app_core:flow_results_test                                  PASSED in 4.0s
+//app/wiring/app_core:formatters_root_test                               PASSED in 0.3s
+//app/wiring/app_core:links_and_hooks_test                               PASSED in 1.0s
+//app/wiring/app_core:route_nesting_test                                 PASSED in 1.5s
+//app/wiring/app_core:router_observers_test                              PASSED in 1.7s
+//app/wiring/app_core:router_ref_and_scheme_test                         PASSED in 1.7s
+//app/wiring/app_core:sign_in_guard_router_test                          PASSED in 1.8s
+//app/wiring/app_core:sign_in_guard_test                                 PASSED in 1.0s
+//app/wiring/chronicle_wiring:generated_routes_test                      PASSED in 2.0s
+//app/wiring/chronicle_wiring:routes_test                                PASSED in 2.7s
+//app/wiring/commerce_wiring:generated_routes_test                       PASSED in 2.5s
+//app/wiring/commerce_wiring:routes_test                                 PASSED in 3.5s
+//app/wiring/discovery_wiring:generated_routes_test                      PASSED in 2.8s
+//app/wiring/discovery_wiring:routes_test                                PASSED in 2.4s
+//app/wiring/library_wiring:generated_routes_test                        PASSED in 2.4s
+//app/wiring/library_wiring:routes_test                                  PASSED in 3.0s
+//app/wiring/publishing_wiring:generated_routes_test                     PASSED in 3.1s
+//app/wiring/publishing_wiring:routes_test                               PASSED in 2.6s
+//app/wiring/universe_wiring:generated_routes_test                       PASSED in 2.6s
+//app/wiring/universe_wiring:routes_test                                 PASSED in 3.4s
+
+Executed 44 out of 44 tests: 44 tests pass.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.

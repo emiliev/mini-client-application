@@ -1,0 +1,188 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F071: Browse by domain and category
+# Archetype DB/M, 3 list sections over the catalogue resources; owned first writes from zz_db_a's shape.
+# Seed 0x5a03d90fe2fe18b4. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: discovery_explore
+tier: feature
+archetype: dashboard
+ownership: mixed
+size_class: M
+description: "Browse by domain and category (synthesised from the catalogue, sections teams, locations, creators)."
+deps:
+  - dio
+  - mc_api_client
+  - mc_api_errors
+  - mc_ds_buttons
+  - mc_ds_cards
+  - mc_ds_layout
+  - mc_ds_navigation
+  - mc_ds_theme
+  - mc_ds_tokens
+  - mc_l10n_core
+  - mc_media
+  - mc_prelude
+dev_deps: [mc_fixtures_characters, mc_fixtures_comics, mc_fixtures_media, mc_mocked_backend, mocktail]
+owned:
+  - lib/src/domain/model/discovery_explore.dart
+  - "lib/src/domain/repository/**"
+  - "lib/src/presentation/widget/**"
+  - "test/feature/util/**"
+keep: [teams.open, locations.open, creators.open]
+navigator:
+  name: DiscoveryExploreNavigator
+  doc: "What discovery_explore needs from outside: intents in the feature's own\nlanguage, never routes (plan 01 §4.1). Only blocs call it."
+  outbound: [openTeam(TeamId), openLocation(LocationId), openCreator(CreatorId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: discoveryExploreTitle
+      description: The page title.
+      text: {en: Explore, de: Entdecken}
+    - key: discoveryExploreSectionLoading
+      description: Screen-reader label of a section's skeleton while it loads.
+      placeholders:
+        section: {type: String}
+      text: {en: "Loading {section}", de: "Wird geladen: {section}"}
+    - key: discoveryExploreTeams
+      description: Header of the teams section.
+      text: {en: Teams, de: Teams}
+    - key: discoveryExploreTeamsError
+      description: The teams section's error card title.
+      text: {en: The teams could not be loaded., de: Teams konnten nicht geladen werden.}
+    - key: discoveryExploreTeamsEmpty
+      description: The teams section when there are none.
+      text: {en: No teams right now., de: Gerade keine Teams.}
+    - key: discoveryExploreLocations
+      description: Header of the locations section.
+      text: {en: Locations, de: Orte}
+    - key: discoveryExploreLocationsError
+      description: The locations section's error card title.
+      text: {en: The locations could not be loaded., de: Orte konnten nicht geladen werden.}
+    - key: discoveryExploreLocationsEmpty
+      description: The locations section when there are none.
+      text: {en: No locations right now., de: Gerade keine Orte.}
+    - key: discoveryExploreCreators
+      description: Header of the creators section.
+      text: {en: Creators, de: Kreative}
+    - key: discoveryExploreCreatorsError
+      description: The creators section's error card title.
+      text: {en: The creators could not be loaded., de: Kreative konnten nicht geladen werden.}
+    - key: discoveryExploreCreatorsEmpty
+      description: The creators section when there are none.
+      text: {en: No creators right now., de: Gerade keine Kreative.}
+bdd:
+  - feature: discovery_explore
+    title: Explore
+    description: |-
+      Browse by domain and category. Each section loads, fails and retries on its
+      own, and a tap hands its item over to the app.
+    background:
+      - "Given the backend serves {'characters.teams'}"
+      - "And the backend serves {'characters.locations'}"
+      - "And the backend serves {'comics.creators'}"
+    scenarios:
+      - id: MC-discovery_explore-01
+        title: "The sections show in order, each from its own request"
+        tags: [smoke]
+        steps:
+          - When I open the explore
+          - "Then the sections are {'Teams, Locations, Creators'}"
+          - "And the {'teams'} section is ready"
+          - "And the {'locations'} section is ready"
+          - "And the {'creators'} section is ready"
+          - "And the backend received {1} requests for {'GET /v1/teams'}"
+          - "And the backend received {1} requests for {'GET /v1/locations'}"
+          - "And the backend received {1} requests for {'GET /v1/creators'}"
+      - id: MC-discovery_explore-02
+        title: A failing section shows its own error and Retry recovers only it
+        steps:
+          - "Given the backend runs the scenario {'teams.server_error'}"
+          - When I open the explore
+          - "Then only the {'teams'} section shows an error"
+          - "And the section {'teams'} was viewed {0} times"
+          - When the backend recovers
+          - "And I tap Retry in the {'teams'} section"
+          - "Then the {'teams'} section is ready"
+          - "And the section {'teams'} was viewed {1} times"
+      - id: MC-discovery_explore-03
+        title: "A tap hands the team over to the app, once"
+        steps:
+          - When I open the explore
+          - "And I tap {'Amber Brigade'} in the {'teams'} section twice in quick succession"
+          - "Then the app was asked to open team {300000} {1} times"
+          - "And the discovery explore tap was tracked with section {'teams'}, kind {'team'} and id {'300000'}"
+      - id: MC-discovery_explore-04
+        title: In German the headers come from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the explore
+          - "Then the sections are {'Teams, Orte, Kreative'}"
+  - feature: discovery_explore_empty
+    title: A section with nothing to show
+    background:
+      - "Given the backend serves {'characters.teams'}"
+      - "And the backend serves {'characters.locations_empty'}"
+      - "And the backend serves {'comics.creators'}"
+    scenarios:
+      - id: MC-discovery_explore-05
+        title: An empty section says so and the others still show
+        steps:
+          - When I open the explore
+          - "Then the {'locations'} section shows {'No locations right now.'}"
+          - "And the {'teams'} section is ready"
+          - "And the {'creators'} section is ready"
+options:
+  prefix: DiscoveryExplore
+  barrel: [TeamId, LocationId, CreatorId]
+  kinds: [team, location, creator]
+  screens: {home: discovery_explore}
+  ids:
+    - {name: TeamId, type: int, doc: A team's id in this feature's own vocabulary.}
+    - {name: LocationId, type: int, doc: A location's id in this feature's own vocabulary.}
+    - {name: CreatorId, type: int, doc: A creator's id in this feature's own vocabulary.}
+  sections:
+    - name: teams
+      item: Team
+      arg: team
+      fetch: fetchTeams
+      uses: [navigator]
+      open: |-
+        if (startOpenGuard(team.id.value)) {
+          tracker.itemTapped(
+            section,
+            DiscoveryExploreItemKind.team,
+            '${team.id.value}',
+          );
+          _navigator.openTeam(team.id);
+        }
+    - name: locations
+      item: Location
+      arg: location
+      fetch: fetchLocations
+      uses: [navigator]
+      open: |-
+        if (startOpenGuard(location.id.value)) {
+          tracker.itemTapped(
+            section,
+            DiscoveryExploreItemKind.location,
+            '${location.id.value}',
+          );
+          _navigator.openLocation(location.id);
+        }
+    - name: creators
+      item: Creator
+      arg: creator
+      fetch: fetchCreators
+      uses: [navigator]
+      open: |-
+        if (startOpenGuard(creator.id.value)) {
+          tracker.itemTapped(
+            section,
+            DiscoveryExploreItemKind.creator,
+            '${creator.id.value}',
+          );
+          _navigator.openCreator(creator.id);
+        }
+  tests: {page: explore, tag_barrel: F071, min_pure: "18"}

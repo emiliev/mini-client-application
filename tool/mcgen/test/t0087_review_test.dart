@@ -193,6 +193,62 @@ void main() {
   });
 
   group('T-0087-AC2 synth input checks (review findings 3, 4, 6)', () {
+    for (final (item, library) in [
+      ('order', 'package:injectable'),
+      ('banner', 'package:flutter'),
+    ]) {
+      test(
+        'T-0087-AC2 a resource whose entity is a name the generated files import ($item) is a SynthError (wave 5)',
+        () {
+          // store_catalog reads products; its entity becomes `${item}`'s.
+          final c = _edited({
+            '    item: product\n    items: products\n':
+                '    item: $item\n    items: ${item}s\n',
+          });
+          expect(
+            () => synthesise(c, c.byModule('store_catalog')!, 7),
+            throwsA(
+              isA<SynthError>().having(
+                (e) => e.message,
+                'message',
+                allOf(contains('products'), contains(library)),
+              ),
+            ),
+          );
+        },
+      );
+    }
+
+    test('T-0087-AC2 FW: a create example that is already a record title is a SynthError (wave 5)', () {
+      // "A bold debut" is one of the reviews the words make; the backend
+      // refuses it as a duplicate headline, so a submit could never end.
+      final c = _edited({
+        'example: A slow burn that pays off}': 'example: a BOLD debut}',
+      });
+      expect(
+        () => synthesise(c, c.byModule('community_review_compose')!, 7),
+        throwsA(
+          isA<SynthError>().having(
+            (e) => e.message,
+            'message',
+            allOf(contains('a BOLD debut'), contains('headline')),
+          ),
+        ),
+      );
+    });
+
+    test('T-0087-AC2 every hinted catalogue module synthesises: no entity clash, no taken create example (wave 5)', () {
+      final c = Catalogue.load(mcgenDir);
+      for (final m in c.modules) {
+        if (m.synth?.resource == null || !m.isFeature) continue;
+        expect(
+          () => synthesise(c, m, 7),
+          returnsNormally,
+          reason: '${m.module} (${m.synth!.resource})',
+        );
+      }
+    });
+
     test('T-0087-AC2 SR: a one-letter first word is a SynthError, not a RangeError', () {
       final c = _edited({
         '[Ada, Adele, Adrian, Bram, Bruno, Clara, Cleo, Dario, Edda, Elio, Felix, Fern, Greta, Gus, Hana, Hugo]':
@@ -240,8 +296,10 @@ void main() {
     );
 
     test('T-0087-AC2 LD: a resource with no image is a SynthError', () {
+      // help_glossary's hint (wave 5) with tickets, which have no image.
       final c = _edited({
-        '  - id: F099\n    path: feature/help/help_glossary\n': '  - id: F099\n    path: feature/help/help_glossary\n    synth: {resource: tickets}\n',
+        '    synth: {resource: terms, title: {en: Glossary, de: Glossar}}\n':
+            '    synth: {resource: tickets}\n',
       });
       expect(
         () => synthesise(c, c.byModule('help_glossary')!, 7),

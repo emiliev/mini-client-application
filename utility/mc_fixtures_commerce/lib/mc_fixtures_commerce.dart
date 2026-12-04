@@ -34,3 +34,4 @@ export 'package:mc_fixtures_commerce/src/domain.dart'
         commerceSections;
 export 'package:mc_fixtures_commerce/src/fixture_sets.dart'
     show commerceFixtureSets;
+export 'package:mc_fixtures_commerce/src/generated/generated.dart';

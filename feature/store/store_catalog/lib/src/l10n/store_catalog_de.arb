@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "storeCatalogTitle": "Katalog",
+  "storeCatalogLoading": "Produkte werden geladen",
+  "storeCatalogEmptyTitle": "Noch keine Produkte",
+  "storeCatalogEmptyMessage": "Neue Produkte erscheinen hier.",
+  "storeCatalogErrorTitle": "Produkte konnten nicht geladen werden",
+  "storeCatalogLoadMoreFailed": "Weitere Produkte konnten nicht geladen werden.",
+  "storeCatalogPreviewOpenDetails": "Details öffnen"
+}

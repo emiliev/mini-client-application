@@ -1,0 +1,195 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F070: Home dashboard: hero, continue reading, picks, news strip
+# Archetype DB/L, 3 list sections over the catalogue resources; owned first writes from zz_db_a's shape.
+# Seed 0x01e50d4f3969d8ac. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: discovery_home
+tier: feature
+archetype: dashboard
+ownership: mixed
+size_class: L
+description: "Home dashboard, hero, continue reading, picks, news strip (synthesised from the catalogue, sections events, issues, news)."
+deps:
+  - dio
+  - mc_api_client
+  - mc_api_errors
+  - mc_ds_buttons
+  - mc_ds_cards
+  - mc_ds_layout
+  - mc_ds_navigation
+  - mc_ds_theme
+  - mc_ds_tokens
+  - mc_l10n_core
+  - mc_media
+  - mc_prelude
+dev_deps:
+  - mc_fixtures_comics
+  - mc_fixtures_editorial
+  - mc_fixtures_events
+  - mc_fixtures_media
+  - mc_mocked_backend
+  - mocktail
+owned:
+  - lib/src/domain/model/discovery_home.dart
+  - "lib/src/domain/repository/**"
+  - "lib/src/presentation/widget/**"
+  - "test/feature/util/**"
+keep: [events.open, issues.open, news.open]
+navigator:
+  name: DiscoveryHomeNavigator
+  doc: "What discovery_home needs from outside: intents in the feature's own\nlanguage, never routes (plan 01 §4.1). Only blocs call it."
+  outbound: [openEvent(EventId), openIssue(IssueId), openArticle(ArticleId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: discoveryHomeTitle
+      description: The page title.
+      text: {en: Discover, de: Entdecken}
+    - key: discoveryHomeSectionLoading
+      description: Screen-reader label of a section's skeleton while it loads.
+      placeholders:
+        section: {type: String}
+      text: {en: "Loading {section}", de: "Wird geladen: {section}"}
+    - key: discoveryHomeEvents
+      description: Header of the crossover events section.
+      text: {en: Crossover events, de: Crossover-Ereignisse}
+    - key: discoveryHomeEventsError
+      description: The crossover events section's error card title.
+      text: {en: The events could not be loaded., de: Ereignisse konnten nicht geladen werden.}
+    - key: discoveryHomeEventsEmpty
+      description: The crossover events section when there are none.
+      text: {en: No events right now., de: Gerade keine Ereignisse.}
+    - key: discoveryHomeIssues
+      description: Header of the new issues section.
+      text: {en: New issues, de: Neue Ausgaben}
+    - key: discoveryHomeIssuesError
+      description: The new issues section's error card title.
+      text: {en: The issues could not be loaded., de: Ausgaben konnten nicht geladen werden.}
+    - key: discoveryHomeIssuesEmpty
+      description: The new issues section when there are none.
+      text: {en: No issues right now., de: Gerade keine Ausgaben.}
+    - key: discoveryHomeNews
+      description: Header of the latest news section.
+      text: {en: Latest news, de: Neueste Nachrichten}
+    - key: discoveryHomeNewsError
+      description: The latest news section's error card title.
+      text: {en: The articles could not be loaded., de: Artikel konnten nicht geladen werden.}
+    - key: discoveryHomeNewsEmpty
+      description: The latest news section when there are none.
+      text: {en: No articles right now., de: Gerade keine Artikel.}
+bdd:
+  - feature: discovery_home
+    title: Discover
+    description: |-
+      Home dashboard: hero, continue reading, picks, news strip. Each section
+      loads, fails and retries on its own, and a tap hands its item over to the
+      app.
+    background:
+      - "Given the backend serves {'events.events'}"
+      - "And the backend serves {'comics.issues'}"
+      - "And the backend serves {'editorial.articles'}"
+    scenarios:
+      - id: MC-discovery_home-01
+        title: "The sections show in order, each from its own request"
+        tags: [smoke]
+        steps:
+          - When I open the discover
+          - "Then the sections are {'Crossover events, New issues, Latest news'}"
+          - "And the {'events'} section is ready"
+          - "And the {'issues'} section is ready"
+          - "And the {'news'} section is ready"
+          - "And the backend received {1} requests for {'GET /v1/events'}"
+          - "And the backend received {1} requests for {'GET /v1/issues'}"
+          - "And the backend received {1} requests for {'GET /v1/articles'}"
+      - id: MC-discovery_home-02
+        title: A failing section shows its own error and Retry recovers only it
+        steps:
+          - "Given the backend runs the scenario {'events.server_error'}"
+          - When I open the discover
+          - "Then only the {'events'} section shows an error"
+          - "And the section {'events'} was viewed {0} times"
+          - When the backend recovers
+          - "And I tap Retry in the {'events'} section"
+          - "Then the {'events'} section is ready"
+          - "And the section {'events'} was viewed {1} times"
+      - id: MC-discovery_home-03
+        title: "A tap hands the issue over to the app, once"
+        steps:
+          - When I open the discover
+          - "And I tap {'Ashgrove #1'} in the {'issues'} section twice in quick succession"
+          - "Then the app was asked to open issue {390000} {1} times"
+          - "And the discovery home tap was tracked with section {'issues'}, kind {'issue'} and id {'390000'}"
+      - id: MC-discovery_home-04
+        title: In German the headers come from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the discover
+          - "Then the sections are {'Crossover-Ereignisse, Neue Ausgaben, Neueste Nachrichten'}"
+  - feature: discovery_home_empty
+    title: A section with nothing to show
+    background:
+      - "Given the backend serves {'events.events'}"
+      - "And the backend serves {'comics.issues_empty'}"
+      - "And the backend serves {'editorial.articles'}"
+    scenarios:
+      - id: MC-discovery_home-05
+        title: An empty section says so and the others still show
+        steps:
+          - When I open the discover
+          - "Then the {'issues'} section shows {'No issues right now.'}"
+          - "And the {'events'} section is ready"
+          - "And the {'news'} section is ready"
+options:
+  prefix: DiscoveryHome
+  barrel: [EventId, IssueId, ArticleId]
+  kinds: [event, issue, article]
+  screens: {home: discovery_home}
+  ids:
+    - {name: EventId, type: int, doc: A event's id in this feature's own vocabulary.}
+    - {name: IssueId, type: int, doc: A issue's id in this feature's own vocabulary.}
+    - {name: ArticleId, type: int, doc: A article's id in this feature's own vocabulary.}
+  sections:
+    - name: events
+      item: Event
+      arg: event
+      fetch: fetchEvents
+      uses: [navigator]
+      open: |-
+        if (startOpenGuard(event.id.value)) {
+          tracker.itemTapped(
+            section,
+            DiscoveryHomeItemKind.event,
+            '${event.id.value}',
+          );
+          _navigator.openEvent(event.id);
+        }
+    - name: issues
+      item: Issue
+      arg: issue
+      fetch: fetchIssues
+      uses: [navigator]
+      open: |-
+        if (startOpenGuard(issue.id.value)) {
+          tracker.itemTapped(
+            section,
+            DiscoveryHomeItemKind.issue,
+            '${issue.id.value}',
+          );
+          _navigator.openIssue(issue.id);
+        }
+    - name: news
+      item: Article
+      arg: article
+      fetch: fetchNews
+      uses: [navigator]
+      open: |-
+        if (startOpenGuard(article.id.value)) {
+          tracker.itemTapped(
+            section,
+            DiscoveryHomeItemKind.article,
+            '${article.id.value}',
+          );
+          _navigator.openArticle(article.id);
+        }
+  tests: {page: discover, tag_barrel: F070, min_pure: "18"}

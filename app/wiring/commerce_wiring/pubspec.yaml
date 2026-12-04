@@ -12,6 +12,10 @@ environment:
 
 dependencies:
   app_core: any
+  community_comments: any
+  community_leaderboard: any
+  community_review_compose: any
+  community_reviews: any
   flutter:
     sdk: flutter
   get_it: ^8.0.0
@@ -21,7 +25,13 @@ dependencies:
   mc_di: any
   mc_mocked_backend: any
   mc_session: any
+  store_catalog: any
+  store_checkout: any
   store_home: any
+  store_order_details: any
+  store_orders: any
+  store_product_details: any
+  store_promotions: any
 
 dev_dependencies:
   flutter_test:

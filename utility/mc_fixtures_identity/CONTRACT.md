@@ -164,6 +164,17 @@ A badge a reader can earn, with how many readers have it. 64 records, ids 510000
 
 Scenarios: `achievements.empty`, `achievements.server_error`. Fixture sets: `identity.achievements`, `identity.achievements_empty`.
 
+### `alerts` (`AlertsMockDomain`)
+
+A notification in a reader's inbox, about a new issue, an event or the store. 64 records, ids 590000 to 590063 in `headline` order, from `Club news for you` to `Restock tonight`.
+
+| Route | Answer |
+|---|---|
+| `GET /v1/alerts` | the page envelope of `AlertRecord.toJson()` |
+| `GET /v1/alerts/:id` | one `AlertRecord.toJson()` |
+
+Scenarios: `alerts.empty`, `alerts.server_error`. Fixture sets: `identity.alerts`, `identity.alerts_empty`.
+
 ### `avatars` (`AvatarsMockDomain`)
 
 A picture a reader can use as their avatar, from the bundled art. 64 records, ids 520000 to 520063 in `name` order, from `Amber Comet` to `Violet Wolf`.

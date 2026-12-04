@@ -1,0 +1,180 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F072: Trending now
+# Archetype LD/S, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0x78b3128074dd8a6a. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: discovery_trending
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: S
+description: "Trending now (synthesised from the catalogue, resource issues)."
+entities:
+  - name: Issue
+    fields:
+      - {name: id, type: IssueId}
+      - {name: title, type: String}
+      - {name: cover, type: ApiImage}
+  - name: IssueDto
+    json: true
+    doc: "One issue as `GET /v1/issues` sends it (`mcgen fixtures`, resource issues)."
+    fields:
+      - {name: id, type: int}
+      - {name: title, type: String}
+      - {name: cover, type: IssueCoverDto}
+      - {name: format, type: String}
+      - {name: pages, type: int}
+      - {name: year, type: int}
+      - {name: variantCovers, type: int}
+  - name: IssueCoverDto
+    json: true
+    doc: The cover as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getIssues
+    method: GET
+    path: v1/issues
+    returns: "ApiPage<IssueDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 20}
+navigator:
+  name: DiscoveryTrendingNavigator
+  doc: What discovery_trending needs from outside.
+  outbound: [openIssue(IssueId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: discoveryTrendingTitle
+      description: Title of the issues list.
+      text: {en: Trending, de: Im Trend}
+    - key: discoveryTrendingLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading issues, de: Ausgaben werden geladen}
+    - key: discoveryTrendingEmptyTitle
+      description: Title of the empty list.
+      text: {en: No issues yet, de: Noch keine Ausgaben}
+    - key: discoveryTrendingEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New issues will show up here., de: Neue Ausgaben erscheinen hier.}
+    - key: discoveryTrendingErrorTitle
+      description: Title when the first page fails.
+      text: {en: Issues could not be loaded, de: Ausgaben konnten nicht geladen werden}
+    - key: discoveryTrendingLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more issues., de: Weitere Ausgaben konnten nicht geladen werden.}
+    - key: discoveryTrendingPreviewOpenDetails
+      description: Button on the preview that opens the issue's page.
+      text: {en: Open details, de: "Details öffnen"}
+    - key: discoveryTrendingShown
+      description: "How many issues the list holds (not shown yet; checks gen-l10n takes the plural)."
+      placeholders:
+        count: {type: int}
+      text:
+        en: "{count, plural, =0{No issues} =1{One issue} other{{count} issues}}"
+        de: "{count, plural, =0{Keine Ausgaben} =1{1 Ausgabe} other{{count} Ausgaben}}"
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a issue previews that issue.
+    examples:
+      - {tap: "Ashgrove #1", expect: "Ashgrove #1"}
+      - {tap: "Ashgrove #12", expect: "Ashgrove #12"}
+bdd:
+  - feature: discovery_trending
+    title: Browse issues
+    description: |-
+      Trending now. Fans page through the issues, preview one and open it.
+    background: "Given the backend serves {'comics.issues'}"
+    scenarios:
+      - id: MC-discovery_trending-01
+        title: The first page lists 20 issues in title order
+        tags: [smoke]
+        steps:
+          - When I open the issues list
+          - "Then I see {'Trending'}"
+          - "And the backend received {'GET /v1/issues?offset=0&limit=20'}"
+          - "And I see the first {20} issues in title order with their bundled art"
+      - id: MC-discovery_trending-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the issues list
+          - And I scroll the issues list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/issues?offset=20&limit=20'}"
+          - "And the issues list shows {40} issues"
+      - id: MC-discovery_trending-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the issues list
+          - "And I tap {'Ashgrove #1'}"
+          - "Then I see the issue preview for {'Ashgrove #1'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open issue {'Ashgrove #1'}"
+      - id: MC-discovery_trending-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the issues list
+          - "And I scroll the issues list until I see {'Brindle #1'}"
+          - "And I tap {'Brindle #1'}"
+          - When I swipe back
+          - Then I don't see the issue preview
+          - And the issues list keeps its scroll position
+      - id: MC-discovery_trending-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/issues'} with {'server_error'}"
+          - When I open the issues list
+          - "Then I see {'Issues could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Ashgrove #1'}"
+      - id: MC-discovery_trending-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the issues list
+          - "And I tap {'Ashgrove #1'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-discovery_trending-08
+        rule: previewTitle
+        title: Tapping a issue previews that issue
+        steps:
+          - When I open the issues list
+          - "And I tap {<tap>}"
+          - "Then I see the issue preview for {<expect>}"
+  - feature: discovery_trending_empty
+    title: No issues
+    scenarios:
+      - id: MC-discovery_trending-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'comics.issues_empty'}"
+          - When I open the issues list
+          - "Then I see {'No issues yet'}"
+options:
+  item: issue
+  items: issues
+  ids:
+    - {name: IssueId, type: int}
+  list: {entity: Issue, endpoint: getIssues, page_size: 20, title: title, image: cover}
+  mappers:
+    - {dto: IssueDto, to: Issue}
+    - dto: IssueCoverDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openIssue, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [comics.issues]
+    record: {title: title, image: cover}
+    env:
+      fixture_packages: mc_fixtures_comics
+      fixture_set_lists: comicsFixtureSets
+      record_type: IssueRecord
+      records: issueRecords
+      mock_domain: IssuesMockDomain

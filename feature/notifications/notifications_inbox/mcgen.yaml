@@ -1,0 +1,173 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F075: In-app notifications inbox
+# Archetype LD/M, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0x3190509a0e35ea59. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: notifications_inbox
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: M
+description: "In-app notifications inbox (synthesised from the catalogue, resource alerts)."
+entities:
+  - name: Alert
+    fields:
+      - {name: id, type: AlertId}
+      - {name: headline, type: String}
+      - {name: icon, type: ApiImage}
+  - name: AlertDto
+    json: true
+    doc: "One alert as `GET /v1/alerts` sends it (`mcgen fixtures`, resource alerts)."
+    fields:
+      - {name: id, type: int}
+      - {name: headline, type: String}
+      - {name: icon, type: AlertIconDto}
+      - {name: topic, type: String}
+      - {name: ageHours, type: int}
+      - {name: read, type: bool}
+  - name: AlertIconDto
+    json: true
+    doc: The icon as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getAlerts
+    method: GET
+    path: v1/alerts
+    returns: "ApiPage<AlertDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 24}
+navigator:
+  name: NotificationsInboxNavigator
+  doc: What notifications_inbox needs from outside.
+  outbound: [openAlert(AlertId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: notificationsInboxTitle
+      description: Title of the alerts list.
+      text: {en: Inbox, de: Posteingang}
+    - key: notificationsInboxLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading alerts, de: Benachrichtigungen werden geladen}
+    - key: notificationsInboxEmptyTitle
+      description: Title of the empty list.
+      text: {en: No alerts yet, de: Noch keine Benachrichtigungen}
+    - key: notificationsInboxEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New alerts will show up here., de: Neue Benachrichtigungen erscheinen hier.}
+    - key: notificationsInboxErrorTitle
+      description: Title when the first page fails.
+      text: {en: Alerts could not be loaded, de: Benachrichtigungen konnten nicht geladen werden}
+    - key: notificationsInboxLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more alerts., de: Weitere Benachrichtigungen konnten nicht geladen werden.}
+    - key: notificationsInboxPreviewOpenDetails
+      description: Button on the preview that opens the alert's page.
+      text: {en: Open details, de: "Details öffnen"}
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a alert previews that alert.
+    examples:
+      - {tap: Club news in your shelf, expect: Club news in your shelf}
+      - {tap: Club news for you, expect: Club news for you}
+bdd:
+  - feature: notifications_inbox
+    title: Browse alerts
+    description: |-
+      In-app notifications inbox. Fans page through the alerts, preview one and
+      open it.
+    background: "Given the backend serves {'identity.alerts'}"
+    scenarios:
+      - id: MC-notifications_inbox-01
+        title: The first page lists 24 alerts in headline order
+        tags: [smoke]
+        steps:
+          - When I open the alerts list
+          - "Then I see {'Inbox'}"
+          - "And the backend received {'GET /v1/alerts?offset=0&limit=24'}"
+          - "And I see the first {24} alerts in headline order with their bundled art"
+      - id: MC-notifications_inbox-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the alerts list
+          - And I scroll the alerts list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/alerts?offset=24&limit=24'}"
+          - "And the alerts list shows {48} alerts"
+      - id: MC-notifications_inbox-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the alerts list
+          - "And I tap {'Club news in your shelf'}"
+          - "Then I see the alert preview for {'Club news in your shelf'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open alert {'Club news in your shelf'}"
+      - id: MC-notifications_inbox-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the alerts list
+          - "And I scroll the alerts list until I see {'Price drop on your list'}"
+          - "And I tap {'Price drop on your list'}"
+          - When I swipe back
+          - Then I don't see the alert preview
+          - And the alerts list keeps its scroll position
+      - id: MC-notifications_inbox-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/alerts'} with {'server_error'}"
+          - When I open the alerts list
+          - "Then I see {'Alerts could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Club news for you'}"
+      - id: MC-notifications_inbox-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the alerts list
+          - "And I tap {'Club news in your shelf'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-notifications_inbox-08
+        rule: previewTitle
+        title: Tapping a alert previews that alert
+        steps:
+          - When I open the alerts list
+          - "And I tap {<tap>}"
+          - "Then I see the alert preview for {<expect>}"
+  - feature: notifications_inbox_empty
+    title: No alerts
+    scenarios:
+      - id: MC-notifications_inbox-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'identity.alerts_empty'}"
+          - When I open the alerts list
+          - "Then I see {'No alerts yet'}"
+options:
+  item: alert
+  items: alerts
+  ids:
+    - {name: AlertId, type: int}
+  list: {entity: Alert, endpoint: getAlerts, page_size: 24, title: headline, image: icon}
+  mappers:
+    - {dto: AlertDto, to: Alert}
+    - dto: AlertIconDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openAlert, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [identity.alerts]
+    record: {title: headline, image: icon}
+    env:
+      fixture_packages: mc_fixtures_identity
+      fixture_set_lists: identityFixtureSets
+      record_type: AlertRecord
+      records: alertRecords
+      mock_domain: AlertsMockDomain

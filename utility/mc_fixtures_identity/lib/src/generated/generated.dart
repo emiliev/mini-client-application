@@ -2,6 +2,7 @@
 // catalogue and run `mcgen fixtures` again, never this file (T-0087).
 
 import 'package:mc_fixtures_identity/src/generated/achievements.dart';
+import 'package:mc_fixtures_identity/src/generated/alerts.dart';
 import 'package:mc_fixtures_identity/src/generated/avatars.dart';
 import 'package:mc_mocked_backend/mc_mocked_backend.dart';
 
@@ -12,6 +13,13 @@ export 'package:mc_fixtures_identity/src/generated/achievements.dart'
         achievementRecords,
         achievementsDomainSets,
         findAchievement;
+export 'package:mc_fixtures_identity/src/generated/alerts.dart'
+    show
+        AlertRecord,
+        AlertsMockDomain,
+        alertRecords,
+        alertsDomainSets,
+        findAlert;
 export 'package:mc_fixtures_identity/src/generated/avatars.dart'
     show
         AvatarRecord,
@@ -24,5 +32,6 @@ export 'package:mc_fixtures_identity/src/generated/avatars.dart'
 /// `identityFixtureSets` includes.
 const Map<String, MockDomain Function()> identityGeneratedFixtureSets = {
   ...achievementsDomainSets,
+  ...alertsDomainSets,
   ...avatarsDomainSets,
 };

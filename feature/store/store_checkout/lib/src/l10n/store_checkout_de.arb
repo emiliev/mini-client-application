@@ -1,0 +1,20 @@
+{
+  "@@locale": "de",
+  "storeCheckoutTitle": "Kasse",
+  "storeCheckoutStep": "Schritt {step} von {total}",
+  "storeCheckoutBack": "Zurück",
+  "storeCheckoutNext": "Weiter",
+  "storeCheckoutCreate": "Bestellung senden",
+  "storeCheckoutBlockedHint": "Fülle das Formular aus, um fortzufahren.",
+  "storeCheckoutSessionEndedTitle": "Du bist nicht mehr wie zuvor angemeldet",
+  "storeCheckoutSessionEndedMessage": "Das Konto hat sich geändert, deshalb wurde nichts mehr gespeichert.",
+  "storeCheckoutSaving": "Bestellung wird gespeichert",
+  "storeCheckoutReferenceLabel": "Bestellreferenz",
+  "storeCheckoutReferenceRequired": "Gib etwas ein.",
+  "storeCheckoutReferenceTooLong": "Verwende höchstens {max} Zeichen.",
+  "storeCheckoutReferenceRefused": "Das wurde nicht akzeptiert.",
+  "storeCheckoutNoteLabel": "Hinweis für den Shop",
+  "storeCheckoutNoteRequired": "Gib etwas ein.",
+  "storeCheckoutNoteTooLong": "Verwende höchstens {max} Zeichen.",
+  "storeCheckoutNoteRefused": "Das wurde nicht akzeptiert."
+}

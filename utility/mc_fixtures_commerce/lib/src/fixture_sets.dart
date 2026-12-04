@@ -1,4 +1,5 @@
 import 'package:mc_fixtures_commerce/src/domain.dart';
+import 'package:mc_fixtures_commerce/src/generated/generated.dart';
 import 'package:mc_mocked_backend/mc_mocked_backend.dart';
 
 MockDomain _default() => const CommerceMockDomain();
@@ -25,4 +26,5 @@ const Map<String, MockDomain Function()> commerceFixtureSets = {
   'commerce.category_products_error': _categoryProducts,
   'commerce.featured_error': _featured,
   'commerce.cart_error': _cart,
+  ...commerceGeneratedFixtureSets,
 };

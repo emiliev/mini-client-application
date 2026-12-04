@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "systemStatusTitle": "System status",
+  "@systemStatusTitle": {"description": "Title of the service page before the service has loaded."},
+  "systemStatusLoading": "Loading the service",
+  "@systemStatusLoading": {"description": "Screen-reader label while the service loads."},
+  "systemStatusErrorTitle": "The service could not be loaded",
+  "@systemStatusErrorTitle": {"description": "Title when the service fails to load; the reason and Retry follow."},
+  "systemStatusNotFoundTitle": "Service not found",
+  "@systemStatusNotFoundTitle": {"description": "Title when no service has the requested id."},
+  "systemStatusNotFoundMessage": "This service does not exist.",
+  "@systemStatusNotFoundMessage": {"description": "Message below the not-found title."},
+  "systemStatusFavouriteAdd": "Add to favourites",
+  "@systemStatusFavouriteAdd": {"description": "Favourite toggle while the service is not a favourite."},
+  "systemStatusFavouriteRemove": "Remove from favourites",
+  "@systemStatusFavouriteRemove": {"description": "Favourite toggle while the service is a favourite."},
+  "systemStatusFavouriteSaveFailed": "Your favourites could not be updated.",
+  "@systemStatusFavouriteSaveFailed": {"description": "Inline error below the toggle after a failed write."},
+  "systemStatusFavouriteLoadFailed": "Your favourites could not be checked.",
+  "@systemStatusFavouriteLoadFailed": {"description": "Inline error below the toggle when reading the favourite failed."}
+}

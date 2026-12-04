@@ -1,0 +1,13 @@
+# Scaffolded by mcgen from mcgen.yaml; edit the spec or a keep region.
+
+# gen-l10n options for tool/gen.sh (ADR-0019), which passes them to `flutter
+# gen-l10n` as flags, with --no-format (the committed output is unformatted,
+# F-0023). Not named l10n.yaml on purpose: the rules would run gen-l10n in
+# Bazel for a package with one (T-0088), and `flutter pub get` would rewrite
+# the committed files. A bare `flutter gen-l10n` here needs these as flags.
+arb-dir: lib/src/l10n
+template-arb-file: community_leaderboard_en.arb
+output-localization-file: community_leaderboard_l10n.dart
+output-class: CommunityLeaderboardL10n
+output-dir: lib/src/l10n
+nullable-getter: false

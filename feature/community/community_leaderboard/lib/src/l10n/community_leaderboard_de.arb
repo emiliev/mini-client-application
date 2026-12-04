@@ -1,0 +1,11 @@
+{
+  "@@locale": "de",
+  "communityLeaderboardTitle": "Bestenliste",
+  "communityLeaderboardLoading": "Platzierungen werden geladen",
+  "communityLeaderboardEmptyTitle": "Noch keine Platzierungen",
+  "communityLeaderboardEmptyMessage": "Neue Platzierungen erscheinen hier.",
+  "communityLeaderboardErrorTitle": "Platzierungen konnten nicht geladen werden",
+  "communityLeaderboardLoadMoreFailed": "Weitere Platzierungen konnten nicht geladen werden.",
+  "communityLeaderboardPreviewOpenDetails": "Details öffnen",
+  "communityLeaderboardShown": "{count, plural, =0{Keine Platzierungen} =1{1 Platzierung} other{{count} Platzierungen}}"
+}

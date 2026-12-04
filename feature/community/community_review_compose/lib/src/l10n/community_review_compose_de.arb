@@ -1,0 +1,20 @@
+{
+  "@@locale": "de",
+  "communityReviewComposeTitle": "Rezension schreiben",
+  "communityReviewComposeStep": "Schritt {step} von {total}",
+  "communityReviewComposeBack": "Zurück",
+  "communityReviewComposeNext": "Weiter",
+  "communityReviewComposeCreate": "Rezension senden",
+  "communityReviewComposeBlockedHint": "Fülle das Formular aus, um fortzufahren.",
+  "communityReviewComposeSessionEndedTitle": "Du bist nicht mehr wie zuvor angemeldet",
+  "communityReviewComposeSessionEndedMessage": "Das Konto hat sich geändert, deshalb wurde nichts mehr gespeichert.",
+  "communityReviewComposeSaving": "Rezension wird gespeichert",
+  "communityReviewComposeHeadlineLabel": "Überschrift",
+  "communityReviewComposeHeadlineRequired": "Gib etwas ein.",
+  "communityReviewComposeHeadlineTooLong": "Verwende höchstens {max} Zeichen.",
+  "communityReviewComposeHeadlineRefused": "Das wurde nicht akzeptiert.",
+  "communityReviewComposeBodyLabel": "Rezension",
+  "communityReviewComposeBodyRequired": "Gib etwas ein.",
+  "communityReviewComposeBodyTooLong": "Verwende höchstens {max} Zeichen.",
+  "communityReviewComposeBodyRefused": "Das wurde nicht akzeptiert."
+}

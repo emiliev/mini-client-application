@@ -1,0 +1,130 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mc_test_steps/mc_test_steps.dart';
+import 'package:mc_test_utils/mc_test_utils.dart';
+
+import './step/i_open_the_search.dart';
+import './step/i_open_the_search_again.dart';
+import './step/i_scroll_the_results_until_the_next_page_loads.dart';
+import './step/i_search_for_each_of.dart';
+import './step/i_tap_the_result_twice_in_quick_succession.dart';
+import './step/i_tap_the_sort_chip.dart';
+import './step/the_app_was_asked_to_open_topic.dart';
+import './step/the_facets_are_not_shown.dart';
+import './step/the_recent_searches_are.dart';
+import './step/the_sort_is_chosen.dart';
+
+void main() {
+  group('''Search topics by title''', () {
+    Future<void> bddSetUp(WidgetTester tester) async {
+      await theBackendServes(tester, 'editorial.topics');
+    }
+
+    mcTestWidgets(
+      '''Typing a prefix shows the matching topics in title order''',
+      (tester) async {
+        await bddSetUp(tester);
+        await iOpenTheSearch(tester);
+        await iType(tester, 're');
+        await theBackendReceivedRequestsFor(tester, 1, 'GET /v1/topics');
+        await theBackendReceived(
+          tester,
+          'GET /v1/topics?titleStartsWith=re&orderBy=title&offset=0&limit=20',
+        );
+        await iSee(tester, 'Reader basics');
+        await theSortIsChosen(tester, 'Title A–Z');
+      },
+      tags: ['MC-help_center-01', 'smoke'],
+    );
+    mcTestWidgets('''A prefix nothing matches shows the empty state''', (
+      tester,
+    ) async {
+      await bddSetUp(tester);
+      await iOpenTheSearch(tester);
+      await iType(tester, 'zzzz');
+      await iSee(tester, 'No topics found');
+      await iSee(
+        tester,
+        'No topic’s title starts with “zzzz”. Check the spelling.',
+      );
+    }, tags: ['MC-help_center-02']);
+    mcTestWidgets('''A failed search explains the problem and retries''', (
+      tester,
+    ) async {
+      await bddSetUp(tester);
+      await theBackendFailsWith(tester, 'GET /v1/topics', 'server_error');
+      await iOpenTheSearch(tester);
+      await iType(tester, 're');
+      await iSee(tester, 'The search failed');
+      await theBackendRecovers(tester);
+      await iTap(tester, 'Retry');
+      await iSee(tester, 'Reader basics');
+    }, tags: ['MC-help_center-03']);
+    mcTestWidgets(
+      '''Scrolling to the end of the first page loads the second once''',
+      (tester) async {
+        await bddSetUp(tester);
+        await iOpenTheSearch(tester);
+        await iType(tester, 're');
+        await iScrollTheResultsUntilTheNextPageLoads(tester);
+        await theBackendReceivedRequestsFor(
+          tester,
+          1,
+          'GET /v1/topics?titleStartsWith=re&orderBy=title&offset=20&limit=20',
+        );
+      },
+      tags: ['MC-help_center-04'],
+    );
+    mcTestWidgets(
+      '''A sort chip searches the same query again from the first page''',
+      (tester) async {
+        await bddSetUp(tester);
+        await iOpenTheSearch(tester);
+        await iType(tester, 're');
+        await iTapTheSortChip(tester, 'Title Z–A');
+        await theBackendReceivedRequestsFor(
+          tester,
+          1,
+          'GET /v1/topics?titleStartsWith=re&orderBy=-title&offset=0&limit=20',
+        );
+        await theSortIsChosen(tester, 'Title Z–A');
+      },
+      tags: ['MC-help_center-05'],
+    );
+    mcTestWidgets(
+      '''The recent searches keep what was found, and the facets wait for a query''',
+      (tester) async {
+        await bddSetUp(tester);
+        await iOpenTheSearch(tester);
+        await iSearchForEachOf(tester, 're');
+        await theAppFinishesWritingToStorage(tester);
+        await iOpenTheSearchAgain(tester);
+        await theRecentSearchesAre(tester, 're');
+        await theFacetsAreNotShown(tester);
+      },
+      tags: ['MC-help_center-06'],
+    );
+    mcTestWidgets('''A double tap on a result hands it over once''', (
+      tester,
+    ) async {
+      await bddSetUp(tester);
+      await iOpenTheSearch(tester);
+      await iType(tester, 're');
+      await iTapTheResultTwiceInQuickSuccession(tester, 'Reader limits');
+      await theAppWasAskedToOpenTopic(tester, 'Reader limits');
+    }, tags: ['MC-help_center-07']);
+    mcTestWidgets(
+      '''A one-letter query sends nothing and shows the recent searches''',
+      (tester) async {
+        await bddSetUp(tester);
+        await iOpenTheSearch(tester);
+        await iType(tester, 'r');
+        await theBackendReceivedRequestsFor(tester, 0, 'GET /v1/topics');
+        await theFacetsAreNotShown(tester);
+      },
+      tags: ['MC-help_center-08'],
+    );
+  });
+}

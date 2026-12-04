@@ -1,0 +1,11 @@
+{
+  "@@locale": "de",
+  "storeOrdersTitle": "Meine Bestellungen",
+  "storeOrdersLoading": "Bestellungen werden geladen",
+  "storeOrdersEmptyTitle": "Noch keine Bestellungen",
+  "storeOrdersEmptyMessage": "Neue Bestellungen erscheinen hier.",
+  "storeOrdersErrorTitle": "Bestellungen konnten nicht geladen werden",
+  "storeOrdersLoadMoreFailed": "Weitere Bestellungen konnten nicht geladen werden.",
+  "storeOrdersPreviewOpenDetails": "Details öffnen",
+  "storeOrdersShown": "{count, plural, =0{Keine Bestellungen} =1{1 Bestellung} other{{count} Bestellungen}}"
+}

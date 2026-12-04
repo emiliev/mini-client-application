@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "storeOrderDetailsTitle": "Order",
+  "@storeOrderDetailsTitle": {"description": "Title of the purchase page before the purchase has loaded."},
+  "storeOrderDetailsLoading": "Loading the purchase",
+  "@storeOrderDetailsLoading": {"description": "Screen-reader label while the purchase loads."},
+  "storeOrderDetailsErrorTitle": "The purchase could not be loaded",
+  "@storeOrderDetailsErrorTitle": {"description": "Title when the purchase fails to load; the reason and Retry follow."},
+  "storeOrderDetailsNotFoundTitle": "Purchase not found",
+  "@storeOrderDetailsNotFoundTitle": {"description": "Title when no purchase has the requested id."},
+  "storeOrderDetailsNotFoundMessage": "This purchase does not exist.",
+  "@storeOrderDetailsNotFoundMessage": {"description": "Message below the not-found title."},
+  "storeOrderDetailsFavouriteAdd": "Add to favourites",
+  "@storeOrderDetailsFavouriteAdd": {"description": "Favourite toggle while the purchase is not a favourite."},
+  "storeOrderDetailsFavouriteRemove": "Remove from favourites",
+  "@storeOrderDetailsFavouriteRemove": {"description": "Favourite toggle while the purchase is a favourite."},
+  "storeOrderDetailsFavouriteSaveFailed": "Your favourites could not be updated.",
+  "@storeOrderDetailsFavouriteSaveFailed": {"description": "Inline error below the toggle after a failed write."},
+  "storeOrderDetailsFavouriteLoadFailed": "Your favourites could not be checked.",
+  "@storeOrderDetailsFavouriteLoadFailed": {"description": "Inline error below the toggle when reading the favourite failed."}
+}

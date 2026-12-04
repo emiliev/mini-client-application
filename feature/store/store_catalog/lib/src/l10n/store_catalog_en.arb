@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "storeCatalogTitle": "Catalogue",
+  "@storeCatalogTitle": {"description": "Title of the products list."},
+  "storeCatalogLoading": "Loading products",
+  "@storeCatalogLoading": {"description": "Screen-reader label while the first page loads."},
+  "storeCatalogEmptyTitle": "No products yet",
+  "@storeCatalogEmptyTitle": {"description": "Title of the empty list."},
+  "storeCatalogEmptyMessage": "New products will show up here.",
+  "@storeCatalogEmptyMessage": {"description": "Message below the empty-list title."},
+  "storeCatalogErrorTitle": "Products could not be loaded",
+  "@storeCatalogErrorTitle": {"description": "Title when the first page fails."},
+  "storeCatalogLoadMoreFailed": "Could not load more products.",
+  "@storeCatalogLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "storeCatalogPreviewOpenDetails": "Open details",
+  "@storeCatalogPreviewOpenDetails": {"description": "Button on the preview that opens the product's page."}
+}

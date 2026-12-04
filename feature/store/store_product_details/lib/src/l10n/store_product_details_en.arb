@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "storeProductDetailsTitle": "Product",
+  "@storeProductDetailsTitle": {"description": "Title of the product page before the product has loaded."},
+  "storeProductDetailsLoading": "Loading the product",
+  "@storeProductDetailsLoading": {"description": "Screen-reader label while the product loads."},
+  "storeProductDetailsErrorTitle": "The product could not be loaded",
+  "@storeProductDetailsErrorTitle": {"description": "Title when the product fails to load; the reason and Retry follow."},
+  "storeProductDetailsNotFoundTitle": "Product not found",
+  "@storeProductDetailsNotFoundTitle": {"description": "Title when no product has the requested id."},
+  "storeProductDetailsNotFoundMessage": "This product does not exist.",
+  "@storeProductDetailsNotFoundMessage": {"description": "Message below the not-found title."},
+  "storeProductDetailsFavouriteAdd": "Add to favourites",
+  "@storeProductDetailsFavouriteAdd": {"description": "Favourite toggle while the product is not a favourite."},
+  "storeProductDetailsFavouriteRemove": "Remove from favourites",
+  "@storeProductDetailsFavouriteRemove": {"description": "Favourite toggle while the product is a favourite."},
+  "storeProductDetailsFavouriteSaveFailed": "Your favourites could not be updated.",
+  "@storeProductDetailsFavouriteSaveFailed": {"description": "Inline error below the toggle after a failed write."},
+  "storeProductDetailsFavouriteLoadFailed": "Your favourites could not be checked.",
+  "@storeProductDetailsFavouriteLoadFailed": {"description": "Inline error below the toggle when reading the favourite failed."}
+}

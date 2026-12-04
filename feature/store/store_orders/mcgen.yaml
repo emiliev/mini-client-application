@@ -1,0 +1,179 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F082: Order history
+# Archetype LD/M, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0x38bd6a2ef184f0c7. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: store_orders
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: M
+description: "Order history (synthesised from the catalogue, resource purchases)."
+entities:
+  - name: Purchase
+    fields:
+      - {name: id, type: PurchaseId}
+      - {name: reference, type: String}
+      - {name: cover, type: ApiImage}
+  - name: PurchaseDto
+    json: true
+    doc: "One purchase as `GET /v1/purchases` sends it (`mcgen fixtures`, resource purchases)."
+    fields:
+      - {name: id, type: int}
+      - {name: reference, type: String}
+      - {name: cover, type: PurchaseCoverDto}
+      - {name: status, type: String}
+      - {name: items, type: int}
+      - {name: total, type: int}
+  - name: PurchaseCoverDto
+    json: true
+    doc: The cover as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getPurchases
+    method: GET
+    path: v1/purchases
+    returns: "ApiPage<PurchaseDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 24}
+navigator:
+  name: StoreOrdersNavigator
+  doc: What store_orders needs from outside.
+  outbound: [openPurchase(PurchaseId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: storeOrdersTitle
+      description: Title of the purchases list.
+      text: {en: My orders, de: Meine Bestellungen}
+    - key: storeOrdersLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading purchases, de: Bestellungen werden geladen}
+    - key: storeOrdersEmptyTitle
+      description: Title of the empty list.
+      text: {en: No purchases yet, de: Noch keine Bestellungen}
+    - key: storeOrdersEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New purchases will show up here., de: Neue Bestellungen erscheinen hier.}
+    - key: storeOrdersErrorTitle
+      description: Title when the first page fails.
+      text: {en: Purchases could not be loaded, de: Bestellungen konnten nicht geladen werden}
+    - key: storeOrdersLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more purchases., de: Weitere Bestellungen konnten nicht geladen werden.}
+    - key: storeOrdersPreviewOpenDetails
+      description: Button on the preview that opens the purchase's page.
+      text: {en: Open details, de: "Details öffnen"}
+    - key: storeOrdersShown
+      description: "How many purchases the list holds (not shown yet; checks gen-l10n takes the plural)."
+      placeholders:
+        count: {type: int}
+      text:
+        en: "{count, plural, =0{No purchases} =1{One purchase} other{{count} purchases}}"
+        de: "{count, plural, =0{Keine Bestellungen} =1{1 Bestellung} other{{count} Bestellungen}}"
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a purchase previews that purchase.
+    examples:
+      - {tap: Birthday haul, expect: Birthday haul}
+      - {tap: Birthday picks, expect: Birthday picks}
+bdd:
+  - feature: store_orders
+    title: Browse purchases
+    description: |-
+      Order history. Fans page through the purchases, preview one and open it.
+    background: "Given the backend serves {'commerce.purchases'}"
+    scenarios:
+      - id: MC-store_orders-01
+        title: The first page lists 24 purchases in reference order
+        tags: [smoke]
+        steps:
+          - When I open the purchases list
+          - "Then I see {'My orders'}"
+          - "And the backend received {'GET /v1/purchases?offset=0&limit=24'}"
+          - "And I see the first {24} purchases in reference order with their bundled art"
+      - id: MC-store_orders-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the purchases list
+          - And I scroll the purchases list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/purchases?offset=24&limit=24'}"
+          - "And the purchases list shows {48} purchases"
+      - id: MC-store_orders-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the purchases list
+          - "And I tap {'Birthday bundle'}"
+          - "Then I see the purchase preview for {'Birthday bundle'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open purchase {'Birthday bundle'}"
+      - id: MC-store_orders-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the purchases list
+          - "And I scroll the purchases list until I see {'Midnight haul'}"
+          - "And I tap {'Midnight haul'}"
+          - When I swipe back
+          - Then I don't see the purchase preview
+          - And the purchases list keeps its scroll position
+      - id: MC-store_orders-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/purchases'} with {'server_error'}"
+          - When I open the purchases list
+          - "Then I see {'Purchases could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Birthday bundle'}"
+      - id: MC-store_orders-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the purchases list
+          - "And I tap {'Birthday bundle'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-store_orders-08
+        rule: previewTitle
+        title: Tapping a purchase previews that purchase
+        steps:
+          - When I open the purchases list
+          - "And I tap {<tap>}"
+          - "Then I see the purchase preview for {<expect>}"
+  - feature: store_orders_empty
+    title: No purchases
+    scenarios:
+      - id: MC-store_orders-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'commerce.purchases_empty'}"
+          - When I open the purchases list
+          - "Then I see {'No purchases yet'}"
+options:
+  item: purchase
+  items: purchases
+  ids:
+    - {name: PurchaseId, type: int}
+  list: {entity: Purchase, endpoint: getPurchases, page_size: 24, title: reference, image: cover}
+  mappers:
+    - {dto: PurchaseDto, to: Purchase}
+    - dto: PurchaseCoverDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openPurchase, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [commerce.purchases]
+    record: {title: reference, image: cover}
+    env:
+      fixture_packages: mc_fixtures_commerce
+      fixture_set_lists: commerceFixtureSets
+      record_type: PurchaseRecord
+      records: purchaseRecords
+      mock_domain: PurchasesMockDomain

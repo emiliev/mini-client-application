@@ -1,0 +1,11 @@
+{
+  "@@locale": "en_XA",
+  "storeOrdersTitle": "[Mý óŕðéŕš ~~~~]",
+  "storeOrdersLoading": "[Ļóàðíñĝ þúŕçĥàšéš ~~~~~~~]",
+  "storeOrdersEmptyTitle": "[Ñó þúŕçĥàšéš ýéţ ~~~~~~~]",
+  "storeOrdersEmptyMessage": "[Ñéŵ þúŕçĥàšéš ŵíļļ šĥóŵ úþ ĥéŕé. ~~~~~~~~~~~~~]",
+  "storeOrdersErrorTitle": "[Púŕçĥàšéš çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~~]",
+  "storeOrdersLoadMoreFailed": "[Çóúļð ñóţ ļóàð ɱóŕé þúŕçĥàšéš. ~~~~~~~~~~~~]",
+  "storeOrdersPreviewOpenDetails": "[Óþéñ ðéţàíļš ~~~~~]",
+  "storeOrdersShown": "[{count, plural, =0{Ñó þúŕçĥàšéš} =1{Óñé þúŕçĥàšé} other{{count} þúŕçĥàšéš}} ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+}

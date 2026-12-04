@@ -1,0 +1,179 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F087: Threaded comments
+# Archetype LD/M, the shape of the zz_ld_probe: a paged grid, a preview, one hand-over.
+# Seed 0x176354c70b8be6a4. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: community_comments
+tier: feature
+archetype: list_detail
+ownership: mixed
+size_class: M
+description: "Threaded comments (synthesised from the catalogue, resource comments)."
+entities:
+  - name: Comment
+    fields:
+      - {name: id, type: CommentId}
+      - {name: line, type: String}
+      - {name: avatar, type: ApiImage}
+  - name: CommentDto
+    json: true
+    doc: "One comment as `GET /v1/comments` sends it (`mcgen fixtures`, resource comments)."
+    fields:
+      - {name: id, type: int}
+      - {name: line, type: String}
+      - {name: avatar, type: CommentAvatarDto}
+      - {name: likes, type: int}
+      - {name: author, type: String}
+      - {name: edited, type: bool}
+  - name: CommentAvatarDto
+    json: true
+    doc: The avatar as the backend sends it.
+    fields:
+      - {name: path, type: String}
+      - {name: variant, type: String}
+endpoints:
+  - id: getComments
+    method: GET
+    path: v1/comments
+    returns: "ApiPage<CommentDto>"
+    query:
+      - {name: offset, type: int, default: 0}
+      - {name: limit, type: int, default: 20}
+navigator:
+  name: CommunityCommentsNavigator
+  doc: What community_comments needs from outside.
+  outbound: [openComment(CommentId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: communityCommentsTitle
+      description: Title of the comments list.
+      text: {en: Comments, de: Kommentare}
+    - key: communityCommentsLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading comments, de: Kommentare werden geladen}
+    - key: communityCommentsEmptyTitle
+      description: Title of the empty list.
+      text: {en: No comments yet, de: Noch keine Kommentare}
+    - key: communityCommentsEmptyMessage
+      description: Message below the empty-list title.
+      text: {en: New comments will show up here., de: Neue Kommentare erscheinen hier.}
+    - key: communityCommentsErrorTitle
+      description: Title when the first page fails.
+      text: {en: Comments could not be loaded, de: Kommentare konnten nicht geladen werden}
+    - key: communityCommentsLoadMoreFailed
+      description: Footer text when a later page fails.
+      text: {en: Could not load more comments., de: Weitere Kommentare konnten nicht geladen werden.}
+    - key: communityCommentsPreviewOpenDetails
+      description: Button on the preview that opens the comment's page.
+      text: {en: Open details, de: "Details öffnen"}
+    - key: communityCommentsShown
+      description: "How many comments the list holds (not shown yet; checks gen-l10n takes the plural)."
+      placeholders:
+        count: {type: int}
+      text:
+        en: "{count, plural, =0{No comments} =1{One comment} other{{count} comments}}"
+        de: "{count, plural, =0{Keine Kommentare} =1{1 Kommentar} other{{count} Kommentare}}"
+rules:
+  - id: previewTitle
+    kind: classifier
+    doc: Tapping a comment previews that comment.
+    examples:
+      - {tap: Called that panel, expect: Called that panel}
+      - {tap: Called that cameo, expect: Called that cameo}
+bdd:
+  - feature: community_comments
+    title: Browse comments
+    description: |-
+      Threaded comments. Fans page through the comments, preview one and open it.
+    background: "Given the backend serves {'community.comments'}"
+    scenarios:
+      - id: MC-community_comments-01
+        title: The first page lists 20 comments in line order
+        tags: [smoke]
+        steps:
+          - When I open the comments list
+          - "Then I see {'Comments'}"
+          - "And the backend received {'GET /v1/comments?offset=0&limit=20'}"
+          - "And I see the first {20} comments in line order with their bundled art"
+      - id: MC-community_comments-02
+        title: Scrolling loads the next page once
+        steps:
+          - When I open the comments list
+          - And I scroll the comments list until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/comments?offset=20&limit=20'}"
+          - "And the comments list shows {40} comments"
+      - id: MC-community_comments-03
+        title: The preview hands over to the app exactly once
+        steps:
+          - When I open the comments list
+          - "And I tap {'Called that panel'}"
+          - "Then I see the comment preview for {'Called that panel'}"
+          - "When I tap {'Open details'}"
+          - "Then the app was asked to open comment {'Called that panel'}"
+      - id: MC-community_comments-04
+        title: Going back from the preview keeps the list where I left it
+        steps:
+          - When I open the comments list
+          - "And I scroll the comments list until I see {'Missed that panel'}"
+          - "And I tap {'Missed that panel'}"
+          - When I swipe back
+          - Then I don't see the comment preview
+          - And the comments list keeps its scroll position
+      - id: MC-community_comments-05
+        title: A failed first page offers Retry
+        steps:
+          - "Given the backend fails {'GET /v1/comments'} with {'server_error'}"
+          - When I open the comments list
+          - "Then I see {'Comments could not be loaded'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Called that cameo'}"
+      - id: MC-community_comments-06
+        title: In German the preview button comes from the German strings
+        steps:
+          - "Given the device locale is {'de'}"
+          - When I open the comments list
+          - "And I tap {'Called that panel'}"
+          - "Then I see {'Details öffnen'}"
+    outlines:
+      - id: MC-community_comments-08
+        rule: previewTitle
+        title: Tapping a comment previews that comment
+        steps:
+          - When I open the comments list
+          - "And I tap {<tap>}"
+          - "Then I see the comment preview for {<expect>}"
+  - feature: community_comments_empty
+    title: No comments
+    scenarios:
+      - id: MC-community_comments-07
+        title: An empty list says so
+        steps:
+          - "Given the backend serves {'community.comments_empty'}"
+          - When I open the comments list
+          - "Then I see {'No comments yet'}"
+options:
+  item: comment
+  items: comments
+  ids:
+    - {name: CommentId, type: int}
+  list: {entity: Comment, endpoint: getComments, page_size: 20, title: line, image: avatar}
+  mappers:
+    - {dto: CommentDto, to: Comment}
+    - dto: CommentAvatarDto
+      to: ApiImage
+      via: {variant: ImageVariant.fromWire}
+  preview:
+    actions:
+      - {event: openDetails, calls: openComment, doc: "\"Open details\": hand over to the app."}
+  tests:
+    fixture_sets: [community.comments]
+    record: {title: line, image: avatar}
+    env:
+      fixture_packages: mc_fixtures_community
+      fixture_set_lists: communityFixtureSets
+      record_type: CommentRecord
+      records: commentRecords
+      mock_domain: CommentsMockDomain

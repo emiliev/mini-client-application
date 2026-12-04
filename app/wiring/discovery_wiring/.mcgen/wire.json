@@ -7,12 +7,50 @@
     "lib/discovery_wiring.dart",
     "lib/src/di/di_initializer.dart",
     "lib/src/di/discovery_wiring_di_initializer.dart",
+    "lib/src/routes/discovery_generated_routes.dart",
+    "lib/src/routes/discovery_generated_targets.dart",
     "lib/src/routes/route_targets.dart",
     "lib/src/routes/route_targets_impl.dart",
     "lib/src/routes/search_routes.dart",
-    "pubspec.yaml"
+    "pubspec.yaml",
+    "test/generated_routes_test.dart"
   ],
-  "modules": [],
-  "owned": {},
+  "modules": [
+    "discovery_explore",
+    "discovery_home",
+    "discovery_recommendations",
+    "discovery_trending",
+    "help_center",
+    "help_contact",
+    "help_glossary",
+    "notifications_details",
+    "notifications_inbox",
+    "system_status"
+  ],
+  "owned": {
+    "lib/src/navigators/discovery_explore_navigator_impl.dart": "d749d7c002e45b405eb2fe49d833a89d97faf5c69c6290af0fec54ff6d64db40",
+    "lib/src/navigators/discovery_home_navigator_impl.dart": "c5fb43b4bab4856e7a04e56d41055f4fd20a6bfbcb2f593ee125fd0c3781bd3a",
+    "lib/src/navigators/discovery_recommendations_navigator_impl.dart": "1060b1bb0fbf6b0e008d484a8a2cbaae1b8c353491c2f510d3bae603b6028bbc",
+    "lib/src/navigators/discovery_trending_navigator_impl.dart": "3d40fcb85654e9767836b6f1882636dace690f5f5a96684127a140be096008fd",
+    "lib/src/navigators/help_center_navigator_impl.dart": "ccea60b247ab70575f1aeb274ad0a5fb85985d3f28ba29343ce28f260d9ae0c4",
+    "lib/src/navigators/help_contact_navigator_impl.dart": "aab95d71f88362a4c6a1f8a627d4cafd123cb5a1b4a42efc29584edb9ee22636",
+    "lib/src/navigators/help_glossary_navigator_impl.dart": "3d741a896bf0ab2e0be0f6f3c28d1e4e4c9ae6555ba91ae4c9f020247f201cbe",
+    "lib/src/navigators/notifications_details_navigator_impl.dart": "d90448744a295ac72d075ac59ce2d45532a9f6c698475fba177e46fa5ead3605",
+    "lib/src/navigators/notifications_inbox_navigator_impl.dart": "97cdc3c4ff97f95d97a0acdb764d37976d550a4e155e7b367eb45bea6e6e7100",
+    "lib/src/navigators/system_status_navigator_impl.dart": "1133ea9dcda3378eaff0fd8b702e223a08b6525361ea8053340ac57c706c581e"
+  },
+  "deps": [
+    "discovery_explore",
+    "discovery_home",
+    "discovery_recommendations",
+    "discovery_trending",
+    "help_center",
+    "help_contact",
+    "help_glossary",
+    "notifications_details",
+    "notifications_inbox",
+    "system_status",
+    "mc_session"
+  ],
   "spec": "routes.yaml"
 }

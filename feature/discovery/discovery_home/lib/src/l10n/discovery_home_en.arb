@@ -1,0 +1,52 @@
+{
+  "@@locale": "en",
+  "discoveryHomeTitle": "Discover",
+  "@discoveryHomeTitle": {
+    "description": "The page title."
+  },
+  "discoveryHomeSectionLoading": "Loading {section}",
+  "@discoveryHomeSectionLoading": {
+    "description": "Screen-reader label of a section's skeleton while it loads.",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryHomeEvents": "Crossover events",
+  "@discoveryHomeEvents": {
+    "description": "Header of the crossover events section."
+  },
+  "discoveryHomeEventsError": "The events could not be loaded.",
+  "@discoveryHomeEventsError": {
+    "description": "The crossover events section's error card title."
+  },
+  "discoveryHomeEventsEmpty": "No events right now.",
+  "@discoveryHomeEventsEmpty": {
+    "description": "The crossover events section when there are none."
+  },
+  "discoveryHomeIssues": "New issues",
+  "@discoveryHomeIssues": {
+    "description": "Header of the new issues section."
+  },
+  "discoveryHomeIssuesError": "The issues could not be loaded.",
+  "@discoveryHomeIssuesError": {
+    "description": "The new issues section's error card title."
+  },
+  "discoveryHomeIssuesEmpty": "No issues right now.",
+  "@discoveryHomeIssuesEmpty": {
+    "description": "The new issues section when there are none."
+  },
+  "discoveryHomeNews": "Latest news",
+  "@discoveryHomeNews": {
+    "description": "Header of the latest news section."
+  },
+  "discoveryHomeNewsError": "The articles could not be loaded.",
+  "@discoveryHomeNewsError": {
+    "description": "The latest news section's error card title."
+  },
+  "discoveryHomeNewsEmpty": "No articles right now.",
+  "@discoveryHomeNewsEmpty": {
+    "description": "The latest news section when there are none."
+  }
+}

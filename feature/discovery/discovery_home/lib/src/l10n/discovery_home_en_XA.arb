@@ -1,0 +1,14 @@
+{
+  "@@locale": "en_XA",
+  "discoveryHomeTitle": "[Ðíšçóṽéŕ ~~~~]",
+  "discoveryHomeSectionLoading": "[Ļóàðíñĝ {section} ~~~~~~~]",
+  "discoveryHomeEvents": "[Çŕóššóṽéŕ éṽéñţš ~~~~~~~]",
+  "discoveryHomeEventsError": "[Ţĥé éṽéñţš çóúļð ñóţ ƀé ļóàðéð. ~~~~~~~~~~~~~]",
+  "discoveryHomeEventsEmpty": "[Ñó éṽéñţš ŕíĝĥţ ñóŵ. ~~~~~~~~]",
+  "discoveryHomeIssues": "[Ñéŵ íššúéš ~~~~]",
+  "discoveryHomeIssuesError": "[Ţĥé íššúéš çóúļð ñóţ ƀé ļóàðéð. ~~~~~~~~~~~~~]",
+  "discoveryHomeIssuesEmpty": "[Ñó íššúéš ŕíĝĥţ ñóŵ. ~~~~~~~~]",
+  "discoveryHomeNews": "[Ļàţéšţ ñéŵš ~~~~~]",
+  "discoveryHomeNewsError": "[Ţĥé àŕţíçļéš çóúļð ñóţ ƀé ļóàðéð. ~~~~~~~~~~~~~~]",
+  "discoveryHomeNewsEmpty": "[Ñó àŕţíçļéš ŕíĝĥţ ñóŵ. ~~~~~~~~~]"
+}

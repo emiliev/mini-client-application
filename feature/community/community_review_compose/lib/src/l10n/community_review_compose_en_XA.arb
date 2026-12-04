@@ -1,0 +1,20 @@
+{
+  "@@locale": "en_XA",
+  "communityReviewComposeTitle": "[Wŕíţé à ŕéṽíéŵ ~~~~~~]",
+  "communityReviewComposeStep": "[Šţéþ {step} óf {total} ~~~~~~~~~]",
+  "communityReviewComposeBack": "[Bàçķ ~~]",
+  "communityReviewComposeNext": "[Ñéẋţ ~~]",
+  "communityReviewComposeCreate": "[Šéñð ŕéṽíéŵ ~~~~~]",
+  "communityReviewComposeBlockedHint": "[Fíļļ íñ ţĥé fóŕɱ ţó çóñţíñúé. ~~~~~~~~~~~~]",
+  "communityReviewComposeSessionEndedTitle": "[Ýóú àŕé ñó ļóñĝéŕ šíĝñéð íñ àš ƀéfóŕé ~~~~~~~~~~~~~~~]",
+  "communityReviewComposeSessionEndedMessage": "[Ţĥé àççóúñţ çĥàñĝéð, šó ñóţĥíñĝ ɱóŕé ŵàš šàṽéð. ~~~~~~~~~~~~~~~~~~~]",
+  "communityReviewComposeSaving": "[Šàṽíñĝ ţĥé ŕéṽíéŵ ~~~~~~~]",
+  "communityReviewComposeHeadlineLabel": "[Ĥéàðļíñé ~~~~]",
+  "communityReviewComposeHeadlineRequired": "[Éñţéŕ à ĥéàðļíñé. ~~~~~~~]",
+  "communityReviewComposeHeadlineTooLong": "[Úšé àţ ɱóšţ {max} çĥàŕàçţéŕš. ~~~~~~~~~~~~]",
+  "communityReviewComposeHeadlineRefused": "[Ţĥíš ĥéàðļíñé ŵàš ñóţ àççéþţéð. ~~~~~~~~~~~~~]",
+  "communityReviewComposeBodyLabel": "[Réṽíéŵ ~~~]",
+  "communityReviewComposeBodyRequired": "[Éñţéŕ à ŕéṽíéŵ. ~~~~~~]",
+  "communityReviewComposeBodyTooLong": "[Úšé àţ ɱóšţ {max} çĥàŕàçţéŕš. ~~~~~~~~~~~~]",
+  "communityReviewComposeBodyRefused": "[Ţĥíš ŕéṽíéŵ ŵàš ñóţ àççéþţéð. ~~~~~~~~~~~~]"
+}

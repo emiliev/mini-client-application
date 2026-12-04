@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "communityReviewsTitle": "Reviews",
+  "@communityReviewsTitle": {"description": "Title of the reviews list."},
+  "communityReviewsLoading": "Loading reviews",
+  "@communityReviewsLoading": {"description": "Screen-reader label while the first page loads."},
+  "communityReviewsEmptyTitle": "No reviews yet",
+  "@communityReviewsEmptyTitle": {"description": "Title of the empty list."},
+  "communityReviewsEmptyMessage": "New reviews will show up here.",
+  "@communityReviewsEmptyMessage": {"description": "Message below the empty-list title."},
+  "communityReviewsErrorTitle": "Reviews could not be loaded",
+  "@communityReviewsErrorTitle": {"description": "Title when the first page fails."},
+  "communityReviewsLoadMoreFailed": "Could not load more reviews.",
+  "@communityReviewsLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "communityReviewsPreviewOpenDetails": "Open details",
+  "@communityReviewsPreviewOpenDetails": {"description": "Button on the preview that opens the review's page."}
+}

@@ -11,6 +11,21 @@ export 'package:commerce_wiring/src/di/di_initializer.dart'
     show CommerceNavigatorsDIInitializer;
 export 'package:commerce_wiring/src/flows/cart_placeholder_flow.dart'
     show CartPlaceholderFlow;
+export 'package:commerce_wiring/src/routes/commerce_generated_routes.dart'
+    show
+        CommunityCommentsRoute,
+        CommunityLeaderboardRoute,
+        CommunityReviewComposeRoute,
+        CommunityReviewsRoute,
+        StoreCatalogRoute,
+        StoreCheckoutRoute,
+        StoreOrderDetailsRoute,
+        StoreOrdersRoute,
+        StoreProductDetailsRoute,
+        StorePromotionsRoute,
+        commerceGeneratedRoutes;
+export 'package:commerce_wiring/src/routes/commerce_generated_targets.dart'
+    show CommerceGeneratedRouteTargets;
 export 'package:commerce_wiring/src/routes/route_targets.dart'
     show CommerceRouteTargets;
 export 'package:commerce_wiring/src/routes/store_routes.dart'

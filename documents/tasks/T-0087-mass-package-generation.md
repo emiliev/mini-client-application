@@ -81,6 +81,30 @@ Go from 69 packages to the catalogue's size quickly. One command turns a catalog
   - **Test changes, none weakened:**
     - the identity and platform set tests take the generated sets; the provider contract tests compare only the hand-written sets with `routes.json`;
     - the identity `favourite_invalid_kind` snapshot lists `avatar`.
+- 2026-12-04 (Engineer, wave 5: commerce and discovery, the last generation wave):
+  - **The wave 4 review fix:** `--since` runs `git diff --no-renames`. Test: `T-0087-AC4_since_rename`.
+  - **20 modules generated and green** (F-0087 §13):
+    - commerce, 10 ([wave5a_commerce.md](../evidence/T-0087/wave5a_commerce.md));
+    - discovery, 10 ([wave5b_discovery.md](../evidence/T-0087/wave5b_discovery.md)).
+
+    The step logs are in `wave5a_logs/` and `wave5b_logs/`. `store_home` and `discovery_search` are untouched.
+  - **Not generated:** `store_cart` (an edit, so P-140) and `community_polls` (IX).
+  - **The pause:** the WIP commit of 2026-12-03 was replaced. The branch was reset to before it (it was never pushed), and the commerce wave was rerun after the fixes below. The failing log that led to the second fix is in `wave5a_store_checkout_bdd_test.log`.
+  - **Two generator fixes, each with a test that failed before it:**
+    - `spec synth` refuses a resource whose entity clashes with an imported name (`Order`, from injectable), so the resource is `purchases`;
+    - FW synth refuses a create example that is already a record title ("Holiday haul").
+  - **`wave.sh --logs DIR`** keeps the step logs.
+  - **Test changes, none weakened:**
+    - the commerce set test takes the generated sets, and its section and scenario checks cover only the hand-written sets;
+    - the identity `favourite_invalid_kind` snapshot lists the new kinds;
+    - the LD no-image review test edits `help_glossary`'s new hint instead of adding one.
+  - **Gates:** `tl_merge_gates.sh` is green ([wave5_merge_gates.txt](../evidence/T-0087/wave5_merge_gates.txt)), with 500/500 tests and a clean tree. It ran its generated-code check `--since HEAD`, because `--check --all` had passed on the same tree at the end of the discovery wave (918 s).
+  - **Flake check:** 98 of 98 new and affected targets pass 20 uncached runs each ([wave5_flake_20.log](../evidence/T-0087/wave5_flake_20.log)).
+  - **For T-0092's tag:** no new test runs the analyze step or `tool/gen.sh`. The new mcgen tests call `synthesise` only, and `T-0087-AC4_since_rename` runs `runGen` on a BDD-only temp checkout, as the other `since_test` tests do.
+  - **After merging `origin/main` (`cb301529`: T-0090, T-0092):** `tl_merge_gates.sh` is green again on the merge ([wave5_merge_gates_after_origin.txt](../evidence/T-0087/wave5_merge_gates_after_origin.txt)).
+  - **T-0092's tag check** (`T-0092-AC1_generators_tag.sh`) failed here, but not because of this branch:
+    - its first check, the untagged suite with an empty pub cache, passes: 481 tests, the new ones included;
+    - its second check reads `dart test --reporter json` with `2>&1`, so when the parallel analyze tests contend for the analysis lock, mcgen's stderr notice ("waiting for another analysis …") lands in the JSON stream and the parser stops (`JSONDecodeError`). It depends on timing; I did not change the script and did not retry it. Reported to the TL for T-0092.
 
 ## Merge of part 1 (TL)
 - 2026-12-03: `/code-review` (medium) on `origin/main...4f381260` found 8 important issues, in `wave.sh`, the SR, FW and LD synthesisers, `spec synth`'s write order, the fixtures cleanup and the dashboard bound. The engineer had also found three generator bugs that would have blocked the waves:
