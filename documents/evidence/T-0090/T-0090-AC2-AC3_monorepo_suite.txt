@@ -1,0 +1,21 @@
+PASS T-0090-AC2_G_check_passes_with_empty_queue
+PASS T-0090-AC2_G_status_reports_form_and_subdir
+PASS T-0090-AC3_G_checkout_overrides_module_subdir
+PASS T-0090-AC3_G_export_writes_module_relative_patch
+PASS T-0090-AC3_G_check_accepts_exported_patch
+PASS T-0090-AC3_G_checkout_replays_queue_into_subdir
+PASS T-0090-AC2_G_bazel_applies_patch_after_strip_prefix
+PASS T-0090-AC3_G_export_refuses_change_outside_subdir
+PASS T-0090-AC2_G_check_rejects_bad_patch_naming_it
+PASS T-0090-AC2_A_check_passes_with_empty_queue
+PASS T-0090-AC2_A_status_reports_form_and_subdir
+PASS T-0090-AC3_A_checkout_overrides_module_subdir
+PASS T-0090-AC3_A_export_writes_module_relative_patch
+PASS T-0090-AC3_A_check_accepts_exported_patch
+PASS T-0090-AC3_A_checkout_replays_queue_into_subdir
+PASS T-0090-AC2_A_bazel_applies_patch_after_strip_prefix
+PASS T-0090-AC3_A_export_refuses_change_outside_subdir
+PASS T-0090-AC2_A_check_rejects_bad_patch_naming_it
+PASS T-0090-AC2_archive_override_without_comment_fails_with_format
+PASS T-0090-AC2_missing_subdir_fails_naming_it
+rules_fork_monorepo_test: 20 passed, 0 failed
