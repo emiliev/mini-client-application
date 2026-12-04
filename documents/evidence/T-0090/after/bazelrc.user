@@ -1,0 +1,3 @@
+# >>> rules_fork.sh (generated; git-ignored)
+common --override_module=ai_rules_dart=/private/tmp/mc-T-0090-eng/forks/ai_rules_dart
+# <<< rules_fork.sh

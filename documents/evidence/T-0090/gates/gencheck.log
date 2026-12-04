@@ -1,0 +1,75 @@
+feature/auth/auth_signin: exemplar: only the manifest is written
+feature/auth/auth_signin: up to date
+feature/characters/characters_appearances: up to date
+feature/characters/characters_details: exemplar: only the manifest is written
+feature/characters/characters_details: up to date
+feature/characters/characters_list: exemplar: only the manifest is written
+feature/characters/characters_list: up to date
+feature/characters/characters_powers: up to date
+feature/characters/characters_search: exemplar: only the manifest is written
+feature/characters/characters_search: up to date
+feature/characters/characters_timeline: up to date
+feature/comics/comics_cast: up to date
+feature/comics/comics_credits: up to date
+feature/comics/comics_details: exemplar: only the manifest is written
+feature/comics/comics_details: up to date
+feature/comics/comics_filter_picker: up to date
+feature/comics/comics_list: up to date
+feature/comics/comics_release_calendar: up to date
+feature/comics/comics_search: up to date
+feature/comics/comics_variants: up to date
+feature/creators/creators_bibliography: up to date
+feature/creators/creators_details: up to date
+feature/creators/creators_list: up to date
+feature/creators/creators_search: up to date
+feature/developer/developer_feature_flags: up to date
+feature/developer/developer_menu: up to date
+feature/developer/developer_network_inspector: up to date
+feature/discovery/discovery_search: exemplar: only the manifest is written
+feature/discovery/discovery_search: up to date
+feature/events/events_chronology: up to date
+feature/events/events_details: up to date
+feature/events/events_list: up to date
+feature/events/events_participants: up to date
+feature/events/events_search: up to date
+feature/insights/insights_reading_stats: up to date
+feature/library/library_collection_stats: up to date
+feature/library/library_collections: up to date
+feature/library/library_favourites: up to date
+feature/library/library_history: up to date
+feature/library/library_reading_list_editor: exemplar: only the manifest is written
+feature/library/library_reading_list_editor: up to date
+feature/library/library_reading_lists: up to date
+feature/locations/locations_details: up to date
+feature/locations/locations_list: up to date
+feature/news/news_article: up to date
+feature/news/news_feed: up to date
+feature/offline/offline_downloads: up to date
+feature/profile/profile_achievements: up to date
+feature/profile/profile_avatar_picker: up to date
+feature/profile/profile_overview: up to date
+feature/series/series_details: up to date
+feature/series/series_issues: up to date
+feature/series/series_list: up to date
+feature/series/series_progress: up to date
+feature/series/series_search: up to date
+feature/settings/settings_accessibility: up to date
+feature/settings/settings_appearance: exemplar: only the manifest is written
+feature/settings/settings_appearance: up to date
+feature/settings/settings_home: exemplar: only the manifest is written
+feature/settings/settings_home: up to date
+feature/settings/settings_language: up to date
+feature/settings/settings_notifications: up to date
+feature/settings/settings_privacy: up to date
+feature/store/store_home: exemplar: only the manifest is written
+feature/store/store_home: up to date
+feature/stories/stories_arcs: up to date
+feature/stories/stories_details: up to date
+feature/stories/stories_list: up to date
+feature/stories/stories_search: up to date
+feature/teams/teams_builder: up to date
+feature/teams/teams_details: up to date
+feature/teams/teams_list: up to date
+feature/teams/teams_roster: up to date
+feature/trivia/trivia_quiz: exemplar: only the manifest is written
+feature/trivia/trivia_quiz: up to date
