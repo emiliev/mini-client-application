@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | VERIFIED-FIXED: Verifier PASS (two defects, both fixed), handed off for the CI run (2026-12-04) |
+| Status | Done (merged 2026-12-04 `f35ec4eb`; Verifier PASS; CI run 47386089665 green, 13 gates) |
 | Owner | crew: Engineer (Opus, the T-0088 and T-0090 engineer) |
 | Verification | ADR-0015 **exception (rules)**: `/code-review`, one fix round, a narrow Verifier (Opus), then the TL merge gates and a green CI run on the pushed branch |
 | Branch | `fleet/T-0091-rules-migration` |
@@ -135,3 +135,26 @@
   - `/characters-powers/360008` shows "Power not found" in the catalogue on the baseline too.
   - `workspace_gate_test` reads 12 of the 85 ARB sets, while `ci.sh` gate 7 checks all of them.
   - `rules_dart-v0.39.0` and `rules_flutter-v0.43.0` exist upstream; T-0091 stays on its fixed target.
+
+## Merge (TL)
+- 2026-12-04: `/code-review` (medium) on `origin/main...cb55832a` found 2 important issues (wave 5 was not merged in yet, as planned; the `pubspec.yaml`-in-`data` check was run by no gate) and 5 nits. One fix round (`1a84bdad`) merged wave 5, regenerated all 84 modules, wired the check into CI (gate 12) and the TL gates, and fixed two small items.
+- **Gate (c) is accepted as "equals stock Flutter's `flutter build bundle` for the same app"** (TL decision). The manifest differs from the old rules', which had their own asset logic.
+- **Narrow Verifier: PASS with two defects** (`f99a21f4`, `documents/evidence/T-0091/verifier/verification-report.md`). With its own builds:
+  - both pins equal the tagged upstream source;
+  - no generator in B1, B3 or B4;
+  - 500/500 uncached on a fresh output base;
+  - seeded violations fail in four changed tests;
+  - goldens unchanged;
+  - all 72 fixture images, Inter and MaterialIcons in the app, byte-identical;
+  - manifests equal its own stock bundle;
+  - the app boots on its own simulator;
+  - `git revert -m 1` restores the old tree.
+- The two defects, fixed in `d9fb3a69`:
+  - **D1:** nothing deliberate stopped gen-l10n returning when a package gains an `l10n.yaml`. Now `tool/checks/T-0091-AC3_no_generator_in_build.sh` (CI gate 13 and a TL gate) fails on any `l10n.yaml`, any generator rule target and any generator action in the app's graph; `tool/gen.sh` refuses a package with both config files.
+  - **D2:** gate (a) had compared 343 of 500 targets. It now reads every testlogs directory: 500 targets, **5,593** JUnit cases, identical to `f6a8cf2a`'s.
+- **TL reproduction of D1** on the merge candidate: with `l10n.yaml` copied into `creators_search`, the guard fails naming `FlutterGenL10n` and `tool/gen.sh --check` refuses; the clean tree passes.
+- **TL merge gates** (`tool/checks/tl_merge_gates.sh`) on the merge candidate `f35ec4eb`: every gate passes, including `tool/gen.sh --check --all` (828 s), 500/500, the pubspec gate and the no-generator gate; the tree is clean and HEAD did not move during the run. On the earlier candidate one `tool/perf` test failed for an unrelated reason (a marginal memory bound; T-0089 rewrote it).
+- **CI (gate g): run 47386089665 on `d9fb3a69`, success, 13 gates, 1,811 s** (test 1,279 s, sim build 184 s, gate 6 228 s). Four earlier attempts on the previous head never started: GitHub could not allocate a macOS arm64 runner.
+- The TL merged `--no-ff` (`f35ec4eb`). The pins are `rules_dart-v0.38.0` (`54e90085`) and `rules_flutter-v0.42.0` (`9330ed6e`) through `archive_override`; the patch queue is empty; `MODULE.bazel.lock` is 1,600 lines (was 23,840).
+- Action counts against `f6a8cf2a` (engineer): B1 11,241 → 1,657; B2 4,953 → 522; B3 153,405 → 9,857; B4 193,751 → 11,506.
+- Follow-ups: P-144.

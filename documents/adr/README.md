@@ -28,7 +28,7 @@ An ADR captures **one** significant decision: the context, the options weighed, 
 | [0017](0017-mcgen-exemplars-and-list-detail-spec.md) | mcgen exemplars, the additive `mcgen/1` extensions, and the list-detail spec model | Accepted | 2026-11-28 |
 | [0018](0018-mcgen-wire-owned-files-and-canonical-build.md) | mcgen's wire-owned files and the canonical BUILD form | Accepted | 2026-11-28 |
 | [0019](0019-committed-generated-code.md) | Generated code is committed; Bazel runs no code generators (PO) | Accepted | 2026-12-03 |
-| [0020](0020-rules-monorepo-release-pins.md) | Pin the rules to the monorepo releases with `archive_override` (migration, plan 06) | Accepted in principle (PO 2026-12-04); finalised when T-0091 merges | 2026-12-03 |
+| [0020](0020-rules-monorepo-release-pins.md) | Pin the rules to the monorepo releases with `archive_override` (`rules_dart-v0.38.0`, `rules_flutter-v0.42.0`) | Accepted | 2026-12-04 |
 
 ## Expected upcoming ADRs
 | Topic | Comes from |
