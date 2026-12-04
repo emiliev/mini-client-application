@@ -37,7 +37,7 @@ List<_Row> outlineRows(String feature, String prefix) => [
 /// workspace.
 String _read(String path) {
   final srcdir = Platform.environment['TEST_SRCDIR'];
-  return File(srcdir == null ? path : '$srcdir/_main/$path').readAsStringSync();
+  return File(srcdir == null ? path : '$srcdir/${Platform.environment['TEST_WORKSPACE'] ?? '_main'}/$path').readAsStringSync();
 }
 
 void main() {

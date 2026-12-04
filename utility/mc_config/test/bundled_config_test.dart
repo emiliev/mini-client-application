@@ -14,7 +14,7 @@ void main() {
     // `$(rootpath)` is relative to the runfiles root, and the test runs in its
     // package's directory (rules_dart >= 0.29, T-0091): resolve it from there.
     final srcdir = Platform.environment['TEST_SRCDIR'];
-    final file = File(srcdir == null ? path : '$srcdir/_main/$path');
+    final file = File(srcdir == null ? path : '$srcdir/${Platform.environment['TEST_WORKSPACE'] ?? '_main'}/$path');
     final config = AppConfig.parse(file.readAsStringSync());
     expect(config.env, expected);
     // T-0053-AC1: developers see events in dev and e2e; every other build
