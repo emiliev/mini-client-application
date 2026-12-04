@@ -27,19 +27,47 @@ def cells(run_dir):
             yield dp
 
 
+def refine(old, new):
+    """The class to report when a table re-classifies a process the sampler classified as `old`.
+    The sampler matched the full argv; the kept one is cut at 1,200 characters and can lose the
+    pattern. So a re-classification only refines: it never moves a process from a specific class
+    into a catch-all (`other`, `dart_other`), and never from `dart_other` into `other`."""
+    catch = samplermod.CATCH_ALL
+    if new == "other":
+        return old
+    if new in catch and old not in catch:
+        return old
+    return new
+
+
 def peak_split(cell_dir, classes, reclassify_all=False):
     """{class: Σfootprint at the tree's peak sample}, re-classified with `classes` where the argv
     is known (top_processes), plus the argv of every `other` process at the peak."""
     with open(os.path.join(cell_dir, "stats.json")) as f:
         st = json.load(f)
-    argv = {}
     peaks_path = os.path.join(cell_dir, "peaks.json")
     extra = []
     if os.path.exists(peaks_path):
         with open(peaks_path) as f:
             extra = json.load(f).get("other_processes", [])
+    kept = {}  # pid -> {incarnation key: (argv, t_first, t_last)}
     for p in st.get("top_processes", []) + extra:
-        argv[p["pid"]] = p.get("argv", "")
+        key = p.get("start", ("argv", p.get("argv", "")))
+        kept.setdefault(p["pid"], {})[key] = (p.get("argv", ""), p.get("t_first"), p.get("t_last"))
+
+    def argv_at(pid, t):
+        """The argv of the incarnation of `pid` alive at sample time `t`, or None. A pid reused by
+        another process is matched by the incarnations' sample windows; a run recorded without
+        windows gives an argv only when its pid was a single incarnation (review, step 0)."""
+        incs = list(kept.get(pid, {}).values())
+        if not incs:
+            return None
+        alive = [a for a, t0, t1 in incs if t0 is not None and t1 is not None and t0 <= t <= t1]
+        if len(alive) == 1:
+            return alive[0]
+        if len(incs) == 1 and incs[0][1] is None:
+            return incs[0][0]
+        return None
     per_t = {}
     with gzip.open(os.path.join(cell_dir, "samples.csv.gz"), "rt") as f:
         for row in csv.DictReader(f):
@@ -49,17 +77,13 @@ def peak_split(cell_dir, classes, reclassify_all=False):
     t_peak = max(per_t, key=lambda t: sum(fp for _p, _c, fp in per_t[t]))
     split, other, used = {}, [], set()
     for pid, cls, fp in per_t[t_peak]:
-        # The sampler classified with the full argv; the kept argv is cut at 1,200 characters, so it
-        # only re-classifies what the sampler left in `other` (a new table's patterns).
-        if (cls == "other" or reclassify_all) and pid in argv:
-            new = samplermod.classify(argv[pid], classes)
-            # A cut argv can hide the pattern the sampler matched on the full one: re-classifying
-            # only refines, it never moves a classified process into `other`.
-            cls = new if new != "other" else cls
+        a = argv_at(pid, float(t_peak))
+        if (cls == "other" or reclassify_all) and a is not None:
+            cls = refine(cls, samplermod.classify(a, classes))
         split[cls] = split.get(cls, 0) + fp
         used.add(cls)
         if cls == "other":
-            other.append({"pid": pid, "footprint": fp, "argv": argv.get(pid, "(argv not kept)")[:200]})
+            other.append({"pid": pid, "footprint": fp, "argv": (a or "(argv not kept)")[:200]})
     return {"cell": os.path.relpath(cell_dir), "build": st.get("build"), "peak": sum(split.values()),
             "split": split, "other": sorted(other, key=lambda o: -o["footprint"])[:10], "used": used}
 

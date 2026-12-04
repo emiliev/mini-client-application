@@ -127,5 +127,87 @@ class NewRulesTest(unittest.TestCase):
             shutil.rmtree(d, ignore_errors=True)
 
 
+class Step0ReviewTest(unittest.TestCase):
+    """The step 0 review (TL `/code-review` low of origin/main...6091787f)."""
+
+    def setUp(self):
+        self.root = tempfile.mkdtemp(prefix="mc-t0089-s0r-")
+
+    def tearDown(self):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def test_T_0089_AC1_only_a_declared_absent_label_resolves_to_empty(self):
+        import subprocess
+        import run_matrix as rm
+        feature = "//feature/trivia/trivia_quiz:test/feature/trivia_quiz_timer.feature"
+
+        def run_query(expr):
+            if "timer.feature" in expr:
+                err = "ERROR: no such target '%s': target 'test/feature/x' not declared" % feature
+                return subprocess.CompletedProcess([], 7, "", err)
+            if "typo" in expr:
+                err = "ERROR: no such target '//feature/trivia/trivia_quiz:bdd_tset': not declared"
+                return subprocess.CompletedProcess([], 7, "", err)
+            return subprocess.CompletedProcess([], 0, "//a:a\n//b:b\n", "")
+        q, absent = rm.make_query(run_query, expect_absent=[feature])
+        self.assertEqual(q("tests(rdeps(//..., %s))" % feature), [])
+        self.assertEqual(absent, ["tests(rdeps(//..., %s))" % feature])
+        self.assertEqual(q("rdeps(//..., //a:a)"), ["//a:a", "//b:b"])
+        with self.assertRaises(rm.UnexpectedAbsent) as cm:
+            q("set(//feature/trivia/trivia_quiz:bdd_tset typo)")
+        self.assertIn("bdd_tset", str(cm.exception))
+        self.assertIn("typo", str(cm.exception))  # the term is named
+        q2, _a = rm.make_query(run_query)  # nothing declared absent: the .feature fails too
+        with self.assertRaises(rm.UnexpectedAbsent):
+            q2("tests(rdeps(//..., %s))" % feature)
+        self.assertEqual(rm.missing_targets("x no such target '//a:b' y no such target '//c:d'"),
+                         ["//a:b", "//c:d"])
+
+    def test_T_0089_AC1_reclassify_all_never_moves_a_classified_process_into_dart_other(self):
+        self.assertEqual(classes_check.refine("module_compiler", "dart_other"), "module_compiler")
+        self.assertEqual(classes_check.refine("kernel_worker", "other"), "kernel_worker")
+        self.assertEqual(classes_check.refine("dart_other", "other"), "dart_other")
+        self.assertEqual(classes_check.refine("dart_other", "module_compiler"), "module_compiler")
+        self.assertEqual(classes_check.refine("other", "dart_other"), "dart_other")
+        cell(self.root, "a", [(0, 1, 0, "kernel_worker", 500, 0, 0)],
+             [{"pid": 1, "argv": "dartaotruntime /a/very/long/path/cut-before-kernel_worker"}])
+        classes = [["kernel_worker", ["kernel_worker_aot"]], ["dart_other", ["dartaotruntime"]]]
+        split = classes_check.peak_split(os.path.join(self.root, "a"), classes, True)["split"]
+        self.assertEqual(split, {"kernel_worker": 500})
+
+    def test_T_0089_AC1_a_reused_pid_never_takes_another_incarnations_argv(self):
+        # pid 7: a module compiler from t=0 to 1, then (reused) an unknown tool from t=2 to 3.
+        rows = [(0.0, 7, 1, "dart_other", 100, 0, 0), (2.5, 7, 1, "other", 900, 0, 0),
+                (2.5, 8, 1, "bazel-server", 50, 0, 0)]
+        top = [{"pid": 7, "start": 11, "argv": "dartaotruntime module_compiler.aot", "t_first": 0.0,
+                "t_last": 1.0},
+               {"pid": 7, "start": 22, "argv": "/x/brand_new_tool", "t_first": 2.0, "t_last": 3.0},
+               {"pid": 8, "start": 33, "argv": "java A-server.jar", "t_first": 0.0, "t_last": 3.0}]
+        cell(self.root, "b", rows, top)
+        classes = [["bazel-server", ["A-server.jar"]], ["module_compiler", ["module_compiler"]],
+                   ["dart_other", ["dartaotruntime"]]]
+        r = classes_check.peak_split(os.path.join(self.root, "b"), classes, True)
+        self.assertEqual(r["split"], {"other": 900, "bazel-server": 50})  # the peak is t=2.5
+        self.assertEqual(r["other"][0]["argv"], "/x/brand_new_tool")
+        # A run recorded without sample windows: a pid listed twice is never re-classified.
+        top_old = [{"pid": 7, "argv": "dartaotruntime module_compiler.aot"},
+                   {"pid": 7, "argv": "/x/brand_new_tool"}]
+        cell(self.root, "c", rows, top_old)
+        r = classes_check.peak_split(os.path.join(self.root, "c"), classes, True)
+        self.assertEqual(r["split"]["other"], 900)
+
+    def test_T_0089_AC1_sampler_reports_incarnations_and_caps_other_apart(self):
+        s = sampler.Sampler([], self.root, keep_argv=True)
+        for i in range(250):
+            s.procs[(1000 + i, i)] = ["dart_other", 10_000 + i, "dartvm x", 0.0, 1.0]
+        for i in range(5):
+            s.procs[(5000 + i, i)] = ["other", 1, "unknown", 2.0, 3.0]  # small: sorted last
+        pk = s.peaks()
+        listed = pk["other_processes"]
+        self.assertEqual(sum(1 for p in listed if p["class"] == "other"), 5)
+        self.assertEqual(sum(1 for p in listed if p["class"] == "dart_other"), 200)
+        self.assertEqual({"pid", "start", "t_first", "t_last", "argv"} <= set(listed[0]), True)
+
+
 if __name__ == "__main__":
     unittest.main()

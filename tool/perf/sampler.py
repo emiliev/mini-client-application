@@ -165,6 +165,12 @@ def swapouts():
     return int(m.group(1)) if m else None
 
 
+def incarnation(key, rec):
+    """One process incarnation as peaks() reports it: pid, start_abstime, its sample window."""
+    return {"pid": key[0], "start": key[1], "class": rec[0], "peak_footprint": rec[1], "argv": rec[2],
+            "t_first": rec[3], "t_last": rec[4]}
+
+
 class Sampler:
     """Sample the process tree under `roots` (pids, or a callable returning pids) at `interval`.
 
@@ -191,7 +197,7 @@ class Sampler:
         # T-0082: with keep_argv, the peak footprint of every process incarnation, with its argv
         # (first 300 chars), so a report can name the top processes of each class.
         self.keep_argv = keep_argv
-        self.procs = {}  # (pid, start_abstime) -> [class, peak footprint, argv]
+        self.procs = {}  # (pid, start_abstime) -> [class, peak footprint, argv, first t, last t]
         self.cpu_by_thread = {}
         self.cpu_used = 0.0
         self.wall = 0.0
@@ -245,11 +251,12 @@ class Sampler:
                 if self.keep_argv:
                     # T-0089: 1,200 characters, so a worker's snapshot name survives the long
                     # output-base paths in front of it (300 cut the new rules' workers).
-                    self.procs.setdefault((p, start), [self.cls[p], 0, a[:ARGV_KEEP]])
+                    self.procs.setdefault((p, start), [self.cls[p], 0, a[:ARGV_KEEP], t, t])
             self.max_fp[p] = max(self.max_fp.get(p, 0), lmax, fp)
             if self.keep_argv:
-                rec = self.procs.setdefault((p, start), [self.cls[p], 0, ""])
+                rec = self.procs.setdefault((p, start), [self.cls[p], 0, "", t, t])
                 rec[1] = max(rec[1], fp)
+                rec[4] = t  # the incarnation's sample window: a reused pid is told apart by time
             rows.append((t, p, self.pp.get(p), self.cls[p], fp, rss, cpu))
             fp_sum += fp
             rss_sum += rss
@@ -293,6 +300,7 @@ class Sampler:
         return self.write()
 
     def peaks(self):
+        by_peak = sorted(self.procs.items(), key=lambda kv: -kv[1][1])
         peak = max(self.tree, key=lambda r: r[1]) if self.tree else (0, 0, 0, 0)
         by_class = {}
         for _t, _p, _pp, c, fp, rss, _cpu in self.rows:
@@ -311,13 +319,13 @@ class Sampler:
             "by_class": by_class,
             "sampler_cpu_fraction": (self.cpu_used / self.wall) if self.wall else None,
             "interval_s": self.interval,
-            "top_processes": [{"pid": k[0], "class": v[0], "peak_footprint": v[1], "argv": v[2]}
-                              for k, v in sorted(self.procs.items(), key=lambda kv: -kv[1][1])[:25]],
-            # T-0089 item 6: what the class table misses (`other`) or only catches broadly
-            # (`dart_other`), so a check can name every such process.
-            "other_processes": [{"pid": k[0], "class": v[0], "peak_footprint": v[1], "argv": v[2]}
-                                for k, v in sorted(self.procs.items(), key=lambda kv: -kv[1][1])
-                                if v[0] in CATCH_ALL][:200],
+            "top_processes": [incarnation(k, v) for k, v in by_peak[:25]],
+            # T-0089 item 6: what the class table misses (`other`) or catches only broadly
+            # (`dart_other`), so a check can name every such process; capped per class, `other`
+            # first, so the true unknowns never fall off the list.
+            "other_processes": ([incarnation(k, v) for k, v in by_peak if v[0] == "other"][:200]
+                                + [incarnation(k, v) for k, v in by_peak
+                                   if v[0] in CATCH_ALL and v[0] != "other"][:200]),
         }
 
     def write(self):
