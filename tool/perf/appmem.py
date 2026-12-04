@@ -38,7 +38,6 @@ import json
 import os
 import re
 import shutil
-import signal
 import subprocess
 import sys
 import threading
@@ -62,6 +61,10 @@ TARGET = "//app/mini_client:mini_client_ios"
 CHARACTER_ID = 100000  # in mc_fixtures_characters (the detail snapshot)
 SEARCH_QUERY = "man"  # matches several fixture characters
 VM_LINE = re.compile(r"Dart VM service is listening on (http://127\.0\.0\.1:\d+/[^\s]*)")
+
+
+DEBUG_CAVEAT = ("debug build (JIT, the VM service on, asserts on): its memory overstates what a "
+                "release app uses; profile and release need a device (Q-014)")
 
 
 class AppMemError(Exception):
@@ -125,9 +128,15 @@ def build_app(ref, run_dir, repo=REPO, keep=False):
     import run_matrix as rm
     tag = os.path.basename(run_dir)
     clone, ob = OB_PREFIX + tag + "-src/src", OB_PREFIX + tag + "-ob"
-    sha = rm.clone_at(repo, ref, clone)  # T-0089 item 2: never the checkout
+    rm.rm_tree(ob)  # a killed earlier run with this id
+    try:
+        sha = rm.clone_at(repo, ref, clone)  # T-0089 item 2: never the checkout
+    except (rm.CloneFailed, ValueError) as e:  # clone_at removes a half-made clone itself
+        raise AppMemError("the clone of %s failed: %s" % (ref, e))
     bazelw = os.path.join(clone, "tool", "bazelw")
     try:
+        if not os.path.exists(bazelw):
+            raise AppMemError("%s has no tool/bazelw: not this repository" % ref)
         log = open(os.path.join(run_dir, "build.log"), "w")
         t0 = time.time()
         p = subprocess.run([bazelw, "--output_base=" + ob, "build", "--config=sim", TARGET], cwd=clone,
@@ -148,7 +157,8 @@ def build_app(ref, run_dir, repo=REPO, keep=False):
             json.dump({"ref": ref, "commit": sha, "build_s_untimed": round(time.time() - t0, 1)}, f)
         return app, sha
     finally:
-        subprocess.run([bazelw, "--output_base=" + ob, "shutdown"], cwd=clone, capture_output=True)
+        if os.path.exists(bazelw) and os.path.isdir(ob):
+            subprocess.run([bazelw, "--output_base=" + ob, "shutdown"], cwd=clone, capture_output=True)
         if not keep:
             for p in (os.path.dirname(clone), ob):
                 subprocess.run(["/bin/chmod", "-R", "u+w", p], capture_output=True)
@@ -597,21 +607,35 @@ def run(run_id, tree=None, app=None, launches=3, idle_s=60, shots=False, proof=F
     os.makedirs(run_dir, exist_ok=True)
     result = {"run_id": run_id, "mode": mode, "proof": proof, "launches": [], "device": DEVICE,
               "runtime": RUNTIME, "simulator": SIM_NAME, "timing_valid": False,
-              "note": "tooling proof, not a result" if proof else ""}
-    if tree:
-        app_path, sha = build_app(tree, run_dir)
-        result.update(tree={"ref": tree, "commit": sha})
-    else:
-        app_path = unpack(os.path.abspath(app), run_dir)
-        result.update(app=os.path.basename(app))
+              "note": "tooling proof, not a result" if proof else "",
+              "caveat": DEBUG_CAVEAT}
+    import run_matrix as rm
+    rm.install_term_handler()  # T-0089 review 4: before the build and the simulator
+    # T-0089 review 5: a proof holds the perf lock shared (never inside a timed window); a result
+    # run holds it exclusively (no other run, no foreign Bazel server or simulator at the start).
+    lock = lock_fn(proof)
+    with lock:
+        return _run_locked(run_id, run_dir, result, tree, app, launches, idle_s, shots, proof, log)
+
+
+def lock_fn(proof):
+    import run_matrix as rm
+    if proof:
+        return lockmod.SharedProbe(rm.LOCK_PATH)
+    return lockmod.PerfLock(path=rm.LOCK_PATH)
+
+
+def _run_locked(run_id, run_dir, result, tree, app, launches, idle_s, shots, proof, log):
     sim = Simulator()
     with open(os.path.join(run_dir, "simctl-list-before.txt"), "w") as f:
         f.write(listing_text())
-
-    def on_term(*_a):
-        raise KeyboardInterrupt
-    old = signal.signal(signal.SIGTERM, on_term)
     try:
+        if tree:
+            app_path, sha = build_app(tree, run_dir)
+            result.update(tree={"ref": tree, "commit": sha})
+        else:
+            app_path = unpack(os.path.abspath(app), run_dir)
+            result.update(app=os.path.basename(app))
         udid = sim.create()
         result["udid"] = udid
         time.sleep(15)  # a fresh device shows system banners for a while (F-0009 gotcha 5)
@@ -627,7 +651,6 @@ def run(run_id, tree=None, app=None, launches=3, idle_s=60, shots=False, proof=F
     finally:
         simctl("terminate", sim.udid, BUNDLE_ID, check=False) if sim.udid else None
         result["simulator_deleted"] = sim.delete()
-        signal.signal(signal.SIGTERM, old)
         with open(os.path.join(run_dir, "simctl-list-after.txt"), "w") as f:
             f.write(listing_text())
         with open(os.path.join(run_dir, "appmem.json"), "w") as f:
@@ -665,6 +688,8 @@ def cleanup():
 
 
 def main(argv=None):
+    import run_matrix as rm
+    rm.install_term_handler()  # T-0089 review 4: first, before anything is cloned or booted
     ap = argparse.ArgumentParser(prog="appmem.py")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
@@ -686,7 +711,10 @@ def main(argv=None):
     except AppMemError as e:
         print("FAILED: %s" % e, file=sys.stderr)
         return 1
-    print(json.dumps(res.get("summary"), indent=1))
+    except lockmod.LockBusy as e:
+        print("REFUSED: %s" % e, file=sys.stderr)
+        return 2
+    print(json.dumps(dict(res.get("summary") or {}, caveat=DEBUG_CAVEAT), indent=1))
     return 0 if res.get("simulator_deleted") else 3
 
 

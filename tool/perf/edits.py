@@ -644,8 +644,13 @@ def verify_reversible(root=REPO, variants=(1, 2, 3)):
 
 
 def git_status(root):
+    """Changed paths per `git status --porcelain`; RuntimeError when git fails (T-0089 review 7:
+    an empty answer from a failed git is not a clean tree)."""
     r = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"], cwd=root,
                        capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError("git status in %s exited %d: %s" % (root, r.returncode,
+                                                                (r.stderr or "").strip()[-300:]))
     return [ln for ln in r.stdout.splitlines() if ln.strip()]
 
 

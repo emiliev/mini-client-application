@@ -105,14 +105,18 @@ class SeriesFailure(Exception):
     pass
 
 
+# Scratch trees the harness may delete: the runner's own, and appmem.py's clone and output base.
+SCRATCH_PREFIXES = tuple(p + s for p in ("/tmp/", "/private/tmp/")
+                         for s in ("mc-perf-T-0082-", "mc-ob-T-0089-appmem-"))
+
+
 def rm_tree(path):
     """Delete a Bazel output base or disk cache: they hold read-only directories, which
     shutil.rmtree(ignore_errors=True) silently leaves behind."""
     if not path or not os.path.lexists(path):
         return
-    if not os.path.realpath(path).startswith(("/private/tmp/mc-perf-T-0082-", "/tmp/mc-perf-T-0082-")) \
-            and not path.startswith(OB_PREFIX):
-        raise ValueError("refusing to delete %s (not a T-0082 scratch path)" % path)
+    if not os.path.realpath(path).startswith(SCRATCH_PREFIXES) and not path.startswith(OB_PREFIX):
+        raise ValueError("refusing to delete %s (not a perf scratch path)" % path)
     subprocess.run(["/bin/chmod", "-R", "u+w", path], capture_output=True)
     subprocess.run(["/bin/rm", "-rf", path], capture_output=True)
 
@@ -1180,8 +1184,12 @@ def run_ab(run, perf_lock, base_ref, builds=("B1", "B3"), edit_ids=("E01", "E03"
     run.record({"cell": "AB-setup", "A": shas["A"], "B": shas["B"],
                 "refs": {"A": base_ref, "B": branch_ref}})
     requested = {}
-    editors = {s: editsmod.Editor(roots[s], os.path.join(run.dir, "ab%s%s" % (s, editsmod.STATE_NAME)))
-               for s in roots}
+    editors = {}
+    for s in roots:
+        state = os.path.join(run.dir, "ab%s%s" % (s, editsmod.STATE_NAME))
+        if discard_stale_state(state, roots[s]):
+            run.record({"cell": "stale-state-discarded", "state": os.path.basename(state)})
+        editors[s] = editsmod.Editor(roots[s], state)
 
     def measured(s, build, label, pair, make_dir, before=None, extra_fn=None):
         """One A/B repeat on side `s`'s warm server, re-measuring contaminated attempts (`before`
@@ -1326,6 +1334,13 @@ def aquery_pairs(bz, build):
 
 
 def resolve(run_id, repo=REPO, tree=None, clone_fn=None):
+    """Expected sets (aquery, query: no build). T-0089 review 5: holds the perf lock shared, so its
+    Bazel server never starts inside a timed window."""
+    with lockmod.SharedProbe(LOCK_PATH):
+        return _resolve(run_id, repo, tree, clone_fn)
+
+
+def _resolve(run_id, repo, tree, clone_fn):
     run = Run(run_id, repo)
     if tree:
         setup_tree(run, tree, clone_fn)
@@ -1436,8 +1451,32 @@ def setup_tree(run, ref, clone_fn=None):
     sha = (clone_fn or clone_at)(run.repo, ref, root)
     run.tree = {"ref": ref, "commit": sha, "root": root, "source": run.repo}
     run.repo = root
-    run.editor = editsmod.Editor(root, os.path.join(run.dir, editsmod.STATE_NAME))
+    state = os.path.join(run.dir, editsmod.STATE_NAME)
+    if discard_stale_state(state, root):
+        run.record({"cell": "stale-state-discarded", "state": os.path.basename(state)})
+    run.editor = editsmod.Editor(root, state)
     return sha
+
+
+def discard_stale_state(state_path, root):
+    """T-0089 review 3: a crashed run's edit state for a tree that has just been recreated (the same
+    run id re-run: a fresh clone at the same path) holds the old clone's pre-images; applying or
+    reverting with it would write the old commit's bytes into the new clone. The old clone, and
+    every edit in it, is gone, so the state is deleted. Returns True when it was."""
+    if not os.path.exists(state_path):
+        return False
+    try:
+        with open(state_path) as f:
+            recorded = json.load(f).get("root")
+    except (OSError, ValueError):
+        recorded = None
+    if recorded is None:  # unreadable, or written before T-0089: its tree is unknown
+        raise SeriesFailure("edit state %s names no tree: revert it first (run_matrix.py "
+                            "revert-all)" % state_path)
+    if os.path.realpath(recorded) != os.path.realpath(root):
+        return False  # another tree's state: leftover_edits refuses it
+    os.remove(state_path)
+    return True
 
 
 def teardown_tree(run):
@@ -1445,16 +1484,23 @@ def teardown_tree(run):
     paths found (empty when clean)."""
     if not run.tree:
         return []
-    run.editor.revert_all()
-    dirty = git_dirty(run.tree["root"])
+    try:
+        run.editor.revert_all()
+        dirty = git_dirty(run.tree["root"])
+    except (RuntimeError, OSError) as e:  # review 7: a check that could not run is not "clean"
+        dirty = ["not verified: %s" % e]
     rm_tree(os.path.dirname(run.tree["root"]))
     return dirty
 
 
 def git_dirty(repo):
-    """Tracked or untracked-but-not-ignored paths that differ from HEAD (`git status --porcelain`)."""
+    """Tracked or untracked-but-not-ignored paths that differ from HEAD (`git status --porcelain`).
+    Raises RuntimeError when git fails: an empty answer from a failed git is not a clean tree."""
     r = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"], cwd=repo,
                        capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError("git status in %s exited %d: %s" % (repo, r.returncode,
+                                                                (r.stderr or "").strip()[-300:]))
     return [ln for ln in r.stdout.splitlines() if ln.strip()]
 
 
@@ -1509,7 +1555,7 @@ def run_cells(run_id, cells, repeats=None, edits_filter=None, n_null=N_REPEATS, 
     if tree:
         try:
             setup_tree(run, tree, clone_fn)
-        except CloneFailed as e:
+        except SeriesFailure as e:  # a failed clone, or a state file that names no tree
             run.record({"cell": "FAILED tree", "error": str(e)})
             print("FAILED: %s" % e, file=sys.stderr)
             return 1
@@ -1630,35 +1676,101 @@ def _run_cells(run, cells, repeats, edits_filter, n_null, n_nr, clean_repeats, s
     return 0
 
 
-def regen_check(run_id, tree, clone_fn=None, verify_fn=None):
+def regen_check(run_id, tree, clone_fn=None, verify_fn=None, pub_get_fn=None):
     """T-0089-AC1 evidence (runs the code generators, no Bazel): on a private clone of `tree`, every
     regenerating edit applies, regenerates (timed), passes `tool/gen.sh --check`, reverts byte for
-    byte and passes `--check` again. Untimed: the regeneration times are tooling numbers."""
+    byte and passes `--check` again. Untimed: the regeneration times are tooling numbers.
+
+    T-0089 review: holds the perf lock shared (5); a failed `pub get` and a clone that is not clean
+    at teardown are problems, in the RESULT line and the exit code (6)."""
+    with lockmod.SharedProbe(LOCK_PATH):
+        return _regen_check(run_id, tree, clone_fn, verify_fn, pub_get_fn)
+
+
+def _pub_get(root):
+    p = subprocess.run(["fvm", "dart", "pub", "get", "--offline"], cwd=root, capture_output=True,
+                       text=True)
+    return p.returncode
+
+
+def _regen_check(run_id, tree, clone_fn, verify_fn, pub_get_fn):
     run = Run(run_id)
     setup_tree(run, tree, clone_fn)
     log_path = os.path.join(run.dir, "regen-check.log")
-    lines = []
 
     def log(msg):
-        lines.append(msg)
         print(msg)
         with open(log_path, "a") as f:
             f.write(msg + "\n")
+    problems = []
     try:
         log("tree %s = %s, clone %s" % (tree, run.tree["commit"], run.repo))
-        if verify_fn is None:
-            p = subprocess.run(["fvm", "dart", "pub", "get", "--offline"], cwd=run.repo,
-                               capture_output=True, text=True)
-            log("fvm dart pub get --offline: exit %d" % p.returncode)
-        problems = (verify_fn or editsmod.verify_regen)(run.repo, log=log)
+        rc = (pub_get_fn or _pub_get)(run.repo)
+        log("fvm dart pub get --offline: exit %d" % rc)
+        if rc != 0:
+            problems.append("fvm dart pub get --offline exited %d" % rc)
+        else:
+            problems += (verify_fn or editsmod.verify_regen)(run.repo, log=log)
+    finally:
+        try:
+            dirty = teardown_tree(run)
+        except RuntimeError as e:  # git status itself failed
+            dirty = [str(e)]
+        if dirty:
+            problems.append("clone not clean at teardown: %s" % dirty[:10])
         for pr in problems:
             log("PROBLEM: " + pr)
         log("RESULT: %s" % ("OK" if not problems else "%d problem(s)" % len(problems)))
-        return 0 if not problems else 1
-    finally:
-        dirty = teardown_tree(run)
-        if dirty:
-            log("PROBLEM: clone not clean at teardown: %s" % dirty[:10])
+    return 0 if not problems else 1
+
+
+def edit_states(out_root=None):
+    """Every edit state file under the output root: the top-level one `edits.py apply` writes, and
+    each run directory's (`.mc-perf-edits.json`, `abA.mc-perf-edits.json`…). Plain files at the top
+    level are not run directories and are skipped."""
+    out_root = out_root or OUT_ROOT
+    found = []
+    if not os.path.isdir(out_root):
+        return found
+    for name in sorted(os.listdir(out_root)):
+        p = os.path.join(out_root, name)
+        if os.path.isdir(p):
+            try:
+                found += [os.path.join(p, st) for st in sorted(os.listdir(p))
+                          if st.endswith(editsmod.STATE_NAME) and os.path.isfile(os.path.join(p, st))]
+            except OSError:
+                continue
+        elif name.endswith(editsmod.STATE_NAME) and os.path.isfile(p):
+            found.append(p)
+    return found
+
+
+def revert_all_states(out_root=None, default_root=None):
+    """The emergency revert: every state file, each on the tree it recorded. One that fails is
+    reported and the rest still run. Returns (files reverted, [errors])."""
+    n, errors = 0, []
+    for st in edit_states(out_root):
+        try:
+            n += len(editsmod.Editor.from_state(st, default_root or REPO).revert_all())
+        except Exception as e:  # noqa: BLE001: the emergency command must reach every state
+            errors.append("%s: %s" % (st, e))
+    return n, errors
+
+
+class Terminated(SystemExit):
+    """SIGTERM (a background job's time cap): unwinds like an exception, so every `finally` runs:
+    reverts, `bazel shutdown`, clone removal and the simulator's deletion."""
+
+
+def install_term_handler():
+    """T-0089 review 4: SIGTERM becomes Terminated(143). A second SIGTERM during the cleanup is
+    ignored, so it cannot cut a revert or a simulator deletion short."""
+    import signal
+
+    def on_term(signum, _frame):
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
+        raise Terminated(128 + signum)
+    signal.signal(signal.SIGTERM, on_term)
 
 
 TREE_HELP = ("build a private clone of this git ref (made under a run-owned directory, removed at "
@@ -1667,6 +1779,7 @@ TREE_HELP = ("build a private clone of this git ref (made under a run-owned dire
 
 
 def main(argv=None):
+    install_term_handler()  # before any clone, build or simulator exists
     ap = argparse.ArgumentParser(prog="run_matrix.py")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("resolve")
@@ -1719,8 +1832,14 @@ def main(argv=None):
     g.add_argument("--tree", required=True)
     sub.add_parser("revert-all")
     a = ap.parse_args(argv)
-    if a.cmd == "regen-check":
-        return regen_check(a.run_id, a.tree)
+    if a.cmd in ("regen-check", "resolve"):
+        try:
+            if a.cmd == "regen-check":
+                return regen_check(a.run_id, a.tree)
+            out = resolve(a.run_id, tree=a.tree)
+        except lockmod.LockBusy as e:
+            print("REFUSED: %s" % e, file=sys.stderr)
+            return 2
     if a.cmd == "ab":
         clean = None if a.clean is None else [tuple(c.split(":", 1)) if ":" in c else (c, "D")
                                               for c in a.clean]
@@ -1739,7 +1858,6 @@ def main(argv=None):
             print("REFUSED: %s" % e, file=sys.stderr)
             return 2
     if a.cmd == "resolve":
-        out = resolve(a.run_id, tree=a.tree)
         if a.out:
             with open(a.out, "w") as f:
                 json.dump(out, f, indent=1, sort_keys=True)
@@ -1764,14 +1882,11 @@ def main(argv=None):
             print("REFUSED: %s" % e, file=sys.stderr)
             return 2
     if a.cmd == "revert-all":
-        n = 0
-        for d in os.listdir(OUT_ROOT) if os.path.isdir(OUT_ROOT) else []:
-            for st in sorted(os.listdir(os.path.join(OUT_ROOT, d))):
-                if st.endswith(editsmod.STATE_NAME):
-                    n += len(editsmod.Editor.from_state(os.path.join(OUT_ROOT, d, st), REPO)
-                             .revert_all())
+        n, errors = revert_all_states()
         print("reverted %d file(s)" % n)
-        return 0
+        for e in errors:
+            print("NOT REVERTED: %s" % e, file=sys.stderr)
+        return 1 if errors else 0
     return 2
 
 
