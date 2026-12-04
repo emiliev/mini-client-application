@@ -34,9 +34,12 @@ printf 'exports_files(["data.txt"])\n' > rules_x/BUILD.bazel
 printf 'line one\nline two\nline three\n' > rules_x/data.txt
 printf 'top-level readme\n' > README.md
 git_ add -A && git_ commit -qm "upstream" && PIN="$(git rev-parse HEAD)"
+git_ tag -a x-v0.1.0 -m "release 0.1.0"
 
-# Release-style archive of the module only, under a version prefix (as rules_dart-v0.36.0.tar.gz).
-ARCHIVE="$TMP/x-0.1.0.tar.gz"
+# Release-style archive of the module only, under a version prefix (as rules_dart-v0.36.0.tar.gz),
+# at a release-download path, so check can read the tag from the url.
+mkdir -p "$TMP/releases/download/x-v0.1.0"
+ARCHIVE="$TMP/releases/download/x-v0.1.0/x-v0.1.0.tar.gz"
 git -C "$UP" archive --format=tar.gz --prefix=x-0.1.0/ -o "$ARCHIVE" "$PIN:rules_x"
 INTEGRITY="sha256-$(openssl dgst -sha256 -binary "$ARCHIVE" | base64)"
 
@@ -64,15 +67,15 @@ write_module() {  # form (G|A|A-nocomment), patch names...
       G)
         echo 'git_override('
         echo '    module_name = "ai_rules_dart",'
-        echo "    commit = \"$PIN\","
-        echo "    remote = \"file://$UP\","
-        echo '    strip_prefix = "rules_x",'
+        echo "    commit = \"${M_COMMIT:-$PIN}\","
+        echo "    remote = \"${M_REMOTE:-file://$UP}\","
+        echo "    strip_prefix = \"${M_SUBDIR:-rules_x}\","
         ;;
       A|A-nocomment)
         echo 'archive_override('
         echo '    module_name = "ai_rules_dart",'
-        [[ "$form" == A ]] && echo "    # rules_fork: remote=file://$UP commit=$PIN subdir=rules_x"
-        echo "    urls = [\"file://$ARCHIVE\"],"
+        [[ "$form" == A ]] && echo "    # rules_fork: remote=${M_REMOTE:-file://$UP} commit=${M_COMMIT:-$PIN} subdir=${M_SUBDIR:-rules_x}"
+        echo "    urls = [\"${M_URL:-file://$ARCHIVE}\"],"
         echo "    integrity = \"$INTEGRITY\","
         echo '    strip_prefix = "x-0.1.0",'
         ;;
@@ -117,6 +120,8 @@ for F in G A; do
   if [[ $r -eq 0 && -f "$P" ]] && grep -q '^diff --git a/data.txt b/data.txt$' "$P" && ! grep -q 'rules_x/' "$P"; then
     ok "T-0090-AC3_${F}_export_writes_module_relative_patch"
   else bad "T-0090-AC3_${F}_export_writes_module_relative_patch" "r=$r $out"; fi
+  if [[ "$out" == *"MODULE.bazel $want_form(ai_rules_dart) must list"* ]]; then ok "T-0090-AC3_${F}_export_hint_names_the_override_form"
+  else bad "T-0090-AC3_${F}_export_hint_names_the_override_form" "$out"; fi
   write_module "$F" 0001-Change-line-two.patch
   out="$("$TOOL" check ai_rules_dart 2>&1)"; r=$?
   if [[ $r -eq 0 && "$out" == *"1 patch(es) apply strictly"* ]]; then ok "T-0090-AC3_${F}_check_accepts_exported_patch"
@@ -148,6 +153,129 @@ for F in G A; do
   if [[ $r -ne 0 && "$out" == *"0001-Change-line-two.patch"* ]]; then ok "T-0090-AC2_${F}_check_rejects_bad_patch_naming_it"
   else bad "T-0090-AC2_${F}_check_rejects_bad_patch_naming_it" "r=$r $out"; fi
 done
+
+# ---- Review fixes (T-0090 fix round) -----------------------------------------------------------
+# A good one-patch queue on the pin, from a fresh fork (G form), for the cases below.
+good_queue() {
+  clear_queue; rm -rf "$FORK" "$WS/.bazelrc.user"; write_module G
+  "$TOOL" checkout ai_rules_dart >/dev/null 2>&1
+  (cd "$FORK" && printf 'line one\nline TWO\nline three\n' > rules_x/data.txt && git_ commit -qam "Change line two")
+  "$TOOL" export ai_rules_dart >/dev/null 2>&1
+  rm -rf "$FORK"
+}
+
+# (1) AC2: a pin cache first cloned from another remote is repointed: check fetches from the
+# remote MODULE.bazel names now (the ai_rules_flutter -> ai_rules_dart move of T-0091).
+OTHER="$TMP/other-upstream"
+mkdir -p "$OTHER" && (cd "$OTHER" && git init -q -b main && printf 'x\n' > x.txt && git_ add -A && git_ commit -qm other)
+good_queue
+rm -rf "$TMP/pins"; mkdir -p "$TMP/pins"
+git clone --quiet --no-checkout "file://$OTHER" "$TMP/pins/ai_rules_dart"
+write_module G 0001-Change-line-two.patch
+out="$("$TOOL" check ai_rules_dart 2>&1)"; r=$?
+origin_now="$(git -C "$TMP/pins/ai_rules_dart" remote get-url origin)"
+if [[ $r -eq 0 && "$out" == *"1 patch(es) apply strictly"* && "$origin_now" == "file://$UP" ]]; then
+  ok T-0090-AC2_check_repoints_stale_pin_cache_to_new_remote
+else bad T-0090-AC2_check_repoints_stale_pin_cache_to_new_remote "r=$r origin=$origin_now $out"; fi
+
+# (2) AC2: archive_override with a bumped url and a stale comment fails, naming the tag and both
+# commits; with the comment updated it passes. Queue non-empty and empty.
+(cd "$UP" && printf 'next\n' >> rules_x/BUILD.bazel && git_ commit -qam "next release" && git_ tag -a x-v0.2.0 -m "0.2.0")
+PIN2="$(git -C "$UP" rev-parse HEAD)"
+mkdir -p "$TMP/releases/download/x-v0.2.0"
+git -C "$UP" archive --format=tar.gz --prefix=x-0.2.0/ -o "$TMP/releases/download/x-v0.2.0/x-v0.2.0.tar.gz" "$PIN2:rules_x"
+URL2="file://$TMP/releases/download/x-v0.2.0/x-v0.2.0.tar.gz"
+M_URL="$URL2" write_module A 0001-Change-line-two.patch      # comment still says commit=$PIN
+out="$("$TOOL" check ai_rules_dart 2>&1)"; r=$?
+if [[ $r -ne 0 && "$out" == *"x-v0.2.0"* && "$out" == *"$PIN2"* && "$out" == *"$PIN"* ]]; then
+  ok T-0090-AC2_archive_bumped_url_with_stale_comment_fails_naming_both
+else bad T-0090-AC2_archive_bumped_url_with_stale_comment_fails_naming_both "r=$r $out"; fi
+M_URL="$URL2" M_COMMIT="$PIN2" write_module A 0001-Change-line-two.patch
+out="$("$TOOL" check ai_rules_dart 2>&1)"; r=$?
+if [[ $r -eq 0 && "$out" == *"1 patch(es) apply strictly on pin ${PIN2:0:12}"* ]]; then
+  ok T-0090-AC2_archive_url_tag_matching_comment_passes
+else bad T-0090-AC2_archive_url_tag_matching_comment_passes "r=$r $out"; fi
+clear_queue
+M_URL="$URL2" write_module A                                 # empty queue, stale comment, tag cached
+out="$("$TOOL" check ai_rules_dart 2>&1)"; r=$?
+if [[ $r -ne 0 && "$out" == *"x-v0.2.0"* && "$out" == *"$PIN2"* ]]; then
+  ok T-0090-AC2_empty_queue_check_catches_stale_comment_offline
+else bad T-0090-AC2_empty_queue_check_catches_stale_comment_offline "r=$r $out"; fi
+# An archive url with no release tag in it is refused (nothing ties it to the comment).
+M_URL="file://$TMP/x.tar.gz" write_module A
+out="$("$TOOL" check ai_rules_dart 2>&1)"; r=$?
+if [[ $r -ne 0 && "$out" == *"releases/download/<tag>"* ]]; then ok T-0090-AC2_archive_url_without_tag_is_refused
+else bad T-0090-AC2_archive_url_without_tag_is_refused "r=$r $out"; fi
+
+# (5) AC2: an empty-queue check says what it proved, and fails offline on a missing subdir.
+write_module A
+# The cache has the commit; drop the tag (git auto-followed it with the x-v0.2.0 fetch above).
+git -C "$TMP/pins/ai_rules_dart" tag -d x-v0.1.0 >/dev/null 2>&1 || true
+out="$("$TOOL" check ai_rules_dart 2>&1)"; r=$?
+if [[ $r -eq 0 && "$out" == *"queue empty, OK"* && "$out" == *"url tag x-v0.1.0 not verified: not in the local clone"* ]]; then
+  ok T-0090-AC2_empty_queue_check_says_tag_not_verified_offline
+else bad T-0090-AC2_empty_queue_check_says_tag_not_verified_offline "r=$r $out"; fi
+git -C "$TMP/pins/ai_rules_dart" fetch --quiet "file://$UP" "refs/tags/x-v0.1.0:refs/tags/x-v0.1.0"
+out="$("$TOOL" check ai_rules_dart 2>&1)"; r=$?
+if [[ $r -eq 0 && "$out" == *"queue empty, OK"* && "$out" == *"present locally"* && "$out" == *"url tag x-v0.1.0 is the commit"* ]]; then
+  ok T-0090-AC2_empty_queue_check_verifies_pin_in_local_clone
+else bad T-0090-AC2_empty_queue_check_verifies_pin_in_local_clone "r=$r $out"; fi
+M_SUBDIR=rules_nope write_module G
+out="$("$TOOL" check ai_rules_dart 2>&1)"; r=$?
+if [[ $r -ne 0 && "$out" == *"rules_nope"* ]]; then ok T-0090-AC2_empty_queue_check_fails_on_missing_subdir
+else bad T-0090-AC2_empty_queue_check_fails_on_missing_subdir "r=$r $out"; fi
+rm -rf "$TMP/pins" "$FORK"
+write_module G
+out="$("$TOOL" check ai_rules_dart 2>&1)"; r=$?
+if [[ $r -eq 0 && "$out" == *"not verified: no local clone"* && ! -d "$TMP/pins/ai_rules_dart" ]]; then
+  ok T-0090-AC2_empty_queue_check_says_not_verified_and_never_fetches
+else bad T-0090-AC2_empty_queue_check_says_not_verified_and_never_fetches "r=$r $out"; fi
+
+# (3) AC3: a fork commit that moves a file from outside the subdir into it is refused.
+good_queue; "$TOOL" checkout ai_rules_dart >/dev/null 2>&1
+(cd "$FORK" && git_ mv README.md rules_x/README.md && git_ commit -qm "Move readme in")
+out="$("$TOOL" export ai_rules_dart 2>&1)"; r=$?
+if [[ $r -ne 0 && "$out" == *"outside the module subdir"* && "$out" == *"README.md"* ]]; then
+  ok T-0090-AC3_export_refuses_move_from_outside_into_subdir
+else bad T-0090-AC3_export_refuses_move_from_outside_into_subdir "r=$r $out"; fi
+
+# (4) AC3: a non-ASCII file name inside the subdir exports, and check accepts the patch.
+good_queue; "$TOOL" checkout ai_rules_dart >/dev/null 2>&1
+(cd "$FORK" && printf 'hi\n' > "rules_x/naïve ünïcode.txt" && git_ add -A && git_ commit -qm "Add unicode file")
+out="$("$TOOL" export ai_rules_dart 2>&1)"; r=$?
+write_module G 0001-Change-line-two.patch 0002-Add-unicode-file.patch
+out2="$("$TOOL" check ai_rules_dart 2>&1)"; r2=$?
+if [[ $r -eq 0 && -f "$QDIR/0002-Add-unicode-file.patch" && $r2 -eq 0 && "$out2" == *"2 patch(es) apply strictly"* ]]; then
+  ok T-0090-AC3_export_accepts_non_ascii_name_in_subdir
+else bad T-0090-AC3_export_accepts_non_ascii_name_in_subdir "r=$r r2=$r2 $out $out2"; fi
+
+# (6, 7) AC2/AC3: a subdir with a space and a regex metacharacter. checkout and check keep it one
+# argument; export treats it as a fixed string (a sibling `rAx y/` would match the regex `^r.x y/`).
+UPS="$TMP/upstream-space"
+mkdir -p "$UPS/r.x y" "$UPS/rAx y" && cd "$UPS" && git init -q -b main
+printf 'module(name = "ai_rules_dart", version = "0.0.1")\n' > "r.x y/MODULE.bazel"
+printf 'line one\nline two\nline three\n' > "r.x y/data.txt"
+printf 'sibling\n' > "rAx y/s.txt"
+git_ add -A && git_ commit -qm "upstream with spaces"; PINS="$(git rev-parse HEAD)"
+cd "$REPO"
+clear_queue; rm -rf "$FORK" "$WS/.bazelrc.user" "$TMP/pins"
+M_REMOTE="file://$UPS" M_COMMIT="$PINS" M_SUBDIR="r.x y" write_module G
+out="$("$TOOL" checkout ai_rules_dart 2>&1)"; r=$?
+(cd "$FORK" && printf 'line one\nline TWO\nline three\n' > "r.x y/data.txt" && git_ commit -qam "Change line two")
+out1="$("$TOOL" export ai_rules_dart 2>&1)"; r1=$?
+M_REMOTE="file://$UPS" M_COMMIT="$PINS" M_SUBDIR="r.x y" write_module G 0001-Change-line-two.patch
+out2="$("$TOOL" check ai_rules_dart 2>&1)"; r2=$?
+rm -rf "$FORK"
+out3="$("$TOOL" checkout ai_rules_dart 2>&1)"; r3=$?
+if [[ $r -eq 0 && $r1 -eq 0 && $r2 -eq 0 && "$out2" == *"1 patch(es) apply strictly"* && $r3 -eq 0 \
+      && "$(cat "$FORK/r.x y/data.txt" 2>/dev/null)" == *"line TWO"* ]]; then
+  ok T-0090-AC2_subdir_with_space_checkout_and_check
+else bad T-0090-AC2_subdir_with_space_checkout_and_check "r=$r r1=$r1 r2=$r2 r3=$r3 $out $out1 $out2 $out3"; fi
+(cd "$FORK" && printf 'more\n' >> "rAx y/s.txt" && git_ commit -qam "Touch sibling")
+out="$("$TOOL" export ai_rules_dart 2>&1)"; r=$?
+if [[ $r -ne 0 && "$out" == *"rAx y/s.txt"* ]]; then ok T-0090-AC3_export_subdir_prefix_is_a_fixed_string
+else bad T-0090-AC3_export_subdir_prefix_is_a_fixed_string "r=$r $out"; fi
+clear_queue; rm -rf "$FORK" "$WS/.bazelrc.user"
 
 # ---- AC2: an archive_override without the rules_fork comment fails, saying what to add
 clear_queue

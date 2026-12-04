@@ -2,6 +2,7 @@ PASS T-0090-AC2_G_check_passes_with_empty_queue
 PASS T-0090-AC2_G_status_reports_form_and_subdir
 PASS T-0090-AC3_G_checkout_overrides_module_subdir
 PASS T-0090-AC3_G_export_writes_module_relative_patch
+PASS T-0090-AC3_G_export_hint_names_the_override_form
 PASS T-0090-AC3_G_check_accepts_exported_patch
 PASS T-0090-AC3_G_checkout_replays_queue_into_subdir
 PASS T-0090-AC2_G_bazel_applies_patch_after_strip_prefix
@@ -11,11 +12,25 @@ PASS T-0090-AC2_A_check_passes_with_empty_queue
 PASS T-0090-AC2_A_status_reports_form_and_subdir
 PASS T-0090-AC3_A_checkout_overrides_module_subdir
 PASS T-0090-AC3_A_export_writes_module_relative_patch
+PASS T-0090-AC3_A_export_hint_names_the_override_form
 PASS T-0090-AC3_A_check_accepts_exported_patch
 PASS T-0090-AC3_A_checkout_replays_queue_into_subdir
 PASS T-0090-AC2_A_bazel_applies_patch_after_strip_prefix
 PASS T-0090-AC3_A_export_refuses_change_outside_subdir
 PASS T-0090-AC2_A_check_rejects_bad_patch_naming_it
+PASS T-0090-AC2_check_repoints_stale_pin_cache_to_new_remote
+PASS T-0090-AC2_archive_bumped_url_with_stale_comment_fails_naming_both
+PASS T-0090-AC2_archive_url_tag_matching_comment_passes
+PASS T-0090-AC2_empty_queue_check_catches_stale_comment_offline
+PASS T-0090-AC2_archive_url_without_tag_is_refused
+PASS T-0090-AC2_empty_queue_check_says_tag_not_verified_offline
+PASS T-0090-AC2_empty_queue_check_verifies_pin_in_local_clone
+PASS T-0090-AC2_empty_queue_check_fails_on_missing_subdir
+PASS T-0090-AC2_empty_queue_check_says_not_verified_and_never_fetches
+PASS T-0090-AC3_export_refuses_move_from_outside_into_subdir
+PASS T-0090-AC3_export_accepts_non_ascii_name_in_subdir
+PASS T-0090-AC2_subdir_with_space_checkout_and_check
+PASS T-0090-AC3_export_subdir_prefix_is_a_fixed_string
 PASS T-0090-AC2_archive_override_without_comment_fails_with_format
 PASS T-0090-AC2_missing_subdir_fails_naming_it
-rules_fork_monorepo_test: 20 passed, 0 failed
+rules_fork_monorepo_test: 35 passed, 0 failed

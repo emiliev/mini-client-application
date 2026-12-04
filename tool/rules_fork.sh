@@ -15,7 +15,11 @@
 #   archive_override(module_name, urls, integrity, strip_prefix) plus one structured comment inside
 #     the block, because an archive names no repository:
 #       # rules_fork: remote=<git url> commit=<40-hex sha> subdir=<module dir in that repo>
-#     (subdir is optional; without it the module is the repository root)
+#     (subdir is optional; without it the module is the repository root; values hold no spaces,
+#     so a subdir with a space needs git_override(strip_prefix = ...))
+#     `check` ties the comment to the archive: the first url must be a release download
+#     (.../releases/download/<tag>/...), and <tag> must resolve to <commit> in the pin clone
+#     (fetched from <remote> only when the clone lacks the tag). Bazel ties integrity to the url.
 # Fork dirs live outside the repo (a Bazel package inside it would be picked up by //...):
 # $MC_FORK_DIR, default ~/.cache/mc-bazel/forks/<worktree>-<hash>/<repo>. A fork dir is the whole
 # repository; with a subdir, the override and the patches point at <fork>/<subdir>.
@@ -61,18 +65,23 @@ load_pin() {
   attr() { printf '%s\n' "$block" | sed -n "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*\"\\([^\"]*\\)\".*/\\1/p" | head -1; }
   PIN_FORM="${block%%(*}"
   PIN_STRIP="$(attr strip_prefix)"
+  PIN_URL=""; PIN_TAG=""
   if [[ "$PIN_FORM" == git_override ]]; then
     PIN_COMMIT="$(attr commit)"; PIN_REMOTE="$(attr remote)"; PIN_SUBDIR="$PIN_STRIP"
     [[ -n "$PIN_COMMIT" && -n "$PIN_REMOTE" ]] || die "git_override($repo) needs commit and remote in MODULE.bazel"
   else
-    local meta n
+    local meta n kvs=()
     n="$(printf '%s\n' "$block" | grep -c '^[[:space:]]*# rules_fork:' || true)"
     [[ "$n" == 1 ]] || die "archive_override($repo) needs exactly one comment line inside the block:
     # rules_fork: remote=<git url> commit=<40-hex sha> subdir=<module dir>   (found $n)"
     meta="$(printf '%s\n' "$block" | sed -n 's/^[[:space:]]*# rules_fork:[[:space:]]*//p')"
     PIN_COMMIT=""; PIN_REMOTE=""; PIN_SUBDIR=""
+    # The first string of `urls = [...]`, on the urls line or the next one.
+    PIN_URL="$(printf '%s\n' "$block" | awk '/^[[:space:]]*urls[[:space:]]*=/ { u = 1 } u && /"/ { s = $0; sub(/^[^"]*"/, "", s); sub(/".*/, "", s); print s; exit }')"
+    if [[ "$PIN_URL" =~ /releases/download/([^/]+)/ ]]; then PIN_TAG="${BASH_REMATCH[1]}"; fi
     local kv
-    for kv in $meta; do
+    read -r -a kvs <<< "$meta"   # no globbing, unlike an unquoted expansion
+    for kv in ${kvs[@]+"${kvs[@]}"}; do
       case "$kv" in
         remote=*) PIN_REMOTE="${kv#remote=}" ;;
         commit=*) PIN_COMMIT="${kv#commit=}" ;;
@@ -82,13 +91,54 @@ load_pin() {
     done
     [[ -n "$PIN_REMOTE" ]] || die "archive_override($repo): the rules_fork comment has no remote="
     [[ "$PIN_COMMIT" =~ ^[0-9a-f]{40}$ ]] || die "archive_override($repo): the rules_fork comment needs commit=<40-hex sha>"
+    [[ -n "$PIN_TAG" ]] || die "archive_override($repo): the first url must be a release download (.../releases/download/<tag>/...), so check can tie it to commit= (url: '${PIN_URL}')"
   fi
   [[ "$PIN_SUBDIR" != /* && "$PIN_SUBDIR" != *..* ]] || die "$repo: module subdir '$PIN_SUBDIR' must be relative"
   PIN_SUBDIR="${PIN_SUBDIR%/}"
+  # `git am` options that re-root a module-relative patch into the repository (an array, so a
+  # subdir with a space stays one argument).
+  AM_ARGS=()
+  [[ -z "$PIN_SUBDIR" ]] || AM_ARGS=("--directory=$PIN_SUBDIR")
 }
 
-# am_dir_args: `git am` options that re-root a module-relative patch into the repository.
-am_dir_args() { [[ -n "$PIN_SUBDIR" ]] && printf -- '--directory=%s\n' "$PIN_SUBDIR"; return 0; }
+# verify_archive_tag <clone> <repo> [offline]: for an archive_override, the url's tag must resolve
+# to the comment's commit. Fetches the tag from the pin remote when the clone lacks it, unless
+# `offline` (then it returns 2: not verified). Returns 1, naming both, on a mismatch.
+verify_archive_tag() {
+  local src="$1" repo="$2" offline="${3:-}" got
+  [[ "$PIN_FORM" == archive_override ]] || return 0
+  if ! got="$(git -C "$src" rev-parse -q --verify "refs/tags/$PIN_TAG^{commit}" 2>/dev/null)"; then
+    [[ -z "$offline" ]] || return 2
+    git -C "$src" fetch --quiet "$PIN_REMOTE" "refs/tags/$PIN_TAG:refs/tags/$PIN_TAG" 2>/dev/null \
+      || { echo "rules_fork: cannot fetch tag $PIN_TAG (from the url) from $PIN_REMOTE ($repo)" >&2; return 1; }
+    got="$(git -C "$src" rev-parse -q --verify "refs/tags/$PIN_TAG^{commit}")" || return 1
+  fi
+  if [[ "$got" != "$PIN_COMMIT" ]]; then
+    echo "rules_fork: archive_override($repo): the url's tag $PIN_TAG is commit $got, but the rules_fork comment says commit=$PIN_COMMIT. Update the comment (or the url)." >&2
+    return 1
+  fi
+}
+
+# pin_clone <repo> [offline]: print a local clone that has the pin commit: the fork dir, else the
+# pin cache ($MC_PIN_CACHE/<repo>), cloned or fetched from the remote MODULE.bazel names now (a cache
+# first cloned from another remote is repointed). With `offline`, returns 2 instead of fetching.
+pin_clone() {
+  local repo="$1" offline="${2:-}" src remote="${MC_FORK_REMOTE:-$PIN_REMOTE}"
+  src="$(fork_dir "$repo")"
+  if git -C "$src" cat-file -e "$PIN_COMMIT^{commit}" 2>/dev/null; then echo "$src"; return 0; fi
+  src="${MC_PIN_CACHE:-$HOME/.cache/mc-bazel/pins}/$repo"
+  if [[ ! -d "$src/.git" ]]; then
+    [[ -z "$offline" ]] || return 2
+    mkdir -p "$(dirname "$src")"; git clone --quiet --no-checkout "$remote" "$src" >&2 || return 1
+  elif [[ "$(git -C "$src" remote get-url origin 2>/dev/null || true)" != "$remote" && -z "$offline" ]]; then
+    git -C "$src" remote set-url origin "$remote"
+  fi
+  if ! git -C "$src" cat-file -e "$PIN_COMMIT^{commit}" 2>/dev/null; then
+    [[ -z "$offline" ]] || return 2
+    git -C "$src" fetch --quiet "$remote" "$PIN_COMMIT" >&2 || return 1
+  fi
+  echo "$src"
+}
 
 fork_dir() {
   if [[ -n "${MC_FORK_DIR:-}" ]]; then echo "$MC_FORK_DIR/$1"; return; fi
@@ -141,10 +191,11 @@ cmd_checkout() {
   if [[ -n "$PIN_SUBDIR" && ! -d "$dir/$PIN_SUBDIR" ]]; then
     die "module subdir '$PIN_SUBDIR' does not exist at $commit (fork left in $dir)"
   fi
+  verify_archive_tag "$dir" "$repo" || die "the pin does not match the archive (fork left in $dir)"
   local p
   load_queue "$repo"
   for p in ${QUEUE[@]+"${QUEUE[@]}"}; do
-    git -C "$dir" -c user.name=fork -c user.email=fork@localhost am --quiet $(am_dir_args) "$p" \
+    git -C "$dir" -c user.name=fork -c user.email=fork@localhost am --quiet ${AM_ARGS[@]+"${AM_ARGS[@]}"} "$p" \
       || die "queued patch $(basename "$p") does not apply to $commit (fork left in $dir)"
   done
   dir="$(cd "$dir" && pwd -P)"
@@ -186,10 +237,17 @@ $merges"
   fi
   # With a module subdir, a patch is relative to it (format-patch --relative), so a change outside
   # it could not be expressed and would be dropped silently: refuse it, naming the files.
+  # --no-renames: a move from outside into the subdir must show its outside side. -z: paths are
+  # NUL-separated and never C-quoted (non-ASCII or special names). The prefix test is a fixed
+  # string, not a pattern.
   local rel=()
   if [[ -n "$PIN_SUBDIR" ]]; then
-    local outside
-    outside="$(git -C "$dir" log --name-only --format= "$commit..HEAD" | grep -v -e '^$' -e "^$PIN_SUBDIR/" | sort -u || true)"
+    local outside="" f
+    while IFS= read -r -d '' f; do
+      [[ -z "$f" || "$f" == "$PIN_SUBDIR/"* ]] && continue
+      outside="$outside$f"$'\n'
+    done < <(git -C "$dir" log -z --no-renames --name-only --format= "$commit..HEAD")
+    outside="$(printf '%s' "$outside" | sort -u)"
     if [[ -n "$outside" ]]; then
       echo "rules_fork: refusing to export, change(s) outside the module subdir '$PIN_SUBDIR/':" >&2
       echo "$outside" | sed 's/^/  /' >&2
@@ -214,7 +272,7 @@ $merges"
   local n=0 f
   for f in "$out"/*.patch; do [[ -e "$f" ]] || continue; cp "$f" "$QUEUE_ROOT/$repo/"; n=$((n+1)); done
   echo "exported $n patch(es) to third_party/rules_patches/$repo/"
-  echo "MODULE.bazel git_override($repo) must list, with patch_strip = 1:"
+  echo "MODULE.bazel $PIN_FORM($repo) must list, with patch_strip = 1:"
   echo "    patches = ["
   load_queue "$repo"
   for f in ${QUEUE[@]+"${QUEUE[@]}"}; do echo "        \"//third_party/rules_patches/$repo:$(basename "$f")\","; done
@@ -225,18 +283,33 @@ $merges"
 # Bazel's own patcher is lenient and can silently drop a stale hunk (F-0022), so run this before
 # merging any queue change. Uses the fork dir or the pin cache when it has the pin; else fetches.
 cmd_check_one() {
-  local repo="$1" commit remote src work p n=0
-  load_pin "$repo"
-  commit="$PIN_COMMIT"; remote="${MC_FORK_REMOTE:-$PIN_REMOTE}"
+  local repo="$1" commit src work p n=0 r
+  load_pin "$repo"   # dies on a malformed pin (comment format, url shape), queue or not
+  commit="$PIN_COMMIT"
   load_queue "$repo"
-  if [[ ${#QUEUE[@]} -eq 0 ]]; then echo "check $repo: queue empty, OK"; return 0; fi
-  src="$(fork_dir "$repo")"
-  if ! git -C "$src" cat-file -e "$commit^{commit}" 2>/dev/null; then
-    src="${MC_PIN_CACHE:-$HOME/.cache/mc-bazel/pins}/$repo"
-    if [[ ! -d "$src/.git" ]]; then mkdir -p "$(dirname "$src")"; git clone --quiet --no-checkout "$remote" "$src"; fi
-    git -C "$src" cat-file -e "$commit^{commit}" 2>/dev/null || git -C "$src" fetch --quiet origin "$commit" \
-      || die "cannot fetch pin $commit for $repo"
+  if [[ ${#QUEUE[@]} -eq 0 ]]; then
+    # Nothing to replay. Check offline what a local clone can show; never fetch for an empty queue.
+    r=0; src="$(pin_clone "$repo" offline)" || r=$?
+    if [[ $r -ne 0 ]]; then
+      echo "check $repo: queue empty, OK"
+      echo "  (pin format valid; commit${PIN_SUBDIR:+, subdir}${PIN_TAG:+, url tag} not verified: no local clone has pin ${commit:0:12})"
+      return 0
+    fi
+    if [[ -n "$PIN_SUBDIR" ]] && ! git -C "$src" cat-file -e "$commit:$PIN_SUBDIR" 2>/dev/null; then
+      echo "rules_fork: module subdir '$PIN_SUBDIR' does not exist at pin ${commit:0:12} ($repo)" >&2; return 1
+    fi
+    r=0; verify_archive_tag "$src" "$repo" offline || r=$?
+    [[ $r -ne 1 ]] || return 1
+    echo "check $repo: queue empty, OK"
+    if [[ "$PIN_FORM" == archive_override && $r -eq 2 ]]; then
+      echo "  (pin format valid; commit and subdir present locally; url tag $PIN_TAG not verified: not in the local clone)"
+    else
+      echo "  (pin format valid; commit${PIN_SUBDIR:+ and subdir} present locally${PIN_TAG:+; url tag $PIN_TAG is the commit})"
+    fi
+    return 0
   fi
+  src="$(pin_clone "$repo")" || die "cannot fetch pin $commit for $repo from ${MC_FORK_REMOTE:-$PIN_REMOTE}"
+  verify_archive_tag "$src" "$repo" || return 1
   work="$(mktemp -d)"
   git clone --quiet --shared --no-checkout "$src" "$work/w"
   git -C "$work/w" checkout --quiet -b check "$commit"
@@ -245,7 +318,7 @@ cmd_check_one() {
     rm -rf "$work"; return 1
   fi
   for p in "${QUEUE[@]}"; do
-    if ! git -C "$work/w" -c user.name=check -c user.email=check@localhost am --quiet $(am_dir_args) "$p" >"$work/log" 2>&1; then
+    if ! git -C "$work/w" -c user.name=check -c user.email=check@localhost am --quiet ${AM_ARGS[@]+"${AM_ARGS[@]}"} "$p" >"$work/log" 2>&1; then
       echo "rules_fork: patch $(basename "$p") does not apply strictly on pin ${commit:0:12} ($repo):" >&2
       sed 's/^/  /' "$work/log" >&2
       rm -rf "$work"; return 1
