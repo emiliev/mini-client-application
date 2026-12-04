@@ -54,5 +54,53 @@ class ClassesCheckTest(unittest.TestCase):
                          "kernel_worker")
 
 
+class NewRulesTest(unittest.TestCase):
+    """Step 0: the new pins' processes and mnemonics, the old pins' still classified as before."""
+
+    def test_T_0089_AC1_table_names_the_new_rules_workers_and_keeps_the_old(self):
+        classes = sampler.load_classes(os.path.join(classes_check.HERE, "classes_v2.json"))
+        sdk = "external/x/dart-sdk/bin/dartaotruntime "
+        cases = {
+            sdk + "bazel-out/e/bin/external/f/module_compiler.aot --persistent_worker": "module_compiler",
+            sdk + "dart-sdk/bin/snapshots/gen_kernel_aot.dart.snapshot --aot --tfa": "gen_kernel",
+            "dart-sdk/bin/dartvm /var/T/flutter_assets_toolX/const_finder.dart.snapshot": "assets_tool",
+            "/x/embedded_tools/jdk/lib/jspawnhelper 25.0.2+10-LTS 92:93:95": "bazel-server",
+            sdk + "dart-sdk/bin/snapshots/kernel_worker_aot.dart.snapshot --persistent_worker": "kernel_worker",
+            "/o/bin/app/mini_client/catalogue_test.runfiles/_main/app/mini_client/catalogue_test": "test_launcher",
+            sdk + "something_else.snapshot": "dart_other",
+        }
+        for argv, want in cases.items():
+            self.assertEqual(sampler.classify(argv, classes), want, argv)
+
+    def test_T_0089_AC1_reclassify_all_refines_and_never_moves_a_process_to_other(self):
+        root = tempfile.mkdtemp(prefix="mc-t0089-rc-")
+        try:
+            cell(root, "a", [(0, 1, 0, "bazel-server", 600, 0, 0), (0, 2, 1, "dart_other", 400, 0, 0)],
+                 [{"pid": 1, "argv": "java bazel(src) --cut-before-the-jar"},
+                  {"pid": 2, "argv": "dartaotruntime module_compiler.aot --persistent_worker"}])
+            classes = [["bazel-server", ["A-server.jar"]], ["module_compiler", ["module_compiler"]],
+                       ["dart_other", ["dartaotruntime"]]]
+            split = classes_check.peak_split(os.path.join(root, "a"), classes, reclassify_all=True)["split"]
+            self.assertEqual(split, {"bazel-server": 600, "module_compiler": 400})
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+
+    def test_T_0089_AC1_asset_group_covers_both_rule_generations_and_pins_are_read(self):
+        import edits
+        import run_matrix as rm
+        self.assertEqual(set(edits.GROUPS["AB"]), {"FlutterAssetBundle", "FlutterAssets"})
+        d = tempfile.mkdtemp(prefix="mc-t0089-pins-")
+        try:
+            with open(os.path.join(d, "MODULE.bazel"), "w") as f:
+                f.write('bazel_dep(name = "ai_rules_dart", version = "0.28.3", repo_name = "rules_dart")\n'
+                        'bazel_dep(name = "ai_rules_flutter", version = "0.30.2")\n')
+            self.assertEqual(rm.rules_pins(d), {"rules_dart": "0.28.3", "rules_flutter": "0.30.2"})
+            with open(os.path.join(d, "MODULE.bazel"), "w") as f:
+                f.write('urls = [".../rules_dart-v0.38.0/x.tar.gz", ".../rules_flutter-v0.42.0/y"]\n')
+            self.assertEqual(rm.rules_pins(d), {"rules_dart": "0.38.0", "rules_flutter": "0.42.0"})
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+
 if __name__ == "__main__":
     unittest.main()

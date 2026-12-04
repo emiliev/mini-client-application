@@ -27,7 +27,7 @@ def cells(run_dir):
             yield dp
 
 
-def peak_split(cell_dir, classes):
+def peak_split(cell_dir, classes, reclassify_all=False):
     """{class: Σfootprint at the tree's peak sample}, re-classified with `classes` where the argv
     is known (top_processes), plus the argv of every `other` process at the peak."""
     with open(os.path.join(cell_dir, "stats.json")) as f:
@@ -49,10 +49,13 @@ def peak_split(cell_dir, classes):
     t_peak = max(per_t, key=lambda t: sum(fp for _p, _c, fp in per_t[t]))
     split, other, used = {}, [], set()
     for pid, cls, fp in per_t[t_peak]:
-        # The sampler classified with the full argv; the kept argv is cut at 300 characters, so it
+        # The sampler classified with the full argv; the kept argv is cut at 1,200 characters, so it
         # only re-classifies what the sampler left in `other` (a new table's patterns).
-        if cls == "other" and pid in argv:
-            cls = samplermod.classify(argv[pid], classes)
+        if (cls == "other" or reclassify_all) and pid in argv:
+            new = samplermod.classify(argv[pid], classes)
+            # A cut argv can hide the pattern the sampler matched on the full one: re-classifying
+            # only refines, it never moves a classified process into `other`.
+            cls = new if new != "other" else cls
         split[cls] = split.get(cls, 0) + fp
         used.add(cls)
         if cls == "other":
@@ -61,8 +64,12 @@ def peak_split(cell_dir, classes):
             "split": split, "other": sorted(other, key=lambda o: -o["footprint"])[:10], "used": used}
 
 
-def check(run_dir, classes, limit=0.05):
-    rows = [r for r in (peak_split(c, classes) for c in sorted(cells(run_dir))) if r and r["peak"]]
+def check(run_dir, classes, limit=0.05, reclassify_all=False):
+    """`reclassify_all`: apply `classes` to every process whose argv was kept (1,200 characters
+    since T-0089), not only to what the sampler left in `other`: how a new table would split a run
+    recorded with an older one."""
+    rows = [r for r in (peak_split(c, classes, reclassify_all) for c in sorted(cells(run_dir)))
+            if r and r["peak"]]
     used = set()
     for r in rows:
         used |= r["used"]
@@ -84,8 +91,10 @@ def main(argv=None):
     ap.add_argument("run_dir")
     ap.add_argument("--classes", default=os.path.join(HERE, "classes_v2.json"))
     ap.add_argument("--limit", type=float, default=0.05)
+    ap.add_argument("--reclassify-all", action="store_true",
+                    help="apply the table to every process with a kept argv")
     a = ap.parse_args(argv)
-    res = check(a.run_dir, samplermod.load_classes(a.classes), a.limit)
+    res = check(a.run_dir, samplermod.load_classes(a.classes), a.limit, a.reclassify_all)
     print(json.dumps(res, indent=1))
     return 1 if res["over_limit"] else 0
 

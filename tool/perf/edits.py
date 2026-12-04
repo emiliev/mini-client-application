@@ -53,7 +53,10 @@ GROUPS = {
     "L": ["DartKernelLink"],
     "LT": ["FlutterExtractLibraryTags"],  # one constant output for every test: hi only
     "TR": ["TestRunner"],
-    "AB": ["FlutterAssetBundle"],
+    # Old pins: FlutterAssetBundle; new pins (T-0091): FlutterAssets. The new tool actions
+    # (DartModuleCompilerKernel/Snapshot, FlutterAssetsToolKernel/Snapshot) build the compilers
+    # once, on external labels: never in a first-party rebuilt set.
+    "AB": ["FlutterAssetBundle", "FlutterAssets"],
     "SIMLINK": ["DartKernelLink", "BundleApp", "ProcessAndSign"],
     "SIMPKG": ["GenerateCodesigningDossier", "CreateCombinedDossierZip"],
     "CA": ["FlutterIOSDebugAssets", "FlutterIOSCopyAssets"],

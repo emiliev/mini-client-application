@@ -48,6 +48,7 @@ MACH_TO_NS = _timebase()
 _TLS = threading.local()  # per-thread ctypes buffers: no sharing between the two sampler threads
 _RU_STRUCT = struct.Struct("<48Q")
 ARGV_KEEP = 1200  # characters of argv kept per process incarnation (keep_argv)
+CATCH_ALL = ("other", "dart_other")  # classes whose every process's argv peaks() reports
 _NS_TO_S = 1e-9
 
 
@@ -312,10 +313,11 @@ class Sampler:
             "interval_s": self.interval,
             "top_processes": [{"pid": k[0], "class": v[0], "peak_footprint": v[1], "argv": v[2]}
                               for k, v in sorted(self.procs.items(), key=lambda kv: -kv[1][1])[:25]],
-            # T-0089 item 6: what the class table misses, so a check can name every `other` process.
-            "other_processes": [{"pid": k[0], "peak_footprint": v[1], "argv": v[2]}
+            # T-0089 item 6: what the class table misses (`other`) or only catches broadly
+            # (`dart_other`), so a check can name every such process.
+            "other_processes": [{"pid": k[0], "class": v[0], "peak_footprint": v[1], "argv": v[2]}
                                 for k, v in sorted(self.procs.items(), key=lambda kv: -kv[1][1])
-                                if v[0] == "other"][:100],
+                                if v[0] in CATCH_ALL][:200],
         }
 
     def write(self):

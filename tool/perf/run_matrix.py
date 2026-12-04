@@ -1333,6 +1333,22 @@ def aquery_pairs(bz, build):
     return sorted({(a["mnemonic"], t.get(a.get("targetId"), "")) for a in d.get("actions", [])})
 
 
+def rules_pins(repo):
+    """The rules releases a tree pins, read from its MODULE.bazel (`rules_dart-vX` / `rules_flutter-vX`
+    tags, or the module versions), so a bounds file says which rules it was resolved for."""
+    try:
+        with open(os.path.join(repo, "MODULE.bazel")) as f:
+            text = f.read()
+    except OSError:
+        return None
+    out = {}
+    for name in ("rules_dart", "rules_flutter"):
+        m = re.search(r"%s-v(\d+\.\d+\.\d+)" % name, text) or \
+            re.search(r'name\s*=\s*"(?:ai_)?%s"\s*,\s*version\s*=\s*"([^"]+)"' % name, text)
+        out[name] = m.group(1) if m else None
+    return out
+
+
 def resolve(run_id, repo=REPO, tree=None, clone_fn=None):
     """Expected sets (aquery, query: no build). T-0089 review 5: holds the perf lock shared, so its
     Bazel server never starts inside a timed window."""
@@ -1361,6 +1377,7 @@ def _resolve(run_id, repo, tree, clone_fn):
         out = {"bench_version": BENCH_VERSION, "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
                "groups": editsmod.GROUPS, "edits": {}, "terms": {}, "pair_counts": {},
                "rules": editsmod.RULES, "bounds_version": editsmod.BOUNDS_VERSION,
+               "pins": rules_pins(repo),
                "commit": git_head(repo),
                "tree": {"ref": run.tree["ref"], "commit": run.tree["commit"]} if run.tree else None}
         for b, ps in pairs.items():
