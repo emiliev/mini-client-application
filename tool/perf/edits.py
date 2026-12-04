@@ -291,12 +291,17 @@ def _corpus():
                            ("DEVPKG", APP_LABELS)]}},
         probe="H-CUTOFF, H-TESTLINK")
 
-    # E03A (T-0089, P-132 c): core body that survives AOT (as E01A, in Result.fromAsync).
+    # E03A (T-0089, P-132 c): core body that survives AOT (as E01A), in Success.fold, which every
+    # feature calls. Not in Result.fromAsync: nothing in the app calls it, so TFA drops it and the
+    # dill does not change (the first version of E03A, seen in the counts smoke of 2026-12-04).
     E["E03A"] = Edit(
         "E03A", "core body, AOT", "utility/mc_prelude/lib/src/result.dart",
-        [Insert("    Future<T> Function() func,\n  ) async {\n",
-                "    if (identityHashCode(func) == -{k}) {\n"
-                "      throw StateError('mc-perf E03A v{k}');\n    }\n")],
+        [Replace("  B fold<B>(B Function(S s) ifSuccess, B Function(F f) ifFailure) =>\n"
+                 "      ifSuccess(_s);\n",
+                 "  B fold<B>(B Function(S s) ifSuccess, B Function(F f) ifFailure) {\n"
+                 "    if (identityHashCode(this) == -{k}) {\n"
+                 "      throw StateError('mc-perf E03A v{k}');\n    }\n"
+                 "    return ifSuccess(_s);\n  }\n")],
         ["B1", "B2"],
         {"sim": sim_u,
          "device": {"lo": [("IC", owners(src)), ("DEV", APP_LABELS), ("AOT", APP_LABELS)],

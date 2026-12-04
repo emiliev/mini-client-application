@@ -57,6 +57,17 @@ Clean builds ×3 for B1 (arms D and T), B2, B3 (arms D and T) and B4, plus the b
     - "before" (the last commit on the old pins) and "after" (the migration merge) are measured back to back in one window, interleaved, since both trees stay in git.
   - **Unplanned preview, not a result:** the repeats that ran entirely on the migration branch `cb55832a` (124 packages, `rules_dart-v0.38.0` / `rules_flutter-v0.42.0`, quiet machine, AC) were B1 clean 34.8 and 34.7 s with a 3.0 GiB peak (the old rules at the same package count: 58.4 s, 4.1 GiB); B2 clean 22.0 s ×3 with 1.7 GiB; B4 clean 59.6 s with 7.2 GiB, n = 1 (the old rules at 114 packages: 98.6 s, 10.7 GiB). The trees differ in more than the rules, so the controlled comparison is still to do.
 
+- 2026-12-04 (Engineer, phase 1): the harness for items 1 to 8 is on `fleet/T-0089-profiling-campaign-2`. All of its runs were untimed (`--counts-only --shared-machine`, or tooling proofs) while T-0091 was building. None of the numbers is a result.
+  - **Item 1:** the `ab` fixes (P-135 a to e). In addition, the `ab` mode now takes null, restart and per-arm clean pairs.
+  - **Item 2:** `--tree REF`. Timed runs require it. Every record carries the commit read from the clone, and a build whose tree moves fails its cell.
+  - **Item 3:** edits regenerate. `regen-check` passed on `origin/main`, see [log](../evidence/T-0089/AC1-regen-check-origin-main-f9c92c3.log).
+  - **Item 4:** bounds for the old pins, committed in `c233d959` before any edit cell ran: `tool/perf/bounds/old-pins-f9c92c3.json`.
+  - **Item 5:** E01A and E03A. E03A first sat in `Result.fromAsync`, which the app never calls, so its dill did not change. It moved to `Success.fold`.
+  - **Item 6:** `classes_check.py`.
+  - **Item 7:** `appmem.py`, with a proof of 3 launches on `f9c92c37` ([evidence](../evidence/T-0089/appmem-proof-1/)). Profile mode is impossible on a simulator ([evidence](../evidence/T-0089/profile-on-simulator-refused.txt), F-0090).
+  - **Item 8:** `devsession:B1`.
+  - Finding: [F-0090](../findings/F-0090-runtime-memory-harness-gotchas.md).
+
 ## Update 2026-12-04 (TL): the order of work, after the PO's decision
 The PO: "Complete wave 5, then bump rules to latest available version. Then stop and start working on the profiling." Wave 5 is merged (144 packages, 84 features, 500 tests). The migration (T-0091) is in its fix round. So campaign 2 measures **the old pins against the new pins on the same tree**, and then profiles the new-rules tree in depth.
 

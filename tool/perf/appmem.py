@@ -210,6 +210,16 @@ def descendants(root, procs):
     return out
 
 
+def proc_name(pid, cmd=""):
+    """The executable's name from proc_pidpath (runtime paths hold spaces, so argv is no guide)."""
+    import ctypes
+    buf = ctypes.create_string_buffer(4096)
+    n = samplermod._libproc.proc_pidpath(pid, buf, 4096)
+    if n > 0:
+        return os.path.basename(buf.raw[:n].decode(errors="replace"))
+    return os.path.basename(cmd.split(" ")[0]) or "?"
+
+
 def simulator_memory(udid, app_pid, procs=None, fp_fn=footprint):
     """The Simulator's own processes, without the app: Σfootprint of the device's launchd_sim tree,
     its five largest, and the host-side CoreSimulatorService (shared by every device)."""
@@ -225,7 +235,7 @@ def simulator_memory(udid, app_pid, procs=None, fp_fn=footprint):
                 continue
             m = fp_fn(p)
             if m:
-                rows.append((m["footprint"], p, os.path.basename(names.get(p, "?").split(" ")[0])))
+                rows.append((m["footprint"], p, proc_name(p, names.get(p, "?"))))
         out["tree_footprint"] = sum(r[0] for r in rows)
         out["tree_processes"] = len(rows)
         out["top"] = [{"pid": p, "name": n, "footprint": f} for f, p, n in sorted(rows, reverse=True)[:5]]
@@ -548,6 +558,9 @@ def one_launch(udid, n, run_dir, idle_s=60, settle_s=5, step_s=3, shots=False, l
             m2 = series.sample()
             rec["steps"].append({"step": name, "location": j.current(),
                                  "footprint": (m2 or {}).get("footprint")})
+            if shots and n == 1:  # what each step shows, once (the checkpoints are every launch)
+                screenshot(udid, os.path.join(run_dir, "launch1-step%02d-%s.png" % (
+                    pushed, name.replace(":", "-"))))
         pops = 0
         while j.can_pop() and pops < pushed + 2:  # "back": to home
             j.pop()
