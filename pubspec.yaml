@@ -44,12 +44,19 @@ workspace:
   - feature/developer/developer_feature_flags
   - feature/developer/developer_menu
   - feature/developer/developer_network_inspector
+  - feature/discovery/discovery_explore
+  - feature/discovery/discovery_home
+  - feature/discovery/discovery_recommendations
   - feature/discovery/discovery_search
+  - feature/discovery/discovery_trending
   - feature/events/events_chronology
   - feature/events/events_details
   - feature/events/events_list
   - feature/events/events_participants
   - feature/events/events_search
+  - feature/help/help_center
+  - feature/help/help_contact
+  - feature/help/help_glossary
   - feature/insights/insights_reading_stats
   - feature/library/library_collection_stats
   - feature/library/library_collections
@@ -61,6 +68,8 @@ workspace:
   - feature/locations/locations_list
   - feature/news/news_article
   - feature/news/news_feed
+  - feature/notifications/notifications_details
+  - feature/notifications/notifications_inbox
   - feature/offline/offline_downloads
   - feature/profile/profile_achievements
   - feature/profile/profile_avatar_picker
@@ -87,6 +96,7 @@ workspace:
   - feature/stories/stories_details
   - feature/stories/stories_list
   - feature/stories/stories_search
+  - feature/system/system_status
   - feature/teams/teams_builder
   - feature/teams/teams_details
   - feature/teams/teams_list

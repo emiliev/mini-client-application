@@ -27,6 +27,7 @@ const List<McDIInitializer> wiringInitializers = [
 /// home (`nestUnderHome`, T-0049).
 List<RouteBase> get wiringRoutes => [
   ...discoveryRoutes,
+  ...discoveryGeneratedRoutes,
   ...universeRoutes,
   ...universeGeneratedRoutes,
   ...publishingRoutes,
@@ -45,6 +46,25 @@ List<RouteBase> get wiringRoutes => [
 /// (T-0074): each opens from there. A flow wire could not route is
 /// listed with the reason, and does not open.
 const List<CatalogueEntry> catalogueEntries = [
+  CatalogueEntry(module: 'discovery_explore', location: '/discovery-explore'),
+  CatalogueEntry(module: 'discovery_home', location: '/discovery-home'),
+  CatalogueEntry(
+    module: 'discovery_recommendations',
+    location: '/discovery-recommendations',
+  ),
+  CatalogueEntry(module: 'discovery_trending', location: '/discovery-trending'),
+  CatalogueEntry(module: 'help_center', location: '/help-center'),
+  CatalogueEntry(module: 'help_contact', location: '/me/help-contact'),
+  CatalogueEntry(module: 'help_glossary', location: '/help-glossary'),
+  CatalogueEntry(
+    module: 'notifications_details',
+    location: '/notifications-details/590023',
+  ),
+  CatalogueEntry(
+    module: 'notifications_inbox',
+    location: '/notifications-inbox',
+  ),
+  CatalogueEntry(module: 'system_status', location: '/system-status/620019'),
   CatalogueEntry(
     module: 'characters_appearances',
     location: '/characters-appearances',

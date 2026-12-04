@@ -8,6 +8,21 @@ export 'package:discovery_wiring/src/di/di_initializer.dart'
     show DiscoveryNavigatorsDIInitializer;
 export 'package:discovery_wiring/src/di/discovery_wiring_di_initializer.dart'
     show DiscoveryWiringDIInitializer;
+export 'package:discovery_wiring/src/routes/discovery_generated_routes.dart'
+    show
+        DiscoveryExploreRoute,
+        DiscoveryHomeRoute,
+        DiscoveryRecommendationsRoute,
+        DiscoveryTrendingRoute,
+        HelpCenterRoute,
+        HelpContactRoute,
+        HelpGlossaryRoute,
+        NotificationsDetailsRoute,
+        NotificationsInboxRoute,
+        SystemStatusRoute,
+        discoveryGeneratedRoutes;
+export 'package:discovery_wiring/src/routes/discovery_generated_targets.dart'
+    show DiscoveryGeneratedRouteTargets;
 export 'package:discovery_wiring/src/routes/route_targets.dart'
     show DiscoveryRouteTargets;
 export 'package:discovery_wiring/src/routes/search_routes.dart'

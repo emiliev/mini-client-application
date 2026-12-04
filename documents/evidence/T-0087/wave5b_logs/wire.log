@@ -1,0 +1,243 @@
+app/mini_client/lib/src/wirings.dart: wrote
+app/mini_client/pubspec.yaml: up to date
+app/mini_client/wirings.bzl: up to date
+app/wiring/account_wiring/.mcgen/wire.json: up to date
+app/wiring/account_wiring/lib/account_wiring.dart: up to date
+app/wiring/account_wiring/lib/src/di/account_wiring_di_initializer.dart: up to date
+app/wiring/account_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/account_wiring/lib/src/navigators/developer_feature_flags_navigator_impl.dart: up to date (owned)
+app/wiring/account_wiring/lib/src/navigators/developer_menu_navigator_impl.dart: up to date (owned)
+app/wiring/account_wiring/lib/src/navigators/developer_network_inspector_navigator_impl.dart: up to date (owned)
+app/wiring/account_wiring/lib/src/navigators/profile_achievements_navigator_impl.dart: up to date (owned)
+app/wiring/account_wiring/lib/src/navigators/profile_avatar_picker_navigator_impl.dart: up to date (owned)
+app/wiring/account_wiring/lib/src/navigators/profile_overview_navigator_impl.dart: up to date (owned)
+app/wiring/account_wiring/lib/src/navigators/settings_accessibility_navigator_impl.dart: up to date (owned)
+app/wiring/account_wiring/lib/src/navigators/settings_language_navigator_impl.dart: up to date (owned)
+app/wiring/account_wiring/lib/src/navigators/settings_notifications_navigator_impl.dart: up to date (owned)
+app/wiring/account_wiring/lib/src/navigators/settings_privacy_navigator_impl.dart: up to date (owned)
+app/wiring/account_wiring/lib/src/routes/account_generated_routes.dart: up to date
+app/wiring/account_wiring/lib/src/routes/account_generated_targets.dart: up to date
+app/wiring/account_wiring/lib/src/routes/auth_routes.dart: up to date
+app/wiring/account_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/account_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/account_wiring/lib/src/routes/settings_routes.dart: up to date
+app/wiring/account_wiring/pubspec.yaml: up to date
+app/wiring/account_wiring/test/generated_routes_test.dart: up to date
+app/wiring/app_core/lib/src/locations/app_locations.dart: up to date
+app/wiring/app_core/lib/src/locations/generated_locations.dart: wrote
+app/wiring/chronicle_wiring/.mcgen/wire.json: up to date
+app/wiring/chronicle_wiring/lib/chronicle_wiring.dart: up to date
+app/wiring/chronicle_wiring/lib/src/di/chronicle_wiring_di_initializer.dart: up to date
+app/wiring/chronicle_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/chronicle_wiring/lib/src/navigators/events_chronology_navigator_impl.dart: up to date (owned)
+app/wiring/chronicle_wiring/lib/src/navigators/events_details_navigator_impl.dart: up to date (owned)
+app/wiring/chronicle_wiring/lib/src/navigators/events_list_navigator_impl.dart: up to date (owned)
+app/wiring/chronicle_wiring/lib/src/navigators/events_participants_navigator_impl.dart: up to date (owned)
+app/wiring/chronicle_wiring/lib/src/navigators/events_search_navigator_impl.dart: up to date (owned)
+app/wiring/chronicle_wiring/lib/src/navigators/news_article_navigator_impl.dart: up to date (owned)
+app/wiring/chronicle_wiring/lib/src/navigators/news_feed_navigator_impl.dart: up to date (owned)
+app/wiring/chronicle_wiring/lib/src/routes/chronicle_generated_routes.dart: up to date
+app/wiring/chronicle_wiring/lib/src/routes/chronicle_generated_targets.dart: up to date
+app/wiring/chronicle_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/chronicle_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/chronicle_wiring/lib/src/routes/trivia_routes.dart: up to date
+app/wiring/chronicle_wiring/pubspec.yaml: up to date
+app/wiring/chronicle_wiring/test/generated_routes_test.dart: up to date
+app/wiring/commerce_wiring/.mcgen/wire.json: up to date
+app/wiring/commerce_wiring/lib/commerce_wiring.dart: up to date
+app/wiring/commerce_wiring/lib/src/di/commerce_wiring_di_initializer.dart: up to date
+app/wiring/commerce_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/commerce_wiring/lib/src/navigators/community_comments_navigator_impl.dart: up to date (owned)
+app/wiring/commerce_wiring/lib/src/navigators/community_leaderboard_navigator_impl.dart: up to date (owned)
+app/wiring/commerce_wiring/lib/src/navigators/community_review_compose_navigator_impl.dart: up to date (owned)
+app/wiring/commerce_wiring/lib/src/navigators/community_reviews_navigator_impl.dart: up to date (owned)
+app/wiring/commerce_wiring/lib/src/navigators/store_catalog_navigator_impl.dart: up to date (owned)
+app/wiring/commerce_wiring/lib/src/navigators/store_checkout_navigator_impl.dart: up to date (owned)
+app/wiring/commerce_wiring/lib/src/navigators/store_order_details_navigator_impl.dart: up to date (owned)
+app/wiring/commerce_wiring/lib/src/navigators/store_orders_navigator_impl.dart: up to date (owned)
+app/wiring/commerce_wiring/lib/src/navigators/store_product_details_navigator_impl.dart: up to date (owned)
+app/wiring/commerce_wiring/lib/src/navigators/store_promotions_navigator_impl.dart: up to date (owned)
+app/wiring/commerce_wiring/lib/src/routes/commerce_generated_routes.dart: up to date
+app/wiring/commerce_wiring/lib/src/routes/commerce_generated_targets.dart: up to date
+app/wiring/commerce_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/commerce_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/commerce_wiring/lib/src/routes/store_routes.dart: up to date
+app/wiring/commerce_wiring/pubspec.yaml: up to date
+app/wiring/commerce_wiring/test/generated_routes_test.dart: up to date
+app/wiring/discovery_wiring/.mcgen/wire.json: wrote
+app/wiring/discovery_wiring/lib/discovery_wiring.dart: wrote
+app/wiring/discovery_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/discovery_wiring/lib/src/di/discovery_wiring_di_initializer.dart: wrote
+app/wiring/discovery_wiring/lib/src/navigators/discovery_explore_navigator_impl.dart: wrote (owned from now on)
+app/wiring/discovery_wiring/lib/src/navigators/discovery_home_navigator_impl.dart: wrote (owned from now on)
+app/wiring/discovery_wiring/lib/src/navigators/discovery_recommendations_navigator_impl.dart: wrote (owned from now on)
+app/wiring/discovery_wiring/lib/src/navigators/discovery_trending_navigator_impl.dart: wrote (owned from now on)
+app/wiring/discovery_wiring/lib/src/navigators/help_center_navigator_impl.dart: wrote (owned from now on)
+app/wiring/discovery_wiring/lib/src/navigators/help_contact_navigator_impl.dart: wrote (owned from now on)
+app/wiring/discovery_wiring/lib/src/navigators/help_glossary_navigator_impl.dart: wrote (owned from now on)
+app/wiring/discovery_wiring/lib/src/navigators/notifications_details_navigator_impl.dart: wrote (owned from now on)
+app/wiring/discovery_wiring/lib/src/navigators/notifications_inbox_navigator_impl.dart: wrote (owned from now on)
+app/wiring/discovery_wiring/lib/src/navigators/system_status_navigator_impl.dart: wrote (owned from now on)
+app/wiring/discovery_wiring/lib/src/routes/discovery_generated_routes.dart: wrote
+app/wiring/discovery_wiring/lib/src/routes/discovery_generated_targets.dart: wrote
+app/wiring/discovery_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/discovery_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/discovery_wiring/lib/src/routes/search_routes.dart: up to date
+app/wiring/discovery_wiring/pubspec.yaml: wrote
+app/wiring/discovery_wiring/test/generated_routes_test.dart: wrote
+app/wiring/library_wiring/.mcgen/wire.json: up to date
+app/wiring/library_wiring/lib/library_wiring.dart: up to date
+app/wiring/library_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/library_wiring/lib/src/di/library_wiring_di_initializer.dart: up to date
+app/wiring/library_wiring/lib/src/navigators/insights_reading_stats_navigator_impl.dart: up to date (owned)
+app/wiring/library_wiring/lib/src/navigators/library_collection_stats_navigator_impl.dart: up to date (owned)
+app/wiring/library_wiring/lib/src/navigators/library_collections_navigator_impl.dart: up to date (owned)
+app/wiring/library_wiring/lib/src/navigators/library_favourites_navigator_impl.dart: up to date (owned)
+app/wiring/library_wiring/lib/src/navigators/library_history_navigator_impl.dart: up to date (owned)
+app/wiring/library_wiring/lib/src/navigators/library_reading_lists_navigator_impl.dart: up to date (owned)
+app/wiring/library_wiring/lib/src/navigators/offline_downloads_navigator_impl.dart: up to date (owned)
+app/wiring/library_wiring/lib/src/routes/library_generated_routes.dart: up to date
+app/wiring/library_wiring/lib/src/routes/library_generated_targets.dart: up to date
+app/wiring/library_wiring/lib/src/routes/reading_lists_routes.dart: up to date
+app/wiring/library_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/library_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/library_wiring/pubspec.yaml: up to date
+app/wiring/library_wiring/test/generated_routes_test.dart: up to date
+app/wiring/publishing_wiring/.mcgen/wire.json: up to date
+app/wiring/publishing_wiring/lib/publishing_wiring.dart: up to date
+app/wiring/publishing_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/publishing_wiring/lib/src/di/publishing_wiring_di_initializer.dart: up to date
+app/wiring/publishing_wiring/lib/src/navigators/comics_cast_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/comics_credits_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/comics_filter_picker_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/comics_list_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/comics_release_calendar_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/comics_search_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/comics_variants_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/creators_bibliography_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/creators_details_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/creators_list_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/creators_search_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/series_details_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/series_issues_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/series_list_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/series_progress_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/series_search_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/stories_arcs_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/stories_details_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/stories_list_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/navigators/stories_search_navigator_impl.dart: up to date (owned)
+app/wiring/publishing_wiring/lib/src/routes/comics_routes.dart: up to date
+app/wiring/publishing_wiring/lib/src/routes/creators_routes.dart: up to date
+app/wiring/publishing_wiring/lib/src/routes/publishing_generated_routes.dart: up to date
+app/wiring/publishing_wiring/lib/src/routes/publishing_generated_targets.dart: up to date
+app/wiring/publishing_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/publishing_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/publishing_wiring/pubspec.yaml: up to date
+app/wiring/publishing_wiring/test/generated_routes_test.dart: up to date
+app/wiring/universe_wiring/.mcgen/wire.json: up to date
+app/wiring/universe_wiring/lib/src/di/di_initializer.dart: up to date
+app/wiring/universe_wiring/lib/src/di/universe_wiring_di_initializer.dart: up to date
+app/wiring/universe_wiring/lib/src/navigators/characters_appearances_navigator_impl.dart: up to date (owned)
+app/wiring/universe_wiring/lib/src/navigators/characters_powers_navigator_impl.dart: up to date (owned)
+app/wiring/universe_wiring/lib/src/navigators/characters_timeline_navigator_impl.dart: up to date (owned)
+app/wiring/universe_wiring/lib/src/navigators/locations_details_navigator_impl.dart: up to date (owned)
+app/wiring/universe_wiring/lib/src/navigators/locations_list_navigator_impl.dart: up to date (owned)
+app/wiring/universe_wiring/lib/src/navigators/teams_builder_navigator_impl.dart: up to date (owned)
+app/wiring/universe_wiring/lib/src/navigators/teams_details_navigator_impl.dart: up to date (owned)
+app/wiring/universe_wiring/lib/src/navigators/teams_list_navigator_impl.dart: up to date (owned)
+app/wiring/universe_wiring/lib/src/navigators/teams_roster_navigator_impl.dart: up to date (owned)
+app/wiring/universe_wiring/lib/src/routes/characters_routes.dart: up to date
+app/wiring/universe_wiring/lib/src/routes/route_targets.dart: up to date
+app/wiring/universe_wiring/lib/src/routes/route_targets_impl.dart: up to date
+app/wiring/universe_wiring/lib/src/routes/universe_generated_routes.dart: up to date
+app/wiring/universe_wiring/lib/src/routes/universe_generated_targets.dart: up to date
+app/wiring/universe_wiring/lib/universe_wiring.dart: up to date
+app/wiring/universe_wiring/pubspec.yaml: up to date
+app/wiring/universe_wiring/test/generated_routes_test.dart: up to date
+feature/auth/auth_signin/lib/src/di/flow_scope.dart: up to date
+feature/characters/characters_appearances/lib/src/di/flow_scope.dart: up to date
+feature/characters/characters_details/lib/src/di/flow_scope.dart: up to date
+feature/characters/characters_list/lib/src/di/flow_scope.dart: up to date
+feature/characters/characters_powers/lib/src/di/flow_scope.dart: up to date
+feature/characters/characters_search/lib/src/di/flow_scope.dart: up to date
+feature/characters/characters_timeline/lib/src/di/flow_scope.dart: up to date
+feature/comics/comics_cast/lib/src/di/flow_scope.dart: up to date
+feature/comics/comics_credits/lib/src/di/flow_scope.dart: up to date
+feature/comics/comics_details/lib/src/di/flow_scope.dart: up to date
+feature/comics/comics_filter_picker/lib/src/di/flow_scope.dart: up to date
+feature/comics/comics_list/lib/src/di/flow_scope.dart: up to date
+feature/comics/comics_release_calendar/lib/src/di/flow_scope.dart: up to date
+feature/comics/comics_search/lib/src/di/flow_scope.dart: up to date
+feature/comics/comics_variants/lib/src/di/flow_scope.dart: up to date
+feature/community/community_comments/lib/src/di/flow_scope.dart: up to date
+feature/community/community_leaderboard/lib/src/di/flow_scope.dart: up to date
+feature/community/community_review_compose/lib/src/di/flow_scope.dart: up to date
+feature/community/community_reviews/lib/src/di/flow_scope.dart: up to date
+feature/creators/creators_bibliography/lib/src/di/flow_scope.dart: up to date
+feature/creators/creators_details/lib/src/di/flow_scope.dart: up to date
+feature/creators/creators_list/lib/src/di/flow_scope.dart: up to date
+feature/creators/creators_search/lib/src/di/flow_scope.dart: up to date
+feature/developer/developer_feature_flags/lib/src/di/flow_scope.dart: up to date
+feature/developer/developer_menu/lib/src/di/flow_scope.dart: up to date
+feature/developer/developer_network_inspector/lib/src/di/flow_scope.dart: up to date
+feature/discovery/discovery_explore/lib/src/di/flow_scope.dart: wrote
+feature/discovery/discovery_home/lib/src/di/flow_scope.dart: wrote
+feature/discovery/discovery_recommendations/lib/src/di/flow_scope.dart: wrote
+feature/discovery/discovery_search/lib/src/di/flow_scope.dart: up to date
+feature/discovery/discovery_trending/lib/src/di/flow_scope.dart: wrote
+feature/events/events_chronology/lib/src/di/flow_scope.dart: up to date
+feature/events/events_details/lib/src/di/flow_scope.dart: up to date
+feature/events/events_list/lib/src/di/flow_scope.dart: up to date
+feature/events/events_participants/lib/src/di/flow_scope.dart: up to date
+feature/events/events_search/lib/src/di/flow_scope.dart: up to date
+feature/help/help_center/lib/src/di/flow_scope.dart: wrote
+feature/help/help_contact/lib/src/di/flow_scope.dart: wrote
+feature/help/help_glossary/lib/src/di/flow_scope.dart: wrote
+feature/insights/insights_reading_stats/lib/src/di/flow_scope.dart: up to date
+feature/library/library_collection_stats/lib/src/di/flow_scope.dart: up to date
+feature/library/library_collections/lib/src/di/flow_scope.dart: up to date
+feature/library/library_favourites/lib/src/di/flow_scope.dart: up to date
+feature/library/library_history/lib/src/di/flow_scope.dart: up to date
+feature/library/library_reading_list_editor/lib/src/di/flow_scope.dart: up to date
+feature/library/library_reading_lists/lib/src/di/flow_scope.dart: up to date
+feature/locations/locations_details/lib/src/di/flow_scope.dart: up to date
+feature/locations/locations_list/lib/src/di/flow_scope.dart: up to date
+feature/news/news_article/lib/src/di/flow_scope.dart: up to date
+feature/news/news_feed/lib/src/di/flow_scope.dart: up to date
+feature/notifications/notifications_details/lib/src/di/flow_scope.dart: wrote
+feature/notifications/notifications_inbox/lib/src/di/flow_scope.dart: wrote
+feature/offline/offline_downloads/lib/src/di/flow_scope.dart: up to date
+feature/profile/profile_achievements/lib/src/di/flow_scope.dart: up to date
+feature/profile/profile_avatar_picker/lib/src/di/flow_scope.dart: up to date
+feature/profile/profile_overview/lib/src/di/flow_scope.dart: up to date
+feature/series/series_details/lib/src/di/flow_scope.dart: up to date
+feature/series/series_issues/lib/src/di/flow_scope.dart: up to date
+feature/series/series_list/lib/src/di/flow_scope.dart: up to date
+feature/series/series_progress/lib/src/di/flow_scope.dart: up to date
+feature/series/series_search/lib/src/di/flow_scope.dart: up to date
+feature/settings/settings_accessibility/lib/src/di/flow_scope.dart: up to date
+feature/settings/settings_appearance/lib/src/di/flow_scope.dart: up to date
+feature/settings/settings_home/lib/src/di/flow_scope.dart: up to date
+feature/settings/settings_language/lib/src/di/flow_scope.dart: up to date
+feature/settings/settings_notifications/lib/src/di/flow_scope.dart: up to date
+feature/settings/settings_privacy/lib/src/di/flow_scope.dart: up to date
+feature/store/store_catalog/lib/src/di/flow_scope.dart: up to date
+feature/store/store_checkout/lib/src/di/flow_scope.dart: up to date
+feature/store/store_home/lib/src/di/flow_scope.dart: up to date
+feature/store/store_order_details/lib/src/di/flow_scope.dart: up to date
+feature/store/store_orders/lib/src/di/flow_scope.dart: up to date
+feature/store/store_product_details/lib/src/di/flow_scope.dart: up to date
+feature/store/store_promotions/lib/src/di/flow_scope.dart: up to date
+feature/stories/stories_arcs/lib/src/di/flow_scope.dart: up to date
+feature/stories/stories_details/lib/src/di/flow_scope.dart: up to date
+feature/stories/stories_list/lib/src/di/flow_scope.dart: up to date
+feature/stories/stories_search/lib/src/di/flow_scope.dart: up to date
+feature/system/system_status/lib/src/di/flow_scope.dart: wrote
+feature/teams/teams_builder/lib/src/di/flow_scope.dart: up to date
+feature/teams/teams_details/lib/src/di/flow_scope.dart: up to date
+feature/teams/teams_list/lib/src/di/flow_scope.dart: up to date
+feature/teams/teams_roster/lib/src/di/flow_scope.dart: up to date
+feature/trivia/trivia_quiz/lib/src/di/flow_scope.dart: up to date
+pubspec.yaml: wrote
+mcgen wire: 242 file(s), 30 written or deleted
