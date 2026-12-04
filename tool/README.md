@@ -168,7 +168,7 @@ It is the only tool that may format; never run `dart format .` by hand. `tool/ch
 `tool/checks/tl_merge_gates.sh <log dir>` runs every merge gate of `CLAUDE.md` on the current tree and prints one line per gate (exit code and seconds); the per-gate logs go to the log directory. It runs them all even when one fails, and exits 0 only if every gate passed and the tree is clean afterwards:
 - `rules_fork.sh check`, the root `pub get --offline`, `tool/gen.sh --check --all` (or `--check --since <ref>` with `MC_TL_GEN_SINCE=<ref>`);
 - `test --lockfile_mode=error //...`, the lint build, `mc_arch_check`, the sim app build;
-- the format gate, the provenance check, `T-0065-AC5_gates.sh` (mcgen and `tool/gen` analyze and tests), the `tool/perf` and `tool/loc` tests;
+- the format gate, the provenance check, the pubspec-in-data check (`T-0091-AC3_library_pubspec_data.sh`), `T-0065-AC5_gates.sh` (mcgen and `tool/gen` analyze and tests), the `tool/perf` and `tool/loc` tests;
 - `mcgen wire --check`, `buildgen --check`, `check --all`, `spec lint --all`, `fixtures --check` and `gen --check` for every module.
 
 The 20-run uncached flake check on new targets is not in it: the engineer runs it per task.
@@ -197,6 +197,7 @@ tool/ci/ci.sh --only 6   # one gate by number
 | 9 | `checks/T-0058-AC4_no_direct_overlays.sh` |
 | 10 | `bazel build --config=ci --config=sim //app/mini_client:mini_client_ios` |
 | 11 | the `app`-tagged tests, in their own `--config=app` invocation (a no-op while none exist) |
+| 12 | `checks/T-0091-AC3_library_pubspec_data.sh`: every first-party `flutter_library` in a package with a `pubspec.yaml` lists **its own** `//<pkg>:pubspec.yaml` in `data`. rules_flutter's asset tool walks the pubspec graph through those files, and skips a library without one silently, together with every asset behind it ([F-0091](../documents/findings/F-0091-rules-migration-gotchas.md)). A `bazel query`, no generator. The verdict logic is `checks/lib/library_pubspec_data.py`; its tests are `tool/test/library_pubspec_data_test.sh` (another package's pubspec, none, no `data`, nothing checked) |
 
 Environment switches (all optional): `MC_BAZEL_STARTUP` (e.g. `--output_base=/tmp/x`), `MC_CI_CACHE_DIR` (own disk and repository caches, for a cold and measurable run), `MC_CI_LOG_DIR`, `MC_BAZELISK`, `MC_DART`.
 

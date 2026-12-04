@@ -40,6 +40,8 @@ run arch "${B[@]}" run //tool/mc_arch_check:bin
 run sim "${B[@]}" build --lockfile_mode=error --config=sim //app/mini_client:mini_client_ios
 run format tool/checks/lib/format_gate.sh
 run provenance tool/checks/T-0035-AC4_provenance.sh
+# T-0091: every flutter_library lists its own pubspec.yaml in data (F-0091); same server as the gates above.
+run pubspec_data env "MC_BAZEL_STARTUP=--output_base=$OB" tool/checks/T-0091-AC3_library_pubspec_data.sh
 run mcgen_gates tool/checks/T-0065-AC5_gates.sh
 run perf_unittest bash -c "cd '$ROOT/tool/perf' && python3 -I -m unittest discover -s tests"
 run loc_tests bash -c "cd '$ROOT/tool/loc' && fvm dart test"
