@@ -105,7 +105,7 @@
       "ownership": "managed"
     },
     "test/architecture/architecture_test.dart": {
-      "hash": "45ea78bd41021a6e8506b60597a78cd60b4c41194b96bd4f7b8935f421277400",
+      "hash": "371ac7e45784f1dcd20f72c970dae990b78a9edfdbf4a7e51d072255105c552a",
       "ownership": "managed"
     },
     "test/contract/volumes_api_contract_test.dart": {

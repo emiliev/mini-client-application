@@ -1,0 +1,86 @@
+# Item 7: tool/checks/tl_merge_gates.sh (MC_TL_OUTPUT_BASE = verifier output base), on 1a84bdad
+fork EXIT 0
+rootpubget EXIT 0
+gen_check_all EXIT 0
+test EXIT 0
+lint EXIT 0
+arch EXIT 0
+sim EXIT 0
+format EXIT 0
+provenance EXIT 0
+pubspec_data EXIT 0
+mcgen_gates EXIT 0
+perf_unittest EXIT 0
+loc_tests EXIT 0
+wire EXIT 0
+buildgen EXIT 0
+checkall EXIT 0
+lintall EXIT 0
+fixtures EXIT 0
+gencheck EXIT 0
+dirty files: 0
+Executed 0 out of 500 tests: 500 tests pass.
+**PASS T-0065-AC5**
+tl_merge_gates EXIT 0
+## git status --porcelain after the TL gates: 0 lines
+
+# Item 6 (from the same run): last lines of the per-gate logs
+## gen_check_all
+GEN_CHECK ok packages=153
+## wire
+feature/trivia/trivia_quiz/lib/src/di/flow_scope.dart: up to date
+pubspec.yaml: up to date
+mcgen wire: 242 file(s), 0 out of date
+## buildgen
+feature/teams/teams_roster/BUILD.bazel: up to date
+feature/trivia/trivia_quiz/BUILD.bazel: up to date
+mcgen buildgen: 91 BUILD file(s), 0 out of date
+## checkall
+mcgen check: 84 module(s), 0 drift, 0 error(s)
+## lintall
+mcgen spec lint: 84 spec(s), 0 error(s)
+## fixtures
+mcgen fixtures: 86 file(s), 0 out of date
+## gencheck
+feature/teams/teams_roster: up to date
+feature/trivia/trivia_quiz: exemplar: only the manifest is written
+feature/trivia/trivia_quiz: up to date
+## mcgen_gates
+  - 00:16 +53: All tests passed!
+
+**PASS T-0065-AC5**
+## pubspec_data
+- checked 118 flutter_library target(s) in packages with a pubspec.yaml; 0 without their own pubspec.yaml in data
+
+**PASS T-0091-AC3_library_pubspec_data**
+
+# Item 7: tool/ci/ci.sh (local, MC_BAZEL_STARTUP = verifier output base)
+| Check | Result | Required |
+|---|---|---|
+| pub.dev archive | sha256 matches | sha256 matches |
+| lib/ vs archive | lib/ = archive + 0001-navigation-channel-and-popscope.patch (39 changed lines) | archive + the patch |
+| LICENSE vs archive | byte-equal | byte-equal |
+| BUILD / BUILD.bazel / *.bzl naming `pub_deps//:flow_builder` | none | none |
+| pubspec.yaml declaring flow_builder with a source | none | none |
+| flow_builder entries in pubspec.lock | 0 |
+| # | Gate | Result | Seconds |
+|---|---|---|---|
+| 1 | rules_fork.sh check | PASS |
+| 2 | bazel test //... | PASS |
+| 3 | bazel build lint //... | PASS |
+| 4 | mc_arch_check | PASS |
+| 5 | format gate | PASS |
+| 6 | mcgen analyze, test, wire and buildgen --check | PASS |
+| 7 | l10n_check | PASS |
+| 8 | flow_builder provenance | PASS |
+| 9 | no direct overlays | PASS |
+| 10 | sim app build | PASS |
+| 11 | app-tagged tests | PASS |
+| 12 | flutter_library pubspec in data | PASS |
+| | total | PASS |
+ci.sh EXIT 0
+## git status --porcelain after ci.sh: 0 lines
+## gate 6 excludes the generator tests: 1 line(s) in ci.sh; tests run in gate 6:
+00:20 +481: All tests passed!
+## ci.sh gate logs naming a generator run (build_runner / gen-l10n / FlutterGenL10n):
+(none listed above = none)

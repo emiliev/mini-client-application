@@ -1,0 +1,76 @@
+# Item 6 probe: throwaway module feature/creators/creators_zzprobe
+## mcgen spec lint
+exit 0
+mcgen spec lint: 1 spec(s), 0 error(s)
+## mcgen gen (with analysis)
+exit 0
+  create feature/creators/creators_zzprobe/test/feature/util/creators_zzprobe_env.dart
+  create feature/creators/creators_zzprobe/test/flow_scope_test.dart
+  write feature/creators/creators_zzprobe/.mcgen/manifest.json
+GEN feature/creators/creators_zzprobe: wrote 12, unchanged 0, removed 0
+mcgen gen: analysed 1 module(s) in 25.2 s (generators 23.1 s, analyzer 2.0 s)
+## mcgen wire
+exit 0
+feature/trivia/trivia_quiz/lib/src/di/flow_scope.dart: up to date
+pubspec.yaml: up to date
+mcgen wire: 244 file(s), 11 written or deleted
+## mcgen buildgen
+exit 0
+feature/teams/teams_roster/BUILD.bazel: up to date
+feature/trivia/trivia_quiz/BUILD.bazel: up to date
+mcgen buildgen: 92 BUILD file(s), 2 written
+## fvm dart pub get --offline
+exit 0
+## tool/gen.sh feature/creators/creators_zzprobe
+exit 0
+GEN feature/creators/creators_zzprobe: wrote 0, unchanged 12, removed 0
+## the module's flutter_library in BUILD.bazel
+flutter_library(
+    name = "creators_zzprobe",
+    srcs = glob(["lib/**/*.dart"]),
+    data = ["pubspec.yaml"],
+    language_version = _LANG,
+    package_name = _PKG,
+    # The committed gen-l10n output is unformatted (F-0023, F-0086);
+    # tool/checks/lib/format_gate.sh checks the hand-written files.
+    tags = ["no-dart-format"],
+    visibility = ["//visibility:public"],
+    deps = _PURE_DEPS + _FLUTTER_DEPS,
+)
+## T-0091-AC3 pubspec check with the module
+exit 0
+- checked 119 flutter_library target(s) in packages with a pubspec.yaml; 0 without their own pubspec.yaml in data
+**PASS T-0091-AC3_library_pubspec_data**
+## build --config=lint and uncached test of //feature/creators/creators_zzprobe/...
+lint build exit 0
+test exit 0
+//feature/creators/creators_zzprobe:architecture_test                    PASSED
+//feature/creators/creators_zzprobe:bdd_test                             PASSED
+//feature/creators/creators_zzprobe:contract_test                        PASSED
+//feature/creators/creators_zzprobe:flow_scope_test                      PASSED
+Executed 4 out of 4 tests: 4 tests pass.
+## generator actions in deps(//feature/creators/creators_zzprobe/...): 0
+## the --checks with the module present
+gen --check exit 0
+wire --check exit 0
+buildgen --check exit 0
+tool/gen.sh --check exit 0
+## changed and new files
+ M app/mini_client/lib/src/wirings.dart
+ M app/wiring/app_core/lib/src/locations/generated_locations.dart
+ M app/wiring/publishing_wiring/.mcgen/wire.json
+ M app/wiring/publishing_wiring/BUILD.bazel
+ M app/wiring/publishing_wiring/lib/publishing_wiring.dart
+ M app/wiring/publishing_wiring/lib/src/di/publishing_wiring_di_initializer.dart
+ M app/wiring/publishing_wiring/lib/src/routes/publishing_generated_routes.dart
+ M app/wiring/publishing_wiring/lib/src/routes/publishing_generated_targets.dart
+ M app/wiring/publishing_wiring/pubspec.yaml
+ M app/wiring/publishing_wiring/test/generated_routes_test.dart
+ M pubspec.yaml
+?? app/wiring/publishing_wiring/lib/src/navigators/creators_zzprobe_navigator_impl.dart
+?? feature/creators/creators_zzprobe/
+## remove
+git status --porcelain after removal:
+?? documents/evidence/T-0091/verifier/
+wire --check after removal: 0, buildgen --check: 0
+build --lockfile_mode=error after removal: exit 0

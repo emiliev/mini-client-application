@@ -19,6 +19,7 @@ flutter_library(
     # lib/src/l10n/mc_l10n_core_l10n*.dart is gen-l10n output, committed
     # (tool/gen.sh, l10n.gen.yaml, ADR-0019).
     srcs = glob(["lib/**/*.dart"]),
+    data = ["pubspec.yaml"],
     language_version = "3.13",
     package_name = "mc_l10n_core",
     # The committed gen-l10n output is unformatted, as the retired Bazel rule

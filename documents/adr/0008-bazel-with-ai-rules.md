@@ -1,6 +1,6 @@
 # ADR-0008: Build with Bazel using ai_rules_dart / ai_rules_flutter
 
-- **Status:** Accepted
+- **Status:** Accepted; the "Pins" (rules versions) and "Patches" bullets are **superseded by [ADR-0020](0020-rules-monorepo-release-pins.md)** (T-0091, 2026-12-04), and the code-generation part by [ADR-0019](0019-committed-generated-code.md)
 - **Date:** 2026-11-23
 - **Deciders:** Product Owner (Bazel and these rules, Q-006), Tech Lead (pins and mechanics)
 - **Related:** [plan 03](../plan/03-bazel-integration.md), [research](../research/bazel-rules/), ADR-0007, ADR-0009
@@ -8,12 +8,11 @@
 ## Decision
 - **Pins:**
   - Bazel 9.3.0 (bzlmod), through a `tool/bazelw` wrapper
-  - `ai_rules_dart` `e7163aab8f…` (v0.28.3)
-  - `ai_rules_flutter` `876e263d65…` (v0.30.2)
+  - ~~`ai_rules_dart` `e7163aab8f…` (v0.28.3)~~, ~~`ai_rules_flutter` `876e263d65…` (v0.30.2)~~: since T-0091, `rules_dart-v0.38.0` and `rules_flutter-v0.42.0` release archives from the `Mivr/ai_rules_dart` monorepo (ADR-0020)
   - Flutter 3.47.7, with the same version in `.fvmrc`
   - rules_apple 5.2.0, rules_swift 4.1.2, apple_support 2.9.1
 - **Bazel is the source of truth.** Build-time generated code is never committed. `tool/ide_sync` copies generated outputs into the tree (git-ignored) for the IDE and for `fvm flutter` baselines.
-- **Patches to the rules** live in an in-repo patch queue (`third_party/rules_patches/`) applied via `git_override(patches=…)`, one patch per upstream PR draft in `documents/upstream/`. Real forks come once GitHub access exists (Q-013).
+- **Patches to the rules** (superseded by ADR-0020: the queue is empty since T-0091, and patches apply through `archive_override(patches=…)`) live in an in-repo patch queue (`third_party/rules_patches/`) applied via `git_override(patches=…)`, one patch per upstream PR draft in `documents/upstream/`. Real forks come once GitHub access exists (Q-013).
 - **Dependencies:** one pub workspace; the root lock holds third-party packages only, as a single hub `@pub_deps`. Annotation versions move in lockstep with the generators the rules pin.
 - **Targets:** `mcgen buildgen` emits all BUILD files through macros in `//tool/bazel:defs.bzl`. There is one library target per package, and codegen is wired per file through `dart_codegen`.
 - **Code generation:**

@@ -1,0 +1,17 @@
+# Item 2 static: generators in BUILD files / macros, l10n.yaml
+## git ls-files '*l10n.yaml' (any name ending l10n.yaml)
+count: 0
+## files named l10n.yaml anywhere in the work tree (untracked too)
+## grep dart_build_runner / flutter_gen_l10n / gen_l10n / build_runner in BUILD, .bzl, MODULE.bazel
+REPO.bazel:1:# Keep `fvm flutter` and build_runner debris out of `//...` (plan 03 §1.2).
+grep exit 0
+## mcgen bricks / templates mentioning l10n.yaml or dart_build_runner
+tool/mcgen/bricks/feature_dashboard_package/__brick__/l10n.gen.yaml
+tool/mcgen/bricks/feature_form_wizard_package/__brick__/l10n.gen.yaml
+tool/mcgen/bricks/feature_interactive_package/__brick__/l10n.gen.yaml
+tool/mcgen/bricks/feature_list_detail_package/__brick__/l10n.gen.yaml
+tool/mcgen/bricks/feature_search_package/__brick__/l10n.gen.yaml
+tool/mcgen/bricks/feature_section_detail_package/__brick__/l10n.gen.yaml
+tool/mcgen/bricks/feature_settings_package/__brick__/l10n.gen.yaml
+## bazel query: generator rule kinds and l10n targets over //...
+query exit 0; targets: 0

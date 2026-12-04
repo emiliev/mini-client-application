@@ -1,0 +1,16 @@
+
+DartAnalyze: 429
+DartFix: 429
+DartFormat: 363
+DartImportCheck: 429
+DartKernel: 429
+DartKernelLink: 429
+ExecutableSymlink: 429
+FileWrite: 19051
+FlutterAssetBundle: 292
+FlutterExtractLibraryTags: 292
+RepoMappingManifest: 429
+RunfilesTree: 429
+SourceSymlinkManifest: 429
+Symlink: 100139
+TestRunner: 429

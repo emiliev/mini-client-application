@@ -18,6 +18,7 @@ _DEPS = [
 flutter_library(
     name = "mc_ds_navigation",
     srcs = glob(["lib/**/*.dart"]),
+    data = ["pubspec.yaml"],
     language_version = _LANG,
     package_name = "mc_ds_navigation",
     deps = _DEPS,

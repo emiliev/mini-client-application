@@ -6,6 +6,7 @@ package(default_visibility = ["//visibility:public"])
 flutter_library(
     name = "mc_ds_tokens",
     srcs = glob(["lib/**/*.dart"]),
+    data = ["pubspec.yaml"],
     language_version = "3.13",
     package_name = "mc_ds_tokens",
     deps = ["@pub_deps//:flutter"],

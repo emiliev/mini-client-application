@@ -1,0 +1,49 @@
+# Item 5: app bundles (flutter_assets of the --config=sim .ipa)
+## file counts: base-dev       87, br-dev       87, br-e2e       87, br-perf       87, stock-dev       88
+## mc_fixtures_media images in br-dev bundle: 72 (base: 72)
+## mc_fixtures_media images in the source tree: 72
+## missing from br-dev vs source tree:
+## fonts in br-dev bundle:
+fonts/MaterialIcons-Regular.otf
+packages/mc_ds_theme/assets/fonts/Inter-Bold.ttf
+packages/mc_ds_theme/assets/fonts/Inter-Medium.ttf
+packages/mc_ds_theme/assets/fonts/Inter-Regular.ttf
+packages/mc_ds_theme/assets/fonts/Inter-SemiBold.ttf
+## files in base-dev and not br-dev:
+AssetManifest.bin.json
+## files in br-dev and not base-dev:
+NativeAssetsManifest.json
+## files in stock-dev and not br-dev:
+.last_build_id
+## files in br-dev and not stock-dev:
+## same-name files whose bytes differ, base-dev vs br-dev:
+AssetManifest.bin
+FontManifest.json
+NOTICES.Z
+kernel_blob.bin
+## image and font bytes: identical base vs branch? (sha of all png/ttf/otf)
+base-dev 9c9cfe2625f92bc2 (77 files)
+br-dev 9c9cfe2625f92bc2 (77 files)
+## dev: AssetManifest branch vs stock: IDENTICAL (77 keys)
+## dev: FontManifest branch vs stock: IDENTICAL
+## dev: app_config.json branch vs tool/bazel/config/dev.json: IDENTICAL; env field: dev
+## e2e: AssetManifest branch vs stock: IDENTICAL (77 keys)
+## e2e: FontManifest branch vs stock: IDENTICAL
+## e2e: app_config.json branch vs tool/bazel/config/e2e.json: IDENTICAL; env field: e2e
+## perf: AssetManifest branch vs stock: IDENTICAL (77 keys)
+## perf: FontManifest branch vs stock: IDENTICAL
+## perf: app_config.json branch vs tool/bazel/config/perf.json: IDENTICAL; env field: perf
+## base dev app_config vs branch dev: IDENTICAL
+## AssetManifest keys: base-dev vs br-dev
+   1 < fonts/MaterialIcons-Regular.otf
+   1 < shaders/ink_sparkle.frag
+   1 < shaders/stretch_effect.frag
+  24 > packages/mc_fixtures_media/assets/characters/2.0x/NNN.png
+  24 > packages/mc_fixtures_media/assets/characters/3.0x/NNN.png
+## FontManifest families: base-dev vs br-dev (as sets)
+## files in the .ipa outside flutter_assets: base vs branch (names only)
+IDENTICAL
+FontManifest as sets: base==branch True ; branch==stock True
+families branch: ['MaterialIcons', 'packages/mc_ds_theme/Inter']
+order base: ['packages/mc_ds_theme/Inter', 'MaterialIcons']
+order branch: ['MaterialIcons', 'packages/mc_ds_theme/Inter']

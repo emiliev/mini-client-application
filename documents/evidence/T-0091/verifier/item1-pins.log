@@ -1,0 +1,50 @@
+## find third_party/rules_patches -type f
+third_party/rules_patches/README.md
+third_party/rules_patches/ai_rules_dart/BUILD.bazel
+third_party/rules_patches/ai_rules_flutter/BUILD.bazel
+
+## tool/rules_fork.sh check
+check ai_rules_dart: queue empty, OK
+  (pin format valid; commit, subdir, url tag not verified: no local clone has pin 54e900855345)
+check ai_rules_flutter: queue empty, OK
+  (pin format valid; commit, subdir, url tag not verified: no local clone has pin 9330ed6eb02f)
+EXIT 0
+
+## tool/rules_fork.sh status
+ai_rules_dart: pin 54e900855345, queue 0 patch(es)
+  form: archive_override, remote https://github.com/Mivr/ai_rules_dart.git, module subdir 'rules_dart', strip_prefix 'rules_dart-0.38.0'
+  MODULE.bazel: patches match the queue (names and order)
+  fork: none (run: tool/rules_fork.sh checkout ai_rules_dart)
+  override: none (builds use pin + queue)
+ai_rules_flutter: pin 9330ed6eb02f, queue 0 patch(es)
+  form: archive_override, remote https://github.com/Mivr/ai_rules_dart.git, module subdir 'rules_flutter', strip_prefix 'rules_flutter-0.42.0'
+  MODULE.bazel: patches match the queue (names and order)
+  fork: none (run: tool/rules_fork.sh checkout ai_rules_flutter)
+  override: none (builds use pin + queue)
+EXIT 0
+## ls .bazelrc.user
+ls: .bazelrc.user: No such file or directory
+## git ls-files | grep -i bazelrc
+.bazelrc
+documents/evidence/T-0024/verifier2/bazelrc_user_after_checkouts.txt
+documents/evidence/T-0090/after/bazelrc.user
+documents/evidence/T-0090/before/bazelrc.user
+tool/perf/profiles/b16_t.bazelrc
+tool/perf/profiles/u.bazelrc
+## grep override lines in MODULE.bazel
+5:bazel_dep(name = "ai_rules_dart", version = "0.38.0", repo_name = "rules_dart")
+6:bazel_dep(name = "ai_rules_flutter", version = "0.42.0", repo_name = "rules_flutter")
+15:# monorepo, under rules_dart/ and rules_flutter/. The `# rules_fork:` comment names the repository
+17:# The patch queue is empty: 0001 to 0003 left with ADR-0019 (their patches are in
+19:archive_override(
+21:    # rules_fork: remote=https://github.com/Mivr/ai_rules_dart.git commit=54e90085534562902d88a02af0ce07f019740198 subdir=rules_dart
+22:    urls = ["https://github.com/Mivr/ai_rules_dart/releases/download/rules_dart-v0.38.0/rules_dart-v0.38.0.tar.gz"],
+23:    integrity = "sha256-iIKjXYV51ZRqojJjNp2s8zlZZiXtVo/e2j0OAkpccig=",
+24:    strip_prefix = "rules_dart-0.38.0",
+26:    patches = [
+31:archive_override(
+33:    # rules_fork: remote=https://github.com/Mivr/ai_rules_dart.git commit=9330ed6eb02f9671da6d0de656fd20d92e2eb858 subdir=rules_flutter
+34:    urls = ["https://github.com/Mivr/ai_rules_dart/releases/download/rules_flutter-v0.42.0/rules_flutter-v0.42.0.tar.gz"],
+35:    integrity = "sha256-ccKLAvcuIqIkRV2CZHkNFS+HRTg7Czw/3RP3DEnXoiE=",
+36:    strip_prefix = "rules_flutter-0.42.0",
+38:    patches = [

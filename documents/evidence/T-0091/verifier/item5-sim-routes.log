@@ -1,0 +1,16 @@
+second session: runtime com.apple.CoreSimulator.SimRuntime.iOS-26-2, device type com.apple.CoreSimulator.SimDeviceType.iPhone-17
+created mc-T-0091-verifier
+booted
+install exit 0
+launch --route=/characters exit 0
+Child process terminated with signal 13: Broken pipe
+  running: yes
+screenshot sim-route-characters.png
+launch --route=/catalogue exit 0
+  running: yes
+screenshot sim-route-catalogue.png
+launch --route=/characters-powers/360008 exit 0
+  running: yes
+screenshot sim-route-characters-powers_360008.png
+deleted mc-T-0091-verifier
+simctl before/after: IDENTICAL

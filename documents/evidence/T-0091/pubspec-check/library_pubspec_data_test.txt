@@ -1,0 +1,6 @@
+PASS T-0091-AC3_pubspec_check_accepts_own_pubspec
+PASS T-0091-AC3_pubspec_check_rejects_another_packages_pubspec
+PASS T-0091-AC3_pubspec_check_rejects_missing_pubspec
+PASS T-0091-AC3_pubspec_check_rejects_no_data_attribute
+PASS T-0091-AC3_pubspec_check_fails_when_nothing_checked
+library_pubspec_data_test: 5 passed, 0 failed

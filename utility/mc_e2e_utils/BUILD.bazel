@@ -9,6 +9,7 @@ flutter_library(
     name = "mc_e2e_utils",
     testonly = True,
     srcs = glob(["lib/**/*.dart"]),
+    data = ["pubspec.yaml"],
     language_version = "3.13",
     package_name = "mc_e2e_utils",
     deps = [

@@ -1,0 +1,66 @@
+# Item 3: seeded violations (each test must FAIL), then restore
+## control run, unseeded
+//feature/characters/characters_list:architecture_test                   PASSED in 0.6s
+//feature/trivia/trivia_quiz:outline_matches_contract_test               PASSED in 0.6s
+//tool/l10n_check:workspace_gate_test                                    PASSED in 0.7s
+//utility/mc_config:bundled_config_test                                  PASSED in 0.6s
+Executed 4 out of 4 tests: 4 tests pass.
+seed D row: | E1 | easy | `C0 W0x9` | 150 |
+## seeded diff
+ feature/characters/characters_list/lib/characters_list.dart      | 1 +
+ feature/creators/creators_list/lib/src/l10n/creators_list_de.arb | 1 -
+ tool/bazel/config/dev.json                                       | 2 +-
+ utility/mc_fixtures_editorial/CONTRACT.md                        | 2 +-
+ 4 files changed, 3 insertions(+), 3 deletions(-)
+## seeded run
+seeded run exit 3
+  Expected: not null
+    Actual: <null>
+  package:characters_list/src/domain/model/comic_id.dart exports without show
+  Expected: Duration:<0:00:00.250000>
+    Actual: Duration:<0:00:00.300000>
+  Expected: [
+              (String, String, String, int, int):(E1, easy, C0 W0x9, 151, 1),
+              (String, String, String, int, int):(E10, easy, N0x10, 0, 0),
+              (String, String, String, int, int):(E11, easy, C0 C0 W0x8, 325, 2),
+              (String, String, String, int, int):(E12, easy, C0 C0 C0 W0 C0 C0 N0 C0 C0 C0, 1375, 8),
+              (String, String, String, int, int):(E13, easy, C0x10, 2625, 10),
+              (String, String, String, int, int):(E14, hard, C1000 C2000 C3000 W0x7, 495, 3),
+              (String, String, String, int, int):(E15, medium, C14999x10, 2125, 10),
+              (String, String, String, int, int):(E16, easy, C0 C20000 C0 C0 W0x6, 475, 3),
+              (String, String, String, int, int):(E17, easy, C0 C0 W19999 C0 W0x6, 475, 3)
+    Actual: [
+              (String, String, String, int, int):(E1, easy, C0 W0x9, 150, 1),
+              (String, String, String, int, int):(E10, easy, N0x10, 0, 0),
+              (String, String, String, int, int):(E11, easy, C0 C0 W0x8, 325, 2),
+              (String, String, String, int, int):(E12, easy, C0 C0 C0 W0 C0 C0 N0 C0 C0 C0, 1375, 8),
+              (String, String, String, int, int):(E13, easy, C0x10, 2625, 10),
+              (String, String, String, int, int):(E14, hard, C1000 C2000 C3000 W0x7, 495, 3),
+              (String, String, String, int, int):(E15, medium, C14999x10, 2125, 10),
+              (String, String, String, int, int):(E16, easy, C0 C20000 C0 C0 W0x6, 475, 3),
+              (String, String, String, int, int):(E17, easy, C0 C0 W19999 C0 W0x6, 475, 3)
+     Which: at location [0] is (String, String, String, int, int):<(E1, easy, C0 W0x9, 150, 1)> instead of (String, String, String, int, int):<(E1, easy, C0 W0x9, 151, 1)>
+//tool/l10n_check:workspace_gate_test                                    PASSED in 0.7s
+//feature/characters/characters_list:architecture_test                   FAILED in 0.3s
+//feature/trivia/trivia_quiz:outline_matches_contract_test               FAILED in 0.3s
+//utility/mc_config:bundled_config_test                                  FAILED in 0.3s
+Executed 4 out of 4 tests: 1 test passes and 3 fail locally.
+## restored; git status --porcelain:
+?? documents/evidence/T-0091/verifier/
+## control run after restore
+//feature/characters/characters_list:architecture_test                   PASSED in 0.2s
+//feature/trivia/trivia_quiz:outline_matches_contract_test               PASSED in 0.2s
+//tool/l10n_check:workspace_gate_test                                    PASSED in 0.3s
+//utility/mc_config:bundled_config_test                                  PASSED in 0.2s
+Executed 4 out of 4 tests: 4 tests pass.
+
+# Seed C again, on an ARB set the gate test lists in its data (store_home is one of 12; creators_list is not)
+ feature/store/store_home/lib/src/l10n/store_home_de.arb | 1 -
+ 1 file changed, 1 deletion(-)
+  Expected: empty
+    Actual: ['store_home: locale de is missing key storeHomeBanners']
+INFO: Build completed, 1 test FAILED, 3 total actions
+//tool/l10n_check:workspace_gate_test                                    FAILED in 0.3s
+Executed 1 out of 1 test: 1 fails locally.
+## restored; git status --porcelain:
+?? documents/evidence/T-0091/verifier/

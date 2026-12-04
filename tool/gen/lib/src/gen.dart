@@ -221,6 +221,20 @@ Future<int> runGen(GenOptions o, {IOSink? log, IOSink? errors}) async {
             for (final d in dirs) all.firstWhere((x) => x.dir == d),
           ];
   }
+  // ADR-0019 (T-0091): an `l10n.yaml` makes rules_flutter run gen-l10n inside
+  // Bazel; the options live in `l10n.gen.yaml`. Refused in both modes.
+  final l10nYaml = [
+    for (final x in selected)
+      if (File(p.join(o.root, x.dir, 'l10n.yaml')).existsSync())
+        '${x.dir}/l10n.yaml',
+  ];
+  if (l10nYaml.isNotEmpty) {
+    err.writeln(
+      'gen: remove ${l10nYaml.join(', ')}: gen-l10n options live in '
+      'l10n.gen.yaml, and an l10n.yaml brings gen-l10n back into Bazel (ADR-0019)',
+    );
+    return 1;
+  }
   // `mcgen wire` adds members and first-party deps by editing pubspec.yaml
   // files, not the lock: the root resolution is refreshed whenever any of
   // them is newer than it (P-131 (a)).

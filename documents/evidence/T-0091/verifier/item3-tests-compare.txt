@@ -1,0 +1,19 @@
+# Item 3: test targets and JUnit cases, branch 1a84bdad vs baseline f6a8cf2a
+Cases are read from every test.xml under EVERY bazel-out/<config>/testlogs (fastbuild and the ST- transition config).
+## test targets (bazel query tests(//...))
+branch:      500  base:      500  diff lines: 0
+## JUnit cases (target, name)
+branch:     5593  base:     5593  diff lines: 0
+## case status on branch (uncached run): 5593 pass 
+## case status on base (cached results): 5593 pass 
+## split by configuration on the branch
+darwin_arm64-fastbuild: 343 targets, 4568 cases
+darwin_arm64-fastbuild-ST-*: 157 targets, 1025 cases
+## the engineer's after/junit-cases (4,568 lines) covers 343 targets; architecture_test lines in it: 0
+## changed-source tests: case counts base -> branch
+//feature/trivia/trivia_quiz:outline_matches_contract_test: 3 -> 3
+//tool/l10n_check:workspace_gate_test: 10 -> 10
+//utility/mc_config:bundled_config_test: 1 -> 1
+//feature/trivia/trivia_quiz:architecture_test: 6 -> 6
+//feature/characters/characters_list:architecture_test: 3 -> 3
+all 84 architecture_test: 258 -> 258 cases; targets 84

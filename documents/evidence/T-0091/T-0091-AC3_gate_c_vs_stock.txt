@@ -1,0 +1,12 @@
+# T-0091-AC3 gate (c): the app bundle against stock Flutter 3.47.7 (the oracle since the TL's decision, fix round)
+# stock = `fvm flutter build bundle` in app/mini_client of a clone of the branch, with tool/bazel/config/<env>.json as assets/app_config.json
+# after = the branch's --config=sim .ipa per --//tool/bazel/config:env; before = origin/main f6a8cf2a (rules 0.28.3 / 0.30.2)
+dev AssetManifest: after IDENTICAL to stock (77 lines); before (old rules) differs from stock
+dev FontManifest: after IDENTICAL to stock (30 lines); before (old rules) differs from stock
+dev assets/app_config.json: identical before and after
+e2e AssetManifest: after IDENTICAL to stock (77 lines); before (old rules) differs from stock
+e2e FontManifest: after IDENTICAL to stock (30 lines); before (old rules) differs from stock
+e2e assets/app_config.json: identical before and after
+perf AssetManifest: after IDENTICAL to stock (77 lines); before (old rules) differs from stock
+perf FontManifest: after IDENTICAL to stock (30 lines); before (old rules) differs from stock
+perf assets/app_config.json: identical before and after

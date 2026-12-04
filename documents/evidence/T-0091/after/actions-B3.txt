@@ -1,0 +1,16 @@
+
+DartAnalyze: 500
+DartFix: 500
+DartFormat: 414
+DartImportCheck: 500
+DartKernel: 500
+DartKernelLink: 500
+ExecutableSymlink: 500
+FileWrite: 3414
+FlutterAssets: 343
+FlutterExtractLibraryTags: 343
+RepoMappingManifest: 500
+RunfilesTree: 500
+SourceSymlinkManifest: 500
+Symlink: 343
+TestRunner: 500

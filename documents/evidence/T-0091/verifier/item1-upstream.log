@@ -1,0 +1,40 @@
+## upstream tags -> commits
+rules_dart-v0.38.0 -> 54e90085534562902d88a02af0ce07f019740198
+rules_flutter-v0.42.0 -> 9330ed6eb02f9671da6d0de656fd20d92e2eb858
+## newest tags on each line (by version)
+rules_dart-v0.37.0
+rules_dart-v0.38.0
+rules_dart-v0.39.0
+rules_flutter-v0.41.0
+rules_flutter-v0.42.0
+rules_flutter-v0.43.0
+## ancestor: rules_flutter-v0.42.0 is ancestor of rules_dart-v0.38.0?
+yes
+## rules_flutter floor at the flutter tag
+3:# NOTE: The version field is intentionally omitted. Leaving it unset (the
+6:# The publish.yaml GitHub Action patches in the release version when
+23:module(
+29:# bazel_skylib 1.8.0 is the floor: our macros and ai_rules_dart's BUILD
+33:# suites use `//lib:unittest.bzl`. e2e/min_versions declares this floor;
+34:# ai_rules_dart itself asks for 1.9.2, so a consumer resolves that
+35:# higher version through it (see docs/dependencies.md).
+36:bazel_dep(name = "bazel_skylib", version = "1.8.0")
+39:# ai_rules_dart load `@package_metadata//licenses/rules:license.bzl`,
+41:# `@package_metadata//rules:package_metadata.bzl`. ai_rules_dart
+## rules_dart version at tag
+3:# NOTE: The version field is intentionally omitted. Leaving it unset (the
+6:# The publish-to-bcr GitHub Action patches in the release version when
+14:module(
+20:bazel_dep(name = "bazel_skylib", version = "1.9.2")
+## rules_dart-v0.38.0 archive sha256 (b64): iIKjXYV51ZRqojJjNp2s8zlZZiXtVo/e2j0OAkpccig= ; pinned: iIKjXYV51ZRqojJjNp2s8zlZZiXtVo/e2j0OAkpccig= ; MATCH
+rules_dart-0.38.0
+## diff -r archive/rules_dart-0.38.0 vs git tree rules_dart-v0.38.0:rules_dart
+diff exit 1
+       1
+Only in /tmp/mc-verify-T-0091-scratch/ex-rules_dart/rules_dart-0.38.0/dart/private: prebuilt_tools.json
+## rules_flutter-v0.42.0 archive sha256 (b64): ccKLAvcuIqIkRV2CZHkNFS+HRTg7Czw/3RP3DEnXoiE= ; pinned: ccKLAvcuIqIkRV2CZHkNFS+HRTg7Czw/3RP3DEnXoiE= ; MATCH
+rules_flutter-0.42.0
+## diff -r archive/rules_flutter-0.42.0 vs git tree rules_flutter-v0.42.0:rules_flutter
+diff exit 1
+       1
+Only in /tmp/mc-verify-T-0091-scratch/ex-rules_flutter/rules_flutter-0.42.0/flutter/private: prebuilt_tools.json

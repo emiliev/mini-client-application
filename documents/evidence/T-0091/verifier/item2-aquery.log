@@ -1,0 +1,178 @@
+## B1: aquery deps(//app/mini_client:mini_client_ios) --config=sim -> exit 0
+actions: 1609
+mnemonics:
+ 315 DartKernel
+ 308 CppCompile
+ 292 SwiftPrecompileCModule
+ 145 DartImportCheck
+ 116 CppModuleMap
+  63 RepoMappingManifest
+  62 TemplateExpand
+  54 FileWrite
+  51 CppArchive
+  48 SourceSymlinkManifest
+  48 RunfilesTree
+  35 PyCompile
+  18 ExecutableSymlink
+  15 PythonZipper
+  11 Genrule
+  11 DartCompile
+   8 Symlink
+   7 SwiftCompileModuleInterface
+   7 DartPatchSnapshot
+   6 TranslateBuildInfo
+   2 StoryboardLink
+   2 StoryboardCompile
+   2 ImportedDynamicFrameworkProcessor
+   2 FlutterAssetsToolSnapshot
+   2 FlutterAssetsToolKernel
+   2 DartModuleCompilerSnapshot
+   2 DartModuleCompilerKernel
+   1 SwiftStdlibCopy
+   1 SwiftDumpAST
+   1 SwiftCompile
+   1 SolibSymlink
+   1 ProcessSimulatorEntitlementsFile
+   1 ProcessEntitlementsFiles
+   1 ProcessDEREntitlements
+   1 ProcessAndSign
+   1 ObjcLink
+   1 GenerateCodesigningDossier
+   1 FlutterPlistMerge
+   1 FlutterIOSStubDylib
+   1 FlutterIOSDebugAssets
+   1 FlutterAssets
+   1 DartKernelLink
+   1 CreateCombinedDossierZip
+   1 CppLink
+   1 CompileRootInfoPlist
+   1 CcStrip
+   1 BundleApp
+   1 AssetCatalogCompile
+   1 AppleBundleVersion
+   1 Action
+generator-like mnemonics: 0
+actions whose description/argv names a generator:
+   5 build_runner/build_planner.dart
+   5 build_runner/build_runner.dart
+   5 build_runner/failure.dart
+   5 build_runner/record_use_config.dart
+   5 build_runner/result.dart
+   5 build_runner/tracing_file_system.dart
+1605 freezed.dart
+ 265 freezed_annotation
+  80 freezed_annotation/freezed_annotation.app_debug.tracked.flutter.klib
+   3 freezed_annotation/freezed_annotation.app_debug.tracked.flutter.kmod
+   1 freezed_annotation/freezed_annotation.app_debug.tracked.flutter.kmod.package_config.json
+   1 freezed_annotation/freezed_annotation.app_debug.tracked.flutter.kmod.unused_inputs
+   1 freezed_annotation/freezed_annotation.app_debug.tracked.flutter.kmod.vm_excluded.txt
+ 168 freezed_annotation/freezed_annotation.app_debug.tracked.flutter.koutline
+   4 freezed_annotation/freezed_annotation.dart
+   4 freezed_annotation/freezed_annotation.g.dart
+   3 freezed_annotation/freezed_annotation.klib
+   6 freezed_annotation/freezed_annotation.kmod
+   3 freezed_annotation/freezed_annotation.kmod.package_config.json
+   3 freezed_annotation/freezed_annotation.kmod.unused_inputs
+
+## B3: aquery deps(tests(//...)) --output_groups=+dart_analyze,+dart_format -> exit 0
+actions: 11285
+mnemonics:
+3932 FileWrite
+ 934 DartKernel
+ 683 DartImportCheck
+ 646 DartFix
+ 645 DartAnalyze
+ 519 SourceSymlinkManifest
+ 519 RunfilesTree
+ 519 RepoMappingManifest
+ 507 ExecutableSymlink
+ 504 DartKernelLink
+ 500 TestRunner
+ 474 DartFormat
+ 343 Symlink
+ 343 FlutterExtractLibraryTags
+ 343 FlutterAssets
+ 281 DartAnalyzerSummary
+  86 Genrule
+  10 DartCompile
+   5 DartPatchSnapshot
+   2 FlutterAssetsToolSnapshot
+   2 FlutterAssetsToolKernel
+   2 DartModuleCompilerSnapshot
+   2 DartModuleCompilerKernel
+   2 DartAnalyzerSdkSummary
+   1 DartTestRunnerSnapshot
+generator-like mnemonics: 0
+actions whose description/argv names a generator:
+   5 build_runner/build_planner.dart
+   5 build_runner/build_runner.dart
+   5 build_runner/failure.dart
+   5 build_runner/record_use_config.dart
+   5 build_runner/result.dart
+   5 build_runner/tracing_file_system.dart
+2923 freezed.dart
+1670 freezed_annotation
+   2 freezed_annotation//
+   6 freezed_annotation/freezed_annotation.dart
+ 437 freezed_annotation/freezed_annotation.dart_analyzer_summary.sum
+  81 freezed_annotation/freezed_annotation.flutter.klib
+ 247 freezed_annotation/freezed_annotation.flutter.kmod
+   1 freezed_annotation/freezed_annotation.flutter.kmod.package_config.json
+   1 freezed_annotation/freezed_annotation.flutter.kmod.unused_inputs
+   1 freezed_annotation/freezed_annotation.flutter.kmod.vm_excluded.txt
+ 416 freezed_annotation/freezed_annotation.flutter.koutline
+   6 freezed_annotation/freezed_annotation.g.dart
+   4 freezed_annotation/freezed_annotation.klib
+  13 freezed_annotation/freezed_annotation.kmod
+
+## B4: aquery deps(//...) --config=lint -> exit 0
+actions: 11499
+mnemonics:
+3970 FileWrite
+ 956 DartKernel
+ 688 DartImportCheck
+ 655 DartFix
+ 654 DartAnalyze
+ 522 SourceSymlinkManifest
+ 522 RunfilesTree
+ 522 RepoMappingManifest
+ 507 ExecutableSymlink
+ 504 DartKernelLink
+ 500 TestRunner
+ 482 DartFormat
+ 343 Symlink
+ 343 FlutterExtractLibraryTags
+ 343 FlutterAssets
+ 305 DartAnalyzerSummary
+ 177 Genrule
+  12 DartCompile
+   5 DartPatchSnapshot
+   2 FlutterAssetsToolSnapshot
+   2 FlutterAssetsToolKernel
+   2 DartModuleCompilerSnapshot
+   2 DartModuleCompilerKernel
+   2 DartAnalyzerSdkSummary
+   1 DartTestRunnerSnapshot
+generator-like mnemonics: 0
+actions whose description/argv names a generator:
+   5 build_runner/build_planner.dart
+   5 build_runner/build_runner.dart
+   5 build_runner/failure.dart
+   5 build_runner/record_use_config.dart
+   5 build_runner/result.dart
+   5 build_runner/tracing_file_system.dart
+2935 freezed.dart
+1677 freezed_annotation
+   2 freezed_annotation//
+   6 freezed_annotation/freezed_annotation.dart
+ 441 freezed_annotation/freezed_annotation.dart_analyzer_summary.sum
+  81 freezed_annotation/freezed_annotation.flutter.klib
+ 247 freezed_annotation/freezed_annotation.flutter.kmod
+   1 freezed_annotation/freezed_annotation.flutter.kmod.package_config.json
+   1 freezed_annotation/freezed_annotation.flutter.kmod.unused_inputs
+   1 freezed_annotation/freezed_annotation.flutter.kmod.vm_excluded.txt
+ 416 freezed_annotation/freezed_annotation.flutter.koutline
+   6 freezed_annotation/freezed_annotation.g.dart
+   5 freezed_annotation/freezed_annotation.klib
+  13 freezed_annotation/freezed_annotation.kmod
+

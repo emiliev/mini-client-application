@@ -1,0 +1,20 @@
+
+DartAnalyzerSdkSummary: 1
+DartAnalyzerSummary: 167
+DartCompile: 9
+DartImportCheck: 143
+DartKernel: 111
+DartModuleCompilerKernel: 2
+DartModuleCompilerSnapshot: 2
+DartPatchSnapshot: 5
+ExecutableSymlink: 6
+FileWrite: 19
+FlutterAotMacho: 1
+FlutterAssets: 1
+FlutterAssetsToolKernel: 2
+FlutterAssetsToolSnapshot: 2
+FlutterKernelCompile: 1
+Genrule: 2
+RepoMappingManifest: 16
+RunfilesTree: 16
+SourceSymlinkManifest: 16

@@ -1,0 +1,58 @@
+# Item 4: golden PNGs per package, and the golden test targets (name or tag 'golden')
+   4 feature/characters/characters_list
+   5 feature/comics/comics_details
+   5 feature/discovery/discovery_search
+   7 feature/library/library_reading_list_editor
+  11 feature/store/store_home
+   8 utility/mc_ds_buttons
+  24 utility/mc_ds_cards
+ 232 utility/mc_ds_charts
+  24 utility/mc_ds_feedback
+  56 utility/mc_ds_forms
+ 160 utility/mc_ds_inputs
+  16 utility/mc_ds_layout
+  32 utility/mc_ds_lists
+  24 utility/mc_ds_media
+  72 utility/mc_ds_navigation
+ 128 utility/mc_ds_overlays
+   8 utility/mc_ds_theme
+   8 utility/mc_test_utils
+## golden test targets (18)
+//feature/characters/characters_list:golden_test
+//feature/comics/comics_details:golden_test
+//feature/discovery/discovery_search:golden_test
+//feature/library/library_reading_list_editor:golden_test
+//feature/store/store_home:golden_test
+//utility/mc_ds_buttons:golden_test
+//utility/mc_ds_cards:golden_test
+//utility/mc_ds_charts:golden_test
+//utility/mc_ds_feedback:golden_test
+//utility/mc_ds_forms:golden_test
+//utility/mc_ds_inputs:golden_test
+//utility/mc_ds_layout:golden_test
+//utility/mc_ds_lists:golden_test
+//utility/mc_ds_media:golden_test
+//utility/mc_ds_navigation:golden_test
+//utility/mc_ds_overlays:golden_test
+//utility/mc_ds_theme:golden_test
+//utility/mc_test_utils:golden_test
+## packages with golden PNGs but no golden-named/tagged test target:
+## result of each golden target in the uncached full run (branch-test.log)
+//feature/characters/characters_list:golden_test                         PASSED
+//feature/comics/comics_details:golden_test                              PASSED
+//feature/discovery/discovery_search:golden_test                         PASSED
+//feature/library/library_reading_list_editor:golden_test                PASSED
+//feature/store/store_home:golden_test                                   PASSED
+//utility/mc_ds_buttons:golden_test                                      PASSED
+//utility/mc_ds_cards:golden_test                                        PASSED
+//utility/mc_ds_charts:golden_test                                       PASSED
+//utility/mc_ds_feedback:golden_test                                     PASSED
+//utility/mc_ds_forms:golden_test                                        PASSED
+//utility/mc_ds_inputs:golden_test                                       PASSED
+//utility/mc_ds_layout:golden_test                                       PASSED
+//utility/mc_ds_lists:golden_test                                        PASSED
+//utility/mc_ds_media:golden_test                                        PASSED
+//utility/mc_ds_navigation:golden_test                                   PASSED
+//utility/mc_ds_overlays:golden_test                                     PASSED
+//utility/mc_ds_theme:golden_test                                        PASSED
+//utility/mc_test_utils:golden_test                                      PASSED

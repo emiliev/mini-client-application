@@ -5,9 +5,9 @@ import 'dart:io';
 
 import 'package:test/test.dart';
 
-/// Bazel only (`pure_srcs.txt` is a genrule output): the test runs at the
-/// runfiles root, where the package sits at its workspace path.
-String _path(String rel) => 'feature/store/store_home/$rel';
+/// A path in this package. Bazel only (`pure_srcs.txt` is a genrule output):
+/// the test runs in the package's directory (rules_dart >= 0.29, T-0091).
+String _path(String rel) => rel;
 
 /// One export directive, in either quote style, with an optional `show`.
 final RegExp _export = RegExp(

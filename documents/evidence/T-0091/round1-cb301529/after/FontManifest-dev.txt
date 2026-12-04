@@ -1,0 +1,30 @@
+[
+ {
+  "family": "MaterialIcons",
+  "fonts": [
+   {
+    "asset": "fonts/MaterialIcons-Regular.otf"
+   }
+  ]
+ },
+ {
+  "family": "packages/mc_ds_theme/Inter",
+  "fonts": [
+   {
+    "asset": "packages/mc_ds_theme/assets/fonts/Inter-Regular.ttf"
+   },
+   {
+    "asset": "packages/mc_ds_theme/assets/fonts/Inter-Medium.ttf",
+    "weight": 500
+   },
+   {
+    "asset": "packages/mc_ds_theme/assets/fonts/Inter-SemiBold.ttf",
+    "weight": 600
+   },
+   {
+    "asset": "packages/mc_ds_theme/assets/fonts/Inter-Bold.ttf",
+    "weight": 700
+   }
+  ]
+ }
+]

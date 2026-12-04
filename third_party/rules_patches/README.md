@@ -1,6 +1,13 @@
 # Rules patch queue (plan 03 KD2, T-0024)
 
-Patches against our two pinned forks, applied by `git_override(patches = [...], patch_strip = 1)` in `MODULE.bazel`.
+Patches against our two pinned rule sets, applied by the override's `patches = [...]` (with `patch_strip = 1`) in `MODULE.bazel`.
+
+**Current state (T-0091, ADR-0020):**
+- Both modules are pinned with `archive_override` to the `rules_dart-v0.38.0` and `rules_flutter-v0.42.0` release archives of the `Mivr/ai_rules_dart` monorepo. Each override carries a `# rules_fork:` comment.
+- **The queue is empty.**
+  - `0001` to `0003` left with ADR-0019; their patches are in `documents/upstream/U-D-*`.
+  - `0004` is fixed upstream by `529a3827`; it is kept in `documents/upstream/U-0003-per-target-symlink-staging/patch/`.
+- A new patch is relative to the module directory, `rules_dart/` or `rules_flutter/` (see "To move the pin" below).
 
 - `ai_rules_dart/` and `ai_rules_flutter/` hold `NNNN-<slug>.patch`, one file per commit, in `git format-patch` form. Each patch is exactly one upstream PR draft in `documents/upstream/` (D12).
 - Never hand-edit a patch. Change the fork commit and re-export.

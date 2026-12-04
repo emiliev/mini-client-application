@@ -1,0 +1,2 @@
+Executed 351 out of 500 tests: 500 tests pass.
+test exit=0

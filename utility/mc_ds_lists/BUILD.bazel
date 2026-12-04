@@ -19,6 +19,7 @@ _DEPS = [
 flutter_library(
     name = "mc_ds_lists",
     srcs = glob(["lib/**/*.dart"]),
+    data = ["pubspec.yaml"],
     language_version = _LANG,
     package_name = "mc_ds_lists",
     deps = _DEPS,

@@ -81,6 +81,9 @@ String wiringBuild(
         '    name = "$name",\n'
         '    package_name = _PKG,\n'
         '    srcs = glob(["lib/**/*.dart"]),\n'
+        // The asset tool walks the pubspec graph through each library's own
+        // pubspec (rules_flutter >= 0.31, T-0091, plan 06 delta 23).
+        '    data = ["pubspec.yaml"],\n'
         '    language_version = _LANG,\n'
         '    deps = _DEPS,\n'
         ')\n',

@@ -36,6 +36,7 @@ flutter_library(
     name = "discovery_wiring",
     package_name = _PKG,
     srcs = glob(["lib/**/*.dart"]),
+    data = ["pubspec.yaml"],
     language_version = _LANG,
     deps = _DEPS,
 )

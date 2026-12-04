@@ -1,0 +1,230 @@
+# T-0091-AC3 gate (a): test targets and JUnit cases, before (f6a8cf2a) and after (this branch)
+# D2 (Verifier): cases are read from EVERY bazel-out/*/testlogs directory; the first version of this
+# file read only darwin_arm64-fastbuild (343 targets) and missed the 157 pure-Dart tests under -ST-*.
+
+IDENTICAL  test targets (500)
+IDENTICAL  JUnit cases (target, name, status): 5593
+non-ok cases after: 0
+
+## testlogs directories, before
+  testlogs darwin_arm64-fastbuild: 343 target(s)
+  testlogs darwin_arm64-fastbuild-ST-bdcb722b2755: 157 target(s)
+  targets with a test.xml: 500 of 500; without: 0; in more than one testlogs dir: 0
+## testlogs directories, after
+  testlogs darwin_arm64-fastbuild: 343 target(s)
+  testlogs darwin_arm64-fastbuild-ST-5d9b44f4dbf9: 157 target(s)
+  targets with a test.xml: 500 of 500; without: 0; in more than one testlogs dir: 0
+
+## the tests whose source T-0091 changed (cases after)
+  //utility/mc_config:bundled_config_test: 1 case(s), 1 ok
+  //tool/l10n_check:workspace_gate_test: 10 case(s), 10 ok
+  //feature/trivia/trivia_quiz:outline_matches_contract_test: 3 case(s), 3 ok
+  //feature/trivia/trivia_quiz:architecture_test: 6 case(s), 6 ok
+  //feature/auth/auth_signin:architecture_test: 3 case(s), 3 ok
+
+Executed 0 out of 500 tests: 500 tests pass.
+test exit=0
+
+# T-0091-AC3 gate (c): app bundle per environment
+DIFFERS    AssetManifest.bin decoded, dev (AssetManifest-dev.txt)
+2d1
+< fonts/MaterialIcons-Regular.otf -> [{"asset": "fonts/MaterialIcons-Regular.otf"}]
+31,32c30,77
+< shaders/ink_sparkle.frag -> [{"asset": "shaders/ink_sparkle.frag"}]
+< shaders/stretch_effect.frag -> [{"asset": "shaders/stretch_effect.frag"}]
+---
+> packages/mc_fixtures_media/assets/characters/2.0x/000.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/000.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/001.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/001.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/002.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/002.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/003.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/003.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/004.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/004.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/005.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/005.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/006.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/006.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/007.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/007.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/008.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/008.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/009.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/009.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/010.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/010.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/011.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/011.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/012.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/012.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/013.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/013.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/014.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/014.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/015.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/015.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/016.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/016.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/017.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/017.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/018.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/018.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/019.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/019.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/020.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/020.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/021.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/021.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/022.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/022.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/023.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/023.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/000.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/000.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/001.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/001.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/002.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/002.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/003.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/003.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/004.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/004.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/005.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/005.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/006.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/006.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/007.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/007.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/008.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/008.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/009.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/009.png", "dpr": 3.0}]
+DIFFERS    FontManifest.json, dev (FontManifest-dev.txt)
+2a3,10
+>   "family": "MaterialIcons",
+>   "fonts": [
+>    {
+>     "asset": "fonts/MaterialIcons-Regular.otf"
+>    }
+>   ]
+>  },
+>  {
+21,28d28
+<  },
+<  {
+<   "family": "MaterialIcons",
+<   "fonts": [
+<    {
+<     "asset": "fonts/MaterialIcons-Regular.otf"
+<    }
+<   ]
+IDENTICAL  assets/app_config.json, dev (app_config-dev.json, 8 lines)
+bundle file list, dev (informational; stock manifest names changed upstream):
+  2d1
+  < AssetManifest.bin.json
+  4a4
+  > NativeAssetsManifest.json
+DIFFERS    AssetManifest.bin decoded, e2e (AssetManifest-e2e.txt)
+2d1
+< fonts/MaterialIcons-Regular.otf -> [{"asset": "fonts/MaterialIcons-Regular.otf"}]
+31,32c30,77
+< shaders/ink_sparkle.frag -> [{"asset": "shaders/ink_sparkle.frag"}]
+< shaders/stretch_effect.frag -> [{"asset": "shaders/stretch_effect.frag"}]
+---
+> packages/mc_fixtures_media/assets/characters/2.0x/000.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/000.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/001.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/001.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/002.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/002.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/003.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/003.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/004.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/004.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/005.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/005.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/006.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/006.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/007.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/007.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/008.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/008.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/009.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/009.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/010.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/010.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/011.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/011.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/012.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/012.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/013.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/013.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/014.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/014.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/015.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/015.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/016.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/016.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/017.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/017.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/018.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/018.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/019.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/019.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/020.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/020.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/021.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/021.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/022.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/022.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/023.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/023.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/000.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/000.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/001.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/001.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/002.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/002.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/003.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/003.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/004.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/004.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/005.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/005.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/006.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/006.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/007.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/007.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/008.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/008.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/009.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/009.png", "dpr": 3.0}]
+DIFFERS    FontManifest.json, e2e (FontManifest-e2e.txt)
+2a3,10
+>   "family": "MaterialIcons",
+>   "fonts": [
+>    {
+>     "asset": "fonts/MaterialIcons-Regular.otf"
+>    }
+>   ]
+>  },
+>  {
+21,28d28
+<  },
+<  {
+<   "family": "MaterialIcons",
+<   "fonts": [
+<    {
+<     "asset": "fonts/MaterialIcons-Regular.otf"
+<    }
+<   ]
+IDENTICAL  assets/app_config.json, e2e (app_config-e2e.json, 8 lines)
+bundle file list, e2e (informational; stock manifest names changed upstream):
+  2d1
+  < AssetManifest.bin.json
+  4a4
+  > NativeAssetsManifest.json
+DIFFERS    AssetManifest.bin decoded, perf (AssetManifest-perf.txt)
+2d1
+< fonts/MaterialIcons-Regular.otf -> [{"asset": "fonts/MaterialIcons-Regular.otf"}]
+31,32c30,77
+< shaders/ink_sparkle.frag -> [{"asset": "shaders/ink_sparkle.frag"}]
+< shaders/stretch_effect.frag -> [{"asset": "shaders/stretch_effect.frag"}]
+---
+> packages/mc_fixtures_media/assets/characters/2.0x/000.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/000.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/001.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/001.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/002.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/002.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/003.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/003.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/004.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/004.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/005.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/005.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/006.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/006.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/007.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/007.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/008.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/008.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/009.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/009.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/010.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/010.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/011.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/011.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/012.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/012.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/013.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/013.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/014.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/014.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/015.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/015.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/016.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/016.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/017.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/017.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/018.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/018.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/019.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/019.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/020.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/020.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/021.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/021.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/022.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/022.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/2.0x/023.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/2.0x/023.png", "dpr": 2.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/000.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/000.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/001.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/001.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/002.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/002.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/003.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/003.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/004.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/004.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/005.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/005.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/006.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/006.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/007.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/007.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/008.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/008.png", "dpr": 3.0}]
+> packages/mc_fixtures_media/assets/characters/3.0x/009.png -> [{"asset": "packages/mc_fixtures_media/assets/characters/3.0x/009.png", "dpr": 3.0}]
+DIFFERS    FontManifest.json, perf (FontManifest-perf.txt)
+2a3,10
+>   "family": "MaterialIcons",
+>   "fonts": [
+>    {
+>     "asset": "fonts/MaterialIcons-Regular.otf"
+>    }
+>   ]
+>  },
+>  {
+21,28d28
+<  },
+<  {
+<   "family": "MaterialIcons",
+<   "fonts": [
+<    {
+<     "asset": "fonts/MaterialIcons-Regular.otf"
+<    }
+<   ]
+IDENTICAL  assets/app_config.json, perf (app_config-perf.json, 7 lines)
+bundle file list, perf (informational; stock manifest names changed upstream):
+  2d1
+  < AssetManifest.bin.json
+  4a4
+  > NativeAssetsManifest.json
+
+# lockfile
+before: lockfile lines: 23840
+after:  lockfile lines: 1600

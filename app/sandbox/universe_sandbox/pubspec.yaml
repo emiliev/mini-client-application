@@ -32,8 +32,9 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  # Pub / IDE mode only (`flutter run`): `tool/ide_sync --env <env>` writes
-  # this git-ignored file. Bazel never reads this list: it bundles
-  # assets/app_config.json from //tool/bazel/config:app_config (BUILD.bazel).
+  # Bazel bundles what this section names (rules_flutter >= 0.31, T-0091):
+  # assets/app_config.json is the env-selected copy of //tool/bazel/config:app_config
+  # (`pubspec_srcs` in BUILD.bazel). For `flutter run`, `tool/ide_sync --env <env>`
+  # writes the same path as a git-ignored file.
   assets:
     - assets/app_config.json
