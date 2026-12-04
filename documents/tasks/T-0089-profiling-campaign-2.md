@@ -100,6 +100,11 @@ Clean builds ×3 for B1 (arms D and T), B2, B3 (arms D and T) and B4, plus the b
     - Against v4, the recorded smokes score precision and recall 1.0 in 43 of 44 cells; the 44th is the first E03A, which was superseded and re-checked ([evidence](../evidence/T-0089/step0-minimality-v4.txt)). Every null build after a revert executed 0 spawns.
     - E01A and E03A reach `FlutterAotMacho` on B2 under both pins.
     - On `NEW`, `DartModuleCompilerKernel/Snapshot` and `FlutterAssetsToolKernel/Snapshot` are one-shot tool builds on external labels, so they are never in a first-party rebuilt set.
+  - **Dry run of rows 1 to 4** (counts only, one pair each; [evidence](../evidence/T-0089/step0-dry-run-phase2.txt)):
+    - Both clones built every cell. Each record carries its built commit.
+    - No cell failed and no repeat was discarded.
+    - Null builds executed 0 spawns on both trees.
+    - Spawn counts, OLD against NEW: B1 clean 672 / 516; B2 154 on NEW; B3 4,594 / 4,454; B4 4,476 / 4,299; B1 E04 102 / 91; B3 E04 1,320 / 1,263.
   - **Classes.** `module_compiler` (the ~1 GiB singleplex kernel worker), `format_worker`, `kernel_link`, `tool_build` and `assets_tool`; `jspawnhelper` belongs to the Bazel server. All are placed before `dart_other`, so the old pins classify as before. On `NEW`, `other` is under 0.7 % of peak bytes in every cell and `dart_other` at most 5 MB.
   - **`regen-check --tree f35ec4eb`** passed: regeneration took 21 s per variant (51 s the first time). [Log](../evidence/T-0089/step0-regen-check-new-f35ec4e.log).
   - **`appmem` proof on `NEW`** ([evidence](../evidence/T-0089/appmem-proof-new/README.txt)): the new rules' app launches and walks all 8 steps, and the assets and fonts render. The simulator was deleted.
@@ -128,7 +133,7 @@ Clean builds ×3 for B1 (arms D and T), B2, B3 (arms D and T) and B4, plus the b
 - Rows 1 to 4 replace the lost "before" point.
 - Rows 7 to 10 run on `NEW` with the v4 bounds.
 - The worker sweep (item 10, AC3) is designed after row 4. Under the new pins it should vary `--worker_max_instances=DartKernel` (singleplex) and `DartFormat`, not the multiplex flag ([evidence](../evidence/T-0089/step0-budget16-on-new-pins.txt)).
-- Every timed `run` refuses without `--tree`, and every timed run refuses while another Bazel server or simulator exists. On 2026-12-04 a server on the TL worktree's default output base was alive (pid 59699, workspace `orca/workspaces/mini-client/tang`): it must be shut down before a window.
+- Every timed `run` refuses without `--tree`, and every timed run refuses while another Bazel server or simulator exists. During step 0 a server on the TL worktree's default output base was alive (pid 59699, workspace `orca/workspaces/mini-client/tang`, not started by `tool/perf`); it had exited by the end of step 0. Check `ps` for any `A-server.jar` before a window.
 - The dev-session and app-memory tools make their own simulator and delete it, also on SIGTERM.
 - If a job is killed, run `run_matrix.py revert-all` and re-run with a new `--run-id`; a re-run with the same id discards the old clone's edit state.
 
