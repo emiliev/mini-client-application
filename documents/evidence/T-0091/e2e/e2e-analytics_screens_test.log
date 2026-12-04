@@ -1,11 +1,11 @@
 # e2e_ios.sh: T-0091 engineer on mc-T-0091-engineer-955 (D8FC2271-92BA-4D57-AD76-CD62B2C83500)
-# cwd: /tmp/mc-T-0091-engineer-proj/app/mini_client
+# cwd: <tmp>
 # SCREENSHOT_DIR=/var/folders/fj/1dh73k217x5gx70k2qwdlzr80000gn/T//e2e_ios.hyhSTB/screenshots/1-analytics_screens_test
 $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/analytics_screens_test.dart -d D8FC2271-92BA-4D57-AD76-CD62B2C83500
 
 # e2e_ios.sh: uninstalled com.emiliev.miniclient
 # --- runner output ---
-Resolving dependencies in `/private/tmp/mc-T-0091-engineer-proj`...
+Resolving dependencies in `<tmp>
 Downloading packages...
   _fe_analyzer_shared 103.0.0 (111.0.0 available)
   analyzer 13.3.0 (14.7.0 available)
@@ -20,7 +20,7 @@ Downloading packages...
   test 1.31.1 (1.33.0 available)
   test_api 0.7.12 (0.7.15 available)
   test_core 0.6.18 (0.6.21 available)
-Got dependencies in `/private/tmp/mc-T-0091-engineer-proj`!
+Got dependencies in `<tmp>
 13 packages have newer versions incompatible with dependency constraints.
 Try `flutter pub outdated` for more information.
 Running Xcode build...                                          
@@ -49,3 +49,5 @@ SCREENSHOT_WRITTEN /var/folders/fj/1dh73k217x5gx70k2qwdlzr80000gn/T//e2e_ios.hyh
 SCREENSHOT_WRITTEN /var/folders/fj/1dh73k217x5gx70k2qwdlzr80000gn/T//e2e_ios.hyhSTB/screenshots/1-analytics_screens_test/02_characters_list.png (406877)
 SCREENSHOT_WRITTEN /var/folders/fj/1dh73k217x5gx70k2qwdlzr80000gn/T//e2e_ios.hyhSTB/screenshots/1-analytics_screens_test/03_back_to_home.png (341307)
 All tests passed.
+
+# exit code: 0

@@ -1,3 +1,5 @@
 # simctl list devices, before vs after the e2e run and the boot check
-IDENTICAL (38 lines): no shared simulator changed, none left behind
+28a29
+>     mc-T-0089-perf (BADAD032-228B-4459-9271-4C7AB18F74A7) (Booted) 
 simulators named mc-T-0091* now: 0
+Note: the one added line is mc-T-0089-perf, another agent's simulator (T-0089) created while this run was going; T-0091 created only mc-T-0091-engineer-<pid> (e2e) and mc-T-0091-engineer (boot check), both deleted. No pre-existing simulator changed.
