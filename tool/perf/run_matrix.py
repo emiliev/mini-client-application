@@ -1088,8 +1088,13 @@ def ab_summary(records, control=AB_CONTROL, limit=AB_CONTROL_LIMIT, invocation=N
         got = out["cells"].get(cell, {}).get("wall_precise_s", {}).get("n", 0)
         if got < want:
             out["short"][cell] = {"pairs": got, "requested": want}
-    ctrl = out["cells"].get("%s-%s" % control, {}).get("wall_precise_s")
-    if ctrl is None:
+    ctrl = out["cells"].get("%s-%s" % control, {}).get("wall_precise_s") if control else None
+    if control is None:
+        # A rules migration touches every cell, the control included: no control rule applies.
+        out["verdict"] = ("inconclusive (fewer pairs than requested: %s)" % ", ".join(
+            "%s %d/%d" % (c, v["pairs"], v["requested"]) for c, v in sorted(out["short"].items()))
+            if out["short"] else "complete (no control cell: every cell may move)")
+    elif ctrl is None:
         out["verdict"] = "inconclusive (no control pairs)"
     elif abs(ctrl["geomean"] - 1.0) > limit:
         out["verdict"] = "inconclusive (control %s-%s moved %+.1f %%)" % (
@@ -1145,7 +1150,7 @@ AB_MAX_ATTEMPTS = 3
 
 def run_ab(run, perf_lock, base_ref, builds=("B1", "B3"), edit_ids=("E01", "E03", "E07"), pairs=4,
            clean_pairs=2, branch_ref="HEAD", clone_fn=clone_at, max_attempts=AB_MAX_ATTEMPTS,
-           null_pairs=0, nr_pairs=0, clean_cells=None):
+           null_pairs=0, nr_pairs=0, clean_cells=None, control=AB_CONTROL):
     """ABBA A/B between two checkouts (A = `base_ref`, B = `branch_ref`), separate output bases.
 
     Incremental cells: one warm server per side and build kind, a warm-up variant per edit, then
@@ -1202,8 +1207,8 @@ def run_ab(run, perf_lock, base_ref, builds=("B1", "B3"), edit_ids=("E01", "E03"
     try:
         for build in builds:
             eids = [x for x in edit_ids if build in editsmod.EDITS[x].builds]
-            if build == AB_CONTROL[0] and AB_CONTROL[1] not in eids:
-                eids.append(AB_CONTROL[1])
+            if control and build == control[0] and control[1] not in eids:
+                eids.append(control[1])
             bzs = {s: Bazel(OB_PREFIX + "%s-ab%s-%s" % (run.id, s, build), roots[s]) for s in roots}
             if hasattr(perf_lock, "own_output_bases"):
                 for bz in bzs.values():
@@ -1293,7 +1298,7 @@ def run_ab(run, perf_lock, base_ref, builds=("B1", "B3"), edit_ids=("E01", "E03"
             rm_tree(os.path.dirname(roots[s]))
     with open(run.results_path) as f:
         summary = ab_summary([json.loads(ln) for ln in f if ln.strip()], invocation=run.invocation,
-                             requested=requested)
+                             requested=requested, control=control)
     run.record({"cell": "AB-summary", "summary": summary})
     return summary
 
@@ -1700,6 +1705,9 @@ def main(argv=None):
     b.add_argument("--clean", nargs="*", default=None, metavar="BUILD:ARM",
                    help="clean cells, e.g. B1:D B1:T B2:D (default: arm D of --builds)")
     b.add_argument("--clean-pairs", type=int, default=2, help="ABBA pairs per clean cell (>= 2)")
+    b.add_argument("--no-control", action="store_true",
+                   help="no control cell (old against new rules: every cell may move); the verdict "
+                        "then only checks that every cell has its pairs")
     b.add_argument("--smoke", action="store_true", help="untimed: proves the tooling only")
     b.add_argument("--counts-only", action="store_true")
     b.add_argument("--shared-machine", action="store_true")
@@ -1720,7 +1728,8 @@ def main(argv=None):
                                  "base_ref": a.base, "branch_ref": a.head, "builds": a.builds,
                                  "edit_ids": a.edits, "pairs": a.pairs, "clean_pairs": a.clean_pairs,
                                  "null_pairs": a.null_pairs, "nr_pairs": a.nr_pairs,
-                                 "clean_cells": clean})
+                                 "clean_cells": clean,
+                                 "control": None if a.no_control else AB_CONTROL})
         except lockmod.LockBusy as e:
             print("REFUSED: %s" % e, file=sys.stderr)
             return 2

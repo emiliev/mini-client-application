@@ -129,6 +129,13 @@ class AbSummaryTest(unittest.TestCase):
         self.assertTrue(rm.ab_summary(rs, requested={"B1-E11": 1, "B1-E03": 1})["verdict"]
                         .startswith("conclusive"))
 
+    def test_T_0089_AC1_old_against_new_rules_runs_without_a_control_cell(self):
+        rs = [rec("B1-C", 0, "A", 60.0), rec("B1-C", 0, "B", 35.0)]
+        s = rm.ab_summary(rs, control=None, requested={"B1-C": 1})
+        self.assertTrue(s["verdict"].startswith("complete (no control"), s["verdict"])
+        s = rm.ab_summary(rs, control=None, requested={"B1-C": 2})
+        self.assertTrue(s["verdict"].startswith("inconclusive (fewer pairs"), s["verdict"])
+
     def test_T_0089_AC1_timing_invalid_records_give_counts_never_ratios(self):
         rs = [rec("B1-E11", 0, "A", 4.0, valid=False, spawns=5),
               rec("B1-E11", 0, "B", 2.0, valid=False, spawns=4)]
@@ -227,6 +234,11 @@ class AbRunTest(TempPrefix):
         n = [r["ab"]["side"] for r in recs if r.get("ab", {}).get("cell") == "B1-N" and "stats" in r]
         self.assertEqual(n, ["A", "B", "B", "A"])
         self.assertEqual(set(s["short"]), set())
+
+    def test_T_0089_AC1_no_control_adds_no_control_cell(self):
+        _run, s, recs = self.run_ab(control=None)
+        self.assertNotIn("B1-E11", {r["ab"]["cell"] for r in recs if r.get("ab")})
+        self.assertTrue(s["verdict"].startswith("complete"), s["verdict"])
 
     def test_T_0089_AC1_failed_clone_is_cleaned_up_and_fails_the_cell(self):
         made = []

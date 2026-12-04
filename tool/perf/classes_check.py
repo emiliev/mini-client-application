@@ -33,7 +33,12 @@ def peak_split(cell_dir, classes):
     with open(os.path.join(cell_dir, "stats.json")) as f:
         st = json.load(f)
     argv = {}
-    for p in st.get("top_processes", []):
+    peaks_path = os.path.join(cell_dir, "peaks.json")
+    extra = []
+    if os.path.exists(peaks_path):
+        with open(peaks_path) as f:
+            extra = json.load(f).get("other_processes", [])
+    for p in st.get("top_processes", []) + extra:
         argv[p["pid"]] = p.get("argv", "")
     per_t = {}
     with gzip.open(os.path.join(cell_dir, "samples.csv.gz"), "rt") as f:
@@ -44,7 +49,9 @@ def peak_split(cell_dir, classes):
     t_peak = max(per_t, key=lambda t: sum(fp for _p, _c, fp in per_t[t]))
     split, other, used = {}, [], set()
     for pid, cls, fp in per_t[t_peak]:
-        if pid in argv:
+        # The sampler classified with the full argv; the kept argv is cut at 300 characters, so it
+        # only re-classifies what the sampler left in `other` (a new table's patterns).
+        if cls == "other" and pid in argv:
             cls = samplermod.classify(argv[pid], classes)
         split[cls] = split.get(cls, 0) + fp
         used.add(cls)

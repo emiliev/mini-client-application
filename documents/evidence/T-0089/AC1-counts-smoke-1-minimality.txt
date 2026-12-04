@@ -1,0 +1,23 @@
+# T-0089-AC1: counts smoke, run T0089-counts-smoke-1 (--counts-only --shared-machine: counts only, no timing)
+# tree origin/main f9c92c37 (private clone), bounds tool/perf/bounds/old-pins-f9c92c3.json sha256 c487da5199fd74e1a2553f25eb891208c844c457e774fba91af6448168a23ae7
+# One measured variant per edit. K4 against the bounds intersected with the spawns the series clean build executed (report.minimality_demanded).
+# E03A here is the first version (Result.fromAsync, unreachable in the app): superseded by c9b71a7b (Success.fold).
+cell | spawns | regen s (untimed) | O | E_lo | precision | recall | missing
+B2-D-E01 | 3 | - | 2 | 2 | 1.00 | 1.00 | []
+B2-D-E01A | 6 | - | 5 | 4 | 1.00 | 1.00 | []
+B2-D-E03 | 3 | - | 3 | 2 | 1.00 | 1.00 | []
+B2-D-E03A | 3 | - | 3 | 4 | 1.00 | 0.50 | [['FlutterAotMacho', '//app/mini_client:mini_client_app'], ['FlutterIOSRetagDylib', '//app/mini_client:__mini_client_ios_app_framework']]
+B2-D-E07 | 6 | 21.477 | 5 | 2 | 1.00 | 1.00 | []
+B2-D-E09 | 6 | 19.783 | 5 | 2 | 1.00 | 1.00 | []
+B1-D-E01 | 6 | - | 5 | 5 | 1.00 | 1.00 | []
+B1-D-E03 | 6 | - | 5 | 5 | 1.00 | 1.00 | []
+B1-D-E07 | 7 | 42.591 | 6 | 5 | 1.00 | 1.00 | []
+B1-D-E09 | 6 | 49.74 | 5 | 5 | 1.00 | 1.00 | []
+B3-D-E01 | 45 | - | 44 | 6 | 1.00 | 1.00 | []
+B3-D-E03 | 660 | - | 657 | 5 | 1.00 | 1.00 | []
+B3-D-E07 | 75 | 28.889 | 74 | 6 | 1.00 | 1.00 | []
+B3-D-E09 | 45 | 27.236 | 44 | 6 | 1.00 | 1.00 | []
+B3-D-E13 | 5 | 25.958 | 5 | 4 | 1.00 | 1.00 | []
+B2-D-restored: null build after the revert executed 0 spawns; built f9c92c3735ca330c5d5e9dc94bd8d447b1c0837f
+B1-D-restored: null build after the revert executed 0 spawns; built f9c92c3735ca330c5d5e9dc94bd8d447b1c0837f
+B3-D-restored: null build after the revert executed 0 spawns; built f9c92c3735ca330c5d5e9dc94bd8d447b1c0837f
