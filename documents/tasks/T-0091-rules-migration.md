@@ -60,3 +60,52 @@
   - `rules_flutter-v0.42.0` declares an `ai_rules_dart` floor of 0.37.0. Upstream `main` (`ec6bcf42`) raises it to 0.38.0, so this pair is what upstream CI builds.
   - From plan 06's target `e82c860a` to this one: 13 commits, **0 breaking**. They are the kernel library-digest work, which folds plan 06 M5 in, and a worker that keeps a big module (`8212b12d`).
   - Branched from `origin/main` `cb301529`, which is the "before" for gates (a) and (c) and for the action counts.
+- 2026-12-04 (Engineer):
+  - **Before** collected on a clone of `cb301529`: test targets, JUnit cases, bundle manifests for dev, e2e and perf, action counts for B1 to B4, and the lock.
+  - **Migration:**
+    - pins on `archive_override`, with an empty queue (`0004` moved to U-0003's folder);
+    - the lock regenerated;
+    - consumer preset and `budget16`;
+    - fonts and assets through pubspecs;
+    - `pubspec.yaml` in `data` of all 98 `flutter_library` targets (`buildgen` templates, bricks, a script for the hand-written files);
+    - 66 path-dependent tests: the emitters plus a regeneration of all 64 modules; the 8 exemplars, 8 skeleton outputs and `trivia_quiz` edited by hand.
+  - **Gates:**
+    - a full `test //...` passes;
+    - the TL merge gates pass (on a clone of `571ee470`);
+    - the local `ci.sh` passes, 11/11;
+    - e2e 24/24 on a private simulator, and the Bazel-built app boots on `mc-T-0091-engineer`, created and deleted by the task.
+  - **Gate (c) deviates by design:** the app's `AssetManifest` now equals stock `flutter build bundle`'s; `origin/main`'s did not.
+  - **U-0001 re-tested:** still open, in a wider form (`dart_build_runner`).
+
+## Outcome
+- **Status:** READY for TL review (`/code-review`), a narrow Opus Verifier and the CI run (gate g). Wave 5 had not merged at hand-off.
+  - When it merges: merge `origin/main`, then run `bash` over the regeneration (`mcgen gen` for all modules, `mcgen wire`, `mcgen buildgen`), then `tool/checks/T-0091-AC3_library_pubspec_data.sh`, then the gates.
+  - The templates and emitters cover new modules. A wave-5 module from the ST or developer skeleton gets the new helper, because the skeleton emitter is fixed.
+- **Target:** `rules_dart-v0.38.0` (`54e90085`) and `rules_flutter-v0.42.0` (`9330ed6e`), with `archive_override`. The `git_override` fallback was not needed.
+
+| AC | Evidence (`documents/evidence/T-0091/`) |
+|---|---|
+| T-0091-AC1 | Log above. Plan 06 header note, and §2 rows 23 to 25 (13 commits after `e82c860a`, 0 breaking) |
+| T-0091-AC2 | `T-0091-AC2_rules_fork.txt`: `check` and `status` pass on the new pins with an empty queue. With a clone of the monorepo, it shows that the commit and subdir exist and that the URL tag is the commit. No `.bazelrc.user` exists |
+| T-0091-AC3 (a) | `T-0091-AC3_gates_a_c_compare.txt`: 429 test targets and 4,289 JUnit cases (target, name, status) are IDENTICAL to `cb301529`'s, and all pass (`before/`, `after/`, split `junit-cases.part-*` with SHA-256) |
+| T-0091-AC3 (b) | `T-0091-AC3_gate_b_goldens.txt`: 0 golden or PNG files changed; 18 golden targets pass |
+| T-0091-AC3 (c) | `T-0091-AC3_gates_a_c_compare.txt` and `T-0091-AC3_gate_c_vs_stock.txt`. `app_config.json` is identical for dev, e2e and perf. `FontManifest` holds the same families, now in stock order. `AssetManifest` **differs from `origin/main`** but **equals stock Flutter 3.47.7 `flutter build bundle`** (77 keys). The old rules' own copy differed from stock in two ways: it left out the `2.0x/` and `3.0x/` files as their own keys, and it listed MaterialIcons and the two framework shaders. The bundled files are the same set, except that `AssetManifest.bin.json` is gone and `NativeAssetsManifest.json` is new, as in stock. See F-0091 §3 |
+| T-0091-AC3 (d) | `gates/gen_check_all.log` (`tool/gen.sh --check --all` passes). `after/generator-actions.txt`: 0 generator mnemonics. `query kind(dart_build_runner\|l10n\|codegen\|build_runner)` and `attr(name, _gen_l10n)` are empty; there is no `l10n.yaml` |
+| T-0091-AC3 (e) | `gates/`: `wire`, `buildgen`, `checkall`, `lintall`, `fixtures` and `gencheck` (`gen --check` for every module) all exit 0. Also `tool/checks/T-0091-AC3_library_pubspec_data.sh` (98 of 98; the negative control fails, naming the library) |
+| T-0091-AC4 | `e2e/e2e-summary.md` (24/24 PASS, private simulator `mc-T-0091-engineer-<pid>`, deleted); `e2e/simctl-diff.txt` (before and after IDENTICAL); `boot/boot.txt` and `boot/boot-dev.png` (the Bazel `--config=sim` app is installed on `mc-T-0091-engineer`, runs after 12 s and shows home with Inter and `env=dev`; the simulator is deleted) |
+| T-0091-AC5 | Pending: the TL pushes the branch. The local run of the same script is `ci-local/summary.md` (11/11 PASS, warm caches) |
+| T-0091-AC6 | ADR-0020 Accepted; ADR-0008 and plan 03 KD1, KD2 and KD7 marked; `third_party/rules_patches/README.md`; U-0001 (re-tested: **still open**, `repro/run_v038.sh` and `evidence-v038.txt`), U-0002 (obsolete), U-0003 (fixed upstream, patch kept); U-D-* (obsolete); F-0091; `T-0091-AC6_action_counts.md` (B1 9,853 → 1,617, B2 4,239 → 482, B3 124,427 → 8,466, B4 157,359 → 9,913 actions; the lock 23,840 → 1,600 lines) |
+
+- **Test targets:** none added, removed or renamed (429 = 429). These test sources changed, each without weakening the test:
+  - 64 `*/architecture_test`: the `_path` helper is package-relative. Tests now run in their package's directory (row 24).
+  - `trivia_quiz:architecture_test` also: its R7 check matches `/test/unit/` against `'/'+path`, because paths are now package-relative.
+  - `trivia_quiz:outline_matches_contract_test`: reads from `$TEST_SRCDIR/_main`.
+  - `l10n_check:workspace_gate_test`: `setUpAll` returns to the runfiles root.
+  - `mc_config:bundled_config_test`: resolves `$(rootpath)` from `$TEST_SRCDIR/_main`.
+  - The hand-changed tests pass 20 of 20 uncached runs (`T-0091-flake-20x.txt`).
+- **New check:** `tool/checks/T-0091-AC3_library_pubspec_data.sh`.
+- **Pending items for the TL:**
+  - (1) Wire the T-0091 pubspec check into `tl_merge_gates.sh` or CI, so a new hand-written Flutter package cannot drop its assets silently.
+  - (2) Plan 04 §7.2 still lists the removed codegen worker caps (owned by P4). Campaign 2 should calibrate caps for `DartModuleCompiler*` and `FlutterAssetsTool*`.
+  - (3) For a future rules bump, gate (c) should compare against stock `fvm flutter build bundle` (F-0091).
+  - (4) The `--config=profile` `%workspace%` errors (T-0088) are unchanged.
