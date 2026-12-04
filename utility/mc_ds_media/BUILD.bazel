@@ -17,6 +17,7 @@ _DEPS = [
 flutter_library(
     name = "mc_ds_media",
     srcs = glob(["lib/**/*.dart"]),
+    data = ["pubspec.yaml"],
     language_version = _LANG,
     package_name = "mc_ds_media",
     deps = _DEPS,

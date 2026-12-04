@@ -22,6 +22,7 @@ _DEPS = [
 flutter_library(
     name = "mc_analytics",
     srcs = glob(["lib/**/*.dart"]),
+    data = ["pubspec.yaml"],
     language_version = _LANG,
     package_name = _PKG,
     deps = _DEPS,

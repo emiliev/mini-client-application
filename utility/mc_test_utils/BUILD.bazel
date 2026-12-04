@@ -33,6 +33,7 @@ flutter_library(
     name = "mc_test_utils",
     testonly = True,
     srcs = glob(["lib/**/*.dart"]),
+    data = ["pubspec.yaml"],
     language_version = _LANG,
     package_name = "mc_test_utils",
     deps = _DEPS,

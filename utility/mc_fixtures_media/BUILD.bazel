@@ -19,7 +19,11 @@ flutter_library(
     name = "mc_fixtures_media",
     package_name = "mc_fixtures_media",
     srcs = glob(["lib/**/*.dart"]),
-    assets = [":asset_files"],
+    # The pubspec's `flutter: assets:` names these; the asset tool reads both (rules_flutter >= 0.31).
+    data = [
+        "pubspec.yaml",
+        ":asset_files",
+    ],
     language_version = _LANG,
     deps = _DEPS,
 )

@@ -14,6 +14,7 @@ _DEPS = [
 flutter_library(
     name = "mc_ds_feedback",
     srcs = glob(["lib/**/*.dart"]),
+    data = ["pubspec.yaml"],
     language_version = "3.13",
     package_name = "mc_ds_feedback",
     deps = _DEPS,

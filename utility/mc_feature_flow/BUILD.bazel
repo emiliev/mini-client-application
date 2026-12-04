@@ -16,6 +16,7 @@ _DEPS = [
 flutter_library(
     name = "mc_feature_flow",
     srcs = glob(["lib/**/*.dart"]),
+    data = ["pubspec.yaml"],
     language_version = "3.13",
     package_name = "mc_feature_flow",
     deps = _DEPS,

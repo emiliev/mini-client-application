@@ -7,6 +7,15 @@ import 'package:test/test.dart';
 /// The gate: every ARB set in the workspace (the `arbs` filegroups listed in
 /// this package's BUILD.bazel `workspace_gate_test` data) is complete.
 void main() {
+  // The gate reads the workspace layout from the runfiles root. A test runs in
+  // its package's directory under rules_dart >= 0.29 (T-0091), so go back up.
+  setUpAll(() {
+    final srcdir = Platform.environment['TEST_SRCDIR'];
+    if (srcdir != null) {
+      Directory.current = '$srcdir/_main';
+    }
+  });
+
   test('T-0025-AC3 the workspace ARB sets are complete (gate)', () {
     final root = Directory.current.path;
     final arbs = Directory(root)
