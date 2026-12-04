@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Status | Started by the TL (clean cells done, F-0089); the rest is **Queued**: it waits for the PO's decision on the rules migration (plan 06) and for a crew slot |
-| Owner | Tech Lead for the timed windows; crew: Engineer (Opus) for the harness changes and the runtime measurements |
+| Status | In Progress: clean cells and four growth points done by the TL (F-0089); **harness work started 2026-12-04**; the timed matrix runs after T-0091 merges |
+| Owner | crew: Engineer (Opus, worktree) for the harness and the runtime measurements; the Tech Lead opens the timed windows |
 | Verification | ADR-0015: `/code-review`, TL merge gates (harness unit tests). The numbers are evidence |
 | Branch | `fleet/T-0089-profiling-campaign-2` (not created yet) |
 | Created | 2026-12-03 |
@@ -50,3 +50,40 @@ Clean builds ×3 for B1 (arms D and T), B2, B3 (arms D and T) and B4, plus the b
 - 2026-12-03 (TL): growth point 2 after T-0087 wave 2 (100 packages): F-0089 §Growth point 2, with the first exponents over three sizes. App builds 0.36 to 0.44, tests 0.66 (arm D) and 1.02 (arm T), lint 1.11; memory flat.
 - 2026-12-03 (TL): growth point 3 after T-0087 wave 3 (114 packages): F-0089 §Growth point 3. Four sizes: app builds 0.39 to 0.48, tests 0.55 (arm D) and 0.95 (arm T), lint 1.01; memory flat.
 - 2026-12-03 (TL): growth point 4 after wave 4 (124 packages) is partial: B1 clean 58.4 s and 4.1 GiB, null build 0.30 s. The Mac was unplugged at 23:16 and restarted; B2, B3 and B4 were not measured at this size.
+- 2026-12-04 (TL): **a perf window was lost to a TL mistake.** The "before" point on the 144-package tree was started at 09:26 in the TL worktree; at 09:26:48 a `/code-review` of T-0091 checked that branch out in the same worktree, so the run measured the migration branch (124 packages, new rules) from then on. The run is renamed `INVALID-20261204T0930-mixed-tree` and is not used.
+  - **Rules for the rest of the campaign:**
+    - perf windows run from a dedicated worktree that nothing else uses;
+    - no review or gate run is started in the measured worktree;
+    - "before" (the last commit on the old pins) and "after" (the migration merge) are measured back to back in one window, interleaved, since both trees stay in git.
+  - **Unplanned preview, not a result:** the repeats that ran entirely on the migration branch `cb55832a` (124 packages, `rules_dart-v0.38.0` / `rules_flutter-v0.42.0`, quiet machine, AC) were B1 clean 34.8 and 34.7 s with a 3.0 GiB peak (the old rules at the same package count: 58.4 s, 4.1 GiB); B2 clean 22.0 s ×3 with 1.7 GiB; B4 clean 59.6 s with 7.2 GiB, n = 1 (the old rules at 114 packages: 98.6 s, 10.7 GiB). The trees differ in more than the rules, so the controlled comparison is still to do.
+
+## Update 2026-12-04 (TL): the order of work, after the PO's decision
+The PO: "Complete wave 5, then bump rules to latest available version. Then stop and start working on the profiling." Wave 5 is merged (144 packages, 84 features, 500 tests). The migration (T-0091) is in its fix round. So campaign 2 measures **the old pins against the new pins on the same tree**, and then profiles the new-rules tree in depth.
+
+**Phase 1, now (no timed runs; other work is building):**
+1. **Fix the `ab` mode (P-135)** before anything relies on it:
+   - `--shared-machine` must probe the perf lock and refuse when another run holds it;
+   - the summary pairs only records of this invocation;
+   - a contaminated repeat is re-measured with a fresh variant, and a cell with fewer pairs than requested is inconclusive;
+   - `run --cells ab` without options is rejected with a clear message;
+   - a failed clone is cleaned up and reported as a failed cell.
+2. **Isolation by construction.** A timed run never measures the checkout people work in. The `ab` mode already builds from two private clones; give clean, null and series cells the same option (`--tree <git ref>`: the runner makes its own clone of that ref under a run-owned directory, builds there, and removes it). Record the commit of the tree actually built in every record, read from the clone, and fail the run if it differs from the ref asked for. _Reason: on 2026-12-04 a review checked another branch out in the TL worktree during a window, and the run measured the wrong tree._
+3. **Edits on a tree with committed generated code.** An edit to a generator input (E07 freezed field, E09 ARB string, E13 `.feature`) applies the source edit **and** runs `tool/gen.sh <package>`; the regeneration is timed and reported separately from the build. Revert restores the generated files too; apply then revert stays byte-identical.
+4. **Expected rebuilt sets for a tree without codegen**, with P-132 (b)'s corrections. Write them for the old rules now, and for the new rules once T-0091 is on `main` (new mnemonics: `DartModuleCompilerKernel`, `DartModuleCompilerSnapshot`, `FlutterAssetsTool*`; `FlutterKernelCompile` only in profile and release).
+5. **A B2 body edit that survives AOT** (P-132 c), so `gen_snapshot` is measured.
+6. **Sampler classes for the new rules:** check `classes_v2.json` against the processes the new rules start (the module compiler, the assets tool); no more than 5 % of peak bytes in `other`.
+7. **App memory at run time, the tooling:** on a task-owned simulator `mc-T-0089-perf` (created and deleted by the task; never a shared one), a script that installs and launches the app built by Bazel, walks a scripted journey (home → characters → a details page → search → settings → the catalogue → three generated flows → back), and samples the app process's `phys_footprint` at launch, after the journey and after 60 s idle. Debug and profile builds, three launches each. The Dart heap from the VM service where the mode allows it. The Simulator's own processes are reported separately. Prove the tooling on the current `main` (counts and footprints, not gated on a quiet machine).
+8. **A dev-session cell:** with the Simulator and the app running, B1 E01 and E03 peak memory and times, against the same cells with nothing running (plan 04 B5 and §7).
+
+**Phase 2, after T-0091 merges (TL-opened windows on AC, nothing else running):**
+9. **Old pins against new pins, interleaved (ABBA):** `ab` with base = the last commit on the old pins and head = the migration merge, for B1 to B4 clean (arm D; B1, B3 and B4 also on arm T), null builds, null after restart, and the edit series E01, E03, E04, E07, E09 on B1 and B3. This replaces the "before" point that was lost.
+10. **The new-rules tree in depth:** the full matrix of item 2 of the original scope, the `DartKernel` (or its successor's) worker-cap sweep with a proposed `budget16`, and the run-time and dev-session measurements of items 7 and 8 as timed, quiet-machine runs.
+11. **The report:** a finding that sets old against new for build time, CPU, peak memory per class and null builds, then app memory at run time, then what limits a 16 GB machine now; the run summaries; the proposed `.bazelrc` change.
+
+**Acceptance criteria, restated for the phases:**
+- **T-0089-AC1:** items 1 to 6 with unit tests named `test_T_0089_AC1_*`; the rebuilt-set bounds are committed before the edit cells run.
+- **T-0089-AC2:** item 9 complete, no contaminated cell aggregated, every record carrying the built commit.
+- **T-0089-AC3:** the worker sweep and the proposed `.bazelrc` change, with all tests passing under it.
+- **T-0089-AC4:** app memory at launch, after the journey and at idle, debug and profile, with `simctl list` before and after in the evidence.
+- **T-0089-AC5:** the dev-session cells against their quiet twins.
+- **T-0089-AC6:** the finding and the run summaries; the gates pass.
