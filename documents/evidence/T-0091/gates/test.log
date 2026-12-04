@@ -1,23 +1,22 @@
 Starting local Bazel server (9.3.0) and connecting to it...
-INFO: Invocation ID: f0c74b29-63da-4874-9c04-7e740867bbab
+INFO: Invocation ID: 778b443b-68a3-41f2-8311-e707e76dee16
 Computing main repo mapping: 
 Loading: 
 Loading: 1 packages loaded
 Analyzing: 837 targets (164 packages loaded, 6 targets configured)
 Analyzing: 837 targets (164 packages loaded, 6 targets configured)
 
-Analyzing: 837 targets (369 packages loaded, 18939 targets configured)
+Analyzing: 837 targets (369 packages loaded, 17572 targets configured)
 [92 / 92] no actions running
-Analyzing: 837 targets (431 packages loaded, 22413 targets configured, 2384 aspect applications)
-[992 / 1,918] [Prepa] Checking Dart imports of //feature/library/library_reading_lists:architecture_test ... (6 actions, 0 running)
-Analyzing: 837 targets (431 packages loaded, 22812 targets configured, 3461 aspect applications)
-[4,999 / 6,230] 52 / 500 tests; Compiling Dart kernel module feature/help/help_glossary/help_glossary.flutter.kmod; 0s disk-cache ... (9 actions, 0 running)
+Analyzing: 837 targets (431 packages loaded, 22414 targets configured, 1892 aspect applications)
+[1,254 / 1,421] 20 / 99 tests; checking cached actions
+Analyzing: 837 targets (431 packages loaded, 22780 targets configured, 3384 aspect applications)
+[6,943 / 7,419] 279 / 467 tests; checking cached actions
 INFO: Analyzed 837 targets (431 packages loaded, 22812 targets configured, 3461 aspect applications).
-[9,145 / 9,398] 390 / 500 tests; [Prepa] Linking Dart kernel @@//feature/comics/comics_filter_picker:flow_scope_test ... (11 actions, 0 running)
 INFO: Found 337 targets and 500 test targets...
-INFO: Elapsed time: 6.401s, Critical Path: 0.48s
-INFO: 2924 processes: 6549 action cache hit, 1949 disk cache hit, 975 internal.
-INFO: Build completed successfully, 2924 total actions
+INFO: Elapsed time: 5.587s, Critical Path: 0.28s
+INFO: 1 process: 9472 action cache hit, 1 internal.
+INFO: Build completed successfully, 1 total action
 //app/mini_client:analytics_screens_test                        (cached) PASSED in 4.7s
 //app/mini_client:app_test                                      (cached) PASSED in 2.0s
 //app/mini_client:bdd_test                                      (cached) PASSED in 1.4s

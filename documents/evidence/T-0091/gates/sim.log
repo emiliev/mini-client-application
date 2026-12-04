@@ -1,4 +1,4 @@
-INFO: Invocation ID: d4815377-29e8-4af9-9ede-e2e9f2476164
+INFO: Invocation ID: a7a27b06-e76b-45f0-8197-3aa04abde5e5
 Computing main repo mapping: 
 Loading: 
 Loading: 0 packages loaded
@@ -6,12 +6,12 @@ WARNING: Build options --compilation_mode and --ios_multi_cpus have changed, dis
 Analyzing: target //app/mini_client:mini_client_ios (1 packages loaded, 0 targets configured)
 Analyzing: target //app/mini_client:mini_client_ios (1 packages loaded, 0 targets configured)
 
-Analyzing: target //app/mini_client:mini_client_ios (450 packages loaded, 23565 targets configured, 893 aspect applications)
+Analyzing: target //app/mini_client:mini_client_ios (448 packages loaded, 20912 targets configured, 877 aspect applications)
 
 INFO: Analyzed target //app/mini_client:mini_client_ios (476 packages loaded, 24917 targets configured, 995 aspect applications).
 INFO: Found 1 target...
 Target //app/mini_client:mini_client_ios up-to-date:
   bazel-bin/app/mini_client/mini_client_ios.ipa
-INFO: Elapsed time: 2.118s, Critical Path: 0.42s
-INFO: 69 processes: 648 action cache hit, 65 disk cache hit, 4 internal.
-INFO: Build completed successfully, 69 total actions
+INFO: Elapsed time: 2.097s, Critical Path: 0.11s
+INFO: 1 process: 716 action cache hit, 1 internal.
+INFO: Build completed successfully, 1 total action

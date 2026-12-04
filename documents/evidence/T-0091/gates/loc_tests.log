@@ -24,8 +24,8 @@
 00:00 +21: test/loc_test.dart: T-0015-AC5 strict mode T-0015-AC5 strict uses git ls-files: untracked files only on request
 00:00 +22: test/loc_test.dart: T-0015-AC5 strict mode T-0015-AC5 outside git it walks the tree and warns
 00:00 +23: test/loc_test.dart: T-0015-AC5 strict mode T-0086-AC7 committed generated files pass --strict, listed
-00:01 +24: test/loc_test.dart: T-0015-AC5 strict mode T-0015-AC5 non-strict never fails
-00:01 +25: test/loc_test.dart: T-0015-AC5 strict mode T-0015-AC5 files in fallback.yaml pass and count as generated
-00:01 +26: test/loc_test.dart: T-0015-AC5 strict mode T-0086-AC7 a fallback listing some files counts each file once
-00:01 +27: test/loc_test.dart: (tearDownAll)
-00:01 +27: All tests passed!
+00:00 +24: test/loc_test.dart: T-0015-AC5 strict mode T-0015-AC5 non-strict never fails
+00:00 +25: test/loc_test.dart: T-0015-AC5 strict mode T-0015-AC5 files in fallback.yaml pass and count as generated
+00:00 +26: test/loc_test.dart: T-0015-AC5 strict mode T-0086-AC7 a fallback listing some files counts each file once
+00:00 +27: test/loc_test.dart: (tearDownAll)
+00:00 +27: All tests passed!

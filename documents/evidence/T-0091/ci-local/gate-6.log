@@ -41,7 +41,7 @@ No issues found!
 00:01 +22: test/form_wizard_test.dart: T-0075-AC1 the exemplars round-trip T-0075-AC1 mcgen gen library_reading_list_editor --check exits 0 against the exemplar
 00:01 +23: test/dashboard_test.dart: T-0076-AC1 the exemplar round-trips T-0076-AC1 mcgen gen store_home --check exits 0 against the exemplar
 00:01 +24: test/dashboard_test.dart: T-0076-AC1 the exemplar round-trips T-0076-AC1 mcgen gen store_home --check exits 0 against the exemplar
-00:01 +25: test/dashboard_test.dart: T-0076-AC1 the exemplar round-trips T-0076-AC1 mcgen gen store_home --check exits 0 against the exemplar
+00:01 +25: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
 00:01 +26: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
 00:01 +27: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
 00:01 +28: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
@@ -56,7 +56,7 @@ No issues found!
 00:01 +37: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
 00:01 +38: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
 00:01 +39: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
-00:01 +40: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:02 +40: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
 00:02 +41: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
 00:02 +42: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
 00:02 +43: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
@@ -77,9 +77,9 @@ No issues found!
 00:02 +58: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
 00:02 +59: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
 00:02 +60: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
-00:02 +61: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 mcgen gen discovery_search --check exits 0 against the exemplar
-00:03 +62: test/settings_test.dart: T-0077-AC1 settings_home round-trips T-0077-AC1 mcgen gen settings_home --check exits 0 against the merged exemplar
-00:03 +63: test/settings_test.dart: T-0077-AC1 settings_home round-trips T-0077-AC1 mcgen gen settings_home --check exits 0 against the merged exemplar
+00:02 +61: test/t0087_review_test.dart: T-0087-AC1 catalogue list (review finding 1) T-0087-AC3 wave --plan --group account never plans auth_sign_in, which is built as auth_signin
+00:02 +62: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 mcgen gen discovery_search --check exits 0 against the exemplar
+00:02 +63: test/settings_test.dart: T-0077-AC1 settings_home round-trips T-0077-AC1 mcgen gen settings_home --check exits 0 against the merged exemplar
 00:03 +64: test/settings_test.dart: T-0077-AC1 settings_home round-trips T-0077-AC1 mcgen gen settings_home --check exits 0 against the merged exemplar
 00:03 +65: test/analyze_review_test.dart: T-0080-AC1 the analysis lock a lock whose owner lives is waited for, with a note, and taken when it is released
 00:03 +66: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
@@ -98,30 +98,30 @@ No issues found!
 00:03 +79: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
 00:03 +80: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
 00:03 +81: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
-00:04 +82: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
-00:04 +83: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
-00:04 +84: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
-00:04 +85: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
-00:04 +86: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
+00:03 +82: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:03 +83: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:04 +84: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:04 +85: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
+00:04 +86: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 mcgen gen comics_details --check exits 0 against the merged exemplar
 00:04 +87: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
 00:04 +88: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
 00:04 +89: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
-00:04 +90: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC3 wave --plan treats an IX module as hand work from its archetype
-00:04 +91: test/form_wizard_test.dart: T-0075-AC3 throwaway probes T-0075-AC3 both probe specs lint clean and render the same bytes in two roots
-00:04 +92: test/form_wizard_test.dart: T-0075-AC3 throwaway probes T-0075-AC3 both probe specs lint clean and render the same bytes in two roots
-00:04 +93: test/form_wizard_test.dart: T-0075-AC3 throwaway probes T-0075-AC3 both probe specs lint clean and render the same bytes in two roots
-00:04 +94: test/form_wizard_test.dart: T-0075-AC3 throwaway probes T-0075-AC3 both probe specs lint clean and render the same bytes in two roots
+00:04 +90: test/buildgen_test.dart: T-0074-AC1 buildgen agrees with every feature BUILD file T-0074-AC1 buildgen --check exits 0 on the repo: every feature BUILD file is up to date
+00:04 +91: test/buildgen_test.dart: T-0074-AC1 buildgen agrees with every feature BUILD file T-0074-AC1 buildgen --check exits 0 on the repo: every feature BUILD file is up to date
+00:04 +92: test/buildgen_test.dart: T-0074-AC1 buildgen agrees with every feature BUILD file T-0074-AC1 buildgen --check exits 0 on the repo: every feature BUILD file is up to date
+00:04 +93: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 comics_details: compareToExemplar finds the render identical to the real exemplar
+00:04 +94: test/section_detail_test.dart: T-0072-AC1 comics_details round-trips T-0072-AC1 comics_details: compareToExemplar finds the render identical to the real exemplar
 00:04 +95: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 the round-trip golden of characters_search: compareToExemplar finds the render identical to the real exemplar
 00:04 +96: test/search_test.dart: T-0073-AC1 the exemplars round-trip T-0073-AC1 the round-trip golden of characters_search: compareToExemplar finds the render identical to the real exemplar
-00:04 +97: test/buildgen_test.dart: T-0074-AC1 buildgen agrees with every feature BUILD file T-0074-AC1 utility packages are not covered: no archetype covers one, so buildgen writes no utility BUILD file
-00:04 +98: test/buildgen_test.dart: T-0074-AC1 buildgen agrees with every feature BUILD file T-0074-AC1 utility packages are not covered: no archetype covers one, so buildgen writes no utility BUILD file
-00:04 +99: test/buildgen_test.dart: T-0074-AC1 buildgen agrees with every feature BUILD file T-0074-AC1 utility packages are not covered: no archetype covers one, so buildgen writes no utility BUILD file
-00:04 +100: test/buildgen_test.dart: T-0074-AC1 buildgen agrees with every feature BUILD file T-0074-AC1 utility packages are not covered: no archetype covers one, so buildgen writes no utility BUILD file
-00:05 +101: test/buildgen_test.dart: T-0074-AC1 buildgen agrees with every feature BUILD file T-0074-AC1 utility packages are not covered: no archetype covers one, so buildgen writes no utility BUILD file
-00:05 +102: test/buildgen_test.dart: T-0074-AC1 buildgen agrees with every feature BUILD file T-0074-AC1 utility packages are not covered: no archetype covers one, so buildgen writes no utility BUILD file
-00:05 +103: test/buildgen_test.dart: T-0074-AC1 buildgen agrees with every feature BUILD file T-0074-AC1 utility packages are not covered: no archetype covers one, so buildgen writes no utility BUILD file
-00:05 +104: test/buildgen_test.dart: T-0074-AC1 buildgen agrees with every feature BUILD file T-0074-AC1 utility packages are not covered: no archetype covers one, so buildgen writes no utility BUILD file
-00:05 +105: test/buildgen_test.dart: T-0074-AC1 buildgen agrees with every feature BUILD file T-0074-AC1 utility packages are not covered: no archetype covers one, so buildgen writes no utility BUILD file
+00:04 +97: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:04 +98: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:04 +99: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:04 +100: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:04 +101: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:05 +102: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:05 +103: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:05 +104: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:05 +105: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
 00:05 +106: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
 00:05 +107: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
 00:05 +108: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
@@ -147,7 +147,7 @@ No issues found!
 00:05 +128: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
 00:05 +129: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
 00:05 +130: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
-00:06 +131: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:05 +131: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
 00:06 +132: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
 00:06 +133: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
 00:06 +134: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
@@ -178,10 +178,10 @@ No issues found!
 00:06 +159: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
 00:06 +160: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
 00:06 +161: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
-00:07 +162: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:06 +162: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
 00:07 +163: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
-00:07 +164: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
-00:07 +165: test/t0087_review_test.dart: T-0087-AC3 the wave and interactive modules (review finding 2) T-0087-AC4 wave --plan --group universe skips the interactive features and lists them
+00:07 +164: test/search_test.dart: T-0073-AC2 the exemplars stay what they were T-0073-AC2 the only keep region of each exemplar is the open handler, and the hand-written files are owned, not rendered
+00:07 +165: test/search_test.dart: T-0073-AC2 the exemplars stay what they were T-0073-AC2 the only keep region of each exemplar is the open handler, and the hand-written files are owned, not rendered
 00:07 +166: test/search_test.dart: T-0073-AC2 the exemplars stay what they were T-0073-AC2 the only keep region of each exemplar is the open handler, and the hand-written files are owned, not rendered
 00:07 +167: test/search_test.dart: T-0073-AC2 the exemplars stay what they were T-0073-AC2 the only keep region of each exemplar is the open handler, and the hand-written files are owned, not rendered
 00:07 +168: test/search_test.dart: T-0073-AC2 the exemplars stay what they were T-0073-AC2 the only keep region of each exemplar is the open handler, and the hand-written files are owned, not rendered
@@ -201,44 +201,44 @@ No issues found!
 00:07 +182: test/search_test.dart: T-0073-AC2 the exemplars stay what they were T-0073-AC2 the only keep region of each exemplar is the open handler, and the hand-written files are owned, not rendered
 00:07 +183: test/search_test.dart: T-0073-AC2 the exemplars stay what they were T-0073-AC2 the only keep region of each exemplar is the open handler, and the hand-written files are owned, not rendered
 00:07 +184: test/search_test.dart: T-0073-AC2 the exemplars stay what they were T-0073-AC2 the only keep region of each exemplar is the open handler, and the hand-written files are owned, not rendered
-00:07 +185: test/search_test.dart: T-0073-AC2 the exemplars stay what they were T-0073-AC2 the only keep region of each exemplar is the open handler, and the hand-written files are owned, not rendered
+00:07 +185: test/dashboard_test.dart: T-0076-AC3 the probes are not the exemplar with names swapped T-0076-AC3 both probe specs lint clean and render the same bytes in two roots
 00:07 +186: test/dashboard_test.dart: T-0076-AC3 the probes are not the exemplar with names swapped T-0076-AC3 both probe specs lint clean and render the same bytes in two roots
 00:07 +187: test/dashboard_test.dart: T-0076-AC3 the probes are not the exemplar with names swapped T-0076-AC3 both probe specs lint clean and render the same bytes in two roots
 00:07 +188: test/dashboard_test.dart: T-0076-AC3 the probes are not the exemplar with names swapped T-0076-AC3 both probe specs lint clean and render the same bytes in two roots
 00:07 +189: test/dashboard_test.dart: T-0076-AC3 the probes are not the exemplar with names swapped T-0076-AC3 both probe specs lint clean and render the same bytes in two roots
-00:07 +190: test/dashboard_test.dart: T-0076-AC3 the probes are not the exemplar with names swapped T-0076-AC3 both probe specs lint clean and render the same bytes in two roots
-00:07 +191: test/dashboard_test.dart: T-0076-AC3 the probes are not the exemplar with names swapped T-0076-AC3 both probe specs lint clean and render the same bytes in two roots
-00:07 +192: test/dashboard_test.dart: T-0076-AC3 the probes are not the exemplar with names swapped T-0076-AC3 both probe specs lint clean and render the same bytes in two roots
-00:07 +193: test/dashboard_test.dart: T-0076-AC3 the probes are not the exemplar with names swapped T-0076-AC3 both probe specs lint clean and render the same bytes in two roots
-00:07 +194: test/t0087_review_test.dart: T-0087-AC2 dashboard (review findings 8 and 10) T-0087-AC2 DB: a module whose name sorts before mc_ imports itself in directives_ordering order
-00:07 +195: test/t0087_review_test.dart: T-0087-AC2 dashboard (review findings 8 and 10) T-0087-AC2 DB: a module whose name sorts before mc_ imports itself in directives_ordering order
-00:07 +196: test/t0087_review_test.dart: T-0087-AC2 dashboard (review findings 8 and 10) T-0087-AC2 DB: a module whose name sorts before mc_ imports itself in directives_ordering order
-00:07 +197: test/section_detail_test.dart: T-0072-AC1 a spec change fails --check and names the file T-0072-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
-00:07 +198: test/section_detail_test.dart: T-0072-AC1 a spec change fails --check and names the file T-0072-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
-00:07 +199: test/section_detail_test.dart: T-0072-AC1 a spec change fails --check and names the file T-0072-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
-00:07 +200: test/settings_test.dart: T-0077-AC3 lint rejects what each role reads T-0077-AC3 pages: at least one, a name, a class, a file, no twins, a condition that is a bool field of the state
-00:07 +201: test/settings_test.dart: T-0077-AC3 lint rejects what each role reads T-0077-AC3 pages: at least one, a name, a class, a file, no twins, a condition that is a bool field of the state
-00:07 +202: test/settings_test.dart: T-0077-AC3 lint rejects what each role reads T-0077-AC3 pages: at least one, a name, a class, a file, no twins, a condition that is a bool field of the state
-00:07 +203: test/settings_test.dart: T-0077-AC3 lint rejects what each role reads T-0077-AC3 pages: at least one, a name, a class, a file, no twins, a condition that is a bool field of the state
-00:08 +204: test/settings_test.dart: T-0077-AC3 lint rejects what each role reads T-0077-AC3 pages: at least one, a name, a class, a file, no twins, a condition that is a bool field of the state
-00:08 +205: test/settings_test.dart: T-0077-AC3 lint rejects what each role reads T-0077-AC3 pages: at least one, a name, a class, a file, no twins, a condition that is a bool field of the state
-00:08 +206: test/settings_test.dart: T-0077-AC3 lint rejects what each role reads T-0077-AC3 pages: at least one, a name, a class, a file, no twins, a condition that is a bool field of the state
+00:07 +190: test/t0087_review_test.dart: T-0087-AC2 dashboard (review findings 8 and 10) T-0087-AC2 DB: a module whose name sorts before mc_ imports itself in directives_ordering order
+00:07 +191: test/t0087_review_test.dart: T-0087-AC2 dashboard (review findings 8 and 10) T-0087-AC2 DB: a module whose name sorts before mc_ imports itself in directives_ordering order
+00:07 +192: test/search_test.dart: T-0073-AC3 a third search module T-0073-AC3 the probe spec lints clean and renders the same bytes in two roots
+00:07 +193: test/search_test.dart: T-0073-AC3 a third search module T-0073-AC3 the probe spec lints clean and renders the same bytes in two roots
+00:07 +194: test/search_test.dart: T-0073-AC3 a third search module T-0073-AC3 the probe spec lints clean and renders the same bytes in two roots
+00:07 +195: test/search_test.dart: T-0073-AC3 a third search module T-0073-AC3 the probe spec lints clean and renders the same bytes in two roots
+00:07 +196: test/search_test.dart: T-0073-AC3 a third search module T-0073-AC3 the probe spec lints clean and renders the same bytes in two roots
+00:07 +197: test/search_test.dart: T-0073-AC3 a third search module T-0073-AC3 the probe spec lints clean and renders the same bytes in two roots
+00:07 +198: test/search_test.dart: T-0073-AC3 a third search module T-0073-AC3 the probe spec lints clean and renders the same bytes in two roots
+00:07 +199: test/search_test.dart: T-0073-AC3 a third search module T-0073-AC3 the probe spec lints clean and renders the same bytes in two roots
+00:07 +200: test/section_detail_test.dart: T-0072-AC1 a spec change fails --check and names the file T-0072-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:07 +201: test/section_detail_test.dart: T-0072-AC1 a spec change fails --check and names the file T-0072-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:07 +202: test/section_detail_test.dart: T-0072-AC1 a spec change fails --check and names the file T-0072-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:07 +203: test/section_detail_test.dart: T-0072-AC1 a spec change fails --check and names the file T-0072-AC1 an edit inside a keep region keeps --check green; an edit outside one fails it
+00:07 +204: test/settings_test.dart: T-0077-AC3 lint rejects what each role reads T-0077-AC3 pages: at least one, a name, a class, a file, no twins, a condition that is a bool field of the state
+00:07 +205: test/settings_test.dart: T-0077-AC3 lint rejects what each role reads T-0077-AC3 pages: at least one, a name, a class, a file, no twins, a condition that is a bool field of the state
+00:07 +206: test/settings_test.dart: T-0077-AC3 lint rejects what each role reads T-0077-AC3 pages: at least one, a name, a class, a file, no twins, a condition that is a bool field of the state
 00:08 +207: test/settings_test.dart: T-0077-AC3 lint rejects what each role reads T-0077-AC3 pages: at least one, a name, a class, a file, no twins, a condition that is a bool field of the state
 00:08 +208: test/settings_test.dart: T-0077-AC3 lint rejects what each role reads T-0077-AC3 pages: at least one, a name, a class, a file, no twins, a condition that is a bool field of the state
 00:08 +209: test/settings_test.dart: T-0077-AC3 lint rejects what each role reads T-0077-AC3 pages: at least one, a name, a class, a file, no twins, a condition that is a bool field of the state
 00:08 +210: test/settings_test.dart: T-0077-AC3 lint rejects what each role reads T-0077-AC3 pages: at least one, a name, a class, a file, no twins, a condition that is a bool field of the state
 00:08 +211: test/settings_test.dart: T-0077-AC3 lint rejects what each role reads T-0077-AC3 pages: at least one, a name, a class, a file, no twins, a condition that is a bool field of the state
 00:08 +212: test/settings_test.dart: T-0077-AC3 lint rejects what each role reads T-0077-AC3 pages: at least one, a name, a class, a file, no twins, a condition that is a bool field of the state
-00:08 +213: test/settings_test.dart: T-0077-AC3 lint rejects what each role reads T-0077-AC3 pages: at least one, a name, a class, a file, no twins, a condition that is a bool field of the state
-00:08 +214: test/settings_test.dart: T-0077-AC3 lint rejects what each role reads T-0077-AC3 pages: at least one, a name, a class, a file, no twins, a condition that is a bool field of the state
-00:08 +215: test/section_detail_test.dart: T-0072-AC3 a third section-detail module T-0072-AC3 the probe spec lints clean and renders the same bytes in two roots
-00:08 +216: test/section_detail_test.dart: T-0072-AC3 a third section-detail module T-0072-AC3 the probe spec lints clean and renders the same bytes in two roots
-00:08 +217: test/section_detail_test.dart: T-0072-AC3 a third section-detail module T-0072-AC3 the probe spec lints clean and renders the same bytes in two roots
-00:08 +218: test/section_detail_test.dart: T-0072-AC3 a third section-detail module T-0072-AC3 the probe spec lints clean and renders the same bytes in two roots
-00:08 +219: test/section_detail_test.dart: T-0072-AC3 a third section-detail module T-0072-AC3 the probe spec lints clean and renders the same bytes in two roots
-00:08 +220: test/section_detail_test.dart: T-0072-AC3 a third section-detail module T-0072-AC3 the probe spec lints clean and renders the same bytes in two roots
-00:08 +221: test/section_detail_test.dart: T-0072-AC3 a third section-detail module T-0072-AC3 the probe spec lints clean and renders the same bytes in two roots
-00:08 +222: test/section_detail_test.dart: T-0072-AC3 a third section-detail module T-0072-AC3 the probe spec lints clean and renders the same bytes in two roots
+00:08 +213: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
+00:08 +214: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
+00:08 +215: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
+00:08 +216: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
+00:08 +217: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
+00:08 +218: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
+00:08 +219: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
+00:08 +220: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
+00:08 +221: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
+00:08 +222: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
 00:08 +223: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
 00:08 +224: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
 00:08 +225: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
@@ -262,7 +262,7 @@ No issues found!
 00:08 +243: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
 00:08 +244: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
 00:08 +245: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
-00:09 +246: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
+00:08 +246: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
 00:09 +247: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
 00:09 +248: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
 00:09 +249: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
@@ -271,8 +271,8 @@ No issues found!
 00:09 +252: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
 00:09 +253: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
 00:09 +254: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
-00:09 +255: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
-00:09 +256: test/t0087_review_test.dart: T-0087-AC2 fixtures remove what no resource renders (review finding 7) T-0087-AC2 a generated file of a resource that is gone is reported by --check and deleted
+00:09 +255: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:09 +256: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
 00:09 +257: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
 00:09 +258: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
 00:09 +259: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
@@ -323,11 +323,11 @@ No issues found!
 00:10 +304: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
 00:10 +305: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
 00:10 +306: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
-00:10 +307: test/form_wizard_test.dart: T-0075-AC4 the shared code is untouched T-0075-AC4 every existing exemplar still round-trips
+00:10 +307: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
 00:10 +308: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
 00:10 +309: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
 00:10 +310: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
-00:11 +311: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:10 +311: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
 00:11 +312: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
 00:11 +313: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
 00:11 +314: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
@@ -346,9 +346,9 @@ No issues found!
 00:11 +327: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
 00:11 +328: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
 00:11 +329: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
-00:11 +330: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:12 +331: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:12 +332: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:11 +330: test/determinism_test.dart: T-0065-AC3 same seed, two working directories and environments: identical bytes, no absolute paths
+00:11 +331: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:11 +332: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
 00:12 +333: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
 00:12 +334: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
 00:12 +335: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
@@ -365,32 +365,32 @@ No issues found!
 00:12 +346: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
 00:12 +347: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
 00:12 +348: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +349: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +350: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +351: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +352: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +353: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +354: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +355: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +356: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +357: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +358: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +359: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +360: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +361: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +362: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +363: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +364: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +365: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +366: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +367: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +368: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +369: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +370: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +371: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +372: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +373: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
-00:13 +374: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +349: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +350: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +351: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +352: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +353: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +354: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +355: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +356: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +357: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +358: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +359: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +360: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +361: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +362: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +363: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +364: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +365: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +366: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +367: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +368: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +369: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +370: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +371: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +372: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +373: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
+00:12 +374: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
 00:13 +375: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
 00:13 +376: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
 00:13 +377: test/wire_test.dart: T-0074-AC2 wire agrees with the wire-owned files it covers T-0074-AC2 wire --check exits 0 on the repo, every covered file up to date
@@ -421,14 +421,14 @@ No issues found!
 00:13 +402: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:13 +403: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:13 +404: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:14 +405: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:14 +406: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:14 +407: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:14 +408: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:14 +409: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:14 +410: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:14 +411: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:14 +412: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:13 +405: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:13 +406: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:13 +407: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:13 +408: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:13 +409: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:13 +410: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:13 +411: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:13 +412: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:14 +413: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:14 +414: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:14 +415: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
@@ -441,11 +441,11 @@ No issues found!
 00:14 +422: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:14 +423: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:14 +424: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:15 +425: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:15 +426: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:15 +427: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:15 +428: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:15 +429: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:14 +425: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:14 +426: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:14 +427: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:14 +428: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:14 +429: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:15 +430: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:15 +431: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:15 +432: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
@@ -469,35 +469,35 @@ No issues found!
 00:15 +450: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:15 +451: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:15 +452: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:16 +453: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:16 +454: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:16 +455: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:16 +456: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:16 +457: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:16 +458: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:15 +453: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:15 +454: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:15 +455: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:15 +456: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:15 +457: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:15 +458: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:16 +459: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:16 +460: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:16 +461: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:16 +462: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:16 +463: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:16 +464: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:17 +465: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:17 +466: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:17 +467: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:17 +468: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:17 +469: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:17 +470: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:17 +471: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:16 +465: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:16 +466: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:16 +467: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:16 +468: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:16 +469: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:16 +470: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:16 +471: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:17 +472: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:17 +473: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:18 +474: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
+00:17 +474: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:18 +475: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:18 +476: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:18 +477: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:18 +478: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
 00:18 +479: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:22 +480: test/gen_test.dart: T-0065-AC2 tool/loc agrees with the manifest T-0065-AC2 keep-region lines count as hand, the rest as scaffold
-00:22 +481: All tests passed!
+00:21 +480: test/interactive_test.dart: T-0078-AC4 the shared pieces T-0078-AC4 every other exemplar still round-trips
+00:21 +481: All tests passed!
 app/mini_client/lib/src/wirings.dart: up to date
 app/mini_client/pubspec.yaml: up to date
 app/mini_client/wirings.bzl: up to date

@@ -1,20 +1,20 @@
 Starting local Bazel server (9.3.0) and connecting to it...
-INFO: Invocation ID: f74f4e98-1dd9-459b-a578-3884da5b0e1f
+INFO: Invocation ID: 4793f738-02cc-49ba-b403-a30c31b483df
 Computing main repo mapping: 
 Loading: 
 Loading: 1 packages loaded
 Analyzing: 837 targets (164 packages loaded, 6 targets configured)
-Analyzing: 837 targets (164 packages loaded, 6 targets configured)
+Analyzing: 837 targets (164 packages loaded, 7 targets configured)
 
-Analyzing: 837 targets (344 packages loaded, 14581 targets configured)
+Analyzing: 837 targets (430 packages loaded, 21479 targets configured)
 [92 / 92] no actions running
-Analyzing: 837 targets (431 packages loaded, 22246 targets configured, 1715 aspect applications)
-[281 / 413] checking cached actions
-Analyzing: 837 targets (431 packages loaded, 22667 targets configured, 2714 aspect applications)
-[4,673 / 5,084] 297 / 355 tests; checking cached actions
+Analyzing: 837 targets (431 packages loaded, 22479 targets configured, 2172 aspect applications)
+[1,599 / 2,514] checking cached actions
+Analyzing: 837 targets (431 packages loaded, 22806 targets configured, 3424 aspect applications)
+[7,333 / 7,938] 236 / 494 tests; checking cached actions
 INFO: Analyzed 837 targets (431 packages loaded, 22812 targets configured, 3461 aspect applications).
 INFO: Found 337 targets and 500 test targets...
-INFO: Elapsed time: 5.988s, Critical Path: 0.39s
+INFO: Elapsed time: 5.299s, Critical Path: 0.40s
 INFO: 1 process: 9472 action cache hit, 1 internal.
 INFO: Build completed successfully, 1 total action
 //app/mini_client:analytics_screens_test                        (cached) PASSED in 4.7s

@@ -1,19 +1,19 @@
 # T-0065-AC5: tool/mcgen gates
 
-HEAD `c66793c8`
+HEAD `3836e874`
 
 - PASS: pub get --offline in tool/mcgen
 - PASS: pub get --offline in tool/loc
 - PASS: format gate with nested .dart_tool in tool/mcgen and tool/loc (P-117)
 - PASS: dart analyze tool/mcgen
 - PASS: dart test tool/mcgen
-  - 03:03 +486: All tests passed!
+  - 02:04 +486: All tests passed!
 - PASS: T-0092 the generators-tagged tests run, none skipped
 - PASS: pubspec.lock unchanged against origin/main
 - PASS: MODULE.bazel.lock changed together with the rules patch queue in this branch (MODULE.bazel or third_party/rules_patches/ differ from origin/main): expected, review the queue change
 - PASS: pub get --offline in tool/gen
 - PASS: dart analyze tool/gen
 - PASS: dart test tool/gen
-  - 00:17 +53: All tests passed!
+  - 00:16 +54: All tests passed!
 
 **PASS T-0065-AC5**
