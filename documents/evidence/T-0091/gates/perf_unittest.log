@@ -1,9 +1,9 @@
 ................................s..............................SERIES FAILURE in series:B1: boom
 FAILED cell groups: series:B1
-..........................staging_ab: no first-party outputs under /var/folders/fj/1dh73k217x5gx70k2qwdlzr80000gn/T/mc-perf-T-0084-h517kwti/empty/execroot/_main/bazel-out (app, feature, utility)
+..........................staging_ab: no first-party outputs under /var/folders/fj/1dh73k217x5gx70k2qwdlzr80000gn/T/mc-perf-T-0084-goyfe84b/empty/execroot/_main/bazel-out (app, feature, utility)
 ......
 ----------------------------------------------------------------------
-Ran 95 tests in 48.222s
+Ran 95 tests in 47.227s
 
 OK (skipped=1)
 {

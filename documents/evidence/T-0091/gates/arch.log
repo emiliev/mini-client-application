@@ -1,14 +1,14 @@
-INFO: Invocation ID: 84a5978c-af0a-4aad-b0dd-e13caa62ee10
+INFO: Invocation ID: a7fa9948-dfa9-4c03-a93b-09a7e48d3fcb
 Computing main repo mapping: 
 Loading: 
 Loading: 0 packages loaded
-Analyzing: target //tool/mc_arch_check:bin (3 packages loaded, 2 targets configured)
-Analyzing: target //tool/mc_arch_check:bin (3 packages loaded, 2 targets configured)
+Analyzing: target //tool/mc_arch_check:bin (0 packages loaded, 0 targets configured)
+Analyzing: target //tool/mc_arch_check:bin (0 packages loaded, 0 targets configured)
 
-INFO: Analyzed target //tool/mc_arch_check:bin (130 packages loaded, 6299 targets configured, 263 aspect applications).
+INFO: Analyzed target //tool/mc_arch_check:bin (1 packages loaded, 0 targets configured).
 INFO: Found 1 target...
-INFO: Elapsed time: 0.977s, Critical Path: 0.01s
-INFO: 1 process: 42 action cache hit, 1 internal.
+INFO: Elapsed time: 0.772s, Critical Path: 0.00s
+INFO: 1 process: 2 action cache hit, 1 internal.
 INFO: Build completed successfully, 1 total action
 INFO: Running command line: bazel-bin/tool/mc_arch_check/bin
 mc_arch_check: OK (<tmp>

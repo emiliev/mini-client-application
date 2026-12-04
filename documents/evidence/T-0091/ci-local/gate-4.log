@@ -1,4 +1,4 @@
-INFO: Invocation ID: b2811e2c-584c-4a3c-bcf0-7ca3e2495ac5
+INFO: Invocation ID: ed723fbc-c6bd-4cb2-8e3e-02c4611bbd9a
 Computing main repo mapping: 
 Loading: 
 Loading: 0 packages loaded
@@ -7,7 +7,7 @@ Analyzing: target //tool/mc_arch_check:bin (0 packages loaded, 0 targets configu
 
 INFO: Analyzed target //tool/mc_arch_check:bin (0 packages loaded, 0 targets configured).
 INFO: Found 1 target...
-INFO: Elapsed time: 0.488s, Critical Path: 0.00s
+INFO: Elapsed time: 0.425s, Critical Path: 0.00s
 INFO: 1 process: 2 action cache hit, 1 internal.
 INFO: Build completed successfully, 1 total action
 INFO: Running command line: bazel-bin/tool/mc_arch_check/bin
