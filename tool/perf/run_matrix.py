@@ -1333,9 +1333,43 @@ def aquery_pairs(bz, build):
     return sorted({(a["mnemonic"], t.get(a.get("targetId"), "")) for a in d.get("actions", [])})
 
 
+def missing_targets(stderr):
+    """The labels a failed query names as undeclared (`no such target '//p:x'`), or []."""
+    return sorted(set(re.findall(r"no such target '([^']+)'", stderr or "")))
+
+
 def no_such_target(stderr):
     """True when a query failed only because it names a target this tree does not declare."""
-    return "no such target" in (stderr or "")
+    return bool(missing_targets(stderr))
+
+
+class UnexpectedAbsent(RuntimeError):
+    pass
+
+
+def make_query(run_query, expect_absent=()):
+    """A memoised `bazel query` for resolve: (q(expr) -> labels, the list of absent terms).
+    `run_query(expr)` returns a CompletedProcess. A term naming only labels in `expect_absent`
+    resolves to no labels and is recorded; any other missing label raises UnexpectedAbsent."""
+    cache, absent = {}, []
+
+    def q(expr):
+        if expr not in cache:
+            r = run_query(expr)
+            missing = missing_targets(r.stderr) if r.returncode else []
+            if missing and set(missing) <= set(expect_absent):
+                absent.append(expr)
+                cache[expr] = []
+            elif missing:
+                raise UnexpectedAbsent("term %r names targets this tree does not declare: %s (if "
+                                       "that is expected, pass --expect-absent)" % (
+                                           expr, ", ".join(sorted(set(missing) - set(expect_absent)))))
+            elif r.returncode:
+                raise RuntimeError("query failed: %s: %s" % (expr, r.stderr[-800:]))
+            else:
+                cache[expr] = [ln for ln in r.stdout.splitlines() if ln.startswith("//")]
+        return cache[expr]
+    return q, absent
 
 
 def rules_pins(repo):
@@ -1354,36 +1388,26 @@ def rules_pins(repo):
     return out
 
 
-def resolve(run_id, repo=REPO, tree=None, clone_fn=None):
+def resolve(run_id, repo=REPO, tree=None, clone_fn=None, expect_absent=()):
     """Expected sets (aquery, query: no build). T-0089 review 5: holds the perf lock shared, so its
     Bazel server never starts inside a timed window."""
     with lockmod.SharedProbe(LOCK_PATH):
-        return _resolve(run_id, repo, tree, clone_fn)
+        return _resolve(run_id, repo, tree, clone_fn, expect_absent)
 
 
-def _resolve(run_id, repo, tree, clone_fn):
+def _resolve(run_id, repo, tree, clone_fn, expect_absent=()):
+    """`expect_absent`: labels this tree is known not to declare (the E13 `.feature` on the old
+    pins), written into the bounds file. A term whose query fails on any other missing label is
+    an error naming the term and the label: a typo or a renamed target must never shrink a
+    bound silently (T-0089 review, step 0)."""
+    expect_absent = sorted(set(expect_absent))
     run = Run(run_id, repo)
     if tree:
         setup_tree(run, tree, clone_fn)
         repo = run.repo
     bz = Bazel(OB_PREFIX + "%s-resolve" % run_id, repo)
-    cache = {}
-
-    absent = []
-
-    def q(expr):
-        if expr not in cache:
-            r = bz.run_quiet("query", ["--lockfile_mode=error", expr], timeout=900)
-            if r.returncode and no_such_target(r.stderr):
-                # A file that is no target in this tree (a `.feature` on the old pins) has no
-                # actions: the term is empty here, and the bounds file says so.
-                absent.append(expr)
-                cache[expr] = []
-            elif r.returncode:
-                raise RuntimeError("query failed: %s: %s" % (expr, r.stderr[-800:]))
-            else:
-                cache[expr] = [ln for ln in r.stdout.splitlines() if ln.startswith("//")]
-        return cache[expr]
+    q, absent = make_query(lambda expr: bz.run_quiet("query", ["--lockfile_mode=error", expr],
+                                                     timeout=900), expect_absent)
 
     try:
         pairs = {b: aquery_pairs(bz, b) for b in BUILDS}
@@ -1402,6 +1426,7 @@ def _resolve(run_id, repo, tree, clone_fn):
                 hi = editsmod.resolve_terms(terms["hi"], q, pairs[b]) | lo
                 out["edits"].setdefault(eid, {})[b] = {"lo": sorted(lo), "hi": sorted(hi)}
                 out["terms"].setdefault(eid, {})[b] = terms
+        out["expected_absent"] = expect_absent
         out["absent_targets"] = sorted(set(absent))
         with open(os.path.join(run.dir, "expected.json"), "w") as f:
             json.dump(out, f, indent=1, sort_keys=True)
@@ -1817,6 +1842,9 @@ def main(argv=None):
     r.add_argument("--run-id", required=True)
     r.add_argument("--tree", default=None, help="resolve on a private clone of this ref")
     r.add_argument("--out", default=None, help="also write the bounds here (to commit)")
+    r.add_argument("--expect-absent", nargs="*", default=[], metavar="LABEL",
+                   help="labels this tree does not declare (written into the bounds file); any "
+                        "other missing label fails the resolve")
     r = sub.add_parser("run")
     r.add_argument("--run-id", required=True)
     r.add_argument("--cells", nargs="+", required=True)
@@ -1867,10 +1895,13 @@ def main(argv=None):
         try:
             if a.cmd == "regen-check":
                 return regen_check(a.run_id, a.tree)
-            out = resolve(a.run_id, tree=a.tree)
+            out = resolve(a.run_id, tree=a.tree, expect_absent=a.expect_absent)
         except lockmod.LockBusy as e:
             print("REFUSED: %s" % e, file=sys.stderr)
             return 2
+        except UnexpectedAbsent as e:
+            print("FAILED: %s" % e, file=sys.stderr)
+            return 1
     if a.cmd == "ab":
         clean = None if a.clean is None else [tuple(c.split(":", 1)) if ":" in c else (c, "D")
                                               for c in a.clean]
