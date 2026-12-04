@@ -1,0 +1,20 @@
+{
+  "@@locale": "de",
+  "helpContactTitle": "Support kontaktieren",
+  "helpContactStep": "Schritt {step} von {total}",
+  "helpContactBack": "Zurück",
+  "helpContactNext": "Weiter",
+  "helpContactCreate": "Anfrage senden",
+  "helpContactBlockedHint": "Fülle das Formular aus, um fortzufahren.",
+  "helpContactSessionEndedTitle": "Du bist nicht mehr wie zuvor angemeldet",
+  "helpContactSessionEndedMessage": "Das Konto hat sich geändert, deshalb wurde nichts mehr gespeichert.",
+  "helpContactSaving": "Anfrage wird gespeichert",
+  "helpContactSubjectLabel": "Betreff",
+  "helpContactSubjectRequired": "Gib etwas ein.",
+  "helpContactSubjectTooLong": "Verwende höchstens {max} Zeichen.",
+  "helpContactSubjectRefused": "Das wurde nicht akzeptiert.",
+  "helpContactMessageLabel": "Nachricht",
+  "helpContactMessageRequired": "Gib etwas ein.",
+  "helpContactMessageTooLong": "Verwende höchstens {max} Zeichen.",
+  "helpContactMessageRefused": "Das wurde nicht akzeptiert."
+}

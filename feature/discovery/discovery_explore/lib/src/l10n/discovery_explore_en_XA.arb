@@ -1,0 +1,14 @@
+{
+  "@@locale": "en_XA",
+  "discoveryExploreTitle": "[Éẋþļóŕé ~~~]",
+  "discoveryExploreSectionLoading": "[Ļóàðíñĝ {section} ~~~~~~~]",
+  "discoveryExploreTeams": "[Ţéàɱš ~~]",
+  "discoveryExploreTeamsError": "[Ţĥé ţéàɱš çóúļð ñóţ ƀé ļóàðéð. ~~~~~~~~~~~~]",
+  "discoveryExploreTeamsEmpty": "[Ñó ţéàɱš ŕíĝĥţ ñóŵ. ~~~~~~~~]",
+  "discoveryExploreLocations": "[Ļóçàţíóñš ~~~~]",
+  "discoveryExploreLocationsError": "[Ţĥé ļóçàţíóñš çóúļð ñóţ ƀé ļóàðéð. ~~~~~~~~~~~~~~]",
+  "discoveryExploreLocationsEmpty": "[Ñó ļóçàţíóñš ŕíĝĥţ ñóŵ. ~~~~~~~~~~]",
+  "discoveryExploreCreators": "[Çŕéàţóŕš ~~~~]",
+  "discoveryExploreCreatorsError": "[Ţĥé çŕéàţóŕš çóúļð ñóţ ƀé ļóàðéð. ~~~~~~~~~~~~~~]",
+  "discoveryExploreCreatorsEmpty": "[Ñó çŕéàţóŕš ŕíĝĥţ ñóŵ. ~~~~~~~~~]"
+}

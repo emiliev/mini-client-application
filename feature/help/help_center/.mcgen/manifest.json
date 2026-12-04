@@ -1,0 +1,186 @@
+{
+  "archetype": "search",
+  "files": {
+    "BUILD.bazel": {
+      "hash": "9dfc495c24a11ccfec02e02126666b1be972c5a8fbb6a924a406ab414b62da3c",
+      "ownership": "owned"
+    },
+    "l10n.gen.yaml": {
+      "hash": "b4c794175bd59e15c78a9ac64d7137ba67a9bd36c30669233f9681c5af129651",
+      "ownership": "managed"
+    },
+    "lib/help_center.dart": {
+      "hash": "167718e0a6a8a08233f5f62626dcf1f8f198897e1cc873fe577544eb4aec3bb2",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "908a99f433074fc66c6ca1aec6f0a88f161f6d6e324c297dc1c9acbb3402ceb8",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_module.dart": {
+      "hash": "6759e6d3599b0924ea9753ca55118dcab910cc28b4ca72fcf8e85062515c501d",
+      "ownership": "managed"
+    },
+    "lib/src/domain/api/help_center_api.dart": {
+      "hash": "87fbfe9baa04578bbe0aa4a9b89b929dfb04e44cb94dd33744c64165c5c04110",
+      "ownership": "owned"
+    },
+    "lib/src/domain/model/topic.dart": {
+      "hash": "29d44532bd50e981ab93a8fe2c564a7dd8d593c152a229617fae8a9eeaab5880",
+      "ownership": "owned"
+    },
+    "lib/src/domain/model/topic_dto.dart": {
+      "hash": "f3221c9ea3307bf15d303b01b0f2436c2a732202180752f315b25c5105eb1372",
+      "ownership": "owned"
+    },
+    "lib/src/domain/model/topic_facets.dart": {
+      "hash": "f1dd03cbbb3b5c18db17274760880585917265ed9c3c12688931b68219f94525",
+      "ownership": "owned"
+    },
+    "lib/src/domain/model/topic_id.dart": {
+      "hash": "b228436b36d5fd48f4a23f8fdb581dfa29aafbe6dee8c4a3001dd723cbf7eae0",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/topic_mapper.dart": {
+      "hash": "c38faec9cffe148fbbd31558bf9da54e20cc942de1fcb7e416eee2ad026b3cc2",
+      "ownership": "owned"
+    },
+    "lib/src/domain/repository/help_center_repository.dart": {
+      "hash": "4a2fdd0e4f2718a1112d362b2fa18398e6be82bec3f46e31232eab11be1d15cb",
+      "ownership": "owned"
+    },
+    "lib/src/flow/help_center_flow.dart": {
+      "hash": "6abac5b5ca59a02dd32d0c87ca98b39ca3a6033f05b13fc89e9d32d9f6fb92f3",
+      "ownership": "managed"
+    },
+    "lib/src/flow/help_center_flow_state.dart": {
+      "hash": "6d92d51753c057490df71d7c8f5a9cf5da492766b91974716ea7dcb7fe6ec6a7",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/help_center_de.arb": {
+      "hash": "56da0da653ceb0cae88ce03e3b7ebe29f40236464c0937c3327f0efa2c96500c",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/help_center_en.arb": {
+      "hash": "4e1482a7530cea94932c8be55a315646b926b5697b378ffa88a527e8ec57b65c",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/help_center_en_XA.arb": {
+      "hash": "78762d8e9b7634eb3e938e20639561ad3ddba69b145d3b8a00da32d5902c5787",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/help_center_navigator.dart": {
+      "hash": "2e8bf6dcea4b533eac3f094d21d916f936d85211bbba36cf041e1b5cb14cb01f",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/help_center_bloc.dart": {
+      "hash": "25306fc36b608e202b4cd1c8c0249e882c30247112597d2605a74e5b5503e45c",
+      "keep": {
+        "search.open": "0aba2236aec80daa6ca7359af4f3c73869c6a1bfcadf5df52c98ce944dd657f9"
+      },
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/help_center_event.dart": {
+      "hash": "ec58270616f1d4136f9e8201f2fa4937266f33b27d80f3e4ce8a7d4032719165",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/help_center_state.dart": {
+      "hash": "b59d210166a7a6e8881f1a2442cf83f296b5f640e712405508b2584baaa7349b",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/page/help_center_page.dart": {
+      "hash": "09e4778897596a05fe75ffecbcfe635dc7b7b5fcd77698f3369eb65a112ad731",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/empty_search_message.dart": {
+      "hash": "9c2a829642f5d740fbf25917998bc717a6eb47d7c58b4ef01127e6e496b6370b",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/widget/failure_message.dart": {
+      "hash": "55a9263276146b080e393607892b65eb5b5f87272c11915809ad49a7e260ee1d",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/search_facets.dart": {
+      "hash": "d27edcd2670b485b942a02cc22b206902ef1b754bf58d7620a9b640eb0b52aef",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/widget/search_history_view.dart": {
+      "hash": "b01dc272982f0acf9630b8d455a3fa6c35167963d96326c84803c55668866507",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/widget/topic_result_tile.dart": {
+      "hash": "96ae575f7d68b5a01dc4f936fdcc33bbf6c3ddae82ca594825e49bb8cad7144e",
+      "ownership": "owned"
+    },
+    "pubspec.yaml": {
+      "hash": "5337e5d2eccfc3010c9f475e3c4ab76340a1a68d2c3e75514eb1b33557d04e6d",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "c5a5a0f70dced85ef306b03acde0a7129c853c41338af041d2fd5a6ca5415eec",
+      "ownership": "managed"
+    },
+    "test/contract/help_center_api_contract_test.dart": {
+      "hash": "1f6b7a6b6f2001b48046fc8f772f6e1f60cd92036494f14ee135670988a38924",
+      "ownership": "owned"
+    },
+    "test/feature/help_center.feature": {
+      "hash": "2b50cb5d95ac0778e84880f125e2ce33f7843d19d1092c746c932ba98b1b1968",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_the_search.dart": {
+      "hash": "87a19fe2006eef37858920dcb5e72b12590f8b55cffd3a03c43b9a334fd79a40",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_open_the_search_again.dart": {
+      "hash": "e2b94243ed88d5e2c6019633e1d97d99a19b99038bad098f432a88fa72ebf00e",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_scroll_the_results_until_the_next_page_loads.dart": {
+      "hash": "9839c0955df29eb2d5473b8e6c0d8c790f6e9780beb156b74547f9213a3e93de",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_search_for_each_of.dart": {
+      "hash": "c4d19b7f99644cebd78babefd77dbb181e503180f20facfeee2d7866d7cc8388",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_tap_the_result_twice_in_quick_succession.dart": {
+      "hash": "82353a9a56a8bc53e778d857cfdf67baa97f14b0be140ba3b32f4a57ff8daa25",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_tap_the_sort_chip.dart": {
+      "hash": "90fad74b194cf07f291196477fbfe706995a62325d72407d1419b6ba71198e7c",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_app_was_asked_to_open_topic.dart": {
+      "hash": "4d35d9fdbc3a22e9ca37ce1012ee596156f16de1b464bfd527440ef663626f4c",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_facets_are_not_shown.dart": {
+      "hash": "dac3440e7460fb1d2a4cc381902867a2c4b1130a1615b30b101f7c10ab92a7b3",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_recent_searches_are.dart": {
+      "hash": "ca8f1b6c1573976266c94acd511e6593f889c4547db53615245052ffa46e3d7c",
+      "ownership": "managed"
+    },
+    "test/feature/step/the_sort_is_chosen.dart": {
+      "hash": "63c37bd45f6c09aed7bfd2c686a4a4db9a667e270bff483f12b8db4f1f4fe332",
+      "ownership": "managed"
+    },
+    "test/feature/util/help_center_env.dart": {
+      "hash": "f803968f92b14bb4f0a66602db44cb45ee9142e4c74134dffd6d88f3a58ee830",
+      "ownership": "owned"
+    },
+    "test/flow_scope_test.dart": {
+      "hash": "a215f48d1186efc402df442049ad3b6fa79a6d8286625995a857f087797f735d",
+      "ownership": "owned"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "help_center",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0xf2c93e920c050993",
+  "spec_hash": "32103d3d6250db8a5105afb27babfbc5626fcdf267381f06f498bc2b95f22114"
+}

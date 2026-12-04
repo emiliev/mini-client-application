@@ -1,0 +1,10 @@
+{
+  "@@locale": "de",
+  "notificationsInboxTitle": "Posteingang",
+  "notificationsInboxLoading": "Benachrichtigungen werden geladen",
+  "notificationsInboxEmptyTitle": "Noch keine Benachrichtigungen",
+  "notificationsInboxEmptyMessage": "Neue Benachrichtigungen erscheinen hier.",
+  "notificationsInboxErrorTitle": "Benachrichtigungen konnten nicht geladen werden",
+  "notificationsInboxLoadMoreFailed": "Weitere Benachrichtigungen konnten nicht geladen werden.",
+  "notificationsInboxPreviewOpenDetails": "Details öffnen"
+}

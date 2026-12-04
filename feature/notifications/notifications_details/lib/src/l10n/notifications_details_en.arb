@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "notificationsDetailsTitle": "Notification",
+  "@notificationsDetailsTitle": {"description": "Title of the alert page before the alert has loaded."},
+  "notificationsDetailsLoading": "Loading the alert",
+  "@notificationsDetailsLoading": {"description": "Screen-reader label while the alert loads."},
+  "notificationsDetailsErrorTitle": "The alert could not be loaded",
+  "@notificationsDetailsErrorTitle": {"description": "Title when the alert fails to load; the reason and Retry follow."},
+  "notificationsDetailsNotFoundTitle": "Alert not found",
+  "@notificationsDetailsNotFoundTitle": {"description": "Title when no alert has the requested id."},
+  "notificationsDetailsNotFoundMessage": "This alert does not exist.",
+  "@notificationsDetailsNotFoundMessage": {"description": "Message below the not-found title."},
+  "notificationsDetailsFavouriteAdd": "Add to favourites",
+  "@notificationsDetailsFavouriteAdd": {"description": "Favourite toggle while the alert is not a favourite."},
+  "notificationsDetailsFavouriteRemove": "Remove from favourites",
+  "@notificationsDetailsFavouriteRemove": {"description": "Favourite toggle while the alert is a favourite."},
+  "notificationsDetailsFavouriteSaveFailed": "Your favourites could not be updated.",
+  "@notificationsDetailsFavouriteSaveFailed": {"description": "Inline error below the toggle after a failed write."},
+  "notificationsDetailsFavouriteLoadFailed": "Your favourites could not be checked.",
+  "@notificationsDetailsFavouriteLoadFailed": {"description": "Inline error below the toggle when reading the favourite failed."}
+}

@@ -1,0 +1,19 @@
+{
+  "@@locale": "en",
+  "discoveryRecommendationsTitle": "Recommended for you",
+  "@discoveryRecommendationsTitle": {"description": "Title of the runs list."},
+  "discoveryRecommendationsLoading": "Loading runs",
+  "@discoveryRecommendationsLoading": {"description": "Screen-reader label while the first page loads."},
+  "discoveryRecommendationsEmptyTitle": "No runs yet",
+  "@discoveryRecommendationsEmptyTitle": {"description": "Title of the empty list."},
+  "discoveryRecommendationsEmptyMessage": "New runs will show up here.",
+  "@discoveryRecommendationsEmptyMessage": {"description": "Message below the empty-list title."},
+  "discoveryRecommendationsErrorTitle": "Runs could not be loaded",
+  "@discoveryRecommendationsErrorTitle": {"description": "Title when the first page fails."},
+  "discoveryRecommendationsLoadMoreFailed": "Could not load more runs.",
+  "@discoveryRecommendationsLoadMoreFailed": {"description": "Footer text when a later page fails."},
+  "discoveryRecommendationsPreviewOpenDetails": "Open details",
+  "@discoveryRecommendationsPreviewOpenDetails": {"description": "Button on the preview that opens the run's page."},
+  "discoveryRecommendationsShown": "{count, plural, =0{No runs} =1{One run} other{{count} runs}}",
+  "@discoveryRecommendationsShown": {"description": "How many runs the list holds (not shown yet; checks gen-l10n takes the plural).", "placeholders": {"count":{"type":"int"}}}
+}

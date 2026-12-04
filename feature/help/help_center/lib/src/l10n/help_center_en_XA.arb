@@ -1,0 +1,19 @@
+{
+  "@@locale": "en_XA",
+  "helpCenterTitle": "[Ĥéļþ çéñţŕé ~~~~~]",
+  "helpCenterFieldLabel": "[Šéàŕçĥ ţóþíçš ƀý ţíţļé ~~~~~~~~~]",
+  "helpCenterClearQuery": "[Çļéàŕ šéàŕçĥ ~~~~~]",
+  "helpCenterSortLabel": "[Šóŕţ ƀý ~~~]",
+  "helpCenterSortTitleAscending": "[Ţíţļé À–Ž ~~~~]",
+  "helpCenterSortTitleDescending": "[Ţíţļé Ž–À ~~~~]",
+  "helpCenterSearching": "[Šéàŕçĥíñĝ ~~~~]",
+  "helpCenterEmptyTitle": "[Ñó ţóþíçš fóúñð ~~~~~~]",
+  "helpCenterEmptyMessage": "[Ñó ţóþíç’š ţíţļé šţàŕţš ŵíţĥ “{query}”. Çĥéçķ ţĥé šþéļļíñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+  "helpCenterErrorTitle": "[Ţĥé šéàŕçĥ fàíļéð ~~~~~~~]",
+  "helpCenterLoadMoreFailed": "[Çóúļð ñóţ ļóàð ɱóŕé ţóþíçš. ~~~~~~~~~~~]",
+  "helpCenterLoading": "[Ļóàðíñĝ ţóþíçš ~~~~~~]",
+  "helpCenterRecent": "[Réçéñţ šéàŕçĥéš ~~~~~~]",
+  "helpCenterClearRecent": "[Çļéàŕ ~~]",
+  "helpCenterClearFailed": "[Ýóúŕ ŕéçéñţ šéàŕçĥéš çóúļð ñóţ ƀé çļéàŕéð. Pļéàšé ţŕý àĝàíñ. ~~~~~~~~~~~~~~~~~~~~~~~~]",
+  "helpCenterNoRecent": "[Šéàŕçĥ fóŕ ţóþíçš ƀý ţĥé šţàŕţ óf ţĥéíŕ ţíţļé. ~~~~~~~~~~~~~~~~~~~]"
+}

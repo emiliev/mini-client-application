@@ -1,0 +1,52 @@
+{
+  "@@locale": "en",
+  "discoveryExploreTitle": "Explore",
+  "@discoveryExploreTitle": {
+    "description": "The page title."
+  },
+  "discoveryExploreSectionLoading": "Loading {section}",
+  "@discoveryExploreSectionLoading": {
+    "description": "Screen-reader label of a section's skeleton while it loads.",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "discoveryExploreTeams": "Teams",
+  "@discoveryExploreTeams": {
+    "description": "Header of the teams section."
+  },
+  "discoveryExploreTeamsError": "The teams could not be loaded.",
+  "@discoveryExploreTeamsError": {
+    "description": "The teams section's error card title."
+  },
+  "discoveryExploreTeamsEmpty": "No teams right now.",
+  "@discoveryExploreTeamsEmpty": {
+    "description": "The teams section when there are none."
+  },
+  "discoveryExploreLocations": "Locations",
+  "@discoveryExploreLocations": {
+    "description": "Header of the locations section."
+  },
+  "discoveryExploreLocationsError": "The locations could not be loaded.",
+  "@discoveryExploreLocationsError": {
+    "description": "The locations section's error card title."
+  },
+  "discoveryExploreLocationsEmpty": "No locations right now.",
+  "@discoveryExploreLocationsEmpty": {
+    "description": "The locations section when there are none."
+  },
+  "discoveryExploreCreators": "Creators",
+  "@discoveryExploreCreators": {
+    "description": "Header of the creators section."
+  },
+  "discoveryExploreCreatorsError": "The creators could not be loaded.",
+  "@discoveryExploreCreatorsError": {
+    "description": "The creators section's error card title."
+  },
+  "discoveryExploreCreatorsEmpty": "No creators right now.",
+  "@discoveryExploreCreatorsEmpty": {
+    "description": "The creators section when there are none."
+  }
+}

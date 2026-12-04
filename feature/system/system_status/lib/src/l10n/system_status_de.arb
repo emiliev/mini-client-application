@@ -1,0 +1,12 @@
+{
+  "@@locale": "de",
+  "systemStatusTitle": "Systemstatus",
+  "systemStatusLoading": "Dienst: wird geladen",
+  "systemStatusErrorTitle": "Dienst konnte nicht geladen werden",
+  "systemStatusNotFoundTitle": "Dienst nicht gefunden",
+  "systemStatusNotFoundMessage": "Das gibt es nicht.",
+  "systemStatusFavouriteAdd": "Zu Favoriten hinzufügen",
+  "systemStatusFavouriteRemove": "Aus Favoriten entfernen",
+  "systemStatusFavouriteSaveFailed": "Deine Favoriten konnten nicht aktualisiert werden.",
+  "systemStatusFavouriteLoadFailed": "Deine Favoriten konnten nicht geprüft werden."
+}

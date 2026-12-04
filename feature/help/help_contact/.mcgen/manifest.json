@@ -1,0 +1,131 @@
+{
+  "archetype": "form_wizard",
+  "files": {
+    "l10n.gen.yaml": {
+      "hash": "d89b836a646aca97b35819d170d1d811074ffc94ac7d80fae9132a91375be4d5",
+      "ownership": "managed"
+    },
+    "lib/help_contact.dart": {
+      "hash": "08293891d71cc7f4b76d59295ce1c1ecfb9d377ff5d9ebf3bd9b4a170ad6de9b",
+      "ownership": "managed"
+    },
+    "lib/src/di/di_initializer.dart": {
+      "hash": "fd125ccf58ef5422d53969d221072d8ce8b91754f599f11dce9959d928ae135f",
+      "ownership": "managed"
+    },
+    "lib/src/domain/model/ticket_id.dart": {
+      "hash": "7c88ea0d3b0408fef73f82781713899f41976e815891372bf59a4c91d692f919",
+      "ownership": "owned"
+    },
+    "lib/src/domain/repository/help_contact_repository.dart": {
+      "hash": "1bb5705c7a825f5cd12712a363524a4da930394ba7f01a573c0c6508e2f3a4a9",
+      "ownership": "owned"
+    },
+    "lib/src/flow/help_contact_flow.dart": {
+      "hash": "fa2f56d87165110b5086c779785b3a1e5658d0a5271b8e0c7146551fdaec9f22",
+      "ownership": "managed"
+    },
+    "lib/src/flow/help_contact_flow_state.dart": {
+      "hash": "45ebbce662e7dab5aeee131228e681600eec360a51e8926e265b8a252cabb4f5",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/help_contact_de.arb": {
+      "hash": "c661e3ebe9046b5279099f52fd52c0426b3ecf468bd7ed73b873a3d46f6478c4",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/help_contact_en.arb": {
+      "hash": "3f7e29cc3a563e426499389e3f3dc2e06883c89bbef26e8ba1020dca02ee8d66",
+      "ownership": "managed"
+    },
+    "lib/src/l10n/help_contact_en_XA.arb": {
+      "hash": "5e511aa010c5dc69b002c8a349aae1f296dfac6c5f7242265ff8fb654bfc1e2f",
+      "ownership": "managed"
+    },
+    "lib/src/navigator/help_contact_navigator.dart": {
+      "hash": "63c1f9aa181aa517436601eda7c2ee6f6485e8f2031778789d9da3488df13cb4",
+      "ownership": "managed"
+    },
+    "lib/src/presentation/bloc/help_contact_bloc.dart": {
+      "hash": "f6b71bd7261915f9733ca4cdb417142990799ba4ab4ea0bf1a03b105cfae44c8",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/bloc/help_contact_event.dart": {
+      "hash": "db988e319aaaaf2ecb87642574283b4042b60f32f514b9b137c1a9284bf8c37c",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/bloc/help_contact_state.dart": {
+      "hash": "f3cc6ed0e06066a4c0495f044b67e0f0554d40f8fe0dc4d767c85e45c2bf8ca0",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/form/help_contact_form.dart": {
+      "hash": "6fee3e291a5e53f0af2f088fee5989a84d14c575891d8227fef50b3d6118465c",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/page/help_contact_step_page.dart": {
+      "hash": "da48e6f7141712b6593d95a2891f0a9d79b821849fb33f562151389b5bff663f",
+      "ownership": "owned"
+    },
+    "lib/src/presentation/widget/messages.dart": {
+      "hash": "7d9c0a45a2d8fb13205bcad7667fe739c4b81f65e541759d1bf226024fe4fbcb",
+      "ownership": "owned"
+    },
+    "pubspec.yaml": {
+      "hash": "b2b7b35cb34c80e9cb2a5db63a9b856e2ec51c15927784f077fb193951295e6b",
+      "ownership": "managed"
+    },
+    "test/architecture/architecture_test.dart": {
+      "hash": "bf0e9051746198c36fd784e60afa14cd5d20b8c5ab50247743c02c2242b3fe9c",
+      "ownership": "managed"
+    },
+    "test/feature/help_contact.feature": {
+      "hash": "ad881a25c51c6e56c4b28bb1dd701506d9440fc172c1f9ab8071e19cd3d0d39c",
+      "ownership": "managed"
+    },
+    "test/feature/step/i_am_on_step.dart": {
+      "hash": "f24b1c9c4130dd5783c06832e21c096ae8dfb4a60999f2de1bf579b9c1b9ceb0",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_enter_in_the_field.dart": {
+      "hash": "1ae2dce7d5e65ec5a19e6d1a7aa9934e0cee43f2e708d7c6cfee171a09e789c0",
+      "ownership": "owned"
+    },
+    "test/feature/step/i_open_the_ticket_flow.dart": {
+      "hash": "b3c44376bf1469d4a80917be66b830e21338e0ffc99139c214ddeada515c3c5e",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_error_shows_under_the_field.dart": {
+      "hash": "bf496c6e879bb7774b768e074b37d9d96a1bb3aad5e45d2eb8ed97c0dbd9ef79",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_field_shows.dart": {
+      "hash": "c77fd9dd74d6b234e10a1cc152604b4c8a2cf55c721b9e9a69ffeaa4cf95d71d",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_flow_completed_with.dart": {
+      "hash": "42526394bbcc215ff94fa871e82e5cbfdfbb61c7b9a0a13da920a34de524e08a",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_flow_has_not_completed.dart": {
+      "hash": "4ad3a8907ae66a1c95f817860e4dc1fff5d0f8c696f76c6aaa669356aa25f495",
+      "ownership": "owned"
+    },
+    "test/feature/step/the_session_ends_elsewhere.dart": {
+      "hash": "cf1d57ff220fac810711a9e2ec235fafc3a1170255de113c0f6c6ac3103248bb",
+      "ownership": "owned"
+    },
+    "test/feature/util/help_contact_env.dart": {
+      "hash": "4b49157accbce57581cd9d7b8fa29e6f7c6f2415980a5e526b6fbbfe3d8b767c",
+      "ownership": "owned"
+    },
+    "test/flow_scope_test.dart": {
+      "hash": "4e7ba55469a3a9999fc08dd3162715eab2bde970076ac527eea63d93417adb48",
+      "ownership": "owned"
+    }
+  },
+  "generator": "mcgen 0.1.0",
+  "module": "help_contact",
+  "ownership": "mixed",
+  "schema": "mcgen-manifest/1",
+  "seed": "0x0bed034912c73cbc",
+  "spec_hash": "6de475d856b1a0143442f8562fd24cfa1adf783b2c74bb0472b95fe08ebdc591"
+}

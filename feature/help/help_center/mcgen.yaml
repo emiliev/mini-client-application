@@ -1,0 +1,195 @@
+# Synthesised by `mcgen spec synth` (T-0087) from tool/mcgen/catalogue.yaml
+# F097: FAQ search and articles
+# Archetype SR/M, the shape of zz_sr_probe: a paged prefix search with a sort facet.
+# Seed 0xf2c93e920c050993. Re-synthesise rather than edit by hand; hand work
+# belongs in keep regions and owned files.
+schema: mcgen/1
+module: help_center
+tier: feature
+archetype: search
+ownership: mixed
+size_class: M
+description: "FAQ search and articles (synthesised from the catalogue, resource topics)."
+navigator:
+  name: HelpCenterNavigator
+  doc: What help_center needs from outside.
+  outbound: [openTopic(TopicId)]
+l10n:
+  locales: [en, de, en_XA]
+  strings:
+    - key: helpCenterTitle
+      description: Title of the search page.
+      text: {en: Help centre, de: Hilfe}
+    - key: helpCenterFieldLabel
+      description: Placeholder and accessible name of the search field.
+      text: {en: Search topics by title, de: Hilfethemen suchen}
+    - key: helpCenterClearQuery
+      description: Accessible name of the button that empties the search field.
+      text: {en: Clear search, de: "Suche löschen"}
+    - key: helpCenterSortLabel
+      description: Accessible name of the group of sort chips.
+      text: {en: Sort by, de: Sortieren nach}
+    - key: helpCenterSortTitleAscending
+      description: "Sort chip: by title, A to Z."
+      text: {en: Title A–Z, de: A–Z}
+    - key: helpCenterSortTitleDescending
+      description: "Sort chip: by title, Z to A."
+      text: {en: Title Z–A, de: Z–A}
+    - key: helpCenterSearching
+      description: Screen-reader label while a search is in flight.
+      text: {en: Searching, de: "Suche läuft"}
+    - key: helpCenterEmptyTitle
+      description: Title when a search found nothing.
+      text: {en: No topics found, de: Keine Hilfethemen gefunden}
+    - key: helpCenterEmptyMessage
+      description: Message below the no-results title.
+      placeholders:
+        query: {type: String}
+      text:
+        en: "No topic’s title starts with “{query}”. Check the spelling."
+        de: "Nichts beginnt mit „{query}“. Prüfe die Schreibweise."
+    - key: helpCenterErrorTitle
+      description: Title when the first page of a search fails.
+      text: {en: The search failed, de: Die Suche ist fehlgeschlagen}
+    - key: helpCenterLoadMoreFailed
+      description: "Footer text when a later page fails; Retry follows."
+      text: {en: Could not load more topics., de: Weitere Hilfethemen konnten nicht geladen werden.}
+    - key: helpCenterLoading
+      description: Screen-reader label while the first page loads.
+      text: {en: Loading topics, de: Hilfethemen werden geladen}
+    - key: helpCenterRecent
+      description: Section title above the recent searches.
+      text: {en: Recent searches, de: Letzte Suchen}
+    - key: helpCenterClearRecent
+      description: "Action beside the recent searches: forgets them all."
+      text: {en: Clear, de: "Löschen"}
+    - key: helpCenterClearFailed
+      description: Inline error below the recent searches after Clear failed.
+      text:
+        en: Your recent searches could not be cleared. Please try again.
+        de: "Deine letzten Suchen konnten nicht gelöscht werden. Bitte versuche es erneut."
+    - key: helpCenterNoRecent
+      description: Shown instead of the recent searches when there are none.
+      text:
+        en: Search for topics by the start of their title.
+        de: Suche Hilfethemen nach dem Anfang des Namens.
+bdd:
+  - feature: help_center
+    title: Search topics by title
+    description: |-
+      FAQ search and articles. Fans type the start of a title and see the topics
+      that match, in title order, page by page, and open one.
+    background: "Given the backend serves {'editorial.topics'}"
+    scenarios:
+      - id: MC-help_center-01
+        title: Typing a prefix shows the matching topics in title order
+        tags: [smoke]
+        steps:
+          - When I open the search
+          - "And I type {'re'}"
+          - "Then the backend received {1} requests for {'GET /v1/topics'}"
+          - "And the backend received {'GET /v1/topics?titleStartsWith=re&orderBy=title&offset=0&limit=20'}"
+          - "And I see {'Reader basics'}"
+          - "And the sort {'Title A–Z'} is chosen"
+      - id: MC-help_center-02
+        title: A prefix nothing matches shows the empty state
+        steps:
+          - When I open the search
+          - "And I type {'zzzz'}"
+          - "Then I see {'No topics found'}"
+          - "And I see {'No topic’s title starts with “zzzz”. Check the spelling.'}"
+      - id: MC-help_center-03
+        title: A failed search explains the problem and retries
+        steps:
+          - "Given the backend fails {'GET /v1/topics'} with {'server_error'}"
+          - When I open the search
+          - "And I type {'re'}"
+          - "Then I see {'The search failed'}"
+          - When the backend recovers
+          - "And I tap {'Retry'}"
+          - "Then I see {'Reader basics'}"
+      - id: MC-help_center-04
+        title: Scrolling to the end of the first page loads the second once
+        steps:
+          - When I open the search
+          - "And I type {'re'}"
+          - And I scroll the results until the next page loads
+          - "Then the backend received {1} requests for {'GET /v1/topics?titleStartsWith=re&orderBy=title&offset=20&limit=20'}"
+      - id: MC-help_center-05
+        title: A sort chip searches the same query again from the first page
+        steps:
+          - When I open the search
+          - "And I type {'re'}"
+          - "And I tap the sort chip {'Title Z–A'}"
+          - "Then the backend received {1} requests for {'GET /v1/topics?titleStartsWith=re&orderBy=-title&offset=0&limit=20'}"
+          - "And the sort {'Title Z–A'} is chosen"
+      - id: MC-help_center-06
+        title: "The recent searches keep what was found, and the facets wait for a query"
+        steps:
+          - When I open the search
+          - "And I search for each of {'re'}"
+          - And the app finishes writing to storage
+          - And I open the search again
+          - "Then the recent searches are {'re'}"
+          - And the facets are not shown
+      - id: MC-help_center-07
+        title: A double tap on a result hands it over once
+        steps:
+          - When I open the search
+          - "And I type {'re'}"
+          - "And I tap the result {'Reader limits'} twice in quick succession"
+          - "Then the app was asked to open topic {'Reader limits'}"
+      - id: MC-help_center-08
+        title: A one-letter query sends nothing and shows the recent searches
+        steps:
+          - When I open the search
+          - "And I type {'r'}"
+          - "Then the backend received {0} requests for {'GET /v1/topics'}"
+          - And the facets are not shown
+options:
+  mode: paged
+  query: {min_length: 2}
+  item: topic
+  items: topics
+  ids:
+    - {name: TopicId, type: int, doc: A topic's id in this feature's own vocabulary.}
+  files:
+    entity: topic.dart
+    facets: topic_facets.dart
+    tile: topic_result_tile.dart
+    empty_message: empty_search_message.dart
+    facets_view: search_facets.dart
+  names:
+    facets: TopicFacets
+    query: TopicsSearchQuery
+    sort: TopicSort
+    tile: TopicResultTile
+    tile_arg: topic
+    facets_view: SearchFacets
+  results:
+    entity: Topic
+    page_size: 20
+    page_size_const: topicsSearchPageSize
+    open: openTopic
+    empty_message: "emptySearchMessage(l10n, query)"
+  facets:
+    - {name: sort, type: TopicSort, event: sortChanged, doc: A sort chip was chosen.}
+  tests: {lookup.openTopic: topicTitled, result_arg: title}
+  tags: {architecture: F097, flow_scope: F097}
+  skeleton:
+    path: v1/topics
+    prefix_param: titleStartsWith
+    title: title
+    image: picture
+    image_dto: TopicPictureDto
+    record: TopicRecord
+    records: topicRecords
+    fixture_package: mc_fixtures_editorial
+    domain: TopicsMockDomain
+    fixture_sets: editorialFixtureSets
+    fixture_set: editorial.topics
+    example_query: re
+    example_title: Reader basics
+    sorts:
+      - {name: titleAscending, wire: title}
+      - {name: titleDescending, wire: "-title"}

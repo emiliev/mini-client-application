@@ -1,0 +1,10 @@
+{
+  "@@locale": "en_XA",
+  "notificationsInboxTitle": "[Íñƀóẋ ~~]",
+  "notificationsInboxLoading": "[Ļóàðíñĝ àļéŕţš ~~~~~~]",
+  "notificationsInboxEmptyTitle": "[Ñó àļéŕţš ýéţ ~~~~~~]",
+  "notificationsInboxEmptyMessage": "[Ñéŵ àļéŕţš ŵíļļ šĥóŵ úþ ĥéŕé. ~~~~~~~~~~~~]",
+  "notificationsInboxErrorTitle": "[Àļéŕţš çóúļð ñóţ ƀé ļóàðéð ~~~~~~~~~~~]",
+  "notificationsInboxLoadMoreFailed": "[Çóúļð ñóţ ļóàð ɱóŕé àļéŕţš. ~~~~~~~~~~~]",
+  "notificationsInboxPreviewOpenDetails": "[Óþéñ ðéţàíļš ~~~~~]"
+}
