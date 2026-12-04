@@ -12,7 +12,7 @@ _Last updated: 2026-12-04 by Tech Lead_
 | **Verification** | Lean since 2026-11-27 ([ADR-0015](adr/0015-lean-verification.md)): no feature goldens, no mutation testing; it compiles and the tests pass |
 | **CI** | GitHub Actions (`.github/workflows/ci.yml`, `tool/ci/ci.sh`, **13 gates**) on `main`, `fleet/**`, PRs and on demand; about 30 min warm at 144 packages. CI runs no code generator; gate 12 checks every Flutter library lists its `pubspec.yaml`, gate 13 that no generator is in the build. The TL checks the run of every code push (protocol). GitHub's macOS arm64 runners were short on 2026-12-04: several runs never started |
 | **Merge gate** | TL `/code-review` (one fix round, important findings only), then the TL merge gates on the merge result ([ADR-0015](adr/0015-lean-verification.md)) |
-| **Active crew** | T-0089 (Opus): campaign 2; phase 1 (harness) is reviewed and fixed, to merge; then bounds and classes for the new rules; then TL-opened timed windows on AC |
+| **Active crew** | T-0089 (Opus): campaign 2. Phase 1 (harness) is merged; step 0 for the new rules (bounds, sampler classes) is next; then the TL's timed windows on AC with the lid open |
 
 ## Now
 - Foundation wave done: T-0017 to T-0026 merged.

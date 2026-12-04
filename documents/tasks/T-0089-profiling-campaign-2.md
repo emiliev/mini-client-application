@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress: clean cells and four growth points done by the TL (F-0089); **harness work started 2026-12-04**; the timed matrix runs after T-0091 merges |
+| Status | In Progress: **phase 1 merged** 2026-12-04 `f5321cdf` (harness); next: bounds and sampler classes for the new rules, then the TL's timed windows on AC (phase 2) |
 | Owner | crew: Engineer (Opus, worktree) for the harness and the runtime measurements; the Tech Lead opens the timed windows |
 | Verification | ADR-0015: `/code-review`, TL merge gates (harness unit tests). The numbers are evidence |
 | Branch | `fleet/T-0089-profiling-campaign-2` (not created yet) |
@@ -136,3 +136,28 @@ The PO: "Complete wave 5, then bump rules to latest available version. Then stop
 - **T-0089-AC4:** app memory at launch, after the journey and at idle: debug build on the simulator; profile and release need a device (Q-014, asked of the PO). `simctl list` before and after in the evidence. Debug-mode memory (JIT, the VM service on, asserts on) overstates what a release app uses; every table says so.
 - **T-0089-AC5:** the dev-session cells against their quiet twins.
 - **T-0089-AC6:** the finding and the run summaries; the gates pass.
+
+## Merge of phase 1 (TL)
+- 2026-12-04: `/code-review` (medium) on `origin/main...7dc43703` found 5 important robustness issues and 4 nits:
+  - the emergency `revert-all` crashed on a plain file in `perf-out/`;
+  - `appmem --tree` could not clean its own clone;
+  - a re-run with the same id reused the previous clone's pre-images;
+  - a SIGTERM left the simulator booted;
+  - `appmem`, `regen-check` and `resolve` skipped the perf lock.
+
+  One fix round (`d4e2698e`) fixed these plus two smaller items, with tests that send a real SIGTERM and check the simulator is deleted. The remaining nits are in P-143.
+- TL decisions:
+  - AC4 is debug-only on the simulator (the rules refuse a non-debug simulator app; devices are Q-014; Q-016 asks the PO);
+  - the Simulator's own footprint is measured and reported apart from the app and Bazel.
+- The marginal `test_T_0016_AC4_peak_rss_bounded_on_synthetic_large_log` now measures growth over a baseline, with a negative control (a whole-file reader fails it).
+- Integrity checks passed: only `tool/perf/` and `documents/` changed; no test removed or skipped; no personal paths in `documents/perf`, F-0090 or the evidence.
+- The TL merged `--no-ff` (`f5321cdf`, on top of the T-0091 merge). `tool/checks/tl_merge_gates.sh` on the merge result (with `--check --since origin/main`): every gate passes, 500/500, the `tool/perf` suite included; the tree is clean and HEAD did not move.
+- **Tooling proofs, not results** (debug app on the simulator, shared machine): the app is about 140 MiB at launch and 190 to 210 MiB after the journey; the Simulator's own processes sum to about 5.65 GiB; one regeneration of a package after an edit takes 24 to 34 s.
+- **Phase 2 plan** (the engineer's commands, in the task Log): `OLD` is `af2b5188`'s tree on the old pins (the first parent of the T-0091 merge is `f676eb0b`), `NEW` is the T-0091 merge `f35ec4eb` or later.
+  - Step 0 (engineer, untimed): bounds and classes for the new rules, `regen-check` again.
+  - Step 1 (TL, about 80 min): clean cells, old against new, ABBA.
+  - Step 2 (TL, about 90 to 110 min): edits, null builds and restarts, old against new.
+  - Step 3 (TL, about 10 min): app memory.
+  - Step 4 (TL, about 25 min): the dev session.
+
+  All on AC, lid open, from private clones.
