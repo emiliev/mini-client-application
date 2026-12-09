@@ -28,6 +28,10 @@ common --repository_cache=~/.cache/mc-bazel/repo
 # both in one invocation: `bazel test --config=lint //...`.
 build --aspects=@rules_dart//dart:analyze.bzl%dart_analyze
 common --@rules_dart//dart:analysis_config=//:analysis_config
+# T-0095 (U-0007): every pubspec-less `flutter_test` runs with one shared asset tree (`//:test_assets`)
+# instead of bundling its own (343 FlutterAssets -> 1). The flag exists only with rules patch queue
+# `ai_rules_flutter/0001`; drop this line with that patch (without it Bazel fails: unknown flag).
+common --@rules_flutter//flutter:test_assets=//:test_assets
 test --flaky_test_attempts=1 --test_output=errors   # ADR-0006 §4; P5 owns the test:* configs
 test --local_test_jobs=8
 

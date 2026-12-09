@@ -1,4 +1,5 @@
 load("@rules_dart//dart:defs.bzl", "dart_analysis_config", "dart_analysis_options")
+load("@rules_flutter//flutter:defs.bzl", "flutter_test_assets")
 
 exports_files(["pubspec.lock"])
 
@@ -15,4 +16,18 @@ dart_analysis_options(
 dart_analysis_config(
     name = "analysis_config",
     options = [":options"],
+)
+
+# One `flutter_assets/` tree for every `flutter_test` that bundles nothing of its own (no pubspec):
+# `.bazelrc` names it in `--@rules_flutter//flutter:test_assets`. The rule and the flag come from
+# rules patch queue `ai_rules_flutter/0001` (T-0095, upstream draft U-0007); drop this target and
+# the `.bazelrc` line with that patch. `mocktail` is here so that `NOTICES.Z` names every licence a
+# test closure reaches (T-0095 patch1-counts.md).
+flutter_test_assets(
+    name = "test_assets",
+    testonly = True,
+    deps = [
+        "@pub_deps//:flutter_test",
+        "@pub_deps//:mocktail",
+    ],
 )
