@@ -59,12 +59,23 @@ def short_config(cfg):
     return "flutter-test"
 
 
+def is_flutter_output(path):
+    """rules_flutter's kernel outputs: `<name>.flutter.kmod`, `<name>.flutter_entry.kmod`,
+    `<name>.flutter_base.dill`, … Only the output's own base name (the first segment below its
+    package that carries the target name) is looked at, never a package or repository name such
+    as `flutter_darwin-arm64` or `mc_flutter_x`."""
+    for seg in path.split("/"):
+        if ".flutter." in seg or ".flutter_entry." in seg or ".flutter_base." in seg:
+            return True
+    return False
+
+
 def kernel_kind(sp):
     """(kind, variant) of a kernel-family spawn from its outputs."""
     outs = sp.get("listedOutputs") or [o.get("path", "") for o in sp.get("actualOutputs") or []]
     m = sp.get("mnemonic")
     joined = " ".join(outs)
-    variant = "flutter" if ".flutter" in joined or "flutter_" in joined else "dart"
+    variant = "flutter" if any(is_flutter_output(o) for o in outs) else "dart"
     if m == "DartKernel":
         if ".flutter_entry.kmod" in joined or ".entry.kmod" in joined:
             return "entry", variant
@@ -278,7 +289,10 @@ def app_overlap(test_scan, app_scan):
 
 
 def markdown(rep, overlap=None):
-    L = ["# Kernel anatomy of `bazel test //...` (counts only)", ""]
+    L = ["# Kernel anatomy of `bazel test //...` (counts only)", "",
+         "`variant` is read from the output's base name: `flutter` for rules_flutter's `.flutter.*` "
+         "outputs, `dart` otherwise. A link writes a plain `.dill`, so every link reads `dart`; its "
+         "configuration says which test kind it is.", ""]
     L.append("| mnemonic | kind | configuration | variant | origin | spawns |")
     L.append("|---|---|---|---|---|---|")
     for r in rep["kernel_counts"]:

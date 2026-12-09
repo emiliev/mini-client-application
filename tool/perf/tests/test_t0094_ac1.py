@@ -75,6 +75,17 @@ class AnatomyTest(unittest.TestCase):
         self.assertEqual(rep["per_test_identical"]["FlutterAssets"], {"actions": 2, "distinct_outputs": 1})
         self.assertIn("flutter-test", ta.markdown(rep))
 
+    def test_T_0094_AC1_variant_reads_the_output_name_not_package_or_repo_names(self):
+        cases = {
+            FT + "utility/mc_flutter_bits/x.kmod/0.dill": "dart",
+            ST + "external/ai_rules_flutter++flutter+flutter_darwin-arm64/pkg/p.kmod/0.dill": "dart",
+            FT + "u/a/a.flutter.kmod/0.dill": "flutter",
+            FT + "u/t/t_test.flutter_entry.kmod/0.dill": "flutter",
+            ST + "external/x/x.flutter_base.dill": "flutter",
+        }
+        for path, want in cases.items():
+            self.assertEqual(ta.kernel_kind(spawn("DartKernel", "//u/a:a", [path]))[1], want, path)
+
     def test_T_0094_AC1_app_build_overlap_x17(self):
         t = self.log([spawn("DartKernel", "//u/a:a", [FT + "u/a/a.flutter.kmod/0.dill"], digest="1")])
         a = self.log([spawn("DartKernel", "//u/a:a",

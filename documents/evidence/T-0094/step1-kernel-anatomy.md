@@ -1,28 +1,25 @@
 # Kernel anatomy of `bazel test //...` (counts only)
 
+`variant` is read from the output's base name: `flutter` for rules_flutter's `.flutter.*` outputs, `dart` otherwise. A link writes a plain `.dill`, so every link reads `dart`; its configuration says which test kind it is.
+
 | mnemonic | kind | configuration | variant | origin | spawns |
 |---|---|---|---|---|---|
-| DartCompile | tool | exec | dart | external | 6 |
-| DartCompile | tool | exec | flutter | external | 1 |
+| DartCompile | tool | exec | dart | external | 7 |
 | DartKernel | entry | dart-test(ST) | dart | external | 2 |
-| DartKernel | entry | dart-test(ST) | dart | first-party | 146 |
-| DartKernel | entry | dart-test(ST) | flutter | first-party | 11 |
+| DartKernel | entry | dart-test(ST) | dart | first-party | 157 |
 | DartKernel | entry | flutter-test | flutter | first-party | 343 |
-| DartKernel | lib | dart-test(ST) | dart | external | 62 |
+| DartKernel | lib | dart-test(ST) | dart | external | 63 |
 | DartKernel | lib | dart-test(ST) | dart | first-party | 29 |
-| DartKernel | lib | dart-test(ST) | flutter | external | 1 |
 | DartKernel | lib | flutter-test | flutter | external | 43 |
 | DartKernel | lib | flutter-test | flutter | first-party | 146 |
-| DartKernel | tool | exec | dart | external | 7 |
-| DartKernel | tool | exec | flutter | external | 1 |
+| DartKernel | tool | exec | dart | external | 8 |
 | DartKernelLink | base-link | dart-test(ST) | dart | external | 1 |
 | DartKernelLink | base-link | flutter-test | flutter | external | 1 |
 | DartKernelLink | link | dart-test(ST) | dart | external | 2 |
-| DartKernelLink | link | dart-test(ST) | dart | first-party | 146 |
-| DartKernelLink | link | dart-test(ST) | flutter | first-party | 11 |
+| DartKernelLink | link | dart-test(ST) | dart | first-party | 157 |
 | DartKernelLink | link | flutter-test | dart | first-party | 343 |
-| DartModuleCompilerKernel | tool | exec | flutter | external | 1 |
-| DartModuleCompilerSnapshot | tool | exec | flutter | external | 1 |
+| DartModuleCompilerKernel | tool | exec | dart | external | 1 |
+| DartModuleCompilerSnapshot | tool | exec | dart | external | 1 |
 | DartTestRunnerSnapshot | tool | dart-test(ST) | dart | external | 1 |
 
 Library modules compiled more than once: 23 first-party (of 152), 32 external (of 74).
