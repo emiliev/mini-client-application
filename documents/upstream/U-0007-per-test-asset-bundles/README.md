@@ -15,8 +15,10 @@ Files:
 - [`evidence.md`](evidence.md): the mini-client counts and the repro output;
 - [`repro/run.sh`](repro/run.sh): the standalone workspace (`PATCH=` for the after case).
 
-**Our side.** The patch changes nothing until a repository sets the flag. mini-client needs two lines, which are not in the queue commit because they are BUILD and `.bazelrc` changes (handed to the TL in T-0095):
+**Our side.** The patch changes nothing until a repository sets the flag. mini-client sets it (commit `2273a8bf`, T-0095):
 - a root `flutter_test_assets(name = "test_assets", testonly = True, deps = ["@pub_deps//:flutter_test", "@pub_deps//:mocktail"])`;
 - `common --@rules_flutter//flutter:test_assets=//:test_assets` in `.bazelrc`.
 
-With these `deps`, the shared tree is byte-identical to the tree 162 of our tests bundle today. The other 181 get one more name (`mocktail`) in `NOTICES.Z`, and none of our tests reads `NOTICES`.
+Both lines name the queue patch. Without the patch, every command fails at option loading (no such target `@rules_flutter//flutter:test_assets`).
+
+With these `deps`, the shared tree is byte-identical to the tree 162 of our tests bundled before. The other 181 get one more name (`mocktail`) in `NOTICES.Z`; none of our tests reads `NOTICES` (TL: accepted).

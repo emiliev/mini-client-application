@@ -1,0 +1,83 @@
+==================== Test output for //feature/discovery/discovery_search:bdd_test:
+  PASS  discovery_search_fixture_sets Search over the discovery fixture sets Given the server_error set, a search shows the error with Retry [T-0046-AC2]
+  PASS  discovery_search_fixture_sets Search over the discovery fixture sets Given the empty set, every name finds nothing [T-0046-AC2]
+  PASS  discovery_search Search characters and comics Typing a name shows its characters, then its comics, in the backend's ranking [T-0046-AC1]
+  PASS  discovery_search Search characters and comics A type chip shows one type's whole first page and sends no request [T-0046-AC1 T-0046-AC6]
+  PASS  discovery_search Search characters and comics Show more on a section picks its chip [T-0046-AC1]
+  PASS  discovery_search Search characters and comics The chosen chip stays for the next query [T-0046-AC1]
+  PASS  discovery_search Search characters and comics A name only one type has shows the other section as empty [T-0046-AC1]
+  PASS  discovery_search Search characters and comics A failed search explains the problem, and Retry searches the same query again ('server_error', 'The server had a problem. Please try again later.') [T-0046-AC2]
+  PASS  discovery_search Search characters and comics A failed search explains the problem, and Retry searches the same query again ('timeout', 'The request took too long. Please try again.') [T-0046-AC2]
+  PASS  discovery_search Search characters and comics A failed search explains the problem, and Retry searches the same query again ('offline', 'No connection. Check your network and try again.') [T-0046-AC2]
+  PASS  discovery_search Search characters and comics A failed search explains the problem, and Retry searches the same query again ('malformed', 'Something went wrong.') [T-0046-AC2]
+  PASS  discovery_search Search characters and comics A double Retry sends one request [T-0046-AC2]
+  PASS  discovery_search Search characters and comics A name nothing matches shows that nothing was found [T-0046-AC2]
+  PASS  discovery_search Search characters and comics A query under 2 characters sends no request [T-0046-AC2]
+  PASS  discovery_search Search characters and comics Shortening the query under 2 characters hides the results [T-0046-AC2]
+  PASS  discovery_search Search characters and comics Tapping a character hands it over to the app exactly once [T-0046-AC3]
+  PASS  discovery_search Search characters and comics Tapping a comic hands it over to the app exactly once [T-0046-AC3]
+  PASS  discovery_search Search characters and comics A search opened with a query searches it at once [T-0046-AC5 T-0046-AC6]
+  PASS  discovery_search Search characters and comics A search opened with a blank query opens on the recent searches, ready to type [T-0046-AC5]
+  PASS  discovery_search Search characters and comics A query the backend counts as too short shows the recent searches, not a failure ('é', 0) [T-0046-AC2]
+  PASS  discovery_search Search characters and comics A query the backend counts as too short shows the recent searches, not a failure ('e\u0301', 1) [T-0046-AC2]
+  PASS  discovery_search Search characters and comics A query the backend counts as too short shows the recent searches, not a failure ('\u0301\u0301', 1) [T-0046-AC2]
+  PASS  discovery_search Search characters and comics A double tap on a result hands it over once [T-0046-AC3]
+  PASS  discovery_search Search characters and comics A second tap 499 ms after the first is still the same tap [T-0046-AC3]
+  PASS  discovery_search Search characters and comics A tap 501 ms after the first opens the result again [T-0046-AC3]
+  PASS  discovery_search Search characters and comics In German the field, the chips and the sections are German [T-0046-AC4]
+  PASS  discovery_search Search characters and comics In German nothing found and a failure explain themselves in German [T-0046-AC4]
+  PASS  discovery_search Search characters and comics In German the recent searches are German [T-0046-AC4]
+  PASS  discovery_search Search characters and comics The pseudo-locale renders every state without overflow [T-0046-AC4]
+  PASS  discovery_search Search characters and comics The pseudo-locale renders a failure without overflow [T-0046-AC4]
+  PASS  discovery_search_typing Search as you type Typing one character at a time sends one request, for the whole word [T-0046-AC6]
+  PASS  discovery_search_typing Search as you type The keyboard's Search key searches at once [T-0046-AC6]
+  PASS  discovery_search_typing Search as you type A pause inside the word sends a request for each pause [T-0046-AC6]
+  PASS  discovery_search_typing Search as you type A slow answer for an older query does not replace the newer one's [T-0046-AC6]
+  PASS  discovery_search_typing Search as you type Answers that arrive in reverse order end on the newer query's [T-0046-AC6]
+  PASS  discovery_search_typing Search as you type Clearing the field while a request is in flight shows the recent searches [T-0046-AC6]
+  PASS  discovery_search_typing Search as you type Shortening the query while a request is in flight drops its answer [T-0046-AC6]
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _KeyWidgetFinder:<Found 0 widgets with key [<'discovery_search.history'>]: []>
+   Which: means none were found but one was expected
+the recent searches show
+
+When the exception was thrown, this was the stack:
+#4      shownHistory (org-dartlang-app:///feature/discovery/discovery_search/test/feature/util/discovery_search_env.dart:272:3)
+#5      theRecentSearchesAre (org-dartlang-app:///feature/discovery/discovery_search/test/feature/step/the_recent_searches_are.dart:9:12)
+#6      main.<anonymous closure>.<anonymous closure> (org-dartlang-app:///feature/discovery/discovery_search/test/feature/discovery_search_typing_test.dart:182:15)
+<asynchronous suspension>
+#7      McTestSession.guard (package:mc_test_utils/src/session.dart:94:7)
+<asynchronous suspension>
+#8      mcTestWidgets.<anonymous closure> (package:mc_test_utils/src/session.dart:152:9)
+<asynchronous suspension>
+#9      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#10     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+#11     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1707:12)
+<asynchronous suspension>
+
+This was caught by the test expectation on the following line:
+  org-dartlang-app:///feature/discovery/discovery_search/test/feature/util/discovery_search_env.dart line 272
+The test description was:
+  The searches that found something are remembered, most recent first, without repeats, at most 10
+  [T-0046-AC6]
+════════════════════════════════════════════════════════════════════════════════════════════════════
+  FAIL  discovery_search_typing Search as you type The searches that found something are remembered, most recent first, without repeats, at most 10 [T-0046-AC6]
+        String: Test failed. See exception logs above.
+        The test description was: The searches that found something are remembered, most recent first, without repeats, at most 10 [T-0046-AC6]
+
+  PASS  discovery_search_typing Search as you type The recent searches survive a new search flow [T-0046-AC6]
+  PASS  discovery_search_typing Search as you type Tapping a recent search searches it at once [T-0046-AC6]
+  PASS  discovery_search_typing Search as you type Clear forgets the recent searches, also for the next search flow [T-0046-AC6]
+  PASS  discovery_search_typing Search as you type Clearing the recent searches while a search is being saved forgets that one too [T-0046-AC6]
+  PASS  discovery_search_typing Search as you type A search that cannot be saved still shows its results and keeps the recent searches [T-0046-AC6]
+  PASS  discovery_search_typing Search as you type A save that fails while the stored searches are still being read keeps them [T-0046-AC6]
+  PASS  discovery_search_typing Search as you type A Clear that fails keeps the recent searches and says so [T-0046-AC6]
+  PASS  discovery_search_typing Search as you type A Clear that fails after a newer change does not bring the old list back [T-0046-AC6]
+  PASS  discovery_search_typing Search as you type A Clear that fails explains itself in German [T-0046-AC4]
+
+46 passed, 1 failed
+================================================================================
