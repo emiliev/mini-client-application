@@ -1,0 +1,22 @@
+{
+ "total": 3536,
+ "cache_hits": 0,
+ "by_mnemonic": {
+  "DartAnalyzerSdkSummary": 4,
+  "DartAnalyzerSummary": 281,
+  "DartCompile": 7,
+  "DartImportCheck": 676,
+  "DartKernel": 819,
+  "DartKernelLink": 506,
+  "DartModuleCompilerKernel": 1,
+  "DartModuleCompilerSnapshot": 1,
+  "DartOutlineStable": 308,
+  "DartTestRunnerSnapshot": 1,
+  "FlutterAssets": 1,
+  "FlutterAssetsToolKernel": 1,
+  "FlutterAssetsToolSnapshot": 1,
+  "FlutterExtractLibraryTags": 343,
+  "Genrule": 86,
+  "TestRunner": 500
+ }
+}

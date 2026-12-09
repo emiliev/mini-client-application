@@ -1,0 +1,21 @@
+{
+ "total": 5,
+ "cache_hits": 0,
+ "by_mnemonic": {
+  "DartImportCheck": 1,
+  "DartKernel": 1,
+  "DartKernelLink": 1,
+  "FlutterExtractLibraryTags": 1,
+  "TestRunner": 1
+ },
+ "testrunner_labels": [
+  "//utility/mc_ds_media:image_test"
+ ],
+ "flutterassets_labels": [],
+ "bep_test_summary_status": {
+  "PASSED": 500
+ },
+ "bep_executed_tests": [
+  "//utility/mc_ds_media:image_test"
+ ]
+}

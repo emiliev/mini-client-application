@@ -1,0 +1,17 @@
+In test _shared_tree_test_impl from //flutter/tests:test_assets_flag_test.bzl: a test the shared tree serves must register no FlutterAssets (Expected "[]", but got "["FlutterAssets"]")
+In test _shared_tree_test_impl from //flutter/tests:test_assets_flag_test.bzl: the test must run with the shared tree (Expected "_test_assets_shared_flutter_assets", but got "_test_assets_plain_flutter_assets")
+In test _shared_tree_test_impl from //flutter/tests:test_assets_flag_test.bzl: FLUTTER_TEST_ASSETS must name the shared tree
+INFO: Build completed, 1 test FAILED, 21 total actions
+//flutter/tests:test_assets_flag_test_default                            PASSED in 1.1s
+//flutter/tests:test_assets_flag_test_own_tree                           PASSED in 1.5s
+//flutter/tests:test_assets_flag_test_shared_rule                        PASSED in 0.5s
+//flutter/tests:test_assets_flag_test_shared_tree                        FAILED in 0.8s
+Executed 4 out of 4 tests: 3 tests pass and 1 fails locally.
+--- exemption dropped (condition removed, shared tree for every test):
+In test _own_tree_test_impl from //flutter/tests:test_assets_flag_test.bzl: a test with a tree of its own must bundle it (Expected "1", but got "0")
+INFO: Build completed, 1 test FAILED, 7 total actions
+//flutter/tests:test_assets_flag_test_default                   (cached) PASSED in 1.1s
+//flutter/tests:test_assets_flag_test_shared_rule               (cached) PASSED in 0.5s
+//flutter/tests:test_assets_flag_test_shared_tree                        PASSED in 2.1s
+//flutter/tests:test_assets_flag_test_own_tree                           FAILED in 1.2s
+Executed 2 out of 4 tests: 3 tests pass and 1 fails locally.

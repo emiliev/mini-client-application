@@ -42,7 +42,7 @@
 
 ## Decision
 **Option A**, pinned to **`rules_dart-v0.38.0`** (commit `54e90085`) and **`rules_flutter-v0.42.0`** (commit `9330ed6e`), the latest releases when T-0091 started (plan 06 was drafted against 0.36.0 / 0.41.0; the 13 commits between them hold no breaking change). Both overrides carry the `# rules_fork: remote=… commit=… subdir=…` comment (T-0090), and `rules_fork.sh check` ties it to the url's release tag. The archive form worked; the `git_override(strip_prefix)` fallback was not needed. **Moved in T-0093 (2026-12-09) to `rules_dart-v0.44.0` (`5bdd71e4`) and `rules_flutter-v0.49.0` (`234c191a`)**, same form, with two settings these releases need on macOS: the default Dart SDK pinned to 3.13.5 and `--repo_env=RULES_DART_TOOLS=source` (F-0093, U-0006).
-- The patch queue is empty: `0001` to `0003` leave with T-0086 (ADR-0019), and `0004` is obsolete upstream.
+- The patch queue is empty: `0001` to `0003` leave with T-0086 (ADR-0019), and `0004` is obsolete upstream. _(Since 2026-12-09 the queue holds one patch again, `ai_rules_flutter/0001`, applied through `archive_override(patches = …)`: one shared test asset tree, T-0095, upstream draft U-0007, F-0096. It leaves when upstream takes the change or if the timed A/B does not pay for it.)_
 - The move happens after T-0086 and before the T-0087 generation waves, as one task with one revertable merge (plan 06 §5 M2, §6).
 - Option B is the form for pinning an untagged commit, if Q-015 names one.
 - `rules_fork.sh` learns both forms first (plan 06 M1), because `rules_fork.sh check` is a merge gate.

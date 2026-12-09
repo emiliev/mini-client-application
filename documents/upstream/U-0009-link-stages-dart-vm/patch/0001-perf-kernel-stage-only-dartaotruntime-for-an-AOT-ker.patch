@@ -1,0 +1,90 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Downstream Contributor <noreply@example.invalid>
+Date: Wed, 9 Dec 2026 18:53:12 +0200
+Subject: [PATCH] perf(kernel): stage only `dartaotruntime` for an AOT
+ `kernel_link`
+
+Since `kernel_link` runs as an AOT snapshot under `dartaotruntime`
+(`1ed775a5`), `kernel_link_action` still declared the exec SDK's
+`runtime_files` as inputs and tools of every `DartKernelLink`: the VM, its
+`.sym` files, the `kernel-service`, `dartdev` and `dartdevc` snapshots and
+the platform dills, 16 files and 232 MiB per link, none of which the link
+reads. The runtime it does read is already in `aot_tool_launch`'s inputs.
+
+The runtime files are now declared only when the tool is a kernel run under
+`dart`, which is the one case that needs them.
+
+A persistent worker does not stage tool files per request, so a local build
+with workers pays little for them. A link run in the sandbox (no worker,
+`--worker_sandboxing`, or a strategy that disables workers) creates one link per
+file, and with remote execution each link's input root names 232 MiB more.
+
+Tests: `//dart/tests:aot_tools_test_link_stages_no_vm` (a link stages
+`dartaotruntime` and none of the VM-only files).
+
+Changelog: `DartKernelLink` actions no longer take the Dart VM and SDK snapshots as inputs
+---
+ rules_dart/dart/private/dart_kernel.bzl  |  9 +++++++--
+ rules_dart/dart/tests/aot_tools_test.bzl | 19 +++++++++++++++++++
+ 2 files changed, 26 insertions(+), 2 deletions(-)
+
+diff --git a/rules_dart/dart/private/dart_kernel.bzl b/rules_dart/dart/private/dart_kernel.bzl
+index fb719d70..f86d502f 100644
+--- a/rules_dart/dart/private/dart_kernel.bzl
++++ b/rules_dart/dart/private/dart_kernel.bzl
+@@ -1292,8 +1292,13 @@ def kernel_link_action(
+         link_tools.extend(launch.inputs)
+         executable = launch.executable
+         arguments = launch.prefix + [args]
+-        transitive_inputs = [dep_kmods, exec_sdk.runtime_files]
+-        link_tool_depsets = [exec_sdk.runtime_files]
++
++        # An AOT `kernel_link` runs on `dartaotruntime` alone, which `launch.inputs`
++        # holds. Only a kernel-form tool, started under `dart`, needs the SDK's
++        # runtime files (the VM and its snapshots).
++        runtime = [exec_sdk.runtime_files] if launch.executable == exec_sdk.dart else []
++        transitive_inputs = [dep_kmods] + runtime
++        link_tool_depsets = runtime
+     else:
+         link_tools.append(ctx.executable._kernel_link)
+         executable = ctx.executable._kernel_link
+diff --git a/rules_dart/dart/tests/aot_tools_test.bzl b/rules_dart/dart/tests/aot_tools_test.bzl
+index 3985100e..7d1e960a 100644
+--- a/rules_dart/dart/tests/aot_tools_test.bzl
++++ b/rules_dart/dart/tests/aot_tools_test.bzl
+@@ -37,6 +37,19 @@ def _actions_run_aot_test_impl(env, target):
+     for action in found:
+         _check_action(env, action)
+ 
++# What only a kernel run under `dart` reads: the VM and the SDK's snapshots.
++_VM_ONLY = ["dartvm", "kernel-service.dart.snapshot", "dartdevc.dart.snapshot", "dartdev_aot.dart.snapshot"]
++
++def _link_stages_no_vm_test_impl(env, target):
++    """Asserts that a link, run by `dartaotruntime`, stages neither the VM nor the SDK's snapshots."""
++    found = [a for a in target.actions if a.mnemonic == "DartKernelLink"]
++    env.expect.that_int(len(found)).is_greater_than(0)
++    for action in found:
++        names = [f.basename for f in action.inputs.to_list()]
++        env.expect.that_bool("dartaotruntime" in names).equals(True)
++        for vm_file in _VM_ONLY:
++            env.expect.where(input = vm_file).that_bool(vm_file in names).equals(False)
++
+ def aot_tools_test_suite(name):
+     """Declares the AOT tool tests.
+ 
+@@ -56,6 +69,12 @@ def aot_tools_test_suite(name):
+         impl = _actions_run_aot_test_impl,
+         target = "//dart/tests:kernel_test_modular_binary_fixture",
+     )
++    analysis_test(
++        name = name + "_link_stages_no_vm",
++        attr_values = {"size": "small"},
++        impl = _link_stages_no_vm_test_impl,
++        target = "//dart/tests:kernel_test_modular_binary_fixture",
++    )
+     analysis_test(
+         name = name + "_sdk_summary_runs_aot",
+         attr_values = {"size": "small"},
+-- 
+2.50.1 (Apple Git-155)
+

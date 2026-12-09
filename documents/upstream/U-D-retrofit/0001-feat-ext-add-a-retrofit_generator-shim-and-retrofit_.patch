@@ -1,5 +1,5 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: mini-client fleet <noreply@example.invalid>
+From: Downstream Contributor <noreply@example.invalid>
 Date: Tue, 24 Nov 2026 14:57:42 +0200
 Subject: [PATCH] feat(ext): add a retrofit_generator shim and
  `retrofit_library` macro
@@ -22,7 +22,6 @@ Over an `@RestApi` file that uses a freezed + json model and a
 the macro yet.
 
 Changelog: `retrofit_library` runs retrofit_generator for `@RestApi` dio clients
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 
 diff --git a/README.md b/README.md
 index 69c76f77..b6d0a225 100644

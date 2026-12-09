@@ -1,0 +1,5 @@
+INFO: Elapsed time: 117.365s, Critical Path: 61.35s
+INFO: Build completed successfully, 6428 total actions
+Executed 500 out of 500 tests: 500 tests pass.
+INFO: Build Event Protocol files produced successfully.
+EXIT 0

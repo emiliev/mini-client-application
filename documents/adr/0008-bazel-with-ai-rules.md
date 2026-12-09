@@ -12,7 +12,7 @@
   - Flutter 3.47.7, with the same version in `.fvmrc`
   - rules_apple 5.2.0, rules_swift 4.1.2, apple_support 2.9.1
 - **Bazel is the source of truth.** Build-time generated code is never committed. `tool/ide_sync` copies generated outputs into the tree (git-ignored) for the IDE and for `fvm flutter` baselines.
-- **Patches to the rules** (superseded by ADR-0020: the queue is empty since T-0091, and patches apply through `archive_override(patches=…)`) live in an in-repo patch queue (`third_party/rules_patches/`) applied via `git_override(patches=…)`, one patch per upstream PR draft in `documents/upstream/`. Real forks come once GitHub access exists (Q-013).
+- **Patches to the rules** (superseded by ADR-0020: the queue was emptied by T-0091 and holds one patch since T-0095 (2026-12-09), and patches apply through `archive_override(patches=…)`) live in an in-repo patch queue (`third_party/rules_patches/`) applied via `git_override(patches=…)`, one patch per upstream PR draft in `documents/upstream/`. Real forks come once GitHub access exists (Q-013).
 - **Dependencies:** one pub workspace; the root lock holds third-party packages only, as a single hub `@pub_deps`. Annotation versions move in lockstep with the generators the rules pin.
 - **Targets:** `mcgen buildgen` emits all BUILD files through macros in `//tool/bazel:defs.bzl`. There is one library target per package, and codegen is wired per file through `dart_codegen`.
 - **Code generation:**

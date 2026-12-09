@@ -4,9 +4,10 @@ Patches against our two pinned rule sets, applied by the override's `patches = [
 
 **Current state (T-0091, ADR-0020):**
 - Both modules are pinned with `archive_override` to the `rules_dart-v0.44.0` and `rules_flutter-v0.49.0` release archives (T-0093; T-0091 pinned 0.38.0 / 0.42.0) of the `Mivr/ai_rules_dart` monorepo. Each override carries a `# rules_fork:` comment.
-- **The queue is empty.**
-  - `0001` to `0003` left with ADR-0019; their patches are in `documents/upstream/U-D-*`.
-  - `0004` is fixed upstream by `529a3827`; it is kept in `documents/upstream/U-0003-per-target-symlink-staging/patch/`.
+- **The queue holds one patch** (T-0095):
+  - `ai_rules_flutter/0001-perf-test-bundle-one-asset-tree-for-the-tests-that-h.patch`: the rule `flutter_test_assets` and the flag `--@rules_flutter//flutter:test_assets`. A `flutter_test` that bundles nothing of its own (no pubspec) then runs with one shared asset tree instead of its own `FlutterAssets` action: 343 → 1 in a clean `test //...`. It is used by `//:test_assets` (root `BUILD.bazel`) and one `.bazelrc` line; drop all three together. Upstream draft `documents/upstream/U-0007-per-test-asset-bundles/`. It stays only if the TL's timed A/B shows the gain.
+  - `ai_rules_dart/` is empty. U-0008 and U-0009 have `rules_dart` patches in their draft folders, deliberately not queued.
+  - The old `0001` to `0003` left with ADR-0019; their patches are in `documents/upstream/U-D-*`. `0004` is fixed upstream by `529a3827`; it is kept in `documents/upstream/U-0003-per-target-symlink-staging/patch/`.
 - A new patch is relative to the module directory, `rules_dart/` or `rules_flutter/` (see "To move the pin" below).
 
 - `ai_rules_dart/` and `ai_rules_flutter/` hold `NNNN-<slug>.patch`, one file per commit, in `git format-patch` form. Each patch is exactly one upstream PR draft in `documents/upstream/` (D12).

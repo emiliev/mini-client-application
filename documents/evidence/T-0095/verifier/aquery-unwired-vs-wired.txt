@@ -1,0 +1,9 @@
+actions 7259 6575
+only in A by mnemonic: Counter({'FileWrite': 343, 'FlutterAssets': 343})
+only in B by mnemonic: Counter({'FileWrite': 1, 'FlutterAssets': 1})
+same key, different body (cmdline/inputs/env): Counter({'RunfilesTree': 343})
+same key, different ActionKey: Counter({'RepoMappingManifest': 343, 'TestRunner': 343})
+example: RunfilesTree //app/sandbox/universe_sandbox:universe_sandbox_router_test
+example: RunfilesTree //utility/mc_fixtures_characters:characters_test
+example: RunfilesTree //feature/system/system_status:flow_scope_test
+only B example: ('FileWrite', '//:test_assets', '[bazel-out/darwin_arm64-fastbuild/bin/test_assets_bundle/pubspec.yaml]')

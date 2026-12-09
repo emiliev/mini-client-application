@@ -39,7 +39,7 @@ await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
 ```
 
 Our fix is small (see `third_party/flow_builder/0001-navigation-channel-and-popscope.patch`
-in the mini-client repo): handle `pushRouteInformation` by passing `location` to
+in the downstream repository): handle `pushRouteInformation` by passing `location` to
 `WidgetsBinding.instance.handlePushRoute`, and answer an unknown method with `false`.
 
 Our vendored patch has two known limits, both deliberate: it cannot restore the
@@ -54,7 +54,7 @@ A better fix, if you are willing: do not replace the channel handler at all. Reg
 (Ordering relative to other observers changes, which is why we did not do it.)
 Failing that, keep the framework's handler and delegate to it.
 
-## Second issue (found in mini-client T-0036): a stale `PopScope` after a state update
+## Second issue (found downstream, T-0036): a stale `PopScope` after a state update
 
 `_FlowBuilderState._canPop` is `_pages.length > 1 || (_navigator?.canPop() ?? false)`, read
 in `build`. When the flow's state moves back to a single page through
@@ -67,6 +67,6 @@ mount the `PopScope` always (`canPop: !condition`) instead of swapping the widge
 The same stale read exists in `didUpdateWidget`: when the parent passes a new `state` (or
 `controller`), `_pages` is replaced and `build` reads `_canPop` before the navigator has the
 new routes, so going from two pages to one leaves `PopScope(canPop: false)` mounted and the
-next pop is swallowed. The fix is the same post-frame `setState` as in `_listener` (mini-client
+next pop is swallowed. The fix is the same post-frame `setState` as in `_listener` (downstream
 T-0037, patch change 5); a test is a `FlowBuilder(state: n, ...)` inside a pushed route whose
 `n` goes from 1 to 0, followed by a `popRoute`.

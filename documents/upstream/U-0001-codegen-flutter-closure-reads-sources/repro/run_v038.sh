@@ -80,7 +80,7 @@ dev_dependencies:
   build_runner: 2.16.2
   json_serializable: 6.14.1
   # json_serializable 6.14.1 does not compile against source_helper 1.4.0 (duplicate extension
-  # members); pin what mini-client's build_runner overlay locks.
+  # members); pin what the downstream repository's build_runner overlay locks.
   source_helper: 1.3.13
   analyzer: 14.5.0
 EOF

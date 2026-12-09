@@ -72,6 +72,9 @@ g_no_generator() { "$ROOT/tool/checks/T-0091-AC3_no_generator_in_build.sh"; }
 # T-0093 (F-0093): rules_dart's Dart SDK (its repository-phase tools) is the pinned Flutter SDK's Dart. Repository
 # mappings and a fetch of the two SDK repositories; no build.
 g_dart_matches_flutter() { "$ROOT/tool/checks/T-0093-AC3_dart_matches_flutter.sh"; }
+# T-0095 (U-0007, queue patch ai_rules_flutter/0001): the tests share one asset tree, //:test_assets (1 FlutterAssets,
+# not one per test), with a negative control. Two aqueries; no action runs.
+g_one_test_asset_tree() { "$ROOT/tool/checks/T-0095-AC1_one_test_asset_tree.sh"; }
 g_apptests() {
   local q
   q="$(bz query 'attr(tags, "\bapp\b", tests(//...))' 2>/dev/null)" || return 1
@@ -81,9 +84,9 @@ g_apptests() {
 
 NAMES=("rules_fork.sh check" "bazel test //..." "bazel build lint //..." "mc_arch_check" "format gate" "mcgen analyze, test, wire and buildgen --check" \
        "l10n_check" "flow_builder provenance" "no direct overlays" "sim app build" "app-tagged tests" \
-       "flutter_library pubspec in data" "no code generator in the build" "Dart matches Flutter's Dart")
+       "flutter_library pubspec in data" "no code generator in the build" "Dart matches Flutter's Dart" "one test asset tree")
 FUNCS=(g_rules_fork g_test g_lint g_arch g_format g_mcgen g_l10n g_provenance g_overlays g_sim g_apptests g_pubspec_data g_no_generator \
-       g_dart_matches_flutter)
+       g_dart_matches_flutter g_one_test_asset_tree)
 
 only=""
 case "${1:-}" in

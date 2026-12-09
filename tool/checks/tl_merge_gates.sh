@@ -46,6 +46,8 @@ run pubspec_data env "MC_BAZEL_STARTUP=--output_base=$OB" tool/checks/T-0091-AC3
 run no_generator env "MC_BAZEL_STARTUP=--output_base=$OB" tool/checks/T-0091-AC3_no_generator_in_build.sh
 # T-0093 (F-0093): rules_dart's Dart SDK is the pinned Flutter's Dart (the dart_version pin moves with Flutter).
 run dart_matches_flutter env "MC_BAZEL_STARTUP=--output_base=$OB" tool/checks/T-0093-AC3_dart_matches_flutter.sh
+# T-0095 (U-0007, queue patch ai_rules_flutter/0001): one FlutterAssets for every test that bundles nothing of its own.
+run one_test_asset_tree env "MC_BAZEL_STARTUP=--output_base=$OB" tool/checks/T-0095-AC1_one_test_asset_tree.sh
 run mcgen_gates tool/checks/T-0065-AC5_gates.sh
 run perf_unittest bash -c "cd '$ROOT/tool/perf' && python3 -I -m unittest discover -s tests"
 run loc_tests bash -c "cd '$ROOT/tool/loc' && fvm dart test"

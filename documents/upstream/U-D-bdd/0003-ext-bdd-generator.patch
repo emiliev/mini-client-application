@@ -1,5 +1,5 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: mini-client fleet <noreply@example.invalid>
+From: Downstream Contributor <noreply@example.invalid>
 Date: Wed, 25 Nov 2026 00:48:31 +0200
 Subject: [PATCH 3/3] ext: hermetic bdd_widget_test generator (dart/ext/bdd)
 

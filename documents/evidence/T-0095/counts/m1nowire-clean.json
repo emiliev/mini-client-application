@@ -1,0 +1,20 @@
+{
+ "total": 3591,
+ "cache_hits": 0,
+ "by_mnemonic": {
+  "DartCompile": 6,
+  "DartImportCheck": 676,
+  "DartKernel": 818,
+  "DartKernelLink": 506,
+  "DartModuleCompilerKernel": 1,
+  "DartModuleCompilerSnapshot": 1,
+  "DartOutlineStable": 308,
+  "DartTestRunnerSnapshot": 1,
+  "FlutterAssets": 343,
+  "FlutterAssetsToolKernel": 1,
+  "FlutterAssetsToolSnapshot": 1,
+  "FlutterExtractLibraryTags": 343,
+  "Genrule": 86,
+  "TestRunner": 500
+ }
+}
