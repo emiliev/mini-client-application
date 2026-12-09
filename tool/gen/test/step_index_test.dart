@@ -78,6 +78,9 @@ Feature: Counter
       'package:mc_test_steps/interaction/i_tap.dart',
       'package:mc_test_utils/session.dart',
     ]);
-    expect(bddConfig['dataTableImport'], 'package:mc_test_steps/data_table.dart');
+    expect(
+      bddConfig['dataTableImport'],
+      'package:mc_test_steps/data_table.dart',
+    );
   });
 }
