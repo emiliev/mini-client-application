@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:mcgen/src/core/split_imports.dart';
 import 'package:mcgen/src/core/split_libraries.dart';
+import 'package:mcgen/src/emit/common/barrel_scan.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
@@ -49,6 +50,25 @@ void main() {
   });
 
   tearDown(() => tmp.deleteSync(recursive: true));
+
+  test('T-0094-AC5: the split-library table covers each barrel\'s whole '
+      'export closure', () {
+    // A name the barrel exports but no table library declares would be lost
+    // when its import is rewritten.
+    for (final pkg in splitPackages) {
+      final barrel = p.join(repoRoot, pkg.dir, 'lib', '${pkg.name}.dart');
+      final inTable = {
+        for (final names in splitLibraries[pkg.barrel]!.values) ...names,
+      };
+      expect(
+        exportedNames(barrel, repoRoot).difference(inTable),
+        isEmpty,
+        reason:
+            '${pkg.barrel} exports names no library in '
+            'split_libraries.dart declares',
+      );
+    }
+  });
 
   test('T-0094-AC5: the split-library table is the libraries on disk', () {
     final onDisk = SplitImports.scan(repoRoot).libraries;
