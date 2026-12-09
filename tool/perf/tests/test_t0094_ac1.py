@@ -269,6 +269,26 @@ class DataProbeTest(unittest.TestCase):
         finally:
             shutil.rmtree(root, ignore_errors=True)
 
+    def test_T_0094_AC1_v044_mnemonics_and_suffixes(self):
+        import test_anatomy as ta
+
+        def sp(m, *outs):
+            return {"mnemonic": m, "listedOutputs": list(outs)}
+        fb = "bazel-out/darwin_arm64-fastbuild/bin/"
+        ex = "bazel-out/darwin_arm64-opt-exec/bin/"
+        self.assertIn("DartOutlineStable", ta.KERNEL)
+        self.assertEqual(ta.kernel_kind(sp("DartOutlineStable", fb + "u/a/a.flutter.koutline")),
+                         ("outline", "flutter"))
+        # A rules tool's closure: modules plus an .entry.kmod, in exec: a tool, not a test entry.
+        self.assertEqual(ta.kernel_kind(sp("DartKernel", ex + "external/r/t.entry.kmod/entry.dill"))[0],
+                         "tool")
+        self.assertEqual(ta.kernel_kind(sp("DartKernel", fb + "u/a/t.flutter_entry.kmod/entry.dill"))[0],
+                         "entry")
+        self.assertEqual(ta.kernel_kind(sp("DartKernelBig", fb + "u/a/a.flutter.kmod/0.dill"))[0], "lib")
+        self.assertEqual(ta.kernel_kind(sp("DartKernelLink", fb + "tool/x/bin.linked.dill"))[0], "tool")
+        self.assertEqual(ta.kernel_kind(sp("DartKernelLink", fb + "u/a/t.dill"))[0], "link")
+        self.assertEqual(ta.input_class(fb + "u/a/a.flutter.koutline.raw"), "module")
+
     def test_T_0094_AC1_a_moved_file_is_edited_where_the_tree_has_it(self):
         import edits
         e = edits.Edit("EX", "x", "lib/new/a.dart", [edits.Append("// v{k}\n")], ["B3"], {},

@@ -29,7 +29,7 @@ import edits as editsmod  # noqa: E402
 
 REPO = editsmod.REPO
 DIRECTIVE = re.compile(r"""^\s*(?:import|export|part)\s+['"]([^'"]+)['"]""", re.M)
-KERNEL = ("DartKernel", "DartKernelLink")
+KERNEL = ("DartKernel", "DartKernelBig", "DartKernelLink", "DartOutlineStable")  # + v0.44.0's two
 
 
 def packages(repo=REPO):
