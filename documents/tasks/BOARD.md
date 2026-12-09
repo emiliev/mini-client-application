@@ -5,6 +5,7 @@ _Owned by Tech Lead. Last updated 2026-11-24._ Status values and lifecycle: [fle
 ## Active and recent
 | ID | Title | Status | Owner | Depends on | Branch |
 |---|---|---|---|---|---|
+| [T-0095](T-0095-rules-test-perf-patches.md) | Rules-side test performance: patches and upstream reports | **In Progress** | Engineer (Opus) / ADR-0015 + Verifier per patch + timed A/B | T-0093, T-0094 step 1 | `fleet/T-0095-rules-test-perf-patches` |
 | [T-0094](T-0094-test-speed.md) | `bazel test` as fast as it can be: kernel use and blast radius | **In Progress** | Engineer (Opus) / ADR-0015; TL timed windows | T-0093 for the timed runs | `fleet/T-0094-test-speed` |
 | [T-0093](T-0093-rules-bump-latest.md) | Update the rules to the latest releases (`rules_dart-v0.44.0`, `rules_flutter-v0.49.0`) | **In Progress** | Engineer (Opus) / ADR-0015 + Verifier + CI | T-0091 | `fleet/T-0093-rules-bump-latest` |
 | [T-0092](T-0092-ci-green-again.md) | CI green again: gate 6 must not need the code generators (URGENT) | Done (`d88ec38e`; CI run 47276815261 green) | Engineer (Sonnet) / ADR-0015 + a green CI run | — | `fleet/T-0092-ci-green-again` |

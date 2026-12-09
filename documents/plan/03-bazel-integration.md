@@ -128,7 +128,7 @@ common --lockfile_mode=update
 build  --incompatible_strict_action_env
 common --disk_cache=~/.cache/mc-bazel/disk          # shared across fleet worktrees (P5 C9 accepted)
 common --repository_cache=~/.cache/mc-bazel/repo
-# Analysis + format under test [rules_dart §13]
+# Analysis + format [rules_dart §13]. Superseded 2026-12-09 (T-0094 OPT 1): `test` no longer requests these output groups; `--config=lint` does, for every target. The line below is the plan as written, not the current `.bazelrc`.
 test --aspects=@rules_dart//dart:analyze.bzl%dart_analyze
 test --output_groups=+dart_analyze,+dart_format
 common --@rules_dart//dart:analysis_config=//:analysis_config

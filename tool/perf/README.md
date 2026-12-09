@@ -26,6 +26,31 @@ Python 3.9 stdlib only, no pip. Run every script as `python3 -I`. Plan: `documen
 - Untimed runs (`--smoke`, `--counts-only --shared-machine`) hold `/tmp/mc-perf.lock` *shared*: they refuse to start inside a timed window, and a timed run refuses to start while one is going (P-135 a).
 - The A/B summary pairs only records of its own invocation (`invocation` in every record), only uncontaminated and timing-valid ones; a contaminated repeat is recorded as discarded and re-measured with a fresh variant (at most 3 attempts); a cell with fewer pairs than requested makes the verdict inconclusive. `run --cells ab` is refused; a failed clone is removed and fails the cell (P-135 b to e).
 
+## Test speed analysis (T-0094)
+Counts only; none of these runs a build.
+```
+python3 -I tool/perf/test_anatomy.py EXEC_LOG [--app-log B1_EXEC_LOG] --json OUT --md OUT
+python3 -I tool/perf/blast_radius.py query --output-base /tmp/mc-ob-<task>-<role> --out DIR
+python3 -I tool/perf/blast_radius.py report DIR --json OUT --md OUT
+python3 -I tool/perf/edit_baselines.py DIR RUN_DIR… --md OUT
+tool/ci/affected_tests.sh [<base ref>] [--explain] [--run] [-- <bazel test args>]
+```
+- **`test_anatomy.py`** reads the JSON exec log of a `test //...` build (a `run --cells clean:B3:D` record keeps it as `exec.json.gz`). It reports:
+  - kernel-family spawns by kind (library module, test entry, link, tool), configuration (Flutter tests in `darwin_arm64-fastbuild`, pure-Dart tests in the transitioned `…-ST-…`) and variant;
+  - libraries compiled more than once, with the reason;
+  - per test, the link's module inputs against the SDK files it stages;
+  - per-test outputs that are byte-identical across tests (`FlutterAssets`, `FlutterExtractLibraryTags`);
+  - with `--app-log`, what an app build compiles again (X-17).
+- **`blast_radius.py`** gives, for every package with a library rule, the tests in the reverse closure of its targets and files: direct, transitive, and the dependent packages that carry them. It does the same for classes of files (test utilities, steps, fixtures, barrels, pubspecs, wiring, app tests). The `query` subcommand needs a fourth file for `edit_baselines.py`: `query 'tests(//...)' --output=build > DIR/tests_build.txt`.
+- **`edit_baselines.py`** sets each measured B3 edit of a run against two baselines:
+  - Bazel's floor: the tests whose closure holds the changed files, generated ones included;
+  - the ideal: the tests whose entry point imports them (`import`/`export`/`part`, `package:` URIs resolved through the workspace pubspecs).
+  It splits the kernel work into library compiles, test entry compiles and links, so the outline cut-off shows. Any measured re-run outside the floor is counted: it would be a test `affected_tests.sh` misses.
+- **`tool/ci/affected_tests.sh`** (logic in `affected.py`) prints the tests in the reverse closure of the files changed since a ref, working tree included.
+  - It prints `//...` when a change can alter the build graph: `MODULE.bazel`, the lock files, `.bazelrc`, `*.bzl`, `tool/bazel/`, the rules patch queue, or a file outside every package.
+  - A BUILD file, or a file no target declares, stands for its whole package.
+  - It always passes an output base when `MC_BAZEL_STARTUP=--output_base=…` is set. Without one, `tool/bazelw` starts a server on the checkout's default output base, which makes timed runs refuse until it is shut down.
+
 ## Locks, signals and recovery (T-0089 review)
 - Both tools turn SIGTERM into a normal unwind before they clone, build or boot anything, so a background job killed at its time cap still runs every `finally`: the revert, `bazel shutdown`, the clone's removal and the simulator's deletion. A second SIGTERM during that cleanup is ignored.
 - Untimed work holds `/tmp/mc-perf.lock` *shared*: `--smoke`, `--counts-only --shared-machine`, `resolve`, `regen-check` and `appmem.py run --proof`. A timed `run`, a timed `ab` and an `appmem.py` result run hold it exclusively.
