@@ -1,0 +1,32 @@
+## rules_dart: rules_dart-v0.38.0 -> rules_dart-v0.44.0
+
+### mnemonics new at rules_dart-v0.44.0
+- DartKernelBig  (rules_dart/dart/private/dart_kernel.bzl)  first: 17114056 perf(kernel): modules the worker keeps run in their own pool, DartKernelBig
+- DartOutlineStable  (rules_dart/dart/private/dart_kernel.bzl)  first: e0866ee1 docs(perf): the T2 warm-edit cone, what it costs and the fix to build
+- kernel_mnemonic  (rules_dart/dart/utils.bzl)  first: 17114056 perf(kernel): modules the worker keeps run in their own pool, DartKernelBig
+
+### mnemonics gone at rules_dart-v0.44.0
+
+### output suffixes new at rules_dart-v0.44.0
+- .koutline.raw  (rules_dart/dart/private/dart_kernel.bzl)  first: 1862e576 perf(kernel): publish a library's outline through a copy action
+- .summary.digest  (rules_dart/dart/private/dart_analyzer_summary.bzl)  first: af4da720 perf(analysis): the summary action writes per-library digests of the summary's API
+- .summary.unused_inputs  (rules_dart/dart/private/dart_analyzer_summary.bzl)  first: 4f7e8428 perf(analysis): a package summary reruns only when a summary it read changed (DEV-13b)
+
+### output suffixes gone at rules_dart-v0.44.0
+
+## rules_flutter: rules_flutter-v0.42.0 -> rules_flutter-v0.49.0
+
+### mnemonics new at rules_flutter-v0.49.0
+- DartOutlineStable  (rules_flutter/flutter/private/flutter_kernel_module.bzl)  first: 498d29dc perf(flutter): publish a stable outline copy of each module kernel
+
+### mnemonics gone at rules_flutter-v0.49.0
+- DartKernel  (was in rules_flutter/flutter/private/flutter_kernel_module.bzl)  removed by: 68af96b8 perf(flutter): a debug app's flavours share its modules, each fixed up for its environment
+- RdfStrip  (was in rules_flutter/flutter/private/android_model/rules.bzl)  removed by: (not found by -S)
+
+### output suffixes new at rules_flutter-v0.49.0
+- .env  (rules_flutter/flutter/private/flutter_kernel_module.bzl)  first: 68af96b8 perf(flutter): a debug app's flavours share its modules, each fixed up for its environment
+- .fixup  (rules_flutter/flutter/private/flutter_kernel_module.bzl)  first: 68af96b8 perf(flutter): a debug app's flavours share its modules, each fixed up for its environment
+- .koutline.raw  (rules_flutter/flutter/private/flutter_kernel_module.bzl)  first: 498d29dc perf(flutter): publish a stable outline copy of each module kernel
+
+### output suffixes gone at rules_flutter-v0.49.0
+

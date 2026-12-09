@@ -1,0 +1,3 @@
+# simctl list devices, before the e2e run and after the boot check
+IDENTICAL (38 lines)
+simulators named mc-T-0093* now: 0

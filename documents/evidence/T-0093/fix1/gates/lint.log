@@ -1,0 +1,13 @@
+INFO: Invocation ID: 9634cac1-0fe2-4705-ba62-668feccee0fb
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 837 targets (0 packages loaded, 0 targets configured)
+Analyzing: 837 targets (0 packages loaded, 0 targets configured)
+[0 / 0] no actions running
+INFO: Analyzed 837 targets (0 packages loaded, 0 targets configured).
+[4,527 / 4,988] Writing file feature/store/store_orders/architecture_test.dart_analyze.summary.layout; 0s local ... (11 actions, 2 running)
+INFO: Found 837 targets...
+INFO: Elapsed time: 1.708s, Critical Path: 0.09s
+INFO: 2778 processes: 3 action cache hit, 1137 disk cache hit, 1641 internal.
+INFO: Build completed successfully, 2778 total actions

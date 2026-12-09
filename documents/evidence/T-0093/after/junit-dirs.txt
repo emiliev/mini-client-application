@@ -1,0 +1,3 @@
+testlogs darwin_arm64-fastbuild: 343 target(s)
+testlogs darwin_arm64-fastbuild-ST-5d9b44f4dbf9: 157 target(s)
+targets with a test.xml: 500 of 500; without: 0; in more than one testlogs dir: 0

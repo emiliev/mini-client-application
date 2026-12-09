@@ -1,0 +1,1100 @@
+//feature/comics/comics_release_calendar:contract_test	ReleaseDto against the fixture JSON the mapper keeps the id, the title and the image	ok
+//feature/comics/comics_release_calendar:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/comics/comics_release_calendar:flow_scope_test	the flow's container resolves every registration	ok
+//feature/comics/comics_release_calendar:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/comics/comics_search:architecture_test	F012 every file a generator reads imports no Flutter (R15)	ok
+//feature/comics/comics_search:architecture_test	F012 the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/comics/comics_search:architecture_test	F012 the checks read both quote styles	ok
+//feature/comics/comics_search:bdd_test	comics_search Search issues by title A double tap on a result hands it over once [MC-comics_search-07]	ok
+//feature/comics/comics_search:bdd_test	comics_search Search issues by title A failed search explains the problem and retries [MC-comics_search-03]	ok
+//feature/comics/comics_search:bdd_test	comics_search Search issues by title A one-letter query sends nothing and shows the recent searches [MC-comics_search-08]	ok
+//feature/comics/comics_search:bdd_test	comics_search Search issues by title A prefix nothing matches shows the empty state [MC-comics_search-02]	ok
+//feature/comics/comics_search:bdd_test	comics_search Search issues by title A sort chip searches the same query again from the first page [MC-comics_search-05]	ok
+//feature/comics/comics_search:bdd_test	comics_search Search issues by title Scrolling to the end of the first page loads the second once [MC-comics_search-04]	ok
+//feature/comics/comics_search:bdd_test	comics_search Search issues by title The recent searches keep what was found, and the facets wait for a query [MC-comics_search-06]	ok
+//feature/comics/comics_search:bdd_test	comics_search Search issues by title Typing a prefix shows the matching issues in title order [MC-comics_search-01]	ok
+//feature/comics/comics_search:contract_test	ComicsSearchRepository over the fixture backend a prefix page is the fixture records, in order, with its total	ok
+//feature/comics/comics_search:flow_scope_test	F012 a new initialQuery builds a new flow that searches it	ok
+//feature/comics/comics_search:flow_scope_test	F012 a root without a forwarded type fails naming it	ok
+//feature/comics/comics_search:flow_scope_test	F012 the flow's container resolves every registration	ok
+//feature/comics/comics_search:flow_scope_test	F012 the search page uses McAppBar with McFlowBackButton as leading	ok
+//feature/comics/comics_variants:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/comics/comics_variants:architecture_test	the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/comics/comics_variants:architecture_test	the checks read both quote styles	ok
+//feature/comics/comics_variants:bdd_test	comics_variants A issue's page A failed load offers Retry [MC-comics_variants-03]	ok
+//feature/comics/comics_variants:bdd_test	comics_variants A issue's page A signed-in reader favourites the issue [MC-comics_variants-04]	ok
+//feature/comics/comics_variants:bdd_test	comics_variants A issue's page An unknown issue says so [MC-comics_variants-02]	ok
+//feature/comics/comics_variants:bdd_test	comics_variants A issue's page Backing out of sign-in changes nothing and sends nothing [MC-comics_variants-05]	ok
+//feature/comics/comics_variants:bdd_test	comics_variants A issue's page In German the toggle comes from the German strings [MC-comics_variants-06]	ok
+//feature/comics/comics_variants:bdd_test	comics_variants A issue's page The page loads the issue [MC-comics_variants-01]	ok
+//feature/comics/comics_variants:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/comics/comics_variants:flow_scope_test	the details page uses McAppBar with McFlowBackButton	ok
+//feature/comics/comics_variants:flow_scope_test	the flow's container resolves every registration	ok
+//feature/community/community_comments:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/community/community_comments:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/community/community_comments:architecture_test	the checks read both quote styles	ok
+//feature/community/community_comments:bdd_test	community_comments Browse comments A failed first page offers Retry [MC-community_comments-05]	ok
+//feature/community/community_comments:bdd_test	community_comments Browse comments Going back from the preview keeps the list where I left it [MC-community_comments-04]	ok
+//feature/community/community_comments:bdd_test	community_comments Browse comments In German the preview button comes from the German strings [MC-community_comments-06]	ok
+//feature/community/community_comments:bdd_test	community_comments Browse comments Scrolling loads the next page once [MC-community_comments-02]	ok
+//feature/community/community_comments:bdd_test	community_comments Browse comments Tapping a comment previews that comment ('Called that cameo', 'Called that cameo') [MC-community_comments-08]	ok
+//feature/community/community_comments:bdd_test	community_comments Browse comments Tapping a comment previews that comment ('Called that panel', 'Called that panel') [MC-community_comments-08]	ok
+//feature/community/community_comments:bdd_test	community_comments Browse comments The first page lists 20 comments in line order [MC-community_comments-01]	ok
+//feature/community/community_comments:bdd_test	community_comments Browse comments The preview hands over to the app exactly once [MC-community_comments-03]	ok
+//feature/community/community_comments:bdd_test	community_comments_empty No comments An empty list says so [MC-community_comments-07]	ok
+//feature/community/community_comments:contract_test	CommentDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/community/community_comments:contract_test	CommentDto against the fixture JSON the mapper keeps the id, the line and the image	ok
+//feature/community/community_comments:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/community/community_comments:flow_scope_test	the flow's container resolves every registration	ok
+//feature/community/community_comments:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/community/community_leaderboard:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/community/community_leaderboard:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/community/community_leaderboard:architecture_test	the checks read both quote styles	ok
+//feature/community/community_leaderboard:bdd_test	community_leaderboard Browse leaders A failed first page offers Retry [MC-community_leaderboard-05]	ok
+//feature/community/community_leaderboard:bdd_test	community_leaderboard Browse leaders Going back from the preview keeps the list where I left it [MC-community_leaderboard-04]	ok
+//feature/community/community_leaderboard:bdd_test	community_leaderboard Browse leaders In German the preview button comes from the German strings [MC-community_leaderboard-06]	ok
+//feature/community/community_leaderboard:bdd_test	community_leaderboard Browse leaders Scrolling loads the next page once [MC-community_leaderboard-02]	ok
+//feature/community/community_leaderboard:bdd_test	community_leaderboard Browse leaders Tapping a leader previews that leader ('Amber Fox', 'Amber Fox') [MC-community_leaderboard-08]	ok
+//feature/community/community_leaderboard:bdd_test	community_leaderboard Browse leaders Tapping a leader previews that leader ('Amber Lou', 'Amber Lou') [MC-community_leaderboard-08]	ok
+//feature/community/community_leaderboard:bdd_test	community_leaderboard Browse leaders The first page lists 20 leaders in handle order [MC-community_leaderboard-01]	ok
+//feature/community/community_leaderboard:bdd_test	community_leaderboard Browse leaders The preview hands over to the app exactly once [MC-community_leaderboard-03]	ok
+//feature/community/community_leaderboard:bdd_test	community_leaderboard_empty No leaders An empty list says so [MC-community_leaderboard-07]	ok
+//feature/community/community_leaderboard:contract_test	LeaderDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/community/community_leaderboard:contract_test	LeaderDto against the fixture JSON the mapper keeps the id, the handle and the image	ok
+//feature/community/community_leaderboard:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/community/community_leaderboard:flow_scope_test	the flow's container resolves every registration	ok
+//feature/community/community_leaderboard:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/community/community_review_compose:architecture_test	F086 every file a generator reads imports no Flutter (R15)	ok
+//feature/community/community_review_compose:architecture_test	F086 the barrel exports only the flow, the navigator and the argument and result types, each with show	ok
+//feature/community/community_review_compose:architecture_test	F086 the checks read both quote styles	ok
+//feature/community/community_review_compose:bdd_test	community_review_compose Create a review in 3 steps A double tap on the last step sends one request [MC-community_review_compose-05]	ok
+//feature/community/community_review_compose:bdd_test	community_review_compose Create a review in 3 steps A headline the backend refuses takes the wizard back to the first step [MC-community_review_compose-06]	ok
+//feature/community/community_review_compose:bdd_test	community_review_compose Create a review in 3 steps A session that ends while the save runs hands out no result [MC-community_review_compose-08]	ok
+//feature/community/community_review_compose:bdd_test	community_review_compose Create a review in 3 steps A too long headline is refused before a request is spent on it [MC-community_review_compose-07]	ok
+//feature/community/community_review_compose:bdd_test	community_review_compose Create a review in 3 steps An empty headline blocks the first step [MC-community_review_compose-02]	ok
+//feature/community/community_review_compose:bdd_test	community_review_compose Create a review in 3 steps Back keeps what was entered [MC-community_review_compose-03]	ok
+//feature/community/community_review_compose:bdd_test	community_review_compose Create a review in 3 steps Finishing sends one request and ends with the new id [MC-community_review_compose-04]	ok
+//feature/community/community_review_compose:bdd_test	community_review_compose Create a review in 3 steps The first step opens with an empty headline [MC-community_review_compose-01]	ok
+//feature/community/community_review_compose:flow_scope_test	F086 a root without a forwarded type fails naming it	ok
+//feature/community/community_review_compose:flow_scope_test	F086 every step page uses McAppBar with McFlowBackButton as leading	ok
+//feature/community/community_review_compose:flow_scope_test	F086 the flow's container resolves every registration	ok
+//feature/community/community_reviews:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/community/community_reviews:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/community/community_reviews:architecture_test	the checks read both quote styles	ok
+//feature/community/community_reviews:bdd_test	community_reviews Browse reviews A failed first page offers Retry [MC-community_reviews-05]	ok
+//feature/community/community_reviews:bdd_test	community_reviews Browse reviews Going back from the preview keeps the list where I left it [MC-community_reviews-04]	ok
+//feature/community/community_reviews:bdd_test	community_reviews Browse reviews In German the preview button comes from the German strings [MC-community_reviews-06]	ok
+//feature/community/community_reviews:bdd_test	community_reviews Browse reviews Scrolling loads the next page once [MC-community_reviews-02]	ok
+//feature/community/community_reviews:bdd_test	community_reviews Browse reviews Tapping a review previews that review ('A bold first issue', 'A bold first issue') [MC-community_reviews-08]	ok
+//feature/community/community_reviews:bdd_test	community_reviews Browse reviews Tapping a review previews that review ('A bold page turner', 'A bold page turner') [MC-community_reviews-08]	ok
+//feature/community/community_reviews:bdd_test	community_reviews Browse reviews The first page lists 20 reviews in headline order [MC-community_reviews-01]	ok
+//feature/community/community_reviews:bdd_test	community_reviews Browse reviews The preview hands over to the app exactly once [MC-community_reviews-03]	ok
+//feature/community/community_reviews:bdd_test	community_reviews_empty No reviews An empty list says so [MC-community_reviews-07]	ok
+//feature/community/community_reviews:contract_test	ReviewDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/community/community_reviews:contract_test	ReviewDto against the fixture JSON the mapper keeps the id, the headline and the image	ok
+//feature/community/community_reviews:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/community/community_reviews:flow_scope_test	the flow's container resolves every registration	ok
+//feature/community/community_reviews:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/creators/creators_bibliography:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/creators/creators_bibliography:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/creators/creators_bibliography:architecture_test	the checks read both quote styles	ok
+//feature/creators/creators_bibliography:bdd_test	creators_bibliography Browse issues A failed first page offers Retry [MC-creators_bibliography-05]	ok
+//feature/creators/creators_bibliography:bdd_test	creators_bibliography Browse issues Going back from the preview keeps the list where I left it [MC-creators_bibliography-04]	ok
+//feature/creators/creators_bibliography:bdd_test	creators_bibliography Browse issues In German the preview button comes from the German strings [MC-creators_bibliography-06]	ok
+//feature/creators/creators_bibliography:bdd_test	creators_bibliography Browse issues Scrolling loads the next page once [MC-creators_bibliography-02]	ok
+//feature/creators/creators_bibliography:bdd_test	creators_bibliography Browse issues Tapping a issue previews that issue ('Ashgrove #10', 'Ashgrove #10') [MC-creators_bibliography-08]	ok
+//feature/creators/creators_bibliography:bdd_test	creators_bibliography Browse issues Tapping a issue previews that issue ('Ashgrove #12', 'Ashgrove #12') [MC-creators_bibliography-08]	ok
+//feature/creators/creators_bibliography:bdd_test	creators_bibliography Browse issues The first page lists 20 issues in title order [MC-creators_bibliography-01]	ok
+//feature/creators/creators_bibliography:bdd_test	creators_bibliography Browse issues The preview hands over to the app exactly once [MC-creators_bibliography-03]	ok
+//feature/creators/creators_bibliography:bdd_test	creators_bibliography_empty No issues An empty list says so [MC-creators_bibliography-07]	ok
+//feature/creators/creators_bibliography:contract_test	IssueDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/creators/creators_bibliography:contract_test	IssueDto against the fixture JSON the mapper keeps the id, the title and the image	ok
+//feature/creators/creators_bibliography:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/creators/creators_bibliography:flow_scope_test	the flow's container resolves every registration	ok
+//feature/creators/creators_bibliography:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/creators/creators_details:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/creators/creators_details:architecture_test	the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/creators/creators_details:architecture_test	the checks read both quote styles	ok
+//feature/creators/creators_details:bdd_test	creators_details A creator's page A failed load offers Retry [MC-creators_details-03]	ok
+//feature/creators/creators_details:bdd_test	creators_details A creator's page A signed-in reader favourites the creator [MC-creators_details-04]	ok
+//feature/creators/creators_details:bdd_test	creators_details A creator's page An unknown creator says so [MC-creators_details-02]	ok
+//feature/creators/creators_details:bdd_test	creators_details A creator's page Backing out of sign-in changes nothing and sends nothing [MC-creators_details-05]	ok
+//feature/creators/creators_details:bdd_test	creators_details A creator's page In German the toggle comes from the German strings [MC-creators_details-06]	ok
+//feature/creators/creators_details:bdd_test	creators_details A creator's page The page loads the creator [MC-creators_details-01]	ok
+//feature/creators/creators_details:bdd_test	creators_details A creator's page Two pages of the same creator agree on the favourite [MC-creators_details-07]	ok
+//feature/creators/creators_details:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/creators/creators_details:flow_scope_test	the details page uses McAppBar with McFlowBackButton	ok
+//feature/creators/creators_details:flow_scope_test	the flow's container resolves every registration	ok
+//feature/creators/creators_list:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/creators/creators_list:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/creators/creators_list:architecture_test	the checks read both quote styles	ok
+//feature/creators/creators_list:bdd_test	creators_list Browse creators A failed first page offers Retry [MC-creators_list-05]	ok
+//feature/creators/creators_list:bdd_test	creators_list Browse creators Going back from the preview keeps the list where I left it [MC-creators_list-04]	ok
+//feature/creators/creators_list:bdd_test	creators_list Browse creators In German the preview button comes from the German strings [MC-creators_list-06]	ok
+//feature/creators/creators_list:bdd_test	creators_list Browse creators Scrolling loads the next page once [MC-creators_list-02]	ok
+//feature/creators/creators_list:bdd_test	creators_list Browse creators Tapping a creator previews that creator ('Ada Calloway', 'Ada Calloway') [MC-creators_list-08]	ok
+//feature/creators/creators_list:bdd_test	creators_list Browse creators Tapping a creator previews that creator ('Ada Everly', 'Ada Everly') [MC-creators_list-08]	ok
+//feature/creators/creators_list:bdd_test	creators_list Browse creators The first page lists 20 creators in name order [MC-creators_list-01]	ok
+//feature/creators/creators_list:bdd_test	creators_list Browse creators The preview hands over to the app exactly once [MC-creators_list-03]	ok
+//feature/creators/creators_list:bdd_test	creators_list_empty No creators An empty list says so [MC-creators_list-07]	ok
+//feature/creators/creators_list:contract_test	CreatorDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/creators/creators_list:contract_test	CreatorDto against the fixture JSON the mapper keeps the id, the name and the image	ok
+//feature/creators/creators_list:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/creators/creators_list:flow_scope_test	the flow's container resolves every registration	ok
+//feature/creators/creators_list:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/creators/creators_search:architecture_test	F032 every file a generator reads imports no Flutter (R15)	ok
+//feature/creators/creators_search:architecture_test	F032 the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/creators/creators_search:architecture_test	F032 the checks read both quote styles	ok
+//feature/creators/creators_search:bdd_test	creators_search Search creators by name A double tap on a result hands it over once [MC-creators_search-07]	ok
+//feature/creators/creators_search:bdd_test	creators_search Search creators by name A failed search explains the problem and retries [MC-creators_search-03]	ok
+//feature/creators/creators_search:bdd_test	creators_search Search creators by name A one-letter query sends nothing and shows the recent searches [MC-creators_search-08]	ok
+//feature/creators/creators_search:bdd_test	creators_search Search creators by name A prefix nothing matches shows the empty state [MC-creators_search-02]	ok
+//feature/creators/creators_search:bdd_test	creators_search Search creators by name A sort chip searches the same query again from the first page [MC-creators_search-05]	ok
+//feature/creators/creators_search:bdd_test	creators_search Search creators by name Scrolling to the end of the first page loads the second once [MC-creators_search-04]	ok
+//feature/creators/creators_search:bdd_test	creators_search Search creators by name The recent searches keep what was found, and the facets wait for a query [MC-creators_search-06]	ok
+//feature/creators/creators_search:bdd_test	creators_search Search creators by name Typing a prefix shows the matching creators in name order [MC-creators_search-01]	ok
+//feature/creators/creators_search:contract_test	CreatorsSearchRepository over the fixture backend a prefix page is the fixture records, in order, with its total	ok
+//feature/creators/creators_search:flow_scope_test	F032 a new initialQuery builds a new flow that searches it	ok
+//feature/creators/creators_search:flow_scope_test	F032 a root without a forwarded type fails naming it	ok
+//feature/creators/creators_search:flow_scope_test	F032 the flow's container resolves every registration	ok
+//feature/creators/creators_search:flow_scope_test	F032 the search page uses McAppBar with McFlowBackButton as leading	ok
+//feature/developer/developer_feature_flags:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/developer/developer_feature_flags:architecture_test	the barrel exports only the flow and the navigator, each with show	ok
+//feature/developer/developer_feature_flags:architecture_test	the checks read both quote styles (controls)	ok
+//feature/developer/developer_feature_flags:bdd_test	developer_feature_flags Feature flags A tap on a row asks the app to open it once [MC-developer_feature_flags-02]	ok
+//feature/developer/developer_feature_flags:bdd_test	developer_feature_flags Feature flags In German the rows come from the German strings [MC-developer_feature_flags-03]	ok
+//feature/developer/developer_feature_flags:bdd_test	developer_feature_flags Feature flags The index shows its title and its rows [MC-developer_feature_flags-01]	ok
+//feature/developer/developer_menu:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/developer/developer_menu:architecture_test	the barrel exports only the flow and the navigator, each with show	ok
+//feature/developer/developer_menu:architecture_test	the checks read both quote styles (controls)	ok
+//feature/developer/developer_menu:bdd_test	developer_menu Developer menu A tap on a row asks the app to open it once [MC-developer_menu-02]	ok
+//feature/developer/developer_menu:bdd_test	developer_menu Developer menu In German the rows come from the German strings [MC-developer_menu-03]	ok
+//feature/developer/developer_menu:bdd_test	developer_menu Developer menu The index shows its title and its rows [MC-developer_menu-01]	ok
+//feature/developer/developer_network_inspector:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/developer/developer_network_inspector:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/developer/developer_network_inspector:architecture_test	the checks read both quote styles	ok
+//feature/developer/developer_network_inspector:bdd_test	developer_network_inspector Browse requests A failed first page offers Retry [MC-developer_network_inspector-05]	ok
+//feature/developer/developer_network_inspector:bdd_test	developer_network_inspector Browse requests Going back from the preview keeps the list where I left it [MC-developer_network_inspector-04]	ok
+//feature/developer/developer_network_inspector:bdd_test	developer_network_inspector Browse requests In German the preview button comes from the German strings [MC-developer_network_inspector-06]	ok
+//feature/developer/developer_network_inspector:bdd_test	developer_network_inspector Browse requests Scrolling loads the next page once [MC-developer_network_inspector-02]	ok
+//feature/developer/developer_network_inspector:bdd_test	developer_network_inspector Browse requests Tapping a request previews that request ('DELETE /v1/characters', 'DELETE /v1/characters') [MC-developer_network_inspector-08]	ok
+//feature/developer/developer_network_inspector:bdd_test	developer_network_inspector Browse requests Tapping a request previews that request ('DELETE /v1/events', 'DELETE /v1/events') [MC-developer_network_inspector-08]	ok
+//feature/developer/developer_network_inspector:bdd_test	developer_network_inspector Browse requests The first page lists 24 requests in name order [MC-developer_network_inspector-01]	ok
+//feature/developer/developer_network_inspector:bdd_test	developer_network_inspector Browse requests The preview hands over to the app exactly once [MC-developer_network_inspector-03]	ok
+//feature/developer/developer_network_inspector:bdd_test	developer_network_inspector_empty No requests An empty list says so [MC-developer_network_inspector-07]	ok
+//feature/developer/developer_network_inspector:contract_test	RequestDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/developer/developer_network_inspector:contract_test	RequestDto against the fixture JSON the mapper keeps the id, the name and the image	ok
+//feature/developer/developer_network_inspector:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/developer/developer_network_inspector:flow_scope_test	the flow's container resolves every registration	ok
+//feature/developer/developer_network_inspector:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/discovery/discovery_explore:architecture_test	F071 every file a generator reads imports no Flutter (R15)	ok
+//feature/discovery/discovery_explore:architecture_test	F071 the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/discovery/discovery_explore:architecture_test	F071 the checks read both quote styles (controls)	ok
+//feature/discovery/discovery_explore:bdd_test	discovery_explore Explore A failing section shows its own error and Retry recovers only it [MC-discovery_explore-02]	ok
+//feature/discovery/discovery_explore:bdd_test	discovery_explore Explore A tap hands the team over to the app, once [MC-discovery_explore-03]	ok
+//feature/discovery/discovery_explore:bdd_test	discovery_explore Explore In German the headers come from the German strings [MC-discovery_explore-04]	ok
+//feature/discovery/discovery_explore:bdd_test	discovery_explore Explore The sections show in order, each from its own request [MC-discovery_explore-01]	ok
+//feature/discovery/discovery_explore:bdd_test	discovery_explore_empty A section with nothing to show An empty section says so and the others still show [MC-discovery_explore-05]	ok
+//feature/discovery/discovery_home:architecture_test	F070 every file a generator reads imports no Flutter (R15)	ok
+//feature/discovery/discovery_home:architecture_test	F070 the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/discovery/discovery_home:architecture_test	F070 the checks read both quote styles (controls)	ok
+//feature/discovery/discovery_home:bdd_test	discovery_home Discover A failing section shows its own error and Retry recovers only it [MC-discovery_home-02]	ok
+//feature/discovery/discovery_home:bdd_test	discovery_home Discover A tap hands the issue over to the app, once [MC-discovery_home-03]	ok
+//feature/discovery/discovery_home:bdd_test	discovery_home Discover In German the headers come from the German strings [MC-discovery_home-04]	ok
+//feature/discovery/discovery_home:bdd_test	discovery_home Discover The sections show in order, each from its own request [MC-discovery_home-01]	ok
+//feature/discovery/discovery_home:bdd_test	discovery_home_empty A section with nothing to show An empty section says so and the others still show [MC-discovery_home-05]	ok
+//feature/discovery/discovery_recommendations:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/discovery/discovery_recommendations:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/discovery/discovery_recommendations:architecture_test	the checks read both quote styles	ok
+//feature/discovery/discovery_recommendations:bdd_test	discovery_recommendations Browse runs A failed first page offers Retry [MC-discovery_recommendations-05]	ok
+//feature/discovery/discovery_recommendations:bdd_test	discovery_recommendations Browse runs Going back from the preview keeps the list where I left it [MC-discovery_recommendations-04]	ok
+//feature/discovery/discovery_recommendations:bdd_test	discovery_recommendations Browse runs In German the preview button comes from the German strings [MC-discovery_recommendations-06]	ok
+//feature/discovery/discovery_recommendations:bdd_test	discovery_recommendations Browse runs Scrolling loads the next page once [MC-discovery_recommendations-02]	ok
+//feature/discovery/discovery_recommendations:bdd_test	discovery_recommendations Browse runs Tapping a run previews that run ('Lanternfall Adventures', 'Lanternfall Adventures') [MC-discovery_recommendations-08]	ok
+//feature/discovery/discovery_recommendations:bdd_test	discovery_recommendations Browse runs Tapping a run previews that run ('Lanternfall Diaries', 'Lanternfall Diaries') [MC-discovery_recommendations-08]	ok
+//feature/discovery/discovery_recommendations:bdd_test	discovery_recommendations Browse runs The first page lists 24 runs in title order [MC-discovery_recommendations-01]	ok
+//feature/discovery/discovery_recommendations:bdd_test	discovery_recommendations Browse runs The preview hands over to the app exactly once [MC-discovery_recommendations-03]	ok
+//feature/discovery/discovery_recommendations:bdd_test	discovery_recommendations_empty No runs An empty list says so [MC-discovery_recommendations-07]	ok
+//feature/discovery/discovery_recommendations:contract_test	RunDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/discovery/discovery_recommendations:contract_test	RunDto against the fixture JSON the mapper keeps the id, the title and the image	ok
+//feature/discovery/discovery_recommendations:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/discovery/discovery_recommendations:flow_scope_test	the flow's container resolves every registration	ok
+//feature/discovery/discovery_recommendations:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/discovery/discovery_search:architecture_test	T-0046-AC7 every file a generator reads imports no Flutter (R15)	ok
+//feature/discovery/discovery_search:architecture_test	T-0046-AC7 the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/discovery/discovery_search:architecture_test	T-0046-AC7 the checks read both quote styles	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics A double Retry sends one request [T-0046-AC2]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics A double tap on a result hands it over once [T-0046-AC3]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics A failed search explains the problem, and Retry searches the same query again ('malformed', 'Something went wrong.') [T-0046-AC2]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics A failed search explains the problem, and Retry searches the same query again ('offline', 'No connection. Check your network and try again.') [T-0046-AC2]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics A failed search explains the problem, and Retry searches the same query again ('server_error', 'The server had a problem. Please try again later.') [T-0046-AC2]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics A failed search explains the problem, and Retry searches the same query again ('timeout', 'The request took too long. Please try again.') [T-0046-AC2]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics A name nothing matches shows that nothing was found [T-0046-AC2]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics A name only one type has shows the other section as empty [T-0046-AC1]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics A query the backend counts as too short shows the recent searches, not a failure ('\u0301\u0301', 1) [T-0046-AC2]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics A query the backend counts as too short shows the recent searches, not a failure ('e\u0301', 1) [T-0046-AC2]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics A query the backend counts as too short shows the recent searches, not a failure ('é', 0) [T-0046-AC2]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics A query under 2 characters sends no request [T-0046-AC2]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics A search opened with a blank query opens on the recent searches, ready to type [T-0046-AC5]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics A search opened with a query searches it at once [T-0046-AC5 T-0046-AC6]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics A second tap 499 ms after the first is still the same tap [T-0046-AC3]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics A tap 501 ms after the first opens the result again [T-0046-AC3]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics A type chip shows one type's whole first page and sends no request [T-0046-AC1 T-0046-AC6]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics In German nothing found and a failure explain themselves in German [T-0046-AC4]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics In German the field, the chips and the sections are German [T-0046-AC4]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics In German the recent searches are German [T-0046-AC4]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics Shortening the query under 2 characters hides the results [T-0046-AC2]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics Show more on a section picks its chip [T-0046-AC1]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics Tapping a character hands it over to the app exactly once [T-0046-AC3]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics Tapping a comic hands it over to the app exactly once [T-0046-AC3]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics The chosen chip stays for the next query [T-0046-AC1]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics The pseudo-locale renders a failure without overflow [T-0046-AC4]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics The pseudo-locale renders every state without overflow [T-0046-AC4]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search Search characters and comics Typing a name shows its characters, then its comics, in the backend's ranking [T-0046-AC1]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search_fixture_sets Search over the discovery fixture sets Given the empty set, every name finds nothing [T-0046-AC2]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search_fixture_sets Search over the discovery fixture sets Given the server_error set, a search shows the error with Retry [T-0046-AC2]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search_typing Search as you type A Clear that fails after a newer change does not bring the old list back [T-0046-AC6]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search_typing Search as you type A Clear that fails explains itself in German [T-0046-AC4]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search_typing Search as you type A Clear that fails keeps the recent searches and says so [T-0046-AC6]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search_typing Search as you type A pause inside the word sends a request for each pause [T-0046-AC6]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search_typing Search as you type A save that fails while the stored searches are still being read keeps them [T-0046-AC6]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search_typing Search as you type A search that cannot be saved still shows its results and keeps the recent searches [T-0046-AC6]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search_typing Search as you type A slow answer for an older query does not replace the newer one's [T-0046-AC6]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search_typing Search as you type Answers that arrive in reverse order end on the newer query's [T-0046-AC6]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search_typing Search as you type Clear forgets the recent searches, also for the next search flow [T-0046-AC6]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search_typing Search as you type Clearing the field while a request is in flight shows the recent searches [T-0046-AC6]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search_typing Search as you type Clearing the recent searches while a search is being saved forgets that one too [T-0046-AC6]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search_typing Search as you type Shortening the query while a request is in flight drops its answer [T-0046-AC6]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search_typing Search as you type Tapping a recent search searches it at once [T-0046-AC6]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search_typing Search as you type The keyboard's Search key searches at once [T-0046-AC6]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search_typing Search as you type The recent searches survive a new search flow [T-0046-AC6]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search_typing Search as you type The searches that found something are remembered, most recent first, without repeats, at most 10 [T-0046-AC6]	ok
+//feature/discovery/discovery_search:bdd_test	discovery_search_typing Search as you type Typing one character at a time sends one request, for the whole word [T-0046-AC6]	ok
+//feature/discovery/discovery_search:contract_test	T-0046-AC1 the repository and the mapper T-0046-AC1: a search maps both groups in the backend order, with typed ids and the served art	ok
+//feature/discovery/discovery_search:contract_test	T-0046-AC1 the repository and the mapper T-0046-AC1: the repository asks for the first page of each group	ok
+//feature/discovery/discovery_search:contract_test	T-0046-AC1 the repository and the mapper T-0046-AC2: failures come back as values	ok
+//feature/discovery/discovery_search:contract_test	T-0046-AC1 the repository and the mapper T-0046-AC2: nothing found is an empty result, not a failure	ok
+//feature/discovery/discovery_search:contract_test	T-0046-AC1 the repository and the mapper T-0046-AC2: the backend's "query too short" for U+301 U+301 is no result, not a failure	ok
+//feature/discovery/discovery_search:contract_test	T-0046-AC1 the repository and the mapper T-0046-AC2: the backend's "query too short" for U+65 U+301 is no result, not a failure	ok
+//feature/discovery/discovery_search:contract_test	T-0046-AC1 the repository and the mapper T-0046-AC2: the backend's "query too short" for U+73 is no result, not a failure	ok
+//feature/discovery/discovery_search:contract_test	T-0046-AC1 the repository and the mapper T-0046-AC2: the backend's "query too short" for U+e9 is no result, not a failure	ok
+//feature/discovery/discovery_search:contract_test	T-0046-AC1 the repository and the mapper T-0046-AC7: a malformed answer is ApiMalformed	ok
+//feature/discovery/discovery_search:contract_test	T-0046-AC1 the repository and the mapper T-0046-AC7: values outside the contract are malformed	ok
+//feature/discovery/discovery_search:contract_test	T-0046-AC7 SearchResponseDto against the fixture JSON T-0046-AC7: a result without a subtitle (a character with no team) parses and writes without one	ok
+//feature/discovery/discovery_search:contract_test	T-0046-AC7 SearchResponseDto against the fixture JSON T-0046-AC7: served answers round-trip byte for byte	ok
+//feature/discovery/discovery_search:contract_test	T-0046-AC7 SearchResponseDto against the fixture JSON T-0046-AC7: the CONTRACT.md shape parses field by field	ok
+//feature/discovery/discovery_search:flow_scope_test	T-0046-AC5 a new initialQuery builds a new flow that searches it	ok
+//feature/discovery/discovery_search:flow_scope_test	T-0046-AC7 a root without a forwarded type fails naming it	ok
+//feature/discovery/discovery_search:flow_scope_test	T-0046-AC7 the flow's container resolves every registration	ok
+//feature/discovery/discovery_search:flow_scope_test	T-0046-AC7 the search page uses McAppBar with McFlowBackButton as leading	ok
+//feature/discovery/discovery_search:golden_test	T-0046-AC1 golden: the results under All	ok
+//feature/discovery/discovery_search:golden_test	T-0046-AC1 golden: the results under Comics	ok
+//feature/discovery/discovery_search:golden_test	T-0046-AC2 golden: nothing found	ok
+//feature/discovery/discovery_search:golden_test	T-0046-AC2 golden: the search failed	ok
+//feature/discovery/discovery_search:golden_test	T-0046-AC6 golden: the recent searches	ok
+//feature/discovery/discovery_trending:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/discovery/discovery_trending:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/discovery/discovery_trending:architecture_test	the checks read both quote styles	ok
+//feature/discovery/discovery_trending:bdd_test	discovery_trending Browse issues A failed first page offers Retry [MC-discovery_trending-05]	ok
+//feature/discovery/discovery_trending:bdd_test	discovery_trending Browse issues Going back from the preview keeps the list where I left it [MC-discovery_trending-04]	ok
+//feature/discovery/discovery_trending:bdd_test	discovery_trending Browse issues In German the preview button comes from the German strings [MC-discovery_trending-06]	ok
+//feature/discovery/discovery_trending:bdd_test	discovery_trending Browse issues Scrolling loads the next page once [MC-discovery_trending-02]	ok
+//feature/discovery/discovery_trending:bdd_test	discovery_trending Browse issues Tapping a issue previews that issue ('Ashgrove #1', 'Ashgrove #1') [MC-discovery_trending-08]	ok
+//feature/discovery/discovery_trending:bdd_test	discovery_trending Browse issues Tapping a issue previews that issue ('Ashgrove #12', 'Ashgrove #12') [MC-discovery_trending-08]	ok
+//feature/discovery/discovery_trending:bdd_test	discovery_trending Browse issues The first page lists 20 issues in title order [MC-discovery_trending-01]	ok
+//feature/discovery/discovery_trending:bdd_test	discovery_trending Browse issues The preview hands over to the app exactly once [MC-discovery_trending-03]	ok
+//feature/discovery/discovery_trending:bdd_test	discovery_trending_empty No issues An empty list says so [MC-discovery_trending-07]	ok
+//feature/discovery/discovery_trending:contract_test	IssueDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/discovery/discovery_trending:contract_test	IssueDto against the fixture JSON the mapper keeps the id, the title and the image	ok
+//feature/discovery/discovery_trending:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/discovery/discovery_trending:flow_scope_test	the flow's container resolves every registration	ok
+//feature/discovery/discovery_trending:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/events/events_chronology:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/events/events_chronology:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/events/events_chronology:architecture_test	the checks read both quote styles	ok
+//feature/events/events_chronology:bdd_test	events_chronology Browse events A failed first page offers Retry [MC-events_chronology-05]	ok
+//feature/events/events_chronology:bdd_test	events_chronology Browse events Going back from the preview keeps the list where I left it [MC-events_chronology-04]	ok
+//feature/events/events_chronology:bdd_test	events_chronology Browse events In German the preview button comes from the German strings [MC-events_chronology-06]	ok
+//feature/events/events_chronology:bdd_test	events_chronology Browse events Scrolling loads the next page once [MC-events_chronology-02]	ok
+//feature/events/events_chronology:bdd_test	events_chronology Browse events Tapping a event previews that event ('Ashen Accord', 'Ashen Accord') [MC-events_chronology-08]	ok
+//feature/events/events_chronology:bdd_test	events_chronology Browse events Tapping a event previews that event ('Ashen Convergence', 'Ashen Convergence') [MC-events_chronology-08]	ok
+//feature/events/events_chronology:bdd_test	events_chronology Browse events The first page lists 24 events in name order [MC-events_chronology-01]	ok
+//feature/events/events_chronology:bdd_test	events_chronology Browse events The preview hands over to the app exactly once [MC-events_chronology-03]	ok
+//feature/events/events_chronology:bdd_test	events_chronology_empty No events An empty list says so [MC-events_chronology-07]	ok
+//feature/events/events_chronology:contract_test	EventDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/events/events_chronology:contract_test	EventDto against the fixture JSON the mapper keeps the id, the name and the image	ok
+//feature/events/events_chronology:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/events/events_chronology:flow_scope_test	the flow's container resolves every registration	ok
+//feature/events/events_chronology:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/events/events_details:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/events/events_details:architecture_test	the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/events/events_details:architecture_test	the checks read both quote styles	ok
+//feature/events/events_details:bdd_test	events_details A event's page A failed load offers Retry [MC-events_details-03]	ok
+//feature/events/events_details:bdd_test	events_details A event's page A signed-in reader favourites the event [MC-events_details-04]	ok
+//feature/events/events_details:bdd_test	events_details A event's page An unknown event says so [MC-events_details-02]	ok
+//feature/events/events_details:bdd_test	events_details A event's page Backing out of sign-in changes nothing and sends nothing [MC-events_details-05]	ok
+//feature/events/events_details:bdd_test	events_details A event's page In German the toggle comes from the German strings [MC-events_details-06]	ok
+//feature/events/events_details:bdd_test	events_details A event's page The page loads the event [MC-events_details-01]	ok
+//feature/events/events_details:bdd_test	events_details A event's page Two pages of the same event agree on the favourite [MC-events_details-07]	ok
+//feature/events/events_details:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/events/events_details:flow_scope_test	the details page uses McAppBar with McFlowBackButton	ok
+//feature/events/events_details:flow_scope_test	the flow's container resolves every registration	ok
+//feature/events/events_list:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/events/events_list:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/events/events_list:architecture_test	the checks read both quote styles	ok
+//feature/events/events_list:bdd_test	events_list Browse events A failed first page offers Retry [MC-events_list-05]	ok
+//feature/events/events_list:bdd_test	events_list Browse events Going back from the preview keeps the list where I left it [MC-events_list-04]	ok
+//feature/events/events_list:bdd_test	events_list Browse events In German the preview button comes from the German strings [MC-events_list-06]	ok
+//feature/events/events_list:bdd_test	events_list Browse events Scrolling loads the next page once [MC-events_list-02]	ok
+//feature/events/events_list:bdd_test	events_list Browse events Tapping a event previews that event ('Ashen Accord', 'Ashen Accord') [MC-events_list-08]	ok
+//feature/events/events_list:bdd_test	events_list Browse events Tapping a event previews that event ('Ashen Convergence', 'Ashen Convergence') [MC-events_list-08]	ok
+//feature/events/events_list:bdd_test	events_list Browse events The first page lists 24 events in name order [MC-events_list-01]	ok
+//feature/events/events_list:bdd_test	events_list Browse events The preview hands over to the app exactly once [MC-events_list-03]	ok
+//feature/events/events_list:bdd_test	events_list_empty No events An empty list says so [MC-events_list-07]	ok
+//feature/events/events_list:contract_test	EventDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/events/events_list:contract_test	EventDto against the fixture JSON the mapper keeps the id, the name and the image	ok
+//feature/events/events_list:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/events/events_list:flow_scope_test	the flow's container resolves every registration	ok
+//feature/events/events_list:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/events/events_participants:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/events/events_participants:architecture_test	the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/events/events_participants:architecture_test	the checks read both quote styles	ok
+//feature/events/events_participants:bdd_test	events_participants A event's page A failed load offers Retry [MC-events_participants-03]	ok
+//feature/events/events_participants:bdd_test	events_participants A event's page A signed-in reader favourites the event [MC-events_participants-04]	ok
+//feature/events/events_participants:bdd_test	events_participants A event's page An unknown event says so [MC-events_participants-02]	ok
+//feature/events/events_participants:bdd_test	events_participants A event's page Backing out of sign-in changes nothing and sends nothing [MC-events_participants-05]	ok
+//feature/events/events_participants:bdd_test	events_participants A event's page In German the toggle comes from the German strings [MC-events_participants-06]	ok
+//feature/events/events_participants:bdd_test	events_participants A event's page The page loads the event [MC-events_participants-01]	ok
+//feature/events/events_participants:bdd_test	events_participants A event's page Two pages of the same event agree on the favourite [MC-events_participants-07]	ok
+//feature/events/events_participants:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/events/events_participants:flow_scope_test	the details page uses McAppBar with McFlowBackButton	ok
+//feature/events/events_participants:flow_scope_test	the flow's container resolves every registration	ok
+//feature/events/events_search:architecture_test	F026 every file a generator reads imports no Flutter (R15)	ok
+//feature/events/events_search:architecture_test	F026 the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/events/events_search:architecture_test	F026 the checks read both quote styles	ok
+//feature/events/events_search:bdd_test	events_search Search events by name A double tap on a result hands it over once [MC-events_search-07]	ok
+//feature/events/events_search:bdd_test	events_search Search events by name A failed search explains the problem and retries [MC-events_search-03]	ok
+//feature/events/events_search:bdd_test	events_search Search events by name A one-letter query sends nothing and shows the recent searches [MC-events_search-08]	ok
+//feature/events/events_search:bdd_test	events_search Search events by name A prefix nothing matches shows the empty state [MC-events_search-02]	ok
+//feature/events/events_search:bdd_test	events_search Search events by name A sort chip searches the same query again from the first page [MC-events_search-05]	ok
+//feature/events/events_search:bdd_test	events_search Search events by name Scrolling to the end of the first page loads the second once [MC-events_search-04]	ok
+//feature/events/events_search:bdd_test	events_search Search events by name The recent searches keep what was found, and the facets wait for a query [MC-events_search-06]	ok
+//feature/events/events_search:bdd_test	events_search Search events by name Typing a prefix shows the matching events in name order [MC-events_search-01]	ok
+//feature/events/events_search:contract_test	EventsSearchRepository over the fixture backend a prefix page is the fixture records, in order, with its total	ok
+//feature/events/events_search:flow_scope_test	F026 a new initialQuery builds a new flow that searches it	ok
+//feature/events/events_search:flow_scope_test	F026 a root without a forwarded type fails naming it	ok
+//feature/events/events_search:flow_scope_test	F026 the flow's container resolves every registration	ok
+//feature/events/events_search:flow_scope_test	F026 the search page uses McAppBar with McFlowBackButton as leading	ok
+//feature/help/help_center:architecture_test	F097 every file a generator reads imports no Flutter (R15)	ok
+//feature/help/help_center:architecture_test	F097 the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/help/help_center:architecture_test	F097 the checks read both quote styles	ok
+//feature/help/help_center:bdd_test	help_center Search topics by title A double tap on a result hands it over once [MC-help_center-07]	ok
+//feature/help/help_center:bdd_test	help_center Search topics by title A failed search explains the problem and retries [MC-help_center-03]	ok
+//feature/help/help_center:bdd_test	help_center Search topics by title A one-letter query sends nothing and shows the recent searches [MC-help_center-08]	ok
+//feature/help/help_center:bdd_test	help_center Search topics by title A prefix nothing matches shows the empty state [MC-help_center-02]	ok
+//feature/help/help_center:bdd_test	help_center Search topics by title A sort chip searches the same query again from the first page [MC-help_center-05]	ok
+//feature/help/help_center:bdd_test	help_center Search topics by title Scrolling to the end of the first page loads the second once [MC-help_center-04]	ok
+//feature/help/help_center:bdd_test	help_center Search topics by title The recent searches keep what was found, and the facets wait for a query [MC-help_center-06]	ok
+//feature/help/help_center:bdd_test	help_center Search topics by title Typing a prefix shows the matching topics in title order [MC-help_center-01]	ok
+//feature/help/help_center:contract_test	HelpCenterRepository over the fixture backend a prefix page is the fixture records, in order, with its total	ok
+//feature/help/help_center:flow_scope_test	F097 a new initialQuery builds a new flow that searches it	ok
+//feature/help/help_center:flow_scope_test	F097 a root without a forwarded type fails naming it	ok
+//feature/help/help_center:flow_scope_test	F097 the flow's container resolves every registration	ok
+//feature/help/help_center:flow_scope_test	F097 the search page uses McAppBar with McFlowBackButton as leading	ok
+//feature/help/help_contact:architecture_test	F098 every file a generator reads imports no Flutter (R15)	ok
+//feature/help/help_contact:architecture_test	F098 the barrel exports only the flow, the navigator and the argument and result types, each with show	ok
+//feature/help/help_contact:architecture_test	F098 the checks read both quote styles	ok
+//feature/help/help_contact:bdd_test	help_contact Create a ticket in 3 steps A double tap on the last step sends one request [MC-help_contact-05]	ok
+//feature/help/help_contact:bdd_test	help_contact Create a ticket in 3 steps A session that ends while the save runs hands out no result [MC-help_contact-08]	ok
+//feature/help/help_contact:bdd_test	help_contact Create a ticket in 3 steps A subject the backend refuses takes the wizard back to the first step [MC-help_contact-06]	ok
+//feature/help/help_contact:bdd_test	help_contact Create a ticket in 3 steps A too long subject is refused before a request is spent on it [MC-help_contact-07]	ok
+//feature/help/help_contact:bdd_test	help_contact Create a ticket in 3 steps An empty subject blocks the first step [MC-help_contact-02]	ok
+//feature/help/help_contact:bdd_test	help_contact Create a ticket in 3 steps Back keeps what was entered [MC-help_contact-03]	ok
+//feature/help/help_contact:bdd_test	help_contact Create a ticket in 3 steps Finishing sends one request and ends with the new id [MC-help_contact-04]	ok
+//feature/help/help_contact:bdd_test	help_contact Create a ticket in 3 steps The first step opens with an empty subject [MC-help_contact-01]	ok
+//feature/help/help_contact:flow_scope_test	F098 a root without a forwarded type fails naming it	ok
+//feature/help/help_contact:flow_scope_test	F098 every step page uses McAppBar with McFlowBackButton as leading	ok
+//feature/help/help_contact:flow_scope_test	F098 the flow's container resolves every registration	ok
+//feature/help/help_glossary:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/help/help_glossary:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/help/help_glossary:architecture_test	the checks read both quote styles	ok
+//feature/help/help_glossary:bdd_test	help_glossary Browse terms A failed first page offers Retry [MC-help_glossary-05]	ok
+//feature/help/help_glossary:bdd_test	help_glossary Browse terms Going back from the preview keeps the list where I left it [MC-help_glossary-04]	ok
+//feature/help/help_glossary:bdd_test	help_glossary Browse terms In German the preview button comes from the German strings [MC-help_glossary-06]	ok
+//feature/help/help_glossary:bdd_test	help_glossary Browse terms Scrolling loads the next page once [MC-help_glossary-02]	ok
+//feature/help/help_glossary:bdd_test	help_glossary Browse terms Tapping a term previews that term ('Annual arc', 'Annual arc') [MC-help_glossary-08]	ok
+//feature/help/help_glossary:bdd_test	help_glossary Browse terms Tapping a term previews that term ('Annual cover', 'Annual cover') [MC-help_glossary-08]	ok
+//feature/help/help_glossary:bdd_test	help_glossary Browse terms The first page lists 24 terms in term order [MC-help_glossary-01]	ok
+//feature/help/help_glossary:bdd_test	help_glossary Browse terms The preview hands over to the app exactly once [MC-help_glossary-03]	ok
+//feature/help/help_glossary:bdd_test	help_glossary_empty No terms An empty list says so [MC-help_glossary-07]	ok
+//feature/help/help_glossary:contract_test	TermDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/help/help_glossary:contract_test	TermDto against the fixture JSON the mapper keeps the id, the term and the image	ok
+//feature/help/help_glossary:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/help/help_glossary:flow_scope_test	the flow's container resolves every registration	ok
+//feature/help/help_glossary:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/insights/insights_reading_stats:architecture_test	F096 every file a generator reads imports no Flutter (R15)	ok
+//feature/insights/insights_reading_stats:architecture_test	F096 the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/insights/insights_reading_stats:architecture_test	F096 the checks read both quote styles (controls)	ok
+//feature/insights/insights_reading_stats:bdd_test	insights_reading_stats Reading stats A failing section shows its own error and Retry recovers only it [MC-insights_reading_stats-02]	ok
+//feature/insights/insights_reading_stats:bdd_test	insights_reading_stats Reading stats A tap hands the download over to the app, once [MC-insights_reading_stats-03]	ok
+//feature/insights/insights_reading_stats:bdd_test	insights_reading_stats Reading stats In German the headers come from the German strings [MC-insights_reading_stats-04]	ok
+//feature/insights/insights_reading_stats:bdd_test	insights_reading_stats Reading stats The sections show in order, each from its own request [MC-insights_reading_stats-01]	ok
+//feature/insights/insights_reading_stats:bdd_test	insights_reading_stats_empty A section with nothing to show An empty section says so and the others still show [MC-insights_reading_stats-05]	ok
+//feature/library/library_collection_stats:architecture_test	F068 every file a generator reads imports no Flutter (R15)	ok
+//feature/library/library_collection_stats:architecture_test	F068 the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/library/library_collection_stats:architecture_test	F068 the checks read both quote styles (controls)	ok
+//feature/library/library_collection_stats:bdd_test	library_collection_stats Collection stats A failing section shows its own error and Retry recovers only it [MC-library_collection_stats-02]	ok
+//feature/library/library_collection_stats:bdd_test	library_collection_stats Collection stats A tap hands the favourite over to the app, once [MC-library_collection_stats-03]	ok
+//feature/library/library_collection_stats:bdd_test	library_collection_stats Collection stats In German the headers come from the German strings [MC-library_collection_stats-04]	ok
+//feature/library/library_collection_stats:bdd_test	library_collection_stats Collection stats The sections show in order, each from its own request [MC-library_collection_stats-01]	ok
+//feature/library/library_collection_stats:bdd_test	library_collection_stats_empty A section with nothing to show An empty section says so and the others still show [MC-library_collection_stats-05]	ok
+//feature/library/library_collections:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/library/library_collections:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/library/library_collections:architecture_test	the checks read both quote styles	ok
+//feature/library/library_collections:bdd_test	library_collections Browse volumes A failed first page offers Retry [MC-library_collections-05]	ok
+//feature/library/library_collections:bdd_test	library_collections Browse volumes Going back from the preview keeps the list where I left it [MC-library_collections-04]	ok
+//feature/library/library_collections:bdd_test	library_collections Browse volumes In German the preview button comes from the German strings [MC-library_collections-06]	ok
+//feature/library/library_collections:bdd_test	library_collections Browse volumes Scrolling loads the next page once [MC-library_collections-02]	ok
+//feature/library/library_collections:bdd_test	library_collections Browse volumes Tapping a volume previews that volume ('Ashgrove Vol. 1', 'Ashgrove Vol. 1') [MC-library_collections-08]	ok
+//feature/library/library_collections:bdd_test	library_collections Browse volumes Tapping a volume previews that volume ('Ashgrove Vol. 2', 'Ashgrove Vol. 2') [MC-library_collections-08]	ok
+//feature/library/library_collections:bdd_test	library_collections Browse volumes The first page lists 20 volumes in title order [MC-library_collections-01]	ok
+//feature/library/library_collections:bdd_test	library_collections Browse volumes The preview hands over to the app exactly once [MC-library_collections-03]	ok
+//feature/library/library_collections:bdd_test	library_collections_empty No volumes An empty list says so [MC-library_collections-07]	ok
+//feature/library/library_collections:contract_test	VolumeDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/library/library_collections:contract_test	VolumeDto against the fixture JSON the mapper keeps the id, the title and the image	ok
+//feature/library/library_collections:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/library/library_collections:flow_scope_test	the flow's container resolves every registration	ok
+//feature/library/library_collections:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/library/library_favourites:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/library/library_favourites:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/library/library_favourites:architecture_test	the checks read both quote styles	ok
+//feature/library/library_favourites:bdd_test	library_favourites Browse favourites A failed first page offers Retry [MC-library_favourites-05]	ok
+//feature/library/library_favourites:bdd_test	library_favourites Browse favourites Going back from the preview keeps the list where I left it [MC-library_favourites-04]	ok
+//feature/library/library_favourites:bdd_test	library_favourites Browse favourites In German the preview button comes from the German strings [MC-library_favourites-06]	ok
+//feature/library/library_favourites:bdd_test	library_favourites Browse favourites Scrolling loads the next page once [MC-library_favourites-02]	ok
+//feature/library/library_favourites:bdd_test	library_favourites Browse favourites Tapping a favourite previews that favourite ('Amber Chronicle', 'Amber Chronicle') [MC-library_favourites-08]	ok
+//feature/library/library_favourites:bdd_test	library_favourites Browse favourites Tapping a favourite previews that favourite ('Amber Legend', 'Amber Legend') [MC-library_favourites-08]	ok
+//feature/library/library_favourites:bdd_test	library_favourites Browse favourites The first page lists 20 favourites in title order [MC-library_favourites-01]	ok
+//feature/library/library_favourites:bdd_test	library_favourites Browse favourites The preview hands over to the app exactly once [MC-library_favourites-03]	ok
+//feature/library/library_favourites:bdd_test	library_favourites_empty No favourites An empty list says so [MC-library_favourites-07]	ok
+//feature/library/library_favourites:contract_test	FavouriteDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/library/library_favourites:contract_test	FavouriteDto against the fixture JSON the mapper keeps the id, the title and the image	ok
+//feature/library/library_favourites:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/library/library_favourites:flow_scope_test	the flow's container resolves every registration	ok
+//feature/library/library_favourites:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/library/library_history:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/library/library_history:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/library/library_history:architecture_test	the checks read both quote styles	ok
+//feature/library/library_history:bdd_test	library_history Browse visits A failed first page offers Retry [MC-library_history-05]	ok
+//feature/library/library_history:bdd_test	library_history Browse visits Going back from the preview keeps the list where I left it [MC-library_history-04]	ok
+//feature/library/library_history:bdd_test	library_history Browse visits In German the preview button comes from the German strings [MC-library_history-06]	ok
+//feature/library/library_history:bdd_test	library_history Browse visits Scrolling loads the next page once [MC-library_history-02]	ok
+//feature/library/library_history:bdd_test	library_history Browse visits Tapping a visit previews that visit ('Cloudgate page 1', 'Cloudgate page 1') [MC-library_history-08]	ok
+//feature/library/library_history:bdd_test	library_history Browse visits Tapping a visit previews that visit ('Cloudgate page 2', 'Cloudgate page 2') [MC-library_history-08]	ok
+//feature/library/library_history:bdd_test	library_history Browse visits The first page lists 24 visits in title order [MC-library_history-01]	ok
+//feature/library/library_history:bdd_test	library_history Browse visits The preview hands over to the app exactly once [MC-library_history-03]	ok
+//feature/library/library_history:bdd_test	library_history_empty No visits An empty list says so [MC-library_history-07]	ok
+//feature/library/library_history:contract_test	VisitDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/library/library_history:contract_test	VisitDto against the fixture JSON the mapper keeps the id, the title and the image	ok
+//feature/library/library_history:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/library/library_history:flow_scope_test	the flow's container resolves every registration	ok
+//feature/library/library_history:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/library/library_reading_list_editor:architecture_test	T-0048-AC7 every file a generator reads imports no Flutter (R15)	ok
+//feature/library/library_reading_list_editor:architecture_test	T-0048-AC7 the barrel exports only the flow, the navigator and the argument and result type, each with show	ok
+//feature/library/library_reading_list_editor:architecture_test	T-0048-AC7 the checks read both quote styles	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_create Create a reading list A failed save shows an inline error with Retry, and Retry resends once with nothing lost [T-0048-AC2]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_create Create a reading list A name the backend refuses takes the wizard back to step 1 with the error under the name [T-0048-AC2]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_create Create a reading list An invalid step keeps Next disabled, and a tap on it shows why [T-0048-AC6]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_create Create a reading list Lengths count what a reader sees, on both sides: sixty flags are a valid name [T-0048-AC1]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_create Create a reading list Search narrows the comics, says when nothing matches, and recovers from a failure [T-0048-AC1]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_create Create a reading list Signed out, backing out of sign-in closes the editor with no result [T-0048-AC6]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_create Create a reading list Signed out, the editor asks to sign in first and then opens on step 1 [T-0048-AC6]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_create Create a reading list Sixty characters, trimmed, are a valid name [T-0048-AC1]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_create Create a reading list The details follow the backend's rules ('   ', '', 'Give your list a name.', 'Name') [T-0048-AC1]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_create Create a reading list The details follow the backend's rules ('Ok', 'ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd', 'Use at most 280 characters.', 'Description (optional)') [T-0048-AC1]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_create Create a reading list The details follow the backend's rules ('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', '', 'Use at most 60 characters.', 'Name') [T-0048-AC1]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_create Create a reading list The name is sent trimmed, a private list is the default, and a picked comic can be dropped again [T-0048-AC1]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_create Create a reading list Three steps create a list with the comics in the chosen order [T-0048-AC1]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_edit Edit a reading list A list holds at most 100 comics [T-0048-AC1]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_edit Edit a reading list A list that fails to load explains the problem, and Retry recovers [T-0048-AC3 T-0048-AC2]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_edit Edit a reading list A list that is not the reader's shows that it was not found ('l-4') [T-0048-AC3]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_edit Edit a reading list A list that is not the reader's shows that it was not found ('l-999') [T-0048-AC3]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_edit Edit a reading list A list without comics can still be renamed [T-0048-AC3]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_edit Edit a reading list A new name sends only the details [T-0048-AC3]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_edit Edit a reading list A new order sends only the items [T-0048-AC3]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_edit Edit a reading list Details and comics that both changed are both sent, the details first [T-0048-AC3]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_edit Edit a reading list Editing loads the list and fills in every step [T-0048-AC3]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_edit Edit a reading list Removing every comic of a list is not a change the editor saves [T-0048-AC3]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_edit Edit a reading list Saving without a change sends nothing and completes with the same id [T-0048-AC3]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_edit Edit a reading list When the details saved and the comics failed, Retry sends only the comics [T-0048-AC3 T-0048-AC2]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_l10n The reading list editor speaks the reader's language In German a list that is not the reader's is "not found" [T-0048-AC4]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_l10n The reading list editor speaks the reader's language In German every step, label, message and button is German [T-0048-AC4]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_l10n The reading list editor speaks the reader's language In German the backend's refusal of a name is German, under the name [T-0050-AC3]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_l10n The reading list editor speaks the reader's language In German, editing and the states around it are German [T-0048-AC4]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_l10n The reading list editor speaks the reader's language In the pseudo-locale a list that could not be loaded fits at <scale>x (1) [T-0050-AC3]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_l10n The reading list editor speaks the reader's language In the pseudo-locale a list that could not be loaded fits at <scale>x (2) [T-0050-AC3]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_l10n The reading list editor speaks the reader's language In the pseudo-locale a list that is not the reader's fits at <scale>x (1) [T-0050-AC3]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_l10n The reading list editor speaks the reader's language In the pseudo-locale a list that is not the reader's fits at <scale>x (2) [T-0050-AC3]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_l10n The reading list editor speaks the reader's language In the pseudo-locale nothing overflows on any step at <scale>x (1) [T-0048-AC4]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_l10n The reading list editor speaks the reader's language In the pseudo-locale nothing overflows on any step at <scale>x (2) [T-0048-AC4]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_l10n The reading list editor speaks the reader's language In the pseudo-locale the states outside the wizard fit at <scale>x (1) [T-0048-AC4]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_l10n The reading list editor speaks the reader's language In the pseudo-locale the states outside the wizard fit at <scale>x (2) [T-0048-AC4]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_races The editor stays consistent while requests are in flight A double Create sends one POST and completes once [T-0048-AC6]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_races The editor stays consistent while requests are in flight A double Save sends each changed part once [T-0048-AC6]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_races The editor stays consistent while requests are in flight A half-saved edit is announced: the details saved, the comics failed [T-0048-AC6]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_races The editor stays consistent while requests are in flight A session change while the list loads shows no list of the old session [T-0048-AC6]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_races The editor stays consistent while requests are in flight A sign-out before Finish ends the editing and sends nothing [T-0048-AC6]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_races The editor stays consistent while requests are in flight A sign-out during the save writes nothing more and hands out no list [T-0048-AC6]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_races The editor stays consistent while requests are in flight A slow search that answers after a newer one changes nothing [T-0048-AC6]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_races The editor stays consistent while requests are in flight Another user signing in between the two writes of an edit stops the second [T-0048-AC6]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_races The editor stays consistent while requests are in flight Another user signing in during the save gets nothing written, and the list is not handed out [T-0048-AC6]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_races The editor stays consistent while requests are in flight Another user signing in right before the POST is sent writes nothing for them [T-0050-AC2]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_races The editor stays consistent while requests are in flight Another user signing in right before the first write of an edit sends nothing [T-0050-AC2]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_races The editor stays consistent while requests are in flight Another user signing in right before the second write of an edit sends it for no one [T-0050-AC2]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_races The editor stays consistent while requests are in flight Going back by the button and by the swipe keeps every step's values [T-0048-AC6]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_races The editor stays consistent while requests are in flight Going back while a search is held, its late answer changes nothing [T-0048-AC6]	ok
+//feature/library/library_reading_list_editor:bdd_test	reading_list_editor_races The editor stays consistent while requests are in flight While the save runs the buttons are off, going back is refused and nothing is lost [T-0048-AC6]	ok
+//feature/library/library_reading_list_editor:bloc_guards_test	T-0050-AC3 the backend refusals the editor maps to a field (P-093 V21, V22) T-0050-AC3 the parameter of a 400 names the field the user can change	ok
+//feature/library/library_reading_list_editor:bloc_guards_test	T-0050-AC3 the backend refusals the editor maps to a field (P-093 V21, V22) T-0050-AC3 too_many_comics reads as the comics limit, any other code as not accepted	ok
+//feature/library/library_reading_list_editor:bloc_guards_test	T-0050-AC3 the bloc guards (P-093) T-0050-AC3 a Finish that the bloc handles after the user switched sends no create (P-093 V01)	ok
+//feature/library/library_reading_list_editor:bloc_guards_test	T-0050-AC3 the bloc guards (P-093) T-0050-AC3 a Save that the bloc handles after the user switched sends no first write of an edit (P-093 V02)	ok
+//feature/library/library_reading_list_editor:bloc_guards_test	T-0050-AC3 the bloc guards (P-093) T-0050-AC3 a double Retry reads the list once (P-093 V20)	ok
+//feature/library/library_reading_list_editor:bloc_guards_test	T-0050-AC3 the bloc guards (P-093) T-0050-AC3 a session change that arrives while the bloc is closing is not added to it (P-093 V23)	ok
+//feature/library/library_reading_list_editor:bloc_guards_test	T-0050-AC3 the bloc guards (P-093) T-0050-AC3 a sign-in the app confirms while nobody is signed in closes the editor with no list and no request (P-093 V19)	ok
+//feature/library/library_reading_list_editor:bloc_guards_test	T-0050-AC3 the bloc guards (P-093) T-0050-AC3 a switch between the two writes of an edit sends no second write (P-093 V03)	ok
+//feature/library/library_reading_list_editor:contract_test	T-0048-AC2 a refused write is an ApiClientError naming the code and the field T-0048-AC1 names and descriptions are counted as a reader sees them: 60 flags are a valid name	ok
+//feature/library/library_reading_list_editor:contract_test	T-0048-AC2 a refused write is an ApiClientError naming the code and the field T-0048-AC2 a renamed list that takes another list's name	ok
+//feature/library/library_reading_list_editor:contract_test	T-0048-AC2 a refused write is an ApiClientError naming the code and the field T-0048-AC2 duplicate_name: a name the user already has	ok
+//feature/library/library_reading_list_editor:contract_test	T-0048-AC2 a refused write is an ApiClientError naming the code and the field T-0048-AC2 the comics: a duplicate and too many	ok
+//feature/library/library_reading_list_editor:contract_test	T-0048-AC3 the repository against the library domain T-0048-AC1 create answers the new list with its id	ok
+//feature/library/library_reading_list_editor:contract_test	T-0048-AC3 the repository against the library domain T-0048-AC1 searchComics: a prefix narrows, an empty query lists all	ok
+//feature/library/library_reading_list_editor:contract_test	T-0048-AC3 the repository against the library domain T-0048-AC3 another user's list and an unknown id are not found	ok
+//feature/library/library_reading_list_editor:contract_test	T-0048-AC3 the repository against the library domain T-0048-AC3 fetchList maps the list and its items in order	ok
+//feature/library/library_reading_list_editor:contract_test	T-0048-AC3 the repository against the library domain T-0048-AC3 updateDetails and replaceItems answer the saved list	ok
+//feature/library/library_reading_list_editor:contract_test	T-0048-AC7 a value outside the contract is malformed	ok
+//feature/library/library_reading_list_editor:contract_test	T-0048-AC7 the DTOs against the served JSON T-0048-AC7 GET /v1/comics results round-trip byte for byte	ok
+//feature/library/library_reading_list_editor:contract_test	T-0048-AC7 the DTOs against the served JSON T-0048-AC7 GET /v1/me/lists/:id round-trips byte for byte	ok
+//feature/library/library_reading_list_editor:contract_test	T-0048-AC7 the DTOs against the served JSON T-0048-AC7 the write bodies have exactly the contract keys	ok
+//feature/library/library_reading_list_editor:contract_test	T-0050-AC2 every write of the repository is pinned to the epoch it is given, and no read is	ok
+//feature/library/library_reading_list_editor:flow_scope_test	T-0048-AC1 a search result is one accessible toggle: its label says what a tap does, it reports whether it is picked, and it can be tapped	ok
+//feature/library/library_reading_list_editor:flow_scope_test	T-0048-AC3 a different list builds a new flow that loads that list	ok
+//feature/library/library_reading_list_editor:flow_scope_test	T-0048-AC6 an editor closed while its save is held hands out no result and writes nothing more, but announces what it wrote	ok
+//feature/library/library_reading_list_editor:flow_scope_test	T-0048-AC6 leaving while the app signs the user in: the late answer adds, reports and sends nothing	ok
+//feature/library/library_reading_list_editor:flow_scope_test	T-0048-AC6 leaving while the list is loading: the late answer adds and reports nothing	ok
+//feature/library/library_reading_list_editor:flow_scope_test	T-0048-AC7 a root without a forwarded type fails naming it	ok
+//feature/library/library_reading_list_editor:flow_scope_test	T-0048-AC7 every step page uses McAppBar with McFlowBackButton as leading	ok
+//feature/library/library_reading_list_editor:flow_scope_test	T-0048-AC7 the flow's container resolves every registration	ok
+//feature/library/library_reading_list_editor:golden_test	T-0048-AC1 golden: step 1, details filled in	ok
+//feature/library/library_reading_list_editor:golden_test	T-0048-AC1 golden: step 2, comics picked	ok
+//feature/library/library_reading_list_editor:golden_test	T-0048-AC2 golden: step 3, a failed save	ok
+//feature/library/library_reading_list_editor:golden_test	T-0048-AC3 golden: a list that is not the reader's	ok
+//feature/library/library_reading_list_editor:golden_test	T-0048-AC3 golden: step 3, the reading order of a list	ok
+//feature/library/library_reading_list_editor:golden_test	T-0048-AC6 golden: step 1, a blocked Next shows the error	ok
+//feature/library/library_reading_list_editor:golden_test	T-0048-AC6 golden: the session ended	ok
+//feature/library/library_reading_lists:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/library/library_reading_lists:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/library/library_reading_lists:architecture_test	the checks read both quote styles	ok
+//feature/library/library_reading_lists:bdd_test	library_reading_lists Browse shelves A failed first page offers Retry [MC-library_reading_lists-05]	ok
+//feature/library/library_reading_lists:bdd_test	library_reading_lists Browse shelves Going back from the preview keeps the list where I left it [MC-library_reading_lists-04]	ok
+//feature/library/library_reading_lists:bdd_test	library_reading_lists Browse shelves In German the preview button comes from the German strings [MC-library_reading_lists-06]	ok
+//feature/library/library_reading_lists:bdd_test	library_reading_lists Browse shelves Scrolling loads the next page once [MC-library_reading_lists-02]	ok
+//feature/library/library_reading_lists:bdd_test	library_reading_lists Browse shelves Tapping a shelf previews that shelf ('Bedtime classics', 'Bedtime classics') [MC-library_reading_lists-08]	ok
+//feature/library/library_reading_lists:bdd_test	library_reading_lists Browse shelves Tapping a shelf previews that shelf ('Bedtime picks', 'Bedtime picks') [MC-library_reading_lists-08]	ok
+//feature/library/library_reading_lists:bdd_test	library_reading_lists Browse shelves The first page lists 24 shelves in name order [MC-library_reading_lists-01]	ok
+//feature/library/library_reading_lists:bdd_test	library_reading_lists Browse shelves The preview hands over to the app exactly once [MC-library_reading_lists-03]	ok
+//feature/library/library_reading_lists:bdd_test	library_reading_lists_empty No shelves An empty list says so [MC-library_reading_lists-07]	ok
+//feature/library/library_reading_lists:contract_test	ShelfDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/library/library_reading_lists:contract_test	ShelfDto against the fixture JSON the mapper keeps the id, the name and the image	ok
+//feature/library/library_reading_lists:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/library/library_reading_lists:flow_scope_test	the flow's container resolves every registration	ok
+//feature/library/library_reading_lists:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/locations/locations_details:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/locations/locations_details:architecture_test	the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/locations/locations_details:architecture_test	the checks read both quote styles	ok
+//feature/locations/locations_details:bdd_test	locations_details A location's page A failed load offers Retry [MC-locations_details-03]	ok
+//feature/locations/locations_details:bdd_test	locations_details A location's page A signed-in reader favourites the location [MC-locations_details-04]	ok
+//feature/locations/locations_details:bdd_test	locations_details A location's page An unknown location says so [MC-locations_details-02]	ok
+//feature/locations/locations_details:bdd_test	locations_details A location's page Backing out of sign-in changes nothing and sends nothing [MC-locations_details-05]	ok
+//feature/locations/locations_details:bdd_test	locations_details A location's page In German the toggle comes from the German strings [MC-locations_details-06]	ok
+//feature/locations/locations_details:bdd_test	locations_details A location's page The page loads the location [MC-locations_details-01]	ok
+//feature/locations/locations_details:bdd_test	locations_details A location's page Two pages of the same location agree on the favourite [MC-locations_details-07]	ok
+//feature/locations/locations_details:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/locations/locations_details:flow_scope_test	the details page uses McAppBar with McFlowBackButton	ok
+//feature/locations/locations_details:flow_scope_test	the flow's container resolves every registration	ok
+//feature/locations/locations_list:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/locations/locations_list:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/locations/locations_list:architecture_test	the checks read both quote styles	ok
+//feature/locations/locations_list:bdd_test	locations_list Browse locations A failed first page offers Retry [MC-locations_list-05]	ok
+//feature/locations/locations_list:bdd_test	locations_list Browse locations Going back from the preview keeps the list where I left it [MC-locations_list-04]	ok
+//feature/locations/locations_list:bdd_test	locations_list Browse locations In German the preview button comes from the German strings [MC-locations_list-06]	ok
+//feature/locations/locations_list:bdd_test	locations_list Browse locations Scrolling loads the next page once [MC-locations_list-02]	ok
+//feature/locations/locations_list:bdd_test	locations_list Browse locations Tapping a location previews that location ('Ashen Bay', 'Ashen Bay') [MC-locations_list-08]	ok
+//feature/locations/locations_list:bdd_test	locations_list Browse locations Tapping a location previews that location ('Ashen Heights', 'Ashen Heights') [MC-locations_list-08]	ok
+//feature/locations/locations_list:bdd_test	locations_list Browse locations The first page lists 24 locations in name order [MC-locations_list-01]	ok
+//feature/locations/locations_list:bdd_test	locations_list Browse locations The preview hands over to the app exactly once [MC-locations_list-03]	ok
+//feature/locations/locations_list:bdd_test	locations_list_empty No locations An empty list says so [MC-locations_list-07]	ok
+//feature/locations/locations_list:contract_test	LocationDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/locations/locations_list:contract_test	LocationDto against the fixture JSON the mapper keeps the id, the name and the image	ok
+//feature/locations/locations_list:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/locations/locations_list:flow_scope_test	the flow's container resolves every registration	ok
+//feature/locations/locations_list:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/news/news_article:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/news/news_article:architecture_test	the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/news/news_article:architecture_test	the checks read both quote styles	ok
+//feature/news/news_article:bdd_test	news_article A article's page A failed load offers Retry [MC-news_article-03]	ok
+//feature/news/news_article:bdd_test	news_article A article's page A signed-in reader favourites the article [MC-news_article-04]	ok
+//feature/news/news_article:bdd_test	news_article A article's page An unknown article says so [MC-news_article-02]	ok
+//feature/news/news_article:bdd_test	news_article A article's page Backing out of sign-in changes nothing and sends nothing [MC-news_article-05]	ok
+//feature/news/news_article:bdd_test	news_article A article's page In German the toggle comes from the German strings [MC-news_article-06]	ok
+//feature/news/news_article:bdd_test	news_article A article's page The page loads the article [MC-news_article-01]	ok
+//feature/news/news_article:bdd_test	news_article A article's page Two pages of the same article agree on the favourite [MC-news_article-07]	ok
+//feature/news/news_article:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/news/news_article:flow_scope_test	the details page uses McAppBar with McFlowBackButton	ok
+//feature/news/news_article:flow_scope_test	the flow's container resolves every registration	ok
+//feature/news/news_feed:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/news/news_feed:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/news/news_feed:architecture_test	the checks read both quote styles	ok
+//feature/news/news_feed:bdd_test	news_feed Browse articles A failed first page offers Retry [MC-news_feed-05]	ok
+//feature/news/news_feed:bdd_test	news_feed Browse articles Going back from the preview keeps the list where I left it [MC-news_feed-04]	ok
+//feature/news/news_feed:bdd_test	news_feed Browse articles In German the preview button comes from the German strings [MC-news_feed-06]	ok
+//feature/news/news_feed:bdd_test	news_feed Browse articles Scrolling loads the next page once [MC-news_feed-02]	ok
+//feature/news/news_feed:bdd_test	news_feed Browse articles Tapping a article previews that article ('Behind the Cobalt Quarter', 'Behind the Cobalt Quarter') [MC-news_feed-08]	ok
+//feature/news/news_feed:bdd_test	news_feed Browse articles Tapping a article previews that article ('Behind the Frost Signal', 'Behind the Frost Signal') [MC-news_feed-08]	ok
+//feature/news/news_feed:bdd_test	news_feed Browse articles The first page lists 20 articles in headline order [MC-news_feed-01]	ok
+//feature/news/news_feed:bdd_test	news_feed Browse articles The preview hands over to the app exactly once [MC-news_feed-03]	ok
+//feature/news/news_feed:bdd_test	news_feed_empty No articles An empty list says so [MC-news_feed-07]	ok
+//feature/news/news_feed:contract_test	ArticleDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/news/news_feed:contract_test	ArticleDto against the fixture JSON the mapper keeps the id, the headline and the image	ok
+//feature/news/news_feed:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/news/news_feed:flow_scope_test	the flow's container resolves every registration	ok
+//feature/news/news_feed:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/notifications/notifications_details:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/notifications/notifications_details:architecture_test	the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/notifications/notifications_details:architecture_test	the checks read both quote styles	ok
+//feature/notifications/notifications_details:bdd_test	notifications_details A alert's page A failed load offers Retry [MC-notifications_details-03]	ok
+//feature/notifications/notifications_details:bdd_test	notifications_details A alert's page A signed-in reader favourites the alert [MC-notifications_details-04]	ok
+//feature/notifications/notifications_details:bdd_test	notifications_details A alert's page An unknown alert says so [MC-notifications_details-02]	ok
+//feature/notifications/notifications_details:bdd_test	notifications_details A alert's page Backing out of sign-in changes nothing and sends nothing [MC-notifications_details-05]	ok
+//feature/notifications/notifications_details:bdd_test	notifications_details A alert's page In German the toggle comes from the German strings [MC-notifications_details-06]	ok
+//feature/notifications/notifications_details:bdd_test	notifications_details A alert's page The page loads the alert [MC-notifications_details-01]	ok
+//feature/notifications/notifications_details:bdd_test	notifications_details A alert's page Two pages of the same alert agree on the favourite [MC-notifications_details-07]	ok
+//feature/notifications/notifications_details:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/notifications/notifications_details:flow_scope_test	the details page uses McAppBar with McFlowBackButton	ok
+//feature/notifications/notifications_details:flow_scope_test	the flow's container resolves every registration	ok
+//feature/notifications/notifications_inbox:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/notifications/notifications_inbox:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/notifications/notifications_inbox:architecture_test	the checks read both quote styles	ok
+//feature/notifications/notifications_inbox:bdd_test	notifications_inbox Browse alerts A failed first page offers Retry [MC-notifications_inbox-05]	ok
+//feature/notifications/notifications_inbox:bdd_test	notifications_inbox Browse alerts Going back from the preview keeps the list where I left it [MC-notifications_inbox-04]	ok
+//feature/notifications/notifications_inbox:bdd_test	notifications_inbox Browse alerts In German the preview button comes from the German strings [MC-notifications_inbox-06]	ok
+//feature/notifications/notifications_inbox:bdd_test	notifications_inbox Browse alerts Scrolling loads the next page once [MC-notifications_inbox-02]	ok
+//feature/notifications/notifications_inbox:bdd_test	notifications_inbox Browse alerts Tapping a alert previews that alert ('Club news for you', 'Club news for you') [MC-notifications_inbox-08]	ok
+//feature/notifications/notifications_inbox:bdd_test	notifications_inbox Browse alerts Tapping a alert previews that alert ('Club news in your shelf', 'Club news in your shelf') [MC-notifications_inbox-08]	ok
+//feature/notifications/notifications_inbox:bdd_test	notifications_inbox Browse alerts The first page lists 24 alerts in headline order [MC-notifications_inbox-01]	ok
+//feature/notifications/notifications_inbox:bdd_test	notifications_inbox Browse alerts The preview hands over to the app exactly once [MC-notifications_inbox-03]	ok
+//feature/notifications/notifications_inbox:bdd_test	notifications_inbox_empty No alerts An empty list says so [MC-notifications_inbox-07]	ok
+//feature/notifications/notifications_inbox:contract_test	AlertDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/notifications/notifications_inbox:contract_test	AlertDto against the fixture JSON the mapper keeps the id, the headline and the image	ok
+//feature/notifications/notifications_inbox:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/notifications/notifications_inbox:flow_scope_test	the flow's container resolves every registration	ok
+//feature/notifications/notifications_inbox:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/offline/offline_downloads:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/offline/offline_downloads:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/offline/offline_downloads:architecture_test	the checks read both quote styles	ok
+//feature/offline/offline_downloads:bdd_test	offline_downloads Browse downloads A failed first page offers Retry [MC-offline_downloads-05]	ok
+//feature/offline/offline_downloads:bdd_test	offline_downloads Browse downloads Going back from the preview keeps the list where I left it [MC-offline_downloads-04]	ok
+//feature/offline/offline_downloads:bdd_test	offline_downloads Browse downloads In German the preview button comes from the German strings [MC-offline_downloads-06]	ok
+//feature/offline/offline_downloads:bdd_test	offline_downloads Browse downloads Scrolling loads the next page once [MC-offline_downloads-02]	ok
+//feature/offline/offline_downloads:bdd_test	offline_downloads Browse downloads Tapping a download previews that download ('Lanternfall #3', 'Lanternfall #3') [MC-offline_downloads-08]	ok
+//feature/offline/offline_downloads:bdd_test	offline_downloads Browse downloads Tapping a download previews that download ('Lanternfall #4', 'Lanternfall #4') [MC-offline_downloads-08]	ok
+//feature/offline/offline_downloads:bdd_test	offline_downloads Browse downloads The first page lists 24 downloads in title order [MC-offline_downloads-01]	ok
+//feature/offline/offline_downloads:bdd_test	offline_downloads Browse downloads The preview hands over to the app exactly once [MC-offline_downloads-03]	ok
+//feature/offline/offline_downloads:bdd_test	offline_downloads_empty No downloads An empty list says so [MC-offline_downloads-07]	ok
+//feature/offline/offline_downloads:contract_test	DownloadDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/offline/offline_downloads:contract_test	DownloadDto against the fixture JSON the mapper keeps the id, the title and the image	ok
+//feature/offline/offline_downloads:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/offline/offline_downloads:flow_scope_test	the flow's container resolves every registration	ok
+//feature/offline/offline_downloads:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/profile/profile_achievements:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/profile/profile_achievements:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/profile/profile_achievements:architecture_test	the checks read both quote styles	ok
+//feature/profile/profile_achievements:bdd_test	profile_achievements Browse achievements A failed first page offers Retry [MC-profile_achievements-05]	ok
+//feature/profile/profile_achievements:bdd_test	profile_achievements Browse achievements Going back from the preview keeps the list where I left it [MC-profile_achievements-04]	ok
+//feature/profile/profile_achievements:bdd_test	profile_achievements Browse achievements In German the preview button comes from the German strings [MC-profile_achievements-06]	ok
+//feature/profile/profile_achievements:bdd_test	profile_achievements Browse achievements Scrolling loads the next page once [MC-profile_achievements-02]	ok
+//feature/profile/profile_achievements:bdd_test	profile_achievements Browse achievements Tapping a achievement previews that achievement ('Bronze Binge Reader', 'Bronze Binge Reader') [MC-profile_achievements-08]	ok
+//feature/profile/profile_achievements:bdd_test	profile_achievements Browse achievements Tapping a achievement previews that achievement ('Bronze Collector', 'Bronze Collector') [MC-profile_achievements-08]	ok
+//feature/profile/profile_achievements:bdd_test	profile_achievements Browse achievements The first page lists 24 achievements in name order [MC-profile_achievements-01]	ok
+//feature/profile/profile_achievements:bdd_test	profile_achievements Browse achievements The preview hands over to the app exactly once [MC-profile_achievements-03]	ok
+//feature/profile/profile_achievements:bdd_test	profile_achievements_empty No achievements An empty list says so [MC-profile_achievements-07]	ok
+//feature/profile/profile_achievements:contract_test	AchievementDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/profile/profile_achievements:contract_test	AchievementDto against the fixture JSON the mapper keeps the id, the name and the image	ok
+//feature/profile/profile_achievements:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/profile/profile_achievements:flow_scope_test	the flow's container resolves every registration	ok
+//feature/profile/profile_achievements:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/profile/profile_avatar_picker:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/profile/profile_avatar_picker:architecture_test	the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/profile/profile_avatar_picker:architecture_test	the checks read both quote styles	ok
+//feature/profile/profile_avatar_picker:bdd_test	profile_avatar_picker A avatar's page A failed load offers Retry [MC-profile_avatar_picker-03]	ok
+//feature/profile/profile_avatar_picker:bdd_test	profile_avatar_picker A avatar's page A signed-in reader favourites the avatar [MC-profile_avatar_picker-04]	ok
+//feature/profile/profile_avatar_picker:bdd_test	profile_avatar_picker A avatar's page An unknown avatar says so [MC-profile_avatar_picker-02]	ok
+//feature/profile/profile_avatar_picker:bdd_test	profile_avatar_picker A avatar's page Backing out of sign-in changes nothing and sends nothing [MC-profile_avatar_picker-05]	ok
+//feature/profile/profile_avatar_picker:bdd_test	profile_avatar_picker A avatar's page In German the toggle comes from the German strings [MC-profile_avatar_picker-06]	ok
+//feature/profile/profile_avatar_picker:bdd_test	profile_avatar_picker A avatar's page The page loads the avatar [MC-profile_avatar_picker-01]	ok
+//feature/profile/profile_avatar_picker:bdd_test	profile_avatar_picker A avatar's page Two pages of the same avatar agree on the favourite [MC-profile_avatar_picker-07]	ok
+//feature/profile/profile_avatar_picker:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/profile/profile_avatar_picker:flow_scope_test	the details page uses McAppBar with McFlowBackButton	ok
+//feature/profile/profile_avatar_picker:flow_scope_test	the flow's container resolves every registration	ok
+//feature/profile/profile_overview:architecture_test	F051 every file a generator reads imports no Flutter (R15)	ok
+//feature/profile/profile_overview:architecture_test	F051 the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/profile/profile_overview:architecture_test	F051 the checks read both quote styles (controls)	ok
+//feature/profile/profile_overview:bdd_test	profile_overview My profile A failing section shows its own error and Retry recovers only it [MC-profile_overview-02]	ok
+//feature/profile/profile_overview:bdd_test	profile_overview My profile A tap hands the creator over to the app, once [MC-profile_overview-03]	ok
+//feature/profile/profile_overview:bdd_test	profile_overview My profile In German the headers come from the German strings [MC-profile_overview-04]	ok
+//feature/profile/profile_overview:bdd_test	profile_overview My profile The sections show in order, each from its own request [MC-profile_overview-01]	ok
+//feature/profile/profile_overview:bdd_test	profile_overview_empty A section with nothing to show An empty section says so and the others still show [MC-profile_overview-05]	ok
+//feature/series/series_details:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/series/series_details:architecture_test	the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/series/series_details:architecture_test	the checks read both quote styles	ok
+//feature/series/series_details:bdd_test	series_details A run's page A failed load offers Retry [MC-series_details-03]	ok
+//feature/series/series_details:bdd_test	series_details A run's page A signed-in reader favourites the run [MC-series_details-04]	ok
+//feature/series/series_details:bdd_test	series_details A run's page An unknown run says so [MC-series_details-02]	ok
+//feature/series/series_details:bdd_test	series_details A run's page Backing out of sign-in changes nothing and sends nothing [MC-series_details-05]	ok
+//feature/series/series_details:bdd_test	series_details A run's page In German the toggle comes from the German strings [MC-series_details-06]	ok
+//feature/series/series_details:bdd_test	series_details A run's page The page loads the run [MC-series_details-01]	ok
+//feature/series/series_details:bdd_test	series_details A run's page Two pages of the same run agree on the favourite [MC-series_details-07]	ok
+//feature/series/series_details:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/series/series_details:flow_scope_test	the details page uses McAppBar with McFlowBackButton	ok
+//feature/series/series_details:flow_scope_test	the flow's container resolves every registration	ok
+//feature/series/series_issues:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/series/series_issues:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/series/series_issues:architecture_test	the checks read both quote styles	ok
+//feature/series/series_issues:bdd_test	series_issues Browse issues A failed first page offers Retry [MC-series_issues-05]	ok
+//feature/series/series_issues:bdd_test	series_issues Browse issues Going back from the preview keeps the list where I left it [MC-series_issues-04]	ok
+//feature/series/series_issues:bdd_test	series_issues Browse issues In German the preview button comes from the German strings [MC-series_issues-06]	ok
+//feature/series/series_issues:bdd_test	series_issues Browse issues Scrolling loads the next page once [MC-series_issues-02]	ok
+//feature/series/series_issues:bdd_test	series_issues Browse issues Tapping a issue previews that issue ('Ashgrove #1', 'Ashgrove #1') [MC-series_issues-08]	ok
+//feature/series/series_issues:bdd_test	series_issues Browse issues Tapping a issue previews that issue ('Ashgrove #11', 'Ashgrove #11') [MC-series_issues-08]	ok
+//feature/series/series_issues:bdd_test	series_issues Browse issues The first page lists 20 issues in title order [MC-series_issues-01]	ok
+//feature/series/series_issues:bdd_test	series_issues Browse issues The preview hands over to the app exactly once [MC-series_issues-03]	ok
+//feature/series/series_issues:bdd_test	series_issues_empty No issues An empty list says so [MC-series_issues-07]	ok
+//feature/series/series_issues:contract_test	IssueDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/series/series_issues:contract_test	IssueDto against the fixture JSON the mapper keeps the id, the title and the image	ok
+//feature/series/series_issues:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/series/series_issues:flow_scope_test	the flow's container resolves every registration	ok
+//feature/series/series_issues:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/series/series_list:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/series/series_list:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/series/series_list:architecture_test	the checks read both quote styles	ok
+//feature/series/series_list:bdd_test	series_list Browse runs A failed first page offers Retry [MC-series_list-05]	ok
+//feature/series/series_list:bdd_test	series_list Browse runs Going back from the preview keeps the list where I left it [MC-series_list-04]	ok
+//feature/series/series_list:bdd_test	series_list Browse runs In German the preview button comes from the German strings [MC-series_list-06]	ok
+//feature/series/series_list:bdd_test	series_list Browse runs Scrolling loads the next page once [MC-series_list-02]	ok
+//feature/series/series_list:bdd_test	series_list Browse runs Tapping a run previews that run ('Lanternfall Annals', 'Lanternfall Annals') [MC-series_list-08]	ok
+//feature/series/series_list:bdd_test	series_list Browse runs Tapping a run previews that run ('Lanternfall Chronicles', 'Lanternfall Chronicles') [MC-series_list-08]	ok
+//feature/series/series_list:bdd_test	series_list Browse runs The first page lists 24 runs in title order [MC-series_list-01]	ok
+//feature/series/series_list:bdd_test	series_list Browse runs The preview hands over to the app exactly once [MC-series_list-03]	ok
+//feature/series/series_list:bdd_test	series_list_empty No runs An empty list says so [MC-series_list-07]	ok
+//feature/series/series_list:contract_test	RunDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/series/series_list:contract_test	RunDto against the fixture JSON the mapper keeps the id, the title and the image	ok
+//feature/series/series_list:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/series/series_list:flow_scope_test	the flow's container resolves every registration	ok
+//feature/series/series_list:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/series/series_progress:architecture_test	F023 every file a generator reads imports no Flutter (R15)	ok
+//feature/series/series_progress:architecture_test	F023 the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/series/series_progress:architecture_test	F023 the checks read both quote styles (controls)	ok
+//feature/series/series_progress:bdd_test	series_progress Reading progress A failing section shows its own error and Retry recovers only it [MC-series_progress-02]	ok
+//feature/series/series_progress:bdd_test	series_progress Reading progress A tap hands the issue over to the app, once [MC-series_progress-03]	ok
+//feature/series/series_progress:bdd_test	series_progress Reading progress In German the headers come from the German strings [MC-series_progress-04]	ok
+//feature/series/series_progress:bdd_test	series_progress Reading progress The sections show in order, each from its own request [MC-series_progress-01]	ok
+//feature/series/series_progress:bdd_test	series_progress_empty A section with nothing to show An empty section says so and the others still show [MC-series_progress-05]	ok
+//feature/series/series_search:architecture_test	F021 every file a generator reads imports no Flutter (R15)	ok
+//feature/series/series_search:architecture_test	F021 the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/series/series_search:architecture_test	F021 the checks read both quote styles	ok
+//feature/series/series_search:bdd_test	series_search Search runs by title A double tap on a result hands it over once [MC-series_search-07]	ok
+//feature/series/series_search:bdd_test	series_search Search runs by title A failed search explains the problem and retries [MC-series_search-03]	ok
+//feature/series/series_search:bdd_test	series_search Search runs by title A one-letter query sends nothing and shows the recent searches [MC-series_search-08]	ok
+//feature/series/series_search:bdd_test	series_search Search runs by title A prefix nothing matches shows the empty state [MC-series_search-02]	ok
+//feature/series/series_search:bdd_test	series_search Search runs by title A sort chip searches the same query again from the first page [MC-series_search-05]	ok
+//feature/series/series_search:bdd_test	series_search Search runs by title Scrolling to the end of the first page loads the second once [MC-series_search-04]	ok
+//feature/series/series_search:bdd_test	series_search Search runs by title The recent searches keep what was found, and the facets wait for a query [MC-series_search-06]	ok
+//feature/series/series_search:bdd_test	series_search Search runs by title Typing a prefix shows the matching runs in title order [MC-series_search-01]	ok
+//feature/series/series_search:contract_test	SeriesSearchRepository over the fixture backend a prefix page is the fixture records, in order, with its total	ok
+//feature/series/series_search:flow_scope_test	F021 a new initialQuery builds a new flow that searches it	ok
+//feature/series/series_search:flow_scope_test	F021 a root without a forwarded type fails naming it	ok
+//feature/series/series_search:flow_scope_test	F021 the flow's container resolves every registration	ok
+//feature/series/series_search:flow_scope_test	F021 the search page uses McAppBar with McFlowBackButton as leading	ok
+//feature/settings/settings_accessibility:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/settings/settings_accessibility:architecture_test	the barrel exports only the flow and the navigator, each with show	ok
+//feature/settings/settings_accessibility:architecture_test	the checks read both quote styles (controls)	ok
+//feature/settings/settings_accessibility:bdd_test	settings_accessibility Accessibility A choice applies app-wide and the page shows it [MC-settings_accessibility-02]	ok
+//feature/settings/settings_accessibility:bdd_test	settings_accessibility Accessibility In German the labels come from the German strings [MC-settings_accessibility-03]	ok
+//feature/settings/settings_accessibility:bdd_test	settings_accessibility Accessibility With the defaults, nothing is changed and nobody was asked to sign in [MC-settings_accessibility-01]	ok
+//feature/settings/settings_appearance:architecture_test	T-0063-AC7 every file a generator reads imports no Flutter (R15)	ok
+//feature/settings/settings_appearance:architecture_test	T-0063-AC7 the barrel exports only the flow and the navigator, each with show	ok
+//feature/settings/settings_appearance:architecture_test	T-0063-AC7 the checks read both quote styles (controls)	ok
+//feature/settings/settings_appearance:architecture_test	T-0063-AC7 the feature reaches the preferences only through mc_appearance: no API, no Dio, no session of its own	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance Appearance settings A double tap on Reduce motion switches it on once and tracks it once [T-0063-AC6]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance Appearance settings Choosing the value already chosen saves, sends and tracks nothing [T-0063-AC6]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance Appearance settings Confirming the reset restores the defaults and syncs them [T-0063-AC3]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance Appearance settings Confirming the reset when everything is already the default does nothing [T-0063-AC3]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance Appearance settings Each change is tracked once with its setting and value [T-0063-AC6]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance Appearance settings Reset asks first, and Cancel changes nothing [T-0063-AC3]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance Appearance settings Signed in as the collector, Appearance shows Dark, the account's seed [T-0063-AC1]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance Appearance settings Signed in, a choice goes to the account with its version and only its own setting [T-0063-AC6]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance Appearance settings Signed out, a choice applies app-wide at once and is kept on the device [T-0063-AC6]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance Appearance settings The device cannot save: the controls stay, every change still applies, a banner says so, and Retry tries again [T-0063-AC6]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance Appearance settings The explainer opens in the flow, and Back returns to the settings [T-0063-AC3]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance Appearance settings With the defaults, Appearance shows System, Comfortable and Reduce motion off [T-0063-AC1]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance_sync The appearance follows the account A choice made signed out goes to the account that signs in, over its value [T-0063-AC3]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance_sync The appearance follows the account A double tap on Sync across devices asks to sign in once [T-0063-AC3]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance_sync The appearance follows the account A version conflict re-applies the change on the new version, with exactly 2 PATCHes, and ends synced [T-0063-AC2]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance_sync The appearance follows the account Another device changed another setting: it is kept, the change goes on top, and the status says so [T-0063-AC2]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance_sync The appearance follows the account Another user signs in right before the change is sent: it never leaves, and that user's values show [T-0063-AC6]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance_sync The appearance follows the account Another user signs in while the change is on its way: its late answer changes nothing, and that user's values show [T-0063-AC6]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance_sync The appearance follows the account Backing out of sign-in keeps the choice on the device and sends nothing [T-0063-AC3]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance_sync The appearance follows the account In German every string of both pages is German [T-0063-AC4]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance_sync The appearance follows the account In the pseudo-locale nothing overflows at <scale>x text (1) [T-0063-AC4]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance_sync The appearance follows the account In the pseudo-locale nothing overflows at <scale>x text (2) [T-0063-AC4]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance_sync The appearance follows the account Signed out, Sync across devices waits for sign-in, then the account's values show [T-0063-AC3]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance_sync The appearance follows the account Signing in fails: the error is reported, and Sync across devices can be tapped again (review round) [T-0063-AC3]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance_sync The appearance follows the account Signing out keeps the last values on this device [T-0063-AC6]	ok
+//feature/settings/settings_appearance:bdd_test	settings_appearance_sync The appearance follows the account The account preferences fail: the device's values show, the status says offline, a change still applies, and Retry syncs [T-0063-AC2]	ok
+//feature/settings/settings_appearance:contract_test	T-0063-AC4 every theme mode, density and status has its own label in de	ok
+//feature/settings/settings_appearance:contract_test	T-0063-AC4 every theme mode, density and status has its own label in en	ok
+//feature/settings/settings_appearance:contract_test	T-0063-AC6 every name is valid analytics snake_case, and the first screen is the route's name	ok
+//feature/settings/settings_appearance:contract_test	T-0063-AC6 settings_changed carries setting and value, spelled as the identity contract spells the values	ok
+//feature/settings/settings_appearance:flow_scope_test	T-0063-AC4 at 2x text, Compact still tightens the screen, and nothing overflows	ok
+//feature/settings/settings_appearance:flow_scope_test	T-0063-AC4 the screen tightens under a compact density	ok
+//feature/settings/settings_appearance:flow_scope_test	T-0063-AC4 the settings and the explainer build in dark, in its palette, and nothing overflows	ok
+//feature/settings/settings_appearance:flow_scope_test	T-0063-AC4 the settings and the explainer build in highContrast, in its palette, and nothing overflows	ok
+//feature/settings/settings_appearance:flow_scope_test	T-0063-AC4 the settings and the explainer build in highContrastDark, in its palette, and nothing overflows	ok
+//feature/settings/settings_appearance:flow_scope_test	T-0063-AC4 the settings and the explainer build in light, in its palette, and nothing overflows	ok
+//feature/settings/settings_appearance:flow_scope_test	T-0063-AC7 a root without AnalyticsTracker fails naming it	ok
+//feature/settings/settings_appearance:flow_scope_test	T-0063-AC7 a root without AppearanceSettings fails naming it	ok
+//feature/settings/settings_appearance:flow_scope_test	T-0063-AC7 both pages use McAppBar with McFlowBackButton as leading	ok
+//feature/settings/settings_appearance:flow_scope_test	T-0063-AC7 the flow's container resolves every registration	ok
+//feature/settings/settings_home:architecture_test	T-0070-AC5 every file a generator reads imports no Flutter (R15)	ok
+//feature/settings/settings_home:architecture_test	T-0070-AC5 the barrel exports only the flow and the navigator, each with show	ok
+//feature/settings/settings_home:architecture_test	T-0070-AC5 the checks read both quote styles (controls)	ok
+//feature/settings/settings_home:architecture_test	T-0070-AC5 the feature only reads the appearance (the reader port, never the writer) and does not own a session or an API client	ok
+//feature/settings/settings_home:bdd_test	settings_home Settings A double tap on Sign in asks the app once [T-0070-AC2]	ok
+//feature/settings/settings_home:bdd_test	settings_home Settings A double tap on Sign out asks the app once [T-0070-AC2]	ok
+//feature/settings/settings_home:bdd_test	settings_home Settings A sign-in that breaks is reported, and Sign in can be tapped again [T-0070-AC2]	ok
+//feature/settings/settings_home:bdd_test	settings_home Settings A sign-out that breaks is reported, and the user stays signed in [T-0070-AC2]	ok
+//feature/settings/settings_home:bdd_test	settings_home Settings Another user signs in while the index is open: it shows the new user [T-0070-AC2]	ok
+//feature/settings/settings_home:bdd_test	settings_home Settings Backing out of sign-in leaves the index signed out, and Sign in can be tapped again [T-0070-AC2]	ok
+//feature/settings/settings_home:bdd_test	settings_home Settings In German every string of the index is German [T-0070-AC4]	ok
+//feature/settings/settings_home:bdd_test	settings_home Settings In the pseudo-locale nothing overflows at <scale>x text (1) [T-0070-AC4]	ok
+//feature/settings/settings_home:bdd_test	settings_home Settings In the pseudo-locale nothing overflows at <scale>x text (2) [T-0070-AC4]	ok
+//feature/settings/settings_home:bdd_test	settings_home Settings Sign in waits for the app, then the index shows the user [T-0070-AC2]	ok
+//feature/settings/settings_home:bdd_test	settings_home Settings Sign out ends the session, and the index shows Not signed in [T-0070-AC2]	ok
+//feature/settings/settings_home:bdd_test	settings_home Settings Signed in as the collector, the index shows the user and Sign out [T-0070-AC1]	ok
+//feature/settings/settings_home:bdd_test	settings_home Settings Signed out, the index shows Not signed in with Sign in, Appearance with its theme, and About [T-0070-AC1]	ok
+//feature/settings/settings_home:bdd_test	settings_home Settings Signing out while the profile read is on its way: the late answer does not bring the user back [T-0070-AC2]	ok
+//feature/settings/settings_home:bdd_test	settings_home Settings The Appearance row asks the app to open the appearance settings [T-0070-AC3]	ok
+//feature/settings/settings_home:bdd_test	settings_home Settings The Appearance row shows the theme chosen elsewhere, also after a sign-out [T-0070-AC1]	ok
+//feature/settings/settings_home:bdd_test	settings_home Settings The profile cannot be read: the user is named by id, and the page still works [T-0070-AC1]	ok
+//feature/settings/settings_home:bdd_test	settings_home Settings The server is slow to answer the sign-out: the index shows Not signed in at once, with Sign in enabled [T-0070-AC2]	ok
+//feature/settings/settings_home:bdd_test	settings_home Settings The session ends elsewhere: the index shows Not signed in [T-0070-AC2]	ok
+//feature/settings/settings_home:bdd_test	settings_home Settings The user switches while the first profile read is on its way: the late answer is dropped [T-0070-AC2]	ok
+//feature/settings/settings_home:contract_test	T-0070-AC1 the screen is valid analytics snake_case and equals the route's name	ok
+//feature/settings/settings_home:contract_test	T-0070-AC4 every theme mode has its own label in de	ok
+//feature/settings/settings_home:contract_test	T-0070-AC4 every theme mode has its own label in en	ok
+//feature/settings/settings_home:contract_test	T-0070-AC4 the version line reads exactly as written in each locale	ok
+//feature/settings/settings_home:flow_scope_test	T-0070-AC4 at 1.0x text, Compact tightens the gap between sections, and nothing overflows	ok
+//feature/settings/settings_home:flow_scope_test	T-0070-AC4 at 2.0x text, Compact tightens the gap between sections, and nothing overflows	ok
+//feature/settings/settings_home:flow_scope_test	T-0070-AC4 the index builds in dark, in its palette, and nothing overflows	ok
+//feature/settings/settings_home:flow_scope_test	T-0070-AC4 the index builds in highContrast, in its palette, and nothing overflows	ok
+//feature/settings/settings_home:flow_scope_test	T-0070-AC4 the index builds in highContrastDark, in its palette, and nothing overflows	ok
+//feature/settings/settings_home:flow_scope_test	T-0070-AC4 the index builds in light, in its palette, and nothing overflows	ok
+//feature/settings/settings_home:flow_scope_test	T-0070-AC5 a root without AnalyticsTracker fails naming it	ok
+//feature/settings/settings_home:flow_scope_test	T-0070-AC5 a root without AppConfig fails naming it	ok
+//feature/settings/settings_home:flow_scope_test	T-0070-AC5 a root without AppearanceReader fails naming it	ok
+//feature/settings/settings_home:flow_scope_test	T-0070-AC5 a root without Dio fails naming it	ok
+//feature/settings/settings_home:flow_scope_test	T-0070-AC5 a root without SessionReader fails naming it	ok
+//feature/settings/settings_home:flow_scope_test	T-0070-AC5 the flow's container resolves every registration	ok
+//feature/settings/settings_home:flow_scope_test	T-0070-AC5 the page uses McAppBar with McFlowBackButton as leading	ok
+//feature/settings/settings_home:unit_test	T-0070-AC1 About reads version, build and the backend seed from the config	ok
+//feature/settings/settings_home:unit_test	T-0070-AC1 the profile is read from the body of GET v1/me, and a body that is not a user is a FormatException	ok
+//feature/settings/settings_home:unit_test	T-0070-AC2 a signed-in account is named by its profile, else by id, and equal values are equal	ok
+//feature/settings/settings_language:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/settings/settings_language:architecture_test	the barrel exports only the flow and the navigator, each with show	ok
+//feature/settings/settings_language:architecture_test	the checks read both quote styles (controls)	ok
+//feature/settings/settings_language:bdd_test	settings_language Language A tap on a row asks the app to open it once [MC-settings_language-02]	ok
+//feature/settings/settings_language:bdd_test	settings_language Language In German the rows come from the German strings [MC-settings_language-03]	ok
+//feature/settings/settings_language:bdd_test	settings_language Language The index shows its title and its rows [MC-settings_language-01]	ok
+//feature/settings/settings_notifications:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/settings/settings_notifications:architecture_test	the barrel exports only the flow and the navigator, each with show	ok
+//feature/settings/settings_notifications:architecture_test	the checks read both quote styles (controls)	ok
+//feature/settings/settings_notifications:bdd_test	settings_notifications Notifications A tap on a row asks the app to open it once [MC-settings_notifications-02]	ok
+//feature/settings/settings_notifications:bdd_test	settings_notifications Notifications In German the rows come from the German strings [MC-settings_notifications-03]	ok
+//feature/settings/settings_notifications:bdd_test	settings_notifications Notifications The index shows its title and its rows [MC-settings_notifications-01]	ok
+//feature/settings/settings_privacy:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/settings/settings_privacy:architecture_test	the barrel exports only the flow and the navigator, each with show	ok
+//feature/settings/settings_privacy:architecture_test	the checks read both quote styles (controls)	ok
+//feature/settings/settings_privacy:bdd_test	settings_privacy Privacy A tap on a row asks the app to open it once [MC-settings_privacy-02]	ok
+//feature/settings/settings_privacy:bdd_test	settings_privacy Privacy In German the rows come from the German strings [MC-settings_privacy-03]	ok
+//feature/settings/settings_privacy:bdd_test	settings_privacy Privacy The index shows its title and its rows [MC-settings_privacy-01]	ok
+//feature/store/store_catalog:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/store/store_catalog:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok
+//feature/store/store_catalog:architecture_test	the checks read both quote styles	ok
+//feature/store/store_catalog:bdd_test	store_catalog Browse products A failed first page offers Retry [MC-store_catalog-05]	ok
+//feature/store/store_catalog:bdd_test	store_catalog Browse products Going back from the preview keeps the list where I left it [MC-store_catalog-04]	ok
+//feature/store/store_catalog:bdd_test	store_catalog Browse products In German the preview button comes from the German strings [MC-store_catalog-06]	ok
+//feature/store/store_catalog:bdd_test	store_catalog Browse products Scrolling loads the next page once [MC-store_catalog-02]	ok
+//feature/store/store_catalog:bdd_test	store_catalog Browse products Tapping a product previews that product ('Anniversary Box Set', 'Anniversary Box Set') [MC-store_catalog-08]	ok
+//feature/store/store_catalog:bdd_test	store_catalog Browse products Tapping a product previews that product ('Anniversary Bundle', 'Anniversary Bundle') [MC-store_catalog-08]	ok
+//feature/store/store_catalog:bdd_test	store_catalog Browse products The first page lists 20 products in name order [MC-store_catalog-01]	ok
+//feature/store/store_catalog:bdd_test	store_catalog Browse products The preview hands over to the app exactly once [MC-store_catalog-03]	ok
+//feature/store/store_catalog:bdd_test	store_catalog_empty No products An empty list says so [MC-store_catalog-07]	ok
+//feature/store/store_catalog:contract_test	ProductDto against the fixture JSON every served item round-trips byte for byte	ok
+//feature/store/store_catalog:contract_test	ProductDto against the fixture JSON the mapper keeps the id, the name and the image	ok
+//feature/store/store_catalog:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/store/store_catalog:flow_scope_test	the flow's container resolves every registration	ok
+//feature/store/store_catalog:flow_scope_test	the list page uses McAppBar with McFlowBackButton as leading	ok
+//feature/store/store_checkout:architecture_test	F081 every file a generator reads imports no Flutter (R15)	ok
+//feature/store/store_checkout:architecture_test	F081 the barrel exports only the flow, the navigator and the argument and result types, each with show	ok
+//feature/store/store_checkout:architecture_test	F081 the checks read both quote styles	ok
+//feature/store/store_checkout:bdd_test	store_checkout Create a purchase in 3 steps A double tap on the last step sends one request [MC-store_checkout-05]	ok
+//feature/store/store_checkout:bdd_test	store_checkout Create a purchase in 3 steps A order reference the backend refuses takes the wizard back to the first step [MC-store_checkout-06]	ok
+//feature/store/store_checkout:bdd_test	store_checkout Create a purchase in 3 steps A session that ends while the save runs hands out no result [MC-store_checkout-08]	ok
+//feature/store/store_checkout:bdd_test	store_checkout Create a purchase in 3 steps A too long order reference is refused before a request is spent on it [MC-store_checkout-07]	ok
+//feature/store/store_checkout:bdd_test	store_checkout Create a purchase in 3 steps An empty order reference blocks the first step [MC-store_checkout-02]	ok
+//feature/store/store_checkout:bdd_test	store_checkout Create a purchase in 3 steps Back keeps what was entered [MC-store_checkout-03]	ok
+//feature/store/store_checkout:bdd_test	store_checkout Create a purchase in 3 steps Finishing sends one request and ends with the new id [MC-store_checkout-04]	ok
+//feature/store/store_checkout:bdd_test	store_checkout Create a purchase in 3 steps The first step opens with an empty order reference [MC-store_checkout-01]	ok
+//feature/store/store_checkout:flow_scope_test	F081 a root without a forwarded type fails naming it	ok
+//feature/store/store_checkout:flow_scope_test	F081 every step page uses McAppBar with McFlowBackButton as leading	ok
+//feature/store/store_checkout:flow_scope_test	F081 the flow's container resolves every registration	ok
+//feature/store/store_home:architecture_test	T-0056-AC1 the domain, the blocs and the flags hold no floating point: money is integer cents	ok
+//feature/store/store_home:architecture_test	T-0056-AC8 every file a generator reads imports no Flutter (R15)	ok
+//feature/store/store_home:architecture_test	T-0056-AC8 the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/store/store_home:architecture_test	T-0056-AC8 the checks read both quote styles and see a double (controls)	ok
+//feature/store/store_home:bdd_test	store_home The store front A category banner opens the category inside the store and names it [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home The store front A category opens inside the store, and the next page loads at the end of the list [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home The store front A comic banner opens its comic, a search banner the search [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home The store front A deal opens its comic, once [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home The store front A double tap on Retry loads the section once [T-0056-AC2]	ok
+//feature/store/store_home:bdd_test	store_home The store front A featured comic opens its comic, once [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home The store front A flag value of the wrong type is the default: featured shows [T-0056-AC1]	ok
+//feature/store/store_home:bdd_test	store_home The store front A second category tapped while the first opens keeps the first [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home The store front A second tap on a deal within 500 ms is ignored; one after it opens the comic again [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home The store front An empty store shows each section's empty state [T-0056-AC2]	ok
+//feature/store/store_home:bdd_test	store_home The store front Back from the category returns to the store, which keeps its sections [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home The store front Signed in, the five sections show the store in order [T-0056-AC1]	ok
+//feature/store/store_home:bdd_test	store_home The store front Signed out, the cart summary is hidden and nothing asks for it [T-0056-AC1]	ok
+//feature/store/store_home:bdd_test	store_home The store front The cart summary opens the cart [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home The store front The category's first page fails with a full-page error, and Retry loads it (Verifier round) [T-0056-AC2]	ok
+//feature/store/store_home:bdd_test	store_home The store front The category's next page fails, the footer offers Retry, and Retry loads it (Verifier round) [T-0056-AC2]	ok
+//feature/store/store_home:bdd_test	store_home The store front Two different deals tapped in one frame open both comics [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home The store front When every store route fails, each section shows its own error and each Retry recovers only its own section [T-0056-AC2]	ok
+//feature/store/store_home:bdd_test	store_home The store front With the featured flag off, the featured section is absent and never requested [T-0056-AC1 T-0056-AC7]	ok
+//feature/store/store_home:bdd_test	store_home The store front With the featured flag on, the featured section is there (control) [T-0056-AC1 T-0056-AC7]	ok
+//feature/store/store_home:bdd_test	store_home The store front With the flag off, no featured request even after Retry elsewhere and pull to refresh (Verifier round) [T-0056-AC1]	ok
+//feature/store/store_home:bdd_test	store_home_cart The cart summary follows the session A failed cart read says so in its own section, and Retry reads it again [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home_cart The cart summary follows the session A same-user re-sign-in while the cart is loading ends on that user's cart (review round) [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home_cart The cart summary follows the session A sign-in elsewhere while the store waits for its own sign-in loads the cart once [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home_cart The cart summary follows the session A sign-out elsewhere hides the summary again [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home_cart The cart summary follows the session A sign-out while the cart is loading shows the signed-out offer, not the old cart [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home_cart The cart summary follows the session A user switch elsewhere reloads the cart for the new user [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home_cart The cart summary follows the session A user switch right before the cart read is sent shows the new user's cart and nothing fails [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home_cart The cart summary follows the session A user switch while the cart is loading drops the old user's answer [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home_cart The cart summary follows the session Pull to refresh while signed out reloads the store and not the cart [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home_cart The cart summary follows the session Signed out, a double tap asks to sign in once [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home_cart The cart summary follows the session Signed out, backing out of sign-in keeps the summary hidden and sends nothing [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home_cart The cart summary follows the session Signed out, the cart waits for sign-in and then shows that user's cart [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home_l10n The store in German and in the pseudo-locale In English the deal prices are formatted from cents [T-0056-AC4]	ok
+//feature/store/store_home:bdd_test	store_home_l10n The store in German and in the pseudo-locale In German a loading section is announced in a number-neutral phrase (review round) [T-0056-AC4]	ok
+//feature/store/store_home:bdd_test	store_home_l10n The store in German and in the pseudo-locale In German an empty and a failing section are German [T-0056-AC4]	ok
+//feature/store/store_home:bdd_test	store_home_l10n The store in German and in the pseudo-locale In German the category page is German [T-0056-AC4]	ok
+//feature/store/store_home:bdd_test	store_home_l10n The store in German and in the pseudo-locale In German the sections, the deal prices and the cart are German [T-0056-AC4]	ok
+//feature/store/store_home:bdd_test	store_home_l10n The store in German and in the pseudo-locale The pseudo-locale renders every section's error and the sign-in offer without overflow (1) [T-0056-AC4]	ok
+//feature/store/store_home:bdd_test	store_home_l10n The store in German and in the pseudo-locale The pseudo-locale renders every section's error and the sign-in offer without overflow (2) [T-0056-AC4]	ok
+//feature/store/store_home:bdd_test	store_home_l10n The store in German and in the pseudo-locale The pseudo-locale renders the store without overflow (1) [T-0056-AC4]	ok
+//feature/store/store_home:bdd_test	store_home_l10n The store in German and in the pseudo-locale The pseudo-locale renders the store without overflow (2) [T-0056-AC4]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections A dialog over the store changes nothing: no reload, no second view (Verifier round) [T-0056-AC7]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections A double Retry sends one request and recovers only its own section (Verifier round) ('banners', 'GET /v1/store/banners') [T-0056-AC2]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections A double Retry sends one request and recovers only its own section (Verifier round) ('cart', 'GET /v1/me/cart') [T-0056-AC2]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections A double Retry sends one request and recovers only its own section (Verifier round) ('categories', 'GET /v1/store/categories') [T-0056-AC2]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections A double Retry sends one request and recovers only its own section (Verifier round) ('deals', 'GET /v1/store/deals') [T-0056-AC2]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections A double Retry sends one request and recovers only its own section (Verifier round) ('featured', 'GET /v1/store/featured') [T-0056-AC2]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections A failed refresh wins over an older load that succeeds after it [T-0056-AC6]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections A held section never blocks the other four (Verifier round) ('banners', 'GET /v1/store/banners') [T-0056-AC6]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections A held section never blocks the other four (Verifier round) ('cart', 'GET /v1/me/cart') [T-0056-AC6]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections A held section never blocks the other four (Verifier round) ('categories', 'GET /v1/store/categories') [T-0056-AC6]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections A held section never blocks the other four (Verifier round) ('deals', 'GET /v1/store/deals') [T-0056-AC6]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections A held section never blocks the other four (Verifier round) ('featured', 'GET /v1/store/featured') [T-0056-AC6]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections A refresh while a load is in flight ends on the refresh's answer, even when the old one arrives last [T-0056-AC6]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections A slow section never blocks the others from rendering [T-0056-AC6]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections A store opened at a category tracks only the category screen [T-0056-AC7]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections Each section is viewed once per visit, never when it failed, and after its Retry succeeds [T-0056-AC7]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections Every kind of tap is tracked with its section, kind and id ('Amber Crossing #1', 'featured', 'comic', '501740') [T-0056-AC7]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections Every kind of tap is tracked with its section, kind and id ('Amber Frontier #2', 'deals', 'comic', '501501') [T-0056-AC7]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections Every kind of tap is tracked with its section, kind and id ('Amber season', 'banners', 'search', 'amber') [T-0056-AC7]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections Every kind of tap is tracked with its section, kind and id ('Cosmic', 'categories', 'category', 'cosmic') [T-0056-AC7]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections Every kind of tap is tracked with its section, kind and id ('Heroes assemble', 'banners', 'category', 'heroes') [T-0056-AC7]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections Every kind of tap is tracked with its section, kind and id ('New this week', 'banners', 'comic', '500540') [T-0056-AC7]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections Every kind of tap is tracked with its section, kind and id ('View cart', 'cart', 'cart', 'summary') [T-0056-AC7]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections Every section sends its request when the store opens, before any scrolling [T-0056-AC6]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections Leaving the store while deals load: the late answer tracks nothing (Verifier round) [T-0056-AC7]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections Leaving the store while the cart loads, a same-user re-sign-in, then the late answer: nothing fails (Verifier round) [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections Leaving the store while the cart loads, a sign-out, then the late answer: nothing fails (Verifier round) [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections Leaving the store while the cart loads, then its late answer: nothing fails (Verifier round) [T-0056-AC3]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections Only the failing section shows an error; the other four render ('store.banners_error', 'banners') [T-0056-AC6]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections Only the failing section shows an error; the other four render ('store.cart_error', 'cart') [T-0056-AC6]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections Only the failing section shows an error; the other four render ('store.categories_error', 'categories') [T-0056-AC6]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections Only the failing section shows an error; the other four render ('store.deals_error', 'deals') [T-0056-AC6]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections Only the failing section shows an error; the other four render ('store.featured_error', 'featured') [T-0056-AC6]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections Pull to refresh reloads every section at once and keeps what is shown meanwhile [T-0056-AC6]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections Store, category, back, category, back: views once, screens in order (Verifier round) [T-0056-AC7]	ok
+//feature/store/store_home:bdd_test	store_home_sections Independent sections The screens are tracked in order for store, category and back [T-0056-AC7]	ok
+//feature/store/store_home:contract_test	T-0056-AC1 the mapper keeps money in integer cents T-0056-AC1 a deal maps both prices, the percent and the end	ok
+//feature/store/store_home:contract_test	T-0056-AC1 the mapper keeps money in integer cents T-0056-AC1 a deal runs until endsAt exactly; days left round down (review round)	ok
+//feature/store/store_home:contract_test	T-0056-AC1 the mapper keeps money in integer cents T-0056-AC1 a product without a deal has no deal price	ok
+//feature/store/store_home:contract_test	T-0056-AC1 the mapper keeps money in integer cents T-0056-AC1 the cart summary maps count and total	ok
+//feature/store/store_home:contract_test	T-0056-AC3 banner targets T-0056-AC3 a target the contract does not allow is malformed	ok
+//feature/store/store_home:contract_test	T-0056-AC3 banner targets T-0056-AC3 an unknown currency is malformed	ok
+//feature/store/store_home:contract_test	T-0056-AC3 banner targets T-0056-AC3 the served banners map to a comic, a category and a search	ok
+//feature/store/store_home:contract_test	T-0056-AC8 every store route round-trips through its DTO T-0056-AC8 a category page: every product round-trips	ok
+//feature/store/store_home:contract_test	T-0056-AC8 every store route round-trips through its DTO T-0056-AC8 banners	ok
+//feature/store/store_home:contract_test	T-0056-AC8 every store route round-trips through its DTO T-0056-AC8 categories	ok
+//feature/store/store_home:contract_test	T-0056-AC8 every store route round-trips through its DTO T-0056-AC8 deals	ok
+//feature/store/store_home:contract_test	T-0056-AC8 every store route round-trips through its DTO T-0056-AC8 featured	ok
+//feature/store/store_home:contract_test	T-0056-AC8 every store route round-trips through its DTO T-0056-AC8 the cart: the summary fields the store reads	ok
+//feature/store/store_home:flow_scope_test	T-0056-AC1 an hour before the first deal ends, it ends today	ok
+//feature/store/store_home:flow_scope_test	T-0056-AC1 exactly at a deal's end it is left out; an hour before, it ends today	ok
+//feature/store/store_home:flow_scope_test	T-0056-AC1 the deals count down against the injected clock, not the device time: 23 h and 1 h left end today, a deal at or after its end is left out (review round)	ok
+//feature/store/store_home:flow_scope_test	T-0056-AC1 the flag is read once per visit: a change during the visit changes nothing, even when the page rebuilds; the next visit reads it again (Verifier round D4)	ok
+//feature/store/store_home:flow_scope_test	T-0056-AC1 when every deal has ended, the section is empty	ok
+//feature/store/store_home:flow_scope_test	T-0056-AC5 a new initial category builds a new flow	ok
+//feature/store/store_home:flow_scope_test	T-0056-AC7 a store page built under another screen loads and tracks nothing until it is shown; then each section loads and is viewed once, and covering it again changes nothing (one visit, review round)	ok
+//feature/store/store_home:flow_scope_test	T-0056-AC8 a root without AnalyticsTracker fails naming it	ok
+//feature/store/store_home:flow_scope_test	T-0056-AC8 a root without FeatureFlagsReader fails naming it	ok
+//feature/store/store_home:flow_scope_test	T-0056-AC8 both pages use McAppBar with McFlowBackButton as leading	ok
+//feature/store/store_home:flow_scope_test	T-0056-AC8 the flow's container resolves every registration	ok
+//feature/store/store_home:golden_test	T-0056-AC1 golden: the lower sections (featured, cart)	ok
+//feature/store/store_home:golden_test	T-0056-AC2 golden: an empty store, signed out	ok
+//feature/store/store_home:golden_test	T-0056-AC2 golden: every section failed	ok
+//feature/store/store_home:golden_test	T-0056-AC3 golden: the category page in dark	ok
+//feature/store/store_home:golden_test	T-0056-AC3 golden: the category page in light	ok
+//feature/store/store_home:golden_test	T-0056-AC4 golden: the pseudo-locale at 2x	ok
+//feature/store/store_home:golden_test	T-0056-AC4 golden: the store home in dark	ok
+//feature/store/store_home:golden_test	T-0056-AC4 golden: the store home in highContrast	ok
+//feature/store/store_home:golden_test	T-0056-AC4 golden: the store home in highContrastDark	ok
+//feature/store/store_home:golden_test	T-0056-AC4 golden: the store home in light	ok
+//feature/store/store_home:golden_test	T-0056-AC6 golden: every section loading	ok
+//feature/store/store_order_details:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/store/store_order_details:architecture_test	the barrel exports only the flow, the navigator and their argument types, each with show	ok
+//feature/store/store_order_details:architecture_test	the checks read both quote styles	ok
+//feature/store/store_order_details:bdd_test	store_order_details A purchase's page A failed load offers Retry [MC-store_order_details-03]	ok
+//feature/store/store_order_details:bdd_test	store_order_details A purchase's page A signed-in reader favourites the purchase [MC-store_order_details-04]	ok
+//feature/store/store_order_details:bdd_test	store_order_details A purchase's page An unknown purchase says so [MC-store_order_details-02]	ok
+//feature/store/store_order_details:bdd_test	store_order_details A purchase's page Backing out of sign-in changes nothing and sends nothing [MC-store_order_details-05]	ok
+//feature/store/store_order_details:bdd_test	store_order_details A purchase's page In German the toggle comes from the German strings [MC-store_order_details-06]	ok
+//feature/store/store_order_details:bdd_test	store_order_details A purchase's page The page loads the purchase [MC-store_order_details-01]	ok
+//feature/store/store_order_details:flow_scope_test	a root without a forwarded type fails naming it	ok
+//feature/store/store_order_details:flow_scope_test	the details page uses McAppBar with McFlowBackButton	ok
+//feature/store/store_order_details:flow_scope_test	the flow's container resolves every registration	ok
+//feature/store/store_orders:architecture_test	every file a generator reads imports no Flutter (R15)	ok
+//feature/store/store_orders:architecture_test	the barrel exports only the flow, the navigator and its argument type, each with show	ok

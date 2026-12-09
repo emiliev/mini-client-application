@@ -1,6 +1,6 @@
 # ADR-0020: Pin the rules to their monorepo releases with `archive_override`, and empty the patch queue
 
-- **Status:** Accepted (PO 2026-12-04; implemented by T-0091, merged `f35ec4eb`: `rules_dart-v0.38.0` at `54e90085` and `rules_flutter-v0.42.0` at `9330ed6e`, `archive_override`, empty patch queue)
+- **Status:** Accepted (PO 2026-12-04; implemented by T-0091, merged `f35ec4eb`: `rules_dart-v0.38.0` at `54e90085` and `rules_flutter-v0.42.0` at `9330ed6e`, `archive_override`, empty patch queue; **moved by T-0093 on 2026-12-09, merged `b2dd012e`, to `rules_dart-v0.44.0` at `5bdd71e4` and `rules_flutter-v0.49.0` at `234c191a`**, with `dart_version = "3.13.5"` and `RULES_DART_TOOLS=source` on macOS, F-0093)
 - **Date:** 2026-12-03
 - **Deciders:** Tech Lead (pins and mechanics); Product Owner (Q-015 "which version"; D1 if gen-l10n becomes an ADR-0019 exception)
 - **Related:** [plan 06](../plan/06-rules-migration.md), T-0088, Q-015; supersedes the "Pins" and "Patches" bullets of [ADR-0008](0008-bazel-with-ai-rules.md) and plan 03 KD1, KD2 and KD7; [ADR-0019](0019-committed-generated-code.md) (T-0086); F-0082, F-0084, U-0003
@@ -41,7 +41,7 @@
   - The stress-test purpose of the repository (Q-006) argues against measuring stale rules.
 
 ## Decision
-**Option A**, pinned to **`rules_dart-v0.38.0`** (commit `54e90085`) and **`rules_flutter-v0.42.0`** (commit `9330ed6e`), the latest releases when T-0091 started (plan 06 was drafted against 0.36.0 / 0.41.0; the 13 commits between them hold no breaking change). Both overrides carry the `# rules_fork: remote=… commit=… subdir=…` comment (T-0090), and `rules_fork.sh check` ties it to the url's release tag. The archive form worked; the `git_override(strip_prefix)` fallback was not needed.
+**Option A**, pinned to **`rules_dart-v0.38.0`** (commit `54e90085`) and **`rules_flutter-v0.42.0`** (commit `9330ed6e`), the latest releases when T-0091 started (plan 06 was drafted against 0.36.0 / 0.41.0; the 13 commits between them hold no breaking change). Both overrides carry the `# rules_fork: remote=… commit=… subdir=…` comment (T-0090), and `rules_fork.sh check` ties it to the url's release tag. The archive form worked; the `git_override(strip_prefix)` fallback was not needed. **Moved in T-0093 (2026-12-09) to `rules_dart-v0.44.0` (`5bdd71e4`) and `rules_flutter-v0.49.0` (`234c191a`)**, same form, with two settings these releases need on macOS: the default Dart SDK pinned to 3.13.5 and `--repo_env=RULES_DART_TOOLS=source` (F-0093, U-0006).
 - The patch queue is empty: `0001` to `0003` leave with T-0086 (ADR-0019), and `0004` is obsolete upstream.
 - The move happens after T-0086 and before the T-0087 generation waves, as one task with one revertable merge (plan 06 §5 M2, §6).
 - Option B is the form for pinning an untagged commit, if Q-015 names one.

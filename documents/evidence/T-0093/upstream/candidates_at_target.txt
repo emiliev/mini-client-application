@@ -1,0 +1,10 @@
+# candidate 1: an l10n.yaml brings gen-l10n into the build, with no opt-out
+- query for the implicit target: //feature/creators/creators_search:_gen_l10n 
+- FlutterGenL10n actions for creators_search's library:  FlutterGenL10n: 1
+- opt-out in flutter/private/flutter_gen_l10n.bzl (attribute or flag): 0 matches
+
+# candidate 2: a flutter_library without its own pubspec.yaml in data silently loses its assets
+- mc_fixtures_media files in the app, as committed: 72
+- without app_core's pubspec in data: 0 (build: 0 errors, 0 asset warnings)
+- restored: 72
+- dirty files after the probes:        0

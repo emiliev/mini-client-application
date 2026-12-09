@@ -1,0 +1,20 @@
+# Item 8: rollback in a scratch clone
+base: de252ecf (origin/main); branch head: 49533ac1
+$ git checkout -B rb de252ecf; git merge --no-ff -m "merge T-0093" 49533ac1; git revert --no-edit -m 1 HEAD
+ad5960ad 4f732c4e Revert "merge T-0093"
+4f732c4e de252ecf 49533ac1 merge T-0093
+49533ac1 b27cb16e de252ecf Merge remote-tracking branch 'origin/main' into fleet/T-0093-rules-bump-latest
+$ git diff --stat de252ecf HEAD   (whole tree, documents included)
+diff lines: 0
+$ git diff --stat de252ecf HEAD~1 -- . :!documents   (what the merge brought outside documents)
+ .bazelrc                                 |  8 +++++++-
+ MODULE.bazel                             | 29 ++++++++++++++++++-----------
+ third_party/rules_patches/README.md      |  2 +-
+ tool/checks/lib/no_generator_in_build.py |  5 +++--
+ 4 files changed, 29 insertions(+), 15 deletions(-)
+$ git diff --stat HEAD~1 HEAD -- . :!documents   (what the revert takes away outside documents)
+ .bazelrc                                 |  8 +-------
+ MODULE.bazel                             | 29 +++++++++++------------------
+ third_party/rules_patches/README.md      |  2 +-
+ tool/checks/lib/no_generator_in_build.py |  5 ++---
+ 4 files changed, 15 insertions(+), 29 deletions(-)

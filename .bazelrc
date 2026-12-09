@@ -4,11 +4,16 @@
 common --java_runtime_version=remotejdk_25
 common --tool_java_language_version=25
 common --tool_java_runtime_version=remotejdk_25
-# rules_dart consumer preset (copied from dart/consumer.bazelrc @ rules_dart-v0.38.0, T-0091)
+# rules_dart consumer preset (dart/consumer.bazelrc @ rules_dart-v0.44.0, unchanged since v0.38.0; T-0093)
 common --reuse_sandbox_directories
 common --nobuild_runfile_links
 common --experimental_shrink_worker_pool
 common --incompatible_exclude_starlark_flags_from_exec_config
+# T-0093 (F-0093): no prebuilt rules tools. The release's prebuilt pub archive scanner is used on any host the
+# table lists, whatever the SDK; its macos-arm64 build (an `app-aot-elf` snapshot under Dart 3.14.2's
+# dartaotruntime) is SIGKILLed (exit 137), so every pub fetch fails. With this line the scanner compiles
+# from the default SDK, pinned to 3.13.5 in MODULE.bazel, as on rules_dart 0.38. Upstream draft U-0006.
+common --repo_env=RULES_DART_TOOLS=source
 # Hygiene / caching
 common --lockfile_mode=update
 build  --incompatible_strict_action_env
@@ -41,6 +46,11 @@ test:app      --build_tests_only --test_tag_filters=app   # sim build tests, own
 build:budget16 --local_resources=memory=9000 --local_resources=cpu=14 --jobs=14
 build:budget16 --worker_max_instances=DartKernel=2              # singleplex kernel workers
 build:budget16 --worker_max_multiplex_instances=DartKernel=4    # rules_dart multiplex kernel workers
+build:budget16 --worker_max_instances=DartKernelBig=1           # modules of >= 2,048 sources (rules_dart >= 0.43; none here yet)
+# No multiplex twin for DartKernelBig: at rules_dart 0.44.0 the module compile (DartKernel and DartKernelBig,
+# dart/private/dart_kernel.bzl `kernel_module_action`) declares only supports-workers, "Not multiplexed: the
+# front end compiles one module at a time", and no rules_dart or rules_flutter action sets
+# supports-multiplex-workers. So the DartKernel multiplex cap above is inert too (P4 owns that value; T-0093).
 build:budget16 --worker_max_instances=DartAnalyzerSummary=2
 build:budget16 --worker_max_instances=DartAnalyze=2 --worker_max_instances=DartKernelLink=1
 build:budget16 --worker_max_instances=FlutterKernelCompile=1

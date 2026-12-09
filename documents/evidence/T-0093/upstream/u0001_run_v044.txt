@@ -1,0 +1,14 @@
+== workspace: <tmp>
+== pub get
+== clean build
+INFO: 142 processes: 23 internal, 11 darwin-sandbox, 50 local, 58 worker.
+INFO: Build completed successfully, 142 total actions
+== body edit 1 in core:  return 'item v1 $n';
+INFO: 3 processes: 1 internal, 2 worker.
+  DartBuildRunner spawns executed: {'//model_pure:gen': 1, '//model_ui:gen': 1}
+== body edit 2 in core:  return 'item v2 $n';
+INFO: 3 processes: 1 internal, 2 worker.
+  DartBuildRunner spawns executed: {'//model_pure:gen': 1, '//model_ui:gen': 1}
+== body edit 3 in core:  return 'item v3 $n';
+INFO: 3 processes: 1 internal, 2 worker.
+  DartBuildRunner spawns executed: {'//model_pure:gen': 1, '//model_ui:gen': 1}

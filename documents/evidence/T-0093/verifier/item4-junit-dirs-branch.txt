@@ -1,0 +1,5 @@
+darwin_arm64-fastbuild-ST-5d9b44f4dbf9: 157 target(s)
+darwin_arm64-fastbuild: 343 target(s)
+ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e: 0 target(s)
+labels with a test.xml: 500; in more than one testlogs dir: 0
+cases: 5593; not ok: 0; skipped: 0

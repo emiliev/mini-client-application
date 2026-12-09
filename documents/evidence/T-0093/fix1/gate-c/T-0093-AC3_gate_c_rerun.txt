@@ -1,0 +1,13 @@
+# T-0093-AC3 gate (c), re-run on the merged tree (bdbb003b)
+dev AssetManifest: vs stock IDENTICAL, vs before IDENTICAL (77 lines)
+dev FontManifest: vs stock IDENTICAL, vs before IDENTICAL
+dev app_config.json vs before: IDENTICAL
+dev bundled files vs before: IDENTICAL (87 files)
+e2e AssetManifest: vs stock IDENTICAL, vs before IDENTICAL (77 lines)
+e2e FontManifest: vs stock IDENTICAL, vs before IDENTICAL
+e2e app_config.json vs before: IDENTICAL
+e2e bundled files vs before: IDENTICAL (87 files)
+perf AssetManifest: vs stock IDENTICAL, vs before IDENTICAL (77 lines)
+perf FontManifest: vs stock IDENTICAL, vs before IDENTICAL
+perf app_config.json vs before: IDENTICAL
+perf bundled files vs before: IDENTICAL (87 files)

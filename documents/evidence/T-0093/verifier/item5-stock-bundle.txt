@@ -1,0 +1,13 @@
+pub get rc=0
+flutter build bundle rc=0
+AssetManifest.bin: IDENTICAL to the Bazel app (14536 bytes)
+FontManifest.json: IDENTICAL to the Bazel app (424 bytes)
+assets/app_config.json: IDENTICAL to the Bazel app (226 bytes)
+files: stock 88, bazel 87
+only in stock:
+./.last_build_id
+only in bazel:
+content differs: ./shaders/ink_sparkle.frag
+content differs: ./shaders/stretch_effect.frag
+common asset files compared (kernel/snapshots/NOTICES excluded): 83, differing: 2
+git status lines after: 0

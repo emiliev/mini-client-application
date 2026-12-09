@@ -1,0 +1,4 @@
+# T-0093-AC3 gate (b): goldens
+- golden or PNG files changed between 8da1b00d and the branch, outside documents/: 0
+- committed golden images: 884
+- golden test targets PASSED on the new pins: 18, not passed: 0

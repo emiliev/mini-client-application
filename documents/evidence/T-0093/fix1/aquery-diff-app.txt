@@ -1,0 +1,39 @@
+# before-app.json -> after-app.json
+
+## actions whose count changed
++1  DartCompile        darwin_arm64-opt-exec        @@ai_rules_dart+//dart/private/tools:link_check
++1  DartImportCheck    darwin_arm64-opt-exec        @@ai_rules_dart+//dart/private/tools:link_check
++1  DartKernel         darwin_arm64-opt-exec        @@ai_rules_dart+//dart/private/tools:link_check
++1  DartKernel         darwin_arm64-opt-exec        @@ai_rules_flutter+//flutter/private/tools:merge_plists
++1  DartKernelLink     darwin_arm64-opt-exec        @@ai_rules_flutter+//flutter/private/tools:merge_plists
++1  DartLinkCheck      darwin_arm64-opt-exec        @@ai_rules_flutter+//flutter/private/tools:merge_plists
++1  FileWrite          darwin_arm64-opt-exec        @@ai_rules_dart+//dart/private/tools:link_check
++1  RepoMappingManifest darwin_arm64-opt-exec        @@ai_rules_dart+//dart/private/tools:link_check
++1  RunfilesTree       darwin_arm64-opt-exec        @@ai_rules_dart+//dart/private/tools:link_check
++1  SourceSymlinkManifest darwin_arm64-opt-exec        @@ai_rules_dart+//dart/private/tools:link_check
++1  Symlink            darwin_arm64-opt-exec        @@ai_rules_flutter++flutter+flutter_darwin-arm64//:module_compiler
++1  Symlink            darwin_arm64-opt-exec-ST     @@ai_rules_flutter++flutter+flutter_darwin-arm64//:module_compiler
++201  DartOutlineStable  darwin_arm64-dbg             (per library module)
++21  DartOutlineStable  darwin_arm64-opt-exec        (per library module)
++47  DartOutlineStable  darwin_arm64-opt-exec-ST     (per library module)
++33  DartOutlineStable  ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST (per library module)
+
+## output-name suffixes new or gone, per mnemonic
+NEW   DartKernel         .app_debug.tracked.flutter.env  (167 outputs)
+NEW   DartKernel         .app_debug.tracked.flutter.koutline.raw  (167 outputs)
+NEW   DartKernel         .app_debug.tracked.flutter_registrant.env  (1 outputs)
+NEW   DartKernel         .app_debug.tracked.flutter_registrant.koutline.raw  (1 outputs)
+NEW   DartKernel         .entry.kmod  (1 outputs)
+NEW   DartKernel         .entry.kmod.unused_inputs  (1 outputs)
+NEW   DartKernel         .entry.kmod.vm_excluded.txt  (1 outputs)
+NEW   DartKernel         .koutline.raw  (134 outputs)
+GONE  DartKernel         .app_debug.tracked.flutter.koutline  (167 outputs before)
+GONE  DartKernel         .app_debug.tracked.flutter_registrant.koutline  (1 outputs before)
+GONE  DartKernel         .koutline  (134 outputs before)
+NEW   DartKernelLink     .linked.dill  (1 outputs)
+NEW   DartLinkCheck      .link_check  (1 outputs)
+NEW   DartOutlineStable  .app_debug.tracked.flutter.koutline  (167 outputs)
+NEW   DartOutlineStable  .app_debug.tracked.flutter_registrant.koutline  (1 outputs)
+NEW   DartOutlineStable  .koutline  (134 outputs)
+NEW   FileWrite          .entry.kmod.package_config.json  (1 outputs)
+NEW   Symlink            .dart  (2 outputs)

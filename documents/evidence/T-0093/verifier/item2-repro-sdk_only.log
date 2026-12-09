@@ -1,0 +1,74 @@
+variant=sdk_only
+MODULE.bazel dart.toolchain lines: 1
+.bazelrc RULES_DART_TOOLS lines: 0
+Starting local Bazel server (9.3.0) and connecting to it...
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Loading: 
+Loading: 1 packages loaded
+DEBUG: /private/tmp/mc-ob-T-0093-verifier-repro-sdk_only/external/ai_rules_dart+/dart/extensions.bzl:92:18: NOTE: Dart toolchain dart uses 3.13.5 requested by the root module, which is older than 3.14.2 requested by a dependency
+Analyzing: 2 targets (2 packages loaded)
+Analyzing: 2 targets (6 packages loaded, 6 targets configured)
+Analyzing: 2 targets (6 packages loaded, 6 targets configured)
+
+Analyzing: 2 targets (33 packages loaded, 12 targets configured)
+
+Analyzing: 2 targets (77 packages loaded, 12 targets configured)
+
+Analyzing: 2 targets (77 packages loaded, 12 targets configured)
+
+INFO: Repo ai_rules_dart++pub+ext_pub_deps__coverage defined by rule pub_lock_package in @@ai_rules_dart+//dart/pub/private:pub_lock_package.bzl
+INFO: repository @@ai_rules_dart++pub+ext_pub_deps__coverage' used the following cache hits instead of downloading the corresponding file.
+ * Hash 'ff89e37c19355194e279d26dafe8e4bece46c9ea63a30be4dc68214f5bc290d3' for https://pub.dev/api/archives/coverage-1.16.0.tar.gz
+If the definition of 'repository @@ai_rules_dart++pub+ext_pub_deps__coverage' was updated, verify that the hashes were also updated.
+ERROR: /private/tmp/mc-ob-T-0093-verifier-repro-sdk_only/external/ai_rules_dart+/dart/pub/private/pub_scan.bzl:61:9: An error occurred during the fetch of repository 'ai_rules_dart++pub+ext_pub_deps__coverage':
+   Traceback (most recent call last):
+	File "/private/tmp/mc-ob-T-0093-verifier-repro-sdk_only/external/ai_rules_dart+/dart/pub/private/pub_lock_package.bzl", line 255, column 27, in _pub_lock_package_impl
+		fetch_pub_lock_archive(ctx)
+	File "/private/tmp/mc-ob-T-0093-verifier-repro-sdk_only/external/ai_rules_dart+/dart/pub/private/pub_lock_package.bzl", line 249, column 26, in fetch_pub_lock_archive
+		_run_pub_archive_scan(ctx, "_archive.tar.gz", ctx.attr.package_name)
+	File "/private/tmp/mc-ob-T-0093-verifier-repro-sdk_only/external/ai_rules_dart+/dart/pub/private/pub_scan.bzl", line 134, column 26, in run_pub_archive_scan
+		run_pub_archive_scans(ctx, [struct(archive = archive_path, name = package_name)])
+	File "/private/tmp/mc-ob-T-0093-verifier-repro-sdk_only/external/ai_rules_dart+/dart/pub/private/pub_scan.bzl", line 109, column 22, in run_pub_archive_scans
+		_scan_failure(archives[0].name, "the header scanner failed (exit %d): %s" % (result.return_code, tail))
+	File "/private/tmp/mc-ob-T-0093-verifier-repro-sdk_only/external/ai_rules_dart+/dart/pub/private/pub_scan.bzl", line 61, column 9, in _scan_failure
+		fail(_scan_error(package_name, detail))
+Error in fail: pub package "coverage": cannot scan its archive: the header scanner failed (exit 137): 
+ERROR: no such package '@@ai_rules_dart++pub+ext_pub_deps__coverage//': pub package "coverage": cannot scan its archive: the header scanner failed (exit 137): 
+ERROR: /private/tmp/mc-ob-T-0093-verifier-repro-sdk_only/external/ai_rules_dart++pub+ext_pub_deps/BUILD.bazel:61:6: @@ai_rules_dart++pub+ext_pub_deps//:coverage depends on @@ai_rules_dart++pub+ext_pub_deps__coverage//:coverage in repository @@ai_rules_dart++pub+ext_pub_deps__coverage which failed to fetch. no such package '@@ai_rules_dart++pub+ext_pub_deps__coverage//': pub package "coverage": cannot scan its archive: the header scanner failed (exit 137): 
+ERROR: Analysis of target '//utility/mc_prelude:result_test' failed; build aborted: Analysis failed
+INFO: Elapsed time: 15.387s, Critical Path: 0.03s
+INFO: 1 process: 1 internal.
+ERROR: Build did NOT complete successfully
+FAILED: 
+build exit=1
+INFO: Invocation ID: f11f4127-8658-40c6-991d-e47c3a6cb50a
+release 9.3.0
+external: @ai_rules_dart++dart+dart_pub_scanner.marker
+external: @ai_rules_dart++dart+dart_toolchains.marker
+external: @ai_rules_dart++dart+dart_yaml2json.marker
+external: @ai_rules_dart++dart+rules_dart_tools.marker
+external: @ai_rules_dart++pub+dart_projects.marker
+external: @ai_rules_dart++pub+dart_projects_scan.marker
+external: @ai_rules_dart++pub+ext_pub_deps.marker
+external: @ai_rules_dart+.marker
+external: @bazel_tools+winsdk_configure+local_config_winsdk.marker
+external: ai_rules_dart+
+external: ai_rules_dart++dart+dart_pub_scanner
+external: ai_rules_dart++dart+dart_toolchains
+external: ai_rules_dart++dart+dart_yaml2json
+external: ai_rules_dart++dart+rules_dart_tools
+external: ai_rules_dart++pub+dart_projects
+external: ai_rules_dart++pub+dart_projects_scan
+external: ai_rules_dart++pub+ext_pub_deps
+external: bazel_tools
+external: bazel_tools+winsdk_configure+local_config_winsdk
+git status lines after restore: 0
+exit 137 lines: 3

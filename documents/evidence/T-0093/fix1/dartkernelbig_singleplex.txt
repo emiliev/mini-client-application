@@ -1,0 +1,51 @@
+# Monorepo tag rules_flutter-v0.49.0 (its rules_dart/ tree is rules_dart-v0.44.0's). Read from a credential-less clone.
+
+$ git grep -n -i 'supports-multiplex' rules_flutter-v0.49.0 -- rules_dart rules_flutter
+exit=1 (1 = no match)
+
+$ git grep -n 'DartKernelBig' rules_flutter-v0.49.0 -- rules_dart/dart/private/dart_kernel.bzl
+rules_flutter-v0.49.0:rules_dart/dart/private/dart_kernel.bzl:1067:# `BIG_MODULE_MIN_SOURCES` has the mnemonic `DartKernelBig`: a pool of its own,
+rules_flutter-v0.49.0:rules_dart/dart/private/dart_kernel.bzl:1077:    """The mnemonic of a module of `sources`: `DartKernelBig` for a package of thousands of files.
+rules_flutter-v0.49.0:rules_dart/dart/private/dart_kernel.bzl:1086:      `"DartKernelBig"` for `BIG_MODULE_MIN_SOURCES` or more sources, else `"DartKernel"`.
+rules_flutter-v0.49.0:rules_dart/dart/private/dart_kernel.bzl:1088:    return "DartKernelBig" if len(sources) >= BIG_MODULE_MIN_SOURCES else "DartKernel"
+rules_flutter-v0.49.0:rules_dart/dart/private/dart_kernel.bzl:1091:    """The worker's startup flag for the keep threshold of a `DartKernelBig` action.
+rules_flutter-v0.49.0:rules_dart/dart/private/dart_kernel.bzl:1100:      A list: the flag, from `KEEP_MODULE_MIN_SOURCES`, for `DartKernelBig`; else none.
+rules_flutter-v0.49.0:rules_dart/dart/private/dart_kernel.bzl:1102:    return ["--keep-module-min-sources=%d" % KEEP_MODULE_MIN_SOURCES] if mnemonic == "DartKernelBig" else []
+
+# kernel_module_action, the one ctx.actions.run whose mnemonic is kernel_mnemonic(...) (lines 1187-1222):
+    mnemonic = kernel_mnemonic(inputs.sources)
+    ctx.actions.run(
+        executable = tools.dartaotruntime,
+        # The startup arguments name the SDK's compiler, so every module of one
+        # SDK shares a worker. Bazel sends each request's arguments through the
+        # params file. A worker over its memory budget after a request drops
+        # what it keeps for other targets and environments, and keeps the
+        # state in use: at about 60k files one state is 1-3 GB, and every
+        # flavour shares the pool. A user's
+        # `--worker_extra_flag=DartKernel=--evict-others-above-mb=N` comes
+        # later and wins; `--max-rss-mb=N` drops the state in use too.
+        arguments = [tools.module_compiler.path, "--evict-others-above-mb=%d" % _MODULE_COMPILER_EVICT_OTHERS_ABOVE_MB] + kernel_keep_args(mnemonic) + [args],
+        inputs = depset(
+            direct = direct_inputs,
+            transitive = [inputs.dep_kmods] + ([inputs.extra_inputs] if inputs.extra_inputs else []) + dep_digest_inputs,
+        ),
+        tools = [tools.dartaotruntime, tools.module_compiler],
+        outputs = [outputs.output, excluded] + [f for f in [
+            unused_inputs_list,
+            outputs.koutline,
+            package_config if package_records != None else None,
+        ] if f] + (library_digests.files if library_digests != None else []),
+        unused_inputs_list = unused_inputs_list,
+        mnemonic = mnemonic,
+        progress_message = "Compiling Dart kernel module %s" % outputs.output.short_path,
+        env = writable_home_env(tools.dartaotruntime, outputs.output),
+        # Not multiplexed: the front end compiles one module at a time, so Bazel
+        # runs as many worker processes as `--worker_max_instances` allows, each
+        # with its own loaded platform and outlines.
+        execution_requirements = {
+            "supports-workers": "1",
+            "requires-worker-protocol": "proto",
+        },
+        # `tools` come from the exec tools toolchain (`kernel_tools_for`). A rule
+        # that resolves none hands over tools of its own, from no toolchain.
+        toolchain = EXEC_TOOLS_TOOLCHAIN if exec_tc != None else None,

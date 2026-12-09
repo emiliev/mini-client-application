@@ -1,0 +1,93 @@
+//utility/mc_session:session_test	T-0039-AC4 persistence T-0039-AC4 a corrupt store reads as signed out and heals on sign-in	ok
+//utility/mc_session:session_test	T-0039-AC4 persistence T-0039-AC4 a custom key keeps two sessions apart	ok
+//utility/mc_session:session_test	T-0039-AC4 persistence T-0039-AC4 a fast sign-in then sign-out leaves the store signed out	ok
+//utility/mc_session:session_test	T-0039-AC4 persistence T-0039-AC4 a new instance on the same store restores the session	ok
+//utility/mc_session:session_test	T-0039-AC4 persistence T-0039-AC4 a save failure is a value; memory keeps the change	ok
+//utility/mc_session:session_test	T-0039-AC4 persistence T-0039-AC4 a value of the wrong shape reads as signed out	ok
+//utility/mc_session:session_test	T-0039-AC4 persistence T-0039-AC4 an empty store reads as signed out	ok
+//utility/mc_session:session_test	T-0039-AC4 persistence T-0039-AC4 sign-out heals a corrupt store	ok
+//utility/mc_session:session_test	T-0039-AC4 persistence T-0039-AC4 sign-out is saved: a new instance is signed out	ok
+//utility/mc_session:session_test	T-0039-AC4 persistence T-0039-AC4 updated tokens survive a new instance	ok
+//utility/mc_session:session_test	T-0052-AC3 epochChanges announces every new epoch, including a sign-in as the same user, which authState does not	ok
+//utility/mc_storage:file_store_test	T-0020-AC4 a corrupt file is a typed failure, not a crash	ok
+//utility/mc_storage:file_store_test	T-0020-AC4 a directory at the key path is a typed failure	ok
+//utility/mc_storage:file_store_test	T-0020-AC4 a missing key reads as null	ok
+//utility/mc_storage:file_store_test	T-0020-AC4 a read racing a delete is not reported as corrupt	ok
+//utility/mc_storage:file_store_test	T-0020-AC4 a value written is read back by a new store	ok
+//utility/mc_storage:file_store_test	T-0020-AC4 a write into an unusable directory is a typed failure	ok
+//utility/mc_storage:file_store_test	T-0020-AC4 delete removes the value and is idempotent	ok
+//utility/mc_storage:file_store_test	T-0020-AC4 keys differing only by case use distinct files	ok
+//utility/mc_storage:file_store_test	T-0020-AC4 overlapping writes leave the last value, whole	ok
+//utility/mc_storage:file_store_test	T-0039-AC4 existsSync tells a saved key from a missing one	ok
+//utility/mc_storage:file_store_test	T-0063-AC6 synchronous read and write (the appearance) T-0063-AC6 a second writeSync replaces the value	ok
+//utility/mc_storage:file_store_test	T-0063-AC6 synchronous read and write (the appearance) T-0063-AC6 a writeSync that cannot rename into place is a typed failure and leaves no temp file	ok
+//utility/mc_storage:file_store_test	T-0063-AC6 synchronous read and write (the appearance) T-0063-AC6 readSync: a missing key is null, a corrupt file a typed failure	ok
+//utility/mc_storage:file_store_test	T-0063-AC6 synchronous read and write (the appearance) T-0063-AC6 writeSync is on disk when it returns, and readSync and read see it	ok
+//utility/mc_storage:file_store_test	T-0063-AC6 synchronous read and write (the appearance) T-0063-AC6 writeSync under a file (no directory) is a typed failure	ok
+//utility/mc_storage:file_store_test	T-0063-AC7 the rest of the package (coverage of a touched package) T-0063-AC7 a StorageFailure names its key and message	ok
+//utility/mc_storage:file_store_test	T-0063-AC7 the rest of the package (coverage of a touched package) T-0063-AC7 deleting a key that cannot be removed is a typed failure	ok
+//utility/mc_storage:file_store_test	T-0063-AC7 the rest of the package (coverage of a touched package) T-0063-AC7 the DI initializer registers one store on the given directory	ok
+//utility/mc_storage:no_flutter_test	T-0020-AC5 lib imports no Flutter	ok
+//utility/mc_test_steps:analytics_steps_test	T-0053-AC4 no analytics event was tracked	ok
+//utility/mc_test_steps:analytics_steps_test	T-0053-AC4 the analytics event {name} was tracked	ok
+//utility/mc_test_steps:analytics_steps_test	T-0053-AC4 the analytics event {name} was tracked with a table of params	ok
+//utility/mc_test_steps:analytics_steps_test	T-0053-AC4 the screen {name} was tracked	ok
+//utility/mc_test_steps:analytics_steps_test	T-0053-AC4 the screens tracked are {names}, in order	ok
+//utility/mc_test_steps:analytics_steps_test	T-0053-AC4 the steps see nothing while consent is denied	ok
+//utility/mc_test_steps:data_table_test	DataTable tolerates an empty table and short rows	ok
+//utility/mc_test_steps:data_table_test	T-0029-AC4 DataTable keeps the generated const shape	ok
+//utility/mc_test_steps:flag_steps_test	T-0056-AC7 negative controls: no step is the default, another key changes nothing, a wrong type is the default	ok
+//utility/mc_test_steps:flag_steps_test	T-0056-AC7 the flag {key} is {value}: literals and JSON text reach the feature	ok
+//utility/mc_test_steps:overlay_steps_test	T-0058-AC4 I cancel the dialog	ok
+//utility/mc_test_steps:overlay_steps_test	T-0058-AC4 I choose {option} in the sheet	ok
+//utility/mc_test_steps:overlay_steps_test	T-0058-AC4 I choose {option} in the sheet is exact	ok
+//utility/mc_test_steps:overlay_steps_test	T-0058-AC4 I choose {option} in the sheet only taps choice rows	ok
+//utility/mc_test_steps:overlay_steps_test	T-0058-AC4 I confirm the dialog	ok
+//utility/mc_test_steps:overlay_steps_test	T-0058-AC4 the toast {text} is shown	ok
+//utility/mc_test_utils:auth_container_test	T-0039-AC5 a test starts signed out: the previous test signed in	ok
+//utility/mc_test_utils:auth_container_test	T-0039-AC5 the test container carries a signed-in user: sign in, then the bearer reaches the backend	ok
+//utility/mc_test_utils:auth_container_test	T-0041-AC6 the harness records each request with its headers, the bearer the auth interceptor added included	ok
+//utility/mc_test_utils:flags_container_test	T-0056-AC7 a set value is decoded with the flag's codec; a wrong type or a removed value is the default	ok
+//utility/mc_test_utils:flags_container_test	T-0056-AC7 an experiment is its control unless a declared variant is forced	ok
+//utility/mc_test_utils:flags_container_test	T-0056-AC7 the container registers the session's stub as the FeatureFlagsReader and sends no request	ok
+//utility/mc_test_utils:flags_container_test	T-0056-AC7 watch gives the value, then each distinct change, until cancelled	ok
+//utility/mc_test_utils:fonts_test	T-0019-AC1 fonts: McTypeScale renders Inter, not Ahem	ok
+//utility/mc_test_utils:fonts_test	T-0019-AC1 fonts: harness registers the name the app resolves	ok
+//utility/mc_test_utils:formatters_container_test	T-0041-AC4 the test container loads the formatters, as the app's root list does	ok
+//utility/mc_test_utils:golden_test	T-0026-AC4 probe golden dark x1	ok
+//utility/mc_test_utils:golden_test	T-0026-AC4 probe golden dark x2	ok
+//utility/mc_test_utils:golden_test	T-0026-AC4 probe golden highContrast x1	ok
+//utility/mc_test_utils:golden_test	T-0026-AC4 probe golden highContrast x2	ok
+//utility/mc_test_utils:golden_test	T-0026-AC4 probe golden highContrastDark x1	ok
+//utility/mc_test_utils:golden_test	T-0026-AC4 probe golden highContrastDark x2	ok
+//utility/mc_test_utils:golden_test	T-0026-AC4 probe golden light x1	ok
+//utility/mc_test_utils:golden_test	T-0026-AC4 probe golden light x2	ok
+//utility/mc_test_utils:harness_test	MockMonitoring records; createMockMonitoring is fresh	ok
+//utility/mc_test_utils:harness_test	T-0026-AC1 an endpoint with no fixture set fails by route	ok
+//utility/mc_test_utils:harness_test	T-0026-AC1 malformed URLs reach the engine, which answers 400	ok
+//utility/mc_test_utils:harness_test	T-0026-AC1 session is unavailable outside mcTestWidgets	ok
+//utility/mc_test_utils:harness_test	T-0026-AC3 a failed unrouted path is answered, not unmatched	ok
+//utility/mc_test_utils:harness_test	T-0026-AC3 a held request honours cancellation	ok
+//utility/mc_test_utils:harness_test	T-0026-AC3 fail(times: 1) fails once, the retry succeeds	ok
+//utility/mc_test_utils:harness_test	T-0026-AC3 fixture-set scenarios are selectable	ok
+//utility/mc_test_utils:harness_test	T-0026-AC3 hold keeps loading observable until release	ok
+//utility/mc_test_utils:harness_test	T-0032-AC2 recover() ends injected failures on the engine and in the harness, so an unrouted request is reported again	ok
+//utility/mc_test_utils:harness_test	T-0032-AC2 recover() ends the scenario and keeps the store, the traffic and the recorded requests	ok
+//utility/mc_test_utils:harness_test	T-0056-AC6 an unreleased holdNext fails the test too	ok
+//utility/mc_test_utils:harness_test	T-0056-AC6 holdNext holds only the next request: a later one is answered at once, and the held one after release	ok
+//utility/mc_test_utils:harness_test	an unreleased hold fails the test	ok
+//utility/mc_test_utils:harness_test	fail() with a query subset only fails matching requests	ok
+//utility/mc_test_utils:harness_test	fixture set answers; recorded requests and routes	ok
+//utility/mc_test_utils:harness_test	mcSettle outside a session just settles	ok
+//utility/mc_test_utils:harness_test	route syntax and unknown names are rejected	ok
+//utility/mc_test_utils:harness_test	tags: T-/MC- tags go into the name, the rest stay Dart tags	ok
+//utility/mc_test_utils:init_flow_test	T-0026-AC4 initFlow gives the DS theme, en and iOS	ok
+//utility/mc_test_utils:init_flow_test	T-0032-AC4 initFlow in de has Flutter's German strings	ok
+//utility/mc_test_utils:init_flow_test	initFlow honours the session text scale and variant	ok
+//utility/mc_test_utils:init_flow_test	the flow reaches the root monitoring double	ok
+//utility/mc_test_utils:isolation_test	T-0026-AC2 externals need an explicit, unclaimed type	ok
+//utility/mc_test_utils:isolation_test	T-0026-AC2 isolation, first	ok
+//utility/mc_test_utils:isolation_test	T-0026-AC2 isolation, second	ok
+//utility/mc_test_utils:isolation_test	T-0063-AC7 by default the appearance does not follow the account: a change sends nothing and the status stays local	ok
+//utility/mc_test_utils:isolation_test	container initialises once per test	ok
+//utility/mc_test_utils:isolation_test	every root service of the production list is present	ok
