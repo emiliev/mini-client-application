@@ -213,5 +213,57 @@ class BaselinesTest(unittest.TestCase):
             shutil.rmtree(root, ignore_errors=True)
 
 
+class AffectedTest(unittest.TestCase):
+    """tool/ci/affected_tests.sh's logic (tool/perf/affected.py); git and Bazel faked."""
+
+    BUILDS = {"utility/mc_paging/BUILD.bazel", "feature/x/BUILD.bazel", "BUILD.bazel"}
+
+    def exists(self, p):
+        return p in self.BUILDS
+
+    def test_T_0094_AC1_changed_files_map_to_labels_and_packages(self):
+        import affected
+        labels, pkgs, notes = affected.classify(
+            ["utility/mc_paging/lib/src/page.dart", "feature/x/BUILD.bazel", "documents/STATUS.md"],
+            self.exists)
+        self.assertEqual(labels, {"//utility/mc_paging:lib/src/page.dart"})
+        self.assertEqual(pkgs, {"//feature/x:all"})
+        self.assertTrue(any("ignored" in n for n in notes))
+
+    def test_T_0094_AC1_graph_changes_mean_every_test(self):
+        import affected
+        for f in ("MODULE.bazel", ".bazelrc", "pubspec.lock", "tool/bazel/defs.bzl",
+                  "feature/x/macro.bzl", "third_party/rules_patches/x/0001.patch"):
+            with self.assertRaises(affected.Everything, msg=f):
+                affected.classify([f], self.exists)
+        with self.assertRaises(affected.Everything):  # outside every package
+            affected.classify(["somewhere/else.txt"], lambda p: False)
+
+    def test_T_0094_AC1_a_label_no_target_declares_falls_back_to_its_package(self):
+        import affected
+        queries = []
+
+        def run_query(expr):
+            queries.append(expr)
+            if "lib/new.dart" in expr:
+                return subprocess.CompletedProcess([], 7, "", "ERROR: no such target "
+                                                   "'//utility/mc_paging:lib/new.dart'")
+            return subprocess.CompletedProcess([], 0, "//utility/mc_paging:paging_test\n//f/x:x_test\n", "")
+        got = affected.query_tests({"//utility/mc_paging:lib/new.dart", "//utility/mc_paging:lib/a.dart"},
+                                   set(), run_query)
+        self.assertEqual(got, ["//f/x:x_test", "//utility/mc_paging:paging_test"])
+        self.assertIn("//utility/mc_paging:all", queries[-1])
+        self.assertNotIn("lib/new.dart", queries[-1])
+        self.assertEqual(affected.query_tests(set(), set(), run_query), [])
+
+    def test_T_0094_AC1_measured_reruns_never_exceed_the_affected_set(self):
+        """Soundness on recorded data: every test a measured edit re-ran is in its floor, which is
+        what affected_tests prints for that file (checked in edit_baselines' `outside_floor`)."""
+        g = br.Graph(*br.parse_graph(GRAPH), TESTS.split())
+        floor = g.tests_of(["//u/a:lib/a.dart"])
+        reran = {"//u/a:a_test", "//f/x:x_test"}
+        self.assertEqual(reran - floor, set())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -150,8 +150,7 @@ def measured(run_dirs):
                 out[m.group(1)] = {"changed": (r.get("regen") or {}).get("changed", []),
                     "tests": (ex.get("TestRunner") or {}).get("executed", 0),
                     "kernel": sum((ex.get(k) or {}).get("executed", 0) for k in KERNEL),
-                    "kernel_libs": sum(1 for mn, _l in r["stats"].get("pairs_executed") or []
-                                       if mn == "DartKernel"),
+                    "pairs": [tuple(x) for x in r["stats"].get("pairs_executed") or []],
                     "spawns": r["stats"].get("executed_spawns"), "run": os.path.basename(rd)}
     return out
 
@@ -172,19 +171,33 @@ def table(qdir, run_dirs):
         if "B3" not in e.builds or eid not in meas:
             continue
         b = baselines(e, g, mains, imp, closures, meas[eid]["changed"])
-        rows.append(dict({"edit": eid, "what": e.desc, "file": e.path}, **b, **meas[eid]))
+        mrow = dict(meas[eid])
+        pairs = mrow.pop("pairs")
+        # The outline cut-off: does a body edit stop at the library? Library compiles are
+        # DartKernel spawns on non-test labels; entry compiles and links are per test.
+        mrow["kernel_libs"] = len({l for m, l in pairs if m == "DartKernel" and l not in g.tests})
+        mrow["kernel_entries"] = len({l for m, l in pairs if m == "DartKernel" and l in g.tests})
+        mrow["links"] = len({l for m, l in pairs if m == "DartKernelLink"})
+        # Soundness of tool/ci/affected_tests.sh: a re-run test outside the floor would be a test
+        # the script misses.
+        files = [e.path] + list(meas[eid]["changed"])
+        floor = g.tests_of([lab for lab in (label_of(f) for f in files) if lab in g.nodes])
+        if e.path.endswith("BUILD.bazel"):
+            floor = {t for t in g.tests if br.pkg_of(t) == os.path.dirname(e.path)}
+        mrow["outside_floor"] = sorted({l for m, l in pairs if m == "TestRunner"} - floor)
+        rows.append(dict({"edit": eid, "what": e.desc, "file": e.path}, **b, **mrow))
     return {"rows": rows, "mains": len(mains)}
 
 
 def markdown(rep):
     L = ["# Edit matrix on B3 (`test //...`), counts only", "",
          "| edit | what | test actions re-run | floor (depend on the file) | ideal (could observe) | "
-         "kernel actions re-run (DartKernel + link) | spawns |",
-         "|---|---|---|---|---|---|---|"]
+         "library compiles | test entry compiles | links | spawns | re-runs outside the floor |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rep["rows"]:
-        L.append("| %s | %s | %d | %d | %s | %d | %s |" % (
+        L.append("| %s | %s | %d | %d | %s | %d | %d | %d | %s | %d |" % (
             r["edit"], r["what"], r["tests"], r["floor"], "n/a" if r["ideal"] is None else r["ideal"],
-            r["kernel"], r["spawns"]))
+            r["kernel_libs"], r["kernel_entries"], r["links"], r["spawns"], len(r["outside_floor"])))
     L += ["", "Ideal: %s." % "; ".join(sorted({"%s: %s" % (r["edit"], r["note"]) for r in rep["rows"]}))]
     return "\n".join(L) + "\n"
 
