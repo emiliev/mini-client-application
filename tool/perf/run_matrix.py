@@ -1464,7 +1464,7 @@ def leftover_edits(run, out_root=None, modified_fn=None):
             if os.path.exists(st) and os.path.realpath(st) != own:
                 problems.append("another run's edit state exists: %s (revert it: run_matrix.py "
                                 "revert-all)" % st)
-    modified = (modified_fn or (lambda paths: git_modified(run.repo, paths)))(editsmod.all_paths())
+    modified = (modified_fn or (lambda paths: git_modified(run.repo, paths)))(editsmod.all_paths(run.repo))
     for rel in modified:
         if rel not in run.editor.pre:
             problems.append("edit-corpus file modified in the checkout without a recorded "

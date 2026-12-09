@@ -269,6 +269,31 @@ class DataProbeTest(unittest.TestCase):
         finally:
             shutil.rmtree(root, ignore_errors=True)
 
+    def test_T_0094_AC1_a_moved_file_is_edited_where_the_tree_has_it(self):
+        import edits
+        e = edits.Edit("EX", "x", "lib/new/a.dart", [edits.Append("// v{k}\n")], ["B3"], {},
+                       moved_from=["lib/src/new/a.dart"])
+        top = tempfile.mkdtemp(prefix="mc-t0094-mv-")
+        try:
+            old = os.path.join(top, "lib/src/new/a.dart")
+            os.makedirs(os.path.dirname(old))
+            with open(old, "w") as f:
+                f.write("x\n")
+            self.assertEqual(e.path_in(top), "lib/src/new/a.dart")
+            ed = edits.Editor(top, regen=False)
+            ed.apply(e, 1)
+            with open(old) as f:
+                self.assertEqual(f.read(), "x\n// v1\n")
+            ed.revert(e)
+            with open(old) as f:
+                self.assertEqual(f.read(), "x\n")
+            new = os.path.join(top, "lib/new/a.dart")
+            os.makedirs(os.path.dirname(new))
+            os.rename(old, new)
+            self.assertEqual(e.path_in(top), "lib/new/a.dart")
+        finally:
+            shutil.rmtree(top, ignore_errors=True)
+
     def test_T_0094_AC1_runfiles_labels_under_an_output_base_with_bin(self):
         import data_probe as dp
         top = tempfile.mkdtemp(prefix="mc-t0094-rfbin-")

@@ -118,7 +118,7 @@ def label_of(rel):
 def baselines(edit, g, mains, imports, closures, changed=()):
     """floor and ideal for an edit; `changed` = the generated files its regeneration rewrote (the
     run's record), which are what the build sees."""
-    rel = edit.path
+    rel = edit.path_in(REPO)
     if rel.endswith("BUILD.bazel"):
         return {"floor": 0, "ideal": 0, "note": "a BUILD file is no input of an action"}
     files = [rel] + [c for c in changed if c != rel]
@@ -180,12 +180,12 @@ def table(qdir, run_dirs):
         mrow["links"] = len({l for m, l in pairs if m == "DartKernelLink"})
         # Soundness of tool/ci/affected_tests.sh: a re-run test outside the floor would be a test
         # the script misses.
-        files = [e.path] + list(meas[eid]["changed"])
+        files = [e.path_in(REPO)] + list(meas[eid]["changed"])
         floor = g.tests_of([lab for lab in (label_of(f) for f in files) if lab in g.nodes])
-        if e.path.endswith("BUILD.bazel"):
+        if e.path_in(REPO).endswith("BUILD.bazel"):
             floor = {t for t in g.tests if br.pkg_of(t) == os.path.dirname(e.path)}
         mrow["outside_floor"] = sorted({l for m, l in pairs if m == "TestRunner"} - floor)
-        rows.append(dict({"edit": eid, "what": e.desc, "file": e.path}, **b, **mrow))
+        rows.append(dict({"edit": eid, "what": e.desc, "file": e.path_in(REPO)}, **b, **mrow))
     return {"rows": rows, "mains": len(mains)}
 
 

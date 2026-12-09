@@ -177,10 +177,14 @@ class PngText:
 
 
 class Edit:
-    def __init__(self, eid, desc, path, transforms, builds, expected, probe="", regen=()):
+    def __init__(self, eid, desc, path, transforms, builds, expected, probe="", regen=(),
+                 moved_from=()):
         self.id = eid
         self.desc = desc
         self.path = path  # repo-relative
+        # T-0094 OPT 3: where the file was before a move, so a tree from before the move is edited
+        # at the old path (`path_in`).
+        self.moved_from = tuple(moved_from)
         self.transforms = transforms
         self.builds = builds
         self.expected = expected  # config -> {"lo": [(group, query)], "hi": [...]}
@@ -188,6 +192,15 @@ class Edit:
         # T-0089: package dirs whose committed generated code this edit's input feeds; the Editor
         # runs `tool/gen.sh` on them after writing the source (ADR-0019).
         self.regen = tuple(regen)
+
+    def path_in(self, root):
+        """The edited file's path in the tree at `root`: `path`, or the first `moved_from` path the
+        tree has when it predates the move."""
+        if self.moved_from and not os.path.lexists(os.path.join(root, self.path)):
+            for old in self.moved_from:
+                if os.path.lexists(os.path.join(root, old)):
+                    return old
+        return self.path
 
     def render(self, pre, k):
         if k < 1:
@@ -458,19 +471,22 @@ def _t0094(E):
         "E22", "fixture data", "utility/mc_fixtures_identity/lib/src/generated/generated.dart",
         [Append("// mc-perf E22 v{k}\n")], ["B3"], _test_only(src), probe="fixture fan-out")
     # E23: a test utility (mc_test_utils, linked by ~230 tests).
-    src = "//utility/mc_test_utils:lib/src/test_flags.dart"
+    src = "//utility/mc_test_utils:lib/test_flags.dart"
     E["E23"] = Edit(
-        "E23", "test utility", "utility/mc_test_utils/lib/src/test_flags.dart",
+        "E23", "test utility", "utility/mc_test_utils/lib/test_flags.dart",
         [Insert("  void set(String key, Object? raw) {\n",
                 "    assert('mc-perf E23 v{k}'.isNotEmpty);\n")],
-        ["B3"], _test_only(src), probe="test-utility fan-out")
+        ["B3"], _test_only(src), probe="test-utility fan-out",
+        moved_from=["utility/mc_test_utils/lib/src/test_flags.dart"])
     # E24: one BDD step (mc_test_steps, every BDD suite).
-    src = "//utility/mc_test_steps:lib/src/interaction/i_cancel_the_dialog.dart"
+    # T-0094 OPT 3 moved the steps out of lib/src/ (moved_from: the trees before it).
+    src = "//utility/mc_test_steps:lib/interaction/i_cancel_the_dialog.dart"
     E["E24"] = Edit(
-        "E24", "test step", "utility/mc_test_steps/lib/src/interaction/i_cancel_the_dialog.dart",
+        "E24", "test step", "utility/mc_test_steps/lib/interaction/i_cancel_the_dialog.dart",
         [Insert("Future<void> iCancelTheDialog(WidgetTester tester) async {\n",
                 "  assert('mc-perf E24 v{k}'.isNotEmpty);\n")],
-        ["B3"], _test_only(src), probe="step-library granularity")
+        ["B3"], _test_only(src), probe="step-library granularity",
+        moved_from=["utility/mc_test_steps/lib/src/interaction/i_cancel_the_dialog.dart"])
     # E25: a wiring package's body (universe_wiring: a navigator).
     src = "//app/wiring/universe_wiring:lib/src/navigators/characters_list_navigator_impl.dart"
     E["E25"] = Edit(
@@ -492,26 +508,30 @@ def _t0094_opt3(E):
     the session) and E24 (a rarely used step) are step 1's; these add the DI test container, the
     golden harness and the most used step."""
     # E27: the DI test container (mc_test_utils' heaviest file: 15 dependencies).
-    src = "//utility/mc_test_utils:lib/src/test_container.dart"
+    src = "//utility/mc_test_utils:lib/test_container.dart"
     E["E27"] = Edit(
-        "E27", "test container", "utility/mc_test_utils/lib/src/test_container.dart",
+        "E27", "test container", "utility/mc_test_utils/lib/test_container.dart",
         [Insert("    List<ExternalDouble<Object>> externals = const [],\n  }) async {\n",
                 "    assert('mc-perf E27 v{k}'.isNotEmpty);\n")],
-        ["B3"], _test_only(src), probe="test-container fan-out")
+        ["B3"], _test_only(src), probe="test-container fan-out",
+        moved_from=["utility/mc_test_utils/lib/src/test_container.dart"])
     # E28: the golden harness.
-    src = "//utility/mc_test_utils:lib/src/golden.dart"
+    src = "//utility/mc_test_utils:lib/golden.dart"
     E["E28"] = Edit(
-        "E28", "golden harness", "utility/mc_test_utils/lib/src/golden.dart",
+        "E28", "golden harness", "utility/mc_test_utils/lib/golden.dart",
         [Insert("void mcSetSurface(WidgetTester tester, double width, double height) {\n",
                 "  assert('mc-perf E28 v{k}'.isNotEmpty);\n")],
-        ["B3"], _test_only(src), probe="golden-harness fan-out")
+        ["B3"], _test_only(src), probe="golden-harness fan-out",
+        moved_from=["utility/mc_test_utils/lib/src/golden.dart"])
     # E29: the most used step (`the backend serves`, 80 packages).
-    src = "//utility/mc_test_steps:lib/src/backend/the_backend_serves.dart"
+    src = "//utility/mc_test_steps:lib/backend/the_backend_serves.dart"
     E["E29"] = Edit(
-        "E29", "common step", "utility/mc_test_steps/lib/src/backend/the_backend_serves.dart",
-        [Replace("    McTestSession.current.backend.useFixtureSet(set);\n",
-                 "    McTestSession.current.backend.useFixtureSet('$set' '');  // mc-perf E29 v{k}\n")],
-        ["B3"], _test_only(src), probe="step-library granularity, common step")
+        "E29", "common step", "utility/mc_test_steps/lib/backend/the_backend_serves.dart",
+        [Replace("String set) async =>\n    McTestSession.current.backend.useFixtureSet(set);\n",
+                 "String set) async {\n  assert('mc-perf E29 v{k}'.isNotEmpty);\n"
+                 "  McTestSession.current.backend.useFixtureSet(set);\n}\n")],
+        ["B3"], _test_only(src), probe="step-library granularity, common step",
+        moved_from=["utility/mc_test_steps/lib/src/backend/the_backend_serves.dart"])
 
 
 EDITS = _corpus()
@@ -633,7 +653,7 @@ class Editor:
         return self.last_regen
 
     def apply(self, edit, k):
-        rel = edit.path
+        rel = edit.path_in(self.root)
         if rel not in self.pre:
             with open(self._abs(rel), "rb") as f:
                 self.pre[rel] = f.read()
@@ -677,7 +697,7 @@ class Editor:
         applied edit regenerates the same packages, its regeneration runs again, so no generated
         file is left stale for the edits still in place."""
         is_edit = isinstance(edit_or_path, Edit)
-        rel = edit_or_path.path if is_edit else edit_or_path
+        rel = edit_or_path.path_in(self.root) if is_edit else edit_or_path
         if rel not in self.pre:
             return None
         pre = self.pre[rel]
@@ -715,8 +735,10 @@ def tree_hash(root, rels):
     return h.hexdigest()
 
 
-def all_paths():
-    return sorted({e.path for e in EDITS.values()})
+def all_paths(root=REPO):
+    """Every edited file's path in the tree at `root` (a moved file at its old path in an older
+    tree)."""
+    return sorted({e.path_in(root) for e in EDITS.values()})
 
 
 def regen_packages():
@@ -727,7 +749,7 @@ def verify_reversible(root=REPO, variants=(1, 2, 3)):
     """Apply every variant of every edit and revert (sources only: no generator runs, so it is safe
     in a checkout); True if every file comes back byte-identical and every variant differs from the
     others. `verify_regen` is the check with the generators."""
-    before = tree_hash(root, all_paths())
+    before = tree_hash(root, all_paths(root))
     ed = Editor(root, regen=False)
     problems = []
     try:
@@ -741,7 +763,7 @@ def verify_reversible(root=REPO, variants=(1, 2, 3)):
                 ed.revert(e)
     finally:
         ed.revert_all()
-    after = tree_hash(root, all_paths())
+    after = tree_hash(root, all_paths(root))
     if before != after:
         problems.append("tree hash changed: %s -> %s" % (before, after))
     return problems
