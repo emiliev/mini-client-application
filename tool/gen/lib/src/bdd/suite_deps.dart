@@ -18,7 +18,10 @@ const splitPackageDirs = {
   'mc_test_utils': 'utility/mc_test_utils',
 };
 
-final RegExp _import = RegExp(r"""^import '(package:([a-z_]+)/([^']+))'""", multiLine: true);
+final RegExp _import = RegExp(
+  r"""^import '(package:([a-z_]+)/([^']+))'""",
+  multiLine: true,
+);
 
 /// Whether `mcgen buildgen` writes [pkgDir]'s BUILD file (absolute path):
 /// a feature package, or a wiring group `mcgen wire` generates.
@@ -49,7 +52,9 @@ String suiteDepsText(String buildText) {
   final seen = <String>{};
   final todo = [call];
   while (todo.isNotEmpty) {
-    for (final m in RegExp(r'\b(_[A-Z][A-Z0-9_]*)\b').allMatches(todo.removeLast())) {
+    for (final m in RegExp(
+      r'\b(_[A-Z][A-Z0-9_]*)\b',
+    ).allMatches(todo.removeLast())) {
       final name = m[1]!;
       if (!seen.add(name)) continue;
       final def = RegExp(
@@ -101,8 +106,10 @@ List<String> suiteDepProblems(
   final text = build.readAsStringSync();
   if (!text.contains('mc_bdd_tests(')) return const [];
   return [
-    for (final MapEntry(key: label, value: files)
-        in missingSuiteDeps(text, outputs).entries)
+    for (final MapEntry(key: label, value: files) in missingSuiteDeps(
+      text,
+      outputs,
+    ).entries)
       'MISSING_DEP $pkgDirRel/BUILD.bazel: add "$label" to the deps of '
           'mc_bdd_tests(name = "bdd_test") (imported by ${files.join(', ')}; '
           'the BUILD file is hand-written, so mcgen buildgen does not add it)',
