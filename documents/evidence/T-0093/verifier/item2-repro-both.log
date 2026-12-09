@@ -1,0 +1,200 @@
+variant=both
+MODULE.bazel dart.toolchain lines: 1
+.bazelrc RULES_DART_TOOLS lines: 1
+Starting local Bazel server (9.3.0) and connecting to it...
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Loading: 
+Loading: 1 packages loaded
+DEBUG: /private/tmp/mc-ob-T-0093-verifier-repro-both/external/ai_rules_dart+/dart/extensions.bzl:92:18: NOTE: Dart toolchain dart uses 3.13.5 requested by the root module, which is older than 3.14.2 requested by a dependency
+Analyzing: 2 targets (6 packages loaded, 6 targets configured)
+Analyzing: 2 targets (6 packages loaded, 6 targets configured)
+
+Analyzing: 2 targets (76 packages loaded, 12 targets configured)
+
+Analyzing: 2 targets (76 packages loaded, 12 targets configured)
+
+Analyzing: 2 targets (86 packages loaded, 218 targets configured)
+
+Analyzing: 2 targets (110 packages loaded, 4293 targets configured)
+
+Analyzing: 2 targets (110 packages loaded, 4293 targets configured)
+
+Analyzing: 2 targets (111 packages loaded, 5296 targets configured)
+
+Analyzing: 2 targets (112 packages loaded, 5357 targets configured)
+
+Analyzing: 2 targets (112 packages loaded, 5357 targets configured)
+
+Analyzing: 2 targets (112 packages loaded, 5357 targets configured)
+
+Analyzing: 2 targets (122 packages loaded, 6421 targets configured)
+[1 / 1] no actions running
+Analyzing: 2 targets (122 packages loaded, 6421 targets configured)
+[1 / 1] no actions running
+Analyzing: 2 targets (160 packages loaded, 7088 targets configured)
+[1 / 1] no actions running
+Analyzing: 2 targets (216 packages loaded, 8804 targets configured, 178 aspect applications)
+[1 / 1] no actions running
+Analyzing: 2 targets (217 packages loaded, 8891 targets configured, 186 aspect applications)
+[5 / 13] Compiling Dart kernel @@ai_rules_dart+//dart/private/tools:compile_wrapper [for tool]; 0s darwin-sandbox
+Analyzing: 2 targets (218 packages loaded, 9342 targets configured, 186 aspect applications)
+[5 / 13] Compiling Dart kernel @@ai_rules_dart+//dart/private/tools:compile_wrapper [for tool]; 1s darwin-sandbox
+INFO: Analyzed 2 targets (221 packages loaded, 9550 targets configured, 585 aspect applications).
+[19 / 246] Compiling Dart kernel @@ai_rules_dart+//dart/private/tools:compile_wrapper [for tool]; 2s darwin-sandbox ... (2 actions running)
+[20 / 246] Compiling the Dart 3.13.5 module compiler [for tool]; 1s darwin-sandbox ... (2 actions running)
+[22 / 246] Compiling the Dart 3.13.5 module compiler [for tool]; 2s darwin-sandbox ... (4 actions running)
+[32 / 246] Compiling the Dart 3.13.5 module compiler [for tool]; 3s darwin-sandbox ... (2 actions running)
+[33 / 246] Compiling Dart kernel @@ai_rules_dart+//dart/private/tools:analyzer_summary [for tool]; 6s darwin-sandbox ... (2 actions, 1 running)
+[33 / 246] Compiling Dart kernel @@ai_rules_dart+//dart/private/tools:analyzer_summary [for tool]; 7s darwin-sandbox ... (2 actions running)
+[34 / 246] Building the Dart 3.13.5 module compiler snapshot [for tool]; 2s darwin-sandbox ... (2 actions, 1 running)
+[34 / 246] Building the Dart 3.13.5 module compiler snapshot [for tool]; 4s darwin-sandbox ... (2 actions running)
+[35 / 246] Compiling Dart aot-snapshot @@ai_rules_dart+//dart/private/tools:analyzer_summary [for tool]; 4s darwin-sandbox ... (4 actions, 1 running)
+[131 / 246] Compiling Dart aot-snapshot @@ai_rules_dart+//dart/private/tools:analyzer_summary [for tool]; 5s darwin-sandbox ... (11 actions, 8 running)
+[173 / 246] Compiling Dart aot-snapshot @@ai_rules_dart+//dart/private/tools:analyzer_summary [for tool]; 6s darwin-sandbox ... (3 actions running)
+[174 / 246] Compiling Dart aot-snapshot @@ai_rules_dart+//dart/private/tools:analyzer_summary [for tool]; 7s darwin-sandbox ... (3 actions running)
+[178 / 246] Compiling Dart exe @@ai_rules_dart+//dart/private/tools:test_runner [for tool]; 1s darwin-sandbox ... (4 actions running)
+[195 / 246] Snapshotting the test runner @@ai_rules_flutter++flutter+pub_deps__test//:test_runner_snapshot; 0s darwin-sandbox ... (13 actions, 5 running)
+[241 / 246] Snapshotting the test runner @@ai_rules_flutter++flutter+pub_deps__test//:test_runner_snapshot; 1s darwin-sandbox ... (2 actions running)
+[243 / 246] Summarizing Dart library @@ai_rules_flutter++flutter+pub_deps__analyzer//:analyzer; 1s worker
+INFO: Found 2 targets...
+INFO: Elapsed time: 58.101s, Critical Path: 24.89s
+INFO: 246 processes: 26 internal, 18 darwin-sandbox, 71 local, 131 worker.
+INFO: Build completed successfully, 246 total actions
+build exit=0
+INFO: Invocation ID: 4e0bf465-8196-4f73-aa63-6ac09a4ad750
+release 9.3.0
+external: @ai_rules_dart++dart+dart_macos-arm64.marker
+external: @ai_rules_dart++dart+dart_module_compiler.marker
+external: @ai_rules_dart++dart+dart_module_compiler_3_13_5.marker
+external: @ai_rules_dart++dart+dart_pub_scanner.marker
+external: @ai_rules_dart++dart+dart_toolchains.marker
+external: @ai_rules_dart++dart+dart_yaml2json.marker
+external: @ai_rules_dart++dart+rules_dart_tools.marker
+external: @ai_rules_dart++pub+dart_projects.marker
+external: @ai_rules_dart++pub+dart_projects_scan.marker
+external: @ai_rules_dart++pub+ext_pub_deps.marker
+external: @ai_rules_dart++pub+ext_pub_deps___fe_analyzer_shared.marker
+external: @ai_rules_dart++pub+ext_pub_deps__analyzer.marker
+external: @ai_rules_dart++pub+ext_pub_deps__args.marker
+external: @ai_rules_dart++pub+ext_pub_deps__async.marker
+external: @ai_rules_dart++pub+ext_pub_deps__cli_config.marker
+external: @ai_rules_dart++pub+ext_pub_deps__cli_util.marker
+external: @ai_rules_dart++pub+ext_pub_deps__collection.marker
+external: @ai_rules_dart++pub+ext_pub_deps__convert.marker
+external: @ai_rules_dart++pub+ext_pub_deps__coverage.marker
+external: @ai_rules_dart++pub+ext_pub_deps__crypto.marker
+external: @ai_rules_dart++pub+ext_pub_deps__dart_style.marker
+external: @ai_rules_dart++pub+ext_pub_deps__ffi.marker
+external: @ai_rules_dart++pub+ext_pub_deps__file.marker
+external: @ai_rules_dart++pub+ext_pub_deps__glob.marker
+external: @ai_rules_dart++pub+ext_pub_deps__logging.marker
+external: @ai_rules_dart++pub+ext_pub_deps__meta.marker
+external: @ai_rules_dart++pub+ext_pub_deps__package_config.marker
+external: @ai_rules_dart++pub+ext_pub_deps__path.marker
+external: @ai_rules_dart++pub+ext_pub_deps__pub_semver.marker
+external: @ai_rules_dart++pub+ext_pub_deps__source_maps.marker
+external: @ai_rules_dart++pub+ext_pub_deps__source_span.marker
+external: @ai_rules_dart++pub+ext_pub_deps__stack_trace.marker
+external: @ai_rules_dart++pub+ext_pub_deps__string_scanner.marker
+external: @ai_rules_dart++pub+ext_pub_deps__term_glyph.marker
+external: @ai_rules_dart++pub+ext_pub_deps__typed_data.marker
+external: @ai_rules_dart++pub+ext_pub_deps__vm_service.marker
+external: @ai_rules_dart++pub+ext_pub_deps__watcher.marker
+external: @ai_rules_dart++pub+ext_pub_deps__yaml.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps__args.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps__code_assets.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps__collection.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps__crypto.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps__data_assets.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps__file.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps__graphs.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps__hooks.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps__hooks_runner.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps__logging.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps__meta.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps__package_config.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps__path.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps__pub_semver.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps__record_use.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps__source_span.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps__string_scanner.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps__term_glyph.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps__typed_data.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps__yaml.marker
+external: @ai_rules_dart+.marker
+external: @ai_rules_flutter++flutter+pub_deps__string_scanner.marker
+external: @bazel_tools+winsdk_configure+local_config_winsdk.marker
+external: ai_rules_dart+
+external: ai_rules_dart++dart+dart_macos-arm64
+external: ai_rules_dart++dart+dart_module_compiler
+external: ai_rules_dart++dart+dart_module_compiler_3_13_5
+external: ai_rules_dart++dart+dart_pub_scanner
+external: ai_rules_dart++dart+dart_toolchains
+external: ai_rules_dart++dart+dart_yaml2json
+external: ai_rules_dart++dart+rules_dart_tools
+external: ai_rules_dart++pub+dart_projects
+external: ai_rules_dart++pub+dart_projects_scan
+external: ai_rules_dart++pub+ext_pub_deps
+external: ai_rules_dart++pub+ext_pub_deps___fe_analyzer_shared
+external: ai_rules_dart++pub+ext_pub_deps__analyzer
+external: ai_rules_dart++pub+ext_pub_deps__args
+external: ai_rules_dart++pub+ext_pub_deps__async
+external: ai_rules_dart++pub+ext_pub_deps__cli_config
+external: ai_rules_dart++pub+ext_pub_deps__cli_util
+external: ai_rules_dart++pub+ext_pub_deps__collection
+external: ai_rules_dart++pub+ext_pub_deps__convert
+external: ai_rules_dart++pub+ext_pub_deps__coverage
+external: ai_rules_dart++pub+ext_pub_deps__crypto
+external: ai_rules_dart++pub+ext_pub_deps__dart_style
+external: ai_rules_dart++pub+ext_pub_deps__ffi
+external: ai_rules_dart++pub+ext_pub_deps__file
+external: ai_rules_dart++pub+ext_pub_deps__glob
+external: ai_rules_dart++pub+ext_pub_deps__logging
+external: ai_rules_dart++pub+ext_pub_deps__meta
+external: ai_rules_dart++pub+ext_pub_deps__package_config
+external: ai_rules_dart++pub+ext_pub_deps__path
+external: ai_rules_dart++pub+ext_pub_deps__pub_semver
+external: ai_rules_dart++pub+ext_pub_deps__source_maps
+external: ai_rules_dart++pub+ext_pub_deps__source_span
+external: ai_rules_dart++pub+ext_pub_deps__stack_trace
+external: ai_rules_dart++pub+ext_pub_deps__string_scanner
+external: ai_rules_dart++pub+ext_pub_deps__term_glyph
+external: ai_rules_dart++pub+ext_pub_deps__typed_data
+external: ai_rules_dart++pub+ext_pub_deps__vm_service
+external: ai_rules_dart++pub+ext_pub_deps__watcher
+external: ai_rules_dart++pub+ext_pub_deps__yaml
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps__args
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps__code_assets
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps__collection
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps__crypto
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps__data_assets
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps__file
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps__graphs
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps__hooks
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps__hooks_runner
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps__logging
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps__meta
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps__package_config
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps__path
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps__pub_semver
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps__record_use
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps__source_span
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps__string_scanner
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps__term_glyph
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps__typed_data
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps__yaml
+external: ai_rules_flutter++flutter+pub_deps__string_scanner
+external: bazel_tools
+external: bazel_tools+winsdk_configure+local_config_winsdk
+git status lines after restore: 0
+exit 137 lines: 0

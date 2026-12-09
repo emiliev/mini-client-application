@@ -1,0 +1,98 @@
+== test (< base de252ecf, > branch 49533ac1)
+11804 total actions.
+12238 total actions.
+5c5
+<   DartCompile: 10
+---
+>   DartCompile: 11
+8,10c8,11
+<   DartImportCheck: 683
+<   DartKernel: 934
+<   DartKernelLink: 504
+---
+>   DartImportCheck: 684
+>   DartKernel: 937
+>   DartKernelLink: 506
+>   DartLinkCheck: 2
+12a14
+>   DartOutlineStable: 421
+16c18
+<   FileWrite: 3932
+---
+>   FileWrite: 3931
+22,25c24,27
+<   RepoMappingManifest: 519
+<   RunfilesTree: 519
+<   SourceSymlinkManifest: 519
+<   Symlink: 343
+---
+>   RepoMappingManifest: 520
+>   RunfilesTree: 520
+>   SourceSymlinkManifest: 520
+>   Symlink: 345
+== app (< base de252ecf, > branch 49533ac1)
+1657 total actions.
+1971 total actions.
+13,16c13,17
+<   DartCompile: 11
+<   DartImportCheck: 145
+<   DartKernel: 315
+<   DartKernelLink: 1
+---
+>   DartCompile: 12
+>   DartImportCheck: 146
+>   DartKernel: 317
+>   DartKernelLink: 2
+>   DartLinkCheck: 1
+18a20
+>   DartOutlineStable: 302
+21c23
+<   FileWrite: 54
+---
+>   FileWrite: 55
+38,39c40,41
+<   RepoMappingManifest: 63
+<   RunfilesTree: 48
+---
+>   RepoMappingManifest: 64
+>   RunfilesTree: 49
+41c43
+<   SourceSymlinkManifest: 48
+---
+>   SourceSymlinkManifest: 49
+49c51
+<   Symlink: 8
+---
+>   Symlink: 10
+== lint (< base de252ecf, > branch 49533ac1)
+12021 total actions.
+12478 total actions.
+5c5
+<   DartCompile: 12
+---
+>   DartCompile: 13
+8,10c8,11
+<   DartImportCheck: 688
+<   DartKernel: 956
+<   DartKernelLink: 504
+---
+>   DartImportCheck: 689
+>   DartKernel: 961
+>   DartKernelLink: 508
+>   DartLinkCheck: 4
+12a14
+>   DartOutlineStable: 440
+16c18
+<   FileWrite: 3970
+---
+>   FileWrite: 3967
+22,25c24,27
+<   RepoMappingManifest: 522
+<   RunfilesTree: 522
+<   SourceSymlinkManifest: 522
+<   Symlink: 343
+---
+>   RepoMappingManifest: 523
+>   RunfilesTree: 523
+>   SourceSymlinkManifest: 523
+>   Symlink: 345

@@ -1,0 +1,21 @@
+# Item 1: pins against upstream (read-only clone: git -c credential.helper= clone https://github.com/Mivr/ai_rules_dart.git)
+$ git show-ref --tags --dereference rules_dart-v0.44.0 rules_flutter-v0.49.0 rules_dart-v0.38.0 rules_flutter-v0.42.0
+5bdd71e4f72f8dce1c6ea6b44d2565a73a5f6d0f refs/tags/rules_dart-v0.44.0^{}     == MODULE.bazel `# rules_fork:` commit for ai_rules_dart
+234c191a826d3967808f4d3dad2a745d0ca479a6 refs/tags/rules_flutter-v0.49.0^{}  == MODULE.bazel `# rules_fork:` commit for ai_rules_flutter
+54e90085534562902d88a02af0ce07f019740198 refs/tags/rules_dart-v0.38.0^{}     (old pin)
+9330ed6eb02f9671da6d0de656fd20d92e2eb858 refs/tags/rules_flutter-v0.42.0^{}  (old pin)
+Newest tags upstream at verification time: rules_dart-v0.44.0, rules_flutter-v0.49.0 (no newer ones).
+$ git ls-tree -d 5bdd71e4 rules_dart  -> tree present (the subdir exists at the pinned commit)
+
+$ curl the two release archives; openssl dgst -sha256 -binary | base64
+rules_dart-v0.44.0    sha256-clUNo0MW/MnABNXZjp1FzRZxYNhYVF3aygNT5TvhQy8=  bytes 1730902  top dir rules_dart-0.44.0/     == MODULE.bazel integrity and strip_prefix
+rules_flutter-v0.49.0 sha256-JImfkQ8a/2kqknTW+Qnwj8O+o4plbcEszdvF6hlmN30=  bytes 2005967  top dir rules_flutter-0.49.0/  == MODULE.bazel integrity and strip_prefix
+
+$ diff -rq <release archive> <git archive of the tag's subdir>
+rules_dart:    1 difference: only in the release archive: dart/private/prebuilt_tools.json   (the release's prebuilt tool table)
+rules_flutter: 1 difference: only in the release archive: flutter/private/prebuilt_tools.json
+Everything else in each archive is identical to the tag's source.
+
+Lock: MODULE.bazel.lock is unchanged against de252ecf (0 diff lines) and names no 3.14 version (item1-rules-fork.txt).
+`--lockfile_mode=error` passed on: test //..., build --config=lint //..., build --config=sim app (merge gates,
+gates/), the aqueries (aq-*.txt), the uncached test run (item4-*) and the cold-start run (item2-cold-*).

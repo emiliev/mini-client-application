@@ -1,0 +1,96 @@
+actions: 1922
+
+## actions per mnemonic
+DartKernel                          317
+CppCompile                          308
+DartOutlineStable                   302
+SwiftPrecompileCModule              292
+DartImportCheck                     146
+CppModuleMap                        116
+RepoMappingManifest                  64
+TemplateExpand                       62
+FileWrite                            55
+CppArchive                           51
+SourceSymlinkManifest                49
+PyCompile                            35
+ExecutableSymlink                    18
+PythonZipper                         15
+DartCompile                          12
+Genrule                              11
+Symlink                              10
+DartPatchSnapshot                     7
+SwiftCompileModuleInterface           7
+TranslateBuildInfo                    6
+ImportedDynamicFrameworkProcessor      2
+StoryboardCompile                     2
+StoryboardLink                        2
+DartKernelLink                        2
+FlutterAssetsToolKernel               2
+FlutterAssetsToolSnapshot             2
+DartModuleCompilerKernel              2
+DartModuleCompilerSnapshot            2
+ProcessEntitlementsFiles              1
+ProcessSimulatorEntitlementsFile      1
+ProcessDEREntitlements                1
+ObjcLink                              1
+GenerateCodesigningDossier            1
+CreateCombinedDossierZip              1
+AssetCatalogCompile                   1
+CompileRootInfoPlist                  1
+SwiftStdlibCopy                       1
+BundleApp                             1
+ProcessAndSign                        1
+SwiftCompile                          1
+SwiftDumpAST                          1
+FlutterPlistMerge                     1
+Action                                1
+AppleBundleVersion                    1
+SolibSymlink                          1
+DartLinkCheck                         1
+FlutterIOSStubDylib                   1
+FlutterIOSDebugAssets                 1
+FlutterAssets                         1
+CppLink                               1
+CcStrip                               1
+
+## kernel-family per mnemonic and configuration
+DartKernel                   darwin_arm64-dbg                                  201
+DartKernel                   darwin_arm64-opt-exec                              32
+DartKernel                   darwin_arm64-opt-exec-ST-a5cd6320f428              50
+DartKernel                   ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e     34
+DartKernelLink               darwin_arm64-opt-exec                               1
+DartKernelLink               ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e      1
+DartModuleCompilerKernel     darwin_arm64-opt-exec                               1
+DartModuleCompilerKernel     darwin_arm64-opt-exec-ST-a5cd6320f428               1
+DartModuleCompilerSnapshot   darwin_arm64-opt-exec                               1
+DartModuleCompilerSnapshot   darwin_arm64-opt-exec-ST-a5cd6320f428               1
+DartOutlineStable            darwin_arm64-dbg                                  201
+DartOutlineStable            darwin_arm64-opt-exec                              21
+DartOutlineStable            darwin_arm64-opt-exec-ST-a5cd6320f428              47
+DartOutlineStable            ios_sim_arm64-dbg-ios-sim_arm64-min15.0-ST-8f99be897b7e     33
+
+## DartKernel labels: 224
+test configurations (TestRunner): 
+labels with DartKernel in more than one configuration (any, exec included): 36
+labels with DartKernel in every test configuration: 0 (first-party //: 0)
+
+## SDK repositories named per mnemonic (command line + inputs)
+DartCompile: ai_rules_flutter++flutter+flutter_darwin-arm64=12, dart-sdk=12
+DartImportCheck: ai_rules_flutter++flutter+flutter_darwin-arm64=146, dart-sdk=146
+DartKernel: ai_rules_flutter++flutter+flutter_darwin-arm64=317, ai_rules_flutter++flutter+flutter_sky_engine=3, dart-sdk=317
+DartKernelLink: ai_rules_flutter++flutter+flutter_darwin-arm64=2, dart-sdk=2
+DartLinkCheck: ai_rules_flutter++flutter+flutter_darwin-arm64=1, dart-sdk=1
+DartModuleCompilerKernel: ai_rules_dart++dart+dart_module_compiler_3_13_5=2, ai_rules_flutter++flutter+flutter_darwin-arm64=2, dart-sdk=2
+DartModuleCompilerSnapshot: ai_rules_flutter++flutter+flutter_darwin-arm64=2, dart-sdk=2
+DartOutlineStable: ai_rules_flutter++flutter+flutter_sky_engine=3
+DartPatchSnapshot: ai_rules_flutter++flutter+flutter_darwin-arm64=7, dart-sdk=7
+FlutterAssets: ai_rules_flutter++flutter+flutter_assets_tool=1, ai_rules_flutter++flutter+flutter_darwin-arm64=1, ai_rules_flutter++flutter+flutter_material_fonts=1, ai_rules_flutter++flutter+flutter_sky_engine=1, dart-sdk=1
+FlutterAssetsToolKernel: ai_rules_flutter++flutter+flutter_assets_tool=2, ai_rules_flutter++flutter+flutter_darwin-arm64=2, dart-sdk=2
+FlutterAssetsToolSnapshot: ai_rules_flutter++flutter+flutter_darwin-arm64=2, dart-sdk=2
+FlutterIOSDebugAssets: ai_rules_flutter++flutter+flutter_darwin-arm64=1
+ImportedDynamicFrameworkProcessor: ai_rules_flutter++flutter+flutter_ios_engine_debug=1
+SolibSymlink: ai_rules_flutter++flutter+flutter_ios_engine_debug=1
+SwiftCompile: ai_rules_flutter++flutter+flutter_ios_engine_debug=1
+SwiftDumpAST: ai_rules_flutter++flutter+flutter_ios_engine_debug=1
+
+any "3.14" or "3_14" in any command line or inputs: 0 action(s)
