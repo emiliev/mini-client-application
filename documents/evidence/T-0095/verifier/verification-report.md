@@ -56,6 +56,29 @@ Code files changed against `origin/main`: `.bazelrc` (+4), `BUILD.bazel` (+15), 
 - **How tests get real images and fonts:** not from the bundle (it holds no asset and an empty font manifest, before and after). `mc_test_utils` reads them from runfiles by path: `McFixtureAssetBundle` (`utility/mc_test_utils/lib/src/fixture_assets.dart`) serves `mc_fixtures_media` PNGs from `$TEST_SRCDIR/_main/utility/mc_fixtures_media` (the test's `data = [//utility/mc_fixtures_media:asset_files]`), and `golden.dart` loads the Inter fonts and Material Icons with `FontLoader` from runfiles files. E.g. `image_test`'s manifest lists 96 PNG/font files, `store_home:golden_test`'s 88 (the `mc_ds_theme/assets/fonts/Inter-*.ttf` included). Those entries are unchanged by the patch (previous bullet).
 - No product or test code reads `NOTICES` or `LicenseRegistry` (grep over `app/`, `feature/`, `utility/`), so the extra licence name is not observable by a test.
 
+### 4. The exemption is right — PASS (no file lost; one documented, accepted `NOTICES` caveat)
+**(a) This repository.** `bazel query` over `kind("flutter_test rule", //...)` (343 targets, macros expanded) in the unwired tree:
+- `attr(pubspec, '.+')`: 0; `attr(pubspec_srcs, '\[.+\]')`: 0; `attr(asset_transformers, '\{.+\}')`: 0; `attr(build_name, '.+')`: 0; `attr(build_number, '.+')`: 0. (A bare `'.+'` matches the empty list `[]` of a list attribute; that query gives 343 and is wrong.)
+- Native-assets manifest: no `FlutterAssets` command line of the 343 carries `--native-assets-manifest` (aquery of `deps(tests(//...))`, baseline-identical tree).
+- So every one of the 343 tests is exempt-free and uses the shared tree, as claimed.
+
+**(b) Fixtures on the release tags** ([scripts/fixtures.sh](scripts/fixtures.sh); a pub workspace, Flutter 3.47.7, the two macOS settings; generated twice in separate directories and output bases: the unpatched release, and the release + queue patch + `//:test_assets` + flag). Each test's tree from `cquery` (`OutputGroupInfo.test_assets`), hashed file by file ([exemption-fixture-trees.txt](exemption-fixture-trees.txt)):
+
+| Fixture | Release: the test's tree | Patched + flag: the test's tree | Lost? |
+|---|---|---|---|
+| `owna_test`: own `pubspec` naming `assets/a.txt` (`pubspec_srcs`) | own; holds `assets/a.txt` and a non-empty `AssetManifest.bin` | **own**, byte-identical (same hash) | no |
+| `tb_test`: no pubspec, depends on `flutter_library` `libb` whose own pubspec declares `assets/b.txt` and a font family (files in its `data`) | own; holds **neither** `b.txt` nor the font (empty manifests, the 2 framework shaders, `NOTICES.Z`) | shared, byte-identical to the release tree | no |
+| `libb_test`: no pubspec, `package_name = "libb"`, the same name as its dependency `libb` (the root-name collision case) | own; same 5 files, neither asset nor font | shared, byte-identical | no |
+| `tc_test`: no pubspec, depends on `libc`, whose pubspec ships `shaders/red.frag` | own; **no** `red.frag` (only the 2 framework shaders) | shared, byte-identical | no |
+
+- `FlutterAssets` actions: 4 on the release, 2 with the patch (`owna_test` + `//:test_assets`). All 4 tests pass both ways.
+- Why nothing could be lost: the rules write a synthesized `pubspec.yaml` (`name: <package_name>`) for a pubspec-less test. The tool (`flutter_assets_tool.dart` `_packageGraph`, around lines 497–580 at the pin) takes the root's dependencies from that pubspec, which names none, so no package's assets, fonts or shaders are reachable. That is already true on the release (a test author who wants a library's assets in the bundle needs a `pubspec`, which keeps its own bundle under the patch). Not a regression; see the related U-0004 draft.
+
+**(c) The condition** (`_owns_bundle_inputs`). What `flutter_bundle` reads at the pin (every `ctx.attr` / `ctx.file(s)` / `getattr` in `flutter_bundle.bzl`, plus `flutter_test.bzl`'s call): `pubspec`, `pubspec_srcs`, `asset_transformers`, `build_name`, `build_number`, the native-assets manifest (all in the condition); `deps`, `pub_packages` / `_hub_packages`, `_bundle_sky_engine`, `package_name` (not in it); `tree_shake_icons` (ignored in debug mode); `flavor` and `data_assets` (never passed by `flutter_test`, so no hook data asset reached a test bundle before either).
+- `deps` / `pub_packages` set the package config and the hub's package graph. With a root that depends on nothing they change only `NOTICES` (licences of every package of the config). The patch replaces them with the shared target's: documented in the patch's README section and commit message. Here the shared tree equals the 162-test tree and the other 181 trees are its strict subset (one licence name less, item 3), so no test loses a licence line.
+- `package_name` is the synthesized root's name only; the fixture `libb_test` shows it changes nothing in the tree.
+- Not covered by the condition and not tested: a pubspec-less test whose `deps` reach a licence-bearing package outside `//:test_assets`' closure would lose that name from its `NOTICES`. No test here has one (2 distinct trees, the shared one the superset); a later dependency could. Low: nothing reads `NOTICES`, and the README says so.
+
 ### 5. Invalidation — PASS
 All on a warm output base after the clean run, `--disk_cache=`, counts from the exec log and the BEP (`testResult` not cached = executed):
 

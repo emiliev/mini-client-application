@@ -1,0 +1,21 @@
+=== rel
+owna/owna_test_flutter_assets b7e2884dff8e
+libb/libb_test_flutter_assets dc214797c07e
+tb/tb_test_flutter_assets dc214797c07e
+tc/tc_test_flutter_assets dc214797c07e
+test_assets_flutter_assets (not built: no such tree)
+=== pat
+owna/owna_test_flutter_assets b7e2884dff8e
+libb/libb_test_flutter_assets (not built: no such tree)
+tb/tb_test_flutter_assets (not built: no such tree)
+tc/tc_test_flutter_assets (not built: no such tree)
+test_assets_flutter_assets dc214797c07e
+--- rel: tree contents
+    f566cc6fccc65736 AssetManifest.bin
+    4f53cda18c2baa0c FontManifest.json
+    a68ecc9f96e2b37c NOTICES.Z
+    ae7b534a90097113 shaders/ink_sparkle.frag
+    4fad651c3c906474 shaders/stretch_effect.frag
+    86ab33cb4a35e6fd AssetManifest.bin
+    6788f6f0e644487e assets/a.txt
+--- pat: tree contents
