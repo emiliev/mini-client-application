@@ -37,7 +37,7 @@ common --tool_java_runtime_version=remotejdk_25
 common --incompatible_exclude_starlark_flags_from_exec_config
 build --disk_cache=
 EOF
-# The two settings mini-client needs on macOS arm64 with these releases (F-0093, U-0006).
+# The two settings the downstream repository needs on macOS arm64 with these releases (F-0093, U-0006).
 if [[ -z "${U0006:-}" ]]; then echo "common --repo_env=RULES_DART_TOOLS=source" >> .bazelrc; fi
 cat > MODULE.bazel <<'EOF'
 module(name = "u0001_repro_v044")
@@ -90,7 +90,7 @@ dev_dependencies:
   build_runner: 2.16.2
   json_serializable: 6.14.1
   # json_serializable 6.14.1 does not compile against source_helper 1.4.0 (duplicate extension
-  # members); pin what mini-client's build_runner overlay locks.
+  # members); pin what the downstream repository's build_runner overlay locks.
   source_helper: 1.3.13
   analyzer: 14.5.0
 EOF

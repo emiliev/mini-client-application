@@ -1,0 +1,10 @@
+== workspace: WORKDIR
+== FlutterAssets actions in the graph of the tests of the first k packages (aquery)
+  tests=1  FlutterAssets=1
+  tests=2  FlutterAssets=1
+  tests=4  FlutterAssets=1
+  tests=8  FlutterAssets=1
+== bazel test //... (clean first, exec log, no disk cache)
+  executed FlutterAssets spawns: 1
+  asset trees the 8 tests ran with: 1, distinct contents: 1
+Executed 8 out of 8 tests: 8 tests pass.

@@ -1,0 +1,544 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Downstream Contributor <noreply@example.invalid>
+Date: Wed, 9 Dec 2026 18:52:19 +0200
+Subject: [PATCH] perf(test): bundle one asset tree for the tests that hold
+ nothing of their own
+
+Every `flutter_test` bundled its own `flutter_assets/` tree, one
+`FlutterAssets` action per test. A test without a `pubspec` bundles a
+synthesized project that names no asset and depends on no package, so the
+tool writes the framework's shaders, empty asset and font manifests, and a
+`NOTICES` from the licences of the test's closure: the same bytes for most
+tests. In a 343-test Flutter repository the 343 actions wrote 2 distinct
+trees (differing by one licence name), and each staged 800 to 1,000 inputs
+and compiled the framework shaders again.
+
+`flutter_test_assets` bundles that tree once, for the tester in debug mode,
+from its own `deps` and `pub_packages`. The new label flag
+`//flutter:test_assets` names one; a `flutter_test` whose tree would hold
+nothing of its own (no `pubspec`, `pubspec_srcs` or `asset_transformers`, no
+`build_name` or `build_number`, no native-assets manifest) then runs with it
+and registers no `FlutterAssets` action. Any other test bundles its own, as
+before. By default the flag names `//flutter/private:no_test_assets`, so
+nothing changes unless a repository sets it.
+
+A test that uses the shared tree sees the shared target's `NOTICES`, not its
+closure's; the README says so.
+
+Tests: `//flutter/tests:test_assets_flag_test` (a pubspec-less test runs with
+the shared tree and registers no bundle; a test whose pubspec names an asset
+keeps its own bundle under the flag; without the flag a test bundles its own;
+`flutter_test_assets` registers one bundle and provides its tree).
+
+Changelog: `flutter_test_assets` with `//flutter:test_assets` shares one asset tree across tests
+
+diff --git a/README.md b/README.md
+index 9e4f96ec..2f82eec3 100644
+--- a/README.md
++++ b/README.md
+@@ -1752,6 +1752,28 @@ Each library in a `flutter_test` closure is compiled once into its own outline k
+ 
+ A test action re-runs only when its cache key changes. The key is the test kernel plus the `flutter_assets/` tree plus the runner binary plus the test env: editing a library that no test links, touching an asset no test bundles, or changing an unrelated target leaves a passing test cached.
+ 
++#### One asset tree for many tests: `flutter_test_assets`
++
++Each `flutter_test` bundles its own `flutter_assets/` tree: one `FlutterAssets` action per test. A test without a `pubspec` bundles a synthesized project that names no asset and depends on no package, so its tree is the framework's shaders, empty asset and font manifests, and `NOTICES` from the licences of its closure's packages: the same files for most tests of a repository. `flutter_test_assets` bundles that tree once, and `--@rules_flutter//flutter:test_assets` hands it to every test that would bundle nothing of its own:
++
++```starlark
++# BUILD.bazel
++load("@rules_flutter//flutter:defs.bzl", "flutter_test_assets")
++
++flutter_test_assets(
++    name = "test_assets",
++    testonly = True,
++    deps = ["@pub_deps//:flutter_test"],  # whose licences `NOTICES` holds, besides `pub_packages`
++)
++```
++
++```
++# .bazelrc
++common --@rules_flutter//flutter:test_assets=//:test_assets
++```
++
++A test keeps its own bundle when it names a `pubspec`, `pubspec_srcs` or `asset_transformers`, sets `build_name` or `build_number`, or bundles a native-assets manifest. Such a test's tree holds something of its own. Every other test runs with the shared tree, so its `NOTICES` lists the licences of the shared target's packages rather than of its own closure. By default the flag names no tree and every test bundles its own.
++
+ #### flutter_prebuilt_test
+ 
+ Runs an already built test kernel under the same `flutter_tester` runtime — the same runner, protocol, env contract, JUnit XML and golden handling as `flutter_test` — without compiling anything itself. Use it when your own pipeline builds the kernel: split a large suite so one kernel build feeds many test shards, or reuse one kernel across targets whose test env differs. A `flutter_test` exposes exactly what it needs as output groups:
+@@ -1776,7 +1798,7 @@ flutter_prebuilt_test(
+ )
+ ```
+ 
+-`test_kernel` is the test `.dill`, `test_base_kernel` the base dill it links against at run time (empty for whole-program kernels), `test_assets` its `flutter_assets/` tree, and `test_library_tags` the entrypoint's `@Tags` as a `{"tags": [...]}` JSON file, for `flutter_prebuilt_test`'s `library_tags`. The assets tree comes from a `flutter_test`'s `test_assets` group, bundled for the `tester` platform from the test's `pubspec` as `flutter test` bundles it; rules_flutter has no separate rule that builds one.
++`test_kernel` is the test `.dill`, `test_base_kernel` the base dill it links against at run time (empty for whole-program kernels), `test_assets` its `flutter_assets/` tree, and `test_library_tags` the entrypoint's `@Tags` as a `{"tags": [...]}` JSON file, for `flutter_prebuilt_test`'s `library_tags`. The assets tree comes from a `flutter_test`'s `test_assets` group, bundled for the `tester` platform from the test's `pubspec` as `flutter test` bundles it; `flutter_test_assets` builds one on its own (see above).
+ 
+ To compile the kernel yourself, write the bootstrap with `flutter_test_bootstrap` from `@rules_flutter//flutter:utils.bzl` (merging `FLUTTER_TEST_BOOTSTRAP_ATTRS` into your rule's attrs for the golden block) and compile it as the entry point with `flutter_kernel_compile_action` (passing the bootstrap as `main`); then run the resulting dill under `flutter_prebuilt_test`. Extract the suite's `@Tags` with the public `//flutter/private/tools:extract_library_tags` tool and feed the JSON to `library_tags`, or the suite runs without its root-group tags. A kernel compiled from any other entry point does not dial the harness back and fails to connect. `e2e/hello_world/custom_test_kernel.bzl` is this pipeline as a running target, over the same suites its `flutter_test` twins run. For the modular variant — one entry-module compile against the dependency outlines plus a link, so body-only edits never recompile the whole program — use `flutter_modular_test_kernel` instead; `e2e/hello_world/custom_modular_test_kernel.bzl` is that pipeline as a running target, in both link modes. By default the link is complete (`use_base_dill = False`): every reachable module lands in the kernel and it runs under `flutter_prebuilt_test` with no `base_dill` — `:widget_modular_prebuilt_test` is that green run. With `use_base_dill = True` the kernel delta-links against the shared `flutter_test` base dill instead and the returned base dill must reach `flutter_prebuilt_test`'s `base_dill`: the delta is incomplete without it and `flutter_tester` aborts before connecting when it is missing — `:widget_modular_based_prebuilt_test` is that green run, fed from the kernel's `test_base_kernel` group.
+ 
+diff --git a/flutter/BUILD.bazel b/flutter/BUILD.bazel
+index 2800eddc..d0cc1773 100644
+--- a/flutter/BUILD.bazel
++++ b/flutter/BUILD.bazel
+@@ -73,6 +73,18 @@ bool_flag(
+     visibility = ["//visibility:public"],
+ )
+ 
++# The `flutter_assets/` tree every `flutter_test` that would bundle nothing of
++# its own (no `pubspec`, `pubspec_srcs`, `asset_transformers` or native-assets
++# manifest) runs with instead of bundling one per test: a `flutter_test_assets`
++# target. By default each test bundles its own:
++#
++#   bazel test //... --@rules_flutter//flutter:test_assets=//:test_assets
++label_flag(
++    name = "test_assets",
++    build_setting_default = "//flutter/private:no_test_assets",
++    visibility = ["//visibility:public"],
++)
++
+ # Extra Dart environment defines folded into every Dart compile after any
+ # target-level `defines`. Repeatable:
+ #   bazel build //app --@rules_flutter//flutter:extra_dart_defines=FOO=bar
+@@ -142,6 +154,7 @@ bzl_library(
+         "//flutter/private:flutter_plugin",
+         "//flutter/private:flutter_prebuilt_test",
+         "//flutter/private:flutter_test",
++        "//flutter/private:flutter_test_assets",
+         "@flutter_projects//:index",
+     ],
+ )
+diff --git a/flutter/defs.bzl b/flutter/defs.bzl
+index 364824e5..8272a25a 100644
+--- a/flutter/defs.bzl
++++ b/flutter/defs.bzl
+@@ -20,6 +20,9 @@ rules that compile Dart code, bundle assets, and run tests.
+ - `flutter_prebuilt_test`: Runs an already built test kernel under the same
+     flutter_tester runtime, for custom compile pipelines that feed it a
+     `flutter_test`'s output groups or their own kernel.
++- `flutter_test_assets`: One `flutter_assets/` tree for the `flutter_test`
++    targets that bundle nothing of their own, named by
++    `--@rules_flutter//flutter:test_assets`, instead of one bundle per test.
+ - `flutter_integration_test`: Runs end-to-end Flutter integration tests inside
+     a real platform app (e.g. `platform = "web"` in headless Chrome).
+ 
+@@ -60,6 +63,7 @@ load("//flutter/private:flutter_native_library.bzl", _flutter_native_library = "
+ load("//flutter/private:flutter_plugin.bzl", _flutter_plugin = "flutter_plugin")
+ load("//flutter/private:flutter_prebuilt_test.bzl", _flutter_prebuilt_test = "flutter_prebuilt_test")
+ load("//flutter/private:flutter_test.bzl", _flutter_test = "flutter_test")
++load("//flutter/private:flutter_test_assets.bzl", _flutter_test_assets = "flutter_test_assets")
+ 
+ visibility("public")
+ 
+@@ -147,6 +151,7 @@ def flutter_library(name, **kwargs):
+ flutter_native_library = _flutter_native_library
+ flutter_plugin = _flutter_plugin
+ flutter_prebuilt_test = _flutter_prebuilt_test
++flutter_test_assets = _flutter_test_assets
+ flutter_pub_packages = _flutter_pub_packages
+ 
+ def flutter_test(name, **kwargs):
+diff --git a/flutter/private/BUILD.bazel b/flutter/private/BUILD.bazel
+index 80f0d792..51894e0f 100644
+--- a/flutter/private/BUILD.bazel
++++ b/flutter/private/BUILD.bazel
+@@ -1,6 +1,7 @@
+ load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
+ load("@bazel_skylib//rules:common_settings.bzl", "bool_flag")
+ load(":flutter_apple_plugin_library.bzl", "apple_engine_framework_targets")
++load(":flutter_test_assets.bzl", "no_test_assets")
+ 
+ # The arm64 simulator platform add-to-app xcframeworks build their simulator
+ # slice from. The public `//flutter/platforms` set predates Apple silicon
+@@ -26,6 +27,13 @@ bool_flag(
+     visibility = ["//visibility:public"],
+ )
+ 
++# The default of `//flutter:test_assets`: no shared tree, so every
++# `flutter_test` bundles its own.
++no_test_assets(
++    name = "no_test_assets",
++    visibility = ["//flutter:__pkg__"],
++)
++
+ # Compilation mode config_settings for select() in macros.
+ # compilation_mode is preserved across platform transitions (e.g. iOS).
+ config_setting(
+@@ -1328,6 +1336,7 @@ bzl_library(
+         ":flutter_compile",
+         ":flutter_defines_files",
+         ":flutter_kernel_module",
++        ":flutter_test_assets",
+         ":flutter_test_common",
+         ":layering_check",
+         ":platform_constraints",
+@@ -1337,6 +1346,17 @@ bzl_library(
+     ],
+ )
+ 
++bzl_library(
++    name = "flutter_test_assets",
++    srcs = ["flutter_test_assets.bzl"],
++    visibility = ["//visibility:public"],
++    deps = [
++        ":common",
++        ":flutter_bundle",
++        "@rules_dart//dart:providers",
++    ],
++)
++
+ bzl_library(
+     name = "layering_check",
+     srcs = ["layering_check.bzl"],
+diff --git a/flutter/private/flutter_test.bzl b/flutter/private/flutter_test.bzl
+index 9f820871..2d7b60ab 100644
+--- a/flutter/private/flutter_test.bzl
++++ b/flutter/private/flutter_test.bzl
+@@ -86,6 +86,7 @@ load(
+     "flutter_kernel_module_aspect",
+     "flutter_module_tools",
+ )
++load("//flutter/private:flutter_test_assets.bzl", "FlutterTestAssetsInfo")
+ load(
+     "//flutter/private:flutter_test_common.bzl",
+     _can_bootstrap = "can_bootstrap",
+@@ -224,12 +225,30 @@ def _flutter_test_kernel(ctx, flutter_sdk_info, sources, native_assets):
+         base_dill = base_dill,
+     )
+ 
++def _owns_bundle_inputs(ctx, native_assets_manifest):
++    # Whether the test's tree holds something of its own: what its pubspec
++    # names, a transformer's output, its version, its code assets' manifest.
++    # Without any of these it bundles a synthesized project's pubspec, which
++    # names no asset and no dependency, so another such tree serves as well.
++    return bool(
++        ctx.file.pubspec or ctx.files.pubspec_srcs or ctx.attr.asset_transformers or
++        ctx.attr.build_name or ctx.attr.build_number or native_assets_manifest,
++    )
++
+ def _flutter_test_assets(ctx, flutter_sdk_info, native_assets):
+     # The test's `flutter_assets/`, as `flutter test` builds it: what the
+     # pubspec names, for flutter_tester (its shaders compiled for it, SkSL for
+     # Skia and Vulkan for Impeller). A debug bundle never reads the kernel. The
+     # code assets' manifest goes beside it, where flutter_tester looks for it,
+     # on a line whose tester does (`test_bundle_native_assets_manifest`).
++    native_assets_manifest = native_assets.manifest if native_assets.any and flutter_sdk_info.line.test_bundle_native_assets_manifest else None
++
++    # The tree `--@rules_flutter//flutter:test_assets` names, built once
++    # (`flutter_test_assets`), for a test whose own tree would hold nothing
++    # of its own.
++    shared = ctx.attr._test_assets[FlutterTestAssetsInfo].assets_dir
++    if shared != None and not _owns_bundle_inputs(ctx, native_assets_manifest):
++        return shared
+     flutter_assets = declare_flutter_assets_dir(ctx)
+     flutter_bundle(
+         ctx,
+@@ -237,7 +256,7 @@ def _flutter_test_assets(ctx, flutter_sdk_info, native_assets):
+         flutter_assets,
+         target_platform = "tester",
+         mode = "debug",
+-        native_assets_manifest = native_assets.manifest if native_assets.any and flutter_sdk_info.line.test_bundle_native_assets_manifest else None,
++        native_assets_manifest = native_assets_manifest,
+     )
+     return flutter_assets
+ 
+@@ -517,6 +536,12 @@ _TEST_ATTRS.update(FLUTTER_CODE_ASSETS_ATTRS)
+ _TEST_ATTRS.update(MODULAR_KERNEL_ATTRS)
+ _TEST_ATTRS.update(LAYERING_CHECK_ATTRS)
+ _TEST_ATTRS["_library_tags_tool"] = LIBRARY_TAGS_TOOL_ATTR
++_TEST_ATTRS["_test_assets"] = attr.label(
++    doc = "The shared `flutter_assets/` tree, `//flutter:test_assets`: a `flutter_test_assets` " +
++          "target, used instead of the test's own bundle when that would hold nothing of its own.",
++    default = Label("//flutter:test_assets"),
++    providers = [FlutterTestAssetsInfo],
++)
+ _TEST_ATTRS["_tool"] = attr.label(
+     doc = "The test runner binary that hosts the `package:test` protocol " +
+           "and drives `flutter_tester`, built for the exec configuration.",
+diff --git a/flutter/private/flutter_test_assets.bzl b/flutter/private/flutter_test_assets.bzl
+new file mode 100644
+index 00000000..6ee99810
+--- /dev/null
++++ b/flutter/private/flutter_test_assets.bzl
+@@ -0,0 +1,76 @@
++"""One `flutter_assets/` tree that many `flutter_test` targets run with.
++
++Each `flutter_test` bundles its own assets: one `FlutterAssets` action per
++test. A test with no `pubspec` of its own bundles a synthesized project's
++pubspec, which names no asset and depends on no package, so its tree holds
++the same files whatever the test (the framework's shaders, empty asset and
++font manifests, and `NOTICES` from the licences of the packages of its
++closure). `flutter_test_assets` builds that tree once, and the
++`//flutter:test_assets` flag hands it to every test that would otherwise
++bundle a pubspec-less tree of its own:
++
++```starlark
++# BUILD.bazel
++flutter_test_assets(
++    name = "test_assets",
++    deps = ["@pub_deps//:flutter_test"],
++)
++```
++
++```
++# .bazelrc
++common --@rules_flutter//flutter:test_assets=//:test_assets
++```
++
++A test keeps its own bundle when it names a `pubspec`, `pubspec_srcs` or
++`asset_transformers`, sets `build_name` or `build_number`, or bundles a
++native-assets manifest: its tree then holds something of its own.
++"""
++
++load("@rules_dart//dart:providers.bzl", "DartInfo")
++load("//flutter/private:common.bzl", "declare_flutter_assets_dir")
++load("//flutter/private:flutter_bundle.bzl", "BUNDLE_ATTRS", "flutter_bundle")
++
++visibility(["//flutter/..."])
++
++FlutterTestAssetsInfo = provider(
++    doc = "A `flutter_assets/` tree for `flutter_test` targets to run with, the value of `//flutter:test_assets`.",
++    fields = {
++        "assets_dir": "File or None: the tree artifact; None (the flag's default) means every test bundles its own.",
++    },
++)
++
++def _flutter_test_assets_impl(ctx):
++    flutter_sdk_info = ctx.toolchains["@rules_flutter//flutter:toolchain_type"].flutter_sdk_info
++    assets_dir = declare_flutter_assets_dir(ctx)
++
++    # What `flutter_test` bundles for itself: the tester's tree in debug mode.
++    flutter_bundle(ctx, flutter_sdk_info, assets_dir, target_platform = "tester", mode = "debug")
++    return [
++        DefaultInfo(files = depset([assets_dir])),
++        FlutterTestAssetsInfo(assets_dir = assets_dir),
++    ]
++
++flutter_test_assets = rule(
++    implementation = _flutter_test_assets_impl,
++    attrs = {
++        "deps": attr.label_list(
++            doc = "The packages whose licences `NOTICES` holds, besides `pub_packages`: what the tests' own closures would add.",
++            providers = [DartInfo],
++        ),
++        "package_name": attr.string(
++            doc = "The name of the synthesized project, when there is no `pubspec`; by default the target's name.",
++        ),
++    } | BUNDLE_ATTRS,
++    toolchains = ["@rules_flutter//flutter:toolchain_type"],
++    doc = "Bundles one `flutter_assets/` tree for `flutter_test` targets, as a test bundles its own; " +
++          "`--@rules_flutter//flutter:test_assets` names it.",
++)
++
++def _no_test_assets_impl(_ctx):
++    return [FlutterTestAssetsInfo(assets_dir = None)]
++
++no_test_assets = rule(
++    implementation = _no_test_assets_impl,
++    doc = "The default of `//flutter:test_assets`: no shared tree, every test bundles its own.",
++)
+diff --git a/flutter/tests/BUILD.bazel b/flutter/tests/BUILD.bazel
+index f166c546..6af2ede8 100644
+--- a/flutter/tests/BUILD.bazel
++++ b/flutter/tests/BUILD.bazel
+@@ -95,6 +95,7 @@ load(":swiftpm_package_test.bzl", "swiftpm_package_test_suite")
+ load(":swiftpm_plugin_local_test.bzl", "swiftpm_plugin_local_test_suite")
+ load(":swiftpm_resolved_test.bzl", "swiftpm_resolved_test_suite")
+ load(":swiftpm_translate_test.bzl", "swiftpm_translate_test_suite")
++load(":test_assets_flag_test.bzl", "test_assets_flag_test_suite")
+ load(":toolchain_selection_test.bzl", "toolchain_selection_test_suite")
+ load(":toolchain_test.bzl", "toolchain_test_suite")
+ load(":toolchains_repo_test.bzl", "toolchains_repo_test_suite")
+@@ -228,6 +229,8 @@ flutter_plugin_test_suite(name = "flutter_plugin_test")
+ 
+ flutter_prebuilt_test_suite(name = "flutter_prebuilt_test")
+ 
++test_assets_flag_test_suite(name = "test_assets_flag_test")
++
+ flutter_pub_apple_test_suite(name = "flutter_pub_apple_test")
+ 
+ flutter_pub_apple_pods_test_suite(name = "flutter_pub_apple_pods_test")
+diff --git a/flutter/tests/test_assets_fixture/BUILD.bazel b/flutter/tests/test_assets_fixture/BUILD.bazel
+new file mode 100644
+index 00000000..27ecff0a
+--- /dev/null
++++ b/flutter/tests/test_assets_fixture/BUILD.bazel
+@@ -0,0 +1,9 @@
++# A project whose pubspec names an asset, for `//flutter/tests:test_assets_flag_test`: a test
++# with this pubspec has a tree of its own, which `//flutter:test_assets` must not replace.
++exports_files(
++    [
++        "assets/greeting.txt",
++        "pubspec.yaml",
++    ],
++    visibility = ["//flutter/tests:__pkg__"],
++)
+diff --git a/flutter/tests/test_assets_fixture/assets/greeting.txt b/flutter/tests/test_assets_fixture/assets/greeting.txt
+new file mode 100644
+index 00000000..ce013625
+--- /dev/null
++++ b/flutter/tests/test_assets_fixture/assets/greeting.txt
+@@ -0,0 +1 @@
++hello
+diff --git a/flutter/tests/test_assets_fixture/pubspec.yaml b/flutter/tests/test_assets_fixture/pubspec.yaml
+new file mode 100644
+index 00000000..2ca9d699
+--- /dev/null
++++ b/flutter/tests/test_assets_fixture/pubspec.yaml
+@@ -0,0 +1,5 @@
++name: test_assets_fixture
++
++flutter:
++  assets:
++    - assets/greeting.txt
+diff --git a/flutter/tests/test_assets_flag_test.bzl b/flutter/tests/test_assets_flag_test.bzl
+new file mode 100644
+index 00000000..0c4482c8
+--- /dev/null
++++ b/flutter/tests/test_assets_flag_test.bzl
+@@ -0,0 +1,148 @@
++"""Analysis tests for `flutter_test_assets` and `//flutter:test_assets`.
++
++With the flag naming a `flutter_test_assets` target, a `flutter_test` that
++would bundle nothing of its own runs with that one tree and registers no
++`FlutterAssets` action. A test whose tree holds something of its own (here a
++pubspec naming an asset) still bundles its own, flag or not. Without the flag
++every test bundles its own, as before.
++"""
++
++load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
++load("//flutter:defs.bzl", "flutter_test", "flutter_test_assets")
++load("//flutter/private:common.bzl", "HOST_COMPATIBLE")
++
++visibility(["//flutter/tests/..."])
++
++_PACKAGE = "inputs_fixture"
++_MAIN = "lib/language_version_main.dart"
++_DEPS = ["//flutter/tests/flutter_test_analyze_fixture/fake_test_api"]
++_SHARED = "_test_assets_shared"
++_FLAG = {str(Label("//flutter:test_assets")): str(Label("//flutter/tests:" + _SHARED))}
++
++def _bundles(env):
++    return [a for a in analysistest.target_actions(env) if a.mnemonic == "FlutterAssets"]
++
++def _assets_tree(env):
++    trees = analysistest.target_under_test(env)[OutputGroupInfo].test_assets.to_list()
++    asserts.equals(env, 1, len(trees), "expected one test_assets tree")
++    return trees[0] if trees else None
++
++def _env_assets(env):
++    return analysistest.target_under_test(env)[RunEnvironmentInfo].environment.get("FLUTTER_TEST_ASSETS", "")
++
++def _shared_tree_test_impl(ctx):
++    """A pubspec-less test runs with the flag's tree and bundles none of its own."""
++    env = analysistest.begin(ctx)
++    asserts.equals(env, [], [a.mnemonic for a in _bundles(env)], "a test the shared tree serves must register no FlutterAssets")
++    tree = _assets_tree(env)
++    if tree:
++        asserts.equals(env, _SHARED + "_flutter_assets", tree.basename, "the test must run with the shared tree")
++        asserts.true(env, _env_assets(env).endswith(_SHARED + "_flutter_assets"), "FLUTTER_TEST_ASSETS must name the shared tree")
++        runfiles = [f.path for f in analysistest.target_under_test(env)[DefaultInfo].default_runfiles.files.to_list()]
++        asserts.true(env, tree.path in runfiles, "the shared tree must be in the test's runfiles")
++    return analysistest.end(env)
++
++def _own_tree_test_impl(ctx):
++    """A test whose pubspec names an asset bundles its own tree, flag or not."""
++    env = analysistest.begin(ctx)
++    bundles = _bundles(env)
++    asserts.equals(env, 1, len(bundles), "a test with a tree of its own must bundle it")
++    tree = _assets_tree(env)
++    if tree and bundles:
++        asserts.equals(env, ctx.attr.expected_tree, tree.basename, "the test must run with its own tree")
++        asserts.true(env, tree in bundles[0].outputs.to_list(), "its own FlutterAssets must write the tree it runs with")
++        inputs = [f.basename for f in bundles[0].inputs.to_list()]
++        asserts.true(env, "greeting.txt" in inputs, "its own bundle must read the asset its pubspec names")
++    return analysistest.end(env)
++
++def _default_test_impl(ctx):
++    """Without the flag a pubspec-less test bundles its own tree, as before."""
++    env = analysistest.begin(ctx)
++    asserts.equals(env, 1, len(_bundles(env)), "without the flag a test must bundle its own tree")
++    tree = _assets_tree(env)
++    if tree:
++        asserts.equals(env, ctx.attr.expected_tree, tree.basename, "the test must run with its own tree")
++    return analysistest.end(env)
++
++def _shared_rule_test_impl(ctx):
++    """`flutter_test_assets` registers one bundle, which writes the tree it provides."""
++    env = analysistest.begin(ctx)
++    bundles = _bundles(env)
++    asserts.equals(env, 1, len(bundles), "flutter_test_assets must register one FlutterAssets")
++    if bundles:
++        outputs = [f.basename for f in bundles[0].outputs.to_list()]
++        asserts.equals(env, [_SHARED + "_flutter_assets"], outputs, "the bundle writes the shared tree")
++        files = [f.basename for f in analysistest.target_under_test(env)[DefaultInfo].files.to_list()]
++        asserts.equals(env, [_SHARED + "_flutter_assets"], files, "the target provides the tree")
++    return analysistest.end(env)
++
++_shared_tree_test = analysistest.make(_shared_tree_test_impl, config_settings = _FLAG)
++_own_tree_test = analysistest.make(
++    _own_tree_test_impl,
++    attrs = {"expected_tree": attr.string()},
++    config_settings = _FLAG,
++)
++_default_test = analysistest.make(_default_test_impl, attrs = {"expected_tree": attr.string()})
++_shared_rule_test = analysistest.make(_shared_rule_test_impl)
++
++def test_assets_flag_test_suite(name):
++    """Fixtures and tests for the shared test asset tree.
++
++    Args:
++        name: The test suite name.
++    """
++    flutter_test_assets(
++        name = _SHARED,
++        testonly = True,
++        tags = ["manual"],
++        deps = _DEPS,
++    )
++    flutter_test(
++        name = "_test_assets_plain",
++        package_name = _PACKAGE,
++        main = _MAIN,
++        tags = ["manual"],
++        deps = _DEPS,
++    )
++    flutter_test(
++        name = "_test_assets_own_pubspec",
++        package_name = _PACKAGE,
++        main = _MAIN,
++        pubspec = "//flutter/tests/test_assets_fixture:pubspec.yaml",
++        pubspec_srcs = ["//flutter/tests/test_assets_fixture:assets/greeting.txt"],
++        tags = ["manual"],
++        deps = _DEPS,
++    )
++
++    _shared_tree_test(
++        name = name + "_shared_tree",
++        target_under_test = ":_test_assets_plain",
++        target_compatible_with = HOST_COMPATIBLE,
++    )
++    _own_tree_test(
++        name = name + "_own_tree",
++        target_under_test = ":_test_assets_own_pubspec",
++        expected_tree = "_test_assets_own_pubspec_flutter_assets",
++        target_compatible_with = HOST_COMPATIBLE,
++    )
++    _default_test(
++        name = name + "_default",
++        target_under_test = ":_test_assets_plain",
++        expected_tree = "_test_assets_plain_flutter_assets",
++        target_compatible_with = HOST_COMPATIBLE,
++    )
++    _shared_rule_test(
++        name = name + "_shared_rule",
++        target_under_test = ":" + _SHARED,
++        target_compatible_with = HOST_COMPATIBLE,
++    )
++
++    native.test_suite(
++        name = name,
++        tests = [
++            ":" + name + "_shared_tree",
++            ":" + name + "_own_tree",
++            ":" + name + "_default",
++            ":" + name + "_shared_rule",
++        ],
++    )

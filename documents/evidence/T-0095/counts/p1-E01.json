@@ -1,0 +1,12 @@
+{
+ "total": 50,
+ "cache_hits": 0,
+ "by_mnemonic": {
+  "DartAnalyzerSummary": 1,
+  "DartImportCheck": 1,
+  "DartKernel": 6,
+  "DartKernelLink": 21,
+  "DartOutlineStable": 1,
+  "TestRunner": 20
+ }
+}

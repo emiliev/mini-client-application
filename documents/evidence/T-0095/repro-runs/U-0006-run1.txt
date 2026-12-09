@@ -1,0 +1,6 @@
+== workspace: WORKDIR
+== bazel build //:main
+  A_defaults: exit 1
+      Compiling Dart kernel module ../ai_rules_dart++pub+dart_pub__path/path.kmod failed: Worker process did not return a WorkResponse
+  B_sdk_3_13_5: exit 0
+  C_sdk_3_13_5_tools_from_source: exit 0

@@ -14,8 +14,10 @@ bazel_dep(name = "bazel_skylib", version = "1.9.2")
 # Pinned release archives (ADR-0020; T-0091, bumped in T-0093). Both modules come from the Mivr/ai_rules_dart
 # monorepo, under rules_dart/ and rules_flutter/. The `# rules_fork:` comment names the repository
 # and the release tag's commit for tool/rules_fork.sh (T-0090); `check` ties it to the url's tag.
-# The patch queue is empty: 0001 to 0003 left with ADR-0019 (their patches are in
-# documents/upstream/U-D-*), and 0004 is fixed upstream (U-0003, plan 06 §3).
+# The patch queue holds one patch, ai_rules_flutter/0001 (T-0095, upstream draft U-0007): one asset
+# tree for every test that bundles nothing of its own, used by //:test_assets and the
+# --@rules_flutter//flutter:test_assets line in .bazelrc. The ai_rules_dart queue is empty. The old
+# 0001 to 0003 left with ADR-0019 (documents/upstream/U-D-*); 0004 is fixed upstream (U-0003).
 archive_override(
     module_name = "ai_rules_dart",
     # rules_fork: remote=https://github.com/Mivr/ai_rules_dart.git commit=5bdd71e4f72f8dce1c6ea6b44d2565a73a5f6d0f subdir=rules_dart
@@ -36,7 +38,8 @@ archive_override(
     strip_prefix = "rules_flutter-0.49.0",
     patch_strip = 1,
     patches = [
-        # tool/rules_fork.sh export prints the lines to paste here.
+        # T-0095 patch 1: one asset tree for the tests that hold nothing of their own (U-0007).
+        "//third_party/rules_patches/ai_rules_flutter:0001-perf-test-bundle-one-asset-tree-for-the-tests-that-h.patch",
     ],
 )
 

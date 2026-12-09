@@ -1,0 +1,5 @@
+== workspace: WORKDIR
+== as the rules lay it out (every test/ fixture is data of every test of the package)
+  tests run: 3  //p:a_test //p:b_test //p:c_test
+== workaround: the fixture in a Bazel package of its own, named by the test that reads it
+  tests run: 1  //p:a_test

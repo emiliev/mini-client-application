@@ -1,0 +1,47 @@
+{
+ "total": 16,
+ "cache_hits": 0,
+ "by_mnemonic": {
+  "TestRunner": 16
+ },
+ "testrunner_labels": [
+  "//feature/characters/characters_list:golden_test",
+  "//feature/comics/comics_details:golden_test",
+  "//feature/discovery/discovery_search:golden_test",
+  "//feature/library/library_reading_list_editor:golden_test",
+  "//feature/store/store_home:golden_test",
+  "//utility/mc_ds_cards:golden_test",
+  "//utility/mc_ds_lists:golden_test",
+  "//utility/mc_ds_media:golden_test",
+  "//utility/mc_ds_media:image_test",
+  "//utility/mc_fixtures_characters:provider_contract_test",
+  "//utility/mc_fixtures_comics:provider_contract_test",
+  "//utility/mc_fixtures_commerce:provider_contract_test",
+  "//utility/mc_fixtures_discovery:provider_contract_test",
+  "//utility/mc_fixtures_editorial:provider_contract_test",
+  "//utility/mc_fixtures_library:provider_contract_test",
+  "//utility/mc_fixtures_media:bundled_image_resolver_test"
+ ],
+ "flutterassets_labels": [],
+ "bep_test_summary_status": {
+  "PASSED": 500
+ },
+ "bep_executed_tests": [
+  "//feature/characters/characters_list:golden_test",
+  "//feature/comics/comics_details:golden_test",
+  "//feature/discovery/discovery_search:golden_test",
+  "//feature/library/library_reading_list_editor:golden_test",
+  "//feature/store/store_home:golden_test",
+  "//utility/mc_ds_cards:golden_test",
+  "//utility/mc_ds_lists:golden_test",
+  "//utility/mc_ds_media:golden_test",
+  "//utility/mc_ds_media:image_test",
+  "//utility/mc_fixtures_characters:provider_contract_test",
+  "//utility/mc_fixtures_comics:provider_contract_test",
+  "//utility/mc_fixtures_commerce:provider_contract_test",
+  "//utility/mc_fixtures_discovery:provider_contract_test",
+  "//utility/mc_fixtures_editorial:provider_contract_test",
+  "//utility/mc_fixtures_library:provider_contract_test",
+  "//utility/mc_fixtures_media:bundled_image_resolver_test"
+ ]
+}

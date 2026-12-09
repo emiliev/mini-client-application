@@ -1,0 +1,8 @@
+  tests=1  FlutterAssets=1
+  tests=2  FlutterAssets=1
+  tests=4  FlutterAssets=1
+  tests=8  FlutterAssets=1
+  executed FlutterAssets spawns: 1
+  asset trees written: 1, distinct contents: 1
+Executed 8 out of 8 tests: 8 tests pass.
+exit 0

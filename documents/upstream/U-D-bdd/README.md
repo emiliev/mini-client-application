@@ -42,7 +42,7 @@ ext: generate bdd_widget_test widget tests from `.feature` files (`dart/ext/bdd`
 
 **Testing.**
 - `bazel test --lockfile_mode=update //dart/ext/bdd:all` passes in the fork itself (its `.bazelrc`: `dart_analyze` and `dart_format` on), and `dart format --set-exit-if-changed dart/ext/bdd` is clean.
-- Downstream (mini-client), `//spike/bdd_sample:bdd_test` runs two features, one of them with a data table, in one `flutter_test`. Its JUnit names carry the scenario tags.
+- Downstream (downstream), `//spike/bdd_sample:bdd_test` runs two features, one of them with a data table, in one `flutter_test`. Its JUnit names carry the scenario tags.
 - A negative fixture fails the build, naming 2 missing steps, and the source tree stays byte-identical.
 
 **Notes for the reviewer.**

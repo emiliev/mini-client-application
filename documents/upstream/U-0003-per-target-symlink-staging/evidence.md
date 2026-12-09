@@ -55,7 +55,7 @@ Counts only (other builds on the machine; no times). Before = the consuming repo
 | device App.framework | 86,657 → 86,657 | 84,838 → 84,838 | unchanged | |
 
 ### Correctness
-- **Output bytes.** First-party outputs of all four builds: 18,160 files, 0 differing, the same file set. This includes `mini_client_ios.ipa`, `App.framework/App` and `mini_client_app.dill`. Excluded: the staged trees, plus params and unused-inputs files, which only a locally run spawn writes.
+- **Output bytes.** First-party outputs of all four builds: 18,160 files, 0 differing, the same file set. This includes the app's `.ipa`, `App.framework/App` and the app's kernel `.dill`. Excluded: the staged trees, plus params and unused-inputs files, which only a locally run spawn writes.
 - **Diagnostics.** A seeded tree had lint and format errors, a transitive-only import, and imports outside the closure (one of them a package whose shared copy exists in the same build). Its diagnostics and `dart fix` outputs are identical before and after, in summary mode and in source mode.
 - **Fork suite.** `//dart/...` fails the same 6 targets as the unpatched queue and passes the 11 new tests.
 
