@@ -138,3 +138,10 @@ For each rules-side cost that T-0094 found in `bazel test`, either a patch in ou
     - **AC3** (issue drafts): drafts with their repro outputs; nothing in our build changes.
     - **AC4** (drafts ready to file): text and patch hygiene, checked by the `git am` pass and the path, host and e-mail greps.
     - **AC5** (gates and finding): the gate runs themselves and F-0096.
+- 2026-12-09 (Engineer): **the Verifier passed `7e2f7317`**: [verification-report.md](../evidence/T-0095/verifier/verification-report.md), cherry-picked (`7e2f7317..331733bb`, files under `documents/evidence/T-0095/verifier/` only). Its low findings, folded into this round:
+  - **Rollback wording.** With the patch out of the queue and the flag line kept, `bazel query <one target>` still exits 0. Every build, test and cquery fails at option loading, and so does any query that loads the root package (`query //...`). Corrected in `.bazelrc`, F-0096 and U-0007's README. The two earlier log lines here that say "every command" are superseded by this one.
+  - **Flag off and cache keys** (in F-0096 and U-0007's `pr.md`). The 343 `RepoMappingManifest` actions get new action keys while their files stay byte-identical. The likely reason is the new implicit `_test_assets` dependency of every `flutter_test`, unconfirmed in Bazel's source. The upgrade re-runs those internal writes once, and no test.
+  - **Hygiene of `documents/upstream/`.**
+    - The repository's name is gone from the cover sheets, evidence files and old repros: replaced by "downstream", and the app's file names by descriptions.
+    - The patches of U-0001, U-0003, U-D-retrofit, U-D-injectable and U-D-bdd carry `Downstream Contributor <noreply@example.invalid>`, headers only, and U-D-retrofit's `Co-Authored-By` address is removed.
+    - They still apply with `git am` on a fresh clone at `e7163aab` (v0.28.3, re-rooted under `rules_dart/`): U-D-retrofit, U-D-injectable, U-D-bdd, then U-0001 in that order, and U-0003 alone.
