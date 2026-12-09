@@ -3,7 +3,7 @@
 # Creates mc-T-0093-engineer, installs bazel-bin's mini_client_ios.ipa, launches it, screenshots it,
 # and always deletes the simulator.
 set -uo pipefail
-W=<home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839
+W=${MC_WORKTREE:?}
 E=$W/documents/evidence/T-0093/boot
 mkdir -p "$E"
 cd "$W" || exit 1

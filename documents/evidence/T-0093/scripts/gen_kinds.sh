@@ -20,4 +20,4 @@ echo "## the implicit gen-l10n target"
 grep -n 'L10N_TARGET *=' ai_rules_flutter+/flutter/private/flutter_gen_l10n.bzl
 echo
 echo "## the guard's lists (tool/checks/lib/no_generator_in_build.py)"
-python3 -I -c "import sys; sys.path.insert(0, '<home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/tool/checks/lib'); import no_generator_in_build as g; print('kinds:', ', '.join(g.GENERATOR_KINDS)); print('mnemonics:', ', '.join(g.GENERATOR_MNEMONICS))"
+python3 -I -c "import sys; sys.path.insert(0, '${MC_WORKTREE:?}/tool/checks/lib'); import no_generator_in_build as g; print('kinds:', ', '.join(g.GENERATOR_KINDS)); print('mnemonics:', ', '.join(g.GENERATOR_MNEMONICS))"

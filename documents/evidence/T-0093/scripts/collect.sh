@@ -8,7 +8,7 @@
 set -uo pipefail
 TREE="$1"; OB="$2"; OUT="$3"
 SP="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BZ=(<home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/tool/bazelw "--output_base=$OB")
+BZ=(${MC_WORKTREE:?}/tool/bazelw "--output_base=$OB")
 mkdir -p "$OUT"
 cd "$TREE" || exit 1
 B() { "${BZ[@]}" "$@" --curses=no --color=no --noshow_progress; }
