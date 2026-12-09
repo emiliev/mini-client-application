@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress (analysis and tooling now; optimisation and timed runs after T-0093 merges) |
+| Status | In Progress: step 1 (analysis) and OPT 1 merged 2026-12-09 `fb9db69c`; OPT 2 and OPT 3 in progress; timed windows pending (AC) |
 | Owner | crew: Engineer (Opus, the T-0089 engineer); the Tech Lead opens the timed windows |
 | Verification | ADR-0015: `/code-review`, one fix round, TL merge gates. A change to rules, macros or the patch queue gets a narrow Verifier |
 | Branch | `fleet/T-0094-test-speed` |
@@ -75,3 +75,16 @@ Each change is measured before and after with the `ab` mode on a quiet machine, 
     - plan 03 §1.4 still shows `test --aspects=…` "Analysis + format under test"; it should read as in `.bazelrc` now;
     - `CLAUDE.md`, Verification, could add: "`bazel test` runs no analysis or format check; the lint step does (`build --config=lint //...`), so run both before a handoff."
 - 2026-12-09: Created and dispatched (TL). The one timed window of T-0089 that completed (old rules against `rules_dart-v0.38.0`: the app build and lint about half the time, F-0089) did not reach the test build; this task takes it up.
+
+## Merge of step 1 and OPT 1 (TL)
+- 2026-12-09: step 1 (`56fefcba`) answered the two questions with counts on `rules_dart-v0.38.0`:
+  - **Kernel:** modules are compiled once per configuration and shared; each test has its own entry compile and link; the outline cut-off works on every body edit; 55 of 791 compiles are duplicates across the two test configurations.
+  - **Waste around it:** the analysis aspect on every test (27 % of 4,454 spawns); 343 `FlutterAssets` and 343 `FlutterExtractLibraryTags` actions with two and one distinct outputs; every link staging 232 MiB of SDK files; nothing shared between the app and the tests.
+  - **Blast radius:** 25 of 153 library packages reach more than half of the 500 tests; the fan-in points are `mc_test_utils`, the step library, and asset and font data.
+  - Evidence: `documents/evidence/T-0094/step1-*.md`.
+- `/code-review` (low) on step 1: `affected.py` missed the package a file moved out of; `test_anatomy.py` matched `flutter_` in package names. Both fixed (`395c6532`, `71657301`).
+- **OPT 1** (`28236c62`): `.bazelrc` no longer requests the analyze and format output groups under `test`. A clean `test //...` goes from 4,454 to 3,539 spawns (−20.5 %: 500 `DartAnalyze` and 414 `DartFormat` gone; 285 analyzer summaries remain, see candidate 11). `tool/checks/T-0094-OPT1_lint_catches_seeds.sh` shows the lint gate still fails on an analyzer seed and a format seed, in a library and in a test file. Two `mcgen` probes gained a lint step.
+- The TL merged `--no-ff` (`fb9db69c`). `tool/checks/tl_merge_gates.sh` on the merge result: every gate passes, 500/500; the lint build still runs the aspect; the tree is clean and HEAD did not move.
+- TL edits: `CLAUDE.md` (run both `test` and the lint step before a handoff) and plan 03 §1.4 (marked superseded).
+- Nit for the engineer: the new `.bazelrc` comment says "1,199 of 4,454 spawns"; the measured saving is 915.
+- Rules-side candidates (per-test asset bundles and library tags, SDK staging at link, duplicate compiles across configurations, the unread summaries, `test/` files as data of every test) go to **T-0095** for patches and upstream reports.
