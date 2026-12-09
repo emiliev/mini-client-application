@@ -1,0 +1,221 @@
+==> Task T-0093, role engineer, project <tmp>
+==> Evidence dir: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e
+==> Creating simulator mc-T-0093-engineer-66583 (iPhone 17 Pro, iOS 26.2)
+SIMULATOR_NAME=mc-T-0093-engineer-66583
+SIMULATOR_UDID=9E2896B3-98E0-45C9-9738-7279BEE51609
+SIMULATOR_CREATED_AT=1796809122
+==> Booting 9E2896B3-98E0-45C9-9738-7279BEE51609
+==> Booted in 20 s
+==> Running target 1/24: integration_test/analytics_screens_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/analytics_screens_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-analytics_screens_test.log
+==>   screenshot 01_home.png (downscaled from 1206x2622)
+==>   screenshot 02_characters_list.png (downscaled from 1206x2622)
+==>   screenshot 03_back_to_home.png (downscaled from 1206x2622)
+==> PASS integration_test/analytics_screens_test.dart (76 s)
+==> Running target 2/24: integration_test/auth_signin_journey_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/auth_signin_journey_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-auth_signin_journey_test.log
+==>   screenshot 70_home_signed_out.png (downscaled from 1206x2622)
+==>   screenshot 71_sign_in_form.png (downscaled from 1206x2622)
+==>   screenshot 72_home_signed_in.png (downscaled from 1206x2622)
+==>   screenshot 73_favourite_saved.png (downscaled from 1206x2622)
+==>   screenshot 74_home_signed_out_again.png (downscaled from 1206x2622)
+==>   screenshot 75_cold_link_sign_in.png (downscaled from 1206x2622)
+==>   screenshot 76_editor_after_sign_in.png (downscaled from 1206x2622)
+==>   screenshot 77_back_to_home.png (downscaled from 1206x2622)
+==> PASS integration_test/auth_signin_journey_test.dart (42 s)
+==> Running target 3/24: integration_test/character_details_deeplink_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/character_details_deeplink_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-character_details_deeplink_test.log
+==>   screenshot 55_deep_link_character_details.png (downscaled from 1206x2622)
+==>   screenshot 55b_back_from_details_is_list.png (downscaled from 1206x2622)
+==>   screenshot 55c_back_from_list_is_home.png (downscaled from 1206x2622)
+==> PASS integration_test/character_details_deeplink_test.dart (36 s)
+==> Running target 4/24: integration_test/characters_deeplink_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/characters_deeplink_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-characters_deeplink_test.log
+==>   screenshot 05_deep_link_characters.png (downscaled from 1206x2622)
+==>   screenshot 05b_back_from_characters_is_home.png (downscaled from 1206x2622)
+==> PASS integration_test/characters_deeplink_test.dart (32 s)
+==> Running target 5/24: integration_test/characters_journey_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/characters_journey_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-characters_journey_test.log
+e2e_ios: warning: screenshot 01_home.png from integration_test/characters_journey_test.dart clashes with an earlier one; saving it as characters_journey_test-01_home.png
+==>   screenshot characters_journey_test-01_home.png (downscaled from 1206x2622)
+e2e_ios: warning: screenshot 02_characters_list.png from integration_test/characters_journey_test.dart clashes with an earlier one; saving it as characters_journey_test-02_characters_list.png
+==>   screenshot characters_journey_test-02_characters_list.png (downscaled from 1206x2622)
+==>   screenshot 03_preview.png (downscaled from 1206x2622)
+==>   screenshot 04_profile_top.png (downscaled from 1206x2622)
+==>   screenshot 05_profile_comics.png (downscaled from 1206x2622)
+==>   screenshot 06_comic_page.png (downscaled from 1206x2622)
+==>   screenshot 07_back_to_profile.png (downscaled from 1206x2622)
+==>   screenshot 08_back_to_preview.png (downscaled from 1206x2622)
+==> PASS integration_test/characters_journey_test.dart (47 s)
+==> Running target 6/24: integration_test/characters_link_after_flow_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/characters_link_after_flow_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-characters_link_after_flow_test.log
+==>   screenshot 06_link_after_flow.png (downscaled from 1206x2622)
+==> PASS integration_test/characters_link_after_flow_test.dart (30 s)
+==> Running target 7/24: integration_test/characters_search_deeplink_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/characters_search_deeplink_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-characters_search_deeplink_test.log
+==>   screenshot 97_deep_link_characters_search.png (downscaled from 1206x2622)
+==>   screenshot 98_back_from_search_is_list.png (downscaled from 1206x2622)
+==>   screenshot 99_link_to_running_app_characters_search.png (downscaled from 1206x2622)
+==> PASS integration_test/characters_search_deeplink_test.dart (40 s)
+==> Running target 8/24: integration_test/characters_search_journey_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/characters_search_journey_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-characters_search_journey_test.log
+==>   screenshot 90_characters_list_with_search_action.png (downscaled from 1206x2622)
+==>   screenshot 91_search_opened.png (downscaled from 1206x2622)
+==>   screenshot 92_search_results_name_order.png (downscaled from 1206x2622)
+==>   screenshot 93_search_results_sorted_z_to_a.png (downscaled from 1206x2622)
+==>   screenshot 94_profile_from_search.png (downscaled from 1206x2622)
+==>   screenshot 95_back_to_search.png (downscaled from 1206x2622)
+==>   screenshot 96_back_to_list.png (downscaled from 1206x2622)
+==> PASS integration_test/characters_search_journey_test.dart (45 s)
+==> Running target 9/24: integration_test/comic_deeplink_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/comic_deeplink_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-comic_deeplink_test.log
+==>   screenshot 18_deep_link_comic.png (downscaled from 1206x2622)
+==>   screenshot 18b_back_from_comic_is_home.png (downscaled from 1206x2622)
+==>   screenshot 19_link_to_running_app_comic.png (downscaled from 1206x2622)
+==>   screenshot 20_bad_comic_link_not_found.png (downscaled from 1206x2622)
+==> PASS integration_test/comic_deeplink_test.dart (37 s)
+==> Running target 10/24: integration_test/comics_journey_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/comics_journey_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-comics_journey_test.log
+==>   screenshot 10_home.png (downscaled from 1206x2622)
+==>   screenshot 11_characters_list.png (downscaled from 1206x2622)
+==>   screenshot 12_preview_related_comics.png (downscaled from 1206x2622)
+==>   screenshot 13_comic_page.png (downscaled from 1206x2622)
+==>   screenshot 14_sign_in_form.png (downscaled from 1206x2622)
+==>   screenshot 15_favourite_saved.png (downscaled from 1206x2622)
+==>   screenshot 16_comic_cast.png (downscaled from 1206x2622)
+==>   screenshot 17_cast_member_profile.png (downscaled from 1206x2622)
+==> PASS integration_test/comics_journey_test.dart (77 s)
+==> Running target 11/24: integration_test/not_found_cold_bad_comic_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/not_found_cold_bad_comic_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-not_found_cold_bad_comic_test.log
+==>   screenshot 62_cold_bad_comic_not_found.png (downscaled from 1206x2622)
+==>   screenshot 62b_cold_bad_comic_go_home.png (downscaled from 1206x2622)
+==> PASS integration_test/not_found_cold_bad_comic_test.dart (46 s)
+==> Running target 12/24: integration_test/not_found_cold_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/not_found_cold_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-not_found_cold_test.log
+==>   screenshot 60_cold_nope_not_found.png (downscaled from 1206x2622)
+==>   screenshot 60b_cold_nope_back_is_home.png (downscaled from 1206x2622)
+==>   screenshot 61_running_bad_comic_not_found.png (downscaled from 1206x2622)
+==>   screenshot 61b_running_go_home.png (downscaled from 1206x2622)
+==> PASS integration_test/not_found_cold_test.dart (47 s)
+==> Running target 13/24: integration_test/reading_list_deeplink_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/reading_list_deeplink_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-reading_list_deeplink_test.log
+==>   screenshot 36b_guard_sign_in_form.png (downscaled from 1206x2622)
+==>   screenshot 37_deep_link_new_list.png (downscaled from 1206x2622)
+==>   screenshot 37b_back_from_new_list_is_home.png (downscaled from 1206x2622)
+==>   screenshot 37c_editor_after_link_replaced_it.png (downscaled from 1206x2622)
+==>   screenshot 38_link_edit_list.png (downscaled from 1206x2622)
+==> PASS integration_test/reading_list_deeplink_test.dart (39 s)
+==> Running target 14/24: integration_test/reading_list_journey_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/reading_list_journey_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-reading_list_journey_test.log
+==>   screenshot 30_home_new_reading_list.png (downscaled from 1206x2622)
+==>   screenshot 31_sign_in_form.png (downscaled from 1206x2622)
+==>   screenshot 32_step1_blocked.png (downscaled from 1206x2622)
+==>   screenshot 33_step1_details.png (downscaled from 1206x2622)
+==>   screenshot 34_step2_comics.png (downscaled from 1206x2622)
+==>   screenshot 35_step3_review.png (downscaled from 1206x2622)
+==>   screenshot 36_home_list_created.png (downscaled from 1206x2622)
+==> PASS integration_test/reading_list_journey_test.dart (42 s)
+==> Running target 15/24: integration_test/search_deeplink_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/search_deeplink_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-search_deeplink_test.log
+==>   screenshot 36_deep_link_search.png (downscaled from 1206x2622)
+==>   screenshot 36b_back_from_search_is_home.png (downscaled from 1206x2622)
+==>   screenshot 37_link_to_running_app_search.png (downscaled from 1206x2622)
+==> PASS integration_test/search_deeplink_test.dart (39 s)
+==> Running target 16/24: integration_test/search_journey_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/search_journey_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-search_journey_test.log
+==>   screenshot 30_home_search_entry.png (downscaled from 1206x2622)
+==>   screenshot 31_search_opened.png (downscaled from 1206x2622)
+==>   screenshot 32_search_results_grouped.png (downscaled from 1206x2622)
+==>   screenshot 33_search_comics_chip.png (downscaled from 1206x2622)
+==>   screenshot 34_comic_from_search.png (downscaled from 1206x2622)
+==>   screenshot 35_recent_searches.png (downscaled from 1206x2622)
+==> PASS integration_test/search_journey_test.dart (50 s)
+==> Running target 17/24: integration_test/settings_deeplink_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/settings_deeplink_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-settings_deeplink_test.log
+==>   screenshot 68_deep_link_settings.png (downscaled from 1206x2622)
+==>   screenshot 68b_back_from_appearance_is_settings.png (downscaled from 1206x2622)
+==>   screenshot 68c_back_from_settings_is_home.png (downscaled from 1206x2622)
+==> PASS integration_test/settings_deeplink_test.dart (36 s)
+==> Running target 18/24: integration_test/settings_journey_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/settings_journey_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-settings_journey_test.log
+==>   screenshot 59_settings_index.png (downscaled from 1206x2622)
+==>   screenshot 60_settings_appearance.png (downscaled from 1206x2622)
+==>   screenshot 61_settings_dark.png (downscaled from 1206x2622)
+==>   screenshot 61b_settings_index_dark.png (downscaled from 1206x2622)
+==>   screenshot 62_home_dark.png (downscaled from 1206x2622)
+==>   screenshot 63_characters_dark.png (downscaled from 1206x2622)
+==>   screenshot 64_relaunched_still_dark.png (downscaled from 1206x2622)
+==> PASS integration_test/settings_journey_test.dart (42 s)
+==> Running target 19/24: integration_test/settings_signed_in_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/settings_signed_in_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-settings_signed_in_test.log
+==>   screenshot 65_sync_sign_in_form.png (downscaled from 1206x2622)
+==>   screenshot 66_signed_in_light_synced.png (downscaled from 1206x2622)
+==>   screenshot 67_relaunched_still_light.png (downscaled from 1206x2622)
+==> PASS integration_test/settings_signed_in_test.dart (41 s)
+==> Running target 20/24: integration_test/store_category_deeplink_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/store_category_deeplink_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-store_category_deeplink_test.log
+==>   screenshot 48_deep_link_category.png (downscaled from 1206x2622)
+==>   screenshot 48b_back_from_category_is_store.png (downscaled from 1206x2622)
+==>   screenshot 48c_back_from_store_is_home.png (downscaled from 1206x2622)
+==> PASS integration_test/store_category_deeplink_test.dart (38 s)
+==> Running target 21/24: integration_test/store_deeplink_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/store_deeplink_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-store_deeplink_test.log
+==>   screenshot 47_deep_link_store.png (downscaled from 1206x2622)
+==>   screenshot 47b_back_from_store_is_home.png (downscaled from 1206x2622)
+==> PASS integration_test/store_deeplink_test.dart (31 s)
+==> Running target 22/24: integration_test/store_journey_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/store_journey_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-store_journey_test.log
+==>   screenshot 40_home_store_entry.png (downscaled from 1206x2622)
+==>   screenshot 41_store_sections.png (downscaled from 1206x2622)
+==>   screenshot 42_store_lower_sections.png (downscaled from 1206x2622)
+==>   screenshot 43_comic_from_deal.png (downscaled from 1206x2622)
+==>   screenshot 44_back_to_store.png (downscaled from 1206x2622)
+==>   screenshot 45_category_heroes.png (downscaled from 1206x2622)
+==>   screenshot 46_category_page_two.png (downscaled from 1206x2622)
+==> PASS integration_test/store_journey_test.dart (47 s)
+==> Running target 23/24: integration_test/trivia_deeplink_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/trivia_deeplink_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-trivia_deeplink_test.log
+==>   screenshot 67_deep_link_round.png (downscaled from 1206x2622)
+==>   screenshot 68_deep_link_results.png (downscaled from 1206x2622)
+==>   screenshot 68b_back_from_round_is_setup.png (downscaled from 1206x2622)
+==>   screenshot 68c_back_from_setup_is_home.png (downscaled from 1206x2622)
+==> PASS integration_test/trivia_deeplink_test.dart (58 s)
+==> Running target 24/24: integration_test/trivia_journey_test.dart
+==>   $ fvm flutter drive --driver=test_driver/integration_test.dart --target=integration_test/trivia_journey_test.dart -d 9E2896B3-98E0-45C9-9738-7279BEE51609
+==>   log: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-trivia_journey_test.log
+==>   screenshot 60_home_trivia_entry.png (downscaled from 1206x2622)
+==>   screenshot 61_setup_characters_hard.png (downscaled from 1206x2622)
+==>   screenshot 62_question_1.png (downscaled from 1206x2622)
+==>   screenshot 63_question_4_timed_out.png (downscaled from 1206x2622)
+==>   screenshot 64_question_2_revealed.png (downscaled from 1206x2622)
+==>   screenshot 65_results.png (downscaled from 1206x2622)
+==>   screenshot 66_results_charts.png (downscaled from 1206x2622)
+==> PASS integration_test/trivia_journey_test.dart (61 s)
+==> Summary: <home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/documents/evidence/T-0093/e2e/e2e-summary.md
+==> RESULT: PASS (24 target(s))
+==> Deleted simulator mc-T-0093-engineer-66583 (9E2896B3-98E0-45C9-9738-7279BEE51609)
+SIMULATOR_DELETED_AT=1796810246
+rc=0

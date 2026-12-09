@@ -1,0 +1,57 @@
+.................................s..............................SERIES FAILURE in series:B1: boom
+FAILED cell groups: series:B1
+..........................staging_ab: no first-party outputs under /var/folders/fj/1dh73k217x5gx70k2qwdlzr80000gn/T/mc-perf-T-0084-uvrars1f/empty/execroot/_main/bazel-out (app, feature, utility)
+......REFUSED: timed runs build a private clone: add --tree <git ref> (e.g. --tree origin/main)
+.REFUSED: the A/B cell needs a base ref: use `run_matrix.py ab --run-id ID --base REF [--head REF]`, not `run --cells ab`
+........................................................................
+----------------------------------------------------------------------
+Ran 169 tests in 61.632s
+
+OK (skipped=1)
+{
+ "compared": 2,
+ "differing": 1,
+ "differing_files": [
+  "cfg/bin/utility/u/u.kmod"
+ ],
+ "only_in_1": [],
+ "only_in_2": [],
+ "bundle_sets_match": true,
+ "bundles": {},
+ "differing_unexplained": [
+  "cfg/bin/utility/u/u.kmod"
+ ],
+ "identical": false
+}
+{
+ "compared": 2,
+ "differing": 0,
+ "differing_files": [],
+ "only_in_1": [],
+ "only_in_2": [],
+ "bundle_sets_match": true,
+ "bundles": {},
+ "differing_unexplained": [],
+ "identical": true
+}
+{
+ "compared": 0,
+ "differing": 0,
+ "differing_files": [],
+ "only_in_1": [],
+ "only_in_2": [],
+ "bundle_sets_match": true,
+ "bundles": {},
+ "differing_unexplained": [],
+ "identical": false,
+ "error": "nothing compared"
+}
+tree main = 048b9d43f12d77e54652c8e0f2fd31a2024943ce, clone /var/folders/fj/1dh73k217x5gx70k2qwdlzr80000gn/T/mc-t0089-79pf9s2b/ob-dt-tree/src
+fvm dart pub get --offline: exit 0
+PROBLEM: clone not clean at teardown: ['?? left-behind.txt']
+RESULT: 1 problem(s)
+tree main = 048b9d43f12d77e54652c8e0f2fd31a2024943ce, clone /var/folders/fj/1dh73k217x5gx70k2qwdlzr80000gn/T/mc-t0089-c0mmjk9w/ob-pg-tree/src
+fvm dart pub get --offline: exit 69
+PROBLEM: fvm dart pub get --offline exited 69
+RESULT: 1 problem(s)
+reverted 0 file(s)

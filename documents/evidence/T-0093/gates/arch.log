@@ -1,0 +1,15 @@
+INFO: Invocation ID: 4990c524-1be8-4a69-92c3-011cbeb949ae
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+DEBUG: <tmp> NOTE: Dart toolchain dart uses 3.13.5 requested by the root module, which is older than 3.14.2 requested by a dependency
+Analyzing: target //tool/mc_arch_check:bin (3 packages loaded, 2 targets configured)
+Analyzing: target //tool/mc_arch_check:bin (3 packages loaded, 2 targets configured)
+
+INFO: Analyzed target //tool/mc_arch_check:bin (130 packages loaded, 6313 targets configured, 265 aspect applications).
+INFO: Found 1 target...
+INFO: Elapsed time: 2.101s, Critical Path: 0.05s
+INFO: 1 process: 96 action cache hit, 1 internal.
+INFO: Build completed successfully, 1 total action
+INFO: Running command line: bazel-bin/tool/mc_arch_check/bin
+mc_arch_check: OK (<tmp>

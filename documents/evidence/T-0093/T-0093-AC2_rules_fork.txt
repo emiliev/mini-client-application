@@ -1,0 +1,29 @@
+# T-0093-AC2: rules_fork.sh on the new pins (empty queue), 3ef693a5
+## .bazelrc.user present: no
+
+## check, no local clone (offline: nothing fetched for an empty queue)
+check ai_rules_dart: queue empty, OK
+  (pin format valid; commit, subdir, url tag not verified: no local clone has pin 5bdd71e4f72f)
+check ai_rules_flutter: queue empty, OK
+  (pin format valid; commit, subdir, url tag not verified: no local clone has pin 234c191a826d)
+exit=0
+
+## check, a pin cache with the monorepo and its tags
+check ai_rules_dart: queue empty, OK
+  (pin format valid; commit and subdir present locally; url tag rules_dart-v0.44.0 is the commit)
+check ai_rules_flutter: queue empty, OK
+  (pin format valid; commit and subdir present locally; url tag rules_flutter-v0.49.0 is the commit)
+exit=0
+
+## status
+ai_rules_dart: pin 5bdd71e4f72f, queue 0 patch(es)
+  form: archive_override, remote https://github.com/Mivr/ai_rules_dart.git, module subdir 'rules_dart', strip_prefix 'rules_dart-0.44.0'
+  MODULE.bazel: patches match the queue (names and order)
+  fork: none (run: tool/rules_fork.sh checkout ai_rules_dart)
+  override: none (builds use pin + queue)
+ai_rules_flutter: pin 234c191a826d, queue 0 patch(es)
+  form: archive_override, remote https://github.com/Mivr/ai_rules_dart.git, module subdir 'rules_flutter', strip_prefix 'rules_flutter-0.49.0'
+  MODULE.bazel: patches match the queue (names and order)
+  fork: none (run: tool/rules_fork.sh checkout ai_rules_flutter)
+  override: none (builds use pin + queue)
+exit=0

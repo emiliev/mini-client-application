@@ -1,7 +1,7 @@
 #!/bin/bash
 # T-0093: re-derive gate 13's generator rule kinds and mnemonics from the pinned rules' source
 # (rules_dart-v0.44.0 / rules_flutter-v0.49.0 as fetched into the output base).
-E=<tmp>
+E=/tmp/mc-ob-T-0093-eng/external
 cd "$E" || exit 1
 echo "# gate 13 derivation at rules_dart-v0.44.0 / rules_flutter-v0.49.0"
 echo

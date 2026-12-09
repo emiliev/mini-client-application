@@ -1,6 +1,6 @@
 #!/bin/bash
 # T-0093: gates (a) and (c), before (8da1b00d) vs after (the branch), and (c) against stock Flutter.
-B=<tmp> A=<tmp> S=<tmp>
+B=/tmp/mc-T-0093-before/out; A=/tmp/mc-T-0093-after; S=/tmp/mc-T-0093-stock
 same() { cmp -s "$1" "$2" && echo IDENTICAL || echo DIFFERS; }
 echo "# T-0093-AC3 gate (a): test targets and JUnit cases (every testlogs directory)"
 echo "test targets: $(same "$B/test-targets.txt" "$A/test-targets.txt") ($(wc -l < "$B/test-targets.txt" | tr -d ' ') before, $(wc -l < "$A/test-targets.txt" | tr -d ' ') after)"

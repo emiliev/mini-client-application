@@ -1,6 +1,6 @@
 #!/bin/bash
 # T-0093: why the released macOS pub scanner is killed (exit 137): compare code signatures.
-E=<tmp>
+E=/tmp/mc-ob-T-0093-eng/external
 P="$E/ai_rules_dart++dart+dart_pub_scanner/dartaotruntime"
 echo "== released scanner runtime: $P"
 codesign -dv "$P" 2>&1 | grep -E 'Identifier|flags|Signature|Authority|TeamIdentifier'
@@ -12,7 +12,7 @@ if [[ -n "$S" ]]; then
   codesign -dv "$S" 2>&1 | grep -E 'Identifier|flags|Signature|Authority|TeamIdentifier'
   echo "-- entitlements:"; codesign -d --entitlements - "$S" 2>&1 | tail -8
   echo "-- the released scanner snapshot under the SDK runtime:"
-  "$S" "$E/ai_rules_dart++dart+dart_pub_scanner/scanner" --help > <tmp> 2>&1; echo "rc=$?"; head -3 <tmp>
+  "$S" "$E/ai_rules_dart++dart+dart_pub_scanner/scanner" --help > /tmp/mc-T-0093-scan2.out 2>&1; echo "rc=$?"; head -3 /tmp/mc-T-0093-scan2.out
 fi
 echo
 echo "== the scanner snapshot"
