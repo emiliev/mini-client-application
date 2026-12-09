@@ -22,7 +22,11 @@ dart_analysis_config(
 # `.bazelrc` names it in `--@rules_flutter//flutter:test_assets`. The rule and the flag come from
 # rules patch queue `ai_rules_flutter/0001` (T-0095, upstream draft U-0007); drop this target and
 # the `.bazelrc` line with that patch. `mocktail` is here so that `NOTICES.Z` names every licence a
-# test closure reaches (T-0095 patch1-counts.md).
+# test closure reaches today (T-0095 patch1-counts.md).
+# Accepted drift (T-0095, TL): every test that uses this tree sees this tree's `NOTICES`, not one
+# built from its own closure. A test that reads `LicenseRegistry` or opens `showLicensePage`, or a
+# new licensed dev dependency, would not see its own closure's licences. Such a test opts out by
+# naming a `pubspec`: a test with one bundles its own tree.
 flutter_test_assets(
     name = "test_assets",
     testonly = True,

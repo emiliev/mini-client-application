@@ -32,4 +32,3 @@ The same target passed in the build before and the build after, on the same tree
 
 ## Implications / actions
 - For the TL: dispatch the root cause. A likely first step is `test //feature/discovery/discovery_search:bdd_test --runs_per_test=50 --nocache_test_results` under load (`--local_test_jobs` high, a parallel build), then read what the step waits for before it looks for `discovery_search.history`.
-- Until then, a red merge gate on this target is not evidence against a rules patch: check whether it is this case first.
