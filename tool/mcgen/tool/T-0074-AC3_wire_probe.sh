@@ -9,6 +9,7 @@
 #   2. mcgen gen zz_ld_probe, then mcgen wire, then mcgen buildgen;
 #   3. the same three with --check: up to date (idempotent);
 #   4. bazel build --config=sim //app/mini_client:mini_client_ios;
+#   4b. bazel build --config=lint //... (analysis and format, T-0094);
 #   5. bazel test //... (the generated module, its generated wiring group,
 #      and //app/mini_client:catalogue_test, which opens the new flow from
 #      /catalogue);
@@ -71,6 +72,10 @@ rm -f "$before"
 
 step "bazel build --config=sim //app/mini_client:mini_client_ios" \
   cbz build --config=sim //app/mini_client:mini_client_ios
+# T-0094: `bazel test` no longer runs the analysis and format aspects; the lint
+# gate does, over every target (the generated module's tests included).
+step "bazel build --config=lint //..." \
+  cbz build --lockfile_mode=error --config=lint //...
 step "bazel test --lockfile_mode=error //..." \
   cbz test --lockfile_mode=error --test_output=errors //...
 results="$(plain "$log")"

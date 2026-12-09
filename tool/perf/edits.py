@@ -424,7 +424,66 @@ def _corpus():
         ["B3", "B4"],
         {"test": test, "lint": _lint(test)},
         probe="BDD shim granularity", regen=[F_DIR])
+    _t0094(E)
     return E
+
+
+def _test_only(src, lo_extra=()):
+    """Test-config bounds for the T-0094 edits: the owners' own actions and the tests listing the
+    file (lo), every test whose closure contains it (hi). These edits are judged against the floor
+    and ideal baselines of tool/perf/edit_baselines.py, not against K4 bounds files."""
+    lo = _own(src) + [("TR", direct_tests(src))] + list(lo_extra)
+    return {"test": {"lo": lo, "hi": lo + _t_hi(src)}}
+
+
+def _t0094(E):
+    """T-0094 step 1: the edit matrix of the test-speed brief, beyond E01 to E13 (B3 only)."""
+    # E20 / E21: a mid-level utility's body and API (mc_paging: ~170 tests, between the leaves and
+    # mc_prelude).
+    src = "//utility/mc_paging:lib/src/paging_controller.dart"
+    E["E20"] = Edit(
+        "E20", "mid body", "utility/mc_paging/lib/src/paging_controller.dart",
+        [Replace("    _disposed = true;\n    _generation++;\n",
+                 "    _disposed = true;\n    assert('mc-perf E20 v{k}'.isNotEmpty);\n    _generation++;\n")],
+        ["B3"], _test_only(src), probe="cut-off one level down")
+    E["E21"] = Edit(
+        "E21", "mid API", "utility/mc_paging/lib/src/paging_controller.dart",
+        [Insert("  PagedState<T> get state => _state;\n",
+                "\n  /// mc-perf E21 variant {k}.\n  int get mcPerfV{k} => _generation;\n")],
+        ["B3"], _test_only(src), probe="API fan-out one level down")
+    # E22: a fixture data file. The fixture data are Dart (generated per domain); a trailing
+    # comment changes the file and nothing it computes, so it measures the floor and the cut-off.
+    src = "//utility/mc_fixtures_identity:lib/src/generated/generated.dart"
+    E["E22"] = Edit(
+        "E22", "fixture data", "utility/mc_fixtures_identity/lib/src/generated/generated.dart",
+        [Append("// mc-perf E22 v{k}\n")], ["B3"], _test_only(src), probe="fixture fan-out")
+    # E23: a test utility (mc_test_utils, linked by ~230 tests).
+    src = "//utility/mc_test_utils:lib/src/test_flags.dart"
+    E["E23"] = Edit(
+        "E23", "test utility", "utility/mc_test_utils/lib/src/test_flags.dart",
+        [Insert("  void set(String key, Object? raw) {\n",
+                "    assert('mc-perf E23 v{k}'.isNotEmpty);\n")],
+        ["B3"], _test_only(src), probe="test-utility fan-out")
+    # E24: one BDD step (mc_test_steps, every BDD suite).
+    src = "//utility/mc_test_steps:lib/src/interaction/i_cancel_the_dialog.dart"
+    E["E24"] = Edit(
+        "E24", "test step", "utility/mc_test_steps/lib/src/interaction/i_cancel_the_dialog.dart",
+        [Insert("Future<void> iCancelTheDialog(WidgetTester tester) async {\n",
+                "  assert('mc-perf E24 v{k}'.isNotEmpty);\n")],
+        ["B3"], _test_only(src), probe="step-library granularity")
+    # E25: a wiring package's body (universe_wiring: a navigator).
+    src = "//app/wiring/universe_wiring:lib/src/navigators/characters_list_navigator_impl.dart"
+    E["E25"] = Edit(
+        "E25", "wiring body", "app/wiring/universe_wiring/lib/src/navigators/"
+                              "characters_list_navigator_impl.dart",
+        [Insert("  void openCharacter(CharacterId id) {\n",
+                "    assert('mc-perf E25 v{k}'.isNotEmpty);\n")],
+        ["B3"], _test_only(src), probe="wiring fan-out")
+    # E26: a BUILD file (a comment): analysis only; no action key should change.
+    E["E26"] = Edit(
+        "E26", "BUILD file", F_DIR + "/BUILD.bazel", [Append("# mc-perf E26 v{k}\n")], ["B3"],
+        {"test": {"lo": [("TR", direct_tests(fsrc("BUILD.bazel")))], "hi": [("TR", tests_of(F))]}},
+        probe="re-analysis only")
 
 
 EDITS = _corpus()

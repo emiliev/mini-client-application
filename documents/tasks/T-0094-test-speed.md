@@ -48,4 +48,30 @@ Each change is measured before and after with the `ab` mode on a quiet machine, 
 - **T-0094-AC7:** the finding; upstream drafts for rules-side issues.
 
 ## Log
+- 2026-12-09 (Engineer, step 1; untimed, counts only, with T-0093 building alongside): tools and analysis on the current pins (`8da1b00d`, code-identical to `f35ec4eb`). Summary, numbers and the ranked candidate list: [step1-summary.md](../evidence/T-0094/step1-summary.md).
+  - **Tools (AC1)**, each with `test_T_0094_AC1_*` tests in `tool/perf/tests/test_t0094_ac1.py`:
+    - `tool/perf/test_anatomy.py`: the kernel anatomy, from the exec log;
+    - `tool/perf/blast_radius.py`: per-package and per-file radii, from `bazel query`;
+    - `tool/perf/edit_baselines.py`: the edit matrix against the floor and the ideal;
+    - `tool/ci/affected_tests.sh`, with its logic in `tool/perf/affected.py`.
+  - **New edits** E20 to E26 join the B3 series: a mid-level utility's body and API, a fixture source, a test utility, a test step, a wiring package, a BUILD file.
+  - **Headline:**
+    - a clean `test //...` is 4,454 spawns: 27 % analysis aspect, 49 % per-test actions;
+    - 683 of the 686 `FlutterAssets` and `FlutterExtractLibraryTags` actions are byte-identical repeats;
+    - every link stages the whole Dart SDK (232 MiB);
+    - 25 of 153 packages each re-run more than half of all tests;
+    - the outline cut-off works (body edits recompile one library), but every test in the floor re-links;
+    - re-runs match the import graph's ideal, except where data or the `test/` runfiles widen them;
+    - no measured re-run falls outside the floor.
+  - No BUILD, macro, `.bazelrc` or product code was changed.
+- 2026-12-09 (Engineer): step 1 review fixes.
+  - `affected.py` lists a moved file under both packages (`--no-renames`).
+  - `test_anatomy.py` reads the variant from the output's base name only; only the per-row variant labels change (11 pure-Dart tests and a few external and tool spawns move from flutter to dart).
+  - `tool/perf/junit_cases.py` collects and compares the test-case set from every testlogs directory.
+- 2026-12-09 (Engineer): **OPT 1, analysis off the test path** (`28236c62`).
+  - **Change:** `.bazelrc` drops `test --output_groups=+dart_analyze,+dart_format`. The lint gate (`--config=lint //...`, CI gate 3, the TL merge gate) keeps the aspect for every target, and `bazel test --config=lint` gives both in one invocation. The two `mcgen` probes (`T-0074-AC3`, `T-0079-AC2`), which relied on `test` to analyse generated tests, run lint themselves. `ci.sh`, `tl_merge_gates.sh`, `wave.sh`, `tool/e2e` and the READMEs needed no change: they either run lint already or don't describe the old default.
+  - **Counts:** a clean `test //...` goes from 4,454 to 3,539 spawns (−20.5 %). E01, E03 and E20 are unchanged (body edits never re-ran analysis). The 285 analyzer summaries still run, read by nothing but each other: new rules-side candidate 11. [Counts](../evidence/T-0094/opt1-counts.md), [seeded errors still fail lint](../evidence/T-0094/opt1-lint-seeds.md). The merge gates are green.
+  - **Proposed for the TL** (files I don't edit):
+    - plan 03 §1.4 still shows `test --aspects=…` "Analysis + format under test"; it should read as in `.bazelrc` now;
+    - `CLAUDE.md`, Verification, could add: "`bazel test` runs no analysis or format check; the lint step does (`build --config=lint //...`), so run both before a handoff."
 - 2026-12-09: Created and dispatched (TL). The one timed window of T-0089 that completed (old rules against `rules_dart-v0.38.0`: the app build and lint about half the time, F-0089) did not reach the test build; this task takes it up.
