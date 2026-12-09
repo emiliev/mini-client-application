@@ -19,12 +19,14 @@ common --lockfile_mode=update
 build  --incompatible_strict_action_env
 common --disk_cache=~/.cache/mc-bazel/disk          # shared across fleet worktrees (P5 C9 accepted)
 common --repository_cache=~/.cache/mc-bazel/repo
-# Analysis + format under test [rules_dart §13]. The aspect is attached once, for
-# every command that inherits `build`, so `test --config=lint` can't add it twice
+# Analysis + format [rules_dart §13]. The aspect is attached once, for every
+# command that inherits `build`, so `test --config=lint` can't add it twice
 # (Bazel refuses a duplicate aspect). It creates actions only when its output
-# groups are requested: always under `test`, and under `build --config=lint`.
+# groups are requested: under `--config=lint` (CI gate 3, the TL merge gate's
+# lint step), which covers every target, tests included. `bazel test` alone no
+# longer runs it (T-0094: 1,199 of 4,454 spawns of a clean `test //...`); for
+# both in one invocation: `bazel test --config=lint //...`.
 build --aspects=@rules_dart//dart:analyze.bzl%dart_analyze
-test --output_groups=+dart_analyze,+dart_format
 common --@rules_dart//dart:analysis_config=//:analysis_config
 test --flaky_test_attempts=1 --test_output=errors   # ADR-0006 §4; P5 owns the test:* configs
 test --local_test_jobs=8

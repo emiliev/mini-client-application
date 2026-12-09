@@ -1,0 +1,3305 @@
+{
+ "cross_package_file_deps": [
+  [
+   "utility/mc_fixtures_editorial",
+   1
+  ]
+ ],
+ "files": {
+  "BUILD file": {
+   "files": 0,
+   "max": 0,
+   "median": 0,
+   "worst": []
+  },
+  "app test": {
+   "files": 19,
+   "max": 15,
+   "median": 1,
+   "worst": [
+    [
+     "//app/mini_client:test/feature/app_screens.feature",
+     15
+    ],
+    [
+     "//app/mini_client:test/trivia_route_test.dart",
+     1
+    ],
+    [
+     "//app/mini_client:test/store_route_test.dart",
+     1
+    ],
+    [
+     "//app/mini_client:test/sign_in_guard_app_test.dart",
+     1
+    ],
+    [
+     "//app/mini_client:test/settings_route_test.dart",
+     1
+    ],
+    [
+     "//app/mini_client:test/search_route_test.dart",
+     1
+    ],
+    [
+     "//app/mini_client:test/reading_list_route_test.dart",
+     1
+    ],
+    [
+     "//app/mini_client:test/not_found_test.dart",
+     1
+    ],
+    [
+     "//app/mini_client:test/links_after_flow_test.dart",
+     1
+    ],
+    [
+     "//app/mini_client:test/feature/util/app_env.dart",
+     1
+    ],
+    [
+     "//app/mini_client:test/feature/step/i_open_the_app.dart",
+     1
+    ],
+    [
+     "//app/mini_client:test/feature/bdd_test_main.dart",
+     1
+    ]
+   ]
+  },
+  "barrel": {
+   "files": 131,
+   "max": 343,
+   "median": 21,
+   "worst": [
+    [
+     "//utility/mc_mocked_backend:lib/mc_mocked_backend.dart",
+     343
+    ],
+    [
+     "//utility/mc_di:lib/mc_di.dart",
+     342
+    ],
+    [
+     "//utility/mc_media:lib/mc_media.dart",
+     332
+    ],
+    [
+     "//utility/mc_prelude:lib/mc_prelude.dart",
+     331
+    ],
+    [
+     "//utility/mc_monitoring:lib/mc_monitoring.dart",
+     327
+    ],
+    [
+     "//utility/mc_storage:lib/mc_storage.dart",
+     326
+    ],
+    [
+     "//utility/mc_api_errors:lib/mc_api_errors.dart",
+     323
+    ],
+    [
+     "//utility/mc_config:lib/mc_config.dart",
+     321
+    ],
+    [
+     "//utility/mc_api_client:lib/mc_api_client.dart",
+     314
+    ],
+    [
+     "//utility/mc_ds_tokens:lib/mc_ds_tokens.dart",
+     308
+    ],
+    [
+     "//utility/mc_ds_theme:lib/mc_ds_theme.dart",
+     307
+    ],
+    [
+     "//utility/mc_ds_layout:lib/mc_ds_layout.dart",
+     304
+    ]
+   ]
+  },
+  "fixture data": {
+   "files": 179,
+   "max": 259,
+   "median": 219,
+   "worst": [
+    [
+     "//utility/mc_fixtures_identity:lib/src/handlers/tokens.dart",
+     259
+    ],
+    [
+     "//utility/mc_fixtures_identity:lib/src/handlers/preferences_handlers.dart",
+     259
+    ],
+    [
+     "//utility/mc_fixtures_identity:lib/src/handlers/identity_handlers.dart",
+     259
+    ],
+    [
+     "//utility/mc_fixtures_identity:lib/src/generated/generated.dart",
+     259
+    ],
+    [
+     "//utility/mc_fixtures_identity:lib/src/generated/favourite_kinds.dart",
+     259
+    ],
+    [
+     "//utility/mc_fixtures_identity:lib/src/generated/avatars.dart",
+     259
+    ],
+    [
+     "//utility/mc_fixtures_identity:lib/src/generated/alerts.dart",
+     259
+    ],
+    [
+     "//utility/mc_fixtures_identity:lib/src/generated/achievements.dart",
+     259
+    ],
+    [
+     "//utility/mc_fixtures_identity:lib/src/fixture_sets.dart",
+     259
+    ],
+    [
+     "//utility/mc_fixtures_identity:lib/src/domain.dart",
+     259
+    ],
+    [
+     "//utility/mc_fixtures_identity:lib/src/data/users.dart",
+     259
+    ],
+    [
+     "//utility/mc_fixtures_identity:lib/mc_fixtures_identity.dart",
+     259
+    ]
+   ]
+  },
+  "pubspec.yaml": {
+   "files": 145,
+   "max": 308,
+   "median": 21,
+   "worst": [
+    [
+     "//utility/mc_ds_tokens:pubspec.yaml",
+     308
+    ],
+    [
+     "//utility/mc_ds_theme:pubspec.yaml",
+     307
+    ],
+    [
+     "//utility/mc_ds_layout:pubspec.yaml",
+     304
+    ],
+    [
+     "//utility/mc_ds_buttons:pubspec.yaml",
+     297
+    ],
+    [
+     "//utility/mc_ds_feedback:pubspec.yaml",
+     283
+    ],
+    [
+     "//utility/mc_l10n_core:pubspec.yaml",
+     262
+    ],
+    [
+     "//utility/mc_feature_flow:pubspec.yaml",
+     261
+    ],
+    [
+     "//third_party/flow_builder:pubspec.yaml",
+     261
+    ],
+    [
+     "//utility/mc_analytics:pubspec.yaml",
+     257
+    ],
+    [
+     "//utility/mc_ds_navigation:pubspec.yaml",
+     249
+    ],
+    [
+     "//utility/mc_ds_media:pubspec.yaml",
+     240
+    ],
+    [
+     "//utility/mc_test_utils:pubspec.yaml",
+     227
+    ]
+   ]
+  },
+  "test step": {
+   "files": 55,
+   "max": 109,
+   "median": 109,
+   "worst": [
+    [
+     "//utility/mc_test_steps:lib/src/storage_io.dart",
+     109
+    ],
+    [
+     "//utility/mc_test_steps:lib/src/interaction/i_type_one_character_at_a_time.dart",
+     109
+    ],
+    [
+     "//utility/mc_test_steps:lib/src/interaction/i_type.dart",
+     109
+    ],
+    [
+     "//utility/mc_test_steps:lib/src/interaction/i_tap_twice_in_quick_succession.dart",
+     109
+    ],
+    [
+     "//utility/mc_test_steps:lib/src/interaction/i_tap_the_icon_button.dart",
+     109
+    ],
+    [
+     "//utility/mc_test_steps:lib/src/interaction/i_tap.dart",
+     109
+    ],
+    [
+     "//utility/mc_test_steps:lib/src/interaction/i_swipe_back.dart",
+     109
+    ],
+    [
+     "//utility/mc_test_steps:lib/src/interaction/i_pull_to_refresh.dart",
+     109
+    ],
+    [
+     "//utility/mc_test_steps:lib/src/interaction/i_press_search_on_the_keyboard.dart",
+     109
+    ],
+    [
+     "//utility/mc_test_steps:lib/src/interaction/i_confirm_the_dialog.dart",
+     109
+    ],
+    [
+     "//utility/mc_test_steps:lib/src/interaction/i_choose_in_the_sheet.dart",
+     109
+    ],
+    [
+     "//utility/mc_test_steps:lib/src/interaction/i_cancel_the_dialog.dart",
+     109
+    ]
+   ]
+  },
+  "test utility": {
+   "files": 9,
+   "max": 227,
+   "median": 227,
+   "worst": [
+    [
+     "//utility/mc_test_utils:lib/src/test_flags.dart",
+     227
+    ],
+    [
+     "//utility/mc_test_utils:lib/src/test_container.dart",
+     227
+    ],
+    [
+     "//utility/mc_test_utils:lib/src/session.dart",
+     227
+    ],
+    [
+     "//utility/mc_test_utils:lib/src/mocks.dart",
+     227
+    ],
+    [
+     "//utility/mc_test_utils:lib/src/init_flow.dart",
+     227
+    ],
+    [
+     "//utility/mc_test_utils:lib/src/golden.dart",
+     227
+    ],
+    [
+     "//utility/mc_test_utils:lib/src/fixture_assets.dart",
+     227
+    ],
+    [
+     "//utility/mc_test_utils:lib/src/backend_harness.dart",
+     227
+    ],
+    [
+     "//utility/mc_test_utils:lib/mc_test_utils.dart",
+     227
+    ]
+   ]
+  },
+  "wiring": {
+   "files": 194,
+   "max": 44,
+   "median": 17,
+   "worst": [
+    [
+     "//app/wiring/app_core:lib/testing.dart",
+     44
+    ],
+    [
+     "//app/wiring/app_core:lib/src/testing/sign_in_stand_in.dart",
+     44
+    ],
+    [
+     "//app/wiring/app_core:lib/src/sign_in/sign_in_request.dart",
+     44
+    ],
+    [
+     "//app/wiring/app_core:lib/src/shell/route_probe.dart",
+     44
+    ],
+    [
+     "//app/wiring/app_core:lib/src/shell/mc_app.dart",
+     44
+    ],
+    [
+     "//app/wiring/app_core:lib/src/shell/error_hooks.dart",
+     44
+    ],
+    [
+     "//app/wiring/app_core:lib/src/shell/app_appearance.dart",
+     44
+    ],
+    [
+     "//app/wiring/app_core:lib/src/sandbox/stub_page.dart",
+     44
+    ],
+    [
+     "//app/wiring/app_core:lib/src/router/router_ref.dart",
+     44
+    ],
+    [
+     "//app/wiring/app_core:lib/src/router/router_observers.dart",
+     44
+    ],
+    [
+     "//app/wiring/app_core:lib/src/router/route_nesting.dart",
+     44
+    ],
+    [
+     "//app/wiring/app_core:lib/src/router/flow_results.dart",
+     44
+    ]
+   ]
+  }
+ },
+ "histogram": {
+  "<=1%": 12,
+  "<=20%": 10,
+  "<=5%": 94,
+  "<=50%": 12,
+  ">50%": 25
+ },
+ "median_tests": 21,
+ "packages": 153,
+ "rows": [
+  {
+   "dependent_packages": 68,
+   "direct": 161,
+   "own_tests": 1,
+   "package": "utility/mc_mocked_backend",
+   "tests": 343,
+   "top_carriers": [
+    [
+     "utility/mc_fixtures_identity",
+     258
+    ],
+    [
+     "utility/mc_fixtures_characters",
+     230
+    ],
+    [
+     "utility/mc_test_utils",
+     227
+    ],
+    [
+     "utility/mc_fixtures_comics",
+     201
+    ],
+    [
+     "utility/mc_test_steps",
+     109
+    ]
+   ],
+   "transitive": 182
+  },
+  {
+   "dependent_packages": 110,
+   "direct": 201,
+   "own_tests": 2,
+   "package": "utility/mc_di",
+   "tests": 342,
+   "top_carriers": [
+    [
+     "utility/mc_monitoring",
+     326
+    ],
+    [
+     "utility/mc_storage",
+     325
+    ],
+    [
+     "utility/mc_config",
+     321
+    ],
+    [
+     "utility/mc_api_client",
+     313
+    ],
+    [
+     "utility/mc_event_bus",
+     274
+    ]
+   ],
+   "transitive": 141
+  },
+  {
+   "dependent_packages": 65,
+   "direct": 168,
+   "own_tests": 3,
+   "package": "utility/mc_media",
+   "tests": 332,
+   "top_carriers": [
+    [
+     "utility/mc_fixtures_identity",
+     258
+    ],
+    [
+     "utility/mc_ds_media",
+     240
+    ],
+    [
+     "utility/mc_fixtures_characters",
+     230
+    ],
+    [
+     "utility/mc_fixtures_media",
+     219
+    ],
+    [
+     "utility/mc_fixtures_comics",
+     201
+    ]
+   ],
+   "transitive": 164
+  },
+  {
+   "dependent_packages": 86,
+   "direct": 35,
+   "own_tests": 1,
+   "package": "utility/mc_prelude",
+   "tests": 331,
+   "top_carriers": [
+    [
+     "utility/mc_storage",
+     325
+    ],
+    [
+     "utility/mc_api_client",
+     313
+    ],
+    [
+     "utility/mc_session",
+     273
+    ],
+    [
+     "utility/mc_api_auth",
+     271
+    ],
+    [
+     "utility/mc_appearance",
+     251
+    ]
+   ],
+   "transitive": 296
+  },
+  {
+   "dependent_packages": 93,
+   "direct": 108,
+   "own_tests": 2,
+   "package": "utility/mc_monitoring",
+   "tests": 327,
+   "top_carriers": [
+    [
+     "utility/mc_api_client",
+     313
+    ],
+    [
+     "utility/mc_bloc_kit",
+     276
+    ],
+    [
+     "utility/mc_feature_flow",
+     261
+    ],
+    [
+     "utility/mc_analytics",
+     257
+    ],
+    [
+     "utility/mc_appearance",
+     251
+    ]
+   ],
+   "transitive": 219
+  },
+  {
+   "dependent_packages": 23,
+   "direct": 80,
+   "own_tests": 2,
+   "package": "utility/mc_storage",
+   "tests": 326,
+   "top_carriers": [
+    [
+     "utility/mc_session",
+     273
+    ],
+    [
+     "utility/mc_analytics",
+     257
+    ],
+    [
+     "utility/mc_appearance",
+     251
+    ],
+    [
+     "utility/mc_feature_flags",
+     250
+    ],
+    [
+     "utility/mc_test_utils",
+     227
+    ]
+   ],
+   "transitive": 246
+  },
+  {
+   "dependent_packages": 85,
+   "direct": 36,
+   "own_tests": 2,
+   "package": "utility/mc_api_errors",
+   "tests": 323,
+   "top_carriers": [
+    [
+     "utility/mc_api_client",
+     313
+    ],
+    [
+     "utility/mc_api_auth",
+     271
+    ],
+    [
+     "utility/mc_appearance",
+     251
+    ],
+    [
+     "utility/mc_feature_flags",
+     250
+    ],
+    [
+     "utility/mc_paging",
+     170
+    ]
+   ],
+   "transitive": 287
+  },
+  {
+   "dependent_packages": 7,
+   "direct": 53,
+   "own_tests": 2,
+   "package": "utility/mc_config",
+   "tests": 321,
+   "top_carriers": [
+    [
+     "utility/mc_api_client",
+     313
+    ],
+    [
+     "utility/mc_analytics",
+     257
+    ],
+    [
+     "utility/mc_feature_flags",
+     250
+    ],
+    [
+     "utility/mc_test_utils",
+     227
+    ],
+    [
+     "app/wiring/app_core",
+     44
+    ]
+   ],
+   "transitive": 268
+  },
+  {
+   "dependent_packages": 81,
+   "direct": 71,
+   "own_tests": 3,
+   "package": "utility/mc_api_client",
+   "tests": 314,
+   "top_carriers": [
+    [
+     "utility/mc_api_auth",
+     271
+    ],
+    [
+     "utility/mc_appearance",
+     251
+    ],
+    [
+     "utility/mc_feature_flags",
+     250
+    ],
+    [
+     "utility/mc_test_utils",
+     227
+    ],
+    [
+     "app/wiring/app_core",
+     44
+    ]
+   ],
+   "transitive": 243
+  },
+  {
+   "dependent_packages": 41,
+   "direct": 56,
+   "own_tests": 1,
+   "package": "utility/mc_ds_tokens",
+   "tests": 308,
+   "top_carriers": [
+    [
+     "utility/mc_ds_theme",
+     307
+    ],
+    [
+     "utility/mc_ds_layout",
+     304
+    ],
+    [
+     "utility/mc_ds_buttons",
+     297
+    ],
+    [
+     "utility/mc_ds_feedback",
+     283
+    ],
+    [
+     "utility/mc_ds_navigation",
+     249
+    ]
+   ],
+   "transitive": 252
+  },
+  {
+   "dependent_packages": 109,
+   "direct": 250,
+   "own_tests": 2,
+   "package": "utility/mc_ds_theme",
+   "tests": 307,
+   "top_carriers": [
+    [
+     "utility/mc_ds_buttons",
+     297
+    ],
+    [
+     "utility/mc_ds_feedback",
+     283
+    ],
+    [
+     "utility/mc_ds_navigation",
+     249
+    ],
+    [
+     "utility/mc_ds_media",
+     240
+    ],
+    [
+     "utility/mc_test_utils",
+     226
+    ]
+   ],
+   "transitive": 57
+  },
+  {
+   "dependent_packages": 87,
+   "direct": 52,
+   "own_tests": 2,
+   "package": "utility/mc_ds_layout",
+   "tests": 304,
+   "top_carriers": [
+    [
+     "utility/mc_ds_buttons",
+     297
+    ],
+    [
+     "utility/mc_ds_feedback",
+     283
+    ],
+    [
+     "utility/mc_ds_navigation",
+     249
+    ],
+    [
+     "utility/mc_ds_media",
+     240
+    ],
+    [
+     "utility/mc_ds_overlays",
+     157
+    ]
+   ],
+   "transitive": 252
+  },
+  {
+   "dependent_packages": 78,
+   "direct": 46,
+   "own_tests": 2,
+   "package": "utility/mc_ds_buttons",
+   "tests": 297,
+   "top_carriers": [
+    [
+     "utility/mc_ds_feedback",
+     283
+    ],
+    [
+     "utility/mc_ds_overlays",
+     157
+    ],
+    [
+     "utility/mc_ds_lists",
+     156
+    ],
+    [
+     "utility/mc_ds_inputs",
+     83
+    ],
+    [
+     "utility/mc_ds_forms",
+     51
+    ]
+   ],
+   "transitive": 251
+  },
+  {
+   "dependent_packages": 76,
+   "direct": 54,
+   "own_tests": 2,
+   "package": "utility/mc_ds_feedback",
+   "tests": 283,
+   "top_carriers": [
+    [
+     "utility/mc_feature_flow",
+     261
+    ],
+    [
+     "utility/mc_ds_lists",
+     156
+    ],
+    [
+     "app/wiring/app_core",
+     44
+    ],
+    [
+     "utility/mc_ds_charts",
+     34
+    ],
+    [
+     "feature/characters/characters_list",
+     23
+    ]
+   ],
+   "transitive": 229
+  },
+  {
+   "dependent_packages": 86,
+   "direct": 24,
+   "own_tests": 3,
+   "package": "utility/mc_bloc_kit",
+   "tests": 277,
+   "top_carriers": [
+    [
+     "utility/mc_feature_flow",
+     261
+    ],
+    [
+     "app/wiring/app_core",
+     44
+    ],
+    [
+     "feature/characters/characters_list",
+     23
+    ],
+    [
+     "feature/characters/characters_details",
+     23
+    ],
+    [
+     "feature/teams/teams_list",
+     22
+    ]
+   ],
+   "transitive": 253
+  },
+  {
+   "dependent_packages": 28,
+   "direct": 98,
+   "own_tests": 2,
+   "package": "utility/mc_event_bus",
+   "tests": 275,
+   "top_carriers": [
+    [
+     "utility/mc_session",
+     273
+    ],
+    [
+     "utility/mc_test_utils",
+     227
+    ],
+    [
+     "app/wiring/app_core",
+     44
+    ],
+    [
+     "feature/characters/characters_details",
+     23
+    ],
+    [
+     "feature/library/library_reading_list_editor",
+     22
+    ]
+   ],
+   "transitive": 177
+  },
+  {
+   "dependent_packages": 46,
+   "direct": 96,
+   "own_tests": 3,
+   "package": "utility/mc_session",
+   "tests": 274,
+   "top_carriers": [
+    [
+     "utility/mc_api_auth",
+     271
+    ],
+    [
+     "utility/mc_appearance",
+     251
+    ],
+    [
+     "utility/mc_feature_flags",
+     250
+    ],
+    [
+     "utility/mc_test_utils",
+     227
+    ],
+    [
+     "utility/mc_test_steps",
+     109
+    ]
+   ],
+   "transitive": 178
+  },
+  {
+   "dependent_packages": 45,
+   "direct": 101,
+   "own_tests": 5,
+   "package": "utility/mc_api_auth",
+   "tests": 272,
+   "top_carriers": [
+    [
+     "utility/mc_appearance",
+     251
+    ],
+    [
+     "utility/mc_test_utils",
+     227
+    ],
+    [
+     "utility/mc_test_steps",
+     109
+    ],
+    [
+     "app/wiring/app_core",
+     44
+    ],
+    [
+     "feature/characters/characters_details",
+     23
+    ]
+   ],
+   "transitive": 171
+  },
+  {
+   "dependent_packages": 80,
+   "direct": 22,
+   "own_tests": 1,
+   "package": "utility/mc_l10n_core",
+   "tests": 263,
+   "top_carriers": [
+    [
+     "utility/mc_feature_flow",
+     261
+    ],
+    [
+     "feature/characters/characters_list",
+     23
+    ],
+    [
+     "feature/characters/characters_details",
+     23
+    ],
+    [
+     "feature/teams/teams_list",
+     22
+    ],
+    [
+     "feature/locations/locations_list",
+     22
+    ]
+   ],
+   "transitive": 241
+  },
+  {
+   "dependent_packages": 87,
+   "direct": 140,
+   "own_tests": 5,
+   "package": "utility/mc_feature_flow",
+   "tests": 262,
+   "top_carriers": [
+    [
+     "feature/characters/characters_list",
+     23
+    ],
+    [
+     "feature/characters/characters_details",
+     23
+    ],
+    [
+     "feature/teams/teams_list",
+     22
+    ],
+    [
+     "feature/locations/locations_list",
+     22
+    ],
+    [
+     "feature/library/library_reading_list_editor",
+     22
+    ]
+   ],
+   "transitive": 122
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 4,
+   "own_tests": 0,
+   "package": "third_party/flow_builder",
+   "tests": 261,
+   "top_carriers": [
+    [
+     "utility/mc_feature_flow",
+     261
+    ]
+   ],
+   "transitive": 257
+  },
+  {
+   "dependent_packages": 51,
+   "direct": 158,
+   "own_tests": 4,
+   "package": "utility/mc_fixtures_identity",
+   "tests": 259,
+   "top_carriers": [
+    [
+     "utility/mc_test_steps",
+     109
+    ],
+    [
+     "utility/mc_fixtures_library",
+     70
+    ],
+    [
+     "utility/mc_fixtures_commerce",
+     69
+    ],
+    [
+     "utility/mc_fixtures_editorial",
+     67
+    ],
+    [
+     "utility/mc_fixtures_platform",
+     57
+    ]
+   ],
+   "transitive": 101
+  },
+  {
+   "dependent_packages": 22,
+   "direct": 43,
+   "own_tests": 7,
+   "package": "utility/mc_analytics",
+   "tests": 258,
+   "top_carriers": [
+    [
+     "utility/mc_test_utils",
+     227
+    ],
+    [
+     "utility/mc_test_steps",
+     109
+    ],
+    [
+     "app/wiring/app_core",
+     44
+    ],
+    [
+     "feature/characters/characters_details",
+     23
+    ],
+    [
+     "feature/characters/characters_search",
+     22
+    ]
+   ],
+   "transitive": 215
+  },
+  {
+   "dependent_packages": 6,
+   "direct": 49,
+   "own_tests": 6,
+   "package": "utility/mc_appearance",
+   "tests": 252,
+   "top_carriers": [
+    [
+     "utility/mc_test_utils",
+     227
+    ],
+    [
+     "app/wiring/app_core",
+     44
+    ],
+    [
+     "feature/settings/settings_home",
+     21
+    ],
+    [
+     "feature/settings/settings_appearance",
+     20
+    ],
+    [
+     "feature/settings/settings_accessibility",
+     18
+    ]
+   ],
+   "transitive": 203
+  },
+  {
+   "dependent_packages": 5,
+   "direct": 34,
+   "own_tests": 6,
+   "package": "utility/mc_feature_flags",
+   "tests": 251,
+   "top_carriers": [
+    [
+     "utility/mc_test_utils",
+     227
+    ],
+    [
+     "app/wiring/app_core",
+     44
+    ],
+    [
+     "feature/trivia/trivia_quiz",
+     21
+    ],
+    [
+     "feature/store/store_home",
+     21
+    ],
+    [
+     "utility/mc_test_steps",
+     1
+    ]
+   ],
+   "transitive": 217
+  },
+  {
+   "dependent_packages": 84,
+   "direct": 97,
+   "own_tests": 2,
+   "package": "utility/mc_ds_navigation",
+   "tests": 249,
+   "top_carriers": [
+    [
+     "feature/characters/characters_list",
+     23
+    ],
+    [
+     "feature/characters/characters_details",
+     23
+    ],
+    [
+     "feature/teams/teams_list",
+     22
+    ],
+    [
+     "feature/locations/locations_list",
+     22
+    ],
+    [
+     "feature/library/library_reading_list_editor",
+     22
+    ]
+   ],
+   "transitive": 152
+  },
+  {
+   "dependent_packages": 4,
+   "direct": 28,
+   "own_tests": 2,
+   "package": "utility/mc_formatters",
+   "tests": 248,
+   "top_carriers": [
+    [
+     "utility/mc_test_utils",
+     227
+    ],
+    [
+     "app/wiring/app_core",
+     44
+    ],
+    [
+     "feature/comics/comics_details",
+     22
+    ],
+    [
+     "feature/store/store_home",
+     21
+    ]
+   ],
+   "transitive": 220
+  },
+  {
+   "dependent_packages": 73,
+   "direct": 161,
+   "own_tests": 3,
+   "package": "utility/mc_ds_media",
+   "tests": 240,
+   "top_carriers": [
+    [
+     "utility/mc_ds_cards",
+     152
+    ],
+    [
+     "app/wiring/app_core",
+     44
+    ],
+    [
+     "feature/characters/characters_list",
+     23
+    ],
+    [
+     "feature/characters/characters_details",
+     23
+    ],
+    [
+     "feature/teams/teams_list",
+     22
+    ]
+   ],
+   "transitive": 79
+  },
+  {
+   "dependent_packages": 22,
+   "direct": 73,
+   "own_tests": 3,
+   "package": "utility/mc_fixtures_characters",
+   "tests": 230,
+   "top_carriers": [
+    [
+     "utility/mc_fixtures_comics",
+     201
+    ],
+    [
+     "utility/mc_fixtures_editorial",
+     67
+    ],
+    [
+     "utility/mc_fixtures_discovery",
+     52
+    ],
+    [
+     "app/wiring/app_core",
+     44
+    ],
+    [
+     "feature/comics/comics_details",
+     4
+    ]
+   ],
+   "transitive": 157
+  },
+  {
+   "dependent_packages": 103,
+   "direct": 223,
+   "own_tests": 8,
+   "package": "utility/mc_test_utils",
+   "tests": 227,
+   "top_carriers": [
+    [
+     "utility/mc_test_steps",
+     109
+    ],
+    [
+     "app/mini_client",
+     14
+    ],
+    [
+     "utility/mc_ds_testing",
+     4
+    ],
+    [
+     "utility/mc_ds_charts",
+     4
+    ],
+    [
+     "utility/mc_ds_media",
+     3
+    ]
+   ],
+   "transitive": 4
+  },
+  {
+   "dependent_packages": 86,
+   "direct": 207,
+   "own_tests": 2,
+   "package": "utility/mc_fixtures_media",
+   "tests": 219,
+   "top_carriers": [
+    [
+     "app/wiring/app_core",
+     44
+    ],
+    [
+     "app/mini_client",
+     14
+    ],
+    [
+     "utility/mc_fixtures_commerce",
+     6
+    ],
+    [
+     "utility/mc_fixtures_editorial",
+     5
+    ],
+    [
+     "utility/mc_fixtures_library",
+     4
+    ]
+   ],
+   "transitive": 12
+  },
+  {
+   "dependent_packages": 35,
+   "direct": 116,
+   "own_tests": 3,
+   "package": "utility/mc_fixtures_comics",
+   "tests": 201,
+   "top_carriers": [
+    [
+     "utility/mc_fixtures_library",
+     70
+    ],
+    [
+     "utility/mc_fixtures_commerce",
+     69
+    ],
+    [
+     "utility/mc_fixtures_editorial",
+     67
+    ],
+    [
+     "utility/mc_fixtures_discovery",
+     52
+    ],
+    [
+     "app/wiring/app_core",
+     44
+    ]
+   ],
+   "transitive": 85
+  },
+  {
+   "dependent_packages": 43,
+   "direct": 9,
+   "own_tests": 6,
+   "package": "utility/mc_paging",
+   "tests": 171,
+   "top_carriers": [
+    [
+     "utility/mc_ds_lists",
+     156
+    ],
+    [
+     "feature/characters/characters_list",
+     23
+    ],
+    [
+     "feature/teams/teams_list",
+     22
+    ],
+    [
+     "feature/locations/locations_list",
+     22
+    ],
+    [
+     "feature/library/library_reading_list_editor",
+     22
+    ]
+   ],
+   "transitive": 162
+  },
+  {
+   "dependent_packages": 5,
+   "direct": 25,
+   "own_tests": 2,
+   "package": "utility/mc_ds_overlays",
+   "tests": 157,
+   "top_carriers": [
+    [
+     "utility/mc_test_steps",
+     109
+    ],
+    [
+     "app/wiring/app_core",
+     44
+    ],
+    [
+     "feature/trivia/trivia_quiz",
+     21
+    ],
+    [
+     "feature/settings/settings_appearance",
+     20
+    ],
+    [
+     "app/mini_client",
+     1
+    ]
+   ],
+   "transitive": 132
+  },
+  {
+   "dependent_packages": 40,
+   "direct": 6,
+   "own_tests": 3,
+   "package": "utility/mc_ds_lists",
+   "tests": 156,
+   "top_carriers": [
+    [
+     "feature/characters/characters_list",
+     23
+    ],
+    [
+     "feature/teams/teams_list",
+     22
+    ],
+    [
+     "feature/locations/locations_list",
+     22
+    ],
+    [
+     "feature/characters/characters_search",
+     22
+    ],
+    [
+     "feature/characters/characters_appearances",
+     22
+    ]
+   ],
+   "transitive": 150
+  },
+  {
+   "dependent_packages": 42,
+   "direct": 78,
+   "own_tests": 2,
+   "package": "utility/mc_ds_cards",
+   "tests": 152,
+   "top_carriers": [
+    [
+     "feature/characters/characters_list",
+     23
+    ],
+    [
+     "feature/characters/characters_details",
+     23
+    ],
+    [
+     "feature/teams/teams_list",
+     22
+    ],
+    [
+     "feature/locations/locations_list",
+     22
+    ],
+    [
+     "feature/comics/comics_details",
+     22
+    ]
+   ],
+   "transitive": 74
+  },
+  {
+   "dependent_packages": 87,
+   "direct": 109,
+   "own_tests": 4,
+   "package": "utility/mc_test_steps",
+   "tests": 109,
+   "top_carriers": [
+    [
+     "feature/library/library_reading_list_editor",
+     3
+    ],
+    [
+     "feature/discovery/discovery_search",
+     3
+    ],
+    [
+     "feature/teams/teams_builder",
+     2
+    ],
+    [
+     "feature/stories/stories_search",
+     2
+    ],
+    [
+     "feature/store/store_checkout",
+     2
+    ]
+   ],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 11,
+   "direct": 26,
+   "own_tests": 2,
+   "package": "utility/mc_ds_inputs",
+   "tests": 83,
+   "top_carriers": [
+    [
+     "utility/mc_ds_forms",
+     51
+    ],
+    [
+     "feature/library/library_reading_list_editor",
+     22
+    ],
+    [
+     "feature/characters/characters_search",
+     22
+    ],
+    [
+     "feature/discovery/discovery_search",
+     21
+    ],
+    [
+     "feature/stories/stories_search",
+     20
+    ]
+   ],
+   "transitive": 57
+  },
+  {
+   "dependent_packages": 9,
+   "direct": 39,
+   "own_tests": 4,
+   "package": "utility/mc_fixtures_library",
+   "tests": 70,
+   "top_carriers": [
+    [
+     "app/wiring/app_core",
+     44
+    ],
+    [
+     "feature/library/library_reading_list_editor",
+     5
+    ],
+    [
+     "feature/offline/offline_downloads",
+     3
+    ],
+    [
+     "feature/library/library_reading_lists",
+     3
+    ],
+    [
+     "feature/library/library_history",
+     3
+    ]
+   ],
+   "transitive": 31
+  },
+  {
+   "dependent_packages": 9,
+   "direct": 40,
+   "own_tests": 6,
+   "package": "utility/mc_fixtures_commerce",
+   "tests": 69,
+   "top_carriers": [
+    [
+     "app/wiring/app_core",
+     44
+    ],
+    [
+     "feature/store/store_home",
+     4
+    ],
+    [
+     "feature/store/store_promotions",
+     3
+    ],
+    [
+     "feature/store/store_orders",
+     3
+    ],
+    [
+     "feature/store/store_catalog",
+     3
+    ]
+   ],
+   "transitive": 29
+  },
+  {
+   "dependent_packages": 8,
+   "direct": 37,
+   "own_tests": 5,
+   "package": "utility/mc_fixtures_editorial",
+   "tests": 68,
+   "top_carriers": [
+    [
+     "app/wiring/app_core",
+     44
+    ],
+    [
+     "feature/trivia/trivia_quiz",
+     5
+    ],
+    [
+     "feature/news/news_feed",
+     3
+    ],
+    [
+     "feature/help/help_glossary",
+     3
+    ],
+    [
+     "feature/help/help_center",
+     3
+    ]
+   ],
+   "transitive": 31
+  },
+  {
+   "dependent_packages": 4,
+   "direct": 27,
+   "own_tests": 4,
+   "package": "utility/mc_fixtures_platform",
+   "tests": 58,
+   "top_carriers": [
+    [
+     "app/wiring/app_core",
+     44
+    ],
+    [
+     "utility/mc_feature_flags",
+     5
+    ],
+    [
+     "feature/developer/developer_network_inspector",
+     3
+    ],
+    [
+     "feature/system/system_status",
+     2
+    ]
+   ],
+   "transitive": 31
+  },
+  {
+   "dependent_packages": 8,
+   "direct": 9,
+   "own_tests": 4,
+   "package": "utility/mc_forms",
+   "tests": 55,
+   "top_carriers": [
+    [
+     "utility/mc_ds_forms",
+     51
+    ],
+    [
+     "feature/library/library_reading_list_editor",
+     22
+    ],
+    [
+     "feature/auth/auth_signin",
+     22
+    ],
+    [
+     "feature/teams/teams_builder",
+     21
+    ],
+    [
+     "feature/store/store_checkout",
+     19
+    ]
+   ],
+   "transitive": 46
+  },
+  {
+   "dependent_packages": 3,
+   "direct": 22,
+   "own_tests": 4,
+   "package": "utility/mc_fixtures_discovery",
+   "tests": 52,
+   "top_carriers": [
+    [
+     "app/wiring/app_core",
+     44
+    ],
+    [
+     "feature/discovery/discovery_search",
+     4
+    ],
+    [
+     "app/mini_client",
+     1
+    ]
+   ],
+   "transitive": 30
+  },
+  {
+   "dependent_packages": 9,
+   "direct": 13,
+   "own_tests": 2,
+   "package": "utility/mc_ds_forms",
+   "tests": 51,
+   "top_carriers": [
+    [
+     "feature/library/library_reading_list_editor",
+     22
+    ],
+    [
+     "feature/auth/auth_signin",
+     22
+    ],
+    [
+     "feature/teams/teams_builder",
+     21
+    ],
+    [
+     "feature/store/store_checkout",
+     19
+    ],
+    [
+     "feature/help/help_contact",
+     19
+    ]
+   ],
+   "transitive": 38
+  },
+  {
+   "dependent_packages": 9,
+   "direct": 44,
+   "own_tests": 13,
+   "package": "app/wiring/app_core",
+   "tests": 44,
+   "top_carriers": [
+    [
+     "app/wiring/universe_wiring",
+     19
+    ],
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ],
+    [
+     "app/wiring/library_wiring",
+     17
+    ],
+    [
+     "app/wiring/discovery_wiring",
+     17
+    ],
+    [
+     "app/wiring/commerce_wiring",
+     17
+    ]
+   ],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 3,
+   "direct": 10,
+   "own_tests": 4,
+   "package": "utility/mc_ds_charts",
+   "tests": 34,
+   "top_carriers": [
+    [
+     "feature/characters/characters_details",
+     23
+    ],
+    [
+     "feature/trivia/trivia_quiz",
+     21
+    ],
+    [
+     "app/wiring/app_core",
+     1
+    ]
+   ],
+   "transitive": 24
+  },
+  {
+   "dependent_packages": 3,
+   "direct": 10,
+   "own_tests": 5,
+   "package": "feature/characters/characters_details",
+   "tests": 25,
+   "top_carriers": [
+    [
+     "app/wiring/universe_wiring",
+     19
+    ],
+    [
+     "app/sandbox/universe_sandbox",
+     2
+    ],
+    [
+     "tool/l10n_check",
+     1
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 3,
+   "direct": 10,
+   "own_tests": 5,
+   "package": "feature/characters/characters_list",
+   "tests": 25,
+   "top_carriers": [
+    [
+     "app/wiring/universe_wiring",
+     19
+    ],
+    [
+     "app/sandbox/universe_sandbox",
+     2
+    ],
+    [
+     "tool/l10n_check",
+     1
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 2,
+   "direct": 10,
+   "own_tests": 7,
+   "package": "feature/trivia/trivia_quiz",
+   "tests": 25,
+   "top_carriers": [
+    [
+     "app/wiring/chronicle_wiring",
+     17
+    ],
+    [
+     "tool/l10n_check",
+     1
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 2,
+   "direct": 9,
+   "own_tests": 6,
+   "package": "feature/auth/auth_signin",
+   "tests": 24,
+   "top_carriers": [
+    [
+     "app/wiring/account_wiring",
+     17
+    ],
+    [
+     "tool/l10n_check",
+     1
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 3,
+   "direct": 9,
+   "own_tests": 4,
+   "package": "feature/characters/characters_search",
+   "tests": 24,
+   "top_carriers": [
+    [
+     "app/wiring/universe_wiring",
+     19
+    ],
+    [
+     "app/sandbox/universe_sandbox",
+     2
+    ],
+    [
+     "tool/l10n_check",
+     1
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 2,
+   "direct": 9,
+   "own_tests": 6,
+   "package": "feature/comics/comics_details",
+   "tests": 24,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ],
+    [
+     "tool/l10n_check",
+     1
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 2,
+   "direct": 9,
+   "own_tests": 6,
+   "package": "feature/library/library_reading_list_editor",
+   "tests": 24,
+   "top_carriers": [
+    [
+     "app/wiring/library_wiring",
+     17
+    ],
+    [
+     "tool/l10n_check",
+     1
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/characters/characters_appearances",
+   "tests": 23,
+   "top_carriers": [
+    [
+     "app/wiring/universe_wiring",
+     19
+    ]
+   ],
+   "transitive": 17
+  },
+  {
+   "dependent_packages": 2,
+   "direct": 8,
+   "own_tests": 5,
+   "package": "feature/discovery/discovery_search",
+   "tests": 23,
+   "top_carriers": [
+    [
+     "app/wiring/discovery_wiring",
+     17
+    ],
+    [
+     "tool/l10n_check",
+     1
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/locations/locations_list",
+   "tests": 23,
+   "top_carriers": [
+    [
+     "app/wiring/universe_wiring",
+     19
+    ]
+   ],
+   "transitive": 17
+  },
+  {
+   "dependent_packages": 2,
+   "direct": 8,
+   "own_tests": 5,
+   "package": "feature/settings/settings_home",
+   "tests": 23,
+   "top_carriers": [
+    [
+     "app/wiring/account_wiring",
+     17
+    ],
+    [
+     "tool/l10n_check",
+     1
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 2,
+   "direct": 8,
+   "own_tests": 5,
+   "package": "feature/store/store_home",
+   "tests": 23,
+   "top_carriers": [
+    [
+     "app/wiring/commerce_wiring",
+     17
+    ],
+    [
+     "tool/l10n_check",
+     1
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/teams/teams_list",
+   "tests": 23,
+   "top_carriers": [
+    [
+     "app/wiring/universe_wiring",
+     19
+    ]
+   ],
+   "transitive": 17
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/characters/characters_powers",
+   "tests": 22,
+   "top_carriers": [
+    [
+     "app/wiring/universe_wiring",
+     19
+    ]
+   ],
+   "transitive": 17
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/characters/characters_timeline",
+   "tests": 22,
+   "top_carriers": [
+    [
+     "app/wiring/universe_wiring",
+     19
+    ]
+   ],
+   "transitive": 17
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/locations/locations_details",
+   "tests": 22,
+   "top_carriers": [
+    [
+     "app/wiring/universe_wiring",
+     19
+    ]
+   ],
+   "transitive": 17
+  },
+  {
+   "dependent_packages": 2,
+   "direct": 7,
+   "own_tests": 4,
+   "package": "feature/settings/settings_appearance",
+   "tests": 22,
+   "top_carriers": [
+    [
+     "app/wiring/account_wiring",
+     17
+    ],
+    [
+     "tool/l10n_check",
+     1
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/teams/teams_builder",
+   "tests": 22,
+   "top_carriers": [
+    [
+     "app/wiring/universe_wiring",
+     19
+    ]
+   ],
+   "transitive": 17
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/teams/teams_details",
+   "tests": 22,
+   "top_carriers": [
+    [
+     "app/wiring/universe_wiring",
+     19
+    ]
+   ],
+   "transitive": 17
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/teams/teams_roster",
+   "tests": 22,
+   "top_carriers": [
+    [
+     "app/wiring/universe_wiring",
+     19
+    ]
+   ],
+   "transitive": 17
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/comics/comics_list",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/comics/comics_release_calendar",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/comics/comics_search",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/community/community_comments",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/commerce_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/community/community_leaderboard",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/commerce_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/community/community_reviews",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/commerce_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/creators/creators_bibliography",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/creators/creators_list",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/creators/creators_search",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/developer/developer_network_inspector",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/account_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/discovery/discovery_recommendations",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/discovery_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/discovery/discovery_trending",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/discovery_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/events/events_chronology",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/chronicle_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/events/events_list",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/chronicle_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/events/events_search",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/chronicle_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/help/help_center",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/discovery_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/help/help_glossary",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/discovery_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/library/library_collections",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/library_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/library/library_favourites",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/library_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/library/library_history",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/library_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/library/library_reading_lists",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/library_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/news/news_feed",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/chronicle_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/notifications/notifications_inbox",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/discovery_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/offline/offline_downloads",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/library_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/profile/profile_achievements",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/account_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/series/series_issues",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/series/series_list",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/series/series_search",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/store/store_catalog",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/commerce_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/store/store_orders",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/commerce_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/store/store_promotions",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/commerce_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/stories/stories_arcs",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/stories/stories_list",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 6,
+   "own_tests": 4,
+   "package": "feature/stories/stories_search",
+   "tests": 21,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/comics/comics_cast",
+   "tests": 20,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/comics/comics_credits",
+   "tests": 20,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/comics/comics_filter_picker",
+   "tests": 20,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/comics/comics_variants",
+   "tests": 20,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/community/community_review_compose",
+   "tests": 20,
+   "top_carriers": [
+    [
+     "app/wiring/commerce_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/creators/creators_details",
+   "tests": 20,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/events/events_details",
+   "tests": 20,
+   "top_carriers": [
+    [
+     "app/wiring/chronicle_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/events/events_participants",
+   "tests": 20,
+   "top_carriers": [
+    [
+     "app/wiring/chronicle_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/help/help_contact",
+   "tests": 20,
+   "top_carriers": [
+    [
+     "app/wiring/discovery_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/news/news_article",
+   "tests": 20,
+   "top_carriers": [
+    [
+     "app/wiring/chronicle_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/notifications/notifications_details",
+   "tests": 20,
+   "top_carriers": [
+    [
+     "app/wiring/discovery_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/profile/profile_avatar_picker",
+   "tests": 20,
+   "top_carriers": [
+    [
+     "app/wiring/account_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/series/series_details",
+   "tests": 20,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/store/store_checkout",
+   "tests": 20,
+   "top_carriers": [
+    [
+     "app/wiring/commerce_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/store/store_order_details",
+   "tests": 20,
+   "top_carriers": [
+    [
+     "app/wiring/commerce_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/store/store_product_details",
+   "tests": 20,
+   "top_carriers": [
+    [
+     "app/wiring/commerce_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/stories/stories_details",
+   "tests": 20,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 5,
+   "own_tests": 3,
+   "package": "feature/system/system_status",
+   "tests": 20,
+   "top_carriers": [
+    [
+     "app/wiring/discovery_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 2,
+   "direct": 19,
+   "own_tests": 2,
+   "package": "app/wiring/universe_wiring",
+   "tests": 19,
+   "top_carriers": [
+    [
+     "app/mini_client",
+     15
+    ],
+    [
+     "app/sandbox/universe_sandbox",
+     2
+    ]
+   ],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 4,
+   "own_tests": 2,
+   "package": "feature/developer/developer_feature_flags",
+   "tests": 19,
+   "top_carriers": [
+    [
+     "app/wiring/account_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 4,
+   "own_tests": 2,
+   "package": "feature/developer/developer_menu",
+   "tests": 19,
+   "top_carriers": [
+    [
+     "app/wiring/account_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 4,
+   "own_tests": 2,
+   "package": "feature/discovery/discovery_explore",
+   "tests": 19,
+   "top_carriers": [
+    [
+     "app/wiring/discovery_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 4,
+   "own_tests": 2,
+   "package": "feature/discovery/discovery_home",
+   "tests": 19,
+   "top_carriers": [
+    [
+     "app/wiring/discovery_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 4,
+   "own_tests": 2,
+   "package": "feature/insights/insights_reading_stats",
+   "tests": 19,
+   "top_carriers": [
+    [
+     "app/wiring/library_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 4,
+   "own_tests": 2,
+   "package": "feature/library/library_collection_stats",
+   "tests": 19,
+   "top_carriers": [
+    [
+     "app/wiring/library_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 4,
+   "own_tests": 2,
+   "package": "feature/profile/profile_overview",
+   "tests": 19,
+   "top_carriers": [
+    [
+     "app/wiring/account_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 4,
+   "own_tests": 2,
+   "package": "feature/series/series_progress",
+   "tests": 19,
+   "top_carriers": [
+    [
+     "app/wiring/publishing_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 4,
+   "own_tests": 2,
+   "package": "feature/settings/settings_accessibility",
+   "tests": 19,
+   "top_carriers": [
+    [
+     "app/wiring/account_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 4,
+   "own_tests": 2,
+   "package": "feature/settings/settings_language",
+   "tests": 19,
+   "top_carriers": [
+    [
+     "app/wiring/account_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 4,
+   "own_tests": 2,
+   "package": "feature/settings/settings_notifications",
+   "tests": 19,
+   "top_carriers": [
+    [
+     "app/wiring/account_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 4,
+   "own_tests": 2,
+   "package": "feature/settings/settings_privacy",
+   "tests": 19,
+   "top_carriers": [
+    [
+     "app/wiring/account_wiring",
+     17
+    ]
+   ],
+   "transitive": 15
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 17,
+   "own_tests": 2,
+   "package": "app/wiring/account_wiring",
+   "tests": 17,
+   "top_carriers": [
+    [
+     "app/mini_client",
+     15
+    ]
+   ],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 17,
+   "own_tests": 2,
+   "package": "app/wiring/chronicle_wiring",
+   "tests": 17,
+   "top_carriers": [
+    [
+     "app/mini_client",
+     15
+    ]
+   ],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 17,
+   "own_tests": 2,
+   "package": "app/wiring/commerce_wiring",
+   "tests": 17,
+   "top_carriers": [
+    [
+     "app/mini_client",
+     15
+    ]
+   ],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 17,
+   "own_tests": 2,
+   "package": "app/wiring/discovery_wiring",
+   "tests": 17,
+   "top_carriers": [
+    [
+     "app/mini_client",
+     15
+    ]
+   ],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 17,
+   "own_tests": 2,
+   "package": "app/wiring/library_wiring",
+   "tests": 17,
+   "top_carriers": [
+    [
+     "app/mini_client",
+     15
+    ]
+   ],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 17,
+   "own_tests": 2,
+   "package": "app/wiring/publishing_wiring",
+   "tests": 17,
+   "top_carriers": [
+    [
+     "app/mini_client",
+     15
+    ]
+   ],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 0,
+   "direct": 15,
+   "own_tests": 15,
+   "package": "app/mini_client",
+   "tests": 15,
+   "top_carriers": [],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 6,
+   "direct": 15,
+   "own_tests": 1,
+   "package": "utility/mc_fixtures_events",
+   "tests": 15,
+   "top_carriers": [
+    [
+     "feature/events/events_search",
+     3
+    ],
+    [
+     "feature/events/events_list",
+     3
+    ],
+    [
+     "feature/events/events_chronology",
+     3
+    ],
+    [
+     "feature/events/events_participants",
+     2
+    ],
+    [
+     "feature/events/events_details",
+     2
+    ]
+   ],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 4,
+   "direct": 12,
+   "own_tests": 1,
+   "package": "utility/mc_fixtures_community",
+   "tests": 12,
+   "top_carriers": [
+    [
+     "feature/community/community_reviews",
+     3
+    ],
+    [
+     "feature/community/community_leaderboard",
+     3
+    ],
+    [
+     "feature/community/community_comments",
+     3
+    ],
+    [
+     "feature/community/community_review_compose",
+     2
+    ]
+   ],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 4,
+   "direct": 4,
+   "own_tests": 0,
+   "package": "utility/mc_ds_testing",
+   "tests": 4,
+   "top_carriers": [
+    [
+     "utility/mc_ds_theme",
+     1
+    ],
+    [
+     "utility/mc_ds_layout",
+     1
+    ],
+    [
+     "utility/mc_ds_feedback",
+     1
+    ],
+    [
+     "utility/mc_ds_buttons",
+     1
+    ]
+   ],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 0,
+   "direct": 2,
+   "own_tests": 2,
+   "package": "app/sandbox/universe_sandbox",
+   "tests": 2,
+   "top_carriers": [],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 0,
+   "direct": 2,
+   "own_tests": 2,
+   "package": "tool/l10n_check",
+   "tests": 2,
+   "top_carriers": [],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 1,
+   "own_tests": 0,
+   "package": "spike/api_envelope",
+   "tests": 1,
+   "top_carriers": [
+    [
+     "spike/retrofit_api",
+     1
+    ]
+   ],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 0,
+   "direct": 1,
+   "own_tests": 1,
+   "package": "spike/bdd_sample",
+   "tests": 1,
+   "top_carriers": [],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 0,
+   "direct": 1,
+   "own_tests": 1,
+   "package": "spike/di_sample",
+   "tests": 1,
+   "top_carriers": [],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 1,
+   "direct": 0,
+   "own_tests": 0,
+   "package": "spike/greeting",
+   "tests": 1,
+   "top_carriers": [
+    [
+     "spike/hello",
+     1
+    ]
+   ],
+   "transitive": 1
+  },
+  {
+   "dependent_packages": 0,
+   "direct": 1,
+   "own_tests": 1,
+   "package": "spike/hello",
+   "tests": 1,
+   "top_carriers": [],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 0,
+   "direct": 1,
+   "own_tests": 1,
+   "package": "spike/retrofit_api",
+   "tests": 1,
+   "top_carriers": [],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 0,
+   "direct": 1,
+   "own_tests": 1,
+   "package": "tool/mc_arch_check",
+   "tests": 1,
+   "top_carriers": [],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 0,
+   "direct": 1,
+   "own_tests": 1,
+   "package": "utility/mc_analysis",
+   "tests": 1,
+   "top_carriers": [],
+   "transitive": 0
+  },
+  {
+   "dependent_packages": 0,
+   "direct": 0,
+   "own_tests": 0,
+   "package": "utility/mc_e2e_utils",
+   "tests": 0,
+   "top_carriers": [],
+   "transitive": 0
+  }
+ ],
+ "tests": 500
+}
