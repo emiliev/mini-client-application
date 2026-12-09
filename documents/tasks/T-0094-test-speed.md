@@ -74,6 +74,21 @@ Each change is measured before and after with the `ab` mode on a quiet machine, 
   - **Proposed for the TL** (files I don't edit):
     - plan 03 §1.4 still shows `test --aspects=…` "Analysis + format under test"; it should read as in `.bazelrc` now;
     - `CLAUDE.md`, Verification, could add: "`bazel test` runs no analysis or format check; the lint step does (`build --config=lint //...`), so run both before a handoff."
+- 2026-12-09 (Engineer): **OPT 1b** (`36ba910e`): the `dart_analyze` aspect is attached under `--config=lint` only.
+  - **Why:** attached to every command, the aspect builds the closure's analyzer summaries through its `default` output group, so every test built 285 summaries that nothing reads. This explains and fixes candidate 11 on our side.
+  - **Counts:** a clean `test //...` goes from 3,539 to 3,252 spawns (4,454 before OPT 1: −27 % in all). The lint seeds still fail the gate. [Evidence](../evidence/T-0094/opt1-counts.md).
+- 2026-12-09 (Engineer): **OPT 2** (`cb6c1df8`): asset and font data only on the tests that load them.
+  - **Evidence:** `tool/perf/data_probe.py` ran three `test --keep_going //...` runs: as is, without the image assets, without the fonts.
+    - The image assets are needed by the 8 golden suites, `mc_ds_media:image_test` and the 6 fixture `provider_contract_test`s.
+    - The fonts are needed by every test that starts a session through `mc_test_utils` (`mcLoadFonts()` throws without them) and by the goldens.
+  - **Change:** `buildgen` and the two bricks follow that rule, and the hand-written BUILD files were edited target by target.
+  - **Counts:**
+    - tests listing `asset_files` 174 → 16, `fonts` 225 → 197;
+    - an image edit (E11) re-runs 16 tests instead of 174;
+    - runfiles entries 47,049 → 35,505;
+    - the JUnit case set is identical (5,592 on 500 targets, all pass), and no golden changed;
+    - the merge gates are green with the full `gen --check --all`.
+  - [Evidence](../evidence/T-0094/opt2-counts.md).
 - 2026-12-09: Created and dispatched (TL). The one timed window of T-0089 that completed (old rules against `rules_dart-v0.38.0`: the app build and lint about half the time, F-0089) did not reach the test build; this task takes it up.
 
 ## Merge of step 1 and OPT 1 (TL)
