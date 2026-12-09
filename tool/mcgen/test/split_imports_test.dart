@@ -136,6 +136,40 @@ void main() {
 ''');
   });
 
+  test('T-0094-AC5: comments and strings are scanned in one pass: a // or '
+      '/* inside a string does not hide the code after it', () {
+    expect(
+      codeOf("final g = 'test/**/*.dart'; initFlow(t);"),
+      "final g = ''; initFlow(t);",
+    );
+    expect(
+      codeOf("final u = 'https://x'; mcTestWidgets();"),
+      "final u = ''; mcTestWidgets();",
+    );
+    expect(codeOf("// don't\nmcSettle();"), ' \nmcSettle();');
+    expect(codeOf('/* a /* nested */ c */ initFlow();'), '  initFlow();');
+    expect(
+      codeOf("r'\$initFlow //x' mcSettle(); \"\"\"a // \${initFlow} b\"\"\" z"),
+      "'' mcSettle(); '' initFlow z",
+    );
+    expect(codeOf("'''x\n'y' // \$mcSettle\n''' q"), "'' mcSettle q");
+    expect(codeOf("'a\${f('}')}b' tail"), "'' f('') tail");
+  });
+
+  test('T-0094-AC5: a library used only after a string with // or /* is '
+      'still imported', () {
+    const before = '''
+import 'package:mc_test_utils/mc_test_utils.dart';
+
+final glob = 'test/**/*.dart';
+void main() => initFlow(1);
+''';
+    expect(
+      split.rewrite(before),
+      startsWith("import 'package:mc_test_utils/init_flow.dart';\n"),
+    );
+  });
+
   test('T-0094-AC5: a prefixed import keeps its prefix; an unused barrel and '
       'other imports stay', () {
     const before = '''

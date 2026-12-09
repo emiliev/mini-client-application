@@ -43,42 +43,119 @@ final RegExp _barrelImport = RegExp(
   multiLine: true,
 );
 
-/// Comments and string literals out (names in prose and test descriptions
-/// are no use of a library); interpolations stay as code.
-String _code(String dart) {
-  var s = dart
-      .replaceAll(RegExp(r'/\*.*?\*/', dotAll: true), ' ')
-      .replaceAll(RegExp(r'//[^\n]*'), ' ');
-  // Raw and plain single-line strings; `${...}` and `$name` stay visible.
-  s = s.replaceAllMapped(_strings, (m) {
-    final lit = m[0]!;
-    if (lit.startsWith('r')) return "''";
-    final keep = StringBuffer();
-    for (final i in RegExp(r'\$\{[^}]*\}|\$\w+').allMatches(lit)) {
-      keep
-        ..write(' ')
-        ..write(i[0]);
+/// [dart] without its comments and string literals, in one pass (names in
+/// prose and test descriptions are no use of a library). A string becomes
+/// `''`, followed by the code of its interpolations (`${...}`, `$name`),
+/// which is scanned the same way. A `//` or `/*` inside a string is the
+/// string's (`'test/**/*.dart'`, `'https://x'`), and a quote inside a comment
+/// is the comment's. Block comments nest, as in Dart.
+String codeOf(String dart) {
+  final out = StringBuffer();
+  var i = 0;
+  final n = dart.length;
+  bool at(String s) => dart.startsWith(s, i);
+  while (i < n) {
+    if (at('//')) {
+      while (i < n && dart[i] != '\n') {
+        i++;
+      }
+      out.write(' ');
+      continue;
     }
-    return "''$keep";
-  });
-  return s;
+    if (at('/*')) {
+      var depth = 0;
+      while (i < n) {
+        if (at('/*')) {
+          depth++;
+          i += 2;
+        } else if (at('*/')) {
+          depth--;
+          i += 2;
+          if (depth == 0) break;
+        } else {
+          i++;
+        }
+      }
+      out.write(' ');
+      continue;
+    }
+    final raw =
+        dart[i] == 'r' &&
+        i + 1 < n &&
+        (dart[i + 1] == "'" || dart[i + 1] == '"') &&
+        (i == 0 || !RegExp(r'[\w$]').hasMatch(dart[i - 1]));
+    final q = raw ? i + 1 : i;
+    if (q < n && (dart[q] == "'" || dart[q] == '"')) {
+      i = _string(dart, q, raw, out);
+      continue;
+    }
+    out.write(dart[i]);
+    i++;
+  }
+  return '$out';
 }
 
-const _sq = "'";
-const _dq = '"';
-
-/// Dart string literals: triple-quoted, raw and plain, single and double.
-final RegExp _strings = RegExp(
-  [
-    "r?$_sq$_sq$_sq.*?$_sq$_sq$_sq",
-    'r?$_dq$_dq$_dq.*?$_dq$_dq$_dq',
-    "r$_sq[^$_sq\\n]*$_sq",
-    'r$_dq[^$_dq\\n]*$_dq',
-    "$_sq(?:\\\\.|[^$_sq\\\\\\n])*$_sq",
-    '$_dq(?:\\\\.|[^$_dq\\\\\\n])*$_dq',
-  ].join('|'),
-  dotAll: true,
-);
+/// Skips the string literal whose opening quote is at [q]; writes `''` and
+/// its interpolations' code to [out]; returns the index after it.
+int _string(String dart, int q, bool raw, StringBuffer out) {
+  final n = dart.length;
+  final quote = dart[q];
+  final triple = dart.startsWith(quote * 3, q);
+  final close = triple ? quote * 3 : quote;
+  var i = q + close.length;
+  final interp = StringBuffer();
+  while (i < n) {
+    if (dart.startsWith(close, i)) {
+      i += close.length;
+      break;
+    }
+    final c = dart[i];
+    if (!triple && c == '\n') break; // unterminated: stop at the line end
+    if (!raw && c == r'\') {
+      i += 2;
+      continue;
+    }
+    if (!raw && c == r'$' && i + 1 < n) {
+      if (dart[i + 1] == '{') {
+        // `${ expr }`: find the matching brace, skipping nested strings.
+        var depth = 0;
+        final start = i + 2;
+        var j = i + 1;
+        while (j < n) {
+          final d = dart[j];
+          if (d == "'" || d == '"') {
+            j = _string(dart, j, false, StringBuffer());
+            continue;
+          }
+          if (d == '{') depth++;
+          if (d == '}') {
+            depth--;
+            if (depth == 0) break;
+          }
+          j++;
+        }
+        interp
+          ..write(' ')
+          ..write(codeOf(dart.substring(start, j < n ? j : n)));
+        i = j + 1;
+        continue;
+      }
+      final m = RegExp(r'[A-Za-z_]\w*').matchAsPrefix(dart, i + 1);
+      if (m != null) {
+        interp
+          ..write(' ')
+          ..write(m[0]);
+        i = m.end;
+        continue;
+      }
+    }
+    i++;
+  }
+  out
+    ..write("''")
+    ..write(interp);
+  return i;
+}
 
 class SplitImports {
   const SplitImports(this.libraries);
@@ -119,7 +196,7 @@ class SplitImports {
         if (libraries.containsKey(m[1])) m,
     ];
     if (matches.isEmpty) return dart;
-    final code = _code(dart);
+    final code = codeOf(dart);
     final present = {
       for (final m in _barrelImport.allMatches(dart)) '${m[1]}|${m[3] ?? ''}',
     };
