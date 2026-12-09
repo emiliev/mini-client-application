@@ -74,6 +74,7 @@ workspace:
 EOF
 echo 'exports_files(["pubspec.lock"])' > BUILD.bazel
 mkdir -p p/lib p/test/fixtures
+rm -f p/test/fixtures/BUILD.bazel  # left by the workaround half of an earlier run in this directory
 cat > p/pubspec.yaml <<'EOF'
 name: p
 publish_to: none
@@ -139,8 +140,7 @@ print("  tests run: %d  %s" % (len(runs), " ".join(sorted(runs))))
 PY
 }
 step() {  # step <name> <value>: edit a.json, test with an exec log
-  local f="p/test/fixtures/a.json"; [[ -f p/test/fixtures/BUILD.bazel ]] && f="p/test/fixtures/a.json"
-  echo "{\"v\": $2}" > "$f"
+  echo "{\"v\": $2}" > p/test/fixtures/a.json
   "${BZ[@]}" test //... --execution_log_json_file="$WORK/$1.json" --noexecution_log_sort > "$1.log" 2>&1 || { tail -20 "$1.log"; exit 1; }
   ran "$1"
 }
