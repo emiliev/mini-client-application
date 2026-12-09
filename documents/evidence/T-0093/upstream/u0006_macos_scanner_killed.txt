@@ -1,0 +1,14 @@
+# U-0006 reproduction: mini-client at the branch HEAD with the defaults restored (no repo_env, dart 3.14.2), fresh output base
+		_scan_failure(archives[0].name, "the header scanner failed (exit %d): %s" % (result.return_code, tail))
+Error in fail: pub package "dio": cannot scan its archive: the header scanner failed (exit 137): 
+ERROR: no such package '@@ai_rules_flutter++flutter+pub_deps__scc__dio__dio_web_adapter//': pub package "dio": cannot scan its archive: the header scanner failed (exit 137): 
+ERROR: <tmp> @@ai_rules_flutter++flutter+pub_deps//:dio depends on @@ai_rules_flutter++flutter+pub_deps__scc__dio__dio_web_adapter//:dio in repository @@ai_rules_flutter++flutter+pub_deps__scc__dio__dio_web_adapter which failed to fetch. no such package '@@ai_rules_flutter++flutter+pub_deps__scc__dio__dio_web_adapter//': pub package "dio": cannot scan its archive: the header scanner failed (exit 137): 
+ERROR: no such package '@@ai_rules_flutter++flutter+pub_deps__scc__dio__dio_web_adapter//': pub package "dio": cannot scan its archive: the header scanner failed (exit 137): 
+ERROR: <tmp> @@ai_rules_flutter++flutter+pub_deps//:dio_web_adapter depends on @@ai_rules_flutter++flutter+pub_deps__scc__dio__dio_web_adapter//:dio_web_adapter in repository @@ai_rules_flutter++flutter+pub_deps__scc__dio__dio_web_adapter which failed to fetch. no such package '@@ai_rules_flutter++flutter+pub_deps__scc__dio__dio_web_adapter//': pub package "dio": cannot scan its archive: the header scanner failed (exit 137): 
+
+# minimal: the fetched runtime on the fetched scanner
+dartaotruntime (3.14.2, prebuilt scanner archive) scanner --help -> rc=137 (killed, no output)
+dartaotruntime 3.14.2 (rules_dart_tools_3_14_2_macos-arm64) kernel_link.aot --help -> rc=137; its Mach-O kernel_launcher -> runs
+Dart 3.14.2 SDK: `dart compile aot-snapshot` writes a Mach-O snapshot; its dartaotruntime runs it -> rc=0
+Dart 3.13.5 SDK dartaotruntime + the rules' source-built ELF scanner -> rc=0 (prints a verdict)
+<tmp> ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=6e22af3963d14a599d5638047a61a7ce, with debug_info, not stripped

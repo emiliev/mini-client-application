@@ -1,0 +1,30 @@
+# T-0093-AC3 gate (a): test targets and JUnit cases (every testlogs directory)
+test targets: IDENTICAL (500 before, 500 after)
+JUnit cases (target, name, status): IDENTICAL (5593 before, 5593 after)
+non-ok cases after: 0
+## testlogs directories, before
+  testlogs darwin_arm64-fastbuild: 343 target(s)
+  testlogs darwin_arm64-fastbuild-ST-5d9b44f4dbf9: 157 target(s)
+  targets with a test.xml: 500 of 500; without: 0; in more than one testlogs dir: 0
+## testlogs directories, after
+  testlogs darwin_arm64-fastbuild: 343 target(s)
+  testlogs darwin_arm64-fastbuild-ST-5d9b44f4dbf9: 157 target(s)
+  targets with a test.xml: 500 of 500; without: 0; in more than one testlogs dir: 0
+Executed 0 out of 500 tests: 500 tests pass.
+test exit=0
+
+# T-0093-AC3 gate (c): the app bundle per environment
+dev AssetManifest: after vs stock IDENTICAL, after vs before IDENTICAL (77 keys)
+dev FontManifest: after vs stock IDENTICAL, after vs before IDENTICAL
+dev assets/app_config.json: after vs before IDENTICAL
+dev bundled files: after vs before IDENTICAL (87 files)
+e2e AssetManifest: after vs stock IDENTICAL, after vs before IDENTICAL (77 keys)
+e2e FontManifest: after vs stock IDENTICAL, after vs before IDENTICAL
+e2e assets/app_config.json: after vs before IDENTICAL
+e2e bundled files: after vs before IDENTICAL (87 files)
+perf AssetManifest: after vs stock IDENTICAL, after vs before IDENTICAL (77 keys)
+perf FontManifest: after vs stock IDENTICAL, after vs before IDENTICAL
+perf assets/app_config.json: after vs before IDENTICAL
+perf bundled files: after vs before IDENTICAL (87 files)
+
+# lockfile: lockfile lines: 1600 before; lockfile lines: 1600 after

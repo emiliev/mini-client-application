@@ -1,0 +1,35 @@
+#!/bin/bash
+# T-0093: copy the collections, comparisons and probes into documents/evidence/T-0093 (sanitised, < 200 KB each).
+W=<home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839
+E=$W/documents/evidence/T-0093
+SP="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+san() { sed -E 's#<home>/ ]+/#<home>/#g; s#<tmp> ]*#<tmp>#g; s#<tmp> ]*#<tmp>#g'; }
+save_set() {  # <src> <dest>
+  mkdir -p "$2"
+  (cd "$1" && cp lockfile.txt test-targets.txt actions-*.txt AssetManifest-*.txt FontManifest-*.txt assets-*.txt app_config-*.json kernel-summary.txt junit-dirs.txt "$2/")
+  grep -E 'Executed|exit=' "$1/test-run.log" > "$2/test-run-summary.txt"
+  shasum -a 256 "$1/junit-cases.txt" | awk '{print $1"  junit-cases.txt ('"$(wc -l < "$1/junit-cases.txt" | tr -d ' ')"' lines, every testlogs directory)"}' > "$2/junit-cases.sha256"
+  (cd "$2" && rm -f junit-cases.part-* kernel-actions.part-* && split -l 1100 "$1/junit-cases.txt" junit-cases.part- && split -l 2500 "$1/kernel-actions.tsv" kernel-actions.part-)
+}
+save_set <tmp> "$E/before"
+save_set <tmp> "$E/after"
+mkdir -p "$E/stock" "$E/scripts" "$E/upstream"
+for env in dev e2e perf; do cp "<tmp> "$E/stock/AssetManifest-$env-flutter-build-bundle.txt"; cp "<tmp> "$E/stock/FontManifest-$env-flutter-build-bundle.txt"; done
+san < <tmp> > "$E/T-0093-AC3_gates_a_c_compare.txt"
+cp <tmp> "$E/T-0093-AC6_action_counts.md"
+san < <tmp> > "$E/upstream/candidates_at_target.txt"
+san < <tmp> > "$E/upstream/u0001_run_v044.txt"
+{ echo "# U-0006 reproduction: mini-client at the branch HEAD with the defaults restored (no repo_env, dart 3.14.2), fresh output base"
+  grep -E 'scanner failed|exit 137|Error in fail' <tmp> | san | head -12
+  echo; echo "# minimal: the fetched runtime on the fetched scanner"
+  echo "dartaotruntime (3.14.2, prebuilt scanner archive) scanner --help -> rc=137 (killed, no output)"
+  echo "dartaotruntime 3.14.2 (rules_dart_tools_3_14_2_macos-arm64) kernel_link.aot --help -> rc=137; its Mach-O kernel_launcher -> runs"
+  echo "Dart 3.14.2 SDK: \`dart compile aot-snapshot\` writes a Mach-O snapshot; its dartaotruntime runs it -> rc=0"
+  echo "Dart 3.13.5 SDK dartaotruntime + the rules' source-built ELF scanner -> rc=0 (prints a verdict)"
+  file <tmp> | san
+} > "$E/upstream/u0006_macos_scanner_killed.txt"
+cp "$SP"/*.sh "$SP"/*.py "$E/scripts/" 2>/dev/null
+for f in "$E/scripts"/*; do san < "$f" > "$f.tmp" && mv "$f.tmp" "$f"; done
+find "$E" -size +200k
+grep -rl '/Users/' "$E" | head -3
+du -sk "$E"
