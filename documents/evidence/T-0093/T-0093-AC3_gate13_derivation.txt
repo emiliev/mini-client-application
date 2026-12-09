@@ -1,0 +1,26 @@
+# gate 13 derivation at rules_dart-v0.44.0 / rules_flutter-v0.49.0
+
+## rule() definitions whose name says build_runner, gen-l10n, codegen or generate (non-test files)
+_swift_generated_header_include  (ai_rules_flutter+/flutter/private/flutter_apple_plugin_library_helpers.bzl)
+build_runner_entry  (ai_rules_dart+/dart/build_runner/private/build_runner.bzl)
+build_runner_facts  (ai_rules_dart+/dart/build_runner/private/build_runner.bzl)
+build_runner_sdk_summary  (ai_rules_dart+/dart/build_runner/private/build_runner.bzl)
+build_runner_tool  (ai_rules_dart+/dart/build_runner/private/build_runner.bzl)
+build_runner_unavailable  (ai_rules_dart+/dart/build_runner/private/build_runner.bzl)
+dart_build_runner_rule  (ai_rules_dart+/dart/build_runner/private/build_runner.bzl)
+flutter_gen_l10n  (ai_rules_flutter+/flutter/private/flutter_gen_l10n.bzl)
+generate_package_config  (ai_rules_dart+/dart/private/package_config.bzl)
+
+## literal mnemonics that say build_runner, l10n, codegen or gen
+DartBuildRunner
+DartBuildRunnerEntry
+DartBuildRunnerFacts
+DartBuildRunnerSdkSummary
+FlutterGenL10n
+
+## the implicit gen-l10n target
+34:L10N_TARGET = "_gen_l10n"
+
+## the guard's lists (tool/checks/lib/no_generator_in_build.py)
+kinds: flutter_gen_l10n, dart_build_runner_rule, build_runner_entry, build_runner_tool, build_runner_facts, build_runner_sdk_summary, build_runner_unavailable
+mnemonics: FlutterGenL10n, DartBuildRunner, DartBuildRunnerEntry, DartBuildRunnerFacts, DartBuildRunnerSdkSummary

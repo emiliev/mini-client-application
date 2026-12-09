@@ -9,8 +9,9 @@ citing ADR-0019) and exits 1 on any, else 0:
   kinds               stdin: `bazel query --output=label_kind` over GENERATOR_KINDS; any target fails.
   mnemonics           stdin: `bazel aquery --output=summary`; any GENERATOR_MNEMONICS action fails.
 
-The kinds and mnemonics are read from the pinned rules' source (rules_dart-v0.38.0,
-rules_flutter-v0.42.0): every rule whose action writes Dart source for the build.
+The kinds and mnemonics are read from the pinned rules' source (rules_dart-v0.38.0 /
+rules_flutter-v0.42.0 in T-0091; re-derived at rules_dart-v0.44.0 / rules_flutter-v0.49.0 in T-0093,
+unchanged): every rule whose action writes Dart source for the build. Re-derive at every pin move.
 """
 import os
 import re
