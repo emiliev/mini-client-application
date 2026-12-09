@@ -9,6 +9,11 @@ common --reuse_sandbox_directories
 common --nobuild_runfile_links
 common --experimental_shrink_worker_pool
 common --incompatible_exclude_starlark_flags_from_exec_config
+# T-0093 (F-0093): no prebuilt rules tools. The release's prebuilt pub archive scanner is used on any host the
+# table lists, whatever the SDK; its macos-arm64 build (an `app-aot-elf` snapshot under Dart 3.14.2's
+# dartaotruntime) is SIGKILLed (exit 137), so every pub fetch fails. With this line the scanner compiles
+# from the default SDK, pinned to 3.13.5 in MODULE.bazel, as on rules_dart 0.38. Upstream draft U-0006.
+common --repo_env=RULES_DART_TOOLS=source
 # Hygiene / caching
 common --lockfile_mode=update
 build  --incompatible_strict_action_env
