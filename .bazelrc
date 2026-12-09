@@ -4,7 +4,7 @@
 common --java_runtime_version=remotejdk_25
 common --tool_java_language_version=25
 common --tool_java_runtime_version=remotejdk_25
-# rules_dart consumer preset (copied from dart/consumer.bazelrc @ rules_dart-v0.38.0, T-0091)
+# rules_dart consumer preset (dart/consumer.bazelrc @ rules_dart-v0.44.0, unchanged since v0.38.0; T-0093)
 common --reuse_sandbox_directories
 common --nobuild_runfile_links
 common --experimental_shrink_worker_pool
@@ -43,6 +43,7 @@ test:app      --build_tests_only --test_tag_filters=app   # sim build tests, own
 build:budget16 --local_resources=memory=9000 --local_resources=cpu=14 --jobs=14
 build:budget16 --worker_max_instances=DartKernel=2              # singleplex kernel workers
 build:budget16 --worker_max_multiplex_instances=DartKernel=4    # rules_dart multiplex kernel workers
+build:budget16 --worker_max_instances=DartKernelBig=1           # modules of >= 2,048 sources (rules_dart >= 0.43; none here yet)
 build:budget16 --worker_max_instances=DartAnalyzerSummary=2
 build:budget16 --worker_max_instances=DartAnalyze=2 --worker_max_instances=DartKernelLink=1
 build:budget16 --worker_max_instances=FlutterKernelCompile=1
