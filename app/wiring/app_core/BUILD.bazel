@@ -77,7 +77,6 @@ flutter_library(
 flutter_test(
     name = "appearance_shell_test",
     size = "small",
-    data = ["//utility/mc_ds_theme:fonts"],
     package_name = "app_core",
     language_version = _LANG,
     main = "test/appearance_shell_test.dart",

@@ -41,6 +41,22 @@ def strip_label(text, label):
     return re.sub(q, "", text)  # the only item: `data = []`
 
 
+def strip_in_targets(text, names, label):
+    """`text` (a BUILD file) with `label` stripped from the rule blocks named in `names` only.
+    A rule block runs from its `name = "<n>"` line back to its opening `(` and on to the `)` at
+    the start of a line that closes it."""
+    out, pos = [], 0
+    for m in re.finditer(r'^[A-Za-z_][A-Za-z0-9_]*\(\n(?:.*\n)*?\)\n', text, re.M):
+        block = m.group(0)
+        nm = re.search(r'^\s*name = "([^"]+)"', block, re.M)
+        if nm and nm.group(1) in names:
+            out.append(text[pos:m.start()])
+            out.append(strip_label(block, label))
+            pos = m.end()
+    out.append(text[pos:])
+    return "".join(out)
+
+
 def strip_tree(root, what):
     label, owner = LABELS[what], OWNERS[what]
     touched = []

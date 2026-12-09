@@ -58,7 +58,6 @@ flutter_test(
     name = "generated_routes_test",
     size = "small",
     package_name = _PKG,
-    data = ["//utility/mc_ds_theme:fonts"],
     language_version = _LANG,
     main = "test/generated_routes_test.dart",
     deps = _TEST_DEPS,

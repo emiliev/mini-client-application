@@ -243,6 +243,16 @@ class DataProbeTest(unittest.TestCase):
         macro = '        data = ["//utility/mc_ds_theme:fonts"] + data,\n'
         self.assertEqual(dp.strip_label(macro, "//utility/mc_ds_theme:fonts"), '        data = [] + data,\n')
 
+    def test_T_0094_AC1_strip_in_named_targets_only(self):
+        import data_probe as dp
+        A = self.A
+        src = ('flutter_test(\n    name = "a_test",\n    data = ["%s"],\n)\n\n'
+               'flutter_test(\n    name = "golden_test",\n    data = ["%s"],\n)\n') % (A, A)
+        out = dp.strip_in_targets(src, {"a_test"}, A)
+        self.assertEqual(out.count(A), 1)
+        self.assertIn('name = "golden_test",\n    data = ["%s"]' % A, out)
+        self.assertIn('name = "a_test",\n    data = [],', out)
+
     def test_T_0094_AC1_strip_tree_keeps_the_owning_package(self):
         import data_probe as dp
         root = tempfile.mkdtemp(prefix="mc-t0094-st-")

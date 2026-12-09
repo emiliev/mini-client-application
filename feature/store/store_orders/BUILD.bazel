@@ -96,7 +96,6 @@ _TEST_DEPS = [
 
 mc_bdd_tests(
     name = "bdd_test",
-    data = ["//utility/mc_fixtures_media:asset_files"],
     features = glob(["test/feature/*.feature"]),
     language_version = _LANG,
     lib = ":store_orders",
@@ -131,10 +130,7 @@ flutter_test(
     name = "flow_scope_test",
     size = "small",
     srcs = glob(["test/feature/util/*.dart"]),
-    data = [
-        "//utility/mc_ds_theme:fonts",
-        "//utility/mc_fixtures_media:asset_files",
-    ],
+    data = ["//utility/mc_ds_theme:fonts"],
     language_version = _LANG,
     main = "test/flow_scope_test.dart",
     package_name = _PKG,
