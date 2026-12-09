@@ -89,6 +89,49 @@ Each change is measured before and after with the `ab` mode on a quiet machine, 
     - the JUnit case set is identical (5,592 on 500 targets, all pass), and no golden changed;
     - the merge gates are green with the full `gen --check --all`.
   - [Evidence](../evidence/T-0094/opt2-counts.md).
+- 2026-12-09 (TL decision, recorded by the Engineer): **the session helper keeps loading the fonts.** Tests that measured text in the fallback font would test something else, and font files almost never change, so the font radius of 197 tests is accepted. No further probe run.
+- 2026-12-09 (Engineer): **OPT 3 design** (before the bulk change).
+  - **Can several Bazel libraries share one Dart package name?** Yes, on both pin sets. A probe split `mc_test_steps` into `:steps_interaction` (the 11 interaction steps) and the rest, both with `package_name = "mc_test_steps"`, and built and ran a BDD suite and `overlay_steps_test` with an exec log, on `406fc99a` (`rules_dart-v0.38.0`) and on T-0093's `49533ac1` (`rules_dart-v0.44.0` / `rules_flutter-v0.49.0`).
+    - Both pass.
+    - The kernel compiles **one module per Bazel target**: `steps_interaction.flutter.kmod` holds the 11 interaction libraries, and `mc_test_steps.flutter.kmod` the other 44, compiled against the first one's outline.
+    - No library is compiled twice. Neither module reads the other's sources, and the dependents' entry compiles read none.
+    - The new pins add `DartOutlineStable` per module (T-0093's T1), nothing else.
+  - **Imports: migrated, not a thin barrel.** A test cannot import a barrel without depending on everything it exports, and `mc_arch_check` forbids `package:x/src/` imports from other packages. So each split library becomes a public file:
+    - `mc_test_utils/lib/<seam>.dart`;
+    - `mc_test_steps/lib/<group>/<step>.dart`, plus `lib/data_table.dart`.
+    - The two internal step helpers stay in `lib/src/`.
+    - Every importer is rewritten to the libraries whose names it uses: the generated BDD tests by `tool/gen.sh`, the hand-written tests by a one-off script.
+    - The barrels stay, as targets nothing depends on.
+  - **The split:**
+    - **`mc_test_utils`:** one target per file, each named after its file, with `fonts` carved out of `golden.dart` so the session stops pulling the golden harness. The targets are `fonts`, `fixture_assets`, `golden` (needs `fonts` and `fixture_assets`), `mocks`, `test_flags`, `backend_harness`, `session` (needs `backend_harness`, `mocks`, `test_flags` and `fonts`), `test_container` (needs `session` and the 13 utility packages) and `init_flow` (needs `session` and `test_container`).
+    - **`mc_test_steps`:** one target per step file (51), plus `data_table`, `storage_io` and `backend_failure_names`. Each step depends on exactly what it imports. A suite depends on the steps its generated tests import.
+    - **Why per step and not per group:** each of the 5 groups is used by 80 to 85 of the 92 packages, so group libraries would barely narrow anything. Per step, the median step reaches 6 tests.
+  - **Generators:**
+    - `tool/gen`'s BDD generator indexes `lib/<group>/*.dart` and imports each step by its own URI, `mc_test_utils/session.dart` for `mcTestWidgets` and `mc_test_steps/data_table.dart` for tables.
+    - `mcgen buildgen` maps a `package:` URI of a split package to the target of that file (`//utility/mc_test_steps:i_tap`), so the suite's and the tests' deps list exactly what they import.
+    - `mc_bdd_tests` adds only `flutter` and `flutter_test` itself.
+    - The bricks follow.
+  - **Predicted radius** (`bazel query` graph of `406fc99a`, rewired by what each target's files use; scratch script, evidence to follow):
+
+    | edit / file | tests now | predicted |
+    |---|---|---|
+    | E24 `i_cancel_the_dialog` | 109 | 2 |
+    | E29 `the_backend_serves` (the most used step) | 109 | 81 |
+    | all 51 steps, median / max | 109 / 109 | 6 / 81 |
+    | E23 `test_flags` (part of the session) | 227 | 192 |
+    | E27 `test_container` | 227 | 179 |
+    | E28 `golden` | 227 | 22 |
+    | `session`, `mocks`, `backend_harness` | 227 | 192, 192, 193 |
+    | `fonts`, `fixture_assets`, `init_flow` | 227 | 215, 176, 166 |
+    | packages above half the tests | 25 | 19 |
+
+    - **Below half after the split:** `mc_analytics` 258 → 234, `mc_appearance` 252 → 226, `mc_feature_flags` 251 → 226, `mc_formatters` 248 → 222, `mc_fixtures_identity` 259 → 216 and `mc_ds_overlays` 157 → 57.
+    - **Still above half:** the other nine whose tests come through `mc_test_utils` (`mc_mocked_backend`, `mc_di`, `mc_storage`, `mc_config`, `mc_api_client`, `mc_session` and others) each lose about 24 tests.
+    - **Unchanged:** the DS chain (`mc_ds_tokens` 308 and the packages above it) is reached through the feature libraries themselves.
+  - **Limits:**
+    - The session is the hub: `mcTestWidgets` needs the backend harness, the mocks, the flags and the fonts. So an edit to any of them still reaches every session user (192).
+    - Feature tests mostly use `initFlow`, so `test_container`'s 13 utility deps stay on 166 to 179 tests.
+    - **Cost:** the step library goes from 1 module to 54, plus 8 more in `mc_test_utils`. That is about 61 more library compiles and import checks in a clean build, each over one or a few files. The clean counts will show it.
 - 2026-12-09: Created and dispatched (TL). The one timed window of T-0089 that completed (old rules against `rules_dart-v0.38.0`: the app build and lint about half the time, F-0089) did not reach the test build; this task takes it up.
 
 ## Merge of step 1 and OPT 1 (TL)
