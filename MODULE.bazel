@@ -44,11 +44,14 @@ archive_override(
 # Dart 3.13.5, Flutter 3.47.7's own Dart, as on rules_dart 0.38 (T-0093, F-0093). rules_dart >= 0.40
 # defaults to 3.14.2, and on macOS arm64 its dartaotruntime is SIGKILLed (exit 137) by the `app-aot-elf`
 # snapshot the rules compile the pub scanner to, so every pub fetch fails (upstream draft U-0006).
+# COUPLED TO flutter_version BELOW: this must be the Dart inside that Flutter SDK (its dart-sdk/version),
+# or the pure-Dart tests run on another Dart than the Flutter tests. Move both together;
+# tool/checks/T-0093-AC3_dart_matches_flutter.sh (CI gate 14, a TL merge gate) fails when they differ.
 dart = use_extension("@rules_dart//dart:extensions.bzl", "dart")
 dart.toolchain(dart_version = "3.13.5")
 
 flutter = use_extension("@rules_flutter//flutter:extensions.bzl", "flutter")
-flutter.toolchain(flutter_version = "3.47.7")
+flutter.toolchain(flutter_version = "3.47.7")  # bundles Dart 3.13.5: move dart_version above with it (CI gate 14)
 flutter.pub(
     name = "pub_deps",
     # No cycle_breaks: rules_flutter >= 0.31 merges pub cycles (dio <-> dio_web_adapter) into one

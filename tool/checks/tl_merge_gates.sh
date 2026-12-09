@@ -44,6 +44,8 @@ run provenance tool/checks/T-0035-AC4_provenance.sh
 run pubspec_data env "MC_BAZEL_STARTUP=--output_base=$OB" tool/checks/T-0091-AC3_library_pubspec_data.sh
 # T-0091 / ADR-0019: no code generator in the build (l10n.yaml, generator rule kinds, generator actions).
 run no_generator env "MC_BAZEL_STARTUP=--output_base=$OB" tool/checks/T-0091-AC3_no_generator_in_build.sh
+# T-0093 (F-0093): rules_dart's Dart SDK is the pinned Flutter's Dart (the dart_version pin moves with Flutter).
+run dart_matches_flutter env "MC_BAZEL_STARTUP=--output_base=$OB" tool/checks/T-0093-AC3_dart_matches_flutter.sh
 run mcgen_gates tool/checks/T-0065-AC5_gates.sh
 run perf_unittest bash -c "cd '$ROOT/tool/perf' && python3 -I -m unittest discover -s tests"
 run loc_tests bash -c "cd '$ROOT/tool/loc' && fvm dart test"

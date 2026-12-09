@@ -69,6 +69,9 @@ g_pubspec_data() { "$ROOT/tool/checks/T-0091-AC3_library_pubspec_data.sh"; }
 # T-0091 / ADR-0019: no code generator in the build (no l10n.yaml, no generator rule kind, no generator
 # action in the app's graph). Queries only; the aquery reuses gate 10's analysis.
 g_no_generator() { "$ROOT/tool/checks/T-0091-AC3_no_generator_in_build.sh"; }
+# T-0093 (F-0093): rules_dart's Dart SDK (pure-Dart tests) is the pinned Flutter SDK's Dart. Repository
+# mappings and a fetch of the two SDK repositories; no build.
+g_dart_matches_flutter() { "$ROOT/tool/checks/T-0093-AC3_dart_matches_flutter.sh"; }
 g_apptests() {
   local q
   q="$(bz query 'attr(tags, "\bapp\b", tests(//...))' 2>/dev/null)" || return 1
@@ -78,8 +81,9 @@ g_apptests() {
 
 NAMES=("rules_fork.sh check" "bazel test //..." "bazel build lint //..." "mc_arch_check" "format gate" "mcgen analyze, test, wire and buildgen --check" \
        "l10n_check" "flow_builder provenance" "no direct overlays" "sim app build" "app-tagged tests" \
-       "flutter_library pubspec in data" "no code generator in the build")
-FUNCS=(g_rules_fork g_test g_lint g_arch g_format g_mcgen g_l10n g_provenance g_overlays g_sim g_apptests g_pubspec_data g_no_generator)
+       "flutter_library pubspec in data" "no code generator in the build" "Dart matches Flutter's Dart")
+FUNCS=(g_rules_fork g_test g_lint g_arch g_format g_mcgen g_l10n g_provenance g_overlays g_sim g_apptests g_pubspec_data g_no_generator \
+       g_dart_matches_flutter)
 
 only=""
 case "${1:-}" in
