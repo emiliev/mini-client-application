@@ -1,0 +1,3 @@
+# simctl list devices, before and after the fix-round e2e run
+IDENTICAL (38 lines)
+simulators named mc-T-0093* now: 0
