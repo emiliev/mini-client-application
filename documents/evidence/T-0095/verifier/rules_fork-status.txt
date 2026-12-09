@@ -1,0 +1,11 @@
+ai_rules_dart: pin 5bdd71e4f72f, queue 0 patch(es)
+  form: archive_override, remote https://github.com/Mivr/ai_rules_dart.git, module subdir 'rules_dart', strip_prefix 'rules_dart-0.44.0'
+  MODULE.bazel: patches match the queue (names and order)
+  fork: none (run: tool/rules_fork.sh checkout ai_rules_dart)
+  override: none (builds use pin + queue)
+ai_rules_flutter: pin 234c191a826d, queue 1 patch(es)
+  form: archive_override, remote https://github.com/Mivr/ai_rules_dart.git, module subdir 'rules_flutter', strip_prefix 'rules_flutter-0.49.0'
+  MODULE.bazel: patches match the queue (names and order)
+  fork: none (run: tool/rules_fork.sh checkout ai_rules_flutter)
+  override: none (builds use pin + queue)
+status exit 0
