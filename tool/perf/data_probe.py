@@ -106,9 +106,29 @@ def runfiles_stats(output_base):
                         b += os.path.getsize(parts[1])
                     except OSError:
                         pass
-        rel = man.split("/bin/", 1)[1][:-len(".runfiles_manifest")]
+        # T-0094 OPT 3 (review nit): relative to bazel-out, so a `/bin/` in the output base's own
+        # path cannot cut the label.
+        rel = os.path.relpath(man, os.path.join(output_base, "execroot", "_main", "bazel-out"))
+        rel = rel.split(os.sep, 2)[2][:-len(".runfiles_manifest")]
         out["//%s:%s" % (os.path.dirname(rel), os.path.basename(rel))] = (n, b)
     return out
+
+
+class QueryFailed(RuntimeError):
+    pass
+
+
+def _query(bazelw, ob, root, output):
+    """`query tests(//...)` in `output` form; raises QueryFailed instead of returning nothing.
+
+    T-0094 OPT 3 (review nit): a failed query used to give an empty runfiles.json and an empty
+    table without an error."""
+    p = subprocess.run([bazelw, "--output_base=" + ob, "query", "--lockfile_mode=error",
+                        "tests(//...)", "--output=" + output], cwd=root, capture_output=True, text=True)
+    if p.returncode or not p.stdout.strip():
+        raise QueryFailed("query tests(//...) --output=%s failed (exit %d): %s"
+                          % (output, p.returncode, (p.stderr or "")[-600:]))
+    return p.stdout
 
 
 def run(run_id, tree, strip, out_root=None):
@@ -132,18 +152,14 @@ def run(run_id, tree, strip, out_root=None):
         with open(os.path.join(rdir, "cases.tsv"), "w") as f:
             f.write("".join("\t".join(r) + "\n" for r in cases))
         kinds = {}
-        q = subprocess.run([bazelw, "--output_base=" + ob, "query", "--lockfile_mode=error",
-                            "tests(//...)", "--output=label_kind"], cwd=root, capture_output=True,
-                           text=True).stdout
+        q = _query(bazelw, ob, root, "label_kind")
         for ln in q.splitlines():
             parts = ln.split()
             if len(parts) >= 3:
                 kinds[parts[2]] = parts[0]
         import edit_baselines as eb
         mains = {}
-        qb = subprocess.run([bazelw, "--output_base=" + ob, "query", "--lockfile_mode=error",
-                             "tests(//...)", "--output=build"], cwd=root, capture_output=True,
-                            text=True).stdout
+        qb = _query(bazelw, ob, root, "build")
         for t, m in eb.test_mains(qb).items():
             try:
                 with open(os.path.join(root, m)) as f:

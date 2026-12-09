@@ -484,6 +484,34 @@ def _t0094(E):
         "E26", "BUILD file", F_DIR + "/BUILD.bazel", [Append("# mc-perf E26 v{k}\n")], ["B3"],
         {"test": {"lo": [("TR", direct_tests(fsrc("BUILD.bazel")))], "hi": [("TR", tests_of(F))]}},
         probe="re-analysis only")
+    _t0094_opt3(E)
+
+
+def _t0094_opt3(E):
+    """T-0094 OPT 3: one body edit per seam the split separates (B3 only). E23 (test_flags, part of
+    the session) and E24 (a rarely used step) are step 1's; these add the DI test container, the
+    golden harness and the most used step."""
+    # E27: the DI test container (mc_test_utils' heaviest file: 15 dependencies).
+    src = "//utility/mc_test_utils:lib/src/test_container.dart"
+    E["E27"] = Edit(
+        "E27", "test container", "utility/mc_test_utils/lib/src/test_container.dart",
+        [Insert("    List<ExternalDouble<Object>> externals = const [],\n  }) async {\n",
+                "    assert('mc-perf E27 v{k}'.isNotEmpty);\n")],
+        ["B3"], _test_only(src), probe="test-container fan-out")
+    # E28: the golden harness.
+    src = "//utility/mc_test_utils:lib/src/golden.dart"
+    E["E28"] = Edit(
+        "E28", "golden harness", "utility/mc_test_utils/lib/src/golden.dart",
+        [Insert("void mcSetSurface(WidgetTester tester, double width, double height) {\n",
+                "  assert('mc-perf E28 v{k}'.isNotEmpty);\n")],
+        ["B3"], _test_only(src), probe="golden-harness fan-out")
+    # E29: the most used step (`the backend serves`, 80 packages).
+    src = "//utility/mc_test_steps:lib/src/backend/the_backend_serves.dart"
+    E["E29"] = Edit(
+        "E29", "common step", "utility/mc_test_steps/lib/src/backend/the_backend_serves.dart",
+        [Replace("    McTestSession.current.backend.useFixtureSet(set);\n",
+                 "    McTestSession.current.backend.useFixtureSet('$set' '');  // mc-perf E29 v{k}\n")],
+        ["B3"], _test_only(src), probe="step-library granularity, common step")
 
 
 EDITS = _corpus()

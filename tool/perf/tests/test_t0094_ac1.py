@@ -269,6 +269,32 @@ class DataProbeTest(unittest.TestCase):
         finally:
             shutil.rmtree(root, ignore_errors=True)
 
+    def test_T_0094_AC1_runfiles_labels_under_an_output_base_with_bin(self):
+        import data_probe as dp
+        top = tempfile.mkdtemp(prefix="mc-t0094-rfbin-")
+        try:
+            ob = os.path.join(top, "bin", "ob")
+            b = os.path.join(ob, "execroot", "_main", "bazel-out", "cfg", "bin", "u", "d")
+            os.makedirs(b)
+            with open(os.path.join(b, "w_test.runfiles_manifest"), "w") as f:
+                f.write("_main/empty \n")
+            self.assertEqual(dp.runfiles_stats(ob), {"//u/d:w_test": (0, 0)})
+        finally:
+            shutil.rmtree(top, ignore_errors=True)
+
+    def test_T_0094_AC1_probe_query_failure_raises(self):
+        import data_probe as dp
+        top = tempfile.mkdtemp(prefix="mc-t0094-q-")
+        try:
+            fake = os.path.join(top, "bazelw")
+            with open(fake, "w") as f:
+                f.write("#!/bin/sh\necho 'ERROR: no' >&2\nexit 7\n")
+            os.chmod(fake, 0o755)
+            with self.assertRaises(dp.QueryFailed):
+                dp._query(fake, os.path.join(top, "ob"), top, "build")
+        finally:
+            shutil.rmtree(top, ignore_errors=True)
+
     def test_T_0094_AC1_test_classes_and_runfiles_sizes(self):
         import data_probe as dp
         self.assertEqual(dp.test_class("//app/mini_client:app_test", "flutter_test", ""), "app")

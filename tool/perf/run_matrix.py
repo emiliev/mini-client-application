@@ -65,7 +65,8 @@ SERIES_EDITS = {
     "B1": ["E01", "E02", "E03", "E04", "E07", "E09", "E11"],
     "B2": ["E01", "E01A", "E03", "E03A", "E04", "E07", "E09", "E11"],  # E01A/E03A survive AOT
     "B3": ["E01", "E02", "E03", "E04", "E07", "E09", "E11", "E13",
-           "E20", "E21", "E22", "E23", "E24", "E25", "E26"],  # E20-E26: T-0094's edit matrix
+           "E20", "E21", "E22", "E23", "E24", "E25", "E26",  # E20-E26: T-0094's edit matrix
+           "E27", "E28", "E29"],  # T-0094 OPT 3: the test container, golden harness, common step
     "B4": ["E01", "E02", "E03", "E04", "E07", "E13"],
 }
 REPEATS = {"B1": 5, "B2": 3, "B3": 5, "B4": 5}
