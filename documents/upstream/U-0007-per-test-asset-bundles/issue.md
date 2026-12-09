@@ -66,7 +66,7 @@ Changelog: `flutter_test_assets` with `//flutter:test_assets` shares one asset t
   - A test whose closure reaches a licensed package the shared target lacks would not find that licence in `LicenseRegistry`.
   - A test whose closure lacks one the shared target has would find an extra one.
 
-  Downstream, 181 of 343 tests now list one more package (`mocktail`) under an existing licence text; no test there reads `NOTICES`. Everything else in the tree is the same bytes: the shaders, `AssetManifest.bin` and `FontManifest.json`. A pubspec-less test bundles no package's assets or fonts either way. The README says this. A repository that needs a test's own `NOTICES` gives that test a `pubspec` or leaves the flag unset.
+  Downstream, 181 of 343 tests now list one more package (`mocktail`) under an existing licence text; no test there reads `NOTICES`. Everything else in the tree is the same bytes: the shaders, `AssetManifest.bin` and `FontManifest.json`. A pubspec-less test bundles no package's assets or fonts either way. The README says this. A repository that needs a test's own `NOTICES` gives that test a `pubspec` or leaves the flag unset. The drift is lasting: a test that later reads `LicenseRegistry` or opens `showLicensePage`, or a licensed dev dependency added later, sees the shared target's notices until that test gets a `pubspec` or the shared target gets the new package in its `deps`.
 
 A pull request with the change and its tests accompanies this issue.
 
