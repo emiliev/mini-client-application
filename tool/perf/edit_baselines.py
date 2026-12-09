@@ -138,14 +138,20 @@ def baselines(edit, g, mains, imports, closures, changed=(), root=REPO):
     return {"floor": len(floor), "ideal": len(ideal & floor) if floor else len(ideal), "note": note}
 
 
-def measured(run_dirs):
-    """edit id -> {tests, kernel, spawns, run} from the first measured B3 variant of each edit."""
+def measured(run_dirs, side=None):
+    """edit id -> {tests, kernel, spawns, run} from the first measured B3 variant of each edit.
+    With `side` ("A" or "B"), from that side of a `run_matrix.py ab` run (cells `AB-B3-<edit>`)."""
     out = {}
     for rd in run_dirs:
         with open(os.path.join(rd, "results.jsonl")) as f:
             for ln in f:
                 r = json.loads(ln)
-                m = re.match(r"^B3-D-(E\d+)$", r.get("cell", ""))
+                if side is None:
+                    m = re.match(r"^B3-D-(E\d+)$", r.get("cell", ""))
+                else:
+                    m = re.match(r"^AB-B3-(E\d+)$", r.get("cell", ""))
+                    if (r.get("ab") or {}).get("side") != side:
+                        continue
                 if not m or "stats" not in r or r.get("discarded") or m.group(1) in out:
                     continue
                 ex = (r["stats"].get("exec_by_mnemonic") or {})
@@ -158,7 +164,7 @@ def measured(run_dirs):
     return out
 
 
-def table(qdir, run_dirs, root=REPO):
+def table(qdir, run_dirs, root=REPO, side=None):
     """`qdir` and `root` must both be of the measured tree: its `bazel query` output and a checkout
     of its commit (labels and imports are read there)."""
     def read(n):
@@ -170,7 +176,7 @@ def table(qdir, run_dirs, root=REPO):
     mains = test_mains(read("tests_build.txt"))
     imp = Imports(repo=root)
     closures = {t: imp.closure(m) for t, m in mains.items()}
-    meas = measured(run_dirs)
+    meas = measured(run_dirs, side)
     rows = []
     for eid, e in sorted(editsmod.EDITS.items()):
         if "B3" not in e.builds or eid not in meas:
@@ -220,8 +226,10 @@ def main(argv=None):
     ap.add_argument("--md", default=None)
     ap.add_argument("--tree-root", default=REPO,
                     help="a checkout of the measured commit (default: this checkout)")
+    ap.add_argument("--side", choices=("A", "B"), default=None,
+                    help="read side A or B of a run_matrix.py ab run")
     a = ap.parse_args(argv)
-    rep = table(a.qdir, a.runs, root=os.path.abspath(a.tree_root))
+    rep = table(a.qdir, a.runs, root=os.path.abspath(a.tree_root), side=a.side)
     if a.json:
         with open(a.json, "w") as f:
             json.dump(rep, f, indent=1)

@@ -233,6 +233,15 @@ class BaselinesTest(unittest.TestCase):
                 f.write("\n".join(json.dumps(r) for r in recs) + "\n")
             m = eb.measured([d])
             self.assertEqual((m["E20"]["tests"], m["E20"]["kernel"], m["E20"]["spawns"]), (3, 5, 9))
+            # One side of an A/B run.
+            ab = [{"cell": "AB-B3-E24", "ab": {"side": s, "pair": 0, "cell": "B3-E24"},
+                   "stats": {"executed_spawns": n, "exec_by_mnemonic": {}}}
+                  for s, n in (("A", 219), ("B", 6))]
+            with open(os.path.join(d, "results.jsonl"), "a") as f:
+                f.write("\n".join(json.dumps(r) for r in ab) + "\n")
+            self.assertEqual(eb.measured([d], side="A")["E24"]["spawns"], 219)
+            self.assertEqual(eb.measured([d], side="B")["E24"]["spawns"], 6)
+            self.assertNotIn("E24", eb.measured([d]))
         finally:
             shutil.rmtree(d, ignore_errors=True)
 
