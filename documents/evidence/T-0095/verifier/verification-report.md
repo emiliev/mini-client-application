@@ -120,6 +120,15 @@ Measured by me, exec log, no disk cache, 0 cache hits ([unwired-clean.counts.jso
 
 The engineer's 3,591 → 3,249 and `FlutterAssets` 343 → 1 reproduce exactly; every other mnemonic is equal.
 
+E11 (measured by me, item 5): wiring off 235 (`FlutterAssets` 219, `TestRunner` 16), wiring on 16 (`TestRunner` 16); the same after the revert. Matches the engineer's 235 → 16. **Item 7: PASS.**
+
+### 9. Rollback — PASS, with one wrong sentence (low)
+- **Patch out of the queue, `.bazelrc` line and `//:test_assets` kept** (private copy: the patch file deleted and its `MODULE.bazel` entry removed):
+  - `bazel build //utility/mc_ds_cards:card_test`: exit 2, `ERROR: @rules_flutter//flutter:test_assets :: Error loading option @rules_flutter//flutter:test_assets: no such target '@@ai_rules_flutter+//flutter:test_assets'`. Loud, at option loading, as claimed. `cquery` fails the same way (exit 2).
+  - `bazel query //...`: exit 7 (the root `BUILD.bazel`'s `load` of `flutter_test_assets` fails).
+  - **But `bazel query //utility/mc_ds_cards:card_test` exits 0**: `query` does not load Starlark options, so "every command fails at option loading" (task log, `.bazelrc` comment "without it Bazel fails: unknown flag") is not exactly true. Harmless for the gates (build, test, cquery and `query //...` all fail), but the sentence is wrong. Low.
+- **Patch, line and target all removed**: against `origin/main` `7b8921fb` (`diff -r`, `documents/` excluded), `.bazelrc` and the root `BUILD.bazel` are equal (modulo one trailing newline of my edit); `MODULE.bazel` differs only in the comment block (the queue description and the `# tool/rules_fork.sh export prints the lines to paste here.` placeholder); `third_party/rules_patches/README.md` differs (queue text). No other code file differs. A rollback should restore those two texts too.
+
 ### 10. Upstream hygiene — partial (grep done; `git am` and the repro still to do)
 Grep over the 40 files in `U-0004*` … `U-0012*` and every `*.patch` under `documents/upstream/` and `third_party/rules_patches/`:
 - Personal paths (`/Users/`, `/home/`, `/private/var`, `/var/folders`, temporary-directory paths): **none**.
