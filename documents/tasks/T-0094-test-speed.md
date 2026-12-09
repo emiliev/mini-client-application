@@ -132,6 +132,34 @@ Each change is measured before and after with the `ab` mode on a quiet machine, 
     - The session is the hub: `mcTestWidgets` needs the backend harness, the mocks, the flags and the fonts. So an edit to any of them still reaches every session user (192).
     - Feature tests mostly use `initFlow`, so `test_container`'s 13 utility deps stay on 166 to 179 tests.
     - **Cost:** the step library goes from 1 module to 54, plus 8 more in `mc_test_utils`. That is about 61 more library compiles and import checks in a clean build, each over one or a few files. The clean counts will show it.
+- 2026-12-09 (Engineer): **OPT 3 done** (`2a994edb`, `4aec2c0f`, `b16aa349`; merged with `origin/main` `7b8921fb` in `dd479fb0`; `tool/perf` updated for v0.44.0 in `b2c9ac3f`).
+  - **Change:**
+    - each step and each test utility is its own Bazel target, under `lib/` and outside `src/`;
+    - `tool/gen` imports each step by its own URI;
+    - new `mcgen split-imports`, applied to every file mcgen renders and used to migrate 536 hand-written files;
+    - `buildgen` maps imports to the per-library targets;
+    - `mc_bdd_tests` no longer adds the barrels;
+    - hand-written BUILD files list per-test libraries;
+    - the regenerated files are committed.
+    - F-0094.
+  - **Counts, new pins:**
+    - test runs: E24 108 → 2, E28 216 → 21, E29 108 → 81, E27 216 → 179, E23 216 → 192 (the old pins give the same);
+    - links equal the static floor;
+    - packages above half of the tests: 25 → 18;
+    - a clean `test //...` costs 183 more spawns (61 modules, each with an import check and an outline copy);
+    - JUnit cases identical (5,592), no golden changed;
+    - all 21 gates green.
+  - [Evidence](../evidence/T-0094/opt3-counts.md).
+  - **`tool/perf` on v0.44.0:**
+    - `DartOutlineStable`, `DartKernelBig` and `DartLinkCheck` are in `test_anatomy.KERNEL`;
+    - exec-config entry modules and `.linked.dill` links count as tools;
+    - `.koutline.raw` counts as a module input;
+    - `edit_baselines.KERNEL` gains the two new kernel mnemonics.
+    - The K4 `bounds/*.json` groups are not updated (pending).
+  - **Not done:**
+    - the bricks (`feature_search_build`, `feature_section_detail_package`) still name the barrels. They are buildable, and `buildgen` narrows them;
+    - the `closed_outlines` A/B (next).
+    - OPT 4: per T-0095, the `test/` data fan-out has only the package-boundary workaround. E13 was not in this round's counts.
 - 2026-12-09: Created and dispatched (TL). The one timed window of T-0089 that completed (old rules against `rules_dart-v0.38.0`: the app build and lint about half the time, F-0089) did not reach the test build; this task takes it up.
 
 ## Merge of step 1 and OPT 1 (TL)
