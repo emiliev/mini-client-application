@@ -1,6 +1,7 @@
 import 'package:developer_menu/developer_menu.dart';
 import 'package:flutter/material.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/session.dart';
+import 'package:mc_test_utils/test_container.dart';
 import 'package:mocktail/mocktail.dart';
 
 /// The app's side of the feature contract, doubled (plan 05 §3.5).

@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mc_di/mc_di.dart';
 import 'package:mc_fixtures_identity/mc_fixtures_identity.dart';
 import 'package:mc_session/mc_session.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/backend_harness.dart';
 
 /// Usage: {'collector@mini-client.test'} signs in just before the app sends {'PUT /v1/me/favourites/comic/501500'}
 ///

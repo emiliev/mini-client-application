@@ -2,9 +2,30 @@
 // ignore_for_file: type=lint, type=warning
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mc_test_steps/mc_test_steps.dart' as bdd;
-import 'package:mc_test_steps/mc_test_steps.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_steps/assertions/errors_were_reported.dart';
+import 'package:mc_test_steps/assertions/i_see.dart';
+import 'package:mc_test_steps/assertions/i_see_the_texts.dart';
+import 'package:mc_test_steps/assertions/no_error_was_reported.dart';
+import 'package:mc_test_steps/assertions/nothing_overflows.dart';
+import 'package:mc_test_steps/assertions/the_session_belongs_to.dart';
+import 'package:mc_test_steps/backend/the_app_sends.dart';
+import 'package:mc_test_steps/backend/the_backend_holds_the_next.dart';
+import 'package:mc_test_steps/backend/the_backend_received_requests_for.dart';
+import 'package:mc_test_steps/backend/the_backend_recovers.dart';
+import 'package:mc_test_steps/backend/the_backend_releases.dart';
+import 'package:mc_test_steps/backend/the_backend_runs_the_scenario.dart';
+import 'package:mc_test_steps/backend/the_backend_serves.dart';
+import 'package:mc_test_steps/data_table.dart' as bdd;
+import 'package:mc_test_steps/environment/i_am_signed_in_as.dart';
+import 'package:mc_test_steps/environment/signs_in_just_before_the_app_sends.dart';
+import 'package:mc_test_steps/environment/the_app_finishes_writing_to_storage.dart';
+import 'package:mc_test_steps/environment/the_device_locale_is.dart';
+import 'package:mc_test_steps/environment/the_pseudolocale_is_active.dart';
+import 'package:mc_test_steps/environment/the_text_scale_is.dart';
+import 'package:mc_test_steps/interaction/i_cancel_the_dialog.dart';
+import 'package:mc_test_steps/interaction/i_tap.dart';
+import 'package:mc_test_steps/interaction/i_tap_twice_in_quick_succession.dart';
+import 'package:mc_test_utils/session.dart';
 
 import './step/another_device_of_sets.dart';
 import './step/i_choose_the_theme_mode.dart';

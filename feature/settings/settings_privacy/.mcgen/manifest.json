@@ -74,7 +74,7 @@
       "ownership": "managed"
     },
     "test/feature/step/i_open_the_privacy.dart": {
-      "hash": "e5f284a2f558681db214bf8e7b4352a48b73bea638b0addbd7b80a4582d4a9b5",
+      "hash": "8202ee2d7eafd9baaa63dfb957cc3349eacc77ce262be6b03f1bcbb7a3a84162",
       "ownership": "managed"
     },
     "test/feature/step/the_consent_page_was_opened_time.dart": {

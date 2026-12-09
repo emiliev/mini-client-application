@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mc_test_steps/src/data_table.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_steps/data_table.dart';
+import 'package:mc_test_utils/session.dart';
 
 /// Usage: the analytics event {'comic_opened'} was tracked with
 ///   | 'key' | 'json'   |

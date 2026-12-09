@@ -3,8 +3,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mc_analytics/mc_analytics.dart';
 import 'package:mc_di/mc_di.dart';
-import 'package:mc_test_steps/mc_test_steps.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_steps/analytics/no_analytics_event_was_tracked.dart';
+import 'package:mc_test_steps/analytics/the_analytics_event_was_tracked.dart';
+import 'package:mc_test_steps/analytics/the_analytics_event_was_tracked_with.dart';
+import 'package:mc_test_steps/analytics/the_screen_was_tracked.dart';
+import 'package:mc_test_steps/analytics/the_screens_tracked_are.dart';
+import 'package:mc_test_steps/data_table.dart';
+import 'package:mc_test_utils/session.dart';
+import 'package:mc_test_utils/test_container.dart';
 
 Future<Analytics> _boot() async {
   await McTestContainer.initialize(McTestSession.current);

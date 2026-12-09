@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mc_ds_theme/mc_ds_theme.dart';
-import 'package:mc_test_utils/src/session.dart';
-import 'package:mc_test_utils/src/test_container.dart';
+import 'package:mc_test_utils/session.dart';
+import 'package:mc_test_utils/test_container.dart';
 
 /// The app shell of a feature test: the DS theme of the session's variant, the
 /// session's locale and text scale, and the iOS platform (TD-04).

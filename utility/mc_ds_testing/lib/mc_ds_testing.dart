@@ -3,11 +3,7 @@
 /// until they migrate.
 library;
 
-export 'package:mc_test_utils/mc_test_utils.dart'
-    show
-        mcFontsDataLabel,
-        mcGoldenApp,
-        mcGoldenMatrix,
-        mcLoadFonts,
-        mcRegisteredFontFamily,
-        mcSetSurface;
+export 'package:mc_test_utils/fonts.dart'
+    show mcFontsDataLabel, mcLoadFonts, mcRegisteredFontFamily;
+export 'package:mc_test_utils/golden.dart'
+    show mcGoldenApp, mcGoldenMatrix, mcSetSurface;

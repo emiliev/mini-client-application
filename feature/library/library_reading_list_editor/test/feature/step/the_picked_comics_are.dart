@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mc_ds_inputs/mc_ds_inputs.dart';
-import 'package:mc_test_steps/mc_test_steps.dart';
+import 'package:mc_test_steps/data_table.dart';
 
 import '../util/reading_list_editor_env.dart';
 

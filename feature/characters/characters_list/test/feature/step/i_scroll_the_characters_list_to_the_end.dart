@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mc_ds_feedback/mc_ds_feedback.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/session.dart';
 
 import '../util/characters_list_env.dart';
 

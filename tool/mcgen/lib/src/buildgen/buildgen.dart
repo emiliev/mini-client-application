@@ -67,9 +67,16 @@ List<BuildOutput> buildAll(
   bool adopt = false,
 }) {
   final index = RepoIndex.scan(root);
-  String label(String package) {
+  // A key is a package name, or `<package>:<library>` for one library of a
+  // split package (`depKey`, T-0094 OPT 3).
+  String label(String key) {
+    final colon = key.indexOf(':');
+    final package = colon < 0 ? key : key.substring(0, colon);
     final hits = index.named(package);
-    return hits.isEmpty ? '@pub_deps//:$package' : '//${hits.first.dir}';
+    if (hits.isEmpty) return '@pub_deps//:$package';
+    return colon < 0
+        ? '//${hits.first.dir}'
+        : '//${hits.first.dir}${key.substring(colon)}';
   }
 
   final out = <BuildOutput>[];

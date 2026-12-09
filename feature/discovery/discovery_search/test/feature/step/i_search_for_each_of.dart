@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mc_test_steps/mc_test_steps.dart';
+import 'package:mc_test_steps/interaction/i_type.dart';
 
 import '../util/discovery_search_env.dart';
 

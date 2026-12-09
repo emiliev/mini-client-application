@@ -13,7 +13,10 @@ import 'package:mc_fixtures_identity/mc_fixtures_identity.dart';
 import 'package:mc_fixtures_media/mc_fixtures_media.dart';
 import 'package:mc_l10n_core/mc_l10n_core.dart';
 import 'package:mc_mocked_backend/mc_mocked_backend.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/backend_harness.dart';
+import 'package:mc_test_utils/fixture_assets.dart';
+import 'package:mc_test_utils/session.dart';
+import 'package:mc_test_utils/test_container.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:store_home/store_home.dart';
 

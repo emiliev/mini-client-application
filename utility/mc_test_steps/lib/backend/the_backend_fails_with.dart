@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mc_test_steps/src/backend_failure_names.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/session.dart';
 
 /// Usage: the backend fails {'GET /v1/characters?offset=30'} with {'server_error'}
 ///

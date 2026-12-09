@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/session.dart';
+import 'package:mc_test_utils/test_container.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:settings_language/settings_language.dart';
 

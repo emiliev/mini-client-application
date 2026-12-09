@@ -22,6 +22,7 @@ import 'package:mcgen/src/core/manifest.dart';
 import 'package:mcgen/src/core/repo.dart';
 import 'package:mcgen/src/core/spec/schema_validator.dart';
 import 'package:mcgen/src/core/spec/spec.dart';
+import 'package:mcgen/src/core/split_imports.dart';
 import 'package:mcgen/src/core/writer.dart';
 import 'package:mcgen/src/fixtures/fixtures_cli.dart';
 import 'package:mcgen/src/spec_synth/synth_cli.dart';
@@ -53,6 +54,8 @@ usage: mcgen <command> [options]
                                            a spec from its catalogue entry (T-0087)
   fixtures [--check]                       the catalogue resources' mocked domains (T-0087)
   catalogue list [--group <g>] [--unbuilt] the catalogue's features: module, archetype, tree path
+  split-imports [--check] <dir>...         imports of the split test libraries' barrels -> the
+                                           libraries each file uses (T-0094 OPT 3)
 
   not yet: owners, new (P2-08), stats (P2-09), synth (P2-15)
 
@@ -111,6 +114,9 @@ int runMcgen(
       dartExecutable: dartExecutable,
       toolDir: toolDir,
     );
+  }
+  if (command == 'split-imports') {
+    return runSplitImports(args.sublist(1), out: o, err: e, cwd: workDir);
   }
   if (_notYet.containsKey(command)) {
     e.writeln('mcgen $command: not yet (${_notYet[command]})');

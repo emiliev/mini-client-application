@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mc_ds_forms/mc_ds_forms.dart';
 import 'package:mc_forms/mc_forms.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/golden.dart';
 
 String _stepLabel(int step, int total) => 'Step $step of $total';
 

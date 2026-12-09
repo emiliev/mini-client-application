@@ -1,4 +1,4 @@
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/backend_harness.dart';
 
 /// The Gherkin names of the backend failures (plan 05 §3.4): `server_error`,
 /// `timeout`, `offline`, `not_found`, `unauthorized`, `malformed`.

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mc_test_steps/src/backend_failure_names.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/session.dart';
 
 /// Usage: the backend fails {'PUT /v1/me/favourites/comic/501500'} with {'unauthorized'} once
 ///

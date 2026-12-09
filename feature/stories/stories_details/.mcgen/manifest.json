@@ -106,11 +106,11 @@
       "ownership": "managed"
     },
     "test/feature/step/i_open_story.dart": {
-      "hash": "4101b33e74307da30154d9d46e1b489c6539738197f016955c22c809e6eaabf6",
+      "hash": "91e1799880401990af73626fe0b775f5b32ace976172cccf5a1a6d04f3deb407",
       "ownership": "managed"
     },
     "test/feature/step/signing_in_is_cancelled.dart": {
-      "hash": "c6a79b6fbb22c31e6f98b05794dea2771dcc9ed63ec8e08cc6ff29398eaddc71",
+      "hash": "a4d05422cf5905ee7dd1f3491220f1abc31402964cbad8d3767d0540e529c713",
       "ownership": "managed"
     },
     "test/feature/step/story_is_a_favourite_of.dart": {
@@ -134,7 +134,7 @@
       "ownership": "managed"
     },
     "test/feature/util/favourites_probe.dart": {
-      "hash": "67d9be4ba6aca85816580d394707b4bc1c710edbdeff474a865e47b534d39597",
+      "hash": "71850db5398c43b8600acb0a04dca3da2a33fed6c133d03c68395d766fedf3db",
       "ownership": "managed"
     },
     "test/feature/util/stories_details_env.dart": {

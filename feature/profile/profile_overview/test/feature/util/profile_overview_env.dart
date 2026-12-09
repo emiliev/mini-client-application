@@ -6,7 +6,10 @@ import 'package:mc_fixtures_characters/mc_fixtures_characters.dart';
 import 'package:mc_fixtures_comics/mc_fixtures_comics.dart';
 import 'package:mc_fixtures_media/mc_fixtures_media.dart';
 import 'package:mc_l10n_core/mc_l10n_core.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/backend_harness.dart';
+import 'package:mc_test_utils/fixture_assets.dart';
+import 'package:mc_test_utils/session.dart';
+import 'package:mc_test_utils/test_container.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:profile_overview/profile_overview.dart';
 

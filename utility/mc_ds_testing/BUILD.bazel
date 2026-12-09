@@ -11,5 +11,8 @@ flutter_library(
     data = ["pubspec.yaml"],
     language_version = "3.13",
     package_name = "mc_ds_testing",
-    deps = ["//utility/mc_test_utils"],
+    deps = [
+        "//utility/mc_test_utils:fonts",
+        "//utility/mc_test_utils:golden",
+    ],
 )

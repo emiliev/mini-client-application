@@ -13,8 +13,10 @@ import 'package:path/path.dart' as p;
 import '../workspace.dart';
 import 'bdd_generator.dart';
 
-/// The shared step library: its `lib/src/<group>/**` files are steps
-/// (helpers directly in `lib/src/` are not), imported through its barrel.
+/// The shared step library: its `lib/<group>/<step>.dart` files are steps
+/// (`lib/src/` and the files directly in `lib/` are not), each imported by
+/// its own URI, so a suite depends on the steps it uses only (T-0094 OPT 3:
+/// each step is its own Bazel target).
 const stepLibrary = 'mc_test_steps';
 
 /// Every scenario runs as `mcTestWidgets`, which moves `T-XXXX-ACn` /
@@ -23,22 +25,31 @@ const bddConfig = <String, Object?>{
   'testMethodName': 'mcTestWidgets',
   'customHeaders': [
     "import 'package:flutter_test/flutter_test.dart';",
-    "import 'package:mc_test_utils/mc_test_utils.dart';",
+    "import 'package:mc_test_utils/session.dart';",
   ],
-  'dataTableImport': 'package:mc_test_steps/mc_test_steps.dart',
+  'dataTableImport': 'package:mc_test_steps/data_table.dart',
 };
 
 /// The step index of [stepLibraryDir] (root-relative): file name -> URI.
 Map<String, String> sharedSteps(String root, String stepLibraryDir) {
-  final src = p.join(root, stepLibraryDir, 'lib', 'src');
-  final names = <String>{};
-  for (final f in listFiles(src)) {
-    if (f.contains('/') && f.endsWith('.dart')) names.add(p.posix.basename(f));
+  final lib = p.join(root, stepLibraryDir, 'lib');
+  final uris = <String, String>{};
+  for (final f in listFiles(lib)) {
+    final parts = p.posix.split(f);
+    if (parts.length != 2 || parts.first == 'src' || !f.endsWith('.dart')) {
+      continue;
+    }
+    final name = parts.last;
+    final other = uris[name];
+    if (other != null) {
+      throw BddGenerationError(
+        '$stepLibraryDir: two steps named $name ($other and '
+        'package:$stepLibrary/$f); a step name names one file',
+      );
+    }
+    uris[name] = 'package:$stepLibrary/$f';
   }
-  return {
-    for (final n in names.toList()..sort())
-      n: 'package:$stepLibrary/$stepLibrary.dart',
-  };
+  return {for (final n in uris.keys.toList()..sort()) n: uris[n]!};
 }
 
 /// Generates [pkg]'s BDD tests; returns path inside the package -> bytes.

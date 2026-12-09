@@ -9,7 +9,10 @@ import 'package:mc_event_bus/mc_event_bus.dart';
 import 'package:mc_fixtures_comics/mc_fixtures_comics.dart';
 import 'package:mc_fixtures_identity/mc_fixtures_identity.dart';
 import 'package:mc_fixtures_media/mc_fixtures_media.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/backend_harness.dart';
+import 'package:mc_test_utils/fixture_assets.dart';
+import 'package:mc_test_utils/session.dart';
+import 'package:mc_test_utils/test_container.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockComicsCastNavigator extends Mock implements ComicsCastNavigator {}

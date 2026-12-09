@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/golden.dart';
 
 void main() {
   // One tiny widget across the theme x text-scale matrix: proves the golden

@@ -1,8 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mc_test_steps/src/data_table.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_steps/data_table.dart';
+import 'package:mc_test_utils/backend_harness.dart';
+import 'package:mc_test_utils/session.dart';
 
 /// Usage: the backend received {'POST /v1/me/lists'} with the body
 ///   | 'key'      | 'json'             |

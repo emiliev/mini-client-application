@@ -123,7 +123,7 @@
       "ownership": "managed"
     },
     "test/feature/step/i_open_the_my_profile.dart": {
-      "hash": "c62ca3f8a594d6b6e8fb46fb5cc1ed82c9be602b2bb05e9d5014809455e7408b",
+      "hash": "37f08f9c968ef0e4448dfeb2a8c92856d5687be60b87a7a95039f80651f27d8b",
       "ownership": "managed"
     },
     "test/feature/step/i_tap_in_the_section_twice_in_quick_succession.dart": {
@@ -143,7 +143,7 @@
       "ownership": "owned"
     },
     "test/feature/step/the_profile_overview_tap_was_tracked_with_section_kind_and_id.dart": {
-      "hash": "e0e029c502c6b16eadd827cd169c15a58e625c6ff570042aabfc390fdb2b69d6",
+      "hash": "3a209e9fa83e6b42785f951f529e12e1977e3e53f9be68eb3ba3184e2eac12d8",
       "ownership": "managed"
     },
     "test/feature/step/the_section_is_ready.dart": {
@@ -159,7 +159,7 @@
       "ownership": "managed"
     },
     "test/feature/step/the_section_was_viewed_times.dart": {
-      "hash": "477a3ea7ee71c8f2c949c878eb366acd10040f4a55c57d927d486b0dca7ef020",
+      "hash": "0068a39194c12f7d38fc81373ec7de39e2e235561562baa35e32a5cefff25a04",
       "ownership": "managed"
     },
     "test/feature/step/the_sections_are.dart": {

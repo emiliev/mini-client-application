@@ -9,7 +9,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mc_di/mc_di.dart';
 import 'package:mc_ds_navigation/mc_ds_navigation.dart';
 import 'package:mc_feature_flow/mc_feature_flow.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/init_flow.dart';
+import 'package:mc_test_utils/session.dart';
 
 import 'feature/util/notifications_inbox_env.dart';
 

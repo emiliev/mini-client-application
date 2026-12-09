@@ -9,7 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mc_ds_tokens/mc_ds_tokens.dart';
 import 'package:mc_fixtures_media/mc_fixtures_media.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/fixture_assets.dart';
+import 'package:mc_test_utils/init_flow.dart';
+import 'package:mc_test_utils/session.dart';
 
 import '../feature/util/store_home_env.dart';
 

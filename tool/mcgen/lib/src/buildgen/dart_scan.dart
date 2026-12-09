@@ -39,10 +39,12 @@ class DartFile {
   /// Part URIs (`x.freezed.dart`).
   final List<String> parts = [];
 
-  /// The packages its `package:` imports and exports name.
+  /// The packages its `package:` imports and exports name, as dependency
+  /// keys: a package name, or `<package>:<library>` for a library of a split
+  /// package ([depKey]).
   Set<String> get packages => {
     for (final u in imports)
-      if (u.startsWith('package:')) u.substring(8).split('/').first,
+      if (u.startsWith('package:')) depKey(u.substring(8)),
   };
 
   bool get isPartFile =>
@@ -66,6 +68,29 @@ class DartFile {
   bool get importsTestUtil => imports.any(
     (u) => !u.startsWith('package:') && u.contains('feature/util/'),
   );
+}
+
+/// Packages built as one Bazel target per public library rather than one
+/// per package (T-0094 OPT 3): a test depends on the libraries it imports
+/// only, so an edit to one of them re-runs only their importers. The target
+/// of `lib/<dir>/<name>.dart` is `:<name>`; the barrel `lib/<package>.dart`
+/// is the package's default target.
+const splitPackages = {'mc_test_steps', 'mc_test_utils'};
+
+/// The dependency key of the import [uri] (`<package>/<path>`, without
+/// `package:`): the package name, or `<package>:<library>` for a library of
+/// a [splitPackages] member other than its barrel.
+String depKey(String uri) {
+  final parts = uri.split('/');
+  final package = parts.first;
+  if (!splitPackages.contains(package) || parts.length < 2) return package;
+  final file = parts.last;
+  final library = file.endsWith('.dart')
+      ? file.substring(0, file.length - '.dart'.length)
+      : file;
+  return parts.length == 2 && library == package
+      ? package
+      : '$package:$library';
 }
 
 /// The committed generator outputs (`tool/gen.sh`, ADR-0019; the same list as

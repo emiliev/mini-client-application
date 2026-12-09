@@ -86,6 +86,7 @@ flutter_test(
         "//utility/mc_monitoring",
         "//utility/mc_test_utils",
         "@pub_deps//:flutter_test",
+        "//utility/mc_test_utils:fixture_assets",
     ],
 )
 
@@ -101,6 +102,8 @@ flutter_test(
         "//utility/mc_monitoring",
         "//utility/mc_test_utils",
         "@pub_deps//:flutter_test",
+        "//utility/mc_test_utils:fixture_assets",
+        "//utility/mc_test_utils:session",
     ],
 )
 
@@ -118,6 +121,8 @@ flutter_test(
         "//utility/mc_monitoring",
         "//utility/mc_test_utils",
         "@pub_deps//:flutter_test",
+        "//utility/mc_test_utils:fixture_assets",
+        "//utility/mc_test_utils:session",
     ],
 )
 
@@ -136,6 +141,8 @@ flutter_test(
         "//utility/mc_monitoring",
         "//utility/mc_test_utils",
         "@pub_deps//:flutter_test",
+        "//utility/mc_test_utils:fixture_assets",
+        "//utility/mc_test_utils:session",
     ],
 )
 
@@ -153,6 +160,8 @@ flutter_test(
         "//utility/mc_monitoring",
         "//utility/mc_test_utils",
         "@pub_deps//:flutter_test",
+        "//utility/mc_test_utils:fixture_assets",
+        "//utility/mc_test_utils:session",
     ],
 )
 
@@ -171,6 +180,8 @@ flutter_test(
         "//utility/mc_monitoring",
         "//utility/mc_test_utils",
         "@pub_deps//:flutter_test",
+        "//utility/mc_test_utils:fixture_assets",
+        "//utility/mc_test_utils:session",
     ],
 )
 
@@ -187,6 +198,8 @@ flutter_test(
         "//utility/mc_monitoring",
         "//utility/mc_test_utils",
         "@pub_deps//:flutter_test",
+        "//utility/mc_test_utils:fixture_assets",
+        "//utility/mc_test_utils:session",
     ],
 )
 
@@ -203,6 +216,8 @@ flutter_test(
         "//utility/mc_monitoring",
         "//utility/mc_test_utils",
         "@pub_deps//:flutter_test",
+        "//utility/mc_test_utils:fixture_assets",
+        "//utility/mc_test_utils:session",
     ],
 )
 
@@ -220,6 +235,8 @@ flutter_test(
         "//utility/mc_monitoring",
         "//utility/mc_test_utils",
         "@pub_deps//:flutter_test",
+        "//utility/mc_test_utils:fixture_assets",
+        "//utility/mc_test_utils:session",
     ],
 )
 
@@ -242,6 +259,8 @@ flutter_test(
         "//utility/mc_monitoring",
         "//utility/mc_test_utils",
         "@pub_deps//:flutter_test",
+        "//utility/mc_test_utils:fixture_assets",
+        "//utility/mc_test_utils:session",
     ],
 )
 
@@ -260,6 +279,8 @@ flutter_test(
         "//utility/mc_test_utils",
         "@pub_deps//:dio",
         "@pub_deps//:flutter_test",
+        "//utility/mc_test_utils:fixture_assets",
+        "//utility/mc_test_utils:session",
     ],
 )
 
@@ -275,6 +296,8 @@ flutter_test(
         "//utility/mc_monitoring",
         "//utility/mc_test_utils",
         "@pub_deps//:flutter_test",
+        "//utility/mc_test_utils:fixture_assets",
+        "//utility/mc_test_utils:session",
     ],
 )
 
@@ -293,6 +316,8 @@ flutter_test(
         "//utility/mc_monitoring",
         "//utility/mc_test_utils",
         "@pub_deps//:flutter_test",
+        "//utility/mc_test_utils:fixture_assets",
+        "//utility/mc_test_utils:session",
     ],
 )
 
@@ -309,9 +334,22 @@ mc_bdd_tests(
         "test/feature/step/**/*.dart",
         "test/feature/util/*.dart",
     ]),
-    # The macro adds flutter, flutter_test and mc_test_utils itself.
+    # The macro adds flutter and flutter_test itself. T-0094 OPT 3: the
+    # shared steps and test utilities the suite's files import, each its own
+    # target.
     deps = [d for d in _RUNTIME_DEPS if d != "@pub_deps//:flutter"] + [
         "//utility/mc_fixtures_characters",
+        "//utility/mc_test_steps:i_see",
+        "//utility/mc_test_steps:i_swipe_back",
+        "//utility/mc_test_steps:i_tap",
+        "//utility/mc_test_steps:no_analytics_event_was_tracked",
+        "//utility/mc_test_steps:the_backend_serves",
+        "//utility/mc_test_steps:the_screen_was_tracked",
+        "//utility/mc_test_steps:the_screens_tracked_are",
+        "//utility/mc_test_utils:backend_harness",
+        "//utility/mc_test_utils:fixture_assets",
+        "//utility/mc_test_utils:session",
+        "//utility/mc_test_utils:test_container",
     ],
 )
 

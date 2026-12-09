@@ -153,7 +153,7 @@ void emitSkeletonTests(EmitContext ctx, FwModel m, Map<String, String> v) {
         'package:mc_ds_navigation/mc_ds_navigation.dart',
         'package:mc_feature_flow/mc_feature_flow.dart',
         'package:mc_monitoring/mc_monitoring.dart',
-        'package:mc_test_steps/mc_test_steps.dart',
+        'package:mc_test_steps/environment/i_am_signed_in_as.dart',
         'package:mc_test_utils/mc_test_utils.dart',
       ],
       decls: [

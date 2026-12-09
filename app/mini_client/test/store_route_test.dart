@@ -9,7 +9,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mc_di/mc_di.dart';
 import 'package:mc_monitoring/mc_monitoring.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/fixture_assets.dart';
+import 'package:mc_test_utils/session.dart';
 import 'package:mini_client/src/mini_client_app.dart';
 
 const _config =

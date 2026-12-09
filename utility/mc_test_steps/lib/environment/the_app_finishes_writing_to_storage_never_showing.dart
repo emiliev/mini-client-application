@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mc_test_steps/src/storage_io.dart';
+import 'package:mc_test_steps/storage_io.dart';
 
 /// Usage: the app finishes writing to storage, never showing {'Could not clear'}
 ///

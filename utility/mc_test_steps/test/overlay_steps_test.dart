@@ -6,7 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mc_ds_overlays/mc_ds_overlays.dart';
 import 'package:mc_ds_theme/mc_ds_theme.dart';
-import 'package:mc_test_steps/mc_test_steps.dart';
+import 'package:mc_test_steps/assertions/the_toast_is_shown.dart';
+import 'package:mc_test_steps/interaction/i_cancel_the_dialog.dart';
+import 'package:mc_test_steps/interaction/i_choose_in_the_sheet.dart';
+import 'package:mc_test_steps/interaction/i_confirm_the_dialog.dart';
 
 Future<void> _red(Future<void> step) async {
   try {

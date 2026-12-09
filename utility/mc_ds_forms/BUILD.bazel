@@ -31,7 +31,6 @@ _TEST_DEPS = _DEPS + [
     ":mc_ds_forms",
     "//utility/mc_api_errors",
     "//utility/mc_prelude",
-    "//utility/mc_test_utils",
     "@pub_deps//:flutter_test",
 ]
 
@@ -44,7 +43,10 @@ flutter_test(
     language_version = _LANG,
     main = "test/forms_test.dart",
     package_name = "mc_ds_forms",
-    deps = _TEST_DEPS,
+    deps = _TEST_DEPS + [
+        "//utility/mc_test_utils:fonts",
+        "//utility/mc_test_utils:golden",
+    ],
 )
 
 flutter_test(
@@ -56,5 +58,7 @@ flutter_test(
     package_name = "mc_ds_forms",
     tags = ["golden"],
     target_compatible_with = ["@platforms//os:macos"],
-    deps = _TEST_DEPS,
+    deps = _TEST_DEPS + [
+        "//utility/mc_test_utils:golden",
+    ],
 )

@@ -106,7 +106,7 @@
       "ownership": "managed"
     },
     "test/feature/step/i_open_purchase.dart": {
-      "hash": "ff45f44e40a69f2157c4db73af6b1138bd0d34cdcaad5358e44b1a9c5feeb524",
+      "hash": "35d95640839c6346429b527b95db1237909acd50526014c78a5892a2aa1d5e08",
       "ownership": "managed"
     },
     "test/feature/step/purchase_is_a_favourite_of.dart": {
@@ -114,7 +114,7 @@
       "ownership": "managed"
     },
     "test/feature/step/signing_in_is_cancelled.dart": {
-      "hash": "de43afa0414d5c0c1c5a4a630995bec11c7992915a5aa40ecadc45b28ce98f6f",
+      "hash": "51efd882ff67b1acdcae841cdfe1737183dbfecacfcd17691f656ea819393bbf",
       "ownership": "managed"
     },
     "test/feature/step/the_app_announced_change_to.dart": {
@@ -134,7 +134,7 @@
       "ownership": "managed"
     },
     "test/feature/util/favourites_probe.dart": {
-      "hash": "865db4b08fad45046c68fca9b5c420d4feb9d57c0906940d11f5b423abdcd8dc",
+      "hash": "f30079047a2565851a76d43fe7616bd23c8b9a10f0d10d6c0679634dcd838a60",
       "ownership": "managed"
     },
     "test/feature/util/store_order_details_env.dart": {

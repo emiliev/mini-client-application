@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mc_test_steps/src/data_table.dart';
+import 'package:mc_test_steps/data_table.dart';
 
 /// Usage: I see the texts
 ///   | 'text'    |

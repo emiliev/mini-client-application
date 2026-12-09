@@ -3,8 +3,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mc_di/mc_di.dart';
 import 'package:mc_feature_flags/mc_feature_flags.dart';
-import 'package:mc_test_steps/mc_test_steps.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_steps/environment/the_flag_is.dart';
+import 'package:mc_test_utils/session.dart';
+import 'package:mc_test_utils/test_container.dart';
 
 enum _Layout { grid, list }
 

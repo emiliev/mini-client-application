@@ -13,7 +13,7 @@ import 'package:mc_mocked_backend/mc_mocked_backend.dart';
 import 'package:mc_monitoring/mc_monitoring.dart';
 import 'package:mc_session/mc_session.dart';
 import 'package:mc_storage/mc_storage.dart';
-import 'package:mc_test_utils/src/session.dart';
+import 'package:mc_test_utils/session.dart';
 
 /// An external dependency a feature test replaces: a clock, a navigator
 /// contract, a service another package owns. Registered as [T] in the root

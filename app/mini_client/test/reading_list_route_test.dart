@@ -11,7 +11,8 @@ import 'package:mc_di/mc_di.dart';
 import 'package:mc_ds_forms/mc_ds_forms.dart';
 import 'package:mc_monitoring/mc_monitoring.dart';
 import 'package:mc_session/mc_session.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/fixture_assets.dart';
+import 'package:mc_test_utils/session.dart';
 import 'package:mini_client/src/mini_client_app.dart';
 import 'package:mini_client/src/pages/placeholder_pages.dart';
 

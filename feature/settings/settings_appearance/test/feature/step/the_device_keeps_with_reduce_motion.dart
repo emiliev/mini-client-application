@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mc_appearance/mc_appearance.dart';
 import 'package:mc_storage/mc_storage.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/session.dart';
 
 /// Usage: the device keeps {'dark'} {'compact'} with reduce motion {'on'}
 ///

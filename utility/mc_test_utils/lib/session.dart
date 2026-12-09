@@ -6,10 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mc_analytics/mc_analytics.dart';
 import 'package:mc_di/mc_di.dart';
 import 'package:mc_ds_tokens/mc_ds_tokens.dart';
-import 'package:mc_test_utils/src/backend_harness.dart';
-import 'package:mc_test_utils/src/golden.dart';
-import 'package:mc_test_utils/src/mocks.dart';
-import 'package:mc_test_utils/src/test_flags.dart';
+import 'package:mc_test_utils/backend_harness.dart';
+import 'package:mc_test_utils/fonts.dart';
+import 'package:mc_test_utils/mocks.dart';
+import 'package:mc_test_utils/test_flags.dart';
 
 /// The reference surface: iPhone 17 Pro, logical pixels at DPR 1.
 const Size mcReferenceSurface = Size(402, 874);

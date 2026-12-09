@@ -1,47 +1,338 @@
-# T-0029 (P3-05): the shared Gherkin step library, skeleton. Test-only.
-# The v1 catalogue (plan 05 §3.2) is P5-02.
+# T-0029 (P3-05): the shared Gherkin step library. Test-only.
+#
+# T-0094 OPT 3: one target per step, so a BDD suite depends on the steps its
+# generated tests import and an edit to one step re-runs only the suites that
+# use it. Every step is `lib/<group>/<step>.dart`, target `:<step>`; its deps
+# are exactly what it imports. The barrel `:mc_test_steps` exports them all
+# and no test depends on it. tool/gen.sh's BDD generator indexes the step
+# files and imports each by its own URI (tool/gen/lib/src/bdd/suite.dart);
+# mcgen buildgen maps those imports to the step targets.
 load("@rules_flutter//flutter:defs.bzl", "flutter_library", "flutter_test")
 
 package(default_visibility = ["//visibility:public"])
 
 _LANG = "3.13"
 
-_DEPS = [
-    "//utility/mc_analytics",
-    "//utility/mc_api_auth",
-    "//utility/mc_di",
-    "//utility/mc_ds_overlays",
-    "//utility/mc_fixtures_identity",
-    "//utility/mc_mocked_backend",
-    "//utility/mc_session",
-    "//utility/mc_test_utils",
-    "@pub_deps//:dio",
-    "@pub_deps//:flutter",
-    "@pub_deps//:flutter_test",
-]
+# Every step file, by `<group>/<step>`, with what it imports.
+_STEPS = {
+    "analytics/no_analytics_event_was_tracked": [
+        "//utility/mc_analytics",
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "analytics/the_analytics_event_was_tracked": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "analytics/the_analytics_event_was_tracked_with": [
+        ":data_table",
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter",
+        "@pub_deps//:flutter_test",
+    ],
+    "analytics/the_screen_was_tracked": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "analytics/the_screens_tracked_are": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "assertions/errors_were_reported": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "assertions/i_dont_see": [
+        "@pub_deps//:flutter_test",
+    ],
+    "assertions/i_see": [
+        "@pub_deps//:flutter_test",
+    ],
+    "assertions/i_see_the_texts": [
+        ":data_table",
+        "@pub_deps//:flutter_test",
+    ],
+    "assertions/no_error_was_reported": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "assertions/nothing_overflows": [
+        "@pub_deps//:flutter_test",
+    ],
+    "assertions/the_button_is_disabled": [
+        "@pub_deps//:flutter",
+        "@pub_deps//:flutter_test",
+    ],
+    "assertions/the_field_reads": [
+        "@pub_deps//:flutter",
+        "@pub_deps//:flutter_test",
+    ],
+    "assertions/the_session_belongs_to": [
+        "//utility/mc_di",
+        "//utility/mc_fixtures_identity",
+        "//utility/mc_session",
+        "@pub_deps//:flutter_test",
+    ],
+    "assertions/the_toast_is_shown": [
+        "@pub_deps//:flutter",
+        "@pub_deps//:flutter_test",
+    ],
+    "backend/the_app_sends": [
+        "//utility/mc_test_utils:backend_harness",
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "backend/the_backend_answered_with": [
+        "//utility/mc_mocked_backend",
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "backend/the_backend_fails_with": [
+        ":backend_failure_names",
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "backend/the_backend_fails_with_once": [
+        ":backend_failure_names",
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "backend/the_backend_holds": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "backend/the_backend_holds_the_next": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "backend/the_backend_received": [
+        "//utility/mc_test_utils:backend_harness",
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "backend/the_backend_received_requests_for": [
+        "//utility/mc_test_utils:backend_harness",
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "backend/the_backend_received_with_a_token_of": [
+        "//utility/mc_fixtures_identity",
+        "//utility/mc_test_utils:backend_harness",
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "backend/the_backend_received_with_the_bearer_of": [
+        "//utility/mc_di",
+        "//utility/mc_fixtures_identity",
+        "//utility/mc_session",
+        "//utility/mc_test_utils:backend_harness",
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "backend/the_backend_received_with_the_body": [
+        ":data_table",
+        "//utility/mc_test_utils:backend_harness",
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "backend/the_backend_recovers": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "backend/the_backend_releases": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "backend/the_backend_runs_the_scenario": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "backend/the_backend_serves": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "environment/i_am_signed_in_as": [
+        "//utility/mc_api_auth",
+        "//utility/mc_di",
+        "//utility/mc_fixtures_identity",
+        "//utility/mc_session",
+        "//utility/mc_test_utils:session",
+        "//utility/mc_test_utils:test_container",
+        "@pub_deps//:flutter_test",
+    ],
+    "environment/milliseconds_pass": [
+        "@pub_deps//:flutter_test",
+    ],
+    "environment/signs_in_just_before_the_app_sends": [
+        "//utility/mc_di",
+        "//utility/mc_fixtures_identity",
+        "//utility/mc_session",
+        "//utility/mc_test_utils:backend_harness",
+        "@pub_deps//:dio",
+        "@pub_deps//:flutter_test",
+    ],
+    "environment/the_app_can_no_longer_write_to_storage": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "environment/the_app_finishes_writing_to_storage": [
+        ":storage_io",
+        "@pub_deps//:flutter_test",
+    ],
+    "environment/the_app_finishes_writing_to_storage_never_showing": [
+        ":storage_io",
+        "@pub_deps//:flutter_test",
+    ],
+    "environment/the_device_locale_is": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "environment/the_flag_is": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "environment/the_pseudolocale_is_active": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "environment/the_text_scale_is": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "interaction/i_cancel_the_dialog": [
+        "//utility/mc_ds_overlays",
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "interaction/i_choose_in_the_sheet": [
+        "//utility/mc_ds_overlays",
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "interaction/i_confirm_the_dialog": [
+        "//utility/mc_ds_overlays",
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "interaction/i_press_search_on_the_keyboard": [
+        "@pub_deps//:flutter_test",
+    ],
+    "interaction/i_pull_to_refresh": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter",
+        "@pub_deps//:flutter_test",
+    ],
+    "interaction/i_swipe_back": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "interaction/i_tap": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "interaction/i_tap_the_icon_button": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "interaction/i_tap_twice_in_quick_succession": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+    "interaction/i_type": [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter",
+        "@pub_deps//:flutter_test",
+    ],
+    "interaction/i_type_one_character_at_a_time": [
+        "@pub_deps//:flutter",
+        "@pub_deps//:flutter_test",
+    ],
+}
 
-flutter_library(
-    name = "mc_test_steps",
+_FILES = glob(["lib/*/*.dart"], exclude = ["lib/src/**"])
+
+# A new step needs an entry above; a stale entry fails too.
+_UNLISTED = [f for f in _FILES if f[len("lib/"):-len(".dart")] not in _STEPS]
+
+_MISSING = [s for s in _STEPS if "lib/%s.dart" % s not in _FILES]
+
+[fail("%s: not in _STEPS of utility/mc_test_steps/BUILD.bazel" % f) for f in _UNLISTED]
+
+[fail("lib/%s.dart: listed in _STEPS but missing" % s) for s in _MISSING]
+
+[flutter_library(
+    name = step.split("/")[1],
     testonly = True,
-    srcs = glob(["lib/**/*.dart"]),
+    srcs = ["lib/%s.dart" % step],
     data = ["pubspec.yaml"],
     language_version = _LANG,
     package_name = "mc_test_steps",
-    deps = _DEPS,
+    deps = deps,
+) for step, deps in _STEPS.items()]
+
+# The helpers: the table class of generated tests, the storage I/O wait (both
+# public) and the failure names two steps share (internal).
+
+flutter_library(
+    name = "data_table",
+    testonly = True,
+    srcs = ["lib/data_table.dart"],
+    data = ["pubspec.yaml"],
+    language_version = _LANG,
+    package_name = "mc_test_steps",
+    deps = [],
 )
 
-# Every step file: one step per file, in a group folder `lib/src/<group>/`.
-# Its step files are the files under lib/src/<group>/ (helpers directly in
-# lib/src/, such as data_table.dart, are not); tool/gen.sh's BDD generator
-# resolves indexed steps to the barrel and refuses a local step of the same
-# name (tool/gen/lib/src/bdd/suite.dart).
+flutter_library(
+    name = "backend_failure_names",
+    testonly = True,
+    srcs = ["lib/src/backend_failure_names.dart"],
+    data = ["pubspec.yaml"],
+    language_version = _LANG,
+    package_name = "mc_test_steps",
+    deps = [
+        "//utility/mc_test_utils:backend_harness",
+    ],
+)
+
+flutter_library(
+    name = "storage_io",
+    testonly = True,
+    srcs = ["lib/storage_io.dart"],
+    data = ["pubspec.yaml"],
+    language_version = _LANG,
+    package_name = "mc_test_steps",
+    deps = [
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+)
+
+# The barrel: every step, for code that wants them all. No test depends on it.
+flutter_library(
+    name = "mc_test_steps",
+    testonly = True,
+    srcs = ["lib/mc_test_steps.dart"],
+    data = ["pubspec.yaml"],
+    language_version = _LANG,
+    package_name = "mc_test_steps",
+    deps = [":" + s.split("/")[1] for s in _STEPS] + [
+        ":backend_failure_names",
+        ":data_table",
+        ":storage_io",
+    ],
+)
+
 flutter_test(
     name = "data_table_test",
     size = "small",
     language_version = _LANG,
     main = "test/data_table_test.dart",
     package_name = "mc_test_steps",
-    deps = _DEPS + [":mc_test_steps"],
+    deps = [
+        ":data_table",
+        "@pub_deps//:flutter_test",
+    ],
 )
 
 # T-0053-AC4: the analytics steps and their negative controls.
@@ -52,7 +343,19 @@ flutter_test(
     language_version = _LANG,
     main = "test/analytics_steps_test.dart",
     package_name = "mc_test_steps",
-    deps = _DEPS + [":mc_test_steps"],
+    deps = [
+        ":data_table",
+        ":no_analytics_event_was_tracked",
+        ":the_analytics_event_was_tracked",
+        ":the_analytics_event_was_tracked_with",
+        ":the_screen_was_tracked",
+        ":the_screens_tracked_are",
+        "//utility/mc_analytics",
+        "//utility/mc_di",
+        "//utility/mc_test_utils:session",
+        "//utility/mc_test_utils:test_container",
+        "@pub_deps//:flutter_test",
+    ],
 )
 
 # T-0056-AC7: the flag step and its negative controls.
@@ -63,9 +366,13 @@ flutter_test(
     language_version = _LANG,
     main = "test/flag_steps_test.dart",
     package_name = "mc_test_steps",
-    deps = _DEPS + [
-        ":mc_test_steps",
+    deps = [
+        ":the_flag_is",
+        "//utility/mc_di",
         "//utility/mc_feature_flags",
+        "//utility/mc_test_utils:session",
+        "//utility/mc_test_utils:test_container",
+        "@pub_deps//:flutter_test",
     ],
 )
 
@@ -76,8 +383,14 @@ flutter_test(
     language_version = _LANG,
     main = "test/overlay_steps_test.dart",
     package_name = "mc_test_steps",
-    deps = _DEPS + [
-        ":mc_test_steps",
+    deps = [
+        ":i_cancel_the_dialog",
+        ":i_choose_in_the_sheet",
+        ":i_confirm_the_dialog",
+        ":the_toast_is_shown",
+        "//utility/mc_ds_overlays",
         "//utility/mc_ds_theme",
+        "@pub_deps//:flutter",
+        "@pub_deps//:flutter_test",
     ],
 )

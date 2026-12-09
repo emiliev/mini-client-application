@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mc_ds_inputs/mc_ds_inputs.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/golden.dart';
 
 const _german =
     'Donaudampfschifffahrtsgesellschaftskapitänsmützenabzeichen-Beschreibung';
