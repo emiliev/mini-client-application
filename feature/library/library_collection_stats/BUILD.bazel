@@ -92,7 +92,6 @@ _TEST_DEPS = [
 
 mc_bdd_tests(
     name = "bdd_test",
-    data = ["//utility/mc_fixtures_media:asset_files"],
     features = glob(["test/feature/*.feature"]),
     language_version = _LANG,
     lib = ":library_collection_stats",

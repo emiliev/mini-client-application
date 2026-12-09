@@ -46,7 +46,7 @@ flutter_test(
     name = "painter_test",
     size = "small",
     srcs = glob(["test/support/*.dart"]),
-    data = _DATA,
+    # No fonts: it passes without them (T-0094 OPT 2); the goldens keep them.
     language_version = _LANG,
     main = "test/painter_test.dart",
     package_name = "mc_ds_charts",
@@ -57,7 +57,7 @@ flutter_test(
     name = "charts_test",
     size = "small",
     srcs = glob(["test/support/*.dart"]),
-    data = _DATA,
+    # No fonts: it passes without them (T-0094 OPT 2); the goldens keep them.
     language_version = _LANG,
     main = "test/charts_test.dart",
     package_name = "mc_ds_charts",

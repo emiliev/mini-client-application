@@ -146,13 +146,18 @@ String wiringBuild(
       );
     } else {
       for (final t in mine) {
+        // T-0094 OPT 2: a generated group's route test renders nothing with
+        // real fonts and passed without them (data_probe); other tests keep them.
+        final fonts = t == 'generated_routes_test'
+            ? ''
+            : '    data = ["//utility/mc_ds_theme:fonts"],\n';
         w.add(
           'rule:$t',
           'flutter_test(\n'
               '    name = "$t",\n'
               '    size = "small",\n'
               '    package_name = _PKG,\n'
-              '    data = ["//utility/mc_ds_theme:fonts"],\n'
+              '$fonts'
               '    language_version = _LANG,\n'
               '    main = "test/$t.dart",\n'
               '    deps = _TEST_DEPS,\n'

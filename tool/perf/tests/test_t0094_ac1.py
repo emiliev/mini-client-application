@@ -224,6 +224,75 @@ class BaselinesTest(unittest.TestCase):
             shutil.rmtree(root, ignore_errors=True)
 
 
+class DataProbeTest(unittest.TestCase):
+    A = "//utility/mc_fixtures_media:asset_files"
+
+    def test_T_0094_AC1_strip_label_in_every_list_shape(self):
+        import data_probe as dp
+        A = self.A
+        src = ('flutter_test(\n    data = ["%s"],\n)\n'
+               'flutter_test(\n    data = [\n        "//utility/mc_ds_theme:fonts",\n        "%s",\n    ],\n)\n'
+               'flutter_test(\n    data = ["%s", ":x"],\n)\n'
+               'flutter_test(\n    data = [":y", "%s"],\n)\n') % (A, A, A, A)
+        out = dp.strip_label(src, A)
+        self.assertNotIn(A, out)
+        self.assertIn('data = [],', out)
+        self.assertIn('"//utility/mc_ds_theme:fonts",\n    ],', out)
+        self.assertIn('data = [":x"]', out)
+        self.assertIn('data = [":y"]', out)
+        macro = '        data = ["//utility/mc_ds_theme:fonts"] + data,\n'
+        self.assertEqual(dp.strip_label(macro, "//utility/mc_ds_theme:fonts"), '        data = [] + data,\n')
+
+    def test_T_0094_AC1_strip_in_named_targets_only(self):
+        import data_probe as dp
+        A = self.A
+        src = ('flutter_test(\n    name = "a_test",\n    data = ["%s"],\n)\n\n'
+               'flutter_test(\n    name = "golden_test",\n    data = ["%s"],\n)\n') % (A, A)
+        out = dp.strip_in_targets(src, {"a_test"}, A)
+        self.assertEqual(out.count(A), 1)
+        self.assertIn('name = "golden_test",\n    data = ["%s"]' % A, out)
+        self.assertIn('name = "a_test",\n    data = [],', out)
+
+    def test_T_0094_AC1_strip_tree_keeps_the_owning_package(self):
+        import data_probe as dp
+        root = tempfile.mkdtemp(prefix="mc-t0094-st-")
+        try:
+            for rel, text in (("utility/mc_fixtures_media/BUILD.bazel", 'x(data = ["%s"])\n' % self.A),
+                              ("feature/f/BUILD.bazel", 'x(data = ["%s"])\n' % self.A),
+                              ("tool/bazel/defs.bzl", "nothing here\n")):
+                os.makedirs(os.path.join(root, os.path.dirname(rel)), exist_ok=True)
+                with open(os.path.join(root, rel), "w") as f:
+                    f.write(text)
+            self.assertEqual(dp.strip_tree(root, "assets"), ["feature/f/BUILD.bazel"])
+            with open(os.path.join(root, "utility/mc_fixtures_media/BUILD.bazel")) as f:
+                self.assertIn(self.A, f.read())
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+
+    def test_T_0094_AC1_test_classes_and_runfiles_sizes(self):
+        import data_probe as dp
+        self.assertEqual(dp.test_class("//app/mini_client:app_test", "flutter_test", ""), "app")
+        self.assertEqual(dp.test_class("//feature/f:bdd_test", "flutter_test", ""), "bdd")
+        self.assertEqual(dp.test_class("//u/a:a_test", "dart_test", ""), "unit")
+        self.assertEqual(dp.test_class("//u/d:g_test", "flutter_test", "await expectLater(f, matchesGoldenFile('x'));"),
+                         "golden")
+        self.assertEqual(dp.test_class("//u/d:w_test", "flutter_test", "testWidgets"), "widget")
+        ob = tempfile.mkdtemp(prefix="mc-t0094-rf-")
+        try:
+            b = os.path.join(ob, "execroot", "_main", "bazel-out", "cfg", "bin", "u", "d")
+            os.makedirs(b)
+            payload = os.path.join(ob, "payload.bin")
+            with open(payload, "wb") as f:
+                f.write(b"x" * 1000)
+            with open(os.path.join(b, "w_test.runfiles_manifest"), "w") as f:
+                f.write("_main/a %s\n_main/b %s\n_main/empty \n" % (payload, payload))
+            self.assertEqual(dp.runfiles_stats(ob), {"//u/d:w_test": (2, 2000)})
+            t = dp.class_table({"//u/d:w_test": {"class": "widget", "files": 2, "bytes": 2000}})
+            self.assertEqual(t["widget"]["bytes_total"], 2000)
+        finally:
+            shutil.rmtree(ob, ignore_errors=True)
+
+
 class JunitCasesTest(unittest.TestCase):
     def test_T_0094_AC1_cases_from_every_testlogs_dir_and_their_comparison(self):
         import junit_cases as jc

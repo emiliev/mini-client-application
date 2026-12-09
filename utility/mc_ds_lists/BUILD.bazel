@@ -45,7 +45,7 @@ _DATA = [
     name = t,
     size = "small",
     srcs = ["test/shared_behaviour.dart", "test/support.dart"],
-    data = _DATA,
+    # No fonts or images: they pass without them (T-0094 OPT 2); the goldens keep them.
     language_version = _LANG,
     main = "test/%s.dart" % t,
     package_name = "mc_ds_lists",

@@ -430,11 +430,13 @@ String featureBuild(
     );
   }
   if (features.isNotEmpty) {
+    // T-0094 OPT 2: no image assets on the BDD suite. Removing them from every
+    // suite failed none (data_probe, evidence/T-0094/opt2-*); only goldens draw
+    // the images. The fonts come from mc_bdd_tests itself.
     w.add(
       'rule:bdd_test',
       'mc_bdd_tests(\n'
           '    name = "bdd_test",\n'
-          '${media ? '    data = ["$assets"],\n' : ''}'
           '    features = glob(["test/feature/*.feature"]),\n'
           '    language_version = _LANG,\n'
           '    lib = ":$name",\n'
@@ -480,7 +482,10 @@ String featureBuild(
         '    name = "$tname",\n'
         '    size = "small",\n'
         '    srcs = glob(["test/feature/util/*.dart"]),\n'
-        '${w.listAttr('data', [fonts, if (media) assets], suffix: extra.isEmpty ? '' : ' + $extra')}'
+        // T-0094 OPT 2: the fonts for every shared test (they start a session
+        // through mc_test_utils, which loads Inter and fails without it); the
+        // image assets for the golden suite only (`extra` is its goldens glob).
+        '${w.listAttr('data', [fonts, if (media && extra.isNotEmpty) assets], suffix: extra.isEmpty ? '' : ' + $extra')}'
         '    language_version = _LANG,\n'
         '    main = "${main.path}",\n'
         '    package_name = _PKG,\n'
