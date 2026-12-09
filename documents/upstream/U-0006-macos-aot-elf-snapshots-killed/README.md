@@ -2,7 +2,7 @@
 
 ## Filing
 
-- **Title:** On macOS arm64, Dart 3.14.2's `dartaotruntime` is killed loading the rules' AOT snapshots, so builds and pub fetches fail with the default SDK
+- **Title:** On macOS arm64, Dart 3.14.2's `dartaotruntime` is killed running the rules' prebuilt AOT tools, so builds fail with the default SDK
 - **Target:** https://github.com/Mivr/ai_rules_dart (issues and pull requests; the repository holds both `rules_dart/` and `rules_flutter/`)
 - **Pull request:** no (an issue only).
 - **Body:** `issue.md` as it stands; attach `repro/run.sh` (it fetches the release archives and needs no file of ours).
