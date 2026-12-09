@@ -31,6 +31,45 @@
 
 Code files changed against `origin/main`: `.bazelrc` (+4), `BUILD.bazel` (+15), `MODULE.bazel` (+6 −3), the queue patch and its README; everything else is under `documents/`.
 
+### 2. Off means off — PASS
+- Command, in each of B (baseline), U (patch, flag line deleted) and W (patch + wiring), each on its own output base: `aquery 'deps(tests(//...))' --output=text --include_commandline`. Output-base and workspace paths normalised; blocks compared **order-independently** by (mnemonic, target, outputs) (aquery's text order is not stable between servers; a naive `diff` shows reordering only).
+- **B against U** ([aquery-baseline-vs-unwired.txt](aquery-baseline-vs-unwired.txt)): 7,259 actions each; none only on one side; **every action's mnemonic, target, inputs, outputs, command line and environment identical**, the 343 `FlutterAssets` command lines and outputs included (all of them, not a sample). Mnemonic counts identical ([baseline](aquery-baseline-mnemonics.txt), [unwired](aquery-unwired-mnemonics.txt)).
+  - The only difference: the `ActionKey` of the 343 `RepoMappingManifest` actions of the Flutter tests. I built `//utility/mc_ds_cards:card_test` in all three trees: its `card_test.repo_mapping` is byte-identical (same SHA-256, 6 lines) in B, U and W. So the key changes (the test rule now has an attribute into `@rules_flutter`), the file a test reads does not. Effect: none on test inputs; at most a one-time local action-cache miss for that write action.
+- **U against W** ([aquery-unwired-vs-wired.txt](aquery-unwired-vs-wired.txt)): 343 `FlutterAssets` + 343 `FileWrite` (the synthesized `<test>_bundle/pubspec.yaml`) leave; 1 `FlutterAssets` + 1 `FileWrite` of `//:test_assets` arrive. Ignoring the configuration checksum (the flag is part of the configuration; output directories are the same `darwin_arm64-fastbuild`), the only other change is in the 343 `RunfilesTree` actions: `…/<test>_flutter_assets` is replaced by `test_assets_flutter_assets`. Every compile, link, import check, tags extraction and test command line is the same.
+
+### 3. What a test sees — PASS ("identical except `NOTICES.Z`" confirmed)
+- **All 343 bundles of the unwired tree** (U, after its clean `test //...`), hashed file by file (SHA-256): exactly 2 distinct trees, used by **181** and **162** tests. Both hold the same 5 files: `AssetManifest.bin`, `FontManifest.json`, `NOTICES.Z`, `shaders/ink_sparkle.frag`, `shaders/stretch_effect.frag`; only `NOTICES.Z` differs.
+- **Wired** (W): one tree, `test_assets_flutter_assets`, **byte-identical** to the 162-test tree (all 5 hashes equal).
+- **Baseline** (B, `7b8921fb`), six tests of different kinds, own `<test>_flutter_assets` against W's shared tree:
+
+| Test | Kind | Baseline tree | Wired: what differs |
+|---|---|---|---|
+| `//utility/mc_ds_cards:card_test` | widget test | 181-tree | `NOTICES.Z` only |
+| `//feature/discovery/discovery_search:bdd_test` | BDD suite | 162-tree | nothing |
+| `//feature/store/store_home:golden_test` | golden suite (one of the E11 16) | 162-tree | nothing |
+| `//app/mini_client:store_route_test` | app route test | 181-tree | `NOTICES.Z` only |
+| `//utility/mc_ds_media:image_test` | loads fixture images (one of the E11 16) | 181-tree | `NOTICES.Z` only |
+| `//utility/mc_fixtures_characters:characters_test` | fixture unit test | 181-tree | `NOTICES.Z` only |
+
+  - Decompressed, the 181-tree's `NOTICES` and the shared one differ by **one added line, `mocktail`** (a package-name line of a licence block); 1,332,429 → 1,332,438 bytes.
+- **Runfiles manifests** of the first five, baseline against wired (paths normalised): same entry count; the **only** change is `_main/<pkg>/<test>_flutter_assets` → `_main/test_assets_flutter_assets`; every other entry and its target are identical.
+- **How tests get real images and fonts:** not from the bundle (it holds no asset and an empty font manifest, before and after). `mc_test_utils` reads them from runfiles by path: `McFixtureAssetBundle` (`utility/mc_test_utils/lib/src/fixture_assets.dart`) serves `mc_fixtures_media` PNGs from `$TEST_SRCDIR/_main/utility/mc_fixtures_media` (the test's `data = [//utility/mc_fixtures_media:asset_files]`), and `golden.dart` loads the Inter fonts and Material Icons with `FontLoader` from runfiles files. E.g. `image_test`'s manifest lists 96 PNG/font files, `store_home:golden_test`'s 88 (the `mc_ds_theme/assets/fonts/Inter-*.ttf` included). Those entries are unchanged by the patch (previous bullet).
+- No product or test code reads `NOTICES` or `LicenseRegistry` (grep over `app/`, `feature/`, `utility/`), so the extra licence name is not observable by a test.
+
+### 5. Invalidation — PASS
+All on a warm output base after the clean run, `--disk_cache=`, counts from the exec log and the BEP (`testResult` not cached = executed):
+
+| Edit | Wiring off (U) | Wiring on (W) |
+|---|---|---|
+| E11 (`tool/perf/edits.py apply E11 1`, a PNG of `mc_fixtures_media`) | 235 spawns: `FlutterAssets` 219, `TestRunner` 16 | **16**: `TestRunner` 16 |
+| E11 reverted (`revert E11`), rebuild | 235 (219 + 16) | 16 (16) |
+| comment appended to `utility/mc_ds_media/test/image_test.dart` | — | 5: `DartImportCheck`, `DartKernel`, `DartKernelLink`, `FlutterExtractLibraryTags`, `TestRunner`, 1 each; **1 test executed: `//utility/mc_ds_media:image_test`** |
+| input of `//:test_assets`: `@pub_deps//:mocktail` removed from its `deps` | — | 344: `FlutterAssets` 1, `TestRunner` **343** (every `flutter_test`) |
+
+- E11: the 16 executed tests are **the same labels** wired and unwired (exec-log `TestRunner` labels and BEP executed set both equal): the 5 feature `golden_test`s, `mc_ds_cards`/`mc_ds_lists`/`mc_ds_media` `golden_test`, `mc_ds_media:image_test`, six `mc_fixtures_*:provider_contract_test`, `mc_fixtures_media:bundled_image_resolver_test` ([wired-E11.counts.json](wired-E11.counts.json), [unwired-E11.counts.json](unwired-E11.counts.json)). U is action-graph-identical to the baseline (item 2), so these are the baseline's 16.
+- The shared tree's input edit re-ran all 343 tests that use it (a changed `NOTICES.Z`), so a change to what the tree bundles is not silently cached. All 500 passed in every row.
+- Every edit was reverted and the private tree checked byte-equal to the commit afterwards.
+
 ### 6. Tests really ran — PASS
 - Wired tree, fresh output base, `--nocache_test_results --disk_cache=`: `Executed 500 out of 500 tests: 500 tests pass`, exit 0 ([wired-clean.summary.txt](wired-clean.summary.txt)). BEP: 500 `testSummary` events, all `PASSED`; 500 `testResult` events not cached locally or remotely. Exec log: 500 `TestRunner` spawns, 0 cache hits.
 - JUnit (`tool/perf/junit_cases.py collect` on that output base): 5,592 cases in 500 targets, all `pass` ([wired-cases.tsv](wired-cases.tsv)).
@@ -60,7 +99,7 @@ The engineer's 3,591 → 3,249 and `FlutterAssets` 343 → 1 reproduce exactly; 
 
 ### 10. Upstream hygiene — partial (grep done; `git am` and the repro still to do)
 Grep over the 40 files in `U-0004*` … `U-0012*` and every `*.patch` under `documents/upstream/` and `third_party/rules_patches/`:
-- Personal paths (`/Users/`, `/home/`, `/private/var`, `/var/folders`, `/tmp/claude`): **none**.
+- Personal paths (`/Users/`, `/home/`, `/private/var`, `/var/folders`, temporary-directory paths): **none**.
 - E-mail addresses other than `noreply@example.invalid`: **one**, `noreply@anthropic.com` in a `Co-Authored-By` line of `U-D-retrofit/0001-*.patch` (old draft, not of this task).
 - Repository name: **in the three new PR patches and in every `issue.md`, `pr.md`, `repro/run.sh`: none** (and no task, finding or question numbers). It appears in:
   - author lines of older drafts: `U-0001/…0001-*.patch`, `U-D-bdd`, `U-D-injectable`, `U-D-retrofit` (`mini-client fleet <noreply@example.invalid>`), and `U-0003/…0004-*.patch` (`mini-client fleet <fleet@localhost>`, a host-style address);
