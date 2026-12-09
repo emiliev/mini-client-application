@@ -23,6 +23,8 @@ The commit in [`patch/`](patch/) carries the message, its `Changelog:` trailer a
 > - With the flag set, a test that could have a tree of its own keeps it.
 > - The shared tree is in the test's runfiles, so editing what it bundles re-runs every test that uses it.
 >
+> **With the flag at its default**, a consumer builds the same outputs, runs the same spawns and caches the same tests as before. The one difference: each `flutter_test`'s `RepoMappingManifest` write action gets a new action key, while the `.repo_mapping` file it writes is byte-identical. The likely reason is the new implicit `_test_assets` attribute in every test's dependency closure. So the upgrade re-runs those internal writes once, and no test.
+>
 > **Tests.** `//flutter/tests:test_assets_flag_test` (new) has four analysis tests:
 > - a pubspec-less test under the flag runs with the shared tree and registers no bundle;
 > - a test whose pubspec names an asset keeps its own bundle, which reads that asset;

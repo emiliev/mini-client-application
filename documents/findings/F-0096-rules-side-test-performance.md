@@ -46,6 +46,11 @@
 - **To opt a test out,** give it a `pubspec`: a test with one bundles its own tree.
 - The TL accepted this (T-0095); it is written at the target and in U-0007.
 
+## With the flag off, is the patch a no-op for cache keys? Almost
+The Verifier compared the patched rules with the flag at its default against the unpatched rules. Every spawn, output and test is the same, with one exception: the 343 `RepoMappingManifest` write actions, one per Flutter test, get different action keys. The `.repo_mapping` files they write are byte-identical.
+- **The likely reason (not confirmed in Bazel's source):** every `flutter_test` gains an implicit dependency, the `_test_assets` attribute. It points at the label flag `@rules_flutter//flutter:test_assets` and its default `//flutter/private:no_test_assets`. Our reading is that the manifest action's key covers the target's dependency closure, not only the bytes it writes.
+- **The cost:** upgrading to the patched rules re-runs those 343 internal file writes once. They are not spawns, and the tests do not re-run, because the files they read are the same bytes.
+
 ## How to drop the patch
 Remove, in one commit:
 1. the queue file `third_party/rules_patches/ai_rules_flutter/0001-perf-test-bundle-one-asset-tree-for-the-tests-that-h.patch` and its line in `MODULE.bazel`'s `patches`;
@@ -53,7 +58,7 @@ Remove, in one commit:
 3. the `--@rules_flutter//flutter:test_assets` line in `.bazelrc`;
 4. the check `tool/checks/T-0095-AC1_one_test_asset_tree.sh`, its line in `tool/checks/tl_merge_gates.sh`, CI gate 15 in `tool/ci/ci.sh`, and its row in `tool/README.md`.
 
-Leaving step 3 without step 1 makes every command fail at option loading ("no such target `@@ai_rules_flutter+//flutter:test_assets`"). Then run `tool/rules_fork.sh check` (an empty queue) and the merge gates.
+Leaving step 3 without step 1 makes every build, test and cquery fail at option loading, and any query that loads the root package (a query of one other target still passes) ("no such target `@@ai_rules_flutter+//flutter:test_assets`"). Then run `tool/rules_fork.sh check` (an empty queue) and the merge gates.
 
 ## Implications / actions
 - The TL times U-0007 (clean `test //...` and E11, with and without the wiring; E01 and E03 as controls), fills the placeholder in its `issue.md`, then files the drafts (Q-013).

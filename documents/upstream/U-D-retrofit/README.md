@@ -85,7 +85,7 @@ The build_runner side pins `analyzer 14.5.0`, `json_serializable 6.14.1`, `retro
 | build_runner (reference) | 2.16.2 |
 | Host | macOS 26 arm64 |
 
-## Downstream evidence (mini-client)
+## Downstream evidence (downstream)
 - AC1 byte equality: [T-0027-AC1](../../evidence/T-0027/engineer/T-0027-AC1.md)
 - AC2 rerun scope (execution log): [T-0027-AC2](../../evidence/T-0027/engineer/T-0027-AC2.md)
 - AC3 queue, ext lock and gates: [T-0027-AC3](../../evidence/T-0027/engineer/T-0027-AC3.md)

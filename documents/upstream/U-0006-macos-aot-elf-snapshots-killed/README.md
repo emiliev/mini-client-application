@@ -13,7 +13,7 @@
 | Base | `rules_dart-v0.44.0` (`5bdd71e4`), `rules_flutter-v0.49.0` (`234c191a`) |
 | Kind / severity | Bug / S1 on an affected host: no pub package can be fetched, so nothing builds |
 | Found by | T-0093 ([F-0093](../../findings/F-0093-rules-bump-0-44-macos-tools.md)) |
-| Status | Draft issue (nothing is filed, D12, Q-013). Workaround in mini-client: `dart.toolchain(dart_version = "3.13.5")` and `--repo_env=RULES_DART_TOOLS=source` |
+| Status | Draft issue (nothing is filed, D12, Q-013). Workaround downstream: `dart.toolchain(dart_version = "3.13.5")` and `--repo_env=RULES_DART_TOOLS=source` |
 
 Files: [`issue.md`](issue.md) (the issue text). Evidence: `documents/evidence/T-0093/upstream/u0006_macos_scanner_killed.txt`.
 

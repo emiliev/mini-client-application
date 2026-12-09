@@ -14,7 +14,7 @@
 | Kind / severity | perf / S4 for local builds with workers (links are about 0.3 % of spawn time), S3 for sandboxed links and remote execution |
 | Found by | T-0094 step 1 (kernel anatomy: 16 SDK files, 232 MiB per link); root cause and fix T-0095 (candidate 3) |
 | Patch | [`patch/0001-perf-kernel-stage-only-dartaotruntime-for-an-AOT-ker.patch`](patch/) (fork commit, neutral author). **Not in our queue:** for us the saving is in sandboxed links (CI's `--worker_sandboxing`) only, too small to carry a patch for; filing the issue is the better route |
-| Status | **Issue draft with a proposed fix**: root cause in the source, standalone repro on the release tag (before and after), fork tests, a full mini-client test run with every link in the sandbox. Nothing is filed (Q-013) |
+| Status | **Issue draft with a proposed fix**: root cause in the source, standalone repro on the release tag (before and after), fork tests, a full downstream test run with every link in the sandbox. Nothing is filed (Q-013) |
 
 Files:
 - [`issue.md`](issue.md): the issue, with the analysis and the proposed change;

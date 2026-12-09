@@ -1,5 +1,5 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: mini-client fleet <noreply@example.invalid>
+From: Downstream Contributor <noreply@example.invalid>
 Date: Tue, 24 Nov 2026 14:55:47 +0200
 Subject: [PATCH 2/2] ext: injectable two-stage
 

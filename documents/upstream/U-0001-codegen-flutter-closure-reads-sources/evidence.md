@@ -24,7 +24,7 @@ Inputs of the re-run spawns that differ between edit 1 and edit 2 (from the JSON
 So the summary is body-stable (its digest does not move), but it does not protect the codegen action:
 the dependency's source is an input of the action next to its summary.
 
-## 2. The same pattern in a 69-package app (mini-client, S0-sized)
+## 2. The same pattern in a 69-package app (downstream, S0-sized)
 
 Static, from `aquery` of the simulator debug app (`--config=sim`, `deps(//app:…_ios)`):
 
@@ -58,7 +58,7 @@ for example), that source is read and recorded, and an edit to it re-runs the ac
 downstream adversarial suite checks exactly this case (json in a Flutter closure, an enum from
 another package).
 
-## 4. Downstream correctness checks (mini-client, T-0083)
+## 4. Downstream correctness checks (downstream, T-0083)
 
 - **Byte identity:** every first-party build output with and without the change is identical for the
   simulator debug app (2,582 files), the device AOT framework (1,074) and

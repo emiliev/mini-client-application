@@ -32,7 +32,8 @@ common --@rules_dart//dart:analysis_config=//:analysis_config
 # T-0095 (U-0007): every pubspec-less `flutter_test` runs with one shared asset tree (`//:test_assets`)
 # instead of bundling its own (343 FlutterAssets -> 1). The flag exists only with rules patch queue
 # `ai_rules_flutter/0001`; drop this line, and `//:test_assets`, with that patch. Without the patch,
-# every command fails at option loading, since the line is under `common`:
+# every build, test and cquery fails at option loading, and so does any query that loads the root
+# package (`query //...`; a query of one other target still passes):
 #   Error loading option @rules_flutter//flutter:test_assets: no such target
 #   '@@ai_rules_flutter+//flutter:test_assets': target 'test_assets' not declared in package 'flutter'
 common --@rules_flutter//flutter:test_assets=//:test_assets
