@@ -1,9 +1,9 @@
 """Verdict for tool/checks/T-0093-AC3_dart_matches_flutter.sh (T-0093, F-0093).
 
-The pure-Dart tests (`dart_test`) and rules_dart's own tools run on rules_dart's Dart SDK; the Flutter
-tests and the app run on the Dart inside the Flutter SDK. MODULE.bazel pins the first by hand
-(`dart.toolchain(dart_version = ...)`), so a later Flutter bump must move it too, or the two halves of
-`test //...` run on two Dart versions. This compares three values:
+Every build action runs on the Dart inside the Flutter SDK (the Verifier of T-0093 checked the action
+graph); rules_dart's own Dart SDK is the host SDK of its repository-phase tools (the pub archive scanner)
+and of their source builds. MODULE.bazel pins it by hand (`dart.toolchain(dart_version = ...)`, F-0093),
+so a later Flutter bump must move it too, or the build holds two Dart versions. This compares three values:
 
   - the `dart_version` pin in MODULE.bazel (optional: without it rules_dart's default is used);
   - the version of the Dart SDK repository rules_dart resolves for the host (its `version` file);
@@ -65,8 +65,8 @@ def verdict(module_text, dart_sdk_version, flutter_dart_version):
     if not dart_sdk_version:
         bad.append("MISMATCH rules_dart's Dart SDK version was not found")
     if flutter_dart_version and dart_sdk_version and dart_sdk_version != flutter_dart_version:
-        bad.append("MISMATCH rules_dart's Dart SDK %s != Flutter %s's Dart %s: the pure-Dart tests would run on "
-                   "another Dart than the Flutter tests; set dart.toolchain(dart_version = \"%s\") in MODULE.bazel"
+        bad.append("MISMATCH rules_dart's Dart SDK %s != Flutter %s's Dart %s: rules_dart's tools (the pub scanner) would run on "
+                   "another Dart than the build; set dart.toolchain(dart_version = \"%s\") in MODULE.bazel"
                    % (dart_sdk_version, flutter_pin or "?", flutter_dart_version, flutter_dart_version))
     if dart_pin and flutter_dart_version and dart_pin != flutter_dart_version:
         bad.append("MISMATCH MODULE.bazel dart_version %s != Flutter %s's Dart %s"

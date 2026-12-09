@@ -1,8 +1,10 @@
 #!/bin/bash
-# T-0093-AC3 (F-0093): the Dart SDK rules_dart uses (pure-Dart tests, the rules' own tools) is the Dart
-# inside the pinned Flutter SDK (Flutter tests, the app). MODULE.bazel pins rules_dart's SDK by hand
-# (`dart.toolchain(dart_version = ...)`, the U-0006 workaround), so a Flutter bump that does not move it
-# would split `test //...` across two Dart versions. Fails, naming the versions, when:
+# T-0093-AC3 (F-0093): rules_dart's own Dart SDK is the Dart inside the pinned Flutter SDK. Every build
+# action (Dart and Flutter targets, the analyzer, the formatter) runs on the Flutter SDK's Dart; rules_dart's
+# SDK is the host SDK of its repository-phase tools (the pub archive scanner) and of their source builds.
+# MODULE.bazel pins it by hand (`dart.toolchain(dart_version = ...)`, the U-0006 workaround: the default,
+# 3.14.2, is killed on macOS). A Flutter bump that does not move the pin would leave two Dart versions in
+# the build (and, unpinned, the killed one). Fails, naming the versions, when:
 #   - the host Dart SDK repository rules_dart's toolchains resolve (its `version` file) differs from the
 #     host Flutter SDK's `dart-sdk/version`; or
 #   - MODULE.bazel's `dart_version` pin, if any, differs from either.

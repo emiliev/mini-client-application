@@ -58,7 +58,7 @@ The newest releases when the task starts. On 2026-12-09 they are **`rules_dart-v
   - **Before:** collected on a clone of `8da1b00d`: 500 targets, 5,593 JUnit cases from every testlogs directory, the bundles for dev, e2e and perf, action counts, the kernel anatomy.
   - **Pins moved;** the lock didn't change (archive overrides are not recorded in it).
   - **First failure: every pub fetch failed** in the pub archive scanner, with exit 137. The cause: Dart 3.14.2's `dartaotruntime` on macOS arm64 is SIGKILLed by the rules' ELF AOT snapshots, and 3.14.2 is rules_dart's new default SDK. The prebuilt macOS scanner is used whatever the SDK.
-  - **Fix: two settings**, `dart.toolchain(dart_version = "3.13.5")` and `--repo_env=RULES_DART_TOOLS=source` (F-0093, U-0006). After that, `test //...` passed 500 of 500 with no change to any BUILD file, template or test.
+  - **Fix: two settings**, `dart.toolchain(dart_version = "3.13.5")` and `--repo_env=RULES_DART_TOOLS=source` (F-0093, U-0006). After that, `test //...` passed 500 of 500 with no change to any BUILD file, template or test. (That first log came from the shared disk cache, "Executed 0 out of 500"; the executed runs are the Verifier's uncached run, the fix round's clean runs and the CI run: see the Outcome.)
   - Gate 13's lists re-derived from the target's source: unchanged.
   - **Upstream re-tests:** U-0001 is still open at v0.44.0, and both candidates still hold at v0.49.0.
   - **Gates:** all TL merge gates pass, and the local `ci.sh` passes 13/13. e2e passes 24/24; the Bazel-built app boots on `mc-T-0093-engineer` (created and deleted by the task).
@@ -111,7 +111,7 @@ The newest releases when the task starts. On 2026-12-09 they are **`rules_dart-v
     - Everything per test is unchanged.
   - `test //...`, configured graph (`aquery`, the same with or without output groups): 11,804 → 12,238. That is +421 `DartOutlineStable`; `DartKernel` 934 → 937, `DartKernelLink` 504 → 506, `DartLinkCheck` +2, `DartCompile` +1, `DartImportCheck` +1.
   - The app build (`aquery --config=sim`): 1,657 → 1,971. That is +302 `DartOutlineStable`; `DartKernel` 315 → 317, `DartLinkCheck` +1, `DartKernelLink` +1, `DartCompile` +1, `DartImportCheck` +1.
-  - The same 71 first-party libraries compile in both test configurations, before and after.
+  - **56 labels compile in both test configurations, 23 of them first-party** (`darwin_arm64-fastbuild` and the pure-Dart tests' `-ST-5d9b44f4dbf9`), before and after. 71 labels compile in more than one configuration if the exec configurations are counted too; the other 15 are external packages compiled in a target and an exec configuration (T-0093 Verifier D1, `verifier/aq/*-kernel-multi-config.txt`).
 - **For T-0094:** plan 06 §2.2 is the list of test-related changes, with their knobs. The per-action kernel list is `after/kernel-actions.part-*` (mnemonic, configuration, label).
 
 ### For T-0094 after the merge
@@ -141,6 +141,8 @@ The newest releases when the task starts. On 2026-12-09 they are **`rules_dart-v
 | `<name>.linked.dill` | `DartKernelLink` (binaries) | `b3f9bdb3` | A binary's linked kernel; tests still write `.dill` and `.dart.vm_test.vm.app.dill` |
 | `<name>.link_check` | `DartLinkCheck` | `b3f9bdb3` | A stamp |
 | `<name>.entry.kmod.package_config.json` | `FileWrite` (app graph) | `b3f9bdb3` | `merge_plists`'s entry module |
+
+**A body-only edit** (the Verifier's measurement, `verifier/verification-report.md` item 6: `utility/mc_prelude` `Result.fromAction`). The baseline and the branch behave the same: 2 `DartKernel` (one per test configuration), 0 `DartOutlineStable` executed (cache hit), 331 `DartKernelLink`, and 323 of 500 tests re-run, the same labels. The outline copy does not reduce re-runs for this edit. The baseline already stopped recompiling at the edited library; the re-runs come from relinking and from every test depending on its linked kernel.
 
 **Bounds:** every `tool/perf/bounds/*.json` records `pins` 0.38.0 / 0.42.0. A new-pins bounds file needs `DartOutlineStable` in a group (with `K` or its own), and `DartLinkCheck` with `L` if a bounded edit reaches a `dart_binary`. The `Az` and `Fmt` groups no longer occur under `test` after OPT 1.
 - **Pending items for the TL:**

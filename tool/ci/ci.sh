@@ -69,7 +69,7 @@ g_pubspec_data() { "$ROOT/tool/checks/T-0091-AC3_library_pubspec_data.sh"; }
 # T-0091 / ADR-0019: no code generator in the build (no l10n.yaml, no generator rule kind, no generator
 # action in the app's graph). Queries only; the aquery reuses gate 10's analysis.
 g_no_generator() { "$ROOT/tool/checks/T-0091-AC3_no_generator_in_build.sh"; }
-# T-0093 (F-0093): rules_dart's Dart SDK (pure-Dart tests) is the pinned Flutter SDK's Dart. Repository
+# T-0093 (F-0093): rules_dart's Dart SDK (its repository-phase tools) is the pinned Flutter SDK's Dart. Repository
 # mappings and a fetch of the two SDK repositories; no build.
 g_dart_matches_flutter() { "$ROOT/tool/checks/T-0093-AC3_dart_matches_flutter.sh"; }
 g_apptests() {
