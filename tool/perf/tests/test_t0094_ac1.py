@@ -256,6 +256,30 @@ class AffectedTest(unittest.TestCase):
         self.assertNotIn("lib/new.dart", queries[-1])
         self.assertEqual(affected.query_tests(set(), set(), run_query), [])
 
+    def test_T_0094_AC1_a_moved_file_counts_in_both_packages(self):
+        import affected
+        d = tempfile.mkdtemp(prefix="mc-t0094-mv-")
+        env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.invalid",
+                   GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.invalid")
+
+        def git(*a):
+            return subprocess.run(["git"] + list(a), cwd=d, capture_output=True, text=True,
+                                  check=True, env=env).stdout.strip()
+        try:
+            git("init", "-q", "-b", "main")
+            os.makedirs(os.path.join(d, "a", "lib"))
+            os.makedirs(os.path.join(d, "b", "lib"))
+            with open(os.path.join(d, "a", "lib", "x.dart"), "w") as f:
+                f.write("// a file long enough for git to call the move a rename\n" * 20)
+            git("add", "-A")
+            git("commit", "-q", "-m", "one")
+            base = git("rev-parse", "HEAD")
+            git("mv", "a/lib/x.dart", "b/lib/x.dart")
+            git("commit", "-q", "-m", "move")
+            self.assertEqual(affected.changed_files(base, repo=d), ["a/lib/x.dart", "b/lib/x.dart"])
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
     def test_T_0094_AC1_measured_reruns_never_exceed_the_affected_set(self):
         """Soundness on recorded data: every test a measured edit re-ran is in its floor, which is
         what affected_tests prints for that file (checked in edit_baselines' `outside_floor`)."""

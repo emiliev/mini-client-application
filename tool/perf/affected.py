@@ -68,11 +68,14 @@ def classify(files, exists=None):
     return labels, pkgs, notes
 
 
-def changed_files(base, repo=REPO):
+def changed_files(base, repo=REPO, run=subprocess.run):
+    """Every path changed since `base`, the working tree included. `--no-renames`: a file moved
+    from package A to package B is listed under both, so A's tests are never left out."""
     out = set()
-    for args in (["diff", "--name-only", "%s...HEAD" % base], ["diff", "--name-only", "HEAD"],
+    for args in (["diff", "--name-only", "--no-renames", "%s...HEAD" % base],
+                 ["diff", "--name-only", "--no-renames", "HEAD"],
                  ["ls-files", "--others", "--exclude-standard"]):
-        r = subprocess.run(["git"] + args, cwd=repo, capture_output=True, text=True)
+        r = run(["git"] + args, cwd=repo, capture_output=True, text=True)
         if r.returncode:
             raise RuntimeError("git %s failed: %s" % (" ".join(args), r.stderr.strip()))
         out.update(ln for ln in r.stdout.splitlines() if ln.strip())
