@@ -1,0 +1,217 @@
+"""T-0094-AC1: the test-speed analysis tools (kernel anatomy, blast radius, edit baselines). Synthetic
+execution logs, query output and Dart sources: nothing runs Bazel."""
+import gzip
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+import helpers  # noqa: F401
+import blast_radius as br
+import edit_baselines as eb
+import edits
+import test_anatomy as ta
+
+FT = "bazel-out/darwin_arm64-fastbuild/bin/"
+ST = "bazel-out/darwin_arm64-fastbuild-ST-abc/bin/"
+SDK = "external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/"
+
+
+def spawn(m, label, outs, inputs=(), digest="d"):
+    return {"mnemonic": m, "targetLabel": label, "listedOutputs": list(outs), "runner": "worker",
+            "inputs": [{"path": p, "digest": {"hash": "h", "sizeBytes": str(n)}} for p, n in inputs],
+            "actualOutputs": [{"path": o, "digest": {"hash": digest}} for o in outs]}
+
+
+class AnatomyTest(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp(prefix="mc-t0094-an-")
+
+    def tearDown(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+    def log(self, spawns, name="exec.json.gz"):
+        p = os.path.join(self.d, name)
+        with gzip.open(p, "wt") as f:
+            for sp in spawns:
+                f.write(json.dumps(sp, indent=2))
+        return p
+
+    def test_T_0094_AC1_libraries_compiled_twice_with_the_reason(self):
+        p = self.log([
+            spawn("DartKernel", "//u/a:a", [FT + "u/a/a.flutter.kmod/0.dill"]),
+            spawn("DartKernel", "//u/a:a", [ST + "u/a/a.kmod/0.dill"]),
+            spawn("DartKernel", "//u/b:b", [FT + "u/b/b.flutter.kmod/0.dill"]),
+            spawn("DartKernel", "@pub//:x", [FT + "external/x/x.flutter.kmod/0.dill"]),
+            spawn("DartKernel", "@pub//:x", [ST + "external/x/x.kmod/0.dill"]),
+        ])
+        rep = ta.anatomy(ta.scan(p))
+        d = rep["duplicates"]
+        self.assertEqual((d["first_party"], d["external"]), (1, 1))
+        self.assertEqual(d["first_party_list"]["//u/a:a"]["reason"], "configuration and variant")
+        self.assertEqual(rep["libraries"], {"first_party": 2, "external": 1})
+
+    def test_T_0094_AC1_per_test_link_inputs_split_sdk_from_modules(self):
+        link_in = [(SDK + "snapshots/dartdevc.dart.snapshot", 60 << 20), (SDK + "dartvm", 40 << 20),
+                   (FT + "u/a/a.flutter.kmod/0.dill", 1 << 20), (FT + "u/t/t.params", 10)]
+        p = self.log([
+            spawn("DartKernel", "//u/t:t", [FT + "u/t/t.flutter_entry.kmod/0.dill"], digest="e1"),
+            spawn("DartKernelLink", "//u/t:t", [FT + "u/t/t.dill"], link_in),
+            spawn("TestRunner", "//u/t:t", [FT + "u/t/t/test.log"], [(FT + "u/t/t.dill", 5)]),
+            spawn("FlutterAssets", "//u/t:t", [FT + "u/t/t_flutter_assets/AssetManifest.bin"], digest="A"),
+            spawn("FlutterAssets", "//u/t:s_test", [FT + "u/t/s_test_flutter_assets/AssetManifest.bin"],
+                  digest="A"),
+            spawn("FlutterExtractLibraryTags", "//u/t:t", [FT + "u/t/t.tags"], digest="T"),
+        ])
+        rep = ta.anatomy(ta.scan(p))
+        row = rep["test_rows"]["//u/t:t"]
+        self.assertEqual((row["link_modules"], row["link_sdk_files"]), (1, 2))
+        self.assertEqual(row["link_sdk_bytes"], 100 << 20)
+        self.assertEqual(row["link_module_bytes"], 1 << 20)
+        self.assertTrue(row["assets"] and row["library_tags"])
+        # Two FlutterAssets actions with the same bundle (named per test): one could serve both.
+        self.assertEqual(rep["per_test_identical"]["FlutterAssets"], {"actions": 2, "distinct_outputs": 1})
+        self.assertIn("flutter-test", ta.markdown(rep))
+
+    def test_T_0094_AC1_app_build_overlap_x17(self):
+        t = self.log([spawn("DartKernel", "//u/a:a", [FT + "u/a/a.flutter.kmod/0.dill"], digest="1")])
+        a = self.log([spawn("DartKernel", "//u/a:a",
+                            ["bazel-out/darwin_arm64-dbg/bin/u/a/a.app_debug.flutter.kmod/0.dill"],
+                            digest="2")], "app.json.gz")
+        ov = ta.app_overlap(ta.scan(t), ta.scan(a))
+        self.assertEqual((ov["compiled_by_both"], ov["identical_outputs"]), (1, 0))
+        self.assertEqual(ta.input_class(SDK + "dartvm"), "sdk")
+        self.assertEqual(ta.input_class(FT + "x/y.koutline"), "module")
+
+
+GRAPH = '''digraph mygraph {
+  "//u/a:a" -> "//u/a:lib/a.dart"
+  "//u/b:b" -> "//u/a:a"
+  "//u/b:b" -> "//u/b:lib/b.dart"
+  "//u/a:a_test" -> "//u/a:a"
+  "//u/b:b_test" -> "//u/b:b"
+  "//f/x:x" -> "//u/b:b"
+  "//f/x:x_test" -> "//f/x:x"
+  "//f/x:x_test" -> "//f/x:test/x_test.dart"
+  "//f/x:arch_test" -> "//u/a:lib/a.dart"
+  "//f/x:x" -> "@pub//:dep"
+}
+'''
+KINDS = "dart_library rule //u/a:a\nflutter_library rule //u/b:b\nflutter_library rule //f/x:x\n" \
+        "dart_test rule //u/a:a_test\nflutter_test rule //u/b:b_test\nflutter_test rule //f/x:x_test\n" \
+        "dart_test rule //f/x:arch_test\n"
+TESTS = "//u/a:a_test\n//u/b:b_test\n//f/x:x_test\n//f/x:arch_test\n"
+
+
+class BlastRadiusTest(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp(prefix="mc-t0094-br-")
+        for n, t in (("graph.txt", GRAPH), ("kinds.txt", KINDS), ("tests.txt", TESTS)):
+            with open(os.path.join(self.d, n), "w") as f:
+                f.write(t)
+
+    def tearDown(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+    def test_T_0094_AC1_package_blast_radius_direct_transitive_and_carriers(self):
+        rep = br.report(self.d)
+        rows = {r["package"]: r for r in rep["rows"]}
+        a = rows["u/a"]
+        self.assertEqual(a["tests"], 4)  # its own test, b's, x's (through b) and arch_test (a file)
+        self.assertEqual(a["own_tests"], 1)
+        self.assertEqual(a["direct"], 2)  # a_test (its own) and arch_test (lists a file of u/a)
+        self.assertEqual(a["transitive"], 2)  # b_test and x_test, only through //u/b:b
+        self.assertEqual(dict((p, n) for p, n in a["top_carriers"])["u/b"], 2)
+        self.assertEqual(rows["f/x"]["tests"], 2)  # its own two tests
+        self.assertNotIn("@pub//:dep", br.Graph(*br.parse_graph(GRAPH), []).nodes)
+        self.assertIn("| u/a | 4 | 2 | 2 | 1 |", br.markdown(rep))
+
+    def test_T_0094_AC1_file_level_and_cross_package_file_dependencies(self):
+        g = br.Graph(*br.parse_graph(GRAPH), TESTS.split())
+        self.assertEqual(g.tests_of(["//u/a:lib/a.dart"]),
+                         {"//u/a:a_test", "//u/b:b_test", "//f/x:x_test", "//f/x:arch_test"})
+        self.assertEqual(dict(br.data_edges(g, br.parse_kinds(KINDS))), {"u/a": 1})
+        self.assertEqual(br.pkg_of("//f/x:test/x_test.dart"), "f/x")
+
+
+class BaselinesTest(unittest.TestCase):
+    def test_T_0094_AC1_import_closure_gives_the_ideal(self):
+        files = {
+            "f/x/test/x_test.dart": "import 'package:x/x.dart';\n",
+            "f/x/lib/x.dart": "export 'src/impl.dart';\nimport 'package:b/b.dart';\n",
+            "f/x/lib/src/impl.dart": "part 'impl.g.dart';\n",
+            "f/x/lib/src/impl.g.dart": "part of 'impl.dart';\n",
+            "u/b/lib/b.dart": "import 'dart:async';\nimport 'package:flutter/widgets.dart';\n",
+        }
+        imp = eb.Imports(repo="/nowhere", pkgs={"x": "f/x", "b": "u/b"}, read=files.get)
+        c = imp.closure("f/x/test/x_test.dart")
+        self.assertEqual(c, set(files))  # export, part, package: resolved; dart: and external dropped
+        self.assertEqual(eb.resolve("../a.dart", "u/b/lib/src/x.dart", {}), "u/b/lib/a.dart")
+        self.assertIsNone(eb.resolve("package:unknown/y.dart", "a.dart", {}))
+
+    def test_T_0094_AC1_test_mains_from_query_output_build(self):
+        text = ('# /repo/u/a/BUILD.bazel:3:10\nflutter_test(\n  name = "a_test",\n'
+                '  main = "//u/a:test/a_test.dart",\n)\n# /repo/f/x/BUILD.bazel:9:1\n'
+                'dart_test(\n  name = "arch_test",\n  main = "//f/x:test/arch/arch_test.dart",\n)\n')
+        self.assertEqual(eb.test_mains(text), {"//u/a:a_test": "u/a/test/a_test.dart",
+                                               "//f/x:arch_test": "f/x/test/arch/arch_test.dart"})
+
+    def test_T_0094_AC1_baselines_for_dart_regenerated_data_and_build_edits(self):
+        g = br.Graph(*br.parse_graph(GRAPH), TESTS.split())
+        closures = {"//u/a:a_test": {"u/a/lib/a.dart"}, "//u/b:b_test": {"u/b/lib/b.dart"},
+                    "//f/x:x_test": {"u/b/lib/b.dart"}, "//f/x:arch_test": set()}
+        saved = eb.label_of
+        eb.label_of = lambda rel: {"u/a/lib/a.dart": "//u/a:lib/a.dart", "u/b/lib/b.dart": "//u/b:lib/b.dart",
+                                   "u/a/data.json": "//u/a:data.json"}.get(rel, "//?:" + rel)
+        try:
+            e = edits.Edit("EX", "x", "u/a/lib/a.dart", [], ["B3"], {})
+            b = eb.baselines(e, g, {}, None, closures)
+            self.assertEqual((b["floor"], b["ideal"]), (4, 1))  # arch_test lists it; only a_test imports
+            e2 = edits.Edit("EY", "y", "u/a/x.arb", [], ["B3"], {})
+            b2 = eb.baselines(e2, g, {}, None, closures, changed=["u/b/lib/b.dart"])
+            self.assertEqual((b2["floor"], b2["ideal"]), (2, 2))  # judged on the regenerated file
+            e3 = edits.Edit("EZ", "z", "u/a/data.json", [], ["B3"], {})
+            self.assertIsNone(eb.baselines(e3, g, {}, None, closures)["ideal"])
+            e4 = edits.Edit("EB", "b", "f/x/BUILD.bazel", [], ["B3"], {})
+            self.assertEqual(eb.baselines(e4, g, {}, None, closures)["floor"], 0)
+        finally:
+            eb.label_of = saved
+
+    def test_T_0094_AC1_measured_counts_come_from_the_run_records(self):
+        d = tempfile.mkdtemp(prefix="mc-t0094-m-")
+        try:
+            recs = [{"cell": "B3-D-E20", "stats": {"executed_spawns": 9, "pairs_executed": [
+                ["DartKernel", "//u/a:a"], ["TestRunner", "//u/a:a_test"]], "exec_by_mnemonic": {
+                "TestRunner": {"executed": 3}, "DartKernel": {"executed": 2},
+                "DartKernelLink": {"executed": 3}}}},
+                    {"cell": "B3-D-E20", "discarded": "contaminated"},
+                    {"cell": "B3-D-E20-warmup", "regen": {"changed": ["x"]}}]
+            with open(os.path.join(d, "results.jsonl"), "w") as f:
+                f.write("\n".join(json.dumps(r) for r in recs) + "\n")
+            m = eb.measured([d])
+            self.assertEqual((m["E20"]["tests"], m["E20"]["kernel"], m["E20"]["spawns"]), (3, 5, 9))
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+    def test_T_0094_AC1_new_edits_are_reversible_and_in_the_b3_series(self):
+        import run_matrix as rm
+        for eid in ("E20", "E21", "E22", "E23", "E24", "E25", "E26"):
+            self.assertIn(eid, rm.SERIES_EDITS["B3"])
+            self.assertEqual(edits.EDITS[eid].builds, ["B3"])
+        root = tempfile.mkdtemp(prefix="mc-t0094-ed-")
+        try:
+            for rel in edits.all_paths():
+                os.makedirs(os.path.join(root, os.path.dirname(rel)), exist_ok=True)
+                data = subprocess.run(["git", "show", "HEAD:" + rel], cwd=edits.REPO,
+                                      capture_output=True, check=True).stdout
+                with open(os.path.join(root, rel), "wb") as f:
+                    f.write(data)
+            self.assertEqual(edits.verify_reversible(root), [])
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    unittest.main()
