@@ -1,6 +1,9 @@
 # T-0093 Verifier report: rules_dart-v0.44.0 / rules_flutter-v0.49.0
 
-**Verdict: IN PROGRESS** (items are written and committed as they finish)
+**Verdict: PASS.**
+- The rules bump and its two macOS settings hold on every item I could check.
+- The defects are documentation and evidence defects, all low (D1 to D3). None of them is in the build.
+- One part of item 5 was not checked: the characters screen on the Bazel-built app (see "Not checked").
 
 - **Commit verified:** `49533ac1` (branch `fleet/T-0093-rules-bump-latest`, detached). The engineer's later fix round is not verified here.
 - **Baseline:** `origin/main` `de252ecf`, in a separate worktree. Outside `documents/` and `tool/perf` it equals the branch point `8da1b00d`.
@@ -82,7 +85,88 @@
 - **JUnit:** a reader of my own parsed every `bazel-out/*/testlogs` directory (`fastbuild`: 343, `fastbuild-ST-5d9b44f4dbf9`: 157, and the sim configuration: 0). It found 500 labels, none in two directories, and **5,593 cases**: 0 not ok, 0 skipped.
 - **Against the baseline:** the baseline (`de252ecf`, its own output base) gives the same 500 targets (`query tests(//...)` identical) and the same 5,593 cases. The sorted list of (label, class, case, status) is byte-identical (sha256 `22451a40…`); it is 1 MB, so the per-label counts are committed instead.
 
+## Item 5: goldens, assets and fonts: PASS (the characters screen was not checked on the Bazel-built app)
+- **Goldens:**
+  - `git diff --name-only de252ecf 49533ac1 -- . ':!documents'` lists 4 files and no image; no golden changed.
+  - All 18 `golden_test` targets PASSED in the uncached run of item 4 (`item5-golden-uncached.txt`).
+- **The Bazel app bundle against the baseline:**
+  - The sim app `mini_client_ios.ipa` was built with `--config=sim`, on the branch (merge gates) and on the baseline (`--lockfile_mode=error`).
+  - Its `flutter_assets` matches the baseline's file for file: 87 files, sha256 lists identical (`item5-flutter-assets-sha256-*.txt`). `kernel_blob.bin`, `App.framework/App` (sha256 `9a851d96…` in both), `AssetManifest.bin` and `FontManifest.json` are included.
+  - Contents: **72** `packages/mc_fixtures_media/` images, Inter Regular, Medium, SemiBold and Bold, and `fonts/MaterialIcons-Regular.otf`.
+- **Against stock Flutter:**
+  - Stock `fvm flutter build bundle` of `app/mini_client` (dev `app_config.json`, in a scratch worktree, cleaned afterwards) produced `AssetManifest.bin` (14,536 bytes), `FontManifest.json` (424 bytes) and `assets/app_config.json`. All three are **byte-identical** to the Bazel app's (`item5-stock-bundle.txt`).
+  - Of the 83 shared asset files (kernel, snapshots and NOTICES left out), only the two `shaders/*.frag` differ. Stock bundles for the host and the app is an iOS build, so the shaders differ, and they are identical between the baseline and the branch app.
+  - Stock alone has `.last_build_id`.
+- **Boot:**
+  - On my own simulator `mc-T-0093-verifier` (iPhone 17 Pro, iOS 26.2), created and deleted by the script, the branch's Bazel-built app installed, launched and was still running afterwards.
+  - It shows home with Inter in all four weights and `Config: env=dev` (`item5-boot-home.png`).
+  - `simctl openurl miniclient://app/characters` raised the system "Open in Mini Client?" dialog (`item5-boot-deeplink-dialog.png`). This machine has no tool that taps a headless simulator (no `idb`), so the characters list was not reached on the Bazel app.
+  - The images it would show are the 72 byte-identical files above.
+  - `simctl list devices` before and after is identical, and my simulator is in neither (`item5-simctl-list-*.txt`). No other simulator was touched.
+
+## Item 6: what changed for tests: PASS (the claims are confirmed, one wording is wrong: D1)
+- **Command:** `aquery --output_groups=+dart_analyze,+dart_format 'deps(tests(//...))' --output=text|summary`, on the baseline and the branch, each on its own output base.
+- **Evidence:** `aq/*`, `item6-mnemonic-diff.txt`.
+- **Totals:** 11,804 → 12,238 actions in the test graph, 1,657 → 1,971 in the app graph and 12,021 → 12,478 in the lint graph. These match the engineer's.
+- **`DartOutlineStable`: 0 → 421**, confirmed:
+  - 234 in `fastbuild`, 93 in `fastbuild-ST-5d9b44f4dbf9`, and 47 + 47 in the two exec configurations;
+  - 302 in the app graph.
+  - `DartKernel` goes 934 → 937 and `DartKernelLink` 504 → 506.
+- **Libraries compiled twice:** 71 labels have a `DartKernel` action in more than one configuration, and the 71 labels are identical between the baseline and the branch. But the 71 counts the exec configurations too:
+  - **56 labels compile in both test configurations** (`fastbuild` and `fastbuild-ST-…`), of which **23 are first-party**;
+  - the other 15 are external packages compiled in a target and an exec configuration.
+  - Breakdown in `aq/*-kernel-multi-config.txt`.
+- **Body-only edit:**
+  - **Method:** `utility/mc_prelude` `Result.fromAction`: `return success(func());` became `final value = func(); return success(value);`. After a warm run, `test //... --disk_cache=` ran with `--execution_log_json_file`; spawns were counted by mnemonic. The edit was reverted and `git status` is clean (`edit/`).
+
+| | Baseline `de252ecf` | Branch `49533ac1` |
+|---|---|---|
+| `DartKernel` executed | 2 (`//utility/mc_prelude:mc_prelude`, once per test configuration) | 2 (the same) |
+| `DartOutlineStable` executed | n/a | 0 (cache hit: the outline did not change) |
+| `DartKernelLink` executed | 331 | 331 |
+| tests re-run | 323 of 500 | 323 of 500 (the same 323 labels) |
+| other | `DartAnalyze` 1, `DartAnalyzerSummary` 2, `DartFormat` 1, `DartImportCheck` 2 | the same |
+
+  For this edit the new outline copy changes nothing. The baseline already stops kernel recompilation at the edited library. The 323 re-run tests come from relinking (`DartKernelLink`) and from the test actions depending on the linked kernel. That is input for T-0094, not a regression.
+
+## Item 7: generated modules and gates: PASS
+- **Merge gates:** `MC_TL_OUTPUT_BASE=/tmp/mc-ob-T-0093-verifier-branch tool/checks/tl_merge_gates.sh <dir>` (`gates/`) passed all 20 gates with overall rc 0 and 0 dirty files:
+  - `fork`, `rootpubget`, `gen_check_all` (`tool/gen.sh --check --all`), `test`, `lint`, `arch`, `sim`, `format`, `provenance`, `pubspec_data` and `no_generator`;
+  - `mcgen_gates` (`**PASS T-0065-AC5**`), `perf_unittest` and `loc_tests`;
+  - the `mcgen` checks `wire --check`, `buildgen --check`, `check --all`, `spec lint --all`, `fixtures --check` and `gen --check` over every module.
+- **Note on that run:** its `test` step said "Executed 0 out of 500": the shared disk cache answered it. Item 4 is the uncached run.
+- **CI locally:** `MC_BAZEL_STARTUP=--output_base=… tool/ci/ci.sh` passed **13/13** with exit 0 (`ci-local/`).
+
 ## Item 8: rollback: PASS
 - **Commands:** in a scratch clone, `git checkout -B rb de252ecf`, then `git merge --no-ff 49533ac1`, then `git revert -m 1 HEAD`.
 - **Evidence:** `item8-rollback.txt`.
 - **Result:** `git diff de252ecf HEAD` is 0 lines for the whole tree, `documents/` included. Outside `documents/`, the merge brings and the revert removes exactly `.bazelrc`, `MODULE.bazel`, `third_party/rules_patches/README.md` and `tool/checks/lib/no_generator_in_build.py`.
+
+## Defects (by severity; none in the build)
+1. **D1 (low, documentation).** The T-0093 task file's Outcome says "The same 71 first-party libraries compile in both test configurations", and the brief repeats it as "71 libraries compile twice across the two test configurations". That is not what the 71 counts.
+   - **Reproduce:** `python3 -I multi.py <aquery text of deps(tests(//...))>` (the grouping is in `aq/branch-kernel-multi-config.txt`).
+   - **What the 71 are:** labels with `DartKernel` in more than one configuration, exec configurations included.
+   - **In both test configurations:** 56 labels, of which 23 are first-party. The engineer's own `after/kernel-summary.txt` states the 71 correctly; only the Outcome sentence is wrong.
+   - **Why it matters:** T-0094 starts from this number.
+2. **D2 (low, documentation).** F-0093 says: "The pinned 3.13.5 also keeps the SDK of the pure-Dart tests and of `dart_format` unchanged." This is not what the action graph shows.
+   - **What the graph shows:** every Dart action runs on Flutter's SDK, `ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk` (3.13.5), pure-Dart targets and `DartFormat` included, before and after the bump. No action uses rules_dart's own SDK repository (`ai_rules_dart++dart+dart_macos-arm64`).
+   - **Reproduce:** in `aq/branch-test-analysis.txt`, the per-mnemonic SDK repositories, for example `DartKernel` and `DartFormat`.
+   - **What the pin does:** it decides the host SDK of the repository-phase tools (the pub scanner) and of their source builds; that is why it is needed. This is consistent with item 2.
+   - **Limit:** I could not aquery a graph without the pin, because its fetch fails. So "unchanged" is true but for a different reason than stated.
+3. **D3 (low, evidence).** The engineer's evidence for "`test //...` passed 500 of 500" with the new rules does not show a test run.
+   - **What the files show:** `after/test-run-summary.txt` and `gates/test.log` both say "Executed 0 out of 500". The results came from the shared disk cache `~/.cache/mc-bazel/disk`.
+   - **What closes it:** my uncached run (item 4: 500 of 500 executed and passed) and the green CI run on a clean runner. Future rules bumps should record a `--nocache_test_results --disk_cache=` run.
+
+## Clean machine and CI
+- **Cold start:** from an empty repository cache and a fresh output base, module resolution and one Dart plus one Flutter test pass (item 2). The tools are built from source on 3.13.5 with nothing taken from this Mac's caches; 53,116 repository-cache files were downloaded.
+- **CI:** the TL reports CI run 48276833934 green on `49533ac1`, on a GitHub macOS arm64 runner. That is a second machine on which the workaround holds.
+- **The kill on another host:** whether the 3.14.2 ELF kill also happens on CI's macOS version, without the two settings, was not tested. The settings are in `.bazelrc` and `MODULE.bazel`, so CI uses them too.
+- **Removing the settings later:** both settings must go together, and only when a release's macOS tools run. F-0093's re-check recipe (remove both, build on a fresh output base) is right, and it needs `--repo_contents_cache=` or an empty repository cache. Otherwise a cached scanner repository can hide the failure.
+
+## Not checked
+- **The characters list on the Bazel-built app:** the deep link raises a system confirmation dialog, and no headless tap tool is installed. The home screen is shown; the list's images are byte-identical to the baseline's.
+- **Other environments' bundles:** e2e and perf (`app_config.json`) were not compared; only dev was.
+- **The e2e suite:** I did not run it. The engineer's run was 24/24, and it is outside this verifier's brief.
+- **The engineer's fix round on top of `49533ac1`.**
+- **Without the settings on CI's runner:** whether the scanner kill reproduces there (see above).
+- **Android:** deferred (Q-009).
