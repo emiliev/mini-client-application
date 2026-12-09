@@ -44,3 +44,13 @@ The newest releases when the task starts. On 2026-12-09 they are **`rules_dart-v
 
 ## Log
 - 2026-12-09: Created and dispatched (TL).
+- 2026-12-09 (Engineer): branched from `origin/main` `8da1b00d`, which is the "before". **Target fixed:**
+
+  | Module | Release tag | Commit | Archive (`archive_override`) |
+  |---|---|---|---|
+  | `ai_rules_dart` | `rules_dart-v0.44.0` | `5bdd71e4f72f8dce1c6ea6b44d2565a73a5f6d0f` | `rules_dart-v0.44.0.tar.gz`, `sha256-clUNo0MW/MnABNXZjp1FzRZxYNhYVF3aygNT5TvhQy8=`, `strip_prefix = "rules_dart-0.44.0"` |
+  | `ai_rules_flutter` | `rules_flutter-v0.49.0` | `234c191a826d3967808f4d3dad2a745d0ca479a6` | `rules_flutter-v0.49.0.tar.gz`, `sha256-JImfkQ8a/2kqknTW+Qnwj8O+o4plbcEszdvF6hlmN30=`, `strip_prefix = "rules_flutter-0.49.0"` |
+
+  - **Pairing:** `rules_dart/` at `rules_flutter-v0.49.0` is identical to `rules_dart-v0.44.0` (0 diff lines), and rules_flutter's floor is `ai_rules_dart` 0.44.0. Upstream `main` is the flutter tag. This is the pair upstream tests.
+  - **Delta from our pins** (`54e90085` / `9330ed6e`): 126 commits under `rules_dart/` and 67 under `rules_flutter/` (no merges); 2 marked breaking, both in rules_dart.
+  - **New in the release notes:** the rules_flutter release ships prebuilt tools for `macos-arm64` at Flutter 3.47.7, our SDK; T-0091's pins had none for macOS.
