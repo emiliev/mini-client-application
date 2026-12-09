@@ -1,0 +1,154 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mini-client fleet <fleet@localhost>
+Date: Wed, 9 Dec 2026 17:44:30 +0200
+Subject: [PATCH] perf(analyze): keep the closure's summaries out of the
+ aspect's `default` group
+
+`dart_analyze` returned the analyzer summaries of the target's closure in its
+`default` output group. Bazel builds an aspect's `default` group for every
+top-level target the aspect is applied to. So attaching the aspect, as a
+`.bazelrc` does once for every command, built a `DartAnalyzerSummary` per
+library and the SDK summaries in every build and test, even when neither
+`dart_analyze` nor `dart_format` was requested and nothing read them.
+
+They are now in a group of their own, `dart_analyzer_summaries`. The
+analysis takes them as action inputs, so `--output_groups=+dart_analyze`
+builds exactly what it built before.
+
+Tests: `//dart/tests:analyze_summary_group_test` (the aspect returns no
+`default` group, and `dart_analyzer_summaries` holds the closure's summaries).
+
+Changelog: `dart_analyze` builds analyzer summaries only when an analysis output group is requested
+---
+ dart/private/dart_analyze_aspect.bzl      | 10 ++--
+ dart/tests/BUILD.bazel                    |  3 ++
+ dart/tests/analyze_summary_group_test.bzl | 61 +++++++++++++++++++++++
+ 3 files changed, 71 insertions(+), 3 deletions(-)
+ create mode 100644 rules_dart/dart/tests/analyze_summary_group_test.bzl
+
+diff --git a/dart/private/dart_analyze_aspect.bzl b/dart/private/dart_analyze_aspect.bzl
+index ad8904df..6f44c719 100644
+--- a/dart/private/dart_analyze_aspect.bzl
++++ b/dart/private/dart_analyze_aspect.bzl
+@@ -810,7 +810,11 @@ def _dart_analyze_aspect_impl(target, ctx):
+     if ctx.label.repo_name:
+         return []
+ 
+-    default_outputs = closure_summary_outputs(target, ctx)
++    # The closure's summaries, in a group of their own: an aspect's `default`
++    # group is built for every top-level target the aspect is applied to, so
++    # there they would be built even when no analysis is requested. The
++    # analysis reads them as action inputs, which builds them when it runs.
++    summaries = closure_summary_outputs(target, ctx)
+ 
+     # A target's own files are its `DefaultInfo` Dart files — a library's
+     # sources, which for a `flutter_library` are its package's `lib/` — plus an
+@@ -819,7 +823,7 @@ def _dart_analyze_aspect_impl(target, ctx):
+     info, entry, package_srcs = _analyze_target_info(target)
+     own, generated_by_path = _analyze_own_files(target, entry, package_srcs)
+     if own == None:
+-        return [OutputGroupInfo(default = default_outputs)]
++        return [OutputGroupInfo(dart_analyzer_summaries = summaries)]
+     own_paths = sorted([f.short_path for f in own.values()])
+     generated = generated_by_path.values()
+ 
+@@ -895,7 +899,7 @@ def _dart_analyze_aspect_impl(target, ctx):
+ 
+     return [
+         OutputGroupInfo(
+-            default = default_outputs,
++            dart_analyzer_summaries = summaries,
+             dart_fix_fixes = depset([fixes]),
+             dart_fix_manifest = depset([manifest]),
+             **groups
+diff --git a/dart/tests/BUILD.bazel b/dart/tests/BUILD.bazel
+index 8d1b6f7c..eab17228 100644
+--- a/dart/tests/BUILD.bazel
++++ b/dart/tests/BUILD.bazel
+@@ -14,6 +14,7 @@ load("//dart/pub/tests:pubspec_guard_test.bzl", "pubspec_guard_test_suite")
+ load("//dart/pub/tests:semver_test.bzl", "semver_test_suite")
+ load("//dart/pub/tests:yaml2json_test.bzl", "yaml2json_test_suite")
+ load(":analyze_mode_parity_test.bzl", "analyze_mode_parity_test_suite")
++load(":analyze_summary_group_test.bzl", "analyze_summary_group_test_suite")
+ load(":analyzer_summary_test.bzl", "analyzer_summary_test_suite")
+ load(":analyzer_summary_tool_test.bzl", "analyzer_summary_tool_test_suite")
+ load(":aot_tools_test.bzl", "aot_tools_test_suite")
+@@ -242,6 +243,8 @@ refused_unpinned_sdk_test(
+ 
+ analyze_mode_parity_test_suite(name = "analyze_mode_parity_test")
+ 
++analyze_summary_group_test_suite(name = "analyze_summary_group_test")
++
+ aot_tools_test_suite(name = "aot_tools_test")
+ 
+ dart_analysis_config_direct_test_suite(name = "dart_analysis_config_direct")
+diff --git a/dart/tests/analyze_summary_group_test.bzl b/dart/tests/analyze_summary_group_test.bzl
+new file mode 100644
+index 00000000..5c8d2345
+--- /dev/null
++++ b/dart/tests/analyze_summary_group_test.bzl
+@@ -0,0 +1,61 @@
++"""Tests that `dart_analyze` puts the closure's summaries in a named output group, not `default`.
++
++Bazel builds an aspect's `default` group for every top-level target the
++aspect is applied to, so summaries there would be built whenever the aspect
++is attached, even when no analysis is requested. They are in
++`dart_analyzer_summaries`, which only a caller that asks for it builds; the
++analysis reads them as action inputs.
++"""
++
++load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
++load("//dart/private:dart_analyze_aspect.bzl", "dart_analyze")
++
++visibility(["//dart/..."])
++
++_GroupsInfo = provider(
++    doc = "The output groups `dart_analyze` gave the probed target.",
++    fields = {
++        "has_default": "bool: whether there is a `default` group.",
++        "summaries": "list[str]: basenames in `dart_analyzer_summaries`.",
++    },
++)
++
++def _probe_impl(ctx):
++    groups = ctx.attr.dep[OutputGroupInfo]
++    summaries = getattr(groups, "dart_analyzer_summaries", depset())
++    return [_GroupsInfo(
++        has_default = hasattr(groups, "default"),
++        summaries = [f.basename for f in summaries.to_list()],
++    )]
++
++_probe = rule(
++    implementation = _probe_impl,
++    attrs = {"dep": attr.label(aspects = [dart_analyze])},
++)
++
++def _summary_group_test_impl(ctx):
++    env = analysistest.begin(ctx)
++    info = analysistest.target_under_test(env)[_GroupsInfo]
++    asserts.false(env, info.has_default, "dart_analyze must not return a `default` output group")
++    asserts.true(env, len(info.summaries) > 0, "dart_analyzer_summaries must hold the closure's summaries")
++    return analysistest.end(env)
++
++_summary_group_test = analysistest.make(_summary_group_test_impl)
++
++def analyze_summary_group_test_suite(name):
++    """Declares the output group test.
++
++    Args:
++      name: The test suite name.
++    """
++    _probe(
++        name = name + "_probe",
++        dep = "//dart/tests/analyze_mode_parity_fixture/consumer:consumer",
++        tags = ["manual"],
++    )
++    _summary_group_test(
++        name = name + "_no_default_group",
++        target_under_test = ":" + name + "_probe",
++        size = "small",
++    )
++    native.test_suite(name = name, tests = [":" + name + "_no_default_group"])
+-- 
+2.50.1 (Apple Git-155)
+
