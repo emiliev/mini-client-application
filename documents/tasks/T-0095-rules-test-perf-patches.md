@@ -76,3 +76,19 @@ For each rules-side cost that T-0094 found in `bazel test`, either a patch in ou
     - the workaround to cite: attach the aspect under a lint config only.
   - `//dart/tests:all` passes with both `rules_dart` fork commits (473).
   - Neither patch is in our queue; the fork's commits stay off `rules_fork.sh export`.
+- 2026-12-09 (Engineer): **issue drafts for candidates 4 to 6 and the two older candidates (T-0095-AC3).** Each has a standalone `repro/run.sh` on the release tags, and each was run here.
+  - **U-0011, candidate 4: libraries compiled once per test kind.**
+    - **Second configuration:** `rules_dart` `dart_test.bzl` `_test_vm_transition` (476–482; `cfg` at 536) sets `//dart/private:vm_product=False` on every `dart_test`, which gives the `-ST-5d9b44f4dbf9` configuration. `flutter_test` stays in the top-level configuration.
+    - **What differs in the compile:** target `vm` against `flutter`; the platform dill (VM against Flutter's patched one); the URI scheme and roots; `-Ddart.vm.product=false` and the sanitizer defines; `--check-imports` on the VM side.
+    - **Outputs:** not byte-identical. 46 of 52 pairs match in their string tables once the scheme is normalised; 6 pub packages differ further.
+    - **Merging:** path mapping or configuration trimming cannot merge them (different commands and inputs). Sharing needs one platform and one scheme, which is upstream's design question.
+    - **Count:** 55 labels (23 first-party) in our tooling, against the Verifier's 56.
+    - **Workspace side:** nothing causes it on our side; running those pure-Dart tests on `flutter_tester` is not worth 55 compiles.
+  - **U-0010, candidate 5: every `test/` fixture is data of every test of the package** (`project_test_files`, documented by upstream as intended). The repro: 3 tests re-run for an edit 1 can observe, and 1 with the workaround (a Bazel package around the fixtures).
+    - **Note for T-0094:** the workaround in our BDD packages means a BUILD file in `test/feature/` and changes to `mc_bdd_tests`, `buildgen` and `tool/gen.sh`'s layout. It is worth it only if E13's timed re-runs matter.
+  - **U-0012, candidate 6: the app and the tests share no module.**
+    - **Why:** only a `-c dbg` app compiles modules (`flutter_kernel_module.bzl` 1136–1141), with its own stem `.app_debug[.tracked]` (1208), on purpose. It adds `--track-widget-creation` and `--output-env-record`, and the configuration differs (dbg against fastbuild). A `fastbuild` app compiles no module (whole-program). Everything else in the compile is the same.
+    - **Workspace side:** nothing would make them share. The draft is a question to upstream.
+  - **U-0004, silent asset loss:** the repro gives 1 asset bundled, then 0 without `mid`'s pubspec in `data`, with the build green and 0 warnings. Root cause: `flutter_assets_tool.dart` `_packageGraph` (line 535) gives a package without a pubspec input an empty dependency list.
+  - **U-0005, no l10n opt-out:** the repro shows an implicit `_gen_l10n` and `_l10n`, 1 `FlutterGenL10n`, and the committed `app_localizations*.dart` dropped from `srcs`.
+  - **The `mc_prelude` body edit (TL question):** [`documents/evidence/T-0095/body-edit-fanout.md`](../evidence/T-0095/body-edit-fanout.md). E03 re-runs 323 tests, and the import graph's ideal is 323. Each of those tests' linked kernel contains the changed code, so the test's input changes. Dynamic loading or a base dill would not change that, and nothing in the rules can cut it. The 331 links are 0.3 % of spawn time. Conclusion: reduce the fan-in in the workspace; T-0094 should not chase it in the rules.
