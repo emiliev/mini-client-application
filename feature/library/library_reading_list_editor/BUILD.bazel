@@ -267,8 +267,7 @@ flutter_test(
     target_compatible_with = ["@platforms//os:macos"],
     deps = _TEST_DEPS + [
         ":library_reading_list_editor",
-        "//utility/mc_test_steps",
-        "//utility/mc_test_utils",
+        "//utility/mc_test_steps:i_am_signed_in_as",
         "@pub_deps//:flutter",
         "@pub_deps//:flutter_test",
     ],
