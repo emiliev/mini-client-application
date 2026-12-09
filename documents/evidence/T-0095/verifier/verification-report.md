@@ -129,7 +129,18 @@ E11 (measured by me, item 5): wiring off 235 (`FlutterAssets` 219, `TestRunner` 
   - **But `bazel query //utility/mc_ds_cards:card_test` exits 0**: `query` does not load Starlark options, so "every command fails at option loading" (task log, `.bazelrc` comment "without it Bazel fails: unknown flag") is not exactly true. Harmless for the gates (build, test, cquery and `query //...` all fail), but the sentence is wrong. Low.
 - **Patch, line and target all removed**: against `origin/main` `7b8921fb` (`diff -r`, `documents/` excluded), `.bazelrc` and the root `BUILD.bazel` are equal (modulo one trailing newline of my edit); `MODULE.bazel` differs only in the comment block (the queue description and the `# tool/rules_fork.sh export prints the lines to paste here.` placeholder); `third_party/rules_patches/README.md` differs (queue text). No other code file differs. A rollback should restore those two texts too.
 
-### 10. Upstream hygiene — partial (grep done; `git am` and the repro still to do)
+### 10. Upstream hygiene — PASS for this task's drafts; low findings in older drafts and cover sheets
+**`git am`** (each in its own fresh clone of `https://github.com/Mivr/ai_rules_dart`, detached at the tag; nothing pushed, nothing filed):
+- U-0007 on `rules_flutter-v0.49.0`: exit 0; author `Downstream Contributor <noreply@example.invalid>`. The resulting `rules_flutter/` tree is file-for-file equal to the pinned archive + the queue patch (`diff -r`), so the PR patch and the queue patch are the same change.
+- U-0008 on `rules_dart-v0.44.0`: exit 0; same neutral author.
+- U-0009 on `rules_dart-v0.44.0`: exit 0; same neutral author.
+
+**U-0007 `repro/run.sh`**, each run in its own new, empty directory and own output base (per the TL's note: not one directory for both):
+- release: `FlutterAssets` in the graph for 1/2/4/8 tests = 1/2/4/8; 8 executed; 8 trees, 1 distinct content; 8 of 8 pass; exit 0.
+- `PATCH=<the draft's patch>`: 1/1/1/1; 1 executed; 1 tree; 8 of 8 pass; exit 0.
+- Matches `evidence.md`.
+
+**Grep**
 Grep over the 40 files in `U-0004*` … `U-0012*` and every `*.patch` under `documents/upstream/` and `third_party/rules_patches/`:
 - Personal paths (`/Users/`, `/home/`, `/private/var`, `/var/folders`, temporary-directory paths): **none**.
 - E-mail addresses other than `noreply@example.invalid`: **one**, `noreply@anthropic.com` in a `Co-Authored-By` line of `U-D-retrofit/0001-*.patch` (old draft, not of this task).
