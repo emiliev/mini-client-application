@@ -46,6 +46,10 @@ build:budget16 --local_resources=memory=9000 --local_resources=cpu=14 --jobs=14
 build:budget16 --worker_max_instances=DartKernel=2              # singleplex kernel workers
 build:budget16 --worker_max_multiplex_instances=DartKernel=4    # rules_dart multiplex kernel workers
 build:budget16 --worker_max_instances=DartKernelBig=1           # modules of >= 2,048 sources (rules_dart >= 0.43; none here yet)
+# No multiplex twin for DartKernelBig: at rules_dart 0.44.0 the module compile (DartKernel and DartKernelBig,
+# dart/private/dart_kernel.bzl `kernel_module_action`) declares only supports-workers, "Not multiplexed: the
+# front end compiles one module at a time", and no rules_dart or rules_flutter action sets
+# supports-multiplex-workers. So the DartKernel multiplex cap above is inert too (P4 owns that value; T-0093).
 build:budget16 --worker_max_instances=DartAnalyzerSummary=2
 build:budget16 --worker_max_instances=DartAnalyze=2 --worker_max_instances=DartKernelLink=1
 build:budget16 --worker_max_instances=FlutterKernelCompile=1
