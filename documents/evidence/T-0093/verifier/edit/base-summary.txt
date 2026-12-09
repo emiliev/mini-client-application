@@ -1,0 +1,29 @@
+base warm run exit=0 Executed 500 out of 500 tests: 500 tests pass.
+base diff of the edit:
+ utility/mc_prelude/lib/src/result.dart | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+diff --git a/utility/mc_prelude/lib/src/result.dart b/utility/mc_prelude/lib/src/result.dart
+index 600c8976..3e71ee01 100644
+--- a/utility/mc_prelude/lib/src/result.dart
++++ b/utility/mc_prelude/lib/src/result.dart
+@@ -50,7 +50,8 @@ sealed class Result<S, F> {
+   /// Synchronous [fromAsync].
+   static Result<T, Exception> fromAction<T>(T Function() func) {
+     try {
+-      return success(func());
++      final value = func();
++      return success(value);
+     } on Exception catch (e) {
+       return failure(e);
+     } catch (e, st) {
+base edited run exit=0 Executed 323 out of 500 tests: 500 tests pass.
+INFO: 986 processes: 1187 action cache hit, 324 internal, 325 darwin-sandbox, 337 worker.
+base git status lines after revert: 0
+DartAnalyze                    executed        1
+DartAnalyzerSummary            executed        2
+DartFormat                     executed        1
+DartImportCheck                executed        2
+DartKernel                     executed        2
+DartKernelLink                 executed      331
+TestRunner                     executed      323
+

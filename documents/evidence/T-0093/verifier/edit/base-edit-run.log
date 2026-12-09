@@ -1,0 +1,614 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 837 targets (0 packages loaded, 0 targets configured)
+Analyzing: 837 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 837 targets (0 packages loaded, 0 targets configured).
+[1,020 / 1,367] 85 / 500 tests; Testing //feature/characters/characters_list:bdd_test; 0s darwin-sandbox ... (13 actions, 8 running)
+[1,664 / 1,995] 148 / 500 tests; Testing //feature/characters/characters_list:bdd_test; 1s darwin-sandbox ... (14 actions, 8 running)
+[1,725 / 2,048] 162 / 500 tests; Testing //feature/characters/characters_list:bdd_test; 2s darwin-sandbox ... (14 actions, 9 running)
+[1,731 / 2,048] 168 / 500 tests; Testing //feature/characters/characters_list:bdd_test; 3s darwin-sandbox ... (14 actions, 9 running)
+[1,733 / 2,048] 170 / 500 tests; Testing //feature/characters/characters_list:bdd_test; 4s darwin-sandbox ... (14 actions, 8 running)
+[1,737 / 2,048] 174 / 500 tests; Testing //feature/characters/characters_list:bdd_test; 5s darwin-sandbox ... (14 actions, 8 running)
+[1,744 / 2,048] 181 / 500 tests; Testing //feature/creators/creators_list:bdd_test; 1s darwin-sandbox ... (14 actions, 8 running)
+[1,747 / 2,048] 184 / 500 tests; Testing //feature/creators/creators_list:bdd_test; 2s darwin-sandbox ... (14 actions, 8 running)
+[1,788 / 2,082] 191 / 500 tests; Testing //feature/community/community_review_compose:bdd_test; 2s darwin-sandbox ... (14 actions, 8 running)
+[1,790 / 2,082] 193 / 500 tests; Testing //feature/community/community_review_compose:bdd_test; 3s darwin-sandbox ... (14 actions, 8 running)
+[1,798 / 2,084] 199 / 500 tests; Testing //feature/library/library_reading_list_editor:bdd_test; 3s darwin-sandbox ... (14 actions, 8 running)
+[1,805 / 2,085] 205 / 500 tests; Testing //feature/library/library_reading_list_editor:bdd_test; 4s darwin-sandbox ... (14 actions, 8 running)
+[1,810 / 2,085] 210 / 500 tests; Testing //feature/library/library_reading_list_editor:bdd_test; 5s darwin-sandbox ... (14 actions, 8 running)
+[1,813 / 2,085] 213 / 500 tests; Testing //feature/library/library_reading_list_editor:bdd_test; 6s darwin-sandbox ... (14 actions, 8 running)
+[1,817 / 2,085] 217 / 500 tests; Testing //feature/library/library_reading_list_editor:bdd_test; 7s darwin-sandbox ... (14 actions, 8 running)
+[1,819 / 2,085] 219 / 500 tests; Testing //feature/library/library_reading_list_editor:bdd_test; 8s darwin-sandbox ... (14 actions, 8 running)
+[1,821 / 2,085] 221 / 500 tests; Testing //feature/library/library_reading_list_editor:bdd_test; 9s darwin-sandbox ... (14 actions, 8 running)
+[1,824 / 2,085] 224 / 500 tests; Testing //feature/library/library_reading_list_editor:bdd_test; 10s darwin-sandbox ... (14 actions, 8 running)
+[1,828 / 2,085] 228 / 500 tests; Testing //feature/library/library_reading_list_editor:bdd_test; 11s darwin-sandbox ... (14 actions, 8 running)
+[1,831 / 2,085] 231 / 500 tests; Testing //feature/library/library_reading_list_editor:bdd_test; 12s darwin-sandbox ... (14 actions, 8 running)
+[1,833 / 2,085] 233 / 500 tests; Testing //feature/library/library_reading_list_editor:bdd_test; 13s darwin-sandbox ... (14 actions, 8 running)
+[1,836 / 2,085] 236 / 500 tests; Testing //feature/library/library_reading_list_editor:bdd_test; 15s darwin-sandbox ... (14 actions, 9 running)
+[1,847 / 2,093] 241 / 500 tests; Testing //feature/library/library_reading_list_editor:bdd_test; 16s darwin-sandbox ... (14 actions, 9 running)
+[1,934 / 2,173] 261 / 500 tests; Testing //feature/library/library_reading_list_editor:bdd_test; 17s darwin-sandbox ... (14 actions, 8 running)
+[1,937 / 2,173] 264 / 500 tests; Testing //feature/library/library_reading_list_editor:bdd_test; 18s darwin-sandbox ... (14 actions, 8 running)
+[1,939 / 2,173] 266 / 500 tests; Testing //feature/library/library_reading_list_editor:bdd_test; 19s darwin-sandbox ... (14 actions, 8 running)
+[1,947 / 2,173] 274 / 500 tests; Testing //feature/comics/comics_search:bdd_test; 6s darwin-sandbox ... (14 actions, 8 running)
+[1,950 / 2,173] 277 / 500 tests; Testing //feature/comics/comics_search:bdd_test; 7s darwin-sandbox ... (14 actions, 8 running)
+[1,953 / 2,173] 280 / 500 tests; Testing //feature/series/series_search:bdd_test; 3s darwin-sandbox ... (14 actions, 8 running)
+[1,958 / 2,173] 285 / 500 tests; Testing //feature/series/series_search:bdd_test; 4s darwin-sandbox ... (14 actions, 9 running)
+[1,961 / 2,173] 288 / 500 tests; Testing //feature/series/series_search:bdd_test; 5s darwin-sandbox ... (14 actions, 8 running)
+[1,966 / 2,173] 293 / 500 tests; Testing //feature/series/series_search:bdd_test; 6s darwin-sandbox ... (14 actions, 8 running)
+[1,970 / 2,173] 297 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 6s darwin-sandbox ... (14 actions, 8 running)
+[1,973 / 2,173] 300 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 7s darwin-sandbox ... (14 actions, 8 running)
+[1,975 / 2,173] 302 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 8s darwin-sandbox ... (14 actions, 8 running)
+[1,980 / 2,173] 307 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 9s darwin-sandbox ... (14 actions, 8 running)
+[1,981 / 2,173] 308 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 10s darwin-sandbox ... (14 actions, 8 running)
+[1,987 / 2,173] 314 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 11s darwin-sandbox ... (14 actions, 8 running)
+[1,992 / 2,173] 319 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 12s darwin-sandbox ... (14 actions, 8 running)
+[1,995 / 2,173] 322 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 13s darwin-sandbox ... (14 actions, 8 running)
+[1,999 / 2,173] 326 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 14s darwin-sandbox ... (14 actions, 8 running)
+[2,003 / 2,173] 330 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 15s darwin-sandbox ... (14 actions, 8 running)
+[2,004 / 2,173] 331 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 16s darwin-sandbox ... (14 actions, 8 running)
+[2,008 / 2,173] 335 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 17s darwin-sandbox ... (14 actions, 8 running)
+[2,009 / 2,173] 336 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 18s darwin-sandbox ... (14 actions, 8 running)
+[2,013 / 2,173] 340 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 19s darwin-sandbox ... (14 actions, 8 running)
+[2,015 / 2,173] 342 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 20s darwin-sandbox ... (14 actions, 8 running)
+[2,020 / 2,173] 347 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 21s darwin-sandbox ... (14 actions, 8 running)
+[2,022 / 2,173] 349 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 22s darwin-sandbox ... (14 actions, 8 running)
+[2,025 / 2,173] 352 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 23s darwin-sandbox ... (14 actions, 8 running)
+[2,028 / 2,173] 355 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 24s darwin-sandbox ... (14 actions, 8 running)
+[2,034 / 2,173] 361 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 25s darwin-sandbox ... (14 actions, 9 running)
+[2,039 / 2,173] 366 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 27s darwin-sandbox ... (14 actions, 9 running)
+[2,043 / 2,173] 370 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 28s darwin-sandbox ... (14 actions, 8 running)
+[2,047 / 2,173] 374 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 29s darwin-sandbox ... (14 actions, 8 running)
+[2,050 / 2,173] 377 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 30s darwin-sandbox ... (14 actions, 8 running)
+[2,055 / 2,173] 382 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 31s darwin-sandbox ... (14 actions, 8 running)
+[2,056 / 2,173] 383 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 32s darwin-sandbox ... (14 actions, 8 running)
+[2,060 / 2,173] 387 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 34s darwin-sandbox ... (14 actions, 9 running)
+[2,065 / 2,173] 392 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 35s darwin-sandbox ... (14 actions, 9 running)
+[2,069 / 2,173] 396 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 36s darwin-sandbox ... (14 actions, 8 running)
+[2,071 / 2,173] 398 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 37s darwin-sandbox ... (14 actions, 8 running)
+[2,075 / 2,173] 402 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 38s darwin-sandbox ... (14 actions, 8 running)
+[2,077 / 2,173] 404 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 39s darwin-sandbox ... (14 actions, 8 running)
+[2,079 / 2,173] 406 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 40s darwin-sandbox ... (14 actions, 8 running)
+[2,082 / 2,173] 409 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 41s darwin-sandbox ... (14 actions, 8 running)
+[2,083 / 2,173] 410 / 500 tests; Testing //feature/characters/characters_search:bdd_test; 42s darwin-sandbox ... (14 actions, 8 running)
+[2,088 / 2,173] 415 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 10s darwin-sandbox ... (14 actions, 8 running)
+[2,092 / 2,173] 419 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 11s darwin-sandbox ... (14 actions, 8 running)
+[2,097 / 2,173] 424 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 12s darwin-sandbox ... (14 actions, 8 running)
+[2,100 / 2,173] 427 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 13s darwin-sandbox ... (14 actions, 8 running)
+[2,103 / 2,173] 430 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 14s darwin-sandbox ... (14 actions, 8 running)
+[2,106 / 2,173] 433 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 15s darwin-sandbox ... (14 actions, 8 running)
+[2,110 / 2,173] 437 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 16s darwin-sandbox ... (14 actions, 8 running)
+[2,115 / 2,173] 442 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 17s darwin-sandbox ... (14 actions, 8 running)
+[2,118 / 2,173] 445 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 18s darwin-sandbox ... (14 actions, 8 running)
+[2,120 / 2,173] 447 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 19s darwin-sandbox ... (14 actions, 8 running)
+[2,123 / 2,173] 450 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 20s darwin-sandbox ... (14 actions, 8 running)
+[2,127 / 2,173] 454 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 21s darwin-sandbox ... (14 actions, 8 running)
+[2,129 / 2,173] 456 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 22s darwin-sandbox ... (14 actions, 8 running)
+[2,133 / 2,173] 460 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 23s darwin-sandbox ... (14 actions, 8 running)
+[2,137 / 2,173] 464 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 24s darwin-sandbox ... (14 actions, 8 running)
+[2,143 / 2,173] 470 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 25s darwin-sandbox ... (14 actions, 8 running)
+[2,143 / 2,173] 470 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 27s darwin-sandbox ... (14 actions, 9 running)
+[2,145 / 2,173] 472 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 28s darwin-sandbox ... (14 actions, 8 running)
+[2,149 / 2,173] 476 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 29s darwin-sandbox ... (14 actions, 8 running)
+[2,152 / 2,173] 479 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 30s darwin-sandbox ... (14 actions, 8 running)
+[2,156 / 2,173] 483 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 31s darwin-sandbox ... (14 actions, 8 running)
+[2,158 / 2,173] 485 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 32s darwin-sandbox ... (14 actions, 8 running)
+[2,158 / 2,173] 485 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 33s darwin-sandbox ... (14 actions, 9 running)
+[2,160 / 2,173] 487 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 35s darwin-sandbox ... (13 actions, 9 running)
+[2,162 / 2,173] 489 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 36s darwin-sandbox ... (11 actions, 8 running)
+[2,164 / 2,173] 491 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 37s darwin-sandbox ... (9 actions, 8 running)
+[2,166 / 2,173] 493 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 38s darwin-sandbox ... (7 actions running)
+[2,166 / 2,173] 494 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 40s darwin-sandbox ... (7 actions running)
+[2,167 / 2,173] 495 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 41s darwin-sandbox ... (6 actions running)
+[2,170 / 2,173] 498 / 500 tests; Testing //feature/discovery/discovery_search:bdd_test; 42s darwin-sandbox ... (3 actions running)
+[2,171 / 2,173] 498 / 500 tests; Testing //app/mini_client:catalogue_test; 14s darwin-sandbox ... (2 actions running)
+[2,172 / 2,173] 499 / 500 tests; Testing //app/mini_client:catalogue_test; 15s darwin-sandbox
+[2,172 / 2,173] 500 / 500 tests; Testing //app/mini_client:catalogue_test; 17s darwin-sandbox
+INFO: Found 337 targets and 500 test targets...
+INFO: Elapsed time: 109.225s, Critical Path: 45.20s
+INFO: 986 processes: 1187 action cache hit, 324 internal, 325 darwin-sandbox, 337 worker.
+INFO: Build completed successfully, 986 total actions
+//feature/auth/auth_signin:architecture_test                    (cached) PASSED in 0.3s
+//feature/characters/characters_appearances:architecture_test   (cached) PASSED in 0.4s
+//feature/characters/characters_details:architecture_test       (cached) PASSED in 0.3s
+//feature/characters/characters_details:contract_test           (cached) PASSED in 1.3s
+//feature/characters/characters_list:architecture_test          (cached) PASSED in 0.3s
+//feature/characters/characters_powers:architecture_test        (cached) PASSED in 0.3s
+//feature/characters/characters_search:architecture_test        (cached) PASSED in 0.3s
+//feature/characters/characters_timeline:architecture_test      (cached) PASSED in 0.3s
+//feature/comics/comics_cast:architecture_test                  (cached) PASSED in 0.3s
+//feature/comics/comics_credits:architecture_test               (cached) PASSED in 0.3s
+//feature/comics/comics_details:architecture_test               (cached) PASSED in 0.3s
+//feature/comics/comics_details:contract_test                   (cached) PASSED in 0.9s
+//feature/comics/comics_filter_picker:architecture_test         (cached) PASSED in 0.3s
+//feature/comics/comics_list:architecture_test                  (cached) PASSED in 0.3s
+//feature/comics/comics_release_calendar:architecture_test      (cached) PASSED in 0.3s
+//feature/comics/comics_search:architecture_test                (cached) PASSED in 0.3s
+//feature/comics/comics_variants:architecture_test              (cached) PASSED in 0.3s
+//feature/community/community_comments:architecture_test        (cached) PASSED in 0.3s
+//feature/community/community_leaderboard:architecture_test     (cached) PASSED in 0.3s
+//feature/community/community_review_compose:architecture_test  (cached) PASSED in 0.3s
+//feature/community/community_reviews:architecture_test         (cached) PASSED in 0.6s
+//feature/creators/creators_bibliography:architecture_test      (cached) PASSED in 0.3s
+//feature/creators/creators_details:architecture_test           (cached) PASSED in 0.3s
+//feature/creators/creators_list:architecture_test              (cached) PASSED in 0.6s
+//feature/creators/creators_search:architecture_test            (cached) PASSED in 0.3s
+//feature/developer/developer_feature_flags:architecture_test   (cached) PASSED in 0.3s
+//feature/developer/developer_menu:architecture_test            (cached) PASSED in 0.3s
+//feature/developer/developer_network_inspector:architecture_test (cached) PASSED in 0.3s
+//feature/discovery/discovery_explore:architecture_test         (cached) PASSED in 0.2s
+//feature/discovery/discovery_home:architecture_test            (cached) PASSED in 0.3s
+//feature/discovery/discovery_recommendations:architecture_test (cached) PASSED in 0.3s
+//feature/discovery/discovery_search:architecture_test          (cached) PASSED in 0.3s
+//feature/discovery/discovery_trending:architecture_test        (cached) PASSED in 0.3s
+//feature/events/events_chronology:architecture_test            (cached) PASSED in 0.3s
+//feature/events/events_details:architecture_test               (cached) PASSED in 0.3s
+//feature/events/events_list:architecture_test                  (cached) PASSED in 0.3s
+//feature/events/events_participants:architecture_test          (cached) PASSED in 0.3s
+//feature/events/events_search:architecture_test                (cached) PASSED in 0.3s
+//feature/help/help_center:architecture_test                    (cached) PASSED in 0.3s
+//feature/help/help_contact:architecture_test                   (cached) PASSED in 0.3s
+//feature/help/help_glossary:architecture_test                  (cached) PASSED in 0.3s
+//feature/insights/insights_reading_stats:architecture_test     (cached) PASSED in 0.3s
+//feature/library/library_collection_stats:architecture_test    (cached) PASSED in 0.6s
+//feature/library/library_collections:architecture_test         (cached) PASSED in 0.4s
+//feature/library/library_favourites:architecture_test          (cached) PASSED in 0.3s
+//feature/library/library_history:architecture_test             (cached) PASSED in 0.4s
+//feature/library/library_reading_list_editor:architecture_test (cached) PASSED in 0.3s
+//feature/library/library_reading_lists:architecture_test       (cached) PASSED in 0.3s
+//feature/locations/locations_details:architecture_test         (cached) PASSED in 0.3s
+//feature/locations/locations_list:architecture_test            (cached) PASSED in 0.3s
+//feature/news/news_article:architecture_test                   (cached) PASSED in 0.3s
+//feature/news/news_feed:architecture_test                      (cached) PASSED in 0.3s
+//feature/notifications/notifications_details:architecture_test (cached) PASSED in 0.3s
+//feature/notifications/notifications_inbox:architecture_test   (cached) PASSED in 0.3s
+//feature/offline/offline_downloads:architecture_test           (cached) PASSED in 0.3s
+//feature/profile/profile_achievements:architecture_test        (cached) PASSED in 0.3s
+//feature/profile/profile_avatar_picker:architecture_test       (cached) PASSED in 0.3s
+//feature/profile/profile_overview:architecture_test            (cached) PASSED in 0.3s
+//feature/series/series_details:architecture_test               (cached) PASSED in 0.3s
+//feature/series/series_issues:architecture_test                (cached) PASSED in 0.3s
+//feature/series/series_list:architecture_test                  (cached) PASSED in 0.3s
+//feature/series/series_progress:architecture_test              (cached) PASSED in 0.4s
+//feature/series/series_search:architecture_test                (cached) PASSED in 0.3s
+//feature/settings/settings_accessibility:architecture_test     (cached) PASSED in 0.3s
+//feature/settings/settings_appearance:architecture_test        (cached) PASSED in 0.3s
+//feature/settings/settings_home:architecture_test              (cached) PASSED in 0.3s
+//feature/settings/settings_home:unit_test                      (cached) PASSED in 0.5s
+//feature/settings/settings_language:architecture_test          (cached) PASSED in 0.4s
+//feature/settings/settings_notifications:architecture_test     (cached) PASSED in 0.3s
+//feature/settings/settings_privacy:architecture_test           (cached) PASSED in 0.3s
+//feature/store/store_catalog:architecture_test                 (cached) PASSED in 0.3s
+//feature/store/store_checkout:architecture_test                (cached) PASSED in 0.6s
+//feature/store/store_home:architecture_test                    (cached) PASSED in 0.4s
+//feature/store/store_order_details:architecture_test           (cached) PASSED in 0.3s
+//feature/store/store_orders:architecture_test                  (cached) PASSED in 0.3s
+//feature/store/store_product_details:architecture_test         (cached) PASSED in 0.3s
+//feature/store/store_promotions:architecture_test              (cached) PASSED in 0.2s
+//feature/stories/stories_arcs:architecture_test                (cached) PASSED in 0.3s
+//feature/stories/stories_details:architecture_test             (cached) PASSED in 0.3s
+//feature/stories/stories_list:architecture_test                (cached) PASSED in 0.3s
+//feature/stories/stories_search:architecture_test              (cached) PASSED in 0.4s
+//feature/system/system_status:architecture_test                (cached) PASSED in 0.3s
+//feature/teams/teams_builder:architecture_test                 (cached) PASSED in 0.3s
+//feature/teams/teams_details:architecture_test                 (cached) PASSED in 0.3s
+//feature/teams/teams_list:architecture_test                    (cached) PASSED in 0.3s
+//feature/teams/teams_roster:architecture_test                  (cached) PASSED in 0.3s
+//feature/trivia/trivia_quiz:architecture_test                  (cached) PASSED in 0.4s
+//feature/trivia/trivia_quiz:contract_test                      (cached) PASSED in 1.4s
+//feature/trivia/trivia_quiz:engine_test                        (cached) PASSED in 0.8s
+//feature/trivia/trivia_quiz:outline_matches_contract_test      (cached) PASSED in 0.3s
+//spike/di_sample:di_sample_test                                (cached) PASSED in 0.2s
+//spike/hello:widget_test                                       (cached) PASSED in 1.0s
+//spike/retrofit_api:characters_api_test                        (cached) PASSED in 1.0s
+//tool/l10n_check:l10n_check_test                               (cached) PASSED in 0.3s
+//tool/l10n_check:workspace_gate_test                           (cached) PASSED in 0.4s
+//tool/mc_arch_check:arch_check_test                            (cached) PASSED in 0.6s
+//utility/mc_analysis:lints_test                                (cached) PASSED in 3.8s
+//utility/mc_analytics:no_third_party_test                      (cached) PASSED in 0.4s
+//utility/mc_api_auth:no_flutter_test                           (cached) PASSED in 0.3s
+//utility/mc_api_client:no_flutter_test                         (cached) PASSED in 0.2s
+//utility/mc_api_errors:api_failure_test                        (cached) PASSED in 0.3s
+//utility/mc_api_errors:no_flutter_test                         (cached) PASSED in 0.3s
+//utility/mc_appearance:no_flutter_test                         (cached) PASSED in 0.3s
+//utility/mc_bloc_kit:feature_flow_controller_test              (cached) PASSED in 0.3s
+//utility/mc_bloc_kit:mc_bloc_test                              (cached) PASSED in 0.3s
+//utility/mc_bloc_kit:purity_test                               (cached) PASSED in 0.4s
+//utility/mc_config:app_config_test                             (cached) PASSED in 0.3s
+//utility/mc_config:bundled_config_test                         (cached) PASSED in 0.3s
+//utility/mc_di:di_container_test                               (cached) PASSED in 0.4s
+//utility/mc_di:recording_test                                  (cached) PASSED in 0.6s
+//utility/mc_ds_buttons:buttons_test                            (cached) PASSED in 2.5s
+//utility/mc_ds_charts:charts_test                              (cached) PASSED in 12.4s
+//utility/mc_ds_charts:geometry_test                            (cached) PASSED in 0.6s
+//utility/mc_ds_charts:painter_test                             (cached) PASSED in 0.8s
+//utility/mc_ds_feedback:feedback_test                          (cached) PASSED in 0.9s
+//utility/mc_ds_layout:layout_test                              (cached) PASSED in 0.8s
+//utility/mc_ds_media:media_scope_test                          (cached) PASSED in 0.6s
+//utility/mc_ds_theme:theme_test                                (cached) PASSED in 0.7s
+//utility/mc_ds_tokens:tokens_test                              (cached) PASSED in 0.4s
+//utility/mc_event_bus:event_bus_test                           (cached) PASSED in 0.3s
+//utility/mc_event_bus:no_flutter_test                          (cached) PASSED in 0.3s
+//utility/mc_feature_flags:no_flutter_test                      (cached) PASSED in 0.3s
+//utility/mc_feature_flow:feature_flow_test                     (cached) PASSED in 1.8s
+//utility/mc_feature_flow:flow_back_button_test                 (cached) PASSED in 2.4s
+//utility/mc_feature_flow:flow_kit_test                         (cached) PASSED in 2.5s
+//utility/mc_feature_flow:flow_navigation_channel_test          (cached) PASSED in 1.1s
+//utility/mc_feature_flow:framework_navigation_baseline_test    (cached) PASSED in 0.9s
+//utility/mc_fixtures_characters:characters_test                (cached) PASSED in 0.8s
+//utility/mc_fixtures_characters:fixture_sets_test              (cached) PASSED in 0.3s
+//utility/mc_fixtures_characters:provider_contract_test         (cached) PASSED in 0.6s
+//utility/mc_fixtures_comics:comics_test                        (cached) PASSED in 1.8s
+//utility/mc_fixtures_comics:fixture_sets_test                  (cached) PASSED in 0.6s
+//utility/mc_fixtures_comics:provider_contract_test             (cached) PASSED in 1.3s
+//utility/mc_fixtures_commerce:cart_test                        (cached) PASSED in 1.1s
+//utility/mc_fixtures_commerce:fixture_sets_test                (cached) PASSED in 0.9s
+//utility/mc_fixtures_commerce:money_test                       (cached) PASSED in 0.5s
+//utility/mc_fixtures_commerce:provider_contract_test           (cached) PASSED in 1.5s
+//utility/mc_fixtures_commerce:store_test                       (cached) PASSED in 1.3s
+//utility/mc_fixtures_commerce:validation_test                  (cached) PASSED in 2.8s
+//utility/mc_fixtures_community:generated_domains_test          (cached) PASSED in 0.4s
+//utility/mc_fixtures_discovery:fixture_sets_test               (cached) PASSED in 0.8s
+//utility/mc_fixtures_discovery:provider_contract_test          (cached) PASSED in 2.5s
+//utility/mc_fixtures_discovery:ranking_test                    (cached) PASSED in 0.4s
+//utility/mc_fixtures_discovery:search_test                     (cached) PASSED in 4.2s
+//utility/mc_fixtures_editorial:determinism_test                (cached) PASSED in 1.2s
+//utility/mc_fixtures_editorial:fixture_sets_test               (cached) PASSED in 2.8s
+//utility/mc_fixtures_editorial:provider_contract_test          (cached) PASSED in 16.3s
+//utility/mc_fixtures_editorial:scoring_test                    (cached) PASSED in 4.0s
+//utility/mc_fixtures_editorial:validation_test                 (cached) PASSED in 1.1s
+//utility/mc_fixtures_events:generated_domains_test             (cached) PASSED in 0.5s
+//utility/mc_fixtures_identity:identity_test                    (cached) PASSED in 0.4s
+//utility/mc_fixtures_identity:no_flutter_test                  (cached) PASSED in 0.3s
+//utility/mc_fixtures_identity:preferences_test                 (cached) PASSED in 0.8s
+//utility/mc_fixtures_identity:provider_contract_test           (cached) PASSED in 0.4s
+//utility/mc_fixtures_library:fixture_sets_test                 (cached) PASSED in 1.0s
+//utility/mc_fixtures_library:library_test                      (cached) PASSED in 0.6s
+//utility/mc_fixtures_library:provider_contract_test            (cached) PASSED in 5.2s
+//utility/mc_fixtures_library:validation_test                   (cached) PASSED in 1.8s
+//utility/mc_fixtures_media:bundled_image_resolver_test         (cached) PASSED in 0.6s
+//utility/mc_fixtures_media:media_contract_test                 (cached) PASSED in 0.4s
+//utility/mc_fixtures_platform:fixture_sets_test                (cached) PASSED in 0.3s
+//utility/mc_fixtures_platform:flags_test                       (cached) PASSED in 0.3s
+//utility/mc_fixtures_platform:no_flutter_test                  (cached) PASSED in 0.2s
+//utility/mc_fixtures_platform:provider_contract_test           (cached) PASSED in 0.4s
+//utility/mc_formatters:formatters_di_initializer_test          (cached) PASSED in 0.3s
+//utility/mc_formatters:formatters_test                         (cached) PASSED in 0.4s
+//utility/mc_forms:purity_test                                  (cached) PASSED in 0.3s
+//utility/mc_l10n_core:l10n_test                                (cached) PASSED in 1.1s
+//utility/mc_media:api_image_test                               (cached) PASSED in 0.3s
+//utility/mc_media:purity_test                                  (cached) PASSED in 0.3s
+//utility/mc_media:resolved_image_test                          (cached) PASSED in 0.3s
+//utility/mc_mocked_backend:mocked_backend_test                 (cached) PASSED in 2.0s
+//utility/mc_monitoring:monitoring_test                         (cached) PASSED in 0.3s
+//utility/mc_monitoring:no_flutter_test                         (cached) PASSED in 0.2s
+//utility/mc_paging:purity_test                                 (cached) PASSED in 0.3s
+//utility/mc_session:no_flutter_test                            (cached) PASSED in 0.4s
+//utility/mc_storage:no_flutter_test                            (cached) PASSED in 0.3s
+//app/mini_client:analytics_screens_test                                 PASSED in 5.1s
+//app/mini_client:app_test                                               PASSED in 2.8s
+//app/mini_client:bdd_test                                               PASSED in 2.5s
+//app/mini_client:catalogue_test                                         PASSED in 17.7s
+//app/mini_client:characters_search_route_test                           PASSED in 5.2s
+//app/mini_client:comic_route_test                                       PASSED in 3.6s
+//app/mini_client:deep_link_back_stack_test                              PASSED in 6.2s
+//app/mini_client:links_after_flow_test                                  PASSED in 1.6s
+//app/mini_client:not_found_test                                         PASSED in 4.3s
+//app/mini_client:reading_list_route_test                                PASSED in 6.0s
+//app/mini_client:search_route_test                                      PASSED in 4.9s
+//app/mini_client:settings_route_test                                    PASSED in 7.0s
+//app/mini_client:sign_in_guard_app_test                                 PASSED in 9.5s
+//app/mini_client:store_route_test                                       PASSED in 4.3s
+//app/mini_client:trivia_route_test                                      PASSED in 6.0s
+//app/sandbox/universe_sandbox:universe_sandbox_links_test               PASSED in 0.9s
+//app/sandbox/universe_sandbox:universe_sandbox_router_test              PASSED in 0.8s
+//app/wiring/account_wiring:generated_routes_test                        PASSED in 1.5s
+//app/wiring/account_wiring:routes_test                                  PASSED in 8.3s
+//app/wiring/app_core:app_layer_test                                     PASSED in 0.9s
+//app/wiring/app_core:appearance_shell_test                              PASSED in 1.4s
+//app/wiring/app_core:boot_test                                          PASSED in 1.4s
+//app/wiring/app_core:feature_flags_boot_test                            PASSED in 1.0s
+//app/wiring/app_core:flow_results_hardening_test                        PASSED in 3.6s
+//app/wiring/app_core:flow_results_test                                  PASSED in 1.6s
+//app/wiring/app_core:formatters_root_test                               PASSED in 0.4s
+//app/wiring/app_core:links_and_hooks_test                               PASSED in 0.6s
+//app/wiring/app_core:route_nesting_test                                 PASSED in 0.8s
+//app/wiring/app_core:router_observers_test                              PASSED in 0.9s
+//app/wiring/app_core:router_ref_and_scheme_test                         PASSED in 1.0s
+//app/wiring/app_core:sign_in_guard_router_test                          PASSED in 2.1s
+//app/wiring/app_core:sign_in_guard_test                                 PASSED in 0.6s
+//app/wiring/chronicle_wiring:generated_routes_test                      PASSED in 1.4s
+//app/wiring/chronicle_wiring:routes_test                                PASSED in 2.1s
+//app/wiring/commerce_wiring:generated_routes_test                       PASSED in 1.2s
+//app/wiring/commerce_wiring:routes_test                                 PASSED in 1.6s
+//app/wiring/discovery_wiring:generated_routes_test                      PASSED in 1.6s
+//app/wiring/discovery_wiring:routes_test                                PASSED in 1.3s
+//app/wiring/library_wiring:generated_routes_test                        PASSED in 1.2s
+//app/wiring/library_wiring:routes_test                                  PASSED in 1.7s
+//app/wiring/publishing_wiring:generated_routes_test                     PASSED in 1.6s
+//app/wiring/publishing_wiring:routes_test                               PASSED in 1.6s
+//app/wiring/universe_wiring:generated_routes_test                       PASSED in 1.5s
+//app/wiring/universe_wiring:routes_test                                 PASSED in 2.5s
+//feature/auth/auth_signin:bdd_test                                      PASSED in 14.0s
+//feature/auth/auth_signin:bloc_guards_test                              PASSED in 2.0s
+//feature/auth/auth_signin:contract_test                                 PASSED in 0.3s
+//feature/auth/auth_signin:flow_scope_test                               PASSED in 1.2s
+//feature/auth/auth_signin:unit_test                                     PASSED in 0.5s
+//feature/characters/characters_appearances:bdd_test                     PASSED in 3.4s
+//feature/characters/characters_appearances:contract_test                PASSED in 0.4s
+//feature/characters/characters_appearances:flow_scope_test              PASSED in 1.1s
+//feature/characters/characters_details:bdd_test                         PASSED in 10.7s
+//feature/characters/characters_details:bloc_guards_test                 PASSED in 2.1s
+//feature/characters/characters_details:flow_scope_test                  PASSED in 1.9s
+//feature/characters/characters_list:bdd_test                            PASSED in 6.2s
+//feature/characters/characters_list:contract_test                       PASSED in 0.6s
+//feature/characters/characters_list:flow_scope_test                     PASSED in 1.5s
+//feature/characters/characters_list:golden_test                         PASSED in 2.0s
+//feature/characters/characters_powers:bdd_test                          PASSED in 1.4s
+//feature/characters/characters_powers:flow_scope_test                   PASSED in 1.4s
+//feature/characters/characters_search:bdd_test                          PASSED in 43.5s
+//feature/characters/characters_search:contract_test                     PASSED in 0.6s
+//feature/characters/characters_search:flow_scope_test                   PASSED in 6.0s
+//feature/characters/characters_timeline:bdd_test                        PASSED in 1.4s
+//feature/characters/characters_timeline:flow_scope_test                 PASSED in 1.4s
+//feature/comics/comics_cast:bdd_test                                    PASSED in 2.0s
+//feature/comics/comics_cast:flow_scope_test                             PASSED in 1.2s
+//feature/comics/comics_credits:bdd_test                                 PASSED in 1.6s
+//feature/comics/comics_credits:flow_scope_test                          PASSED in 1.1s
+//feature/comics/comics_details:bdd_test                                 PASSED in 9.2s
+//feature/comics/comics_details:bloc_guards_test                         PASSED in 1.7s
+//feature/comics/comics_details:flow_scope_test                          PASSED in 1.5s
+//feature/comics/comics_details:golden_test                              PASSED in 2.1s
+//feature/comics/comics_filter_picker:bdd_test                           PASSED in 3.1s
+//feature/comics/comics_filter_picker:flow_scope_test                    PASSED in 1.8s
+//feature/comics/comics_list:bdd_test                                    PASSED in 2.3s
+//feature/comics/comics_list:contract_test                               PASSED in 0.4s
+//feature/comics/comics_list:flow_scope_test                             PASSED in 1.1s
+//feature/comics/comics_release_calendar:bdd_test                        PASSED in 4.4s
+//feature/comics/comics_release_calendar:contract_test                   PASSED in 0.4s
+//feature/comics/comics_release_calendar:flow_scope_test                 PASSED in 1.3s
+//feature/comics/comics_search:bdd_test                                  PASSED in 8.0s
+//feature/comics/comics_search:contract_test                             PASSED in 0.4s
+//feature/comics/comics_search:flow_scope_test                           PASSED in 3.0s
+//feature/comics/comics_variants:bdd_test                                PASSED in 2.1s
+//feature/comics/comics_variants:flow_scope_test                         PASSED in 1.2s
+//feature/community/community_comments:bdd_test                          PASSED in 3.9s
+//feature/community/community_comments:contract_test                     PASSED in 0.4s
+//feature/community/community_comments:flow_scope_test                   PASSED in 1.6s
+//feature/community/community_leaderboard:bdd_test                       PASSED in 3.1s
+//feature/community/community_leaderboard:contract_test                  PASSED in 0.4s
+//feature/community/community_leaderboard:flow_scope_test                PASSED in 1.3s
+//feature/community/community_review_compose:bdd_test                    PASSED in 4.1s
+//feature/community/community_review_compose:flow_scope_test             PASSED in 1.9s
+//feature/community/community_reviews:bdd_test                           PASSED in 2.7s
+//feature/community/community_reviews:contract_test                      PASSED in 0.4s
+//feature/community/community_reviews:flow_scope_test                    PASSED in 1.2s
+//feature/creators/creators_bibliography:bdd_test                        PASSED in 2.6s
+//feature/creators/creators_bibliography:contract_test                   PASSED in 0.4s
+//feature/creators/creators_bibliography:flow_scope_test                 PASSED in 1.3s
+//feature/creators/creators_details:bdd_test                             PASSED in 1.9s
+//feature/creators/creators_details:flow_scope_test                      PASSED in 1.6s
+//feature/creators/creators_list:bdd_test                                PASSED in 3.8s
+//feature/creators/creators_list:contract_test                           PASSED in 0.4s
+//feature/creators/creators_list:flow_scope_test                         PASSED in 1.1s
+//feature/creators/creators_search:bdd_test                              PASSED in 7.4s
+//feature/creators/creators_search:contract_test                         PASSED in 0.3s
+//feature/creators/creators_search:flow_scope_test                       PASSED in 3.6s
+//feature/developer/developer_feature_flags:bdd_test                     PASSED in 1.2s
+//feature/developer/developer_menu:bdd_test                              PASSED in 1.0s
+//feature/developer/developer_network_inspector:bdd_test                 PASSED in 2.6s
+//feature/developer/developer_network_inspector:contract_test            PASSED in 0.4s
+//feature/developer/developer_network_inspector:flow_scope_test          PASSED in 1.4s
+//feature/discovery/discovery_explore:bdd_test                           PASSED in 2.1s
+//feature/discovery/discovery_home:bdd_test                              PASSED in 2.2s
+//feature/discovery/discovery_recommendations:bdd_test                   PASSED in 3.5s
+//feature/discovery/discovery_recommendations:contract_test              PASSED in 0.4s
+//feature/discovery/discovery_recommendations:flow_scope_test            PASSED in 1.4s
+//feature/discovery/discovery_search:bdd_test                            PASSED in 42.4s
+//feature/discovery/discovery_search:contract_test                       PASSED in 1.0s
+//feature/discovery/discovery_search:flow_scope_test                     PASSED in 3.2s
+//feature/discovery/discovery_search:golden_test                         PASSED in 5.0s
+//feature/discovery/discovery_trending:bdd_test                          PASSED in 2.5s
+//feature/discovery/discovery_trending:contract_test                     PASSED in 0.4s
+//feature/discovery/discovery_trending:flow_scope_test                   PASSED in 1.2s
+//feature/events/events_chronology:bdd_test                              PASSED in 2.8s
+//feature/events/events_chronology:contract_test                         PASSED in 0.4s
+//feature/events/events_chronology:flow_scope_test                       PASSED in 1.5s
+//feature/events/events_details:bdd_test                                 PASSED in 2.1s
+//feature/events/events_details:flow_scope_test                          PASSED in 1.4s
+//feature/events/events_list:bdd_test                                    PASSED in 2.7s
+//feature/events/events_list:contract_test                               PASSED in 0.3s
+//feature/events/events_list:flow_scope_test                             PASSED in 1.3s
+//feature/events/events_participants:bdd_test                            PASSED in 1.7s
+//feature/events/events_participants:flow_scope_test                     PASSED in 1.4s
+//feature/events/events_search:bdd_test                                  PASSED in 6.8s
+//feature/events/events_search:contract_test                             PASSED in 0.3s
+//feature/events/events_search:flow_scope_test                           PASSED in 3.3s
+//feature/help/help_center:bdd_test                                      PASSED in 7.4s
+//feature/help/help_center:contract_test                                 PASSED in 0.3s
+//feature/help/help_center:flow_scope_test                               PASSED in 3.1s
+//feature/help/help_contact:bdd_test                                     PASSED in 3.0s
+//feature/help/help_contact:flow_scope_test                              PASSED in 1.8s
+//feature/help/help_glossary:bdd_test                                    PASSED in 2.4s
+//feature/help/help_glossary:contract_test                               PASSED in 0.4s
+//feature/help/help_glossary:flow_scope_test                             PASSED in 1.2s
+//feature/insights/insights_reading_stats:bdd_test                       PASSED in 1.8s
+//feature/library/library_collection_stats:bdd_test                      PASSED in 1.9s
+//feature/library/library_collections:bdd_test                           PASSED in 2.9s
+//feature/library/library_collections:contract_test                      PASSED in 0.4s
+//feature/library/library_collections:flow_scope_test                    PASSED in 1.4s
+//feature/library/library_favourites:bdd_test                            PASSED in 2.9s
+//feature/library/library_favourites:contract_test                       PASSED in 0.4s
+//feature/library/library_favourites:flow_scope_test                     PASSED in 1.2s
+//feature/library/library_history:bdd_test                               PASSED in 2.8s
+//feature/library/library_history:contract_test                          PASSED in 0.4s
+//feature/library/library_history:flow_scope_test                        PASSED in 1.3s
+//feature/library/library_reading_list_editor:bdd_test                   PASSED in 20.1s
+//feature/library/library_reading_list_editor:bloc_guards_test           PASSED in 3.1s
+//feature/library/library_reading_list_editor:contract_test              PASSED in 0.9s
+//feature/library/library_reading_list_editor:flow_scope_test            PASSED in 3.3s
+//feature/library/library_reading_list_editor:golden_test                PASSED in 4.5s
+//feature/library/library_reading_lists:bdd_test                         PASSED in 3.0s
+//feature/library/library_reading_lists:contract_test                    PASSED in 0.3s
+//feature/library/library_reading_lists:flow_scope_test                  PASSED in 1.7s
+//feature/locations/locations_details:bdd_test                           PASSED in 1.7s
+//feature/locations/locations_details:flow_scope_test                    PASSED in 1.3s
+//feature/locations/locations_list:bdd_test                              PASSED in 3.1s
+//feature/locations/locations_list:contract_test                         PASSED in 0.4s
+//feature/locations/locations_list:flow_scope_test                       PASSED in 1.1s
+//feature/news/news_article:bdd_test                                     PASSED in 2.0s
+//feature/news/news_article:flow_scope_test                              PASSED in 1.3s
+//feature/news/news_feed:bdd_test                                        PASSED in 2.6s
+//feature/news/news_feed:contract_test                                   PASSED in 0.4s
+//feature/news/news_feed:flow_scope_test                                 PASSED in 1.4s
+//feature/notifications/notifications_details:bdd_test                   PASSED in 1.8s
+//feature/notifications/notifications_details:flow_scope_test            PASSED in 1.0s
+//feature/notifications/notifications_inbox:bdd_test                     PASSED in 3.7s
+//feature/notifications/notifications_inbox:contract_test                PASSED in 0.4s
+//feature/notifications/notifications_inbox:flow_scope_test              PASSED in 1.3s
+//feature/offline/offline_downloads:bdd_test                             PASSED in 3.3s
+//feature/offline/offline_downloads:contract_test                        PASSED in 0.4s
+//feature/offline/offline_downloads:flow_scope_test                      PASSED in 1.3s
+//feature/profile/profile_achievements:bdd_test                          PASSED in 3.7s
+//feature/profile/profile_achievements:contract_test                     PASSED in 0.4s
+//feature/profile/profile_achievements:flow_scope_test                   PASSED in 1.4s
+//feature/profile/profile_avatar_picker:bdd_test                         PASSED in 1.7s
+//feature/profile/profile_avatar_picker:flow_scope_test                  PASSED in 1.3s
+//feature/profile/profile_overview:bdd_test                              PASSED in 2.4s
+//feature/series/series_details:bdd_test                                 PASSED in 2.2s
+//feature/series/series_details:flow_scope_test                          PASSED in 1.4s
+//feature/series/series_issues:bdd_test                                  PASSED in 3.3s
+//feature/series/series_issues:contract_test                             PASSED in 0.4s
+//feature/series/series_issues:flow_scope_test                           PASSED in 1.8s
+//feature/series/series_list:bdd_test                                    PASSED in 3.3s
+//feature/series/series_list:contract_test                               PASSED in 0.3s
+//feature/series/series_list:flow_scope_test                             PASSED in 1.4s
+//feature/series/series_progress:bdd_test                                PASSED in 2.0s
+//feature/series/series_search:bdd_test                                  PASSED in 7.4s
+//feature/series/series_search:contract_test                             PASSED in 0.4s
+//feature/series/series_search:flow_scope_test                           PASSED in 3.5s
+//feature/settings/settings_accessibility:bdd_test                       PASSED in 1.5s
+//feature/settings/settings_appearance:bdd_test                          PASSED in 5.7s
+//feature/settings/settings_appearance:contract_test                     PASSED in 0.3s
+//feature/settings/settings_appearance:flow_scope_test                   PASSED in 1.9s
+//feature/settings/settings_home:bdd_test                                PASSED in 3.2s
+//feature/settings/settings_home:contract_test                           PASSED in 0.3s
+//feature/settings/settings_home:flow_scope_test                         PASSED in 2.3s
+//feature/settings/settings_language:bdd_test                            PASSED in 1.3s
+//feature/settings/settings_notifications:bdd_test                       PASSED in 1.3s
+//feature/settings/settings_privacy:bdd_test                             PASSED in 1.4s
+//feature/store/store_catalog:bdd_test                                   PASSED in 3.0s
+//feature/store/store_catalog:contract_test                              PASSED in 0.3s
+//feature/store/store_catalog:flow_scope_test                            PASSED in 1.3s
+//feature/store/store_checkout:bdd_test                                  PASSED in 3.6s
+//feature/store/store_checkout:flow_scope_test                           PASSED in 1.6s
+//feature/store/store_home:bdd_test                                      PASSED in 16.3s
+//feature/store/store_home:contract_test                                 PASSED in 0.6s
+//feature/store/store_home:flow_scope_test                               PASSED in 3.8s
+//feature/store/store_home:golden_test                                   PASSED in 3.7s
+//feature/store/store_order_details:bdd_test                             PASSED in 1.8s
+//feature/store/store_order_details:flow_scope_test                      PASSED in 1.1s
+//feature/store/store_orders:bdd_test                                    PASSED in 2.9s
+//feature/store/store_orders:contract_test                               PASSED in 0.4s
+//feature/store/store_orders:flow_scope_test                             PASSED in 1.1s
+//feature/store/store_product_details:bdd_test                           PASSED in 1.9s
+//feature/store/store_product_details:flow_scope_test                    PASSED in 1.7s
+//feature/store/store_promotions:bdd_test                                PASSED in 2.7s
+//feature/store/store_promotions:contract_test                           PASSED in 0.4s
+//feature/store/store_promotions:flow_scope_test                         PASSED in 1.8s
+//feature/stories/stories_arcs:bdd_test                                  PASSED in 3.0s
+//feature/stories/stories_arcs:contract_test                             PASSED in 0.4s
+//feature/stories/stories_arcs:flow_scope_test                           PASSED in 1.4s
+//feature/stories/stories_details:bdd_test                               PASSED in 1.8s
+//feature/stories/stories_details:flow_scope_test                        PASSED in 1.3s
+//feature/stories/stories_list:bdd_test                                  PASSED in 2.8s
+//feature/stories/stories_list:contract_test                             PASSED in 0.4s
+//feature/stories/stories_list:flow_scope_test                           PASSED in 1.4s
+//feature/stories/stories_search:bdd_test                                PASSED in 7.3s
+//feature/stories/stories_search:contract_test                           PASSED in 0.4s
+//feature/stories/stories_search:flow_scope_test                         PASSED in 4.2s
+//feature/system/system_status:bdd_test                                  PASSED in 1.8s
+//feature/system/system_status:flow_scope_test                           PASSED in 1.0s
+//feature/teams/teams_builder:bdd_test                                   PASSED in 2.8s
+//feature/teams/teams_builder:flow_scope_test                            PASSED in 2.3s
+//feature/teams/teams_details:bdd_test                                   PASSED in 1.7s
+//feature/teams/teams_details:flow_scope_test                            PASSED in 1.3s
+//feature/teams/teams_list:bdd_test                                      PASSED in 3.2s
+//feature/teams/teams_list:contract_test                                 PASSED in 0.5s
+//feature/teams/teams_list:flow_scope_test                               PASSED in 1.6s
+//feature/teams/teams_roster:bdd_test                                    PASSED in 2.0s
+//feature/teams/teams_roster:flow_scope_test                             PASSED in 1.3s
+//feature/trivia/trivia_quiz:bdd_test                                    PASSED in 21.8s
+//feature/trivia/trivia_quiz:flow_scope_test                             PASSED in 3.4s
+//feature/trivia/trivia_quiz:painter_test                                PASSED in 4.5s
+//spike/bdd_sample:bdd_test                                              PASSED in 1.3s
+//utility/mc_analytics:consent_gate_test                                 PASSED in 0.4s
+//utility/mc_analytics:di_test                                           PASSED in 0.4s
+//utility/mc_analytics:flow_observer_test                                PASSED in 1.8s
+//utility/mc_analytics:route_observer_test                               PASSED in 2.4s
+//utility/mc_analytics:sessions_sinks_test                               PASSED in 0.5s
+//utility/mc_analytics:validation_test                                   PASSED in 0.5s
+//utility/mc_api_auth:auth_api_test                                      PASSED in 0.4s
+//utility/mc_api_auth:auth_interceptor_test                              PASSED in 0.5s
+//utility/mc_api_auth:auth_pin_test                                      PASSED in 0.4s
+//utility/mc_api_auth:auth_races_test                                    PASSED in 0.6s
+//utility/mc_api_client:api_client_test                                  PASSED in 0.6s
+//utility/mc_api_client:api_page_test                                    PASSED in 0.4s
+//utility/mc_appearance:di_test                                          PASSED in 0.3s
+//utility/mc_appearance:local_test                                       PASSED in 0.4s
+//utility/mc_appearance:preferences_test                                 PASSED in 0.3s
+//utility/mc_appearance:races_test                                       PASSED in 0.4s
+//utility/mc_appearance:sync_test                                        PASSED in 0.6s
+//utility/mc_ds_buttons:golden_test                                      PASSED in 1.6s
+//utility/mc_ds_cards:card_test                                          PASSED in 1.4s
+//utility/mc_ds_cards:golden_test                                        PASSED in 2.1s
+//utility/mc_ds_charts:golden_test                                       PASSED in 7.6s
+//utility/mc_ds_feedback:golden_test                                     PASSED in 2.2s
+//utility/mc_ds_forms:forms_test                                         PASSED in 2.7s
+//utility/mc_ds_forms:golden_test                                        PASSED in 4.7s
+//utility/mc_ds_inputs:golden_test                                       PASSED in 5.4s
+//utility/mc_ds_inputs:inputs_test                                       PASSED in 5.1s
+//utility/mc_ds_layout:golden_test                                       PASSED in 1.9s
+//utility/mc_ds_lists:golden_test                                        PASSED in 3.7s
+//utility/mc_ds_lists:paged_grid_test                                    PASSED in 2.7s
+//utility/mc_ds_lists:paged_list_test                                    PASSED in 3.3s
+//utility/mc_ds_media:golden_test                                        PASSED in 1.4s
+//utility/mc_ds_media:image_test                                         PASSED in 1.0s
+//utility/mc_ds_navigation:golden_test                                   PASSED in 3.3s
+//utility/mc_ds_navigation:navigation_test                               PASSED in 3.0s
+//utility/mc_ds_overlays:golden_test                                     PASSED in 8.1s
+//utility/mc_ds_overlays:overlays_test                                   PASSED in 5.7s
+//utility/mc_ds_theme:golden_test                                        PASSED in 1.4s
+//utility/mc_feature_flags:di_test                                       PASSED in 0.4s
+//utility/mc_feature_flags:evaluation_test                               PASSED in 0.5s
+//utility/mc_feature_flags:experiments_test                              PASSED in 0.7s
+//utility/mc_feature_flags:registry_overrides_test                       PASSED in 0.7s
+//utility/mc_feature_flags:session_fetch_test                            PASSED in 0.5s
+//utility/mc_forms:form_controller_test                                  PASSED in 0.4s
+//utility/mc_forms:validators_test                                       PASSED in 0.4s
+//utility/mc_forms:wizard_controller_test                                PASSED in 0.4s
+//utility/mc_paging:copywith_barrel_test                                 PASSED in 0.2s
+//utility/mc_paging:debounced_query_test                                 PASSED in 0.4s
+//utility/mc_paging:paged_state_test                                     PASSED in 0.3s
+//utility/mc_paging:paging_controller_test                               PASSED in 0.4s
+//utility/mc_paging:search_history_test                                  PASSED in 0.4s
+//utility/mc_prelude:result_test                                         PASSED in 0.3s
+//utility/mc_session:session_di_test                                     PASSED in 0.4s
+//utility/mc_session:session_test                                        PASSED in 0.5s
+//utility/mc_storage:file_store_test                                     PASSED in 0.6s
+//utility/mc_test_steps:analytics_steps_test                             PASSED in 0.7s
+//utility/mc_test_steps:data_table_test                                  PASSED in 0.3s
+//utility/mc_test_steps:flag_steps_test                                  PASSED in 0.6s
+//utility/mc_test_steps:overlay_steps_test                               PASSED in 1.3s
+//utility/mc_test_utils:auth_container_test                              PASSED in 0.6s
+//utility/mc_test_utils:flags_container_test                             PASSED in 0.7s
+//utility/mc_test_utils:fonts_test                                       PASSED in 0.5s
+//utility/mc_test_utils:formatters_container_test                        PASSED in 0.7s
+//utility/mc_test_utils:golden_test                                      PASSED in 1.1s
+//utility/mc_test_utils:harness_test                                     PASSED in 1.5s
+//utility/mc_test_utils:init_flow_test                                   PASSED in 1.2s
+//utility/mc_test_utils:isolation_test                                   PASSED in 0.7s
+
+Executed 323 out of 500 tests: 500 tests pass.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.

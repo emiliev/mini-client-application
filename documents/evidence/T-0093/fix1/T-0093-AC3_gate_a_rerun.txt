@@ -1,0 +1,16 @@
+# T-0093-AC3 gate (a), re-run on the merged tree (fix round)
+before: a clone of origin/main f2eaacdb (old pins, T-0094 OPT 1); after: a clone of the branch at b81d4725 (merge of f2eaacdb + fix commits).
+Both: a clean test //... (fresh output base, --config=cold: no disk cache), JUnit cases from every testlogs directory.
+
+test targets: IDENTICAL (500 / 500)
+JUnit cases: IDENTICAL (5593 / 5593)
+non-ok cases after: 0
+after vs the first round's 8da1b00d set (before/junit-cases.sha256): IDENTICAL
+
+## testlogs directories, after
+  testlogs darwin_arm64-fastbuild: 343 target(s)
+  testlogs darwin_arm64-fastbuild-ST-5d9b44f4dbf9: 157 target(s)
+  targets with a test.xml: 500 of 500; without: 0; in more than one testlogs dir: 0
+
+Executed 500 out of 500 tests: 500 tests pass.
+test exit=0

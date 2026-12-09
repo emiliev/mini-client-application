@@ -1,0 +1,8 @@
+$ actionlint .github/workflows/*.yml
+exit=0
+
+$ grep -n hashFiles .github/workflows/ci.yml
+90:          key: bazel-repo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('MODULE.bazel', 'MODULE.bazel.lock', '.bazelversion') }}
+99:          key: bazel-disk-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('MODULE.bazel.lock', '.bazelversion', '.github/workflows/ci.yml') }}-${{ github.sha }}
+101:            bazel-disk-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('MODULE.bazel.lock', '.bazelversion', '.github/workflows/ci.yml') }}-
+112:          key: bazel-disk-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('MODULE.bazel.lock', '.bazelversion', '.github/workflows/ci.yml') }}-${{ github.sha }}

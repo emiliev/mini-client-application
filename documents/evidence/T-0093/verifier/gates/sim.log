@@ -1,0 +1,24 @@
+INFO: Invocation ID: 0551a42a-0cd8-436f-acf4-769c97d6299c
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build options --compilation_mode and --ios_multi_cpus have changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: target //app/mini_client:mini_client_ios (1 packages loaded, 0 targets configured)
+Analyzing: target //app/mini_client:mini_client_ios (1 packages loaded, 0 targets configured)
+
+Analyzing: target //app/mini_client:mini_client_ios (422 packages loaded, 17993 targets configured, 877 aspect applications)
+
+Analyzing: target //app/mini_client:mini_client_ios (425 packages loaded, 20313 targets configured, 877 aspect applications)
+
+Analyzing: target //app/mini_client:mini_client_ios (448 packages loaded, 20926 targets configured, 877 aspect applications)
+
+Analyzing: target //app/mini_client:mini_client_ios (448 packages loaded, 20926 targets configured, 877 aspect applications)
+
+INFO: Analyzed target //app/mini_client:mini_client_ios (476 packages loaded, 24932 targets configured, 997 aspect applications).
+[727 / 887] Compiling Dart kernel module feature/series/series_progress/series_progress.app_debug.tracked.flutter.kmod; 0s disk-cache ... (13 actions, 0 running)
+INFO: Found 1 target...
+Target //app/mini_client:mini_client_ios up-to-date:
+  bazel-bin/app/mini_client/mini_client_ios.ipa
+INFO: Elapsed time: 7.913s, Critical Path: 0.60s
+INFO: 865 processes: 22 action cache hit, 675 disk cache hit, 190 internal.
+INFO: Build completed successfully, 865 total actions

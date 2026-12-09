@@ -1,0 +1,26 @@
+INFO: Invocation ID: 3c55abbb-3a55-4a2c-870e-135154408da1
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build options --compilation_mode and --ios_multi_cpus have changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: target //app/mini_client:mini_client_ios (1 packages loaded, 0 targets configured)
+Analyzing: target //app/mini_client:mini_client_ios (1 packages loaded, 0 targets configured)
+
+Analyzing: target //app/mini_client:mini_client_ios (397 packages loaded, 16668 targets configured, 188 aspect applications)
+
+Analyzing: target //app/mini_client:mini_client_ios (422 packages loaded, 17993 targets configured, 877 aspect applications)
+
+Analyzing: target //app/mini_client:mini_client_ios (425 packages loaded, 20313 targets configured, 877 aspect applications)
+
+Analyzing: target //app/mini_client:mini_client_ios (448 packages loaded, 20926 targets configured, 877 aspect applications)
+
+Analyzing: target //app/mini_client:mini_client_ios (448 packages loaded, 20926 targets configured, 877 aspect applications)
+
+INFO: Analyzed target //app/mini_client:mini_client_ios (476 packages loaded, 24932 targets configured, 997 aspect applications).
+[614 / 887] [Prepa] Publishing Flutter outline ../ai_rules_flutter++flutter+pub_deps__flutter/flutter.app_debug.tracked.flutter.koutline
+INFO: Found 1 target...
+Target //app/mini_client:mini_client_ios up-to-date:
+  bazel-bin/app/mini_client/mini_client_ios.ipa
+INFO: Elapsed time: 10.159s, Critical Path: 0.91s
+INFO: 865 processes: 22 action cache hit, 675 disk cache hit, 190 internal.
+INFO: Build completed successfully, 865 total actions

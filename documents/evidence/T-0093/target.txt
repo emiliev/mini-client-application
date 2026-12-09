@@ -1,0 +1,27 @@
+## newest tags
+rules_flutter-v0.49.0 234c191a826d3967808f4d3dad2a745d0ca479a6 2026-12-08 15:28:44 +0000
+rules_dart-v0.44.0 5bdd71e4f72f8dce1c6ea6b44d2565a73a5f6d0f 2026-12-08 13:48:20 +0000
+rules_flutter-v0.48.0 5d323c008cb9a1f79920882192cd2b2178a21d5f 2026-12-06 11:06:19 +0000
+rules_dart-v0.43.0 908cdebe4f09674be3406e9f140d0bb3633f6f68 2026-12-06 07:27:01 +0000
+rules_flutter-v0.47.0 0e393ce8cfd11f399c9c5193be5abe2b0d6d50c0 2026-12-06 03:12:52 +0000
+rules_dart-v0.42.0 3fc4591b24eb9c22957a97d6afd2c661aa54d538 2026-12-06 01:48:06 +0000
+rules_flutter-v0.46.0 1f1344989dad1845f3e1c851189d0662b4eb050a 2026-12-05 21:25:38 +0000
+rules_dart-v0.41.0 18093682d51d6a5e7addb21fb13856387f6e3dcf 2026-12-05 18:37:35 +0000
+rules_flutter-v0.45.0 7be401ba207429136e29a6574d77784c0bd837f4 2026-12-05 02:32:24 +0000
+rules_dart-v0.40.0 775f2f88b695373920bdcb2705b102477cb74559 2026-12-05 01:21:11 +0000
+
+dart: rules_dart-v0.44.0 5bdd71e4f72f8dce1c6ea6b44d2565a73a5f6d0f
+flutter: rules_flutter-v0.49.0 234c191a826d3967808f4d3dad2a745d0ca479a6
+flutter floor at rules_flutter-v0.49.0: bazel_dep(name = "ai_rules_dart", version = "0.44.0", repo_name = "rules_dart")
+rules_dart/ at rules_dart-v0.44.0 vs at rules_flutter-v0.49.0: 0 diff lines
+rules_dart-v0.44.0 is an ancestor of rules_flutter-v0.49.0
+old dart pin is an ancestor of 5bdd71e4
+old dart pin is an ancestor of 234c191a
+old flutter pin is an ancestor of 234c191a
+rules_dart floor of rules_flutter at origin/main: bazel_dep(name = "ai_rules_dart", version = "0.44.0", repo_name = "rules_dart")
+main: 234c191a 2026-12-08 17:24:46 +0200 Merge pull request #188 from Mivr/feat/flutter-3.44
+
+## commits: rules_dart/ 54e90085534562902d88a02af0ce07f019740198..5bdd71e4f72f8dce1c6ea6b44d2565a73a5f6d0f, rules_flutter/ 9330ed6eb02f9671da6d0de656fd20d92e2eb858..234c191a826d3967808f4d3dad2a745d0ca479a6 (no merges)
+rules_dart/: 126
+rules_flutter/: 67
+breaking (type!): dart 2, flutter 0

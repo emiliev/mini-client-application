@@ -76,8 +76,9 @@ jobs:
 
       # tool/bazelw -> `bazelisk` on PATH; .bazelrc puts the disk and repository caches in
       # ~/.cache/mc-bazel. Measured after a cold run (F-0068): repository cache 3.5 GB, disk cache
-      # 1.3 GB, bazelisk 0.2 GB. The repo cache changes only with the lockfile, so it is one entry
-      # per lockfile (saved once). The disk cache grows per commit, so it is restored from the newest
+      # 1.3 GB, bazelisk 0.2 GB. The repo cache changes with the lockfile and with MODULE.bazel
+      # (an archive_override is not recorded in the lockfile: T-0093 moved the rules pins with the
+      # lockfile byte-identical), so its key hashes both: one entry per pin set (saved once). The disk cache grows per commit, so it is restored from the newest
       # earlier entry and saved under a per-commit key on pushes only (not on pull_request), which
       # keeps the total well under the 10 GB per-repo cap (the oldest entries are evicted first).
       - name: Cache Bazel repository cache and bazelisk
@@ -86,7 +87,7 @@ jobs:
           path: |
             ~/.cache/mc-bazel/repo
             ~/Library/Caches/bazelisk
-          key: bazel-repo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('MODULE.bazel.lock', '.bazelversion') }}
+          key: bazel-repo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('MODULE.bazel', 'MODULE.bazel.lock', '.bazelversion') }}
           restore-keys: |
             bazel-repo-${{ runner.os }}-${{ runner.arch }}-
 

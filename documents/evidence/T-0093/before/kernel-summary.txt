@@ -1,0 +1,53 @@
+# kernel-family actions in deps(tests(//...)): by mnemonic and configuration
+DartKernel                   darwin_arm64-fastbuild                              577
+DartKernel                   darwin_arm64-fastbuild-ST-5d9b44f4dbf9              252
+DartKernel                   darwin_arm64-opt-exec                                55
+DartKernel                   darwin_arm64-opt-exec-ST-a5cd6320f428                50
+DartKernelLink               darwin_arm64-fastbuild                              344
+DartKernelLink               darwin_arm64-fastbuild-ST-5d9b44f4dbf9              160
+DartModuleCompilerKernel     darwin_arm64-opt-exec                                 1
+DartModuleCompilerKernel     darwin_arm64-opt-exec-ST-a5cd6320f428                 1
+DartModuleCompilerSnapshot   darwin_arm64-opt-exec                                 1
+DartModuleCompilerSnapshot   darwin_arm64-opt-exec-ST-a5cd6320f428                 1
+
+labels with a DartKernel* module action: 789; in more than one configuration: 71
+  //utility/mc_api_auth:mc_api_auth: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_api_client:mc_api_client: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_api_errors:mc_api_errors: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_appearance:mc_appearance: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_bloc_kit:mc_bloc_kit: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_config:mc_config: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_di:mc_di: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_event_bus:mc_event_bus: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_feature_flags:mc_feature_flags: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_fixtures_characters:mc_fixtures_characters: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_fixtures_community:mc_fixtures_community: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_fixtures_events:mc_fixtures_events: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_fixtures_identity:mc_fixtures_identity: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_fixtures_platform:mc_fixtures_platform: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_formatters:mc_formatters: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_forms:mc_forms: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_media:mc_media: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_mocked_backend:mc_mocked_backend: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_monitoring:mc_monitoring: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_paging:mc_paging: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_prelude:mc_prelude: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_session:mc_session: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  //utility/mc_storage:mc_storage: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+  @@ai_rules_dart+//dart/private/tools:compile_wrapper: darwin_arm64-opt-exec, darwin_arm64-opt-exec-ST-a5cd6320f428
+  @@ai_rules_dart+//dart/private/tools:import_check: darwin_arm64-opt-exec, darwin_arm64-opt-exec-ST-a5cd6320f428
+  @@ai_rules_dart+//dart/private/tools:kernel_link: darwin_arm64-opt-exec, darwin_arm64-opt-exec-ST-a5cd6320f428
+  @@ai_rules_flutter++flutter+flutter_sky_engine//sky_engine:sky_engine: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9, darwin_arm64-opt-exec-ST-a5cd6320f428
+  @@ai_rules_flutter++flutter+pub_deps___fe_analyzer_shared//:_fe_analyzer_shared: darwin_arm64-fastbuild-ST-5d9b44f4dbf9, darwin_arm64-opt-exec-ST-a5cd6320f428
+  @@ai_rules_flutter++flutter+pub_deps__analyzer//:analyzer: darwin_arm64-fastbuild-ST-5d9b44f4dbf9, darwin_arm64-opt-exec-ST-a5cd6320f428
+  @@ai_rules_flutter++flutter+pub_deps__async//:async: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9, darwin_arm64-opt-exec-ST-a5cd6320f428
+  @@ai_rules_flutter++flutter+pub_deps__bloc//:bloc: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9, darwin_arm64-opt-exec-ST-a5cd6320f428
+  @@ai_rules_flutter++flutter+pub_deps__boolean_selector//:boolean_selector: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9, darwin_arm64-opt-exec-ST-a5cd6320f428
+  @@ai_rules_flutter++flutter+pub_deps__characters//:characters: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9, darwin_arm64-opt-exec-ST-a5cd6320f428
+  @@ai_rules_flutter++flutter+pub_deps__clock//:clock: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9, darwin_arm64-opt-exec-ST-a5cd6320f428
+  @@ai_rules_flutter++flutter+pub_deps__collection//:collection: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9, darwin_arm64-opt-exec-ST-a5cd6320f428
+  @@ai_rules_flutter++flutter+pub_deps__convert//:convert: darwin_arm64-fastbuild-ST-5d9b44f4dbf9, darwin_arm64-opt-exec-ST-a5cd6320f428
+  @@ai_rules_flutter++flutter+pub_deps__crypto//:crypto: darwin_arm64-fastbuild-ST-5d9b44f4dbf9, darwin_arm64-opt-exec-ST-a5cd6320f428
+  @@ai_rules_flutter++flutter+pub_deps__fake_async//:fake_async: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9, darwin_arm64-opt-exec-ST-a5cd6320f428
+  @@ai_rules_flutter++flutter+pub_deps__file//:file: darwin_arm64-fastbuild-ST-5d9b44f4dbf9, darwin_arm64-opt-exec-ST-a5cd6320f428
+  @@ai_rules_flutter++flutter+pub_deps__flutter//:flutter: darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9

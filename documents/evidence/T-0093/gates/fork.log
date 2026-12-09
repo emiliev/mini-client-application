@@ -1,0 +1,4 @@
+check ai_rules_dart: queue empty, OK
+  (pin format valid; commit, subdir, url tag not verified: no local clone has pin 5bdd71e4f72f)
+check ai_rules_flutter: queue empty, OK
+  (pin format valid; commit, subdir, url tag not verified: no local clone has pin 234c191a826d)

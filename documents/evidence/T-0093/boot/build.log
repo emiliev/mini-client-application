@@ -1,0 +1,9 @@
+Starting local Bazel server (9.3.0) and connecting to it...
+INFO: Invocation ID: 92f02514-d5d1-42c5-bd07-ea8b85d78f01
+INFO: Analyzed target //app/mini_client:mini_client_ios (481 packages loaded, 24938 targets configured, 997 aspect applications).
+INFO: Found 1 target...
+Target //app/mini_client:mini_client_ios up-to-date:
+  bazel-bin/app/mini_client/mini_client_ios.ipa
+INFO: Elapsed time: 5.062s, Critical Path: 0.68s
+INFO: 8 processes: 879 action cache hit, 6 disk cache hit, 2 internal.
+INFO: Build completed successfully, 8 total actions
