@@ -111,3 +111,10 @@ For each rules-side cost that T-0094 found in `bazel test`, either a patch in ou
     - The patch author is now `Downstream Contributor <noreply@example.invalid>` (the earlier author line named this repository). The queue patch was re-exported from the re-authored fork commit, with code unchanged, and `rules_fork.sh check` passes.
     - The three PR patches are repository-relative. Each applies with `git am` to its tag in a fresh clone of upstream: U-0007 on `rules_flutter-v0.49.0`, U-0008 and U-0009 on `rules_dart-v0.44.0`. Their repros take them with `patch_strip = 2`; re-run, U-0008 and U-0009 give the same after-results.
     - U-0007 has a marked placeholder for the timed A/B.
+- 2026-12-09 (Engineer): **gates on `65d1db4f`** (the merge with `origin/main` plus the filing pass), each on its own output base:
+  - `tool/checks/tl_merge_gates.sh`: all 21 gates exit 0, 500 of 500 tests pass, 0 dirty files ([merge-gates-65d1db4f.txt](../evidence/T-0095/merge-gates-65d1db4f.txt));
+  - `tool/ci/ci.sh`: 14 of 14 PASS ([ci-65d1db4f.md](../evidence/T-0095/ci-65d1db4f.md));
+  - `rules_fork.sh check`: `ai_rules_flutter` 1 patch applies strictly on the pin; `ai_rules_dart` queue empty.
+  - **Flake check:** the task adds no test target (`//:test_assets` is a build target), so there is nothing new to run 20 times. Every existing test ran with the shared tree in the gates and in the two clean counts.
+  - **Repro re-run after the filing pass:** U-0007 with the repository-relative patch gives 1 bundle at every N and 8 of 8 tests pass. U-0006's new repro gives the defaults killed (the module compiler's worker gives no response), and Dart 3.13.5 builds.
+  - `.bazelrc.user` is deleted; no Bazel server of this task is running.
