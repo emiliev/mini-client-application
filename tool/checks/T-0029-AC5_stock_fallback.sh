@@ -93,7 +93,8 @@ cp "$OVERLAY/pubspec.lock" "$SCRATCH/pubspec.lock"
 
 # Stock options. Shared steps can only be named by file path
 # (`externalSteps` matches on the file name), so list mc_test_steps' step files
-# (the same set as :step_index: lib/src/<group>/**).
+# (the set tool/gen.sh's BDD generator indexes: lib/<group>/<step>.dart, not
+# lib/src/; T-0094 OPT 3).
 {
   echo "targets:"
   echo "  \$default:"
@@ -103,9 +104,10 @@ cp "$OVERLAY/pubspec.lock" "$SCRATCH/pubspec.lock"
   echo "          testMethodName: mcTestWidgets"
   echo "          customHeaders:"
   echo "            - \"import 'package:flutter_test/flutter_test.dart';\""
-  echo "            - \"import 'package:mc_test_utils/mc_test_utils.dart';\""
+  echo "            - \"import 'package:mc_test_utils/session.dart';\""
   echo "          externalSteps:"
-  (cd utility/mc_test_steps/lib && find src -mindepth 2 -name '*.dart' | sort) \
+  (cd utility/mc_test_steps/lib && find . -mindepth 2 -maxdepth 2 -name '*.dart' -not -path './src/*' \
+    | sed 's|^\./||' | sort) \
     | sed 's|^|            - package:mc_test_steps/|'
 } > "$SCRATCH/build.yaml"
 # The suite entry the fallback would also need (fixture registration once).
