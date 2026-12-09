@@ -16,7 +16,7 @@ Only **direction-level** questions belong here. Technical questions are decided 
 | [Q-010](#q-010) | LOC definition: does committed scaffolded source count? | **Open** | S2/S3 gates (plan R1) | Yes: committed first-party `.dart`, build-time generated code excluded, hand share reported |
 | [Q-011](#q-011) | Goal split for release AOT at 5 to 10M LOC | **Open** | Phase G sign-off (plan R27) | Dev loop must pass budget16 at every rung; release AOT must pass up to S3 and is reported at S4 |
 | [Q-012](#q-012) | budget16 fidelity: VM tool (L2) and a real 16 GB Mac (L3) | **Open** | Phase G sign-off | L1 (wired-memory ballast on this Mac) only; final numbers flagged as simulated |
-| [Q-013](#q-013) | GitHub access for upstream issues and PRs | **Open** | Filing upstream (D12, R11) | Issues and PRs drafted in `documents/upstream/`, patches kept in the in-repo queue |
+| [Q-013](#q-013) | GitHub access for upstream issues and PRs | **Answered 2026-12-09** | Filing upstream (D12, R11) | Issues and PRs drafted in `documents/upstream/`, patches kept in the in-repo queue |
 | [Q-014](#q-014) | Apple Developer team for device builds | **Answered** 2026-11-23: no physical devices for now; the PO will say when | — | — |
 
 ---
@@ -101,7 +101,7 @@ May we install a VM tool, and is a 16 GB machine available for final sign-off?
 ### Q-013
 **GitHub access for upstream work.** Asked 2026-11-23. Filing issues and PRs on `Mivr/ai_rules_dart` / `ai_rules_flutter` (and on injectable / lean_builder) needs `gh auth login` on this Mac, plus your OK to fork those repos under your account and to file in your name. Until then, everything is drafted in `documents/upstream/` and patches stay in our in-repo queue.
 **Default:** draft only.
-**Answer:** _pending_
+**Answer, 2026-12-09:** "Once you have the measurements lets report upstream." The TL had asked twice who files (the TL prepares and the PO files, or the TL files under the PO's account) and told the PO it reads this as: the TL files under the PO's account once the timings are in, unless the PO says otherwise before then. Order: U-0004 first (correctness, needs no timing); the drafts with patches (U-0007, U-0008, U-0009) as issues with the patch attached. Every text is checked again for personal paths, host names and e-mail addresses before it goes out. No fork under the PO's account is created without a separate OK.
 
 ### Q-014
 **Apple Developer team.** Asked 2026-11-23. Running AOT builds on a physical iPhone needs a team and a provisioning profile.

@@ -1,6 +1,6 @@
 # ADR-0020: Pin the rules to their monorepo releases with `archive_override`, and empty the patch queue
 
-- **Status:** Accepted (PO 2026-12-04; implemented by T-0091, merged `f35ec4eb`: `rules_dart-v0.38.0` at `54e90085` and `rules_flutter-v0.42.0` at `9330ed6e`, `archive_override`, empty patch queue)
+- **Status:** Accepted (PO 2026-12-04; implemented by T-0091, merged `f35ec4eb`: `rules_dart-v0.38.0` at `54e90085` and `rules_flutter-v0.42.0` at `9330ed6e`, `archive_override`, empty patch queue; **moved by T-0093 on 2026-12-09, merged `b2dd012e`, to `rules_dart-v0.44.0` at `5bdd71e4` and `rules_flutter-v0.49.0` at `234c191a`**, with `dart_version = "3.13.5"` and `RULES_DART_TOOLS=source` on macOS, F-0093)
 - **Date:** 2026-12-03
 - **Deciders:** Tech Lead (pins and mechanics); Product Owner (Q-015 "which version"; D1 if gen-l10n becomes an ADR-0019 exception)
 - **Related:** [plan 06](../plan/06-rules-migration.md), T-0088, Q-015; supersedes the "Pins" and "Patches" bullets of [ADR-0008](0008-bazel-with-ai-rules.md) and plan 03 KD1, KD2 and KD7; [ADR-0019](0019-committed-generated-code.md) (T-0086); F-0082, F-0084, U-0003
