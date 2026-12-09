@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | READY: handed off for TL review, a narrow Verifier and the CI run (2026-12-09) |
+| Status | FIXED: review fix round done, handed back to the TL (2026-12-09); the narrow Verifier and the CI run on the new head are pending |
 | Owner | crew: Engineer (Opus, the T-0091 engineer) |
 | Verification | ADR-0015 **exception (rules)**: `/code-review`, one fix round, a narrow Verifier, the TL merge gates and a green CI run on the pushed branch |
 | Branch | `fleet/T-0093-rules-bump-latest` |
@@ -62,6 +62,18 @@ The newest releases when the task starts. On 2026-12-09 they are **`rules_dart-v
   - Gate 13's lists re-derived from the target's source: unchanged.
   - **Upstream re-tests:** U-0001 is still open at v0.44.0, and both candidates still hold at v0.49.0.
   - **Gates:** all TL merge gates pass, and the local `ci.sh` passes 13/13. e2e passes 24/24; the Bazel-built app boots on `mc-T-0093-engineer` (created and deleted by the task).
+- 2026-12-09 (Engineer, fix round after the TL's `/code-review`; one commit per item):
+  1. **Merged `origin/main` `f2eaacdb`** (T-0094 OPT 1, `28236c62`): `.bazelrc` merged without a conflict, keeping both changes. Plan 06 rows T2 and T10 reworded (T10's split is done). The `test //...` counts were re-collected without the two output groups, as executed spawns of a clean run, because an `aquery` lists aspect actions whatever output groups are asked for (11,804 on `f2eaacdb` with and without them). Gate (a) was re-run on the merged tree.
+  2. **"For T-0094 after the merge"** (Outcome): every new or moved mnemonic and output suffix at the target, with its commit, and where `tool/perf` doesn't know it yet. `tool/perf` itself is not touched.
+  3. **CI repository cache key** now hashes `MODULE.bazel` too (`actionlint` clean).
+  4. **No multiplex twin for `DartKernelBig`:** the rules' module compile is singleplex at 0.44.0, and no rules action sets `supports-multiplex-workers`. So `budget16`'s `DartKernel` multiplex cap is inert too; left to P4. Said in `.bazelrc`.
+  5. **New check `tool/checks/T-0093-AC3_dart_matches_flutter.sh`** (CI gate 14, a TL merge gate). It verifies that rules_dart's Dart SDK equals the pinned Flutter's `dart-sdk/version` and the `dart_version` pin. 9 unit tests are in `tool/test/dart_matches_flutter_test.sh`, plus a negative control on the real SDK files. `MODULE.bazel` comments at both pins.
+  6. **Plan 06:**
+     - row 28 corrected: the two links in the test graph are the rules' test runners, not our tools; ours link too, outside the test graph;
+     - new row 34: `DartLinkCheck`, `DartCompile`, `DartImportCheck` and the rest, with `b3f9bdb3`;
+     - T1 and T7 carry the executed counts.
+  7. **Evidence scripts** re-exported runnable: `${MC_WORKTREE:?}` and `${MC_SCRATCH:?}`, no sanitiser (`scripts/export_scripts.py`).
+  8. The counts file now points at `kernel-actions.part-*`, and the upstream index date is 2026-12-09.
 
 ## Outcome
 - **Changes:**
@@ -71,6 +83,12 @@ The newest releases when the task starts. On 2026-12-09 they are **`rules_dart-v
   - The patch-queue README.
   - The U-0001 repro ported (`repro/run_v044.sh`).
   - Docs: plan 06 §2.1 (rows 26 to 33) and §2.2 (T1 to T12); F-0093; draft U-0006; the upstream index; ADR-0020.
+  - Fix round:
+    - the CI repository-cache key (`.github/workflows/ci.yml`);
+    - the `DartKernelBig` note in `.bazelrc`;
+    - the Dart-matches-Flutter check, with its lib, tests, CI gate 14, the TL merge gate and the `tool/README.md` rows;
+    - the `MODULE.bazel` pin comments;
+    - plan 06 rows 28 and 34, and T1, T2, T7, T10.
   - **No BUILD file, macro, `buildgen` template, brick, test or generated file changed.** The queue stays empty.
 
 | AC | Evidence (`documents/evidence/T-0093/`) |
@@ -86,11 +104,45 @@ The newest releases when the task starts. On 2026-12-09 they are **`rules_dart-v
 | T-0093-AC5 | Pending: the TL pushes the branch for the CI run |
 | T-0093-AC6 | ADR-0020's target line; plan 06 §2.1 and §2.2; F-0093; U-0006; the upstream index (U-0001 still open at v0.44.0, `upstream/u0001_run_v044.txt`; both candidates still hold, `upstream/candidates_at_target.txt`); `T-0093-AC6_action_counts.md` (before and after) |
 
-- **Action counts** (aquery, configured graph; `T-0093-AC6_action_counts.md`):
-  - `test //...`: 11,804 → 12,238. The change is +421 `DartOutlineStable` (new); `DartKernel` 934 → 937, `DartKernelLink` 504 → 506.
-  - The app build: 1,657 → 1,971. That is +302 `DartOutlineStable`; `DartKernel` 315 → 317.
+- **Action counts** (`T-0093-AC6_action_counts.md`):
+  - **`test //...`, executed spawns of a clean run** (fix round; after T-0094 OPT 1, so no analysis or format; before `f2eaacdb`, after `b81d4725`): **3,662 → 4,049**.
+    - +328 `DartOutlineStable`.
+    - +52 `DartKernel`, +4 `DartKernelLink`, +2 `DartLinkCheck` and +1 `DartCompile`, all for `exe` binaries now linking from modules. These are our two tools' pub closures and the rules' test runners and `link_check`.
+    - Everything per test is unchanged.
+  - `test //...`, configured graph (`aquery`, the same with or without output groups): 11,804 → 12,238. That is +421 `DartOutlineStable`; `DartKernel` 934 → 937, `DartKernelLink` 504 → 506, `DartLinkCheck` +2, `DartCompile` +1, `DartImportCheck` +1.
+  - The app build (`aquery --config=sim`): 1,657 → 1,971. That is +302 `DartOutlineStable`; `DartKernel` 315 → 317, `DartLinkCheck` +1, `DartKernelLink` +1, `DartCompile` +1, `DartImportCheck` +1.
   - The same 71 first-party libraries compile in both test configurations, before and after.
 - **For T-0094:** plan 06 §2.2 is the list of test-related changes, with their knobs. The per-action kernel list is `after/kernel-actions.part-*` (mnemonic, configuration, label).
+
+### For T-0094 after the merge
+`tool/perf` was not changed (T-0094 owns it). Sources: `fix1/mnemonics-and-suffixes-by-source.txt` (Starlark of both pins), `fix1/aquery-diff-test.txt` and `fix1/aquery-diff-app.txt` (our graphs), `fix1/spawns-by-label.txt` (executed).
+
+**New or moved mnemonics:**
+
+| Mnemonic | Commit | What it is | Ours? | Where `tool/perf` misses it |
+|---|---|---|---|---|
+| `DartOutlineStable` (new) | rules_dart `1862e576`, rules_flutter `498d29dc` | Copies a module's `<name>[.flutter].koutline.raw` to `<name>[.flutter].koutline`. One per library module, in every configuration. Not a worker; not in `--worker_*` caps | test graph +421, app +302; 328 executed in a clean `test //...` | `test_anatomy.py` `KERNEL`, `edit_baselines.py` `KERNEL` and every `bounds/*.json` `groups` lack it. An edit's spawn count rises by one per recompiled module, in no group |
+| `DartLinkCheck` (existing, now on by default) | `b3f9bdb3` (breaking; the rule exists at 0.38.0 as an opt-in) | The `dart:mirrors` check of a `dart_binary` that links modules; writes `<name>.link_check` | test graph +2, app +1; executed +2 (`//tool/mc_arch_check:bin`, `//tool/l10n_check:bin`) | Not in any `KERNEL` tuple or `bounds` group |
+| `DartKernelBig` (new) | `17114056` (pool), `b3fa705e` | The module compile of a library of 2,048+ sources: same action, own worker pool | none (no package that large) | Not in `KERNEL`; it would be missed if a package grows |
+| `DartKernel` for binaries' module closures (more spawns) | `b3f9bdb3`, `770f68cc` | `dart_binary` `exe` / `aot-snapshot` compiles its closure as modules plus an `<name>.entry.kmod` | executed +52 (18 pub modules and 4 own in the target configuration for our tools; 30 in exec for the rules' tools) | `test_anatomy.kernel_kind` calls any `.entry.kmod` an "entry" before it looks at `-opt-exec/`. So the rules' runners' entry modules count as test entry points, and our tools' fastbuild modules count as test libraries |
+| `DartKernelLink` for binaries (more spawns) | `b3f9bdb3` | Links a binary's modules; writes `<name>.linked.dill` | executed +4 (our two tools, the two rules runners) | `kernel_kind` calls every non-base link a test "link" |
+| `DartCompile` / `DartImportCheck` for `@rules_dart//dart/private/tools:link_check` | `b3f9bdb3` | The check's own tool, AOT in exec. Not in `PREBUILT_TOOLS`, so always built | +1 / +1 in each graph; executed +1 `DartCompile` | A one-off tool build |
+| rules_flutter's `DartKernel` literal (gone) | `68af96b8` | Flutter module compiles now take their mnemonic from rules_dart's `kernel_mnemonic` (so `DartKernel` or `DartKernelBig`) | same mnemonic today | none |
+
+**New or renamed output suffixes:**
+
+| Suffix | Mnemonic | Commit | Notes |
+|---|---|---|---|
+| `<name>.koutline.raw`, `<name>.flutter.koutline.raw`, `<name>.flutter_registrant.koutline.raw`, `<name>.app_debug.tracked.flutter.koutline.raw` | `DartKernel` | `1862e576`, `498d29dc` | The module compile's outline. It was `.koutline`; `.koutline` now comes from `DartOutlineStable`. `test_anatomy.input_class` matches `.koutline`, not `.koutline.raw`. Dependents read `.koutline`, so the classification holds, but a `DartKernel` output digest of the outline is now `.raw` |
+| `<name>.koutline` (all variants) | `DartOutlineStable` (was `DartKernel`) | same | The file the dependents read; an equal copy is an action-cache hit |
+| `<name>.app_debug.tracked.flutter.env`, `<name>.app_debug.tracked.flutter_registrant.env` | `DartKernel` (app debug modules) | `68af96b8` | The environment keys a module read (flavour sharing). `.fixup` is declared by the same commit but absent from our graphs (no flavours) |
+| `<name>.dart_analyzer_summary.summary.unused_inputs` | `DartAnalyzerSummary` | `4f7e8428` | The summary's unused-inputs list (row T2) |
+| `<name>.dart_analyzer_summary.summary.digest` | `DartAnalyzerSummary` | `af4da720` | Per-library API digests, not read by anything yet |
+| `<name>.linked.dill` | `DartKernelLink` (binaries) | `b3f9bdb3` | A binary's linked kernel; tests still write `.dill` and `.dart.vm_test.vm.app.dill` |
+| `<name>.link_check` | `DartLinkCheck` | `b3f9bdb3` | A stamp |
+| `<name>.entry.kmod.package_config.json` | `FileWrite` (app graph) | `b3f9bdb3` | `merge_plists`'s entry module |
+
+**Bounds:** every `tool/perf/bounds/*.json` records `pins` 0.38.0 / 0.42.0. A new-pins bounds file needs `DartOutlineStable` in a group (with `K` or its own), and `DartLinkCheck` with `L` if a bounded edit reaches a `dart_binary`. The `Az` and `Fmt` groups no longer occur under `test` after OPT 1.
 - **Pending items for the TL:**
   - (1) Drop the two macOS settings when a release ships Mach-O snapshots (F-0093 says how to check).
   - (2) U-0006 to file with the others once Q-013 allows.

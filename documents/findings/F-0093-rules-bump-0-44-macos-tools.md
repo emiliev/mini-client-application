@@ -35,4 +35,5 @@ Also learned:
 ## Implications / actions
 - Keep both lines until a release ships Mach-O snapshots for macOS, or Dart 3.14's runtime loads ELF ones. At the next bump, remove both lines in a scratch clone and run `tool/bazelw build //utility/mc_prelude:all` on a fresh output base: if it fetches, they can go.
 - The pinned 3.13.5 also keeps the SDK of the pure-Dart tests and of `dart_format` unchanged (on 3.13, `dart_format` runs the SDK's own `dart format`).
+- **The pin is coupled to the Flutter pin.** It must equal the Dart inside the pinned Flutter SDK, or the pure-Dart tests run on another Dart than the Flutter tests. `tool/checks/T-0093-AC3_dart_matches_flutter.sh` (CI gate 14, a TL merge gate) fails when they differ. It compares rules_dart's resolved Dart SDK, the Flutter SDK's `dart-sdk/version` and the pin. A Flutter bump moves both lines in `MODULE.bazel`.
 - For T-0094: what the update changed for tests is plan 06 §2.2. The 71 libraries compiled in both test configurations are unchanged, and the outline copy (`DartOutlineStable`) is new.
