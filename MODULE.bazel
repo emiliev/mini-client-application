@@ -36,7 +36,8 @@ archive_override(
     strip_prefix = "rules_flutter-0.49.0",
     patch_strip = 1,
     patches = [
-        # tool/rules_fork.sh export prints the lines to paste here.
+        # T-0095 patch 1: one asset tree for the tests that hold nothing of their own (U-0007).
+        "//third_party/rules_patches/ai_rules_flutter:0001-perf-test-bundle-one-asset-tree-for-the-tests-that-h.patch",
     ],
 )
 
