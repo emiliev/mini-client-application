@@ -21,6 +21,7 @@ import 'package:path/path.dart' as p;
 
 import 'bdd/bdd_generator.dart' show BddGenerationError;
 import 'bdd/suite.dart';
+import 'bdd/suite_deps.dart';
 import 'build_runner.dart';
 import 'l10n.dart';
 import 'since.dart';
@@ -427,6 +428,14 @@ Future<bool> _generate(
         }
         ok = false;
         continue;
+      }
+      // T-0094 OPT 3: a hand-written BUILD file must list the split test
+      // libraries the generated suite imports (buildgen's own files are
+      // brought up to date by tool/gen.sh).
+      final missing = suiteDepProblems(root, pkg.dir, res.outputs!);
+      if (missing.isNotEmpty) {
+        missing.forEach(err.writeln);
+        ok = false;
       }
       final line = _apply(pkgDir, res.outputs!);
       if (!quiet) out.writeln('GEN ${pkg.dir}: $line');

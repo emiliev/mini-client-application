@@ -296,7 +296,9 @@ void main() {
     String file(String rel) => p.join(root.path, 'pkg/greeting', rel);
     void build(String setup) => File(file('BUILD.bazel')).writeAsStringSync(
       'mc_bdd_tests(\n    name = "bdd_test",\n'
-      '    features = glob(["test/feature/*.feature"]),\n$setup)\n',
+      '    features = glob(["test/feature/*.feature"]),\n$setup'
+      // T-0094 OPT 3: the split library the generated suite imports.
+      '    deps = ["//utility/mc_test_utils:session"],\n)\n',
     );
 
     test(
