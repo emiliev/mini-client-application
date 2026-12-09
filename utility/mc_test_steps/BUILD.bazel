@@ -258,6 +258,13 @@ _MISSING = [s for s in _STEPS if "lib/%s.dart" % s not in _FILES]
 
 [fail("%s: not in _STEPS of utility/mc_test_steps/BUILD.bazel" % f) for f in _UNLISTED]
 
+# A step is lib/<group>/<step>.dart: a deeper file would be in no target.
+[fail("%s: a step is lib/<group>/<step>.dart; move it up to its group" % f) for f in glob(
+    ["lib/*/*/**/*.dart"],
+    allow_empty = True,
+    exclude = ["lib/src/**"],
+)]
+
 [fail("lib/%s.dart: listed in _STEPS but missing" % s) for s in _MISSING]
 
 [flutter_library(

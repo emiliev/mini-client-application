@@ -52,6 +52,22 @@ void main() {
     );
   });
 
+  test('T-0094-AC5: a step file below its group fails', () {
+    File(p.join(root.path, 'steps', 'lib/interaction/deep/i_wave.dart'))
+      ..parent.createSync(recursive: true)
+      ..writeAsStringSync('//\n');
+    expect(
+      () => sharedSteps(root.path, 'steps'),
+      throwsA(
+        isA<BddGenerationError>().having(
+          (e) => e.message,
+          'message',
+          contains('lib/interaction/deep/i_wave.dart: a step is'),
+        ),
+      ),
+    );
+  });
+
   test('T-0094-AC5: a suite imports each step it uses once, sorted, and the '
       'table class from its own library', () {
     final dart = generateFeatureTest(

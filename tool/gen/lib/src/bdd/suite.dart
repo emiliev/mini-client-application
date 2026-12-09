@@ -36,9 +36,14 @@ Map<String, String> sharedSteps(String root, String stepLibraryDir) {
   final uris = <String, String>{};
   for (final f in listFiles(lib)) {
     final parts = p.posix.split(f);
-    if (parts.length != 2 || parts.first == 'src' || !f.endsWith('.dart')) {
-      continue;
+    if (parts.first == 'src' || !f.endsWith('.dart')) continue;
+    if (parts.length > 2) {
+      throw BddGenerationError(
+        '$stepLibraryDir/lib/$f: a step is lib/<group>/<step>.dart; '
+        'move it up to its group (one Bazel target per step file)',
+      );
     }
+    if (parts.length != 2) continue;
     final name = parts.last;
     final other = uris[name];
     if (other != null) {
