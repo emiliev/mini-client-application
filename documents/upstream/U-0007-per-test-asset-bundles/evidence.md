@@ -9,9 +9,9 @@ Before:
   tests=2  FlutterAssets=2
   tests=4  FlutterAssets=4
   tests=8  FlutterAssets=8
-== bazel test //... (exec log, no disk cache)
+== bazel test //... (clean first, exec log, no disk cache)
   executed FlutterAssets spawns: 8
-  asset trees written: 8, distinct contents: 1
+  asset trees the 8 tests ran with: 8, distinct contents: 1
 Executed 8 out of 8 tests: 8 tests pass.
 ```
 
@@ -22,9 +22,9 @@ After (`PATCH=…/0001-perf-test-bundle-one-asset-tree-for-the-tests-that-h.patc
   tests=2  FlutterAssets=1
   tests=4  FlutterAssets=1
   tests=8  FlutterAssets=1
-== bazel test //... (exec log, no disk cache)
+== bazel test //... (clean first, exec log, no disk cache)
   executed FlutterAssets spawns: 1
-  asset trees written: 1, distinct contents: 1
+  asset trees the 8 tests ran with: 1, distinct contents: 1
 Executed 8 out of 8 tests: 8 tests pass.
 ```
 

@@ -5,7 +5,11 @@
 #   run.sh [WORKDIR]                                     the cost on the release tags
 #   PATCH=/abs/path/0001-perf-test-bundle-one-asset-tree-for-the-tests-that-h.patch run.sh [WORKDIR]
 #                                                        the same workspace with the proposed change,
-#                                                        a root `flutter_test_assets` and the flag set
+#                                                        a root `flutter_test_assets` and the flag set.
+#                                                        PATCH is the repository-relative patch that
+#                                                        accompanies this report (`git am` on the tag;
+#                                                        applied here with patch_strip = 2), not a copy
+#                                                        relative to `rules_flutter/`
 #   U0006=1 run.sh [WORKDIR]                             without the two macOS settings below
 #
 # Workspace: one pub workspace with N = 8 packages, each with one `flutter_library` and one
@@ -190,21 +194,46 @@ for k in 1 2 4 8; do
   echo "  tests=$k  FlutterAssets=${n:-0}"
 done
 
-echo "== bazel test //... (exec log, no disk cache)"
+echo "== bazel test //... (clean first, exec log, no disk cache)"
+"${BZ[@]}" clean > /dev/null 2>&1  # a second run in the same directory measures the same as the first
 rc=0
 "${BZ[@]}" test //... --execution_log_json_file="$WORK/exec.json" --noexecution_log_sort > test.log 2>&1 || rc=$?
-python3 -I - "$WORK/exec.json" <<'PY'
-import json, sys
-dec = json.JSONDecoder(); buf = open(sys.argv[1]).read(); i = 0; n = 0
+# From the execution log: the FlutterAssets spawns, and the tree each test ran with (its
+# FLUTTER_TEST_ASSETS); then the distinct contents of those trees. Stale trees of an earlier run in
+# the output tree are not counted, because only the trees the tests named are read.
+python3 -I - "$WORK/exec.json" "$("${BZ[@]}" info bazel-bin 2>/dev/null)" <<'PY'
+import hashlib, json, os, sys
+dec = json.JSONDecoder(); buf = open(sys.argv[1]).read(); i = 0; bundles = 0; trees = {}
 while True:
     while i < len(buf) and buf[i].isspace(): i += 1
     if i >= len(buf): break
     o, i = dec.raw_decode(buf, i)
-    if o.get("mnemonic") == "FlutterAssets": n += 1
-print("  executed FlutterAssets spawns: %d" % n)
+    if o.get("mnemonic") == "FlutterAssets":
+        bundles += 1
+    if o.get("mnemonic") == "TestRunner":
+        for inp in o.get("inputs", []):
+            path = inp["path"]
+            if "_flutter_assets" not in path:
+                continue
+            tree = path.split("_flutter_assets")[0] + "_flutter_assets"
+            # Name a tree by its path under bazel-bin, whether the input is the output itself or
+            # the test's runfiles link to it.
+            if ".runfiles/" in tree:
+                tree = tree.split(".runfiles/", 1)[1].split("/", 1)[1]
+            elif "/bin/" in tree:
+                tree = tree.split("/bin/", 1)[1]
+            trees.setdefault(tree, set()).add(o.get("targetLabel"))
+def digest(tree):
+    h = hashlib.sha256()
+    for root, _, files in sorted(os.walk(tree)):
+        for f in sorted(files):
+            full = os.path.join(root, f)
+            h.update(os.path.relpath(full, tree).encode()); h.update(open(full, "rb").read())
+    return h.hexdigest()
+contents = {digest(os.path.join(sys.argv[2], t)) for t in trees}
+tests = set().union(*trees.values()) if trees else set()
+print("  executed FlutterAssets spawns: %d" % bundles)
+print("  asset trees the %d tests ran with: %d, distinct contents: %d" % (len(tests), len(trees), len(contents)))
 PY
-trees="$(ls -d bazel-bin/*_flutter_assets bazel-bin/*/*_flutter_assets 2>/dev/null || true)"
-distinct="$(for t in $trees; do (cd "$t" && find . -type f | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256); done | sort -u | wc -l | tr -d ' ')"
-echo "  asset trees written: $(echo "$trees" | grep -c . || true), distinct contents: $distinct"
 grep -E "^Executed|tests? pass|FAILED" test.log | tail -3
 exit $rc
