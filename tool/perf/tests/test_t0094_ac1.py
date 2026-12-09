@@ -174,7 +174,7 @@ class BaselinesTest(unittest.TestCase):
         closures = {"//u/a:a_test": {"u/a/lib/a.dart"}, "//u/b:b_test": {"u/b/lib/b.dart"},
                     "//f/x:x_test": {"u/b/lib/b.dart"}, "//f/x:arch_test": set()}
         saved = eb.label_of
-        eb.label_of = lambda rel: {"u/a/lib/a.dart": "//u/a:lib/a.dart", "u/b/lib/b.dart": "//u/b:lib/b.dart",
+        eb.label_of = lambda rel, root=None: {"u/a/lib/a.dart": "//u/a:lib/a.dart", "u/b/lib/b.dart": "//u/b:lib/b.dart",
                                    "u/a/data.json": "//u/a:data.json"}.get(rel, "//?:" + rel)
         try:
             e = edits.Edit("EX", "x", "u/a/lib/a.dart", [], ["B3"], {})
@@ -189,6 +189,36 @@ class BaselinesTest(unittest.TestCase):
             self.assertEqual(eb.baselines(e4, g, {}, None, closures)["floor"], 0)
         finally:
             eb.label_of = saved
+
+    def test_T_0094_AC1_a_tree_before_a_move_gets_its_own_floor_and_terms(self):
+        # The same edit measured on a tree before the move (lib/src/) and after it (lib/).
+        graph = ('digraph g {\n'
+                 '  "//u/s:a_test" -> "//u/s:old"\n  "//u/s:old" -> "//u/s:lib/src/x.dart"\n'
+                 '  "//u/s:b_test" -> "//u/s:new"\n  "//u/s:new" -> "//u/s:lib/x.dart"\n}\n')
+        g = br.Graph(*br.parse_graph(graph), ["//u/s:a_test", "//u/s:b_test"])
+        e = edits.Edit("EX", "x", "u/s/lib/x.dart", [], ["B3"],
+                       {"test": {"lo": [("TR", "rdeps(//..., //u/s:lib/x.dart)")], "hi": []}},
+                       moved_from=["u/s/lib/src/x.dart"])
+        trees = {}
+        try:
+            for name, rel in (("old", "u/s/lib/src/x.dart"), ("new", "u/s/lib/x.dart")):
+                root = tempfile.mkdtemp(prefix="mc-t0094-%s-" % name)
+                trees[name] = root
+                os.makedirs(os.path.join(root, os.path.dirname(rel)))
+                open(os.path.join(root, rel), "w").close()
+                open(os.path.join(root, "u/s/BUILD.bazel"), "w").close()
+            closures = {"//u/s:a_test": {"u/s/lib/src/x.dart"}, "//u/s:b_test": {"u/s/lib/x.dart"}}
+            old = eb.baselines(e, g, {}, None, closures, root=trees["old"])
+            new = eb.baselines(e, g, {}, None, closures, root=trees["new"])
+            self.assertEqual((old["floor"], old["ideal"]), (1, 1))
+            self.assertEqual((new["floor"], new["ideal"]), (1, 1))
+            self.assertEqual(edits.expected_terms(e, "B3", trees["old"])["lo"],
+                             [("TR", "rdeps(//..., //u/s:lib/src/x.dart)")])
+            self.assertEqual(edits.expected_terms(e, "B3", trees["new"])["lo"],
+                             [("TR", "rdeps(//..., //u/s:lib/x.dart)")])
+        finally:
+            for r in trees.values():
+                shutil.rmtree(r, ignore_errors=True)
 
     def test_T_0094_AC1_measured_counts_come_from_the_run_records(self):
         d = tempfile.mkdtemp(prefix="mc-t0094-m-")

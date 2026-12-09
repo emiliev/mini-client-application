@@ -1423,7 +1423,7 @@ def _resolve(run_id, repo, tree, clone_fn, expect_absent=()):
             out["pair_counts"][b] = len(ps)
         for eid, e in editsmod.EDITS.items():
             for b in e.builds:
-                terms = editsmod.expected_terms(e, b)
+                terms = editsmod.expected_terms(e, b, repo)
                 lo = editsmod.resolve_terms(terms["lo"], q, pairs[b])
                 hi = editsmod.resolve_terms(terms["hi"], q, pairs[b]) | lo
                 out["edits"].setdefault(eid, {})[b] = {"lo": sorted(lo), "hi": sorted(hi)}

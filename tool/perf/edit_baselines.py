@@ -106,23 +106,25 @@ def test_mains(build_text):
     return out
 
 
-def label_of(rel):
-    """A repo-relative file -> its source-file label (the package is the nearest BUILD dir)."""
+def label_of(rel, root=REPO):
+    """A repo-relative file -> its source-file label (the package is the nearest BUILD dir in the
+    tree at `root`)."""
     d = os.path.dirname(rel)
-    while d and not (os.path.exists(os.path.join(REPO, d, "BUILD.bazel"))
-                     or os.path.exists(os.path.join(REPO, d, "BUILD"))):
+    while d and not (os.path.exists(os.path.join(root, d, "BUILD.bazel"))
+                     or os.path.exists(os.path.join(root, d, "BUILD"))):
         d = os.path.dirname(d)
     return "//%s:%s" % (d, os.path.relpath(rel, d))
 
 
-def baselines(edit, g, mains, imports, closures, changed=()):
+def baselines(edit, g, mains, imports, closures, changed=(), root=REPO):
     """floor and ideal for an edit; `changed` = the generated files its regeneration rewrote (the
-    run's record), which are what the build sees."""
-    rel = edit.path_in(REPO)
+    run's record), which are what the build sees. `root` is the tree the run measured (a moved
+    file is at its old path in a tree from before the move)."""
+    rel = edit.path_in(root)
     if rel.endswith("BUILD.bazel"):
         return {"floor": 0, "ideal": 0, "note": "a BUILD file is no input of an action"}
     files = [rel] + [c for c in changed if c != rel]
-    labs = [label_of(f) for f in files]
+    labs = [label_of(f, root) for f in files]
     floor = g.tests_of([lab for lab in labs if lab in g.nodes])
     darts = [f for f in files if f.endswith(".dart")]
     if darts:
@@ -149,13 +151,16 @@ def measured(run_dirs):
                 ex = (r["stats"].get("exec_by_mnemonic") or {})
                 out[m.group(1)] = {"changed": (r.get("regen") or {}).get("changed", []),
                     "tests": (ex.get("TestRunner") or {}).get("executed", 0),
-                    "kernel": sum((ex.get(k) or {}).get("executed", 0) for k in KERNEL),
+                    "kernel": sum((ex.get(k) or {}).get("executed", 0) for k in KERNEL
+                                  if k != "DartOutlineStable"),
                     "pairs": [tuple(x) for x in r["stats"].get("pairs_executed") or []],
                     "spawns": r["stats"].get("executed_spawns"), "run": os.path.basename(rd)}
     return out
 
 
-def table(qdir, run_dirs):
+def table(qdir, run_dirs, root=REPO):
+    """`qdir` and `root` must both be of the measured tree: its `bazel query` output and a checkout
+    of its commit (labels and imports are read there)."""
     def read(n):
         with open(os.path.join(qdir, n)) as f:
             return f.read()
@@ -163,29 +168,34 @@ def table(qdir, run_dirs):
     tests = [ln.strip() for ln in read("tests.txt").splitlines() if ln.startswith("//")]
     g = br.Graph(nodes, edges, tests)
     mains = test_mains(read("tests_build.txt"))
-    imp = Imports()
+    imp = Imports(repo=root)
     closures = {t: imp.closure(m) for t, m in mains.items()}
     meas = measured(run_dirs)
     rows = []
     for eid, e in sorted(editsmod.EDITS.items()):
         if "B3" not in e.builds or eid not in meas:
             continue
-        b = baselines(e, g, mains, imp, closures, meas[eid]["changed"])
+        b = baselines(e, g, mains, imp, closures, meas[eid]["changed"], root=root)
+        rel = e.path_in(root)
         mrow = dict(meas[eid])
         pairs = mrow.pop("pairs")
         # The outline cut-off: does a body edit stop at the library? Library compiles are
         # DartKernel spawns on non-test labels; entry compiles and links are per test.
-        mrow["kernel_libs"] = len({l for m, l in pairs if m == "DartKernel" and l not in g.tests})
-        mrow["kernel_entries"] = len({l for m, l in pairs if m == "DartKernel" and l in g.tests})
+        # DartKernelBig is the same compile for a 2,048+ source library (v0.44.0); the outline
+        # copy (DartOutlineStable) is no compile and has its own column.
+        comp = ("DartKernel", "DartKernelBig")
+        mrow["kernel_libs"] = len({l for m, l in pairs if m in comp and l not in g.tests})
+        mrow["kernel_entries"] = len({l for m, l in pairs if m in comp and l in g.tests})
+        mrow["outline_copies"] = len({l for m, l in pairs if m == "DartOutlineStable"})
         mrow["links"] = len({l for m, l in pairs if m == "DartKernelLink"})
         # Soundness of tool/ci/affected_tests.sh: a re-run test outside the floor would be a test
         # the script misses.
-        files = [e.path_in(REPO)] + list(meas[eid]["changed"])
-        floor = g.tests_of([lab for lab in (label_of(f) for f in files) if lab in g.nodes])
-        if e.path_in(REPO).endswith("BUILD.bazel"):
-            floor = {t for t in g.tests if br.pkg_of(t) == os.path.dirname(e.path)}
+        files = [rel] + list(meas[eid]["changed"])
+        floor = g.tests_of([lab for lab in (label_of(f, root) for f in files) if lab in g.nodes])
+        if rel.endswith("BUILD.bazel"):
+            floor = {t for t in g.tests if br.pkg_of(t) == os.path.dirname(rel)}
         mrow["outside_floor"] = sorted({l for m, l in pairs if m == "TestRunner"} - floor)
-        rows.append(dict({"edit": eid, "what": e.desc, "file": e.path_in(REPO)}, **b, **mrow))
+        rows.append(dict({"edit": eid, "what": e.desc, "file": rel}, **b, **mrow))
     return {"rows": rows, "mains": len(mains)}
 
 
@@ -208,8 +218,10 @@ def main(argv=None):
     ap.add_argument("runs", nargs="+")
     ap.add_argument("--json", default=None)
     ap.add_argument("--md", default=None)
+    ap.add_argument("--tree-root", default=REPO,
+                    help="a checkout of the measured commit (default: this checkout)")
     a = ap.parse_args(argv)
-    rep = table(a.qdir, a.runs)
+    rep = table(a.qdir, a.runs, root=os.path.abspath(a.tree_root))
     if a.json:
         with open(a.json, "w") as f:
             json.dump(rep, f, indent=1)

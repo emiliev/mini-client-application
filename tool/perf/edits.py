@@ -819,9 +819,33 @@ def verify_regen(root, variants=(1, 2), gen_fn=None, check_fn=None, log=print):
 
 
 # --- expected sets -------------------------------------------------------------------------------
-def expected_terms(edit, build):
+def _label(rel, root):
+    """The source-file label of `rel` in the tree at `root` (its package: the nearest BUILD)."""
+    d = os.path.dirname(rel)
+    while d and not any(os.path.exists(os.path.join(root, d, b)) for b in ("BUILD.bazel", "BUILD")):
+        d = os.path.dirname(d)
+    return "//%s:%s" % (d, os.path.relpath(rel, d))
+
+
+def _swap(obj, old, new):
+    if isinstance(obj, str):
+        return obj.replace(old, new)
+    if isinstance(obj, (list, tuple)):
+        return type(obj)(_swap(x, old, new) for x in obj)
+    if isinstance(obj, dict):
+        return {k: _swap(v, old, new) for k, v in obj.items()}
+    return obj
+
+
+def expected_terms(edit, build, root=REPO):
+    """The edit's terms for `build`, with the edited file's label as the tree at `root` has it
+    (T-0094 OPT 3: in a tree from before a move the file, and its label, are at the old path)."""
     cfg = CONFIG_OF[build]
-    return edit.expected.get(cfg)
+    terms = edit.expected.get(cfg)
+    rel = edit.path_in(root)
+    if rel == edit.path or terms is None:
+        return terms
+    return _swap(terms, _label(edit.path, root), _label(rel, root))
 
 
 def resolve_terms(terms, query_fn, pairs):
