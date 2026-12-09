@@ -34,3 +34,16 @@
 - Clean `test //...` and E11, with and without the wiring, both on the patched queue. The patch is a no-op without the wiring.
 - Expected: the clean build loses 342 spawns that each staged about 900 inputs and compiled 2 shaders (about 12 % of the summed spawn time before). E11 loses 219 such spawns.
 - E01 and E03 are controls; they should not move.
+
+## Re-count on the merge with `origin/main` `7b8921fb` (T-0093, T-0094 OPT 1b and OPT 2)
+- **Tree:** the merge result `110be022`, with the queue patch and the wiring as committed. "Wiring off" is the same tree with the `--@rules_flutter//flutter:test_assets` line removed from `.bazelrc` in the private copy.
+- **Method:** as above. Raw counts: `counts/m1wire-*.json`, `counts/m1nowire-*.json`.
+
+| Build | Wiring off | Wiring on | `FlutterAssets` off → on | Tests run |
+|---|---|---|---|---|
+| clean `test //...` | 3,591 | **3,249** (−342) | 343 → **1** | 500 → 500, all pass |
+| E11 asset | 235 | **16** (−219) | 219 → **0** | 16 → 16 |
+
+- **What changed underneath:** OPT 1b removed the analyzer summaries (285 spawns), and OPT 2 narrowed the asset data, so E11 re-runs 16 tests, not 174.
+- **What the patch removes:** the same 342 spawns from a clean build, and all 219 asset bundles from E11.
+- **JUnit case set:** wiring on against wiring off, and against the first baseline (`e48625ee`): 5,592 cases in 500 targets, identical, all pass.

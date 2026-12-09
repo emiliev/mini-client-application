@@ -1,4 +1,3 @@
-<!-- U-0010 · repo: Mivr/ai_rules_dart (rules_dart, rules_flutter) · kind: feature / perf · severity: S3 -->
 # Every fixture under `test/` is `data` of every test of the package, with no way to narrow it
 
 ## Summary

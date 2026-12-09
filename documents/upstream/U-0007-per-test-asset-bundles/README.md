@@ -1,12 +1,20 @@
 # U-0007: every `flutter_test` bundles its own asset tree
 
+## Filing
+
+- **Title:** Every `flutter_test` bundles its own `flutter_assets/`, the same bytes for each test without a pubspec
+- **Target:** https://github.com/Mivr/ai_rules_dart (issues and pull requests; the repository holds both `rules_dart/` and `rules_flutter/`)
+- **Pull request:** yes. `patch/0001-perf-test-bundle-one-asset-tree-for-the-tests-that-h.patch` applies with `git am` to `rules_flutter-v0.49.0` (checked on a fresh clone, T-0095); its author line is neutral (`Downstream Contributor <noreply@example.invalid>`). Open the issue first, then the PR from that commit, with the body in `pr.md`.
+- **Body:** `issue.md` as it stands; attach `repro/run.sh` (it fetches the release archives and needs no file of ours).
+- **Before filing:** fill the marked timed A/B placeholder in `issue.md` (the TL, after the window).
+
 | | |
 |---|---|
 | Upstream | Mivr/ai_rules_dart, module `rules_flutter` |
 | Base | `rules_flutter-v0.49.0` (`234c191a826d3967808f4d3dad2a745d0ca479a6`), with `rules_dart-v0.44.0` |
 | Kind / severity | perf / S3 (343 actions with 2 distinct outputs; about 12 % of a clean test build's summed spawn time) |
 | Found by | T-0094 step 1 (kernel anatomy); root cause and patch T-0095 |
-| Patch | [`patch/0001-perf-test-bundle-one-asset-tree-for-the-tests-that-h.patch`](patch/), a copy of `third_party/rules_patches/ai_rules_flutter/0001-…` (queue patch 1, T-0095); neutral author |
+| Patch | [`patch/0001-perf-test-bundle-one-asset-tree-for-the-tests-that-h.patch`](patch/): the commit of queue patch `third_party/rules_patches/ai_rules_flutter/0001-…` (T-0095), exported relative to the repository root for `git am` (the queue copy is relative to `rules_flutter/` for Bazel). Neutral author |
 | Status | **PR draft**: root cause in the source, standalone repro on the release tags (before and after), fork tests, counts on mini-client. Timed A/B pending (TL). Nothing is filed (Q-013) |
 
 Files:

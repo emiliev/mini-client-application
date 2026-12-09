@@ -1,4 +1,3 @@
-<!-- U-0008 · repo: Mivr/ai_rules_dart (rules_dart) · kind: perf · severity: S3 -->
 # `dart_analyze` builds the closure's analyzer summaries whenever it is attached, even when no analysis is requested
 
 ## Summary
@@ -41,10 +40,18 @@ ai_rules_dart `rules_dart-v0.44.0` (`5bdd71e4f72f8dce1c6ea6b44d2565a73a5f6d0f`),
 ## Proposed change
 Changelog: `dart_analyze` no longer builds analyzer summaries unless an analysis output group is requested
 
-Rename the aspect's `default` output group to a named one, `dart_analyzer_summaries`, in the two places above, so that only a caller that asks for it builds it. The analysis keeps reading the summaries as action inputs, so `--output_groups=+dart_analyze` builds exactly what it builds today. A sketch is in `patch/`; dropping the group entirely would do as well.
+Rename the aspect's `default` output group to a named one, `dart_analyzer_summaries`, in the two places above, so that only a caller that asks for it builds it. The analysis keeps reading the summaries as action inputs, so `--output_groups=+dart_analyze` builds exactly what it builds today. A pull request with the change and a test accompanies this issue; dropping the group entirely would do as well.
 
 **Workaround for users** until then: attach the aspect only under a lint config (`build:lint --aspects=…dart_analyze`, `build:lint --output_groups=+dart_analyze,+dart_format`), as `docs/fast-edit-loops.md` shows.
 
 ## Validation
-- **The repro with the patch** (`PATCH=…`): see `evidence.md`.
+- **The repro with the patch** (`PATCH=…`; the release archive has no `dart/tests/`, so the script leaves the patch's test file out):
+
+  ```
+  == spawns per build (fresh output base each, no disk cache)
+    A_aspect_no_groups           DartAnalyzerSummary=0 DartAnalyzerSdkSummary=0 DartAnalyze=0 (all spawns 40)
+    B_no_aspect                  DartAnalyzerSummary=0 DartAnalyzerSdkSummary=0 DartAnalyze=0 (all spawns 40)
+    C_aspect_dart_analyze        DartAnalyzerSummary=8 DartAnalyzerSdkSummary=1 DartAnalyze=9 (all spawns 60)
+  ```
+- **Fork tests:** the new `//dart/tests:analyze_summary_group_test` fails on the release and passes with the change; `//dart/tests:all` passes (473).
 - **Downstream,** the workaround alone took the 285 summary spawns out of `bazel test //...`.

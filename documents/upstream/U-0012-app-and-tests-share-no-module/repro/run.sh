@@ -1,5 +1,5 @@
 #!/bin/bash
-# U-0012: a debug app and the Flutter tests over the same libraries share no compiled module. The
+# A debug app and the Flutter tests over the same libraries share no compiled module. The
 # app compiles every library again as `<name>.app_debug.tracked.flutter.kmod`
 # (`--track-widget-creation`, the flavour environment record), where `flutter_test` compiled
 # `<name>.flutter.kmod`; under `-c dbg` the configuration differs as well.

@@ -1,5 +1,12 @@
 # U-0010: every `test/` fixture is `data` of every test of the package
 
+## Filing
+
+- **Title:** Every fixture under `test/` is `data` of every test of the package, with no way to narrow it
+- **Target:** https://github.com/Mivr/ai_rules_dart (issues and pull requests; the repository holds both `rules_dart/` and `rules_flutter/`)
+- **Pull request:** no (an issue only).
+- **Body:** `issue.md` as it stands; attach `repro/run.sh` (it fetches the release archives and needs no file of ours).
+
 | | |
 |---|---|
 | Upstream | Mivr/ai_rules_dart, modules `rules_dart` (`project_test_files`) and `rules_flutter` (the `flutter_test` macro) |

@@ -1,5 +1,12 @@
 # U-0008: `dart_analyze` builds the closure's summaries whenever it is attached
 
+## Filing
+
+- **Title:** `dart_analyze` builds the closure's analyzer summaries whenever it is attached, even when no analysis is requested
+- **Target:** https://github.com/Mivr/ai_rules_dart (issues and pull requests; the repository holds both `rules_dart/` and `rules_flutter/`)
+- **Pull request:** yes. `patch/0001-perf-analyze-keep-the-closure-s-summaries-out-of-the.patch` applies with `git am` to `rules_dart-v0.44.0` (checked on a fresh clone, T-0095); its author line is neutral (`Downstream Contributor <noreply@example.invalid>`). Open the issue first, then the PR from that commit, with the issue text as its body.
+- **Body:** `issue.md` as it stands; attach `repro/run.sh` (it fetches the release archives and needs no file of ours).
+
 | | |
 |---|---|
 | Upstream | Mivr/ai_rules_dart, module `rules_dart` |

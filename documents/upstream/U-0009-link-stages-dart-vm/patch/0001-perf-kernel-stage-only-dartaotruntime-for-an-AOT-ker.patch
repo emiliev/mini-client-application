@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: mini-client fleet <fleet@localhost>
-Date: Wed, 9 Dec 2026 17:40:12 +0200
+From: Downstream Contributor <noreply@example.invalid>
+Date: Wed, 9 Dec 2026 18:53:12 +0200
 Subject: [PATCH] perf(kernel): stage only `dartaotruntime` for an AOT
  `kernel_link`
 
@@ -24,14 +24,14 @@ Tests: `//dart/tests:aot_tools_test_link_stages_no_vm` (a link stages
 
 Changelog: `DartKernelLink` actions no longer take the Dart VM and SDK snapshots as inputs
 ---
- dart/private/dart_kernel.bzl  |  9 +++++++--
- dart/tests/aot_tools_test.bzl | 19 +++++++++++++++++++
+ rules_dart/dart/private/dart_kernel.bzl  |  9 +++++++--
+ rules_dart/dart/tests/aot_tools_test.bzl | 19 +++++++++++++++++++
  2 files changed, 26 insertions(+), 2 deletions(-)
 
-diff --git a/dart/private/dart_kernel.bzl b/dart/private/dart_kernel.bzl
+diff --git a/rules_dart/dart/private/dart_kernel.bzl b/rules_dart/dart/private/dart_kernel.bzl
 index fb719d70..f86d502f 100644
---- a/dart/private/dart_kernel.bzl
-+++ b/dart/private/dart_kernel.bzl
+--- a/rules_dart/dart/private/dart_kernel.bzl
++++ b/rules_dart/dart/private/dart_kernel.bzl
 @@ -1292,8 +1292,13 @@ def kernel_link_action(
          link_tools.extend(launch.inputs)
          executable = launch.executable
@@ -48,10 +48,10 @@ index fb719d70..f86d502f 100644
      else:
          link_tools.append(ctx.executable._kernel_link)
          executable = ctx.executable._kernel_link
-diff --git a/dart/tests/aot_tools_test.bzl b/dart/tests/aot_tools_test.bzl
+diff --git a/rules_dart/dart/tests/aot_tools_test.bzl b/rules_dart/dart/tests/aot_tools_test.bzl
 index 3985100e..7d1e960a 100644
---- a/dart/tests/aot_tools_test.bzl
-+++ b/dart/tests/aot_tools_test.bzl
+--- a/rules_dart/dart/tests/aot_tools_test.bzl
++++ b/rules_dart/dart/tests/aot_tools_test.bzl
 @@ -37,6 +37,19 @@ def _actions_run_aot_test_impl(env, target):
      for action in found:
          _check_action(env, action)

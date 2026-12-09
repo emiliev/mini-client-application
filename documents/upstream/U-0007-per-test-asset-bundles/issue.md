@@ -1,4 +1,3 @@
-<!-- U-0007 · repo: Mivr/ai_rules_dart (rules_flutter) · kind: perf · severity: S3 -->
 # Every `flutter_test` bundles its own `flutter_assets/`, the same bytes for each test without a pubspec
 
 ## Summary
@@ -69,7 +68,7 @@ Changelog: `flutter_test_assets` with `//flutter:test_assets` shares one asset t
 
   Downstream, 181 of 343 tests now list one more package (`mocktail`) under an existing licence text; no test there reads `NOTICES`. Everything else in the tree is the same bytes: the shaders, `AssetManifest.bin` and `FontManifest.json`. A pubspec-less test bundles no package's assets or fonts either way. The README says this. A repository that needs a test's own `NOTICES` gives that test a `pubspec` or leaves the flag unset.
 
-A patch with tests is in `patch/`; `pr.md` has the PR text.
+A pull request with the change and its tests accompanies this issue.
 
 **Not in this change, and why.**
 - **Choosing the shared tree automatically.** The rules could decide that a test's tree equals another's only by comparing their closures' licensed packages at analysis, which means flattening every test's package files. An explicit target keeps the rule simple and the choice visible.
@@ -84,4 +83,14 @@ A patch with tests is in `patch/`; `pr.md` has the PR text.
     - without the flag a test bundles its own;
     - `flutter_test_assets` registers one bundle and provides its tree.
   - `//flutter/tests:all` passes (1,244 pass, 21 skipped on macOS).
-- **On a downstream consumer** (343 Flutter and 157 Dart tests): `evidence.md`.
+- **On a downstream consumer** (144 packages, 343 Flutter and 157 Dart tests; counts only, no disk cache):
+
+  | Build | Spawns before | Spawns after | `FlutterAssets` before → after |
+  |---|---|---|---|
+  | clean `bazel test //...` | 3,878 | 3,536 | 343 → 1 |
+  | a body edit in a leaf library | 50 | 50 | 0 → 0 |
+  | a body edit in a core library | 660 | 660 | 0 → 0 |
+  | one image edit in a fixture package | 393 | 174 | 219 → 0 |
+
+  The same 5,592 JUnit cases in 500 targets, all passing, before and after. Tests that read an edited image still re-run.
+- **Timed, same machine, interleaved:** <!-- TIMED A/B PLACEHOLDER: the maintainer of this draft fills in the paired wall-clock results (clean `bazel test //...` and the image edit, with and without the flag; two body edits as controls) before filing. -->

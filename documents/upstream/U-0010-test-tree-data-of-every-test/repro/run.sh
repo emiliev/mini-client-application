@@ -1,5 +1,5 @@
 #!/bin/bash
-# U-0010: in a project's package, `flutter_test` (and `dart_test`) add every non-Dart file under
+# In a project's package, `flutter_test` (and `dart_test`) add every non-Dart file under
 # `test/` to the `data` of every test of the package (`project_test_files`), so editing one test's
 # fixture re-runs every test of the package, and there is no way to opt a test out.
 #

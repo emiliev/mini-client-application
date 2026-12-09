@@ -1,10 +1,10 @@
 #!/bin/bash
-# U-0009: every `DartKernelLink` declares the exec SDK's `runtime_files` (the Dart VM, its .sym files,
+# Every `DartKernelLink` declares the exec SDK's `runtime_files` (the Dart VM, its .sym files,
 # the kernel-service / dartdev / dartdevc snapshots, the platform dills) as inputs and tools, although
 # `kernel_link` runs as an AOT snapshot on `dartaotruntime` and reads none of them.
 #
 #   run.sh [WORKDIR]                 on the release tag
-#   PATCH=/abs/path/to.patch run.sh  with the proposed change applied to rules_dart
+#   PATCH=/abs/path/to/the/patch/of/this/folder run.sh  with the proposed change applied to rules_dart
 #   U0006=1 run.sh [WORKDIR]         without the macOS settings below
 #
 # Workspace: pure Dart, no pub packages: 4 `dart_library` targets in a chain and 4 `dart_binary`
@@ -42,11 +42,11 @@ if [[ -n "$PATCH" ]]; then
 import re, sys
 text = open(sys.argv[1]).read()
 parts = re.split(r"(?m)^(?=diff --git )", text)
-keep = [parts[0]] + [p for p in parts[1:] if not p.startswith("diff --git a/dart/tests/")]
+keep = [parts[0]] + [p for p in parts[1:] if not p.startswith("diff --git a/rules_dart/dart/tests/")]
 open(sys.argv[2], "w").write("".join(keep))
 PY
   echo 'exports_files(glob(["*.patch"]))' > patches/BUILD.bazel
-  patches='    patch_strip = 1,
+  patches='    patch_strip = 2,  # the patch is relative to the repository root, the archive is rules_dart/
     patches = ["//patches:0001-link-inputs.patch"],'
 fi
 cat > MODULE.bazel <<EOF

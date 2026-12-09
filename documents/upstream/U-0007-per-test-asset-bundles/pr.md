@@ -1,4 +1,4 @@
-# U-0007: PR draft for Mivr/ai_rules_dart (rules_flutter)
+# PR draft for Mivr/ai_rules_dart (rules_flutter)
 
 ## Title
 

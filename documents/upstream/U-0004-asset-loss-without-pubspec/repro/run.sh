@@ -1,5 +1,5 @@
 #!/bin/bash
-# U-0004: a `flutter_library` whose `data` does not list its own `pubspec.yaml` silently drops the
+# A `flutter_library` whose `data` does not list its own `pubspec.yaml` silently drops the
 # assets of every package behind it from the app's bundle: the asset tool's package graph has no
 # entry for that package's dependencies, and nothing fails or warns.
 #

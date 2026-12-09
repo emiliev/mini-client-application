@@ -1,4 +1,3 @@
-<!-- U-0009 · repo: Mivr/ai_rules_dart (rules_dart) · kind: perf · severity: S4 locally, S3 under sandboxed or remote execution -->
 # Every `DartKernelLink` declares the Dart VM and the SDK snapshots, which the AOT `kernel_link` never reads
 
 ## Summary
@@ -67,7 +66,7 @@ transitive_inputs = [dep_kmods] + runtime
 link_tool_depsets = runtime
 ```
 
-A patch with a test (`//dart/tests:aot_tools_test_link_stages_no_vm`: a link declares `dartaotruntime` and none of the VM-only files) is in `patch/`. The worker key changes once, because the tool files change; workers restart once after the upgrade.
+A patch with a test (`//dart/tests:aot_tools_test_link_stages_no_vm`: a link declares `dartaotruntime` and none of the VM-only files) accompanies this issue as a pull request. The worker key changes once, because the tool files change; workers restart once after the upgrade.
 
 ## Validation
 - **The repro with the patch:** 1 SDK file per link; the four binaries print the same output with the links in the sandbox.

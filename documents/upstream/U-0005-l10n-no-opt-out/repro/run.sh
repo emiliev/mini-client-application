@@ -1,5 +1,5 @@
 #!/bin/bash
-# U-0005: a package with an `l10n.yaml` gets gen-l10n in the build (a `_gen_l10n` target and a
+# A package with an `l10n.yaml` gets gen-l10n in the build (a `_gen_l10n` target and a
 # `FlutterGenL10n` action), and its committed copies of the generated files are left out of the
 # library's `srcs`, with no attribute or flag to keep the committed ones instead.
 #

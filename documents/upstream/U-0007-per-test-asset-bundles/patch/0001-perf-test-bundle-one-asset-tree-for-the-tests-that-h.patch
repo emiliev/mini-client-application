@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: mini-client fleet <fleet@localhost>
-Date: Wed, 9 Dec 2026 17:00:05 +0200
+From: Downstream Contributor <noreply@example.invalid>
+Date: Wed, 9 Dec 2026 18:52:19 +0200
 Subject: [PATCH] perf(test): bundle one asset tree for the tests that hold
  nothing of their own
 
@@ -31,11 +31,29 @@ keeps its own bundle under the flag; without the flag a test bundles its own;
 `flutter_test_assets` registers one bundle and provides its tree).
 
 Changelog: `flutter_test_assets` with `//flutter:test_assets` shares one asset tree across tests
+---
+ rules_flutter/README.md                       |  24 ++-
+ rules_flutter/flutter/BUILD.bazel             |  13 ++
+ rules_flutter/flutter/defs.bzl                |   5 +
+ rules_flutter/flutter/private/BUILD.bazel     |  20 +++
+ .../flutter/private/flutter_test.bzl          |  27 +++-
+ .../flutter/private/flutter_test_assets.bzl   |  76 +++++++++
+ rules_flutter/flutter/tests/BUILD.bazel       |   3 +
+ .../tests/test_assets_fixture/BUILD.bazel     |   9 ++
+ .../test_assets_fixture/assets/greeting.txt   |   1 +
+ .../tests/test_assets_fixture/pubspec.yaml    |   5 +
+ .../flutter/tests/test_assets_flag_test.bzl   | 148 ++++++++++++++++++
+ 11 files changed, 329 insertions(+), 2 deletions(-)
+ create mode 100644 rules_flutter/flutter/private/flutter_test_assets.bzl
+ create mode 100644 rules_flutter/flutter/tests/test_assets_fixture/BUILD.bazel
+ create mode 100644 rules_flutter/flutter/tests/test_assets_fixture/assets/greeting.txt
+ create mode 100644 rules_flutter/flutter/tests/test_assets_fixture/pubspec.yaml
+ create mode 100644 rules_flutter/flutter/tests/test_assets_flag_test.bzl
 
-diff --git a/README.md b/README.md
+diff --git a/rules_flutter/README.md b/rules_flutter/README.md
 index 9e4f96ec..2f82eec3 100644
---- a/README.md
-+++ b/README.md
+--- a/rules_flutter/README.md
++++ b/rules_flutter/README.md
 @@ -1752,6 +1752,28 @@ Each library in a `flutter_test` closure is compiled once into its own outline k
  
  A test action re-runs only when its cache key changes. The key is the test kernel plus the `flutter_assets/` tree plus the runner binary plus the test env: editing a library that no test links, touching an asset no test bundles, or changing an unrelated target leaves a passing test cached.
@@ -74,10 +92,10 @@ index 9e4f96ec..2f82eec3 100644
  
  To compile the kernel yourself, write the bootstrap with `flutter_test_bootstrap` from `@rules_flutter//flutter:utils.bzl` (merging `FLUTTER_TEST_BOOTSTRAP_ATTRS` into your rule's attrs for the golden block) and compile it as the entry point with `flutter_kernel_compile_action` (passing the bootstrap as `main`); then run the resulting dill under `flutter_prebuilt_test`. Extract the suite's `@Tags` with the public `//flutter/private/tools:extract_library_tags` tool and feed the JSON to `library_tags`, or the suite runs without its root-group tags. A kernel compiled from any other entry point does not dial the harness back and fails to connect. `e2e/hello_world/custom_test_kernel.bzl` is this pipeline as a running target, over the same suites its `flutter_test` twins run. For the modular variant — one entry-module compile against the dependency outlines plus a link, so body-only edits never recompile the whole program — use `flutter_modular_test_kernel` instead; `e2e/hello_world/custom_modular_test_kernel.bzl` is that pipeline as a running target, in both link modes. By default the link is complete (`use_base_dill = False`): every reachable module lands in the kernel and it runs under `flutter_prebuilt_test` with no `base_dill` — `:widget_modular_prebuilt_test` is that green run. With `use_base_dill = True` the kernel delta-links against the shared `flutter_test` base dill instead and the returned base dill must reach `flutter_prebuilt_test`'s `base_dill`: the delta is incomplete without it and `flutter_tester` aborts before connecting when it is missing — `:widget_modular_based_prebuilt_test` is that green run, fed from the kernel's `test_base_kernel` group.
  
-diff --git a/flutter/BUILD.bazel b/flutter/BUILD.bazel
+diff --git a/rules_flutter/flutter/BUILD.bazel b/rules_flutter/flutter/BUILD.bazel
 index 2800eddc..d0cc1773 100644
---- a/flutter/BUILD.bazel
-+++ b/flutter/BUILD.bazel
+--- a/rules_flutter/flutter/BUILD.bazel
++++ b/rules_flutter/flutter/BUILD.bazel
 @@ -73,6 +73,18 @@ bool_flag(
      visibility = ["//visibility:public"],
  )
@@ -105,10 +123,10 @@ index 2800eddc..d0cc1773 100644
          "@flutter_projects//:index",
      ],
  )
-diff --git a/flutter/defs.bzl b/flutter/defs.bzl
+diff --git a/rules_flutter/flutter/defs.bzl b/rules_flutter/flutter/defs.bzl
 index 364824e5..8272a25a 100644
---- a/flutter/defs.bzl
-+++ b/flutter/defs.bzl
+--- a/rules_flutter/flutter/defs.bzl
++++ b/rules_flutter/flutter/defs.bzl
 @@ -20,6 +20,9 @@ rules that compile Dart code, bundle assets, and run tests.
  - `flutter_prebuilt_test`: Runs an already built test kernel under the same
      flutter_tester runtime, for custom compile pipelines that feed it a
@@ -135,10 +153,10 @@ index 364824e5..8272a25a 100644
  flutter_pub_packages = _flutter_pub_packages
  
  def flutter_test(name, **kwargs):
-diff --git a/flutter/private/BUILD.bazel b/flutter/private/BUILD.bazel
+diff --git a/rules_flutter/flutter/private/BUILD.bazel b/rules_flutter/flutter/private/BUILD.bazel
 index 80f0d792..51894e0f 100644
---- a/flutter/private/BUILD.bazel
-+++ b/flutter/private/BUILD.bazel
+--- a/rules_flutter/flutter/private/BUILD.bazel
++++ b/rules_flutter/flutter/private/BUILD.bazel
 @@ -1,6 +1,7 @@
  load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
  load("@bazel_skylib//rules:common_settings.bzl", "bool_flag")
@@ -187,10 +205,10 @@ index 80f0d792..51894e0f 100644
  bzl_library(
      name = "layering_check",
      srcs = ["layering_check.bzl"],
-diff --git a/flutter/private/flutter_test.bzl b/flutter/private/flutter_test.bzl
+diff --git a/rules_flutter/flutter/private/flutter_test.bzl b/rules_flutter/flutter/private/flutter_test.bzl
 index 9f820871..2d7b60ab 100644
---- a/flutter/private/flutter_test.bzl
-+++ b/flutter/private/flutter_test.bzl
+--- a/rules_flutter/flutter/private/flutter_test.bzl
++++ b/rules_flutter/flutter/private/flutter_test.bzl
 @@ -86,6 +86,7 @@ load(
      "flutter_kernel_module_aspect",
      "flutter_module_tools",
@@ -252,11 +270,11 @@ index 9f820871..2d7b60ab 100644
  _TEST_ATTRS["_tool"] = attr.label(
      doc = "The test runner binary that hosts the `package:test` protocol " +
            "and drives `flutter_tester`, built for the exec configuration.",
-diff --git a/flutter/private/flutter_test_assets.bzl b/flutter/private/flutter_test_assets.bzl
+diff --git a/rules_flutter/flutter/private/flutter_test_assets.bzl b/rules_flutter/flutter/private/flutter_test_assets.bzl
 new file mode 100644
 index 00000000..6ee99810
 --- /dev/null
-+++ b/flutter/private/flutter_test_assets.bzl
++++ b/rules_flutter/flutter/private/flutter_test_assets.bzl
 @@ -0,0 +1,76 @@
 +"""One `flutter_assets/` tree that many `flutter_test` targets run with.
 +
@@ -334,10 +352,10 @@ index 00000000..6ee99810
 +    implementation = _no_test_assets_impl,
 +    doc = "The default of `//flutter:test_assets`: no shared tree, every test bundles its own.",
 +)
-diff --git a/flutter/tests/BUILD.bazel b/flutter/tests/BUILD.bazel
+diff --git a/rules_flutter/flutter/tests/BUILD.bazel b/rules_flutter/flutter/tests/BUILD.bazel
 index f166c546..6af2ede8 100644
---- a/flutter/tests/BUILD.bazel
-+++ b/flutter/tests/BUILD.bazel
+--- a/rules_flutter/flutter/tests/BUILD.bazel
++++ b/rules_flutter/flutter/tests/BUILD.bazel
 @@ -95,6 +95,7 @@ load(":swiftpm_package_test.bzl", "swiftpm_package_test_suite")
  load(":swiftpm_plugin_local_test.bzl", "swiftpm_plugin_local_test_suite")
  load(":swiftpm_resolved_test.bzl", "swiftpm_resolved_test_suite")
@@ -355,11 +373,11 @@ index f166c546..6af2ede8 100644
  flutter_pub_apple_test_suite(name = "flutter_pub_apple_test")
  
  flutter_pub_apple_pods_test_suite(name = "flutter_pub_apple_pods_test")
-diff --git a/flutter/tests/test_assets_fixture/BUILD.bazel b/flutter/tests/test_assets_fixture/BUILD.bazel
+diff --git a/rules_flutter/flutter/tests/test_assets_fixture/BUILD.bazel b/rules_flutter/flutter/tests/test_assets_fixture/BUILD.bazel
 new file mode 100644
 index 00000000..27ecff0a
 --- /dev/null
-+++ b/flutter/tests/test_assets_fixture/BUILD.bazel
++++ b/rules_flutter/flutter/tests/test_assets_fixture/BUILD.bazel
 @@ -0,0 +1,9 @@
 +# A project whose pubspec names an asset, for `//flutter/tests:test_assets_flag_test`: a test
 +# with this pubspec has a tree of its own, which `//flutter:test_assets` must not replace.
@@ -370,29 +388,29 @@ index 00000000..27ecff0a
 +    ],
 +    visibility = ["//flutter/tests:__pkg__"],
 +)
-diff --git a/flutter/tests/test_assets_fixture/assets/greeting.txt b/flutter/tests/test_assets_fixture/assets/greeting.txt
+diff --git a/rules_flutter/flutter/tests/test_assets_fixture/assets/greeting.txt b/rules_flutter/flutter/tests/test_assets_fixture/assets/greeting.txt
 new file mode 100644
 index 00000000..ce013625
 --- /dev/null
-+++ b/flutter/tests/test_assets_fixture/assets/greeting.txt
++++ b/rules_flutter/flutter/tests/test_assets_fixture/assets/greeting.txt
 @@ -0,0 +1 @@
 +hello
-diff --git a/flutter/tests/test_assets_fixture/pubspec.yaml b/flutter/tests/test_assets_fixture/pubspec.yaml
+diff --git a/rules_flutter/flutter/tests/test_assets_fixture/pubspec.yaml b/rules_flutter/flutter/tests/test_assets_fixture/pubspec.yaml
 new file mode 100644
 index 00000000..2ca9d699
 --- /dev/null
-+++ b/flutter/tests/test_assets_fixture/pubspec.yaml
++++ b/rules_flutter/flutter/tests/test_assets_fixture/pubspec.yaml
 @@ -0,0 +1,5 @@
 +name: test_assets_fixture
 +
 +flutter:
 +  assets:
 +    - assets/greeting.txt
-diff --git a/flutter/tests/test_assets_flag_test.bzl b/flutter/tests/test_assets_flag_test.bzl
+diff --git a/rules_flutter/flutter/tests/test_assets_flag_test.bzl b/rules_flutter/flutter/tests/test_assets_flag_test.bzl
 new file mode 100644
 index 00000000..0c4482c8
 --- /dev/null
-+++ b/flutter/tests/test_assets_flag_test.bzl
++++ b/rules_flutter/flutter/tests/test_assets_flag_test.bzl
 @@ -0,0 +1,148 @@
 +"""Analysis tests for `flutter_test_assets` and `//flutter:test_assets`.
 +
@@ -542,3 +560,6 @@ index 00000000..0c4482c8
 +            ":" + name + "_shared_rule",
 +        ],
 +    )
+-- 
+2.50.1 (Apple Git-155)
+

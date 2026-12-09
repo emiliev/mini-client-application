@@ -1,4 +1,3 @@
-<!-- U-0005 · repo: Mivr/ai_rules_dart (rules_flutter) · kind: feature · severity: S4 -->
 # An `l10n.yaml` always means gen-l10n in the build; committed generated files cannot be used instead
 
 ## Summary
@@ -40,4 +39,4 @@ Changelog: `gen_l10n = False` keeps committed l10n files instead of generating t
 
 An attribute that `l10n_attach` reads first (`gen_l10n = False`: leave `srcs` and `deps` as written), or a build setting for the whole repository. No patch: the shape (attribute, setting, or both) is upstream's choice; the macro change itself is a few lines.
 
-**Our workaround:** no `l10n.yaml` next to the committed output. Our generator passes the options as flags, and CI gate 13 fails if a generator action appears in the build.
+**Our workaround:** no `l10n.yaml` next to the committed output. Our generator passes the options as flags, and a CI check fails if a generator action appears in the build.

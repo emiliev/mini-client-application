@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: mini-client fleet <fleet@localhost>
-Date: Wed, 9 Dec 2026 17:44:30 +0200
+From: Downstream Contributor <noreply@example.invalid>
+Date: Wed, 9 Dec 2026 18:53:12 +0200
 Subject: [PATCH] perf(analyze): keep the closure's summaries out of the
  aspect's `default` group
 
@@ -20,16 +20,16 @@ Tests: `//dart/tests:analyze_summary_group_test` (the aspect returns no
 
 Changelog: `dart_analyze` builds analyzer summaries only when an analysis output group is requested
 ---
- dart/private/dart_analyze_aspect.bzl      | 10 ++--
- dart/tests/BUILD.bazel                    |  3 ++
- dart/tests/analyze_summary_group_test.bzl | 61 +++++++++++++++++++++++
+ .../dart/private/dart_analyze_aspect.bzl      | 10 ++-
+ rules_dart/dart/tests/BUILD.bazel             |  3 +
+ .../dart/tests/analyze_summary_group_test.bzl | 61 +++++++++++++++++++
  3 files changed, 71 insertions(+), 3 deletions(-)
  create mode 100644 rules_dart/dart/tests/analyze_summary_group_test.bzl
 
-diff --git a/dart/private/dart_analyze_aspect.bzl b/dart/private/dart_analyze_aspect.bzl
+diff --git a/rules_dart/dart/private/dart_analyze_aspect.bzl b/rules_dart/dart/private/dart_analyze_aspect.bzl
 index ad8904df..6f44c719 100644
---- a/dart/private/dart_analyze_aspect.bzl
-+++ b/dart/private/dart_analyze_aspect.bzl
+--- a/rules_dart/dart/private/dart_analyze_aspect.bzl
++++ b/rules_dart/dart/private/dart_analyze_aspect.bzl
 @@ -810,7 +810,11 @@ def _dart_analyze_aspect_impl(target, ctx):
      if ctx.label.repo_name:
          return []
@@ -61,10 +61,10 @@ index ad8904df..6f44c719 100644
              dart_fix_fixes = depset([fixes]),
              dart_fix_manifest = depset([manifest]),
              **groups
-diff --git a/dart/tests/BUILD.bazel b/dart/tests/BUILD.bazel
+diff --git a/rules_dart/dart/tests/BUILD.bazel b/rules_dart/dart/tests/BUILD.bazel
 index 8d1b6f7c..eab17228 100644
---- a/dart/tests/BUILD.bazel
-+++ b/dart/tests/BUILD.bazel
+--- a/rules_dart/dart/tests/BUILD.bazel
++++ b/rules_dart/dart/tests/BUILD.bazel
 @@ -14,6 +14,7 @@ load("//dart/pub/tests:pubspec_guard_test.bzl", "pubspec_guard_test_suite")
  load("//dart/pub/tests:semver_test.bzl", "semver_test_suite")
  load("//dart/pub/tests:yaml2json_test.bzl", "yaml2json_test_suite")
@@ -82,11 +82,11 @@ index 8d1b6f7c..eab17228 100644
  aot_tools_test_suite(name = "aot_tools_test")
  
  dart_analysis_config_direct_test_suite(name = "dart_analysis_config_direct")
-diff --git a/dart/tests/analyze_summary_group_test.bzl b/dart/tests/analyze_summary_group_test.bzl
+diff --git a/rules_dart/dart/tests/analyze_summary_group_test.bzl b/rules_dart/dart/tests/analyze_summary_group_test.bzl
 new file mode 100644
 index 00000000..5c8d2345
 --- /dev/null
-+++ b/dart/tests/analyze_summary_group_test.bzl
++++ b/rules_dart/dart/tests/analyze_summary_group_test.bzl
 @@ -0,0 +1,61 @@
 +"""Tests that `dart_analyze` puts the closure's summaries in a named output group, not `default`.
 +

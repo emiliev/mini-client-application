@@ -1,5 +1,5 @@
 #!/bin/bash
-# U-0007: every `flutter_test` bundles its own `flutter_assets/` tree (one `FlutterAssets` action per
+# Every `flutter_test` bundles its own `flutter_assets/` tree (one `FlutterAssets` action per
 # test), although a test without a `pubspec` bundles the same bytes as every other one.
 #
 #   run.sh [WORKDIR]                                     the cost on the release tags
@@ -38,7 +38,7 @@ common --tool_java_runtime_version=remotejdk_25
 common --incompatible_exclude_starlark_flags_from_exec_config
 build --disk_cache=
 EOF
-# The two settings macOS arm64 needs with these releases (draft U-0006).
+# The two settings macOS arm64 needs with these releases (the macOS `dartaotruntime` issue).
 if [[ -z "${U0006:-}" ]]; then echo "common --repo_env=RULES_DART_TOOLS=source" >> .bazelrc; fi
 
 patches=""
@@ -46,7 +46,7 @@ if [[ -n "$PATCH" ]]; then
   mkdir -p patches
   cp "$PATCH" patches/0001-shared-test-assets.patch
   echo 'exports_files(glob(["*.patch"]))' > patches/BUILD.bazel
-  patches='    patch_strip = 1,
+  patches='    patch_strip = 2,  # the patch is relative to the repository root, the archive is rules_flutter/
     patches = ["//patches:0001-shared-test-assets.patch"],'
   echo "common --@rules_flutter//flutter:test_assets=//:test_assets" >> .bazelrc
 fi

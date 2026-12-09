@@ -92,3 +92,22 @@ For each rules-side cost that T-0094 found in `bazel test`, either a patch in ou
   - **U-0004, silent asset loss:** the repro gives 1 asset bundled, then 0 without `mid`'s pubspec in `data`, with the build green and 0 warnings. Root cause: `flutter_assets_tool.dart` `_packageGraph` (line 535) gives a package without a pubspec input an empty dependency list.
   - **U-0005, no l10n opt-out:** the repro shows an implicit `_gen_l10n` and `_l10n`, 1 `FlutterGenL10n`, and the committed `app_localizations*.dart` dropped from `srcs`.
   - **The `mc_prelude` body edit (TL question):** [`documents/evidence/T-0095/body-edit-fanout.md`](../evidence/T-0095/body-edit-fanout.md). E03 re-runs 323 tests, and the import graph's ideal is 323. Each of those tests' linked kernel contains the changed code, so the test's input changes. Dynamic loading or a base dill would not change that, and nothing in the rules can cut it. The 331 links are 0.3 % of spawn time. Conclusion: reduce the fan-in in the workspace; T-0094 should not chase it in the rules.
+- 2026-12-09 (Engineer): **merged `origin/main` `7b8921fb`** (`110be022`, no conflict). `.bazelrc` keeps OPT 1b's `build:lint --aspects`, T-0093's macOS line and the patch 1 flag line.
+  - **Re-count:** a clean `test //...` gives 3,591 spawns with the wiring off and 3,249 with it on (`FlutterAssets` 343 → 1). E11 goes from 235 to **16** (219 bundles → 0, 16 test runs both ways). The JUnit case set is identical (5,592). Details: [patch1-counts.md](../evidence/T-0095/patch1-counts.md), last section.
+  - **What the queue holds and why:** one patch, `ai_rules_flutter/0001` (U-0007).
+    - It is there because the gain needs a rule and a flag that do not exist upstream.
+    - It is a no-op without the two-line wiring (`//:test_assets`, the `.bazelrc` flag).
+    - It stays only if the TL's timed A/B pays for it.
+    - `ai_rules_dart/` is empty: U-0008 is covered by OPT 1b, and U-0009 saves little with persistent workers.
+    - Updated the queue's `README.md` and the `MODULE.bazel` comment.
+  - **"Empty queue" as a present-tense fact about `main`, for the TL to edit:**
+    - `documents/STATUS.md` line 10 ("an empty patch queue");
+    - `documents/adr/0020-rules-monorepo-release-pins.md` lines 45 and 52 ("The patch queue is empty", "The queue is empty, so a rules upgrade is a pin change...");
+    - `documents/adr/0008-bazel-with-ai-rules.md` line 15 ("the queue is empty since T-0091").
+    - Historical statements (plan 06 §3 "After the migration the queue is empty", the T-0024, T-0091 and T-0093 logs, and the `rules_fork.sh` tests of the empty-queue case) stay true as written.
+    - `CLAUDE.md` does not say it.
+  - **Filing pass (Q-013 answered: the TL files once the measurements are in).**
+    - Every issue text is self-contained: no task, finding or draft numbers, no file names of ours, no product names; versions and steps are inline.
+    - The patch author is now `Downstream Contributor <noreply@example.invalid>` (the earlier author line named this repository). The queue patch was re-exported from the re-authored fork commit, with code unchanged, and `rules_fork.sh check` passes.
+    - The three PR patches are repository-relative. Each applies with `git am` to its tag in a fresh clone of upstream: U-0007 on `rules_flutter-v0.49.0`, U-0008 and U-0009 on `rules_dart-v0.44.0`. Their repros take them with `patch_strip = 2`; re-run, U-0008 and U-0009 give the same after-results.
+    - U-0007 has a marked placeholder for the timed A/B.

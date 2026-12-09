@@ -1,11 +1,11 @@
 #!/bin/bash
-# U-0008: with the `dart_analyze` aspect attached (`--aspects=@rules_dart//dart:analyze.bzl%dart_analyze`),
+# With the `dart_analyze` aspect attached (`--aspects=@rules_dart//dart:analyze.bzl%dart_analyze`),
 # a build that requests no analysis (no `dart_analyze` or `dart_format` output group) still builds
 # the analyzer summary of every library in the closure: the aspect returns them in its `default`
 # output group, which Bazel builds for every top-level target an aspect is applied to.
 #
 #   run.sh [WORKDIR]                 the cost on the release tag
-#   PATCH=/abs/path/to.patch run.sh  the same with the proposed change applied to rules_dart
+#   PATCH=/abs/path/to/the/patch/of/this/folder run.sh  the same with the proposed change applied to rules_dart
 #   U0006=1 run.sh [WORKDIR]         without the macOS settings below
 #
 # Workspace: pure Dart, no pub packages. A chain of N = 8 `dart_library` targets (l1 <- l2 <- ... <- l8)
@@ -44,11 +44,11 @@ if [[ -n "$PATCH" ]]; then
 import re, sys
 text = open(sys.argv[1]).read()
 parts = re.split(r"(?m)^(?=diff --git )", text)
-keep = [parts[0]] + [p for p in parts[1:] if not p.startswith("diff --git a/dart/tests/")]
+keep = [parts[0]] + [p for p in parts[1:] if not p.startswith("diff --git a/rules_dart/dart/tests/")]
 open(sys.argv[2], "w").write("".join(keep))
 PY
   echo 'exports_files(glob(["*.patch"]))' > patches/BUILD.bazel
-  patches='    patch_strip = 1,
+  patches='    patch_strip = 2,  # the patch is relative to the repository root, the archive is rules_dart/
     patches = ["//patches:0001-summaries-group.patch"],'
 fi
 cat > MODULE.bazel <<EOF

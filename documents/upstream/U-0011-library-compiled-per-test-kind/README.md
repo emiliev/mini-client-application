@@ -1,5 +1,12 @@
 # U-0011: a pure-Dart library is compiled once per test kind
 
+## Filing
+
+- **Title:** A pure-Dart library reached by both a `dart_test` and a `flutter_test` is compiled twice
+- **Target:** https://github.com/Mivr/ai_rules_dart (issues and pull requests; the repository holds both `rules_dart/` and `rules_flutter/`)
+- **Pull request:** no (an issue only).
+- **Body:** `issue.md` as it stands; attach `repro/run.sh` (it fetches the release archives and needs no file of ours).
+
 | | |
 |---|---|
 | Upstream | Mivr/ai_rules_dart, modules `rules_dart` (`dart_test`'s transition, the VM module) and `rules_flutter` (the Flutter module) |

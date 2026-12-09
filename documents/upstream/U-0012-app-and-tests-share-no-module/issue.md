@@ -1,4 +1,3 @@
-<!-- U-0012 · repo: Mivr/ai_rules_dart (rules_flutter) · kind: perf (works as designed; the cost, and a question) · severity: S4 -->
 # A debug app and the tests over the same libraries share no kernel module
 
 ## Summary
@@ -26,7 +25,7 @@ ai_rules_flutter `rules_flutter-v0.49.0` (`234c191a826d3967808f4d3dad2a745d0ca47
 - **`-c dbg` app:** it compiles both libraries again.
 
 ## Why (the action keys)
-For `mc_prelude` downstream, the `-c dbg` app's module compile and the test's differ in:
+For a core utility library downstream, the `-c dbg` app's module compile and the test's differ in:
 - **the configuration:** `darwin_arm64-dbg` against `darwin_arm64-fastbuild`, so every output path differs;
 - **the output stem:** `.app_debug.tracked.flutter` against `.flutter`. `flutter_kernel_module.bzl` (1136–1141, 1208) gives the application's aspect its own stem "so they never collide with the `flutter_test` aspect's outputs for a library both reach in one configuration";
 - **two flags:** `--track-widget-creation` (`track_widget_creation`, default True, as stock `flutter run`) and `--output-env-record` (flavour module sharing).

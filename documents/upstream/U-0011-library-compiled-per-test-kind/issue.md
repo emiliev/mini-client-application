@@ -1,4 +1,3 @@
-<!-- U-0011 · repo: Mivr/ai_rules_dart (rules_dart, rules_flutter) · kind: perf · severity: S4 (clean builds), S3 for body edits in shared libraries -->
 # A pure-Dart library reached by both a `dart_test` and a `flutter_test` is compiled twice
 
 ## Summary

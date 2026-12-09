@@ -1,4 +1,3 @@
-<!-- U-0004 · repo: Mivr/ai_rules_dart (rules_flutter) · kind: bug (silent asset loss) · severity: S1 -->
 # A `flutter_library` without its own `pubspec.yaml` in `data` silently drops the assets of every package behind it
 
 ## Summary
@@ -37,4 +36,4 @@ Either:
 
 (b) prevents the mistake, and (a) catches it for hand-written rules. No patch: which one is upstream's choice. A one-line fail in (a) would be easy to add.
 
-**Our guard meanwhile:** CI gate 12 checks that every `flutter_library` lists its `pubspec.yaml` in `data`.
+**Our guard meanwhile:** a CI check that every `flutter_library` lists its `pubspec.yaml` in `data`.

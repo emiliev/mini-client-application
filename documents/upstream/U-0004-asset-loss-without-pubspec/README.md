@@ -1,5 +1,12 @@
 # U-0004: assets lost without a library's own `pubspec.yaml` in `data`
 
+## Filing
+
+- **Title:** A `flutter_library` without its own `pubspec.yaml` in `data` silently drops the assets of every package behind it
+- **Target:** https://github.com/Mivr/ai_rules_dart (issues and pull requests; the repository holds both `rules_dart/` and `rules_flutter/`)
+- **Pull request:** no (an issue only).
+- **Body:** `issue.md` as it stands; attach `repro/run.sh` (it fetches the release archives and needs no file of ours).
+
 | | |
 |---|---|
 | Upstream | Mivr/ai_rules_dart, module `rules_flutter` |

@@ -1,5 +1,5 @@
 #!/bin/bash
-# U-0011: a pure-Dart `dart_library` that both a `dart_test` and a `flutter_test` reach is compiled
+# A pure-Dart `dart_library` that both a `dart_test` and a `flutter_test` reach is compiled
 # twice: a VM module (`<name>.kmod`) in the configuration `dart_test`'s transition sets
 # (`//dart/private:vm_product=False`) and a Flutter module (`<name>.flutter.kmod`) in the
 # top-level configuration. Prints, per compile of `//core`, the configuration and the arguments

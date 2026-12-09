@@ -1,5 +1,12 @@
 # U-0005: no opt-out from gen-l10n in the build
 
+## Filing
+
+- **Title:** An `l10n.yaml` always means gen-l10n in the build; committed generated files cannot be used instead
+- **Target:** https://github.com/Mivr/ai_rules_dart (issues and pull requests; the repository holds both `rules_dart/` and `rules_flutter/`)
+- **Pull request:** no (an issue only).
+- **Body:** `issue.md` as it stands; attach `repro/run.sh` (it fetches the release archives and needs no file of ours).
+
 | | |
 |---|---|
 | Upstream | Mivr/ai_rules_dart, module `rules_flutter` |
