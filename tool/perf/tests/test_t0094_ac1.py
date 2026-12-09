@@ -224,6 +224,31 @@ class BaselinesTest(unittest.TestCase):
             shutil.rmtree(root, ignore_errors=True)
 
 
+class JunitCasesTest(unittest.TestCase):
+    def test_T_0094_AC1_cases_from_every_testlogs_dir_and_their_comparison(self):
+        import junit_cases as jc
+        ob = tempfile.mkdtemp(prefix="mc-t0094-jc-")
+        try:
+            def xml(cfg, target_dir, body):
+                d = os.path.join(ob, "execroot", "_main", "bazel-out", cfg, "testlogs", target_dir)
+                os.makedirs(d)
+                with open(os.path.join(d, "test.xml"), "w") as f:
+                    f.write("<testsuites><testsuite>%s</testsuite></testsuites>" % body)
+            xml("darwin_arm64-fastbuild", "u/a/a_test",
+                '<testcase classname="A" name="one"/><testcase classname="A" name="two"><failure/></testcase>')
+            xml("darwin_arm64-fastbuild-ST-x", "u/b/b_test/shard_1_of_2", '<testcase name="three"/>')
+            rows = jc.collect(ob)
+            self.assertEqual(rows, [("//u/a:a_test", "A one", "pass"), ("//u/a:a_test", "A two", "fail"),
+                                    ("//u/b:b_test", "three", "pass")])
+            res = jc.compare(set(rows), set(rows[:1] + rows[2:]))
+            self.assertFalse(res["identical"])
+            self.assertEqual(res["only_before"], [("//u/a:a_test", "A two", "fail")])
+            ok = jc.compare({rows[0]}, {rows[0]})
+            self.assertTrue(ok["ok"])
+        finally:
+            shutil.rmtree(ob, ignore_errors=True)
+
+
 class AffectedTest(unittest.TestCase):
     """tool/ci/affected_tests.sh's logic (tool/perf/affected.py); git and Bazel faked."""
 
