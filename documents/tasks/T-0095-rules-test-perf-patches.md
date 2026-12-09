@@ -118,3 +118,23 @@ For each rules-side cost that T-0094 found in `bazel test`, either a patch in ou
   - **Flake check:** the task adds no test target (`//:test_assets` is a build target), so there is nothing new to run 20 times. Every existing test ran with the shared tree in the gates and in the two clean counts.
   - **Repro re-run after the filing pass:** U-0007 with the repository-relative patch gives 1 bundle at every N and 8 of 8 tests pass. U-0006's new repro gives the defaults killed (the module compiler's worker gives no response), and Dart 3.13.5 builds.
   - `.bazelrc.user` is deleted; no Bazel server of this task is running.
+- 2026-12-09 (Engineer): **review fix round** (TL `/code-review` on `7e2f7317`). No functional hunk of the queue patch changed.
+  1. `.bazelrc` quotes the real error a flag line without the patch gives, and says it fails every command (`common`).
+  2. **`tool/checks/T-0095-AC1_one_test_asset_tree.sh` (new).**
+     - It asserts that `aquery 'mnemonic("FlutterAssets", deps(tests(//...)))'` holds exactly 1 action, owned by `//:test_assets`.
+     - Negative control: the same aquery with `--@rules_flutter//flutter:test_assets=@rules_flutter//flutter/private:no_test_assets` must give one per `flutter_test` (343 today) and none for `//:test_assets`.
+     - It takes about 3 s on a warm server, so it is in `tool/checks/tl_merge_gates.sh` (`one_test_asset_tree`, after `dart_matches_flutter`) and is CI gate 15 (`tool/ci/ci.sh`, `tool/README.md`).
+  3. **NOTICES drift accepted in writing:** at `//:test_assets`, in U-0007's behaviour change, and in F-0096. To opt a test out, give it a `pubspec`.
+  4. F-0095 no longer says a red gate on that test is not evidence against a rules patch.
+  5. **Finding F-0096:** what was patched, what was reported and why, what each is worth in counts, the body-edit conclusion, and how to drop the patch.
+  6. **U-0006 leads with what its repro prints:** the module compiler killed with the defaults; 3.13.5 alone builds. The fetch-time scanner failure seen here is under its own heading, with its steps.
+     - A `flutter.pub` hub case added to the repro did not fail with 3.13.5 alone (a small hub over `path`), so it was not kept in the script, and the issue says the condition is not isolated.
+     - Two runs in one directory: `documents/evidence/T-0095/repro-runs/U-0006-run{1,2}.txt`.
+  7. **U-0007's repro counts the trees the tests ran with,** from the TestRunner inputs in the execution log after a `bazel clean`, instead of globbing `bazel-bin`. Its usage says `PATCH` takes the repository-relative patch of the report (`patch_strip = 2`), not the queue copy.
+     - Run before, then twice with `PATCH`, in one directory: 8 bundles and 8 trees (1 distinct), then 1 bundle and 1 tree, twice; 8 of 8 tests pass each time (`repro-runs/U-0007-run{1,2,3}.txt`).
+  8. **U-0010's `step()`** loses the dead assignment, and a second run removes the workaround's `BUILD.bazel` first. Two runs in one directory give 3 re-runs, then 1, both times (`repro-runs/U-0010-run{1,2}.txt`).
+  - **AC2 to AC5 are evidence-only:**
+    - **AC2** (what the link reads): the sandboxed-links run is a one-off measurement, not a property of our tree. U-0009 is not in our queue, so there is nothing to keep checking.
+    - **AC3** (issue drafts): drafts with their repro outputs; nothing in our build changes.
+    - **AC4** (drafts ready to file): text and patch hygiene, checked by the `git am` pass and the path, host and e-mail greps.
+    - **AC5** (gates and finding): the gate runs themselves and F-0096.
