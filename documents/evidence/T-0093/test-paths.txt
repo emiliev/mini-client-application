@@ -1,0 +1,76 @@
+## rules_dart test rules, runner, launcher, transitions
+rules_dart/dart/private/dart_test.bzl
+rules_dart/dart/private/dart_test_runner.bzl
+rules_dart/dart/private/test_runner_info.bzl
+rules_dart/dart/private/tools/kernel_launcher.dart
+rules_dart/dart/private/tools/kernel_launcher_test.dart
+rules_dart/dart/private/tools/sdk_launcher.dart
+rules_dart/dart/private/tools/sdk_launcher_data_test.dart
+rules_dart/dart/private/tools/snapshot_launcher.bat.tpl
+rules_dart/dart/private/tools/snapshot_launcher.sh.tpl
+rules_dart/dart/private/tools/test_runner.dart
+rules_dart/dart/private/tools/test_runner_cleanup_test.dart
+rules_dart/dart/private/tools/test_runner_coverage.dart
+rules_dart/dart/private/tools/test_runner_coverage_test.dart
+rules_dart/dart/private/tools/test_runner_fixture.dart
+rules_dart/dart/private/tools/test_runner_packages.dart
+rules_dart/dart/private/tools/test_runner_test.dart
+rules_dart/dart/private/tools/test_runner_workspace.dart
+rules_dart/dart/runfiles/BUILD.bazel
+rules_dart/dart/runfiles/CHANGELOG.md
+rules_dart/dart/runfiles/LICENSE
+rules_dart/dart/runfiles/README.md
+rules_dart/dart/runfiles/example/BUILD.bazel
+rules_dart/dart/runfiles/example/data/message.txt
+rules_dart/dart/runfiles/example/example.dart
+rules_dart/dart/runfiles/lib/runfiles.dart
+rules_dart/dart/runfiles/pubspec.lock
+rules_dart/dart/runfiles/pubspec.yaml
+
+8271fa1e 2026-12-08 refactor(dart): write the rules' Dart in the Dart 3.12 language
+770f68cc 2026-12-07 feat(dart)!: `compile_mode = "auto"` is a linked kernel in fastbuild and dbg by default
+860bc333 2026-12-07 test(dart): the POSIX-signal relay tests skip on Windows
+72385ee1 2026-12-07 fix(dart): the Windows launcher no longer catches Errors; runfiles gains tryCreate and tryRlocation
+8e562a72 2026-12-06 test(dart): Windows launcher test: no tasklist /FO flag (typos), group line within 80 columns
+6690e203 2026-12-06 fix(dart): Windows launcher review: a disarm failure keeps the exit status, a killed VM keeps the job armed
+d5ef2183 2026-12-06 fix(dart): the Windows kernel launcher ends the Dart VM when the launcher is killed
+cd999e07 2026-12-06 fix(dart): Ctrl-C on a terminal before the VM exists ends the launcher at 130
+64aace81 2026-12-06 fix(dart): kernel_launcher always watches SIGINT, installs watchers first, survives a closed stdin
+0c2170cf 2026-12-06 fix(dart): kernel_launcher forwards SIGTERM, SIGHUP and SIGINT to the VM
+
+## rules_flutter test rules, tester, transitions
+rules_flutter/flutter/private/flutter_ios_xcframework_transitions.bzl
+rules_flutter/flutter/private/flutter_test.bzl
+rules_flutter/flutter/private/flutter_test_common.bzl
+rules_flutter/flutter/private/tools/flutter_integration_test_runner.dart
+rules_flutter/flutter/private/tools/flutter_test_coverage.dart
+rules_flutter/flutter/private/tools/flutter_test_runner.dart
+
+e178c81c 2026-12-08 refactor(flutter): write the rules' Dart in the Dart 3.12 language
+
+## module kernels (dart_kernel.bzl, flutter_kernel_module.bzl, kernel_link)
+9fd9887f 2026-12-06 perf(kernel): the keep flag only on DartKernelBig actions; pub source directories stay small; the budget block is its own file
+b3fa705e 2026-12-06 perf(kernel): only packages of 2,048 or more sources use the DartKernelBig pool
+17114056 2026-12-06 perf(kernel): modules the worker keeps run in their own pool, DartKernelBig
+effcd91a 2026-12-06 perf(kernel): closed outlines carry no external module, so each exists once
+fe2d56a0 2026-12-06 perf(kernel): a library's outline can carry the outlines it names, so a module declares its direct dependencies only
+b3f9bdb3 2026-12-05 feat(dart)!: link native executables from module kernels by default
+94132cc8 2026-12-05 fix(kernel): format and name no toolchain for the outline copy
+1862e576 2026-12-05 perf(kernel): publish a library's outline through a copy action
+8a66c607 2026-12-05 feat(dart_binary): compile_mode = "auto" and the auto_binary_mode setting
+9fd9887f 2026-12-06 perf(kernel): the keep flag only on DartKernelBig actions; pub source directories stay small; the budget block is its own file
+17114056 2026-12-06 perf(kernel): modules the worker keeps run in their own pool, DartKernelBig
+81a7b913 2026-12-06 perf(flutter): closed outlines for Flutter modules, behind rules_dart's flag
+498d29dc 2026-12-06 perf(flutter): publish a stable outline copy of each module kernel
+68af96b8 2026-12-03 perf(flutter): a debug app's flavours share its modules, each fixed up for its environment
+
+## new build settings / flags under //dart and //flutter (BUILD files)
++load("@bazel_skylib//rules:common_settings.bzl", "bool_flag", "int_flag", "string_flag")
++bool_flag(
++    name = "closed_outlines",
++string_flag(
++    name = "auto_binary_mode",
++bool_flag(
++    name = "link_modules",
++bool_flag(
++    name = "share_flavour_modules",

@@ -1,0 +1,457 @@
+################ c31cbd36
+perf(kernel): a module compile records what it reads of the environment, and a flavour fixes a shared module up
+
+The front end evaluates fromEnvironment and hasEnvironment where a
+library compiles, so a module compiled under other defines may be other
+bytes. To share one set of modules between an application's flavours,
+the module compiler now says what a compile read, and copies a module
+when a flavour would compile it to the same bytes.
+
+--output-env-record writes each key the compile read, with the value it
+saw (null for none). The compile's environment is a map that records
+every lookup and containsKey while the front end compiles, and records
+that it read everything on any other use (its keys, a copy). The front
+end keeps the map of a state it reuses, so the worker finds the map the
+state holds; a kept module (P10) adds the reads of the compiles whose
+libraries it reuses.
+
+--fixup-of names a module's shared outputs and its record; the request
+is the module's compile in the flavour. The module is copied when every
+key it read has the same value in the flavour, and every dependency the
+flavour compiled to other bytes (--fixup-dep and its marker) is either
+unused or used only through library digests that are equal. Otherwise
+it compiles. --fixup-marker says copied, compiled-same (compiled, and
+byte-identical to the shared module) or compiled.
+
+Changelog: skip
+
+################ 79149042
+perf(dart): a module records dart.vm.product as read only where an await for lowers by it (DEV-19a)
+
+The VM target reads dart.vm.product for every module (VmTarget.performModularTransformationsOnLibraries
+passes it to lowering.transformLibraries), so the worker's env record named the key for every
+module, and a fix-up from product modules to a test configuration (dart.vm.product=false) would
+have recompiled all of them. The key changes the lowering of one construct only: in product mode
+an `await for` skips the _asyncStarMoveNextHelper call (for_in_lowering.dart). The worker now
+exempts that read and records the key when one of the compiled libraries holds an `await for`; any
+other read of the environment records as before, for the VM and the Flutter target. A module
+without an `await for` that reads no key is now byte-identical in the two configurations, which
+the new tests check against a direct compile (copied: bystander, plain; compiled: a module that
+reads the key, one that folds its constant, one with an `await for`).
+
+No Starlark changes: the module action arguments and every -c opt action key are unchanged.
+The fix-up wiring for dart_test is DEV-19b.
+
+Changelog: skip
+
+################ 68af96b8
+perf(flutter): a debug app's flavours share its modules, each fixed up for its environment
+
+A debug application compiled every module of its closure with its
+defines, flavor and dart_defines, because a library's constants read
+them (package:flutter's appFlavor reads the flavor). A second flavour
+compiled the whole closure again.
+
+The modules now compile once without the app's environment
+(app_modules_transition), and every flavour of every application over
+them shares them; each compile records the keys it read. An application
+with an environment fixes each module up in the closure's order
+(flavour_module_kernels): the module compiler copies a module whose
+compile read no key the flavour sets otherwise and used nothing a
+dependency's fix-up changed, and compiles every other module with the
+flavour's environment, exactly as before. The entry compiles against,
+and the link links, the fixed-up modules. An app with no environment
+uses the shared modules as they are. --@rules_flutter//flutter:
+share_flavour_modules=false restores the old configuration.
+
+The linked kernel is byte-identical to the unshared one: all six
+flavours of the flutter-app synthetic workspace (2k files, 68 modules)
+against main, and linux_example's three apps with defines against the
+flag off, where //defines_env reads a define, a defines-file value, the
+flavor and bool.hasEnvironment, and the new //defines_echo folds two of
+those constants into its own (shared_flavour_modules_test, Linux).
+
+A second flavour's first build runs 5 front-end compiles instead of
+68: flutter and its registrant twin (appFlavor), and three web plugins
+that leave a library out and so count every input as used, which
+compile to the shared bytes; the 63 others are copied. Wall time 10-14 s
+against 13-46 s on main (median 12.2 s against 20.6 s).
+
+Changelog: A debug app's flavours share its modules: a second flavour compiles only what its defines change
+
+################ 1862e576
+perf(kernel): publish a library's outline through a copy action
+
+A body edit of a leaf rewrote its .koutline tree with the same bytes, and
+Bazel then evaluated every dependent that declares it again: at 10,000
+libraries (500 layers) 501 chained dependents and 9,900 action-cache
+checks, 6.0 s for a one-line edit whose compile takes 30 ms. The module
+compile now writes its outline to <name>.koutline.raw and a DartOutlineStable
+action copies it to <name>.koutline, the directory dependents declare and
+pass as --input-kmod. With equal bytes the copy is an action-cache hit, the
+published tree keeps its value and the dependents are not evaluated. The
+closure stays declared in full, so the build stays hermetic, and the
+unused-inputs list is untouched. The library digests pair with the
+published directory.
+
+Changelog: A body edit of a library no longer re-evaluates every dependent in a deep graph (6.0 s to 2.4 s at 10,000 libraries)
+
+################ 498d29dc
+perf(flutter): publish a stable outline copy of each module kernel
+
+Flutter's module compile wrote `<name>.koutline` directly, so a body edit
+rewrote the outline with the same bytes and Bazel still treated the directory
+as changed: every module above the edit was evaluated again. The compile now
+writes `<name>.koutline.raw` and a `DartOutlineStable` copy action (`cp -R`,
+no-sandbox, no-remote-exec) publishes `<name>.koutline`, which dependants
+declare. The copy is an action-cache hit when the bytes are equal. This is
+the rules_dart DEV-15c change (0.41.0) applied to the shared module and the
+per-flavour fix-up module. The helper is copied: rules_dart keeps it private.
+
+Changelog: Faster warm rebuilds of large Flutter apps after a body-only edit
+
+################ 4f7e8428
+perf(analysis): a package summary reruns only when a summary it read changed (DEV-13b)
+
+After an API edit of a leaf, every summary action above it reran (821 spawns
+for a library 50 layers up) although 920 of the 921 .sum files came out
+byte-identical: each action declares the whole transitive summary closure and
+had no cut-off. The summarize tool now lists, in
+<name>.summary.unused_inputs (the action's unused_inputs_list), each
+dependency summary none of whose libraries the analyzer read into an element,
+so Bazel reruns the action only when a summary it resolved against changes.
+The list is empty (everything counts as used) when an import, export or part
+of the package resolved to nothing. The analysis of a target still reruns on
+any change of a summary in its closure.
+
+Changelog: skip
+
+################ af4da720
+perf(analysis): the summary action writes per-library digests of the summary's API
+
+After an API edit of a leaf, `bazel test` with the dart_analyze aspect
+resummarizes the whole upward closure. Every `DartAnalyzerSummary` action
+declares the whole transitive summary closure as inputs (`summary_inputs` in
+`_summary_run_action`) and has no `unused_inputs_list`, unlike `DartKernel`, so
+one changed summary reruns every summary above it even when their bytes do not
+change. This commit does not change that. It adds the substrate a cut-off needs.
+
+`summarize` takes `--digest-out`: it writes `<name>.summary.digest`, one
+`<uri> TAB <sha256>` line per library, sorted by URI. A digest is the SHA-256 of
+the bundle that holds the library alone, as `buildPackageBundle` writes it, so
+it changes when the library's summary does and not for a body edit. The file is
+an output of the action that writes the summary, exposed as
+`DartAnalyzerSummaryInfo.digest`. Nothing reads it yet. The summary bytes and
+the action's inputs are unchanged; `analyzer_summary` gains a `crypto` dep.
+
+Changelog: skip
+
+################ fe2d56a0
+perf(kernel): a library's outline can carry the outlines it names, so a module declares its direct dependencies only
+
+A module action declares the whole outline closure of its dependencies, so the
+10,000 DartKernel actions of a 10,000-library build declare some 50 million
+inputs, and Bazel flattens and checks that set for each on a cold server (about
+15 s of a 26 s cold edit) and re-evaluates it for each on an API edit.
+
+With --@rules_dart//dart:closed_outlines (off by default) a module compile
+writes, beside its outline, a copy of the outline of each module its
+declarations name or re-export (not the ones it only imports), and the modules
+those name in turn. A dependent then declares and reads the outlines of its
+direct dependencies only; the worker reads the modules they carry. The compile
+reads what it read before, so its outputs are byte-identical, and a change to
+anything an outline names still changes that outline's directory.
+
+Changelog: Add the opt-in closed_outlines flag: module actions declare direct deps' outlines only
+
+################ effcd91a
+perf(kernel): closed outlines carry no external module, so each exists once
+
+A closed outline copied every module its declarations name into its own
+directory. On the 2,000-library Flutter graph each outline held 3 KB of its own
+and 7.7 MB of copies of external modules (the flutter outline alone is 7.2
+MB): 30 GB of output, a 755 s clean build and a 118 s cold edit, against 1 GB,
+175 s and 11 s without the flag.
+
+A library of an external repository now compiles with --static-outline: its
+index says "static", no outline carries it, and every dependant declares it in
+full next to its direct dependencies' outlines (DartKernelInfo.static_outlines,
+forwarded by every module and facade). An outline that names it records the name
+in refs and carries nothing; its imports of it stay, as every dependant declares
+the target. A module with no marker still means "carry everything". Workspace
+modules that name each other in signatures still carry copies.
+
+dart_kernel.bzl: one added arg (closed_outline == "static" -> --static-outline),
+the static decision, and the extra declared set; nothing else of DEV-36b's args.
+
+Tests: e2e/closed_outlines gains an external sibling module (aquery checks that the static outline is used and forwarded to a module two levels up, and the program prints the same with the flag off); module_compiler_test case (a static module carried by no outline, the
+dependant's bytes equal those of the full closure).
+
+Changelog: Closed outlines (opt-in, still experimental): modules of other repositories are stored once, so a closed outline of a deep graph no longer holds copies of them
+
+################ 81a7b913
+perf(flutter): closed outlines for Flutter modules, behind rules_dart's flag
+
+Flutter modules read and write closed outlines when --@rules_dart//dart:closed_outlines
+is set: a library module passes --write-closure and declares its direct
+dependencies' outline inputs, and the external modules they reach in full
+(static_outlines, as in rules_dart: a module of another repository compiles with
+--static-outline and declares its whole closure, no outline carries it). Fix-ups
+and the entry module keep the full closure (per-flavour fix-up closing is a
+rules_dart tool change). Flag off is a no-op.
+
+Measured with this wiring on the 2,000-library Flutter graph (paired, alternating):
+clean 175 s vs 172-180 s, output 733 MB vs 1006 MB, API edit 1.21 s vs 1.39 s, cold
+edit 10.8 s vs 11.1 s; app.dill and all 4332 kmod files byte-identical.
+
+Tests: unused_inputs_test (_closed_outlines_test, _write_closure_wiring_test with
+the static argument, _static_inputs_test: the static modules a dependency reaches
+are declared, a missing field declares the whole closure, an empty depset is not a
+missing field); e2e/hello_world mixed_closed_outlines_identity_test builds a Flutter
+module over a dart_library over a Flutter-free package with the flag on and off and
+compares the bytes.
+
+Changelog: Flutter modules honour rules_dart's opt-in closed_outlines flag (experimental), with external modules declared in full
+
+################ 1df33fdc
+perf(kernel): a kept module serializes again only the libraries an edit changed
+
+A worker that keeps a big module (P10) recompiled only what an edit
+changed, but then serialized every library again: each SCC kernel of the
+module, each library's digest, and the outline. On a 10,201-file module a
+body edit spent about 4 s of its 5.3 s there.
+
+The module's state now keeps what its last write made: each SCC kernel's
+bytes, each library's digest, and the outline's bytes. A kernel is written
+from the kept bytes when every library in it is one the front end reused
+(the very node, whose sources did not change), each library holds the
+problems it held, and each entry of the source table the kernel holds is
+as it was then (recorded while the kernel was written). The component's
+problems and its own metadata are compared too, as every kernel holds
+them. A library's digest is kept on the same terms, and the outline when
+every library's digest, kind and exports are as they were, in the same
+order.
+
+Kernels and digests are written synchronously, one file after another.
+
+The walk that finds which dependency libraries the module's code names and
+the token scan for the names it looks up keep their per-library results
+too, as a reused library finds the same again.
+
+All of the module's libraries are still stripped to their outline before
+any is serialized for the digests and the outline, as before.
+
+Outputs stay byte-identical to a compile from a fresh state: P10's
+cold-vs-kept test now also checks how many kernels and digests each step
+serialized and whether the outline was kept, and an in-process run on the
+10,201-file module compared every output after body and API edits.
+
+ws10k (10,201-file app module), kept compile: body edit write 3.9-4.0 s ->
+0.73-0.82 s, total 5.3-5.6 s -> 2.3-2.4 s; API edit in a leaf library write
+4.0 s -> 1.0-1.3 s.
+
+Changelog: A kept big module re-serializes only edited libraries; a body edit writes ~5x faster
+
+################ 1acb2ec6
+perf(dart): the module worker keeps several modules, an LRU within a memory budget (DEV-17b)
+
+The worker kept one module (_maxModules = 1). On packages of 256+ sources a dev loop that edits
+several of them evicted the kept state on about 70% of requests, each costing about 0.4 s of a
+0.9 s edit (DEV-17a). It now keeps modules in an LRU (module_lru.dart) bounded by an estimated
+cost: what the module's fresh compile added to the process, at least 360 KB per source. The
+default budget is 768 MB per worker (--module-budget-mb=N, RULES_DART_MODULE_BUDGET_MB for a
+measurement, 0 keeps one module as before). The module in use is never dropped; every module has
+a front-end state of its own, so a request never sees another module's. --max-rss-mb still drops
+all of them. The timing line says how many modules and MB are kept.
+
+Changelog: The module worker keeps several large modules (LRU, `--module-budget-mb`, default 768)
+
+
+################ 17114056
+perf(kernel): modules the worker keeps run in their own pool, DartKernelBig
+
+Bazel hands a request to any idle worker of a mnemonic, so with four DartKernel workers a kept module sat in a
+random one and a 20,000-file package compiled from scratch again on most edits (35 s instead of 16 s), and a
+kept module could be held four times. A module of 256 or more sources now has the mnemonic DartKernelBig
+(dart_kernel.bzl and rules_flutter's flutter_kernel_module.bzl), from one constant that is also passed to the
+worker as --keep-module-min-sources, so the rule and the worker cannot drift. consumer.bazelrc runs one
+DartKernelBig worker with a 1,536 MB budget and 40 KB per source; without those lines the budget is the old
+768 MB, so a user who does not import the file uses no more memory than before. The perf tool counts the new
+mnemonic. The README gives the migration: one cache miss for big modules, and DartKernel strategy, extra-flag
+and execution-info lines need a DartKernelBig twin.
+
+Changelog: Kernel modules of 256 or more sources have the mnemonic `DartKernelBig`; `consumer.bazelrc` runs one worker for them. Add a `DartKernelBig` line wherever you set a `DartKernel` strategy, worker flag or execution info.
+
+
+################ 9fd9887f
+perf(kernel): the keep flag only on DartKernelBig actions; pub source directories stay small; the budget block is its own file
+
+The keep-threshold flag on every module action would change every small module's key (a one-time cache miss for
+all modules, though only the big ones change pool); it is passed only to DartKernelBig actions now, the worker
+default being the same 256. A source directory (a pub package) counts as one source, so pub dependencies stay in
+the small pool and a clean build does not serialize their compiles. consumer.bazelrc is imported by every
+consumer, so the one-worker and budget lines are in dart/consumer_big_module.bazelrc, imported on purpose; the
+split alone gives the 36 s to 15 s win.
+
+Changelog: Add `dart/consumer_big_module.bazelrc` (import it after `consumer.bazelrc`) for one DartKernelBig worker with a 1,536 MB budget.
+
+
+################ 12966a89
+perf(kernel): a module of many kernels is written in bundles, so an edit rewrites hundreds of files, not 18,000
+
+A 20,000-file package has 18,182 kernels, one file each. Bazel deletes the module's
+directory before each request and hashes every file after it, the worker writes them
+all, and kernel_link reads 15,000 of them: on the generated 61,000-file app the files
+cost most of a one-line edit (worker 1 to 5 s, Bazel's prepare and output hashing 3 to
+15 s, the link read 2 to 21 s).
+
+A module of 512 kernels or more now writes them in bundles of 64 consecutive kernels
+(`k<n>.bin`, some 300 files), and each index.json entry (version 2) adds `bundle`,
+`offset` and `length` beside the `dill` name it always had, which stays the kernel's
+key. kernel_link slices the bundle and still caches the file by digest. A smaller module
+is written as before, and an index without `bundle` links as before. The linked bytes are
+the same concatenation. `--bundle-min-kernels=N` and `--bundle-kernels=N` tune it.
+
+Changelog: The kernel worker writes a module of 512 or more kernels in bundles of 64, so an edit of a package of thousands of files rewrites hundreds of files instead of thousands.
+
+
+################ e9f3ad33
+perf(kernel): --dep-edit-seed compiles a kept module from a seed of its last kernels when a dependency outline changes
+
+A kept module whose dependency outline changed started over (about 26 s for a
+20,000-source package). With the worker flag, off by default, the module's last
+kernels are loaded as modules beside the new outlines, the libraries the edit
+can reach (by declaration: a reference, an identifier naming a declaration that
+changed, went or was added, an export of a library whose names changed) and what
+imports them are compiled again, and the rest keeps the bytes, digests and
+scanned names of the last request. Whatever the seed cannot decide (the module
+itself changed, no kernels, no used sets, a closure over 50%, an error) starts
+over and the timing line says why.
+
+--verify-dep-edit also compiles the request from scratch in a worker of its own
+and fails on any difference in kernels, outline, library digests,
+unused_inputs or the excluded list, naming the files and the seed. A randomized
+series of 13 kinds of edits compares all of them; the default run is a CI test
+of seconds, RDF_SERIES_* make it the long one (30 of 30 seeds of 20 steps pass
+with the rule that is used, none with the one that ignores added names).
+
+Changelog: skip
+
+
+################ 37b57fc0
+perf(kernel): dep-edit seed decides by class interfaces, not only by names and text
+
+A dependency class that gained a member an own extension call used to
+resolve to, or whose supertype chain changed (another inferred LUB), left
+an importer that names neither untouched. The rule now compares each
+class, mixin, enum and extension type by header and members, follows
+subtypes through the old and new outlines, adds changed member names to
+the negative lookup, and recompiles every importer of a changed header or
+an implicitly used member. The series gained the matching edits.
+
+
+################ 84c3882d
+perf(kernel): dep-edit seed recompiles libraries that copy a dependency mixin's offsets
+
+An own library that applies a dependency mixin holds a copy of its
+members with their file offsets, so a shift above the mixin changes the
+library's kernel though it names nothing that changed. Such a library, and
+one whose superclass in a changed library has a constructor default, is
+now affected when that library changed or only moved; a named mixin
+application of it starts over. The series gained the mixin edits and
+names the differing kernel, and counts a request that started over as one.
+
+
+################ 59e21359
+feat(dart): measured edit-loop preset, dart/dev.bazelrc (DEV-06)
+
+An edit-loop `--config=dev` preset, opt-in, next to consumer.bazelrc. Each
+flag entered only with a paired A/B (bench run --arm) on the 500k-line,
+2,000-library workspace; identical arms ranged 0.96-1.04. Kept: --watchfs
+(0.77-0.89 on kernel, analyze-body and one-test edits, 1.00 on compile-bound ones).
+Measured and left out, in the README: dropping output-file checks (0.92-0.96
+alone), worker_max_instances (1.1-1.25 slower), noshrink (no gain). The
+README also shows how to keep the analyze/format aspects out of the test
+loop (+3-17% on a one-test run) with a `lint` config. A test keeps the file to
+known flags.
+
+Changelog: Add `dart/dev.bazelrc`, an opt-in `--config=dev` preset with `--watchfs` for the edit loop
+
+################ c52f796b
+feat(dart): default Dart SDK is 3.14.2, with 3.13.5 and 3.14.x still selectable
+
+Dart 3.11.0 to 3.13.7 miscompile an AOT loop that reads through a null test
+(dart-lang/sdk#63413, fixed in 3.14.0, not backported to 3.13). Every AOT
+binary and the module compiler worker built with the 3.13.5 default carried it.
+3.14.2 is listed with the checksums the Dart bucket publishes (five SDK
+archives, 18 cross gen_snapshot, 4 cross dartaotruntime, the module compiler
+sources) and becomes the default. e2e/other_sdk now selects 3.13.5.
+
+Changelog: Default Dart SDK is now 3.14.2; 3.13.5 stays selectable
+
+
+################ 8a66c607
+feat(dart_binary): compile_mode = "auto" and the auto_binary_mode setting
+
+A repo that wants the kernel edit loop (a body edit relinks one module in
+under a second, where an exe reruns the whole-program steps) had to change
+every BUILD file. `compile_mode = "auto"` resolves to `kernel` when
+`--@rules_dart//dart:auto_binary_mode=kernel` is set and the compilation
+mode is not `opt`, and to `exe` otherwise. The setting defaults to `exe`,
+so a build that sets nothing is unchanged and no existing target's action
+keys move. The resolved mode names the output, `DartCompileInfo` and the
+launcher, and the module aspect and the deps defines transition resolve
+it the same way. Analysis tests cover the four setting x compilation-mode
+combinations and a kernel refusal reached through `auto`.
+
+Changelog: `dart_binary(compile_mode = "auto")` is a kernel binary under auto_binary_mode=kernel
+
+################ 041bbf85
+perf(dart_binary): skip gen_snapshot inlining for fastbuild exe and aot-snapshot
+
+A linked exe edit is 7.6 s on the 2,000-library tier, and gen_snapshot is 3.4 s
+of it. Inlining is 55% of its precompile. `-c fastbuild` now passes
+`--extra-gen-snapshot-options=--inlining_depth_threshold=0` for `exe` and
+`aot-snapshot`: the stage takes 2.3 s, the whole edit 0.841x (0.821-0.863,
+7 paired runs). The program is the same with about 30% more code (7.9 -> 8.5 MB
+executable). `-c opt` and `dbg` flags are unchanged, so their action keys do too;
+a `dart_compile_flags` entry after it restores inlining per target.
+The other DEV-12 variants did not reach 15% (optimization_level=0/1 is a no-op
+in the SDK's gen_snapshot, aot-snapshot instead of exe 0.998x, --no-rta 0.972x)
+and are not merged.
+
+Changelog: fastbuild `exe` and `aot-snapshot` binaries compile 15% faster by skipping gen_snapshot inlining
+
+################ 72385ee1
+fix(dart): the Windows launcher no longer catches Errors; runfiles gains tryCreate and tryRlocation
+
+The lint gate (avoid_catching_errors, plus the type and constructor lints on the
+new launcher code) failed the PR. The launcher caught StateError from
+Runfiles.create/rlocation and ArgumentError from the kernel32 lookup. Runfiles now
+has non-throwing tryCreate and tryRlocation, create and rlocation are built on
+them, and the launcher tests the result instead of catching. windows_job checks
+that kernel32 exports a function before looking it up and reports a missing one
+as a WindowsJobException. The kernel_launcher baseline ceiling drops to 0.
+
+Changelog: runfiles adds Runfiles.tryCreate and Runfiles.tryRlocation, which return null where create and rlocation throw a StateError.
+
+
+################ 8271fa1e
+refactor(dart): write the rules' Dart in the Dart 3.12 language
+
+The rules compile their tools (the compile wrapper, the kernel linker, the
+link check, the launcher, the hook runner, the lints, the module compiler's
+own sources) with the SDK a workspace selects. Dart 3.12, the Dart of
+Flutter 3.44, has no `new` constructor declarations and no factory named
+without its class: `const new(this.x)` is `const C(this.x)` there, and
+`factory parse(...)` is `factory C.parse(...)`. Every such declaration
+under `dart/` is now written the 3.12 way (a mechanical rewrite: 143
+constructors, 2 factories, formatted). Third-party code is untouched.
+
+`unnecessary_type_name_in_constructor` asks for the 3.13 form, so it is off
+in `analysis_options.yaml`, with the reason, and its baseline ceilings are
+gone (a ceiling of a rule that is off only loosens). `use_primary_constructors`
+was already off.
+
+Changelog: skip
+

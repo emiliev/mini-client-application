@@ -1,0 +1,324 @@
+################ rules_dart: all subjects (54e90085534562902d88a02af0ce07f019740198..5bdd71e4f72f8dce1c6ea6b44d2565a73a5f6d0f)
+a816e8ef 2026-12-08 feat(dart): list Dart 3.12.2, the Dart of Flutter 3.44.8
+8271fa1e 2026-12-08 refactor(dart): write the rules' Dart in the Dart 3.12 language
+b862d9d3 2026-12-07 docs(perf): --dep-edit-seed at 61k on the v3 structure: faster, but --verify-dep-edit fails
+770f68cc 2026-12-07 feat(dart)!: `compile_mode = "auto"` is a linked kernel in fastbuild and dbg by default
+c0730b36 2026-12-07 perf: structure_test compares forward-slash paths
+e32aa8bf 2026-12-07 perf: names v2 on main: v1 goldens at the #171/#172 bytes, format, doc note
+477258fe 2026-12-06 docs(perf): the v2 names at 61k, recompile counts of the three models flows
+9353bcb4 2026-12-06 perf(bench): app61k.models_member flow, an API edit no importer calls
+acbd6805 2026-12-06 perf(bench): app61k names v2 on the v3 structure, with pinned v1 bytes and checked references
+52a10d08 2026-12-07 perf: retake the structure goldens for the guarded g calls
+65175f12 2026-12-06 perf: key the 61k workspace stamp on the rule archives, fix the baseline report
+73f91a74 2026-12-06 perf: 61k baseline of the released rules, release archives, no exponential test
+02cc6901 2026-12-07 fix(ci-runner): add zstd to the runner image and print the job's cgroup in the memory report
+a2c599d1 2026-12-06 perf: do not import meta in generated files that use Equatable
+97aade77 2026-12-07 test(dart): move the runfiles coverage pins to the lines tryCreate left behind
+860bc333 2026-12-07 test(dart): the POSIX-signal relay tests skip on Windows
+72385ee1 2026-12-07 fix(dart): the Windows launcher no longer catches Errors; runfiles gains tryCreate and tryRlocation
+c7299602 2026-12-07 test(perf): write the 6,100-file v3 tree once in structure_test
+8e562a72 2026-12-06 test(dart): Windows launcher test: no tasklist /FO flag (typos), group line within 80 columns
+6690e203 2026-12-06 fix(dart): Windows launcher review: a disarm failure keeps the exit status, a killed VM keeps the job armed
+d5ef2183 2026-12-06 fix(dart): the Windows kernel launcher ends the Dart VM when the launcher is killed
+f61d0624 2026-12-06 docs(perf): format dep-edit-seed.md with prettier 3.1.0
+84c3882d 2026-12-06 perf(kernel): dep-edit seed recompiles libraries that copy a dependency mixin's offsets
+3159dd8d 2026-12-06 docs(perf): dirgraph.py mode 100755
+73203cae 2026-12-06 docs(perf): split note as prettier 3.1.0 writes it; dirgraph.py is executable
+2e0c122b 2026-12-06 docs(perf): dirgraph.py labels: fan-out counts imports only, the SCC histogram is by files
+dcd245cc 2026-12-06 docs(perf): split note fixes: file shares, conditional imports read in full, worker figures cited
+1b9f8946 2026-12-06 docs(perf): can the rules split a huge dart_library into modules? (PERF-61k-G design note)
+37b57fc0 2026-12-06 perf(kernel): dep-edit seed decides by class interfaces, not only by names and text
+e9f3ad33 2026-12-06 perf(kernel): --dep-edit-seed compiles a kept module from a seed of its last kernels when a dependency outline changes
+a44bfff9 2026-12-06 perf: samples without the job are an error; calibrate fails a flow that lost most rows
+b1bd394b 2026-12-06 perf(kernel): format the bundle flag test
+978af280 2026-12-06 perf(kernel): drop an obvious local type
+75c0639b 2026-12-06 perf(kernel): a bad bundle flag or index entry names the flag or the kernel
+12966a89 2026-12-06 perf(kernel): a module of many kernels is written in bundles, so an edit rewrites hundreds of files, not 18,000
+9fd9887f 2026-12-06 perf(kernel): the keep flag only on DartKernelBig actions; pub source directories stay small; the budget block is its own file
+b3fa705e 2026-12-06 perf(kernel): only packages of 2,048 or more sources use the DartKernelBig pool
+17114056 2026-12-06 perf(kernel): modules the worker keeps run in their own pool, DartKernelBig
+feb989df 2026-12-06 perf(kernel): reject a --module-kb-per-source that is not positive
+2fd968a1 2026-12-06 perf: rotate the CPU samples, fail on a dead sampler, alert on unusable nights
+8ad68bed 2026-12-06 perf: bench calibrate: turn repeated same-commit runs into the gate's thresholds
+794a42f4 2026-12-06 ops: perf61k hardening: signal after start, activating, stop deregisters, pagination, bad counter; gate reads CPU samples
+9b1d0fad 2026-12-06 perf: gen-v3 scan and checksum use / paths on Windows; prettier 3.1.0 note; typos
+e45b2f4a 2026-12-06 docs(perf): restart-persist.md as prettier 3.1.0 writes it
+4b432303 2026-12-06 perf(kernel): the cost of a kept module per source is a flag, measured at 40 KB for a 20,000-file package
+c75bab25 2026-12-06 perf: GEN-v3 review: validate every knob, per-package data, imports-only fan-out
+d2ce494a 2026-12-06 perf: GEN-v3, cycles, fan-out, exports and parts in the 61k generator
+69d3601c 2026-12-06 docs(perf): restart-persist note review fixes; harness scripts are inert for ci_scope
+c85f2098 2026-12-06 docs(perf): design note on persisting the module worker's state across a server restart (PERF-61k-E)
+153bf262 2026-12-06 perf: 61k gate: completed runs feed the history, the issue closes only when its flows passed
+87e5b17b 2026-12-06 perf: 61k gate review fixes: confirmation, scaled floor, acceptance, guarded workflow, exact-title issue
+a1062f56 2026-12-06 perf: nightly 61k gate design, bench gate, issue step, dispatch-only workflow
+e59d162b 2026-12-06 fix(perf): app61k help text names no doc path, the profile test normalises separators
+97653f27 2026-12-06 perf(bench): iOS simulator edit flows with rules_apple tree artifacts
+ab561906 2026-12-06 docs(perf): the 61k tier lists its guesses apart from the audit facts
+3b236f3a 2026-12-06 style(docs): prettier on perf-tier-61k.md
+e51fa14e 2026-12-06 perf(bench): the 61k-file tier, an audit-shaped generated Flutter app and its edit flows
+9504a993 2026-12-06 style(dart): buildifier attribute order in kernel_launcher_test
+43778607 2026-12-06 perf(bench): the iOS overlay copies the template's Apple pins; timeout, memory sampler, later nightly
+cd999e07 2026-12-06 fix(dart): Ctrl-C on a terminal before the VM exists ends the launcher at 130
+e4ce8039 2026-12-06 perf(bench): the iOS rows of the plan table, rules_apple mnemonics, no zero RSS on macOS
+64aace81 2026-12-06 fix(dart): kernel_launcher always watches SIGINT, installs watchers first, survives a closed stdin
+effcd91a 2026-12-06 perf(kernel): closed outlines carry no external module, so each exists once
+0c2170cf 2026-12-06 fix(dart): kernel_launcher forwards SIGTERM, SIGHUP and SIGINT to the VM
+abf88a10 2026-12-06 release: order the cancel checks, record the time limit, set aside called fan-ins
+69511793 2026-12-06 release: set the fan-in job aside, classify timeouts, add --dry-run
+1bea2d12 2026-12-06 release: rerun failed jobs of a required run that lost its runner
+2be31fca 2026-12-06 perf(bench): iOS simulator edit flows and a macOS workflow to run them (DEV-04b)
+7cd516db 2026-12-06 release: make the macOS exe tools reproducible in `tools build`
+5fdb384a 2026-12-06 docs: mark closed_outlines experimental before 0.43.0
+9e938a9c 2026-12-06 docs(perf): commit the survey script, and state the check-off case once
+a2fe470e 2026-12-06 test(kernel): closed outlines name a missing dependency, and an unchecked undeclared import builds
+c52f796b 2026-12-06 feat(dart): default Dart SDK is 3.14.2, with 3.13.5 and 3.14.x still selectable
+15ac014b 2026-12-06 fix(kernel): a closed outline keeps the imports that bind what it carries
+9f86c654 2026-12-06 perf(bench): the nightly table names the top three critical-path mnemonics of each edit
+715e1bc0 2026-12-06 docs: fast edit loops: label the cold-edit rows, name the sources of the nightly and +38% figures
+2a395149 2026-12-06 docs: fast edit loops: describe closed_outlines now that #117 merged
+9afafb95 2026-12-06 docs: a user guide "Fast edit loops" for rules_dart and rules_flutter
+c32eb211 2026-12-06 docs(perf): prettier format of the closed-outline report
+1d991040 2026-12-06 docs(perf): the closed-outline report with T2 and T1 measurements
+f0df6378 2026-12-06 perf(kernel): a closed outline drops its imports, and the closure is tested on a signature chain
+fe2d56a0 2026-12-06 perf(kernel): a library's outline can carry the outlines it names, so a module declares its direct dependencies only
+7bbf4bc0 2026-12-06 perf(bench): profile attribution and peak RSS in every Bazel row
+91bc677f 2026-12-05 docs: align the compilation-mode flag table
+041bbf85 2026-12-05 perf(dart_binary): skip gen_snapshot inlining for fastbuild exe and aot-snapshot
+79149042 2026-12-05 perf(dart): a module records dart.vm.product as read only where an await for lowers by it (DEV-19a)
+924ffe59 2026-12-06 ci(perf): the nightly scale run measures the warm edits of the 2k tier
+33eb24ed 2026-12-05 docs(perf): prettier on perf-gate.md
+d7a7e6f3 2026-12-05 perf(bench): plain flow prefixes, generate --binary, load figures in the notes
+1acb2ec6 2026-12-05 perf(dart): the module worker keeps several modules, an LRU within a memory budget (DEV-17b)
+ad2a237f 2026-12-05 docs(perf): apply the prettier layout to the cold-edit doc
+8434f993 2026-12-05 test(e2e): auto's exe links modules by default
+2605a96f 2026-12-05 docs(perf): where the 26 s of a T2 cold-server edit go, and what 18b can cut
+f107fad2 2026-12-05 style: buildifier puts package_name first
+df29bb93 2026-12-05 ci(release): compare floor verify bytes without line-ending conversion
+f9912b8d 2026-12-05 style: order the layering fixture's attributes
+b3f9bdb3 2026-12-05 feat(dart)!: link native executables from module kernels by default
+b69ff26d 2026-12-05 ci(release): open the floor pull request after a rules_dart release
+b52b86be 2026-12-05 perf(bench): add the 10k-library tier flows, a cold-server option and --reuse-scratch (DEV-02a)
+1305c522 2026-12-05 test(kernel): kernel_dep_shape spec uses the map form of replace_in_files
+94132cc8 2026-12-05 fix(kernel): format and name no toolchain for the outline copy
+99290355 2026-12-05 perf(bench): add the Android dart-split flows with per-mnemonic walls
+287de99e 2026-12-05 test(layering): a raw outline extension is not a module stamp
+59e21359 2026-12-05 feat(dart): measured edit-loop preset, dart/dev.bazelrc (DEV-06)
+1862e576 2026-12-05 perf(kernel): publish a library's outline through a copy action
+735d4ad1 2026-12-05 docs(perf): format the T2 cone doc as prettier and the whitespace hook expect
+e0866ee1 2026-12-05 docs(perf): the T2 warm-edit cone, what it costs and the fix to build
+4f7e8428 2026-12-05 perf(analysis): a package summary reruns only when a summary it read changed (DEV-13b)
+c6a7ab93 2026-12-05 docs(dev-loop): align the results table for prettier
+15b7b0dc 2026-12-05 test(dart_binary): prove auto mode in e2e and the bench, document the dev loop
+8a66c607 2026-12-05 feat(dart_binary): compile_mode = "auto" and the auto_binary_mode setting
+d9965451 2026-12-05 ci(full): skip Dart Full's test-macos on a macOS-inert push
+e1185292 2026-12-05 test(perf): skip the sh-based fake Bazel arm test on Windows
+d1a7819c 2026-12-05 fix(perf): import graphWorkspace in the analyze-api flows
+6f343b62 2026-12-05 build(perf): register the analyze-api flow test
+aea8d21e 2026-12-05 perf(bench): add the analyze-aspect API and body edit flows
+af4da720 2026-12-05 perf(analysis): the summary action writes per-library digests of the summary's API
+435b3743 2026-12-05 feat(perf): paired arms for bench run, with the geometric mean of paired ratios
+83215563 2026-12-05 perf(bench): add dart_binary and one-test flows on the 2k tier
+207a2f6a 2026-12-05 ci(release): rename the ancestor-proof variables the typos hook reads as a word
+3dc0aa46 2026-12-05 ci(release): accept a Full proof on an ancestor with a macOS-inert diff
+cb53261b 2026-12-03 fix(kernel): read a kept module's last write without a bool-promoted load
+1df33fdc 2026-12-03 perf(kernel): a kept module serializes again only the libraries an edit changed
+adc4fec8 2026-12-04 docs(perf): record the scale audit and its follow-ups in the repo
+c63a0f7b 2026-12-03 perf(kernel): write a module's digests and name shards synchronously
+c31cbd36 2026-12-03 perf(kernel): a module compile records what it reads of the environment, and a flavour fixes a shared module up
+
+################ rules_dart: breaking bodies
+=== 770f68cc
+feat(dart)!: `compile_mode = "auto"` is a linked kernel in fastbuild and dbg by default
+
+A `dart_binary` with `compile_mode = "auto"` took the native `exe` path unless
+a developer set `--@rules_dart//dart:auto_binary_mode=kernel`. An `exe` edit is
+TFA plus gen_snapshot (about 6.8 s on T1); the kernel is a module compile and a
+link (0.66 s). The setting now defaults to `kernel`; `-c opt` still gives the
+`exe`, byte for byte (T1 `//bin:auto`, same sha256 on main and here).
+
+An `auto` binary that resolves to `kernel` always carries the native launcher
+now: without `launcher = True` `bazel run` tried to execute the `.dill` (Exec
+format error), which the flip would have exposed to every `auto` binary.
+
+e2e/hello_world gains `audit.dart`, `audit_wrap_test` and e2e.yaml commands
+that run an `auto` binary both ways (arguments, stdin, exit code, runfiles,
+`dart:ffi`, genrule use, `dart:mirrors`); docs/dev-loop.md lists every
+difference found, with startup numbers (hello 4 ms to 112 ms, T1 8 ms to 1.03
+s). The bench's `bin_auto` flow now measures the kernel by default.
+
+BREAKING CHANGE: an `auto` binary is a kernel behind a launcher in `fastbuild`
+and `dbg`. `Platform.executable` is the `dart` VM, `split_debug_info` and any
+`dart_compile_flags` entry other than `-D` fail at analysis, startup grows, and
+the output is not self-contained. Put `build
+--@rules_dart//dart:auto_binary_mode=exe` in `.bazelrc` to keep the `exe`, or
+set `compile_mode = "exe"` on a target. A binary that does not say `auto`,
+`dart_test` and tools in the exec configuration are unchanged.
+
+Also: kernel_launcher names the missing file when copied without its kernel;
+the audit table in docs/dev-loop.md covers throughput, memory, a pty,
+re-exec and Platform.script; the nightly flow is `dart.bin_auto_kernel.body.rules`.
+
+Changelog: Breaking: `auto` binaries are kernels in fastbuild/dbg; `-c opt` still builds the exe
+Changelog: To keep the exe: `build --@rules_dart//dart:auto_binary_mode=exe`, or `compile_mode = "exe"`
+
+=== b3f9bdb3
+feat(dart)!: link native executables from module kernels by default
+
+A native `exe` or `aot-snapshot` edit recompiled the whole program: 14.1 s on
+the 2,000-library tier (bench `dart.bin_auto.body.rules`, 7 paired runs, load
+3-13). `dart_binary(link_modules)` now defaults to True, so a body edit
+recompiles one module, links, and runs only the whole-program steps over the
+linked kernel: 7.55 s, 0.534x (0.516-0.553). A new `//dart:link_modules` flag
+(default true) turns the linked path off for every binary. `-c opt` builds link
+too: on the tier the opt exe is the same size and prints the same answer, with
+different bytes than the source path.
+
+The check that refuses `dart:mirrors` and `dart.library.mirrors` stays
+(`DartLinkCheck`); a closure it refuses now fails the build with a line that
+names the opt-out, since analysis cannot see source text to fall back. The
+worker-side check of DEV-11a has not landed, so `link_check` is kept.
+Tests that assert the source path now set `link_modules = False`, and the
+bench's `exe_src` target does too, so `dart.bin_exe.*` keeps measuring it.
+
+BREAKING CHANGE: `dart_binary` in `exe` and `aot-snapshot` mode links
+per-library kernel modules by default instead of compiling from sources. A
+closure that imports `dart:mirrors` or names `dart.library.mirrors` fails its
+build with the `DartLinkCheck` message. To keep the previous behaviour put
+`build --@rules_dart//dart:link_modules=false` in `.bazelrc`, or set
+`link_modules = False` on the target.
+
+Changelog: `dart_binary` exe and aot-snapshot link module kernels by default (edit 14 s to 7.5 s); opt out with `--@rules_dart//dart:link_modules=false`
+
+
+################ rules_dart: Changelog lines
+a816e8ef Changelog: `dart.toolchain(dart_version = "3.12.2")` selects Dart 3.12.2, the Dart of Flutter 3.44.8
+770f68cc Changelog: Breaking: `auto` binaries are kernels in fastbuild/dbg; `-c opt` still builds the exe
+770f68cc Changelog: To keep the exe: `build --@rules_dart//dart:auto_binary_mode=exe`, or `compile_mode = "exe"`
+72385ee1 Changelog: runfiles adds Runfiles.tryCreate and Runfiles.tryRlocation, which return null where create and rlocation throw a StateError.
+d5ef2183 Changelog: Windows kernel_launcher no longer leaves the Dart VM running when it is killed
+12966a89 Changelog: The kernel worker writes a module of 512 or more kernels in bundles of 64, so an edit of a package of thousands of files rewrites hundreds of files instead of thousands.
+9fd9887f Changelog: Add `dart/consumer_big_module.bazelrc` (import it after `consumer.bazelrc`) for one DartKernelBig worker with a 1,536 MB budget.
+17114056 Changelog: Kernel modules of 256 or more sources have the mnemonic `DartKernelBig`; `consumer.bazelrc` runs one worker for them. Add a `DartKernelBig` line wherever you set a `DartKernel` strategy, worker flag or execution info.
+4b432303 Changelog: The kernel worker takes `--module-kb-per-source=N` for the per-source cost of a kept module (default unchanged, 360 KB).
+effcd91a Changelog: Closed outlines (opt-in, still experimental): modules of other repositories are stored once, so a closed outline of a deep graph no longer holds copies of them
+0c2170cf Changelog: Kernel launcher forwards SIGTERM/SIGHUP/SIGINT to the VM, so it no longer orphans it
+7cd516db Changelog: Prebuilt tools for macOS: the exe tools now build reproducibly.
+5fdb384a Changelog: closed_outlines is experimental: known failures and large outputs on deep graphs
+c52f796b Changelog: Default Dart SDK is now 3.14.2; 3.13.5 stays selectable
+15ac014b Changelog: Closed outlines (opt-in) compile packages whose libraries import or re-export each other
+9afafb95 Changelog: docs: new guide "Fast edit loops" with the measured edit-loop settings
+fe2d56a0 Changelog: Add the opt-in closed_outlines flag: module actions declare direct deps' outlines only
+041bbf85 Changelog: fastbuild `exe` and `aot-snapshot` binaries compile 15% faster by skipping gen_snapshot inlining
+1acb2ec6 Changelog: The module worker keeps several large modules (LRU, `--module-budget-mb`, default 768)
+b3f9bdb3 Changelog: `dart_binary` exe and aot-snapshot link module kernels by default (edit 14 s to 7.5 s); opt out with `--@rules_dart//dart:link_modules=false`
+59e21359 Changelog: Add `dart/dev.bazelrc`, an opt-in `--config=dev` preset with `--watchfs` for the edit loop
+1862e576 Changelog: A body edit of a library no longer re-evaluates every dependent in a deep graph (6.0 s to 2.4 s at 10,000 libraries)
+8a66c607 Changelog: `dart_binary(compile_mode = "auto")` is a kernel binary under auto_binary_mode=kernel
+1df33fdc Changelog: A kept big module re-serializes only edited libraries; a body edit writes ~5x faster
+c63a0f7b Changelog: Module compiles write their library digests and name shards faster
+
+################ rules_flutter: all subjects (9330ed6eb02f9671da6d0de656fd20d92e2eb858..234c191a826d3967808f4d3dad2a745d0ca479a6)
+6b6e6dcb 2026-12-08 feat(flutter): list Flutter 3.44.9, the 3.44 line (Dart 3.12.2)
+8edf30d0 2026-12-08 fix(flutter): the asset tool answers `uname -m` from the Dart ABI
+50abd9de 2026-12-08 fix(tools): update_flutter_version pins the asset tool with its line's API
+309745df 2026-12-08 refactor(flutter): write apple_pin and flutter_dev in the Dart 3.12 language
+e178c81c 2026-12-08 refactor(flutter): write the rules' Dart in the Dart 3.12 language
+f90bd951 2026-12-08 chore(flutter): require ai_rules_dart 0.44.0
+9edeaf8d 2026-12-06 ci: stall watchdog keeps only the silence rule, traps TERM, runs only in CI
+639071bc 2026-12-06 ci: Android stall watchdog and a fetch retry for the Flutter e2e loops
+6b8fb0d3 2026-12-06 ci: the disk cache prune filters by key prefix in jq too; the guard hook watches dart-ci.yaml
+b1851ff1 2026-12-06 ci: flutter-ci saves the Linux e2e disk caches on pushes to main again
+9fd9887f 2026-12-06 perf(kernel): the keep flag only on DartKernelBig actions; pub source directories stay small; the budget block is its own file
+17114056 2026-12-06 perf(kernel): modules the worker keeps run in their own pool, DartKernelBig
+6b05b971 2026-12-06 ci(full): the partial step keeps pipefail; only a Flutter Full run-name marks a partial run
+1900d87c 2026-12-06 docs(ios): copy the tree-artifact app to a fresh directory for each install
+156bccad 2026-12-06 docs(ios): opt-in tree-artifact outputs for faster simulator rebuilds
+8923d841 2026-12-06 rules_flutter: omit the obvious loop variable type in the boot timeout test
+b62c6878 2026-12-06 ci(android): open only the boot report file to the test sandbox
+221920e9 2026-12-06 rules_flutter: Android emulator boot limit of 300 s that can be set, with a stage-named timeout; step summary of memory and boots
+5eeb81ec 2026-12-06 ci(full): a dispatch of Flutter Full takes `legs`; a partial run is never a proof
+81a7b913 2026-12-06 perf(flutter): closed outlines for Flutter modules, behind rules_dart's flag
+aaef46aa 2026-12-06 chore(flutter): require ai_rules_dart 0.43.0
+5967bf4d 2026-12-06 e2e(android): cap the idle worker JVMs of the integration_android build at 3 GB
+abf88a10 2026-12-06 release: order the cancel checks, record the time limit, set aside called fan-ins
+69511793 2026-12-06 release: set the fan-in job aside, classify timeouts, add --dry-run
+1bea2d12 2026-12-06 release: rerun failed jobs of a required run that lost its runner
+3c17e323 2026-12-06 ci(android): drop the Gradle cap and daemon stops (no Gradle runs), keep job limits and memory peaks
+e8a20ad6 2026-12-06 ci(android): per-leg job limits, Gradle daemons only, per-workspace Gradle peaks in the log
+e39e6e03 2026-12-06 ci(android): cap Gradle's memory, stop daemons between workspaces, 35 minute leg limit
+9afafb95 2026-12-06 docs: a user guide "Fast edit loops" for rules_dart and rules_flutter
+c096774c 2026-12-06 chore(flutter): require ai_rules_dart 0.42.0
+498d29dc 2026-12-06 perf(flutter): publish a stable outline copy of each module kernel
+76507cbf 2026-12-06 test(android): register install_test with the run_home audit
+b2e8452c 2026-12-06 perf(android): app_install remembers split digests and makes fewer adb calls
+26f6bf0c 2026-12-05 test(e2e): dirlink_bin compiles from sources
+d8d83b5a 2026-12-05 perf(android): the debug dart split links the kernel once and packs it without two copies
+f47f1bbf 2026-12-05 chore(flutter): require ai_rules_dart 0.41.0
+98b149de 2026-12-05 test(flutter): keep the dart_binary input fixture on the source path
+3fe5a112 2026-12-05 perf(android): the three ABIs of a debug split APK share their kernel modules
+59e21359 2026-12-05 feat(dart): measured edit-loop preset, dart/dev.bazelrc (DEV-06)
+5da8ac63 2026-12-05 ci(flutter): bound the Android integration leg and guard the runner against memory starvation
+d9965451 2026-12-05 ci(full): skip Dart Full's test-macos on a macOS-inert push
+207a2f6a 2026-12-05 ci(release): rename the ancestor-proof variables the typos hook reads as a word
+3dc0aa46 2026-12-05 ci(release): accept a Full proof on an ancestor with a macOS-inert diff
+3f304f59 2026-12-05 chore(flutter): require ai_rules_dart 0.40.0
+649dd108 2026-12-05 test(android): e2e/android_modules pins a vendored flat-file AAR through init_scripts
+58691bc2 2026-12-05 fix(android): the pin writes an address inside the workspace as ws:<path>
+c9097ca5 2026-12-05 feat(android): flutter_android_pin accepts extra Gradle init scripts
+7a3f96ef 2026-12-05 fix(android): the pin fails on what Gradle cannot resolve and skips a git plugin it does not need
+c5bc6eb0 2026-12-04 test(android): register gradle_aar_test in the run_home audit
+bd89f8e8 2026-12-04 test(android): e2e workspace for the gradle_fallback packaging
+323d6a94 2026-12-04 fix(android): a gradle_fallback project goes in the base APK, not in a split
+4f4fd53b 2026-12-04 fix(android): package the native libraries of a project Gradle builds
+fb974071 2026-12-04 fix(android): the Gradle fallback keeps an AAR's jars and native libraries, and runs Gradle safely
+63e7d437 2026-12-04 fix(android): keep the merged native-assets manifest an input of the zip part
+271a1482 2026-12-04 style(android): pre-commit fixes for the new e2e workspace and the strip comment
+787cb45c 2026-12-04 fix(android): place the AAR-as-jar check inside writeJavaResources
+c8f7dac7 2026-12-04 fix(android): drop a proguard text written twice; merge the native-assets manifests of every ABI
+89577c21 2026-12-04 fix(android): package a native library as it is when llvm-strip cannot read it
+06c6ebc0 2026-12-04 fix(android): match packaging patterns without a leading slash; skip an AAR served as a jar
+0125f5c5 2026-12-04 fix(android): compile each resource directory into a directory of its own
+926fb54f 2026-12-04 fix(android): the tools build against the libraries of Android Gradle plugin 8
+5a7ea90f 2026-12-04 chore(flutter): require ai_rules_dart 0.39.0
+f6187e55 2026-12-04 docs(ci): RELEASING.md and the docs that name the macOS legs follow the tiers
+9c82a670 2026-12-03 chore(flutter): require ai_rules_dart 0.38.0
+7c0e82cf 2026-12-03 test(flutter): drop two local type annotations in shared_flavour_modules_test
+68af96b8 2026-12-03 perf(flutter): a debug app's flavours share its modules, each fixed up for its environment
+5a078233 2026-12-03 fix(android): tell an overlay that adds an Android side from a stale pin
+
+################ rules_flutter: breaking bodies
+
+################ rules_flutter: Changelog lines
+6b6e6dcb Changelog: `flutter.toolchain(flutter_version = "3.44.9")` selects Flutter 3.44.9, the 3.44 line (Dart 3.12.2), for apps not yet on 3.47
+f90bd951 Changelog: Requires `ai_rules_dart` 0.44.0 or newer
+9fd9887f Changelog: Add `dart/consumer_big_module.bazelrc` (import it after `consumer.bazelrc`) for one DartKernelBig worker with a 1,536 MB budget.
+17114056 Changelog: Kernel modules of 256 or more sources have the mnemonic `DartKernelBig`; `consumer.bazelrc` runs one worker for them. Add a `DartKernelBig` line wherever you set a `DartKernel` strategy, worker flag or execution info.
+221920e9 Changelog: Android emulator boot limit is 300 s and settable (FLUTTER_INTEGRATION_TEST_ANDROID_BOOT_TIMEOUT)
+81a7b913 Changelog: Flutter modules honour rules_dart's opt-in closed_outlines flag (experimental), with external modules declared in full
+aaef46aa Changelog: Requires `ai_rules_dart` 0.43.0 or newer
+9afafb95 Changelog: docs: new guide "Fast edit loops" with the measured edit-loop settings
+c096774c Changelog: Requires `ai_rules_dart` 0.42.0 or newer
+498d29dc Changelog: Faster warm rebuilds of large Flutter apps after a body-only edit
+b2e8452c Changelog: android_install skips re-hashing unchanged splits; one bazel run builds and installs
+d8d83b5a Changelog: A debug Android app's Dart edit links its kernel once and packs the dart split without copies
+f47f1bbf Changelog: Requires `ai_rules_dart` 0.41.0 or newer
+3fe5a112 Changelog: A debug build of an Android app with several ABIs compiles each Dart module once, not once per ABI
+59e21359 Changelog: Add `dart/dev.bazelrc`, an opt-in `--config=dev` preset with `--watchfs` for the edit loop
+3f304f59 Changelog: Requires `ai_rules_dart` 0.40.0 or newer
+58691bc2 Changelog: An Android pin records a local repository inside the workspace as ws:<path>, so it is the same on every machine
+c9097ca5 Changelog: flutter_android_pin takes init_scripts, extra Gradle init scripts for the pin run only
+7a3f96ef Changelog: The Android pin fails, naming them, when Gradle cannot resolve a dependency or find its file, and a git plugin in gradle_fallback no longer blocks it
+323d6a94 Changelog: A `gradle_fallback` project without code no longer makes an uninstallable split
+fb974071 Changelog: `gradle_fallback` projects keep the `libs/*.jar` and `jni/<abi>/*.so` of their AAR
+fb974071 Changelog: `gradle_fallback` runs Gradle one project at a time and without a daemon
+fb974071 Changelog: `gradle_fallback` makes the Gradle client prefer IPv4, so it reaches its daemon
+c8f7dac7 Changelog: A release app lists a repeated proguard text once, and the native-assets manifest of a multi-ABI app lists every ABI
+89577c21 Changelog: A native library that llvm-strip cannot read is packaged as it is, with a warning, as Android Gradle plugin does
+06c6ebc0 Changelog: Packaging patterns match without a leading slash, and an AAR served under a .jar name adds no Java resources
+0125f5c5 Changelog: Resources of the same file name in two source sets no longer replace one another
+926fb54f Changelog: The Android tools compile and run against the libraries of Android Gradle plugin 8
+5a7ea90f Changelog: Requires `ai_rules_dart` 0.39.0 or newer
+9c82a670 Changelog: Requires `ai_rules_dart` 0.38.0 or newer
+68af96b8 Changelog: A debug app's flavours share its modules: a second flavour compiles only what its defines change
+5a078233 Changelog: The pin check tells an overlay that adds an Android side from a stale pin
+
