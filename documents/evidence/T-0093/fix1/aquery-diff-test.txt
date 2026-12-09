@@ -1,0 +1,40 @@
+# before-test.json -> after-test.json
+
+## actions whose count changed
++1  DartCompile        darwin_arm64-opt-exec        @@ai_rules_dart+//dart/private/tools:link_check
++1  DartImportCheck    darwin_arm64-opt-exec        @@ai_rules_dart+//dart/private/tools:link_check
++1  DartKernel         darwin_arm64-opt-exec        @@ai_rules_dart+//dart/private/tools:link_check
++1  DartKernel         darwin_arm64-opt-exec        @@ai_rules_dart+//dart/private/tools:test_runner
++1  DartKernel         darwin_arm64-opt-exec        @@ai_rules_flutter+//flutter/private/tools:flutter_test_runner
++1  DartKernelLink     darwin_arm64-opt-exec        @@ai_rules_dart+//dart/private/tools:test_runner
++1  DartKernelLink     darwin_arm64-opt-exec        @@ai_rules_flutter+//flutter/private/tools:flutter_test_runner
++1  DartLinkCheck      darwin_arm64-opt-exec        @@ai_rules_dart+//dart/private/tools:test_runner
++1  DartLinkCheck      darwin_arm64-opt-exec        @@ai_rules_flutter+//flutter/private/tools:flutter_test_runner
++1  FileWrite          darwin_arm64-opt-exec        @@ai_rules_dart+//dart/private/tools:link_check
+-1  FileWrite          darwin_arm64-opt-exec        @@ai_rules_dart+//dart/private/tools:test_runner
+-1  FileWrite          darwin_arm64-opt-exec        @@ai_rules_flutter+//flutter/private/tools:flutter_test_runner
++1  RepoMappingManifest darwin_arm64-opt-exec        @@ai_rules_dart+//dart/private/tools:link_check
++1  RunfilesTree       darwin_arm64-opt-exec        @@ai_rules_dart+//dart/private/tools:link_check
++1  SourceSymlinkManifest darwin_arm64-opt-exec        @@ai_rules_dart+//dart/private/tools:link_check
++1  Symlink            darwin_arm64-opt-exec        @@ai_rules_flutter++flutter+flutter_darwin-arm64//:module_compiler
++1  Symlink            darwin_arm64-opt-exec-ST     @@ai_rules_flutter++flutter+flutter_darwin-arm64//:module_compiler
++234  DartOutlineStable  darwin_arm64-fastbuild       (per library module)
++93  DartOutlineStable  darwin_arm64-fastbuild-ST    (per library module)
++47  DartOutlineStable  darwin_arm64-opt-exec        (per library module)
++47  DartOutlineStable  darwin_arm64-opt-exec-ST     (per library module)
+
+## output-name suffixes new or gone, per mnemonic
+NEW   DartAnalyzerSummary .dart_analyzer_summary.summary.digest  (281 outputs)
+NEW   DartAnalyzerSummary .dart_analyzer_summary.summary.unused_inputs  (281 outputs)
+NEW   DartKernel         .flutter.koutline.raw  (189 outputs)
+NEW   DartKernel         .flutter_registrant.koutline.raw  (1 outputs)
+NEW   DartKernel         .koutline.raw  (231 outputs)
+GONE  DartKernel         .flutter.koutline  (189 outputs before)
+GONE  DartKernel         .flutter_registrant.koutline  (1 outputs before)
+GONE  DartKernel         .koutline  (231 outputs before)
+NEW   DartKernelLink     .linked.dill  (2 outputs)
+NEW   DartLinkCheck      .link_check  (2 outputs)
+NEW   DartOutlineStable  .flutter.koutline  (189 outputs)
+NEW   DartOutlineStable  .flutter_registrant.koutline  (1 outputs)
+NEW   DartOutlineStable  .koutline  (231 outputs)
+NEW   Symlink            .dart  (2 outputs)

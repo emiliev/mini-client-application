@@ -1,0 +1,10 @@
+INFO: Build completed successfully, 8 total actions
+app: mini_client_ios.app, bundle id com.emiliev.miniclient
+created mc-T-0093-engineer
+installed
+launched
+running after 12 s: yes
+screenshot: boot-dev.png (1200 px high)
+deleted mc-T-0093-engineer (1CA29526-BB32-4300-B425-A091579E348C)
+simctl list before vs after: IDENTICAL
+simulators named mc-T-0093* now: 0

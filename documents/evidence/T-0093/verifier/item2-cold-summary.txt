@@ -1,0 +1,36 @@
+repository cache entries before: 0
+git status lines: 0
+mod graph exit=0
+test exit=0
+//utility/mc_ds_feedback:feedback_test                                   PASSED in 2.5s
+//utility/mc_prelude:result_test                                         PASSED in 0.7s
+Executed 2 out of 2 tests: 2 tests pass.
+repository cache files after: 53116
+repository cache bytes after: 3023556 KiB
+ai_rules_dart++dart+dart_macos-arm64
+ai_rules_dart++dart+dart_module_compiler
+ai_rules_dart++dart+dart_module_compiler_3_13_5
+ai_rules_dart++dart+dart_pub_scanner
+ai_rules_dart++dart+dart_toolchains
+ai_rules_dart++dart+dart_yaml2json
+ai_rules_dart++dart+rules_dart_tools
+ai_rules_flutter++flutter+flutter_assets_tool
+ai_rules_flutter++flutter+flutter_darwin-arm64
+ai_rules_flutter++flutter+flutter_desktop_engine_darwin-x64
+ai_rules_flutter++flutter+flutter_font_subset_darwin-arm64
+ai_rules_flutter++flutter+flutter_host_tools_release_darwin-arm64
+ai_rules_flutter++flutter+flutter_material_fonts
+ai_rules_flutter++flutter+flutter_patched_sdk_product
+ai_rules_flutter++flutter+flutter_projects
+ai_rules_flutter++flutter+flutter_projects_scan
+ai_rules_flutter++flutter+flutter_pub_hubs
+ai_rules_flutter++flutter+flutter_sdk_source
+ai_rules_flutter++flutter+flutter_sky_engine
+ai_rules_flutter++flutter+flutter_toolchains
+3.13.5
+
+BUILD.bazel
+REPO.bazel
+pub_scan.dart
+scanner
+git status lines after: 0

@@ -64,7 +64,6 @@ flutter_test(
     name = "generated_routes_test",
     size = "small",
     package_name = _PKG,
-    data = ["//utility/mc_ds_theme:fonts"],
     language_version = _LANG,
     main = "test/generated_routes_test.dart",
     deps = _TEST_DEPS,
@@ -75,10 +74,8 @@ flutter_test(
     name = t,
     size = "small",
     package_name = _PKG,
-    data = [
-        "//utility/mc_ds_theme:fonts",
-        "//utility/mc_fixtures_media:asset_files",
-    ],
+    # The fonts only: no images (T-0094 OPT 2).
+    data = ["//utility/mc_ds_theme:fonts"],
     language_version = _LANG,
     main = "test/%s.dart" % t,
     deps = _TEST_DEPS,

@@ -1,9 +1,9 @@
 #!/bin/bash
 # T-0093: copy the collections, comparisons and probes into documents/evidence/T-0093 (sanitised, < 200 KB each).
-W=<home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839
+W=${MC_WORKTREE:?}
 E=$W/documents/evidence/T-0093
 SP="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-san() { sed -E 's#<home>/ ]+/#<home>/#g; s#/private/tmp/[^ ]*#<tmp>#g; s#/tmp/mc-[^ ]*#<tmp>#g'; }
+san() { sed -E 's#/Users/[^/ ]+/#<home>/#g; s#/private/tmp/[^ ]*#<tmp>#g; s#/tmp/mc-[^ ]*#<tmp>#g'; }
 save_set() {  # <src> <dest>
   mkdir -p "$2"
   (cd "$1" && cp lockfile.txt test-targets.txt actions-*.txt AssetManifest-*.txt FontManifest-*.txt assets-*.txt app_config-*.json kernel-summary.txt junit-dirs.txt "$2/")
@@ -28,8 +28,9 @@ san < /tmp/mc-T-0093-u0001/run.log > "$E/upstream/u0001_run_v044.txt"
   echo "Dart 3.13.5 SDK dartaotruntime + the rules' source-built ELF scanner -> rc=0 (prints a verdict)"
   file /tmp/mc-ob-T-0093-eng/external/ai_rules_dart++dart+dart_pub_scanner/scanner | san
 } > "$E/upstream/u0006_macos_scanner_killed.txt"
-cp "$SP"/*.sh "$SP"/*.py "$E/scripts/" 2>/dev/null
-for f in "$E/scripts"/*; do san < "$f" > "$f.tmp" && mv "$f.tmp" "$f"; done
+# The scripts are copied by export_scripts.py, never through san(): they must still run
+# (fix round item 7). Paths become ${MC_WORKTREE:?} and ${MC_SCRATCH:?}.
+python3 -I "$SP/export_scripts.py"
 find "$E" -size +200k
 grep -rl '/Users/' "$E" | head -3
 du -sk "$E"

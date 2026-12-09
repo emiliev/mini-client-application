@@ -1,7 +1,7 @@
 #!/bin/bash
 # T-0093: re-check the two upstream candidates at rules_dart-v0.44.0 / rules_flutter-v0.49.0, in a clone.
 C=/tmp/mc-T-0093-u0006/mc
-BZ=(<home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839/tool/bazelw --output_base=/tmp/mc-ob-T-0093-probe)
+BZ=(${MC_WORKTREE:?}/tool/bazelw --output_base=/tmp/mc-ob-T-0093-probe)
 cd "$C" || exit 1
 B() { "${BZ[@]}" "$@" --curses=no --color=no --noshow_progress; }
 echo "# candidate 1: an l10n.yaml brings gen-l10n into the build, with no opt-out"

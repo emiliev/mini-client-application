@@ -1,10 +1,51 @@
-# T-0093-AC6: action counts, before (`8da1b00d`, rules_dart 0.38.0 / rules_flutter 0.42.0) and after (this branch, rules_dart 0.44.0 / rules_flutter 0.49.0)
+# T-0093-AC6: action counts before and after (rules_dart 0.38.0 / rules_flutter 0.42.0 -> 0.44.0 / 0.49.0)
 
-The configured action graph (aquery), not executed spawns; no timings. Raw lists: `before/` and `after/`.
+Counts only, no timings. Re-collected in the fix round on the merged tree. T-0094's OPT 1 (`28236c62`) stopped `.bazelrc` from requesting the `dart_analyze` and `dart_format` output groups under `test`. The first round's figures were an `aquery`, and `aquery` lists every registered action, aspect actions included, **whatever output groups are requested**: 11,804 before both with and without `--output_groups=+dart_analyze,+dart_format` (checked in the fix round on `f2eaacdb`). It counts the graph, not the work. The work is now counted as the executed spawns of a clean `test //...` (section 1).
 
-## `test //...` (with the dart_analyze and dart_format output groups, as `.bazelrc` sets them under `test`)
+## 1. `test //...`: executed spawns of a clean run (fix round; the input for T-0094)
 
-`aquery --output_groups=+dart_analyze,+dart_format 'deps(tests(//...))'`
+- **Before:** a clone of `origin/main` `f2eaacdb` (old pins, T-0094 OPT 1).
+- **After:** a clone of this branch at `b81d4725` (the merge of `f2eaacdb` plus fix commits 3 to 5).
+- **Both:** `test --config=cold //...` on a fresh output base (no disk cache; the repository cache stays), with `--execution_log_json_file`, counted per mnemonic (`scripts/fix1/spawns.py`). 0 cache hits in both. 500 of 500 pass in both.
+
+Raw: `fix1/before/spawns-test-clean.txt`, `fix1/after/spawns-test-clean.txt` (with the output-name suffixes per mnemonic); per label and configuration: `fix1/spawns-by-label.txt`.
+
+| Mnemonic | Before | After | Change |
+|---|---|---|---|
+| **total** | **3,662** | **4,049** | +387 |
+| DartKernel | 792 | 844 | +52 |
+| DartImportCheck | 680 | 680 |  |
+| DartKernelLink | 504 | 508 | +4 |
+| TestRunner | 500 | 500 |  |
+| FlutterAssets | 343 | 343 |  |
+| FlutterExtractLibraryTags | 343 | 343 |  |
+| DartOutlineStable | 0 | 328 | +328 |
+| DartAnalyzerSummary | 305 | 305 |  |
+| Genrule | 177 | 177 |  |
+| DartCompile | 9 | 10 | +1 |
+| DartAnalyzerSdkSummary | 4 | 4 |  |
+| DartLinkCheck | 0 | 2 | +2 |
+| DartModuleCompilerKernel | 1 | 1 |  |
+| DartModuleCompilerSnapshot | 1 | 1 |  |
+| DartTestRunnerSnapshot | 1 | 1 |  |
+| FlutterAssetsToolKernel | 1 | 1 |  |
+| FlutterAssetsToolSnapshot | 1 | 1 |  |
+
+**Where the +387 come from** (`fix1/spawns-by-label.txt`):
+- **+328 `DartOutlineStable`** (209 Flutter-test configuration, 92 pure-Dart `-ST`, 27 exec): one outline copy per library module compiled (`1862e576`, `498d29dc`; plan 06 §2.2 T1).
+- **+52 `DartKernel`, +4 `DartKernelLink`, +2 `DartLinkCheck`, +1 `DartCompile`:** every `dart_binary` in `exe` or `aot-snapshot` mode now links from module kernels (`b3f9bdb3`, breaking; plan 06 row 28). `test //...` builds every target of `//...`, so:
+  - our `//tool/mc_arch_check:bin` and `//tool/l10n_check:bin` compile 22 more module kernels in the target configuration (18 of their pub closure: analyzer, `_fe_analyzer_shared`, yaml, ...; their own library and entry module, 2 each), then link (+2 `DartKernelLink`) and run the mirrors check (+2 `DartLinkCheck`);
+  - the rules' test runners (`@rules_dart//dart/private/tools:test_runner`, `@rules_flutter//flutter/private/tools:flutter_test_runner`) and the new check's own tool (`@rules_dart//dart/private/tools:link_check`, never prebuilt: not in `PREBUILT_TOOLS`) compile 30 module kernels in the exec configuration (26 of their pub closures, `@rules_dart//dart/runfiles`, and one each for the three tools) and link (+2 `DartKernelLink`); `link_check` itself is one `DartCompile` (AOT).
+- **Not changed:** `DartAnalyzerSummary` 305, `DartImportCheck` 680, the per-test actions (`TestRunner`, `FlutterAssets`, `FlutterExtractLibraryTags`).
+- The **analyzer summaries** (305) still run in a test build without the analysis output groups, with the new pins as with the old (T-0094's candidate 11; re-checked here: unchanged).
+
+## 2. The configured graph (`aquery`), first round
+
+The same with or without the output groups (see above). Before is `8da1b00d` (the first round), equal to `f2eaacdb` here: 11,804 actions both.
+
+### `test //...`
+
+`aquery 'deps(tests(//...))'` (the first round passed `--output_groups=+dart_analyze,+dart_format`, which does not change an `aquery`)
 
 | Mnemonic | Before | After | Change |
 |---|---|---|---|
@@ -37,7 +78,7 @@ The configured action graph (aquery), not executed spawns; no timings. Raw lists
 | FlutterAssetsToolSnapshot | 2 | 2 |  |
 | DartTestRunnerSnapshot | 1 | 1 |  |
 
-## The app build
+### The app build
 
 `aquery --config=sim 'deps(//app/mini_client:mini_client_ios)'`
 
@@ -97,7 +138,7 @@ The configured action graph (aquery), not executed spawns; no timings. Raw lists
 | SwiftDumpAST | 1 | 1 |  |
 | SwiftStdlibCopy | 1 | 1 |  |
 
-## Kernel-family actions in `deps(tests(//...))`, by configuration (for T-0094)
+### Kernel-family actions in `deps(tests(//...))`, by configuration (for T-0094)
 
 Configuration names are shortened: `-ST` stands for the transitioned configuration of the pure-Dart tests (`darwin_arm64-fastbuild-ST-<hash>`, the same hash before and after).
 
@@ -124,4 +165,6 @@ Configuration names are shortened: `-ST` stands for the transitioned configurati
 - after: 790 labels with a `DartKernel*` module action; **71 compiled in more than one configuration**
 - the set of labels compiled in more than one configuration is the same before and after
 
-The per-action list (mnemonic, configuration, label) is `after/kernel-actions.tsv`; per test target, count its rows over `deps(<test>)`.
+The per-action list (mnemonic, configuration, label) is `after/kernel-actions.part-*` (and `before/kernel-actions.part-*`), one file split in parts of 2,500 lines: `cat after/kernel-actions.part-* > kernel-actions.tsv`. Per test target, count its rows over `deps(<test>)`.
+
+Which labels own the changed graph actions, and the output-name suffixes new or gone per mnemonic: `fix1/aquery-diff-test.txt`, `fix1/aquery-diff-app.txt` (fix round, `f2eaacdb` vs the branch).

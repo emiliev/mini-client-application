@@ -1,0 +1,38 @@
+== before //tool/mc_arch_check:bin
+  1  DartCompile  darwin_arm64-fastbuild  //tool/mc_arch_check:bin
+  1  DartCompile  darwin_arm64-opt-exec  @@ai_rules_dart+//dart/private/tools/hook_runner:hook_runner
+  1  DartCompile  darwin_arm64-opt-exec  @@ai_rules_dart+//dart/private/tools:compile_wrapper
+  1  DartCompile  darwin_arm64-opt-exec  @@ai_rules_dart+//dart/private/tools:import_check
+  1  DartCompile  darwin_arm64-opt-exec  @@ai_rules_dart+//dart/private/tools:kernel_link
+  1  DartKernel  darwin_arm64-fastbuild  //tool/mc_arch_check:bin
+  1  DartKernel  darwin_arm64-fastbuild  //tool/mc_arch_check:mc_arch_check
+== before //tool/l10n_check:bin
+  1  DartCompile  darwin_arm64-fastbuild  //tool/l10n_check:bin
+  1  DartCompile  darwin_arm64-opt-exec  @@ai_rules_dart+//dart/private/tools/hook_runner:hook_runner
+  1  DartCompile  darwin_arm64-opt-exec  @@ai_rules_dart+//dart/private/tools:compile_wrapper
+  1  DartCompile  darwin_arm64-opt-exec  @@ai_rules_dart+//dart/private/tools:import_check
+  1  DartCompile  darwin_arm64-opt-exec  @@ai_rules_dart+//dart/private/tools:kernel_link
+  1  DartKernel  darwin_arm64-fastbuild  //tool/l10n_check:bin
+  1  DartKernel  darwin_arm64-fastbuild  //tool/l10n_check:l10n_check
+== after //tool/mc_arch_check:bin
+  1  DartCompile  darwin_arm64-fastbuild  //tool/mc_arch_check:bin
+  1  DartCompile  darwin_arm64-opt-exec  @@ai_rules_dart+//dart/private/tools/hook_runner:hook_runner
+  1  DartCompile  darwin_arm64-opt-exec  @@ai_rules_dart+//dart/private/tools:compile_wrapper
+  1  DartCompile  darwin_arm64-opt-exec  @@ai_rules_dart+//dart/private/tools:import_check
+  1  DartCompile  darwin_arm64-opt-exec  @@ai_rules_dart+//dart/private/tools:kernel_link
+  1  DartCompile  darwin_arm64-opt-exec  @@ai_rules_dart+//dart/private/tools:link_check
+  2  DartKernel  darwin_arm64-fastbuild  //tool/mc_arch_check:bin
+  1  DartKernel  darwin_arm64-fastbuild  //tool/mc_arch_check:mc_arch_check
+  1  DartKernelLink  darwin_arm64-fastbuild  //tool/mc_arch_check:bin
+  1  DartLinkCheck  darwin_arm64-fastbuild  //tool/mc_arch_check:bin
+== after //tool/l10n_check:bin
+  1  DartCompile  darwin_arm64-fastbuild  //tool/l10n_check:bin
+  1  DartCompile  darwin_arm64-opt-exec  @@ai_rules_dart+//dart/private/tools/hook_runner:hook_runner
+  1  DartCompile  darwin_arm64-opt-exec  @@ai_rules_dart+//dart/private/tools:compile_wrapper
+  1  DartCompile  darwin_arm64-opt-exec  @@ai_rules_dart+//dart/private/tools:import_check
+  1  DartCompile  darwin_arm64-opt-exec  @@ai_rules_dart+//dart/private/tools:kernel_link
+  1  DartCompile  darwin_arm64-opt-exec  @@ai_rules_dart+//dart/private/tools:link_check
+  2  DartKernel  darwin_arm64-fastbuild  //tool/l10n_check:bin
+  1  DartKernel  darwin_arm64-fastbuild  //tool/l10n_check:l10n_check
+  1  DartKernelLink  darwin_arm64-fastbuild  //tool/l10n_check:bin
+  1  DartLinkCheck  darwin_arm64-fastbuild  //tool/l10n_check:bin

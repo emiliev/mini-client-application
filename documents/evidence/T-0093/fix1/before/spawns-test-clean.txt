@@ -1,0 +1,35 @@
+# executed spawns per mnemonic
+DartAnalyzerSdkSummary: 4
+DartAnalyzerSummary: 305
+DartCompile: 9
+DartImportCheck: 680
+DartKernel: 792
+DartKernelLink: 504
+DartModuleCompilerKernel: 1
+DartModuleCompilerSnapshot: 1
+DartTestRunnerSnapshot: 1
+FlutterAssets: 343
+FlutterAssetsToolKernel: 1
+FlutterAssetsToolSnapshot: 1
+FlutterExtractLibraryTags: 343
+Genrule: 177
+TestRunner: 500
+
+# total: 3662; cache hits: 0
+
+# output suffixes per mnemonic (suffix count)
+DartAnalyzerSdkSummary: .embedder_sdk.sum 2, .sum 2
+DartAnalyzerSummary: .dart_analyzer_summary.sum 305
+DartCompile: (none) 5, .aot 4
+DartImportCheck: .flutter_import_check 146, .import_check 534
+DartKernel: (none) 10030, .aot.dill 4, .config.dart 91, .dart 6817, .dill 4671, .entry.kmod.package_config.json 159, .entry.kmod.unused_inputs 159, .entry.kmod.vm_excluded.txt 159, .flutter.kmod.package_config.json 189, .flutter.kmod.unused_inputs 189, .flutter.kmod.vm_excluded.txt 189, .flutter_entry.kmod.package_config.json 343, .flutter_entry.kmod.unused_inputs 343, .flutter_entry.kmod.vm_excluded.txt 343, .freezed.dart 323, .g.dart 196, .json 1064, .kmod.package_config.json 91, .kmod.unused_inputs 74, .kmod.vm_excluded.txt 92
+DartKernelLink: .base.dill 1, .base.keys 1, .dart.vm_test.vm.app.dill 158, .dill 344, .flutter_base.dill 1, .flutter_base.keys 1
+DartModuleCompilerKernel: .dill 1
+DartModuleCompilerSnapshot: .aot 1
+DartTestRunnerSnapshot: .jit 1
+FlutterAssets: .Z 343, .bin 343, .frag 686, .json 343
+FlutterAssetsToolKernel: .dill 1
+FlutterAssetsToolSnapshot: .aot 1
+FlutterExtractLibraryTags: .library_tags.json 343
+Genrule: .json 4, .txt 173
+TestRunner: .xml 500

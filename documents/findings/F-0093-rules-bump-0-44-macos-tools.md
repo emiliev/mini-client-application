@@ -26,13 +26,14 @@
 - `dartaotruntime` 3.14.2 (prebuilt archive) on `scanner --help`: rc 137. On `kernel_link.aot`: rc 137. The archive's Mach-O `kernel_launcher` runs.
 - Dart 3.14.2: `dart compile aot-snapshot` writes Mach-O; its `dartaotruntime` runs it (rc 0).
 - Dart 3.13.5's `dartaotruntime` on the rules' source-built ELF scanner: rc 0, and it prints a verdict.
-- With both lines: `test //...` passes 500 of 500, and gates (a) to (f) pass (task file).
+- With both lines: `test //...` passes 500 of 500, executed without caches (the T-0093 Verifier's uncached run, the fix round's clean runs, CI run 48276833934 on a clean runner), and gates (a) to (f) pass (task file).
 
 Also learned:
 - **The standalone U-0001 workspace did not reproduce it** with the defaults: it never created the scanner repository, so its fetches did not run the scanner. Reproduce on mini-client, or run the scanner directly.
 - **`find` does not follow the output base's `external/<repo>` symlinks** (they point into the repository cache). Use `find -L` when reading the rules' source there. A regex for rule names must allow digits (`flutter_gen_l10n`).
 
 ## Implications / actions
-- Keep both lines until a release ships Mach-O snapshots for macOS, or Dart 3.14's runtime loads ELF ones. At the next bump, remove both lines in a scratch clone and run `tool/bazelw build //utility/mc_prelude:all` on a fresh output base: if it fetches, they can go.
-- The pinned 3.13.5 also keeps the SDK of the pure-Dart tests and of `dart_format` unchanged (on 3.13, `dart_format` runs the SDK's own `dart format`).
-- For T-0094: what the update changed for tests is plan 06 §2.2. The 71 libraries compiled in both test configurations are unchanged, and the outline copy (`DartOutlineStable`) is new.
+- Keep both lines until a release ships Mach-O snapshots for macOS, or Dart 3.14's runtime loads ELF ones. At the next bump, remove both lines in a scratch clone and run `tool/bazelw build --repo_contents_cache= //utility/mc_prelude:all` on a fresh output base with an empty repository cache (a cached scanner repository hides the failure; T-0093 Verifier): if it fetches, they can go.
+- **What the pin does, and what it does not** (corrected after the T-0093 Verifier, D2): every build action runs on the Dart inside the Flutter SDK (`flutter_darwin-arm64/dart-sdk`, 3.13.5), before and after the bump. That includes pure-Dart targets, `DartKernel` and `DartFormat`; no action uses rules_dart's own SDK repository. The pin decides the host SDK of the repository-phase tools (the pub scanner) and of their source builds. That is why it is needed, and why removing it breaks every fetch, not the tests.
+- **The pin is coupled to the Flutter pin.** It must equal the Dart inside the pinned Flutter SDK, or the rules' repository-phase tools run on another Dart than the build (and the default, 3.14.2, is killed on macOS). `tool/checks/T-0093-AC3_dart_matches_flutter.sh` (CI gate 14, a TL merge gate) fails when they differ. It compares rules_dart's resolved Dart SDK, the Flutter SDK's `dart-sdk/version` and the pin. A Flutter bump moves both lines in `MODULE.bazel`.
+- For T-0094: what the update changed for tests is plan 06 §2.2. The 56 labels compiled in both test configurations (23 first-party) are unchanged, and the outline copy (`DartOutlineStable`) is new.

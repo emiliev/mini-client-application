@@ -38,7 +38,7 @@ _DATA = [
 flutter_test(
     name = "card_test",
     size = "small",
-    data = _DATA,
+    # No fonts or images: it passes without them (T-0094 OPT 2); the goldens keep them.
     language_version = _LANG,
     main = "test/card_test.dart",
     package_name = "mc_ds_cards",

@@ -1,0 +1,108 @@
+variant=none
+MODULE.bazel dart.toolchain lines: 0
+.bazelrc RULES_DART_TOOLS lines: 0
+Starting local Bazel server (9.3.0) and connecting to it...
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Loading: 
+Loading: 1 packages loaded
+Analyzing: 2 targets (6 packages loaded, 6 targets configured)
+Analyzing: 2 targets (6 packages loaded, 6 targets configured)
+
+Analyzing: 2 targets (31 packages loaded, 12 targets configured)
+
+Analyzing: 2 targets (77 packages loaded, 12 targets configured)
+
+Analyzing: 2 targets (77 packages loaded, 12 targets configured)
+
+Analyzing: 2 targets (108 packages loaded, 4273 targets configured)
+
+Analyzing: 2 targets (110 packages loaded, 4295 targets configured)
+
+Analyzing: 2 targets (110 packages loaded, 4295 targets configured)
+
+Analyzing: 2 targets (110 packages loaded, 4295 targets configured)
+
+INFO: Repo ai_rules_dart++pub+ext_pub_deps__meta defined by rule pub_lock_package in @@ai_rules_dart+//dart/pub/private:pub_lock_package.bzl
+INFO: Repo ai_rules_dart++pub+rules_dart_hook_runner_deps__hooks defined by rule pub_lock_package in @@ai_rules_dart+//dart/pub/private:pub_lock_package.bzl
+INFO: Repo ai_rules_flutter++flutter+pub_deps__test defined by rule flutter_pub_package in @@ai_rules_flutter+//flutter/private:flutter_pub_package.bzl
+INFO: repository @@ai_rules_dart++pub+ext_pub_deps__meta' used the following cache hits instead of downloading the corresponding file.
+ * Hash '307249ce4ff29d58a18e97f6345f539382eb9c9c29ecda628900f31de0443dd9' for https://pub.dev/api/archives/meta-1.19.0.tar.gz
+If the definition of 'repository @@ai_rules_dart++pub+ext_pub_deps__meta' was updated, verify that the hashes were also updated.
+INFO: repository @@ai_rules_dart++pub+rules_dart_hook_runner_deps__hooks' used the following cache hits instead of downloading the corresponding file.
+ * Hash '9a62a50b50b769a737bc0a8ff381f333529df3ab746b2f6b02e83760231455ba' for https://pub.dev/api/archives/hooks-2.0.2.tar.gz
+If the definition of 'repository @@ai_rules_dart++pub+rules_dart_hook_runner_deps__hooks' was updated, verify that the hashes were also updated.
+INFO: repository @@ai_rules_flutter++flutter+pub_deps__test' used the following cache hits instead of downloading the corresponding file.
+ * Hash 'ca578dc12bb8b2f40b67b7d3bd2fac4f31c01a6ff7130a14e2597b919934507f' for https://pub.dev/api/archives/test-1.31.1.tar.gz
+If the definition of 'repository @@ai_rules_flutter++flutter+pub_deps__test' was updated, verify that the hashes were also updated.
+INFO: Repo ai_rules_dart++pub+rules_dart_hook_runner_deps__code_assets defined by rule pub_lock_package in @@ai_rules_dart+//dart/pub/private:pub_lock_package.bzl
+INFO: repository @@ai_rules_dart++pub+rules_dart_hook_runner_deps__code_assets' used the following cache hits instead of downloading the corresponding file.
+ * Hash 'bf394f466ba9205f1812a0433b392d6af280f155f56651eda7c18cc32ed493b8' for https://pub.dev/api/archives/code_assets-1.2.1.tar.gz
+If the definition of 'repository @@ai_rules_dart++pub+rules_dart_hook_runner_deps__code_assets' was updated, verify that the hashes were also updated.
+INFO: Repo ai_rules_dart++pub+ext_pub_deps__path defined by rule pub_lock_package in @@ai_rules_dart+//dart/pub/private:pub_lock_package.bzl
+INFO: repository @@ai_rules_dart++pub+ext_pub_deps__path' used the following cache hits instead of downloading the corresponding file.
+ * Hash '75cca69d1490965be98c73ceaea117e8a04dd21217b37b292c9ddbec0d955bc5' for https://pub.dev/api/archives/path-1.9.1.tar.gz
+If the definition of 'repository @@ai_rules_dart++pub+ext_pub_deps__path' was updated, verify that the hashes were also updated.
+INFO: Repo ai_rules_dart++pub+rules_dart_hook_runner_deps__hooks_runner defined by rule pub_lock_package in @@ai_rules_dart+//dart/pub/private:pub_lock_package.bzl
+INFO: repository @@ai_rules_dart++pub+rules_dart_hook_runner_deps__hooks_runner' used the following cache hits instead of downloading the corresponding file.
+ * Hash 'a67ab8106545fcffcf5c43edf84b4be222fc95a9fbec8baef1bcaf4534540cfc' for https://pub.dev/api/archives/hooks_runner-1.5.0.tar.gz
+If the definition of 'repository @@ai_rules_dart++pub+rules_dart_hook_runner_deps__hooks_runner' was updated, verify that the hashes were also updated.
+ERROR: /private/tmp/mc-ob-T-0093-verifier-repro-none/external/ai_rules_dart+/dart/pub/private/pub_scan.bzl:61:9: An error occurred during the fetch of repository 'ai_rules_dart++pub+rules_dart_hook_runner_deps__hooks':
+   Traceback (most recent call last):
+	File "/private/tmp/mc-ob-T-0093-verifier-repro-none/external/ai_rules_dart+/dart/pub/private/pub_lock_package.bzl", line 255, column 27, in _pub_lock_package_impl
+		fetch_pub_lock_archive(ctx)
+	File "/private/tmp/mc-ob-T-0093-verifier-repro-none/external/ai_rules_dart+/dart/pub/private/pub_lock_package.bzl", line 249, column 26, in fetch_pub_lock_archive
+		_run_pub_archive_scan(ctx, "_archive.tar.gz", ctx.attr.package_name)
+	File "/private/tmp/mc-ob-T-0093-verifier-repro-none/external/ai_rules_dart+/dart/pub/private/pub_scan.bzl", line 134, column 26, in run_pub_archive_scan
+		run_pub_archive_scans(ctx, [struct(archive = archive_path, name = package_name)])
+	File "/private/tmp/mc-ob-T-0093-verifier-repro-none/external/ai_rules_dart+/dart/pub/private/pub_scan.bzl", line 109, column 22, in run_pub_archive_scans
+		_scan_failure(archives[0].name, "the header scanner failed (exit %d): %s" % (result.return_code, tail))
+	File "/private/tmp/mc-ob-T-0093-verifier-repro-none/external/ai_rules_dart+/dart/pub/private/pub_scan.bzl", line 61, column 9, in _scan_failure
+		fail(_scan_error(package_name, detail))
+Error in fail: pub package "hooks": cannot scan its archive: the header scanner failed (exit 137): 
+ERROR: no such package '@@ai_rules_dart++pub+rules_dart_hook_runner_deps__hooks//': pub package "hooks": cannot scan its archive: the header scanner failed (exit 137): 
+ERROR: /private/tmp/mc-ob-T-0093-verifier-repro-none/external/ai_rules_dart++pub+rules_dart_hook_runner_deps/BUILD.bazel:49:6: @@ai_rules_dart++pub+rules_dart_hook_runner_deps//:hooks depends on @@ai_rules_dart++pub+rules_dart_hook_runner_deps__hooks//:hooks in repository @@ai_rules_dart++pub+rules_dart_hook_runner_deps__hooks which failed to fetch. no such package '@@ai_rules_dart++pub+rules_dart_hook_runner_deps__hooks//': pub package "hooks": cannot scan its archive: the header scanner failed (exit 137): 
+Target //utility/mc_prelude:mc_prelude up-to-date (nothing to build)
+ERROR: Analysis of aspects '[@@ai_rules_dart+//dart:analyze.bzl%dart_analyze] with parameters {} on //utility/mc_prelude:result_test' failed; build aborted: Analysis failed
+INFO: Elapsed time: 21.446s, Critical Path: 0.02s
+INFO: 1 process: 1 internal.
+ERROR: Build did NOT complete successfully
+FAILED: 
+build exit=1
+INFO: Invocation ID: 984edc70-2a19-4eb5-a67c-896b0505b711
+release 9.3.0
+external: @ai_rules_dart++dart+dart_pub_scanner.marker
+external: @ai_rules_dart++dart+dart_toolchains.marker
+external: @ai_rules_dart++dart+dart_yaml2json.marker
+external: @ai_rules_dart++dart+rules_dart_tools.marker
+external: @ai_rules_dart++dart+rules_dart_tools_3_14_2_macos-arm64.marker
+external: @ai_rules_dart++pub+dart_projects.marker
+external: @ai_rules_dart++pub+dart_projects_scan.marker
+external: @ai_rules_dart++pub+ext_pub_deps.marker
+external: @ai_rules_dart++pub+rules_dart_hook_runner_deps.marker
+external: @ai_rules_dart+.marker
+external: @ai_rules_flutter++flutter+rules_flutter_tools_3_47_7_darwin-arm64.marker
+external: @bazel_tools+winsdk_configure+local_config_winsdk.marker
+external: ai_rules_dart+
+external: ai_rules_dart++dart+dart_pub_scanner
+external: ai_rules_dart++dart+dart_toolchains
+external: ai_rules_dart++dart+dart_yaml2json
+external: ai_rules_dart++dart+rules_dart_tools
+external: ai_rules_dart++dart+rules_dart_tools_3_14_2_macos-arm64
+external: ai_rules_dart++pub+dart_projects
+external: ai_rules_dart++pub+dart_projects_scan
+external: ai_rules_dart++pub+ext_pub_deps
+external: ai_rules_dart++pub+rules_dart_hook_runner_deps
+external: ai_rules_flutter++flutter+rules_flutter_tools_3_47_7_darwin-arm64
+external: bazel_tools
+external: bazel_tools+winsdk_configure+local_config_winsdk
+git status lines after restore: 0
+exit 137 lines: 3

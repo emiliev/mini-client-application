@@ -1,0 +1,120 @@
+actions: 11285
+
+## actions per mnemonic
+FileWrite                          3932
+DartKernel                          934
+DartImportCheck                     683
+DartFix                             646
+DartAnalyze                         645
+RepoMappingManifest                 519
+SourceSymlinkManifest               519
+ExecutableSymlink                   507
+DartKernelLink                      504
+TestRunner                          500
+DartFormat                          474
+Symlink                             343
+FlutterAssets                       343
+FlutterExtractLibraryTags           343
+DartAnalyzerSummary                 281
+Genrule                              86
+DartCompile                          10
+DartPatchSnapshot                     5
+DartModuleCompilerKernel              2
+DartModuleCompilerSnapshot            2
+FlutterAssetsToolKernel               2
+FlutterAssetsToolSnapshot             2
+DartAnalyzerSdkSummary                2
+DartTestRunnerSnapshot                1
+
+## kernel-family per mnemonic and configuration
+DartKernel                   darwin_arm64-fastbuild                            577
+DartKernel                   darwin_arm64-fastbuild-ST-5d9b44f4dbf9            252
+DartKernel                   darwin_arm64-opt-exec                              55
+DartKernel                   darwin_arm64-opt-exec-ST-a5cd6320f428              50
+DartKernelLink               darwin_arm64-fastbuild                            344
+DartKernelLink               darwin_arm64-fastbuild-ST-5d9b44f4dbf9            160
+DartModuleCompilerKernel     darwin_arm64-opt-exec                               1
+DartModuleCompilerKernel     darwin_arm64-opt-exec-ST-a5cd6320f428               1
+DartModuleCompilerSnapshot   darwin_arm64-opt-exec                               1
+DartModuleCompilerSnapshot   darwin_arm64-opt-exec-ST-a5cd6320f428               1
+
+## DartKernel labels: 789
+test configurations (TestRunner): darwin_arm64-fastbuild, darwin_arm64-fastbuild-ST-5d9b44f4dbf9
+labels with DartKernel in more than one configuration (any, exec included): 71
+labels with DartKernel in every test configuration: 56 (first-party //: 23)
+  BOTH //utility/mc_api_auth:mc_api_auth
+  BOTH //utility/mc_api_client:mc_api_client
+  BOTH //utility/mc_api_errors:mc_api_errors
+  BOTH //utility/mc_appearance:mc_appearance
+  BOTH //utility/mc_bloc_kit:mc_bloc_kit
+  BOTH //utility/mc_config:mc_config
+  BOTH //utility/mc_di:mc_di
+  BOTH //utility/mc_event_bus:mc_event_bus
+  BOTH //utility/mc_feature_flags:mc_feature_flags
+  BOTH //utility/mc_fixtures_characters:mc_fixtures_characters
+  BOTH //utility/mc_fixtures_community:mc_fixtures_community
+  BOTH //utility/mc_fixtures_events:mc_fixtures_events
+  BOTH //utility/mc_fixtures_identity:mc_fixtures_identity
+  BOTH //utility/mc_fixtures_platform:mc_fixtures_platform
+  BOTH //utility/mc_formatters:mc_formatters
+  BOTH //utility/mc_forms:mc_forms
+  BOTH //utility/mc_media:mc_media
+  BOTH //utility/mc_mocked_backend:mc_mocked_backend
+  BOTH //utility/mc_monitoring:mc_monitoring
+  BOTH //utility/mc_paging:mc_paging
+  BOTH //utility/mc_prelude:mc_prelude
+  BOTH //utility/mc_session:mc_session
+  BOTH //utility/mc_storage:mc_storage
+  BOTH @@ai_rules_flutter++flutter+pub_deps__async//:async
+  BOTH @@ai_rules_flutter++flutter+pub_deps__bloc//:bloc
+  BOTH @@ai_rules_flutter++flutter+pub_deps__boolean_selector//:boolean_selector
+  BOTH @@ai_rules_flutter++flutter+pub_deps__characters//:characters
+  BOTH @@ai_rules_flutter++flutter+pub_deps__clock//:clock
+  BOTH @@ai_rules_flutter++flutter+pub_deps__collection//:collection
+  BOTH @@ai_rules_flutter++flutter+pub_deps__fake_async//:fake_async
+  BOTH @@ai_rules_flutter++flutter+pub_deps__flutter//:flutter
+  BOTH @@ai_rules_flutter++flutter+pub_deps__freezed_annotation//:freezed_annotation
+  BOTH @@ai_rules_flutter++flutter+pub_deps__get_it//:get_it
+  BOTH @@ai_rules_flutter++flutter+pub_deps__http_parser//:http_parser
+  BOTH @@ai_rules_flutter++flutter+pub_deps__injectable//:injectable
+  BOTH @@ai_rules_flutter++flutter+pub_deps__intl//:intl
+  BOTH @@ai_rules_flutter++flutter+pub_deps__json_annotation//:json_annotation
+  BOTH @@ai_rules_flutter++flutter+pub_deps__logging//:logging
+  BOTH @@ai_rules_flutter++flutter+pub_deps__matcher//:matcher
+  BOTH @@ai_rules_flutter++flutter+pub_deps__material_color_utilities//:material_color_utilities
+  BOTH @@ai_rules_flutter++flutter+pub_deps__meta//:meta
+  BOTH @@ai_rules_flutter++flutter+pub_deps__mime//:mime
+  BOTH @@ai_rules_flutter++flutter+pub_deps__path//:path
+  BOTH @@ai_rules_flutter++flutter+pub_deps__retrofit//:retrofit
+  BOTH @@ai_rules_flutter++flutter+pub_deps__scc__dio__dio_web_adapter//:merged
+  BOTH @@ai_rules_flutter++flutter+pub_deps__source_span//:source_span
+  BOTH @@ai_rules_flutter++flutter+pub_deps__stack_trace//:stack_trace
+  BOTH @@ai_rules_flutter++flutter+pub_deps__stream_channel//:stream_channel
+  BOTH @@ai_rules_flutter++flutter+pub_deps__string_scanner//:string_scanner
+  BOTH @@ai_rules_flutter++flutter+pub_deps__term_glyph//:term_glyph
+  BOTH @@ai_rules_flutter++flutter+pub_deps__test_api//:test_api
+  BOTH @@ai_rules_flutter++flutter+pub_deps__typed_data//:typed_data
+  BOTH @@ai_rules_flutter++flutter+pub_deps__vector_math//:vector_math
+  BOTH @@ai_rules_flutter++flutter+pub_deps__vm_service//:vm_service
+  BOTH @@ai_rules_flutter++flutter+pub_deps__web//:web
+  BOTH @flutter_sky_engine//sky_engine:sky_engine
+
+## SDK repositories named per mnemonic (command line + inputs)
+DartAnalyze: ai_rules_flutter++flutter+flutter_darwin-arm64=645, ai_rules_flutter++flutter+flutter_sky_engine=513, dart-sdk=645
+DartAnalyzerSdkSummary: ai_rules_flutter++flutter+flutter_darwin-arm64=2, ai_rules_flutter++flutter+flutter_sky_engine=2, dart-sdk=2
+DartAnalyzerSummary: ai_rules_flutter++flutter+flutter_darwin-arm64=281, ai_rules_flutter++flutter+flutter_sky_engine=164, dart-sdk=281
+DartCompile: ai_rules_flutter++flutter+flutter_darwin-arm64=10, dart-sdk=10
+DartFix: ai_rules_flutter++flutter+flutter_darwin-arm64=646, ai_rules_flutter++flutter+flutter_sky_engine=460, dart-sdk=646
+DartFormat: ai_rules_flutter++flutter+flutter_darwin-arm64=474, dart-sdk=474
+DartImportCheck: ai_rules_flutter++flutter+flutter_darwin-arm64=683, dart-sdk=683
+DartKernel: ai_rules_flutter++flutter+flutter_darwin-arm64=934, ai_rules_flutter++flutter+flutter_sky_engine=3, dart-sdk=934
+DartKernelLink: ai_rules_flutter++flutter+flutter_darwin-arm64=504, dart-sdk=504
+DartModuleCompilerKernel: ai_rules_dart++dart+dart_module_compiler_3_13_5=2, ai_rules_flutter++flutter+flutter_darwin-arm64=2, dart-sdk=2
+DartModuleCompilerSnapshot: ai_rules_flutter++flutter+flutter_darwin-arm64=2, dart-sdk=2
+DartPatchSnapshot: ai_rules_flutter++flutter+flutter_darwin-arm64=5, dart-sdk=5
+DartTestRunnerSnapshot: ai_rules_flutter++flutter+flutter_darwin-arm64=1, dart-sdk=1
+FlutterAssets: ai_rules_flutter++flutter+flutter_assets_tool=343, ai_rules_flutter++flutter+flutter_darwin-arm64=343, ai_rules_flutter++flutter+flutter_material_fonts=343, ai_rules_flutter++flutter+flutter_sky_engine=343, dart-sdk=343
+FlutterAssetsToolKernel: ai_rules_flutter++flutter+flutter_assets_tool=2, ai_rules_flutter++flutter+flutter_darwin-arm64=2, dart-sdk=2
+FlutterAssetsToolSnapshot: ai_rules_flutter++flutter+flutter_darwin-arm64=2, dart-sdk=2
+
+any "3.14" or "3_14" in any command line or inputs: 0 action(s)

@@ -1,8 +1,8 @@
 #!/bin/bash
 # T-0093-AC4 (gate f) and AC2 evidence.
-W=<home>/projects/flutter/mini-client/.claude/worktrees/agent-a6776df9002928839
+W=${MC_WORKTREE:?}
 E=$W/documents/evidence/T-0093
-san() { sed -E 's#<home>/ ]+/#<home>/#g; s#/private/tmp/[^ ]*#<tmp>#g; s#/tmp/mc-T-0093[^ ]*#<tmp>#g'; }
+san() { sed -E 's#/Users/[^/ ]+/#<home>/#g; s#/private/tmp/[^ ]*#<tmp>#g; s#/tmp/mc-T-0093[^ ]*#<tmp>#g'; }
 for f in "$E"/e2e/*.log "$E"/e2e/e2e-summary.md; do [[ -f "$f" ]] && { san < "$f" > "$f.tmp" && mv "$f.tmp" "$f"; }; done
 san < /tmp/mc-T-0093-e2e.log > "$E/e2e/run.log"
 cp /tmp/mc-T-0093-simctl-before.txt "$E/e2e/simctl-list-before.txt"; cp /tmp/mc-T-0093-simctl-after.txt "$E/e2e/simctl-list-after.txt"
@@ -29,4 +29,4 @@ cd "$W" || exit 1
 } > "$E/T-0093-AC2_rules_fork.txt"
 cat "$E/T-0093-AC2_rules_fork.txt" | grep -E 'exit=|queue empty|url tag|present'
 cat "$E/e2e/simctl-diff.txt"
-grep -rl '/Users/[a-z]' "$E" | head -3   # no personal paths left
+grep -rl "/Users/$(id -un)" "$E" | head -3   # no personal paths left

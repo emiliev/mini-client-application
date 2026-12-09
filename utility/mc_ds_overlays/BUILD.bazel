@@ -36,7 +36,7 @@ _DATA = ["//utility/mc_ds_theme:fonts"]
 flutter_test(
     name = "overlays_test",
     size = "small",
-    data = _DATA,
+    # No fonts: it passes without them (T-0094 OPT 2); the goldens keep them.
     language_version = _LANG,
     main = "test/overlays_test.dart",
     package_name = "mc_ds_overlays",

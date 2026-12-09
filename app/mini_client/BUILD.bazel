@@ -80,10 +80,6 @@ flutter_test(
     size = "small",
     package_name = _PKG,
     language_version = _LANG,
-    data = [
-        "//utility/mc_ds_theme:fonts",
-        "//utility/mc_fixtures_media:asset_files",
-    ],
     main = "test/links_after_flow_test.dart",
     deps = _RUNTIME_DEPS + [
         ":mini_client_lib",
@@ -99,10 +95,6 @@ flutter_test(
     size = "small",
     package_name = _PKG,
     language_version = _LANG,
-    data = [
-        "//utility/mc_ds_theme:fonts",
-        "//utility/mc_fixtures_media:asset_files",
-    ],
     main = "test/comic_route_test.dart",
     deps = _RUNTIME_DEPS + [
         ":mini_client_lib",
@@ -118,10 +110,6 @@ flutter_test(
     size = "small",
     package_name = _PKG,
     language_version = _LANG,
-    data = [
-        "//utility/mc_ds_theme:fonts",
-        "//utility/mc_fixtures_media:asset_files",
-    ],
     main = "test/search_route_test.dart",
     deps = _RUNTIME_DEPS + [
         ":mini_client_lib",
@@ -140,10 +128,6 @@ flutter_test(
     size = "small",
     package_name = _PKG,
     language_version = _LANG,
-    data = [
-        "//utility/mc_ds_theme:fonts",
-        "//utility/mc_fixtures_media:asset_files",
-    ],
     main = "test/characters_search_route_test.dart",
     deps = _RUNTIME_DEPS + [
         ":mini_client_lib",
@@ -162,10 +146,6 @@ flutter_test(
     size = "small",
     package_name = _PKG,
     language_version = _LANG,
-    data = [
-        "//utility/mc_ds_theme:fonts",
-        "//utility/mc_fixtures_media:asset_files",
-    ],
     main = "test/reading_list_route_test.dart",
     deps = _RUNTIME_DEPS + [
         ":mini_client_lib",
@@ -184,10 +164,6 @@ flutter_test(
     size = "small",
     package_name = _PKG,
     language_version = _LANG,
-    data = [
-        "//utility/mc_ds_theme:fonts",
-        "//utility/mc_fixtures_media:asset_files",
-    ],
     main = "test/sign_in_guard_app_test.dart",
     deps = _RUNTIME_DEPS + [
         ":mini_client_lib",
@@ -204,10 +180,6 @@ flutter_test(
     size = "medium",
     package_name = _PKG,
     language_version = _LANG,
-    data = [
-        "//utility/mc_ds_theme:fonts",
-        "//utility/mc_fixtures_media:asset_files",
-    ],
     main = "test/deep_link_back_stack_test.dart",
     deps = _RUNTIME_DEPS + [
         ":mini_client_lib",
@@ -225,10 +197,6 @@ flutter_test(
     size = "small",
     package_name = _PKG,
     language_version = _LANG,
-    data = [
-        "//utility/mc_ds_theme:fonts",
-        "//utility/mc_fixtures_media:asset_files",
-    ],
     main = "test/store_route_test.dart",
     deps = _RUNTIME_DEPS + [
         ":mini_client_lib",
@@ -245,10 +213,6 @@ flutter_test(
     size = "small",
     package_name = _PKG,
     language_version = _LANG,
-    data = [
-        "//utility/mc_ds_theme:fonts",
-        "//utility/mc_fixtures_media:asset_files",
-    ],
     main = "test/trivia_route_test.dart",
     deps = _RUNTIME_DEPS + [
         ":mini_client_lib",
@@ -271,7 +235,6 @@ flutter_test(
     language_version = _LANG,
     data = [
         "//utility/mc_ds_theme:fonts",
-        "//utility/mc_fixtures_media:asset_files",
     ],
     main = "test/catalogue_test.dart",
     deps = _RUNTIME_DEPS + [
@@ -289,10 +252,6 @@ flutter_test(
     size = "small",
     package_name = _PKG,
     language_version = _LANG,
-    data = [
-        "//utility/mc_ds_theme:fonts",
-        "//utility/mc_fixtures_media:asset_files",
-    ],
     main = "test/settings_route_test.dart",
     deps = _RUNTIME_DEPS + [
         ":mini_client_lib",
@@ -310,10 +269,6 @@ flutter_test(
     size = "medium",
     package_name = _PKG,
     language_version = _LANG,
-    data = [
-        "//utility/mc_ds_theme:fonts",
-        "//utility/mc_fixtures_media:asset_files",
-    ],
     main = "test/not_found_test.dart",
     deps = _RUNTIME_DEPS + [
         ":mini_client_lib",
@@ -329,10 +284,6 @@ flutter_test(
     size = "small",
     package_name = _PKG,
     language_version = _LANG,
-    data = [
-        "//utility/mc_ds_theme:fonts",
-        "//utility/mc_fixtures_media:asset_files",
-    ],
     main = "test/analytics_screens_test.dart",
     deps = _RUNTIME_DEPS + [
         ":mini_client_lib",
@@ -349,7 +300,6 @@ flutter_test(
 # test container (the session's backend harness and analytics sink).
 mc_bdd_tests(
     name = "bdd_test",
-    data = ["//utility/mc_fixtures_media:asset_files"],
     features = glob(["test/feature/*.feature"]),
     language_version = _LANG,
     lib = ":mini_client_lib",

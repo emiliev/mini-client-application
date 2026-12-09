@@ -33,10 +33,8 @@ _TEST_DEPS = _DEPS + [
 [flutter_test(
     name = t,
     size = "small",
-    data = [
-        "//utility/mc_ds_theme:fonts",
-        "//utility/mc_fixtures_media:asset_files",
-    ],
+    # image_test loads the bundled images; neither needs the fonts (T-0094 OPT 2).
+    data = ["//utility/mc_fixtures_media:asset_files"] if t == "image_test" else [],
     language_version = _LANG,
     main = "test/%s.dart" % t,
     package_name = "mc_ds_media",

@@ -19,14 +19,15 @@ common --lockfile_mode=update
 build  --incompatible_strict_action_env
 common --disk_cache=~/.cache/mc-bazel/disk          # shared across fleet worktrees (P5 C9 accepted)
 common --repository_cache=~/.cache/mc-bazel/repo
-# Analysis + format [rules_dart §13]. The aspect is attached once, for every
-# command that inherits `build`, so `test --config=lint` can't add it twice
-# (Bazel refuses a duplicate aspect). It creates actions only when its output
-# groups are requested: under `--config=lint` (CI gate 3, the TL merge gate's
-# lint step), which covers every target, tests included. `bazel test` alone no
-# longer runs it (T-0094: 1,199 of 4,454 spawns of a clean `test //...`); for
-# both in one invocation: `bazel test --config=lint //...`.
-build --aspects=@rules_dart//dart:analyze.bzl%dart_analyze
+# Analysis + format [rules_dart §13], under `--config=lint` only (CI gate 3,
+# the TL merge gate's lint step), which covers every target, tests included.
+# The aspect is attached there and nowhere else: attached at all, it builds the
+# analyzer summaries of the target's closure through its `default` output group
+# even when no analysis is requested (T-0094: 285 spawns of a clean
+# `test //...`, read by nothing). `test` inherits `build:lint`, so
+# `bazel test --config=lint //...` runs both in one invocation with the aspect
+# attached once (Bazel refuses a duplicate aspect).
+build:lint    --aspects=@rules_dart//dart:analyze.bzl%dart_analyze
 common --@rules_dart//dart:analysis_config=//:analysis_config
 # T-0095 (U-0007): every pubspec-less `flutter_test` runs with one shared asset tree (`//:test_assets`)
 # instead of bundling its own (343 FlutterAssets -> 1). The flag exists only with rules patch queue
@@ -50,6 +51,10 @@ build:budget16 --local_resources=memory=9000 --local_resources=cpu=14 --jobs=14
 build:budget16 --worker_max_instances=DartKernel=2              # singleplex kernel workers
 build:budget16 --worker_max_multiplex_instances=DartKernel=4    # rules_dart multiplex kernel workers
 build:budget16 --worker_max_instances=DartKernelBig=1           # modules of >= 2,048 sources (rules_dart >= 0.43; none here yet)
+# No multiplex twin for DartKernelBig: at rules_dart 0.44.0 the module compile (DartKernel and DartKernelBig,
+# dart/private/dart_kernel.bzl `kernel_module_action`) declares only supports-workers, "Not multiplexed: the
+# front end compiles one module at a time", and no rules_dart or rules_flutter action sets
+# supports-multiplex-workers. So the DartKernel multiplex cap above is inert too (P4 owns that value; T-0093).
 build:budget16 --worker_max_instances=DartAnalyzerSummary=2
 build:budget16 --worker_max_instances=DartAnalyze=2 --worker_max_instances=DartKernelLink=1
 build:budget16 --worker_max_instances=FlutterKernelCompile=1
