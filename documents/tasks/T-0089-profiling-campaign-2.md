@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress: phase 1 and step 0 merged (`802f0ee0`); **phase 2 (timed windows) started 2026-12-04 23:15** |
+| Status | Closed 2026-12-09: the harness (phase 1, step 0) is merged and one timed window ran (F-0089); the PO redirected the remaining work to test speed only (T-0094). Run-time memory and the dev session are parked |
 | Owner | crew: Engineer (Opus, worktree) for the harness and the runtime measurements; the Tech Lead opens the timed windows |
 | Verification | ADR-0015: `/code-review`, TL merge gates (harness unit tests). The numbers are evidence |
 | Branch | `fleet/T-0089-profiling-campaign-2` (not created yet) |
@@ -217,3 +217,9 @@ The PO: "Complete wave 5, then bump rules to latest available version. Then stop
 - Integrity checks passed: only `tool/perf/` and `documents/` changed; no test removed or skipped; no personal paths.
 - The TL merged `--no-ff` (`802f0ee0`). `tool/checks/tl_merge_gates.sh` on the merge result: every gate passes, 500/500, the `tool/perf` suite (169 tests) included; the tree is clean and HEAD did not move.
 - **Phase 2 is run by the TL** from a dedicated worktree of `origin/main` that nothing else touches, on AC with the lid open: `OLD` = `f676eb0b`, `NEW` = `f35ec4eb`, the bounds `old-pins-f676eb0.json` and `new-pins-f35ec4e.json`. Arm T is `--config=budget16` as each tree ships it; the caps differ between the trees, and every arm T table says so.
+
+## Phase 2 as far as it got, and the redirect (TL, 2026-12-09)
+- **Window 1** (2026-12-04 23:13 to 2026-12-05 01:08, AC, a dedicated worktree, nothing contaminated): clean builds, `OLD` `f676eb0b` against `NEW` `f35ec4eb`, 2 ABBA pairs each, for B1 (arms D and T), B2 and B4 (arms D and T). Results in F-0089 §Old rules against new rules: the app build 0.57× and lint 0.53× the old wall time, the device build unchanged, peak memory about 0.7×.
+- The B3 half of the window was killed by the 2-hour job limit: the first half took 115 minutes where 50 were estimated. A clean pair costs about 10 minutes of wall-clock time, because the cool-down and the quiet-machine wait dominate.
+- Windows 2 and 3 (edits and null builds; app memory and the dev session) did not run.
+- **PO, 2026-12-09:** update the rules, then "focus entirely on bazel test profiling". T-0093 does the update; T-0094 takes the test build. AC4 (app memory at run time) and AC5 (the dev session) are parked with their tooling merged and proven; Q-016 stays open.

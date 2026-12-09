@@ -160,3 +160,20 @@ With four sizes over a 1.6× range in package count:
 
 - The app build's wall-time exponent over five sizes is about 0.5, as before. Memory is still flat.
 - **Not measured at 124 packages:** B2, B3 (both arms) and B4. They are pending an AC window; the next full point will be taken after wave 5 instead of repeating this size.
+
+
+## Old rules against new rules, same tree, interleaved (2026-12-04/05)
+The first controlled comparison: `OLD` = `f676eb0b` (`ai_rules_dart` v0.28.3, `ai_rules_flutter` v0.30.2) against `NEW` = `f35ec4eb` (`rules_dart-v0.38.0`, `rules_flutter-v0.42.0`), both the 144-package, 84-feature tree with committed generated code. Run `20261204T2315-ab-clean1`: ABBA order, 2 pairs per cell, each build from a private clone with the built commit recorded, a fresh output base and server per build, no disk cache, AC power, an exclusive window, nothing contaminated.
+
+| Clean build | Wall s, old → new | Ratio | Peak Σfootprint GiB, old → new | CPU s, old → new | Spawns, old → new |
+|---|---|---|---|---|---|
+| B1 sim app, arm D | 64.0, 62.8 → 35.6, 36.2 | **0.57** | 3.9 → 2.9, 2.6 | 466, 444 → 308, 292 | 672 → 516 |
+| B1 sim app, arm T | 76.3, 77.0 → 38.1, 38.7 | **0.50** | 2.8 → 2.3, 2.7 | 397, 408 → 297, 301 | 672 → 516 |
+| B2 device `App.framework`, arm D | 24.3, 23.5 → 24.3, 23.6 | 1.00 | 2.4, 2.5 → 1.8, 1.7 | 70 → 63, 65 | 316 → 154 |
+| B4 lint, arm D | 126.3, 128.7 → 68.0, 67.3 | **0.53** | 11.8, 10.1 → 7.5, 7.4 | 1,098, 1,087 → 588, 582 | 4,476 → 4,299 |
+| B4 lint, arm T | 138.4, 138.0 → 77.7, 74.6 | **0.55** | 5.2, 5.1 → 4.6, 4.4 | 746, 722 → 502, 513 | 4,476 → 4,299 |
+
+- The new rules roughly halve the clean time of the debug app build and of lint, with a third less peak memory. The device (AOT) build's time is unchanged; its peak is lower.
+- Arm T is `--config=budget16` as each tree ships it, and the caps differ between the trees (T-0089 step 0), so the arm T rows compare "the capped configuration each tree ships".
+- **Not measured:** the test build (B3). Its window (`ab-clean2`) was cut off by the 2-hour limit of a background job: the first window took 115 minutes where 50 were estimated, because every clean build pays the cool-down and the wait for a quiet machine. The edit, null-build, run-time and dev-session cells did not run either.
+- The PO redirected the work on 2026-12-09 to **the rules update and then test speed only** (T-0093, T-0094). The B3 comparison is taken up there, against the newest rules.
