@@ -4,7 +4,7 @@
 - **Date:** 2026-12-09
 - **Branch / commit verified:** `fleet/T-0095-rules-test-perf-patches` @ `7e2f7317` (contains `origin/main` `7b8921fb`, the baseline). The engineer's later fix round (draft texts, a `.bazelrc` comment, an `aquery` check, a finding) is **not** verified here; the TL says it does not touch the queue patch's functional hunks.
 - **Simulator:** none needed, none created.
-- **Verdict:** _in progress_ (filled in at the end)
+- **Verdict:** **PASS** for `7e2f7317`. No defect in the build or in test behaviour; four low findings (wrong sentence, weak spot, hygiene of older drafts), listed under "Issues found".
 
 ## Method
 - Three private exports (`git archive`), each on its own output base, never the worktree:
@@ -13,7 +13,8 @@
   - `<scratch>/U` = `7e2f7317` with the line `common --@rules_flutter//flutter:test_assets=//:test_assets` **deleted from `.bazelrc`** in the private copy (patch in the queue, `//:test_assets` still declared, flag at its default). "Wiring off" below always means this copy.
 - Upstream: a fresh read-only clone of `https://github.com/Mivr/ai_rules_dart` at `rules_flutter-v0.49.0` / `rules_dart-v0.44.0`, and the release archives downloaded from the URLs in `MODULE.bazel`.
 - Counts come from `--execution_log_json_file` (spawns by mnemonic) and `--build_event_json_file` (test results), with a small counter of my own; not from the console summary.
-- B3 flags for every `test //...`: `--build_tests_only --test_tag_filters=-ios_integration,-app //...`, plus `--keep_going --nocache_test_results --disk_cache=` and `--lockfile_mode=error`.
+- B3 flags for every `test //...`: `--build_tests_only --test_tag_filters=-ios_integration,-app //...`, plus `--keep_going --disk_cache= --lockfile_mode=error`; the two clean runs also with `--nocache_test_results`, the edit runs without it (so an executed test is one whose inputs changed).
+- Machine: shared, but quiet enough while I ran (a clean `test //...` took 2 to 2.5 minutes). No timing is a result.
 
 ## Results per item
 
@@ -122,6 +123,15 @@ The engineer's 3,591 → 3,249 and `FlutterAssets` 343 → 1 reproduce exactly; 
 
 E11 (measured by me, item 5): wiring off 235 (`FlutterAssets` 219, `TestRunner` 16), wiring on 16 (`TestRunner` 16); the same after the revert. Matches the engineer's 235 → 16. **Item 7: PASS.**
 
+### 8. The fork tests are real — PASS
+Checkouts: fresh clones of upstream, detached at `rules_flutter-v0.49.0`; "patched" = the U-0007 patch applied with `git am` (file-for-file the queue patch, item 10). Local, uncommitted U-0006 settings in each (as the engineer did): `dart.toolchain(dart_version = "3.13.5")` in `rules_flutter/MODULE.bazel`, `--repo_env=RULES_DART_TOOLS=source` and `--lockfile_mode=update` in its `.bazelrc`. Own output base each.
+- **Patched, `//flutter/tests:test_assets_flag_test`:** 4 of 4 pass (`_default`, `_own_tree`, `_shared_rule`, `_shared_tree`).
+- **Functional hunk reverted, tests kept** (`if shared != None and not _owns_bundle_inputs(...)` made never true): `_shared_tree` **fails** ("a test the shared tree serves must register no FlutterAssets", "the test must run with the shared tree", "FLUTTER_TEST_ASSETS must name the shared tree"); the other 3 pass ([fork-tests-functional-hunk-reverted.txt](fork-tests-functional-hunk-reverted.txt)).
+- **Extra, the adversarial test:** with the exemption dropped (`if shared != None:`, every test takes the shared tree), `_own_tree` **fails** ("a test with a tree of its own must bundle it (Expected "1", but got "0")"). So the test that guards the dangerous case is real too.
+  - These two mutants ran on a `git archive` export of the tag (which lacks the `export-ignore`d `tests/` and `e2e/` trees); the 4 analysis tests do not need those.
+- **`//flutter/tests:all`, BEP per target** ([release](fork-tests-release.status.txt), [patched](fork-tests-patched.status.txt)): release 1,261 targets: 1,240 PASSED, 21 SKIPPED; patched 1,265: 1,244 PASSED, 21 SKIPPED. The diff of the two status lists is exactly the 4 new `test_assets_flag_test_*` targets (PASSED); every other target has the same status, the same 21 skipped. Matches the engineer's 1,244 / 21.
+  - A first attempt on a `git archive` export failed at target-pattern parsing (`no such package 'tests/rules_testing'`, an `export-ignore`d directory); that was my checkout, not the patch, and is why the run above uses real clones.
+
 ### 9. Rollback — PASS, with one wrong sentence (low)
 - **Patch out of the queue, `.bazelrc` line and `//:test_assets` kept** (private copy: the patch file deleted and its `MODULE.bazel` entry removed):
   - `bazel build //utility/mc_ds_cards:card_test`: exit 2, `ERROR: @rules_flutter//flutter:test_assets :: Error loading option @rules_flutter//flutter:test_assets: no such target '@@ai_rules_flutter+//flutter:test_assets'`. Loud, at option loading, as claimed. `cquery` fails the same way (exit 2).
@@ -148,3 +158,26 @@ Grep over the 40 files in `U-0004*` … `U-0012*` and every `*.patch` under `doc
   - author lines of older drafts: `U-0001/…0001-*.patch`, `U-D-bdd`, `U-D-injectable`, `U-D-retrofit` (`mini-client fleet <noreply@example.invalid>`), and `U-0003/…0004-*.patch` (`mini-client fleet <fleet@localhost>`, a host-style address);
   - the internal cover sheets `U-0006/README.md`, `U-0007/README.md`, `U-0009/README.md`: "mini-client", task and question numbers. These are our index pages, not the filed text, but the brief's rule covers the folder.
 - Host name and user name: none.
+
+## Acceptance criteria (the parts this patch carries)
+| AC | Scenario (short) | Evidence | Really asserted? | Result |
+|---|---|---|---|---|
+| T-0095-AC1 (candidate 1) | root cause, patch, correctness evidence, before/after counts | items 1 to 8 | yes: counts and the JUnit set measured independently; the fork tests fail on both mutants | PASS |
+| T-0095-AC4 (U-0007, U-0008, U-0009 part) | draft ready to file, no personal data | item 10 | yes for this task's drafts; see issue 4 for older drafts and cover sheets | PASS (low findings) |
+
+## Test-integrity audit
+- Tests deleted, skipped or weakened: none (the repository's test set is 500 targets / 5,592 cases before and after; the fork's set only gains the 4 new tests).
+- Lint suppressions added: none in the diff.
+- Golden files updated: none.
+
+## Issues found
+1. **(low, wrong sentence)** "If the patch leaves the queue while the line stays, every command fails at option loading" (task log) and the `.bazelrc` comment "without it Bazel fails: unknown flag": `bazel query <one target>` exits 0 in that state. `build`, `test`, `cquery` and `query //...` fail loudly (item 9). Reproduce: delete the queue patch and its `MODULE.bazel` entry in a copy, run `tool/bazelw query //utility/mc_ds_cards:card_test`.
+2. **(low, weak spot, documented)** The exemption does not cover `NOTICES`: a future pubspec-less test whose `deps` reach a licence-bearing package outside `//:test_assets`' closure would silently lose that name from its `NOTICES`. Today no test does (2 distinct trees before, the shared one is their superset; item 3), nothing reads `NOTICES`, and the patch's README states the behaviour. A cheap guard, if wanted: a check that the shared tree's `NOTICES` contains every test closure's packages.
+3. **(low, info)** With the flag off, 343 `RepoMappingManifest` action keys differ from the baseline (the test rule gained an attribute into `@rules_flutter`), though the written `.repo_mapping` files are byte-identical. No effect on test inputs; "the action graph is unchanged" holds for commands, inputs and outputs, not for those 343 keys.
+4. **(low, hygiene, mostly not this task)** In the draft folders: author lines naming the repository in older patches (`U-0001`, `U-D-bdd`, `U-D-injectable`, `U-D-retrofit`: `mini-client fleet <noreply@example.invalid>`; `U-0003`: `mini-client fleet <fleet@localhost>`, a host-style address); `noreply@anthropic.com` in `U-D-retrofit`'s `Co-Authored-By`; the cover sheets `U-0006/README.md`, `U-0007/README.md`, `U-0009/README.md` name the repository and internal numbers. Every text meant for filing (`issue.md`, `pr.md`, `repro/run.sh`, the three PR patches) is clean. Already reported by the TL and not repeated here: U-0007's repro over-counts trees when one directory serves both runs.
+
+## Notes for the Tech Lead
+- **Measured by me:** clean `test //...` 3,591 (off) → 3,249 (on), `FlutterAssets` 343 → 1, every other mnemonic equal; E11 235 → 16, the same 16 test labels both ways, `FlutterAssets` 219 → 0; comment-only edit of `image_test.dart`: 5 spawns, 1 test; `//:test_assets` input edit: 1 bundle + 343 tests; 500/500 tests executed and passed on a fresh output base with no caches; JUnit 5,592 cases / 500 targets, identical to wiring off and to the engineer's `e48625ee` set; 343 bundles = 2 distinct trees (181 + 162), the shared one byte-identical to the 162-tree, the 181-tree differing only by the line `mocktail` in `NOTICES`; fork `//flutter/tests:all` 1,240 + 21 skipped (release) → 1,244 + 21 skipped (patched).
+- **Only read, not measured:** the first-baseline numbers on `e48625ee` (3,878, E01 50, E03 660, E11 393) and the timing share (`FlutterAssets` 12 % of spawn time).
+- **Not checked:** timings (yours, A/B); E01 and E03 (controls; not in my brief); the TL merge gates other than `--lockfile_mode=error` and `rules_fork.sh check` (lint, `mc_arch_check`, format, `gen.sh --check`, `ci.sh`); `--config=ci` (`--worker_sandboxing`); a 20-run flake check (no new test target); F-0095's `discovery_search:bdd_test` flake (did not occur in my runs, so nothing to compare against the baseline); the U-0008 and U-0009 repros (only their `git am`); Android; the engineer's fix round on top of `7e2f7317`.
+- The repo-side condition holds for all 343 tests today. If a test ever gains a `pubspec`, it silently goes back to its own bundle (correct, but one more `FlutterAssets`); `aquery 'mnemonic("FlutterAssets", deps(tests(//...)))' = 1` is the check that notices.
