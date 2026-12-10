@@ -5,7 +5,9 @@ import 'package:mc_di/mc_di.dart';
 import 'package:mc_feature_flow/testing.dart';
 import 'package:mc_fixtures_commerce/mc_fixtures_commerce.dart';
 import 'package:mc_fixtures_identity/mc_fixtures_identity.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/backend_harness.dart';
+import 'package:mc_test_utils/session.dart';
+import 'package:mc_test_utils/test_container.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:store_checkout/store_checkout.dart';
 

@@ -1,5 +1,5 @@
 import 'package:mc_mocked_backend/mc_mocked_backend.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/backend_harness.dart';
 
 /// `GET /v1/greeting` answers one greeting.
 class GreetingDomain implements MockDomain {

@@ -1,12 +1,120 @@
 # T-0026 (P5-01): the test harness. Test-only: production packages never
 # depend on it.
+#
+# T-0094 OPT 3: one target per library, along the harness's seams, so a test
+# depends on the ones it imports and an edit to one re-runs only their
+# importers. `:session` (mcTestWidgets) is the hub: it needs the backend
+# harness, the mocks, the flags and the fonts. The DI test container and
+# initFlow sit above it, the golden harness beside it. The barrel
+# `:mc_test_utils` exports them all and no test depends on it.
 load("@rules_flutter//flutter:defs.bzl", "flutter_library", "flutter_test")
 
 package(default_visibility = ["//visibility:public"])
 
 _LANG = "3.13"
 
-_DEPS = [
+# Every library, with what it imports.
+_LIBS = {
+    "backend_harness": [
+        "//utility/mc_mocked_backend",
+        "@pub_deps//:dio",
+        "@pub_deps//:flutter_test",
+    ],
+    "fixture_assets": [
+        "@pub_deps//:flutter",
+        "@pub_deps//:flutter_test",
+    ],
+    "fonts": [
+        "//utility/mc_ds_tokens",
+        "@pub_deps//:flutter",
+    ],
+    "golden": [
+        ":fixture_assets",
+        ":fonts",
+        "//utility/mc_ds_theme",
+        "//utility/mc_ds_tokens",
+        "@pub_deps//:flutter",
+        "@pub_deps//:flutter_test",
+    ],
+    "init_flow": [
+        ":session",
+        ":test_container",
+        "//utility/mc_ds_theme",
+        "@pub_deps//:flutter",
+        "@pub_deps//:flutter_localizations",
+        "@pub_deps//:flutter_test",
+    ],
+    "mocks": [
+        "//utility/mc_monitoring",
+    ],
+    "session": [
+        ":backend_harness",
+        ":fonts",
+        ":mocks",
+        ":test_flags",
+        "//utility/mc_analytics",
+        "//utility/mc_di",
+        "//utility/mc_ds_tokens",
+        "@pub_deps//:flutter",
+        "@pub_deps//:flutter_test",
+    ],
+    "test_container": [
+        ":session",
+        "//utility/mc_analytics",
+        "//utility/mc_api_auth",
+        "//utility/mc_api_client",
+        "//utility/mc_appearance",
+        "//utility/mc_config",
+        "//utility/mc_di",
+        "//utility/mc_event_bus",
+        "//utility/mc_feature_flags",
+        "//utility/mc_formatters",
+        "//utility/mc_mocked_backend",
+        "//utility/mc_monitoring",
+        "//utility/mc_session",
+        "//utility/mc_storage",
+        "@pub_deps//:dio",
+        "@pub_deps//:get_it",
+    ],
+    "test_flags": [
+        "//utility/mc_feature_flags",
+    ],
+}
+
+_FILES = glob(["lib/*.dart"], exclude = ["lib/mc_test_utils.dart"])
+
+# A new library needs an entry above; a stale entry fails too.
+_UNLISTED = [f for f in _FILES if f[len("lib/"):-len(".dart")] not in _LIBS]
+
+_MISSING = [n for n in _LIBS if "lib/%s.dart" % n not in _FILES]
+
+[fail("%s: not in _LIBS of utility/mc_test_utils/BUILD.bazel" % f) for f in _UNLISTED]
+
+[fail("lib/%s.dart: listed in _LIBS but missing" % n) for n in _MISSING]
+
+[flutter_library(
+    name = name,
+    testonly = True,
+    srcs = ["lib/%s.dart" % name],
+    data = ["pubspec.yaml"],
+    language_version = _LANG,
+    package_name = "mc_test_utils",
+    deps = deps,
+) for name, deps in _LIBS.items()]
+
+# The barrel: every library, for code that wants them all. No test depends on
+# it.
+flutter_library(
+    name = "mc_test_utils",
+    testonly = True,
+    srcs = ["lib/mc_test_utils.dart"],
+    data = ["pubspec.yaml"],
+    language_version = _LANG,
+    package_name = "mc_test_utils",
+    deps = [":" + n for n in _LIBS],
+)
+
+_TEST_DEPS = [
     "//utility/mc_analytics",
     "//utility/mc_api_auth",
     "//utility/mc_api_client",
@@ -17,6 +125,8 @@ _DEPS = [
     "//utility/mc_ds_tokens",
     "//utility/mc_event_bus",
     "//utility/mc_feature_flags",
+    "//utility/mc_feature_flow",
+    "//utility/mc_fixtures_identity",
     "//utility/mc_formatters",
     "//utility/mc_mocked_backend",
     "//utility/mc_monitoring",
@@ -29,22 +139,6 @@ _DEPS = [
     "@pub_deps//:get_it",
 ]
 
-flutter_library(
-    name = "mc_test_utils",
-    testonly = True,
-    srcs = glob(["lib/**/*.dart"]),
-    data = ["pubspec.yaml"],
-    language_version = _LANG,
-    package_name = "mc_test_utils",
-    deps = _DEPS,
-)
-
-_TEST_DEPS = _DEPS + [
-    ":mc_test_utils",
-    "//utility/mc_feature_flow",
-    "//utility/mc_fixtures_identity",
-]
-
 [flutter_test(
     name = t,
     size = "small",
@@ -53,15 +147,15 @@ _TEST_DEPS = _DEPS + [
     language_version = _LANG,
     main = "test/%s.dart" % t,
     package_name = "mc_test_utils",
-    deps = _TEST_DEPS,
-) for t in [
-    "fonts_test",
-    "harness_test",
-    "isolation_test",
-    "init_flow_test",
-    "auth_container_test",
-    "formatters_container_test",
-    "flags_container_test",
+    deps = _TEST_DEPS + extra,
+) for t, extra in [
+    ("fonts_test", [":backend_harness", ":fonts"]),
+    ("harness_test", [":backend_harness", ":init_flow", ":mocks", ":session", ":test_container"]),
+    ("isolation_test", [":backend_harness", ":init_flow", ":session", ":test_container"]),
+    ("init_flow_test", [":backend_harness", ":init_flow", ":session"]),
+    ("auth_container_test", [":backend_harness", ":session", ":test_container"]),
+    ("formatters_container_test", [":backend_harness", ":session", ":test_container"]),
+    ("flags_container_test", [":backend_harness", ":session", ":test_container"]),
 ]]
 
 flutter_test(
@@ -73,5 +167,5 @@ flutter_test(
     package_name = "mc_test_utils",
     tags = ["golden"],
     target_compatible_with = ["@platforms//os:macos"],
-    deps = _TEST_DEPS,
+    deps = _TEST_DEPS + [":golden"],
 )

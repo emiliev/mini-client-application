@@ -44,7 +44,8 @@ flutter_library(
 _TEST_DEPS = _DEPS + [
     ":discovery_wiring",
     "//utility/mc_ds_theme",
-    "//utility/mc_test_utils",
+    "//utility/mc_test_utils:session",
+    "//utility/mc_test_utils:test_container",
     "@pub_deps//:flutter_test",
 ]
 

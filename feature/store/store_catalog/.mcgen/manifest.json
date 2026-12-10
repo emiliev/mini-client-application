@@ -117,15 +117,15 @@
       "ownership": "managed"
     },
     "test/feature/step/i_open_the_products_list.dart": {
-      "hash": "f81a716764f2165b5a433a76ec66d75f95d4c4fb5033f81b72d25cb8b599467d",
+      "hash": "429124499781f10baf56a23002f8c379128041ad4eb9f90c072834d440d70100",
       "ownership": "managed"
     },
     "test/feature/step/i_scroll_the_products_list_until_i_see.dart": {
-      "hash": "2ec2a21a6a00e6c7a445d5a9a041f04dc3d64356ba6c27322307184bafc9fc22",
+      "hash": "c4b48dff45e397bb59793fc8f96dcec70ad17912ee9660226beb522d9a1e282e",
       "ownership": "managed"
     },
     "test/feature/step/i_scroll_the_products_list_until_the_next_page_loads.dart": {
-      "hash": "0c514ab80b64db0bfa7c343ee159b5eda1145060be6d620ac54a85ab2e9db719",
+      "hash": "980df8caef2c9f539bad989d73ea83d48e959e282459c435d6109f6f94eb60b2",
       "ownership": "managed"
     },
     "test/feature/step/i_see_the_first_products_in_name_order_with_their_bundled_art.dart": {
@@ -161,7 +161,7 @@
       "ownership": "owned"
     },
     "test/flow_scope_test.dart": {
-      "hash": "b26c4ad592c61052d29e3d20ce24dc5d8f76cc5c5588a17fa321aa9b1fde41b2",
+      "hash": "4190e4627afa82fc0d48dd1ec5feb720796c7017dbffa5340fa050c75881cad9",
       "ownership": "managed"
     }
   },

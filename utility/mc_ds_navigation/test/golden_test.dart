@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mc_ds_buttons/mc_ds_buttons.dart';
 import 'package:mc_ds_navigation/mc_ds_navigation.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/golden.dart';
 
 const _long =
     'A very long page title that keeps going well past the width of any phone';

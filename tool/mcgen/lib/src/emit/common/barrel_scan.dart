@@ -25,8 +25,9 @@ final List<RegExp> _decls = [
   RegExp(r'^extension\s+(\w+)\s+on\b', multiLine: true),
   RegExp(r'^typedef\s+(\w+)', multiLine: true),
   // Functions and getters: a return type, then the name and `(`, `<` or get.
+  // Not a variable (`final Map<K, V> _x = ...` would give `Map`; T-0094).
   RegExp(
-    r'^[A-Za-z_$][\w$<>?, .]*?\s+(?:get\s+)?(\w+)\s*[(<]',
+    r'^(?!(?:final|const|var|late)\s)[A-Za-z_$][\w$<>?, .]*?\s+(?:get\s+)?(\w+)\s*[(<]',
     multiLine: true,
   ),
   RegExp(r'^[A-Za-z_$][\w$<>?, .]*?\s+get\s+(\w+)', multiLine: true),

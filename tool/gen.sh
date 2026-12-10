@@ -43,4 +43,39 @@ resolve "$ROOT/tool/build_runner_overlay"
 resolve "$ROOT/tool/build_runner_overlay/injectable"
 resolve "$ROOT/tool/gen"
 
-exec "${DART[@]}" --packages="$ROOT/tool/gen/.dart_tool/package_config.json" "$ROOT/tool/gen/bin/gen.dart" "$@"
+rc=0
+"${DART[@]}" --packages="$ROOT/tool/gen/.dart_tool/package_config.json" "$ROOT/tool/gen/bin/gen.dart" "$@" || rc=$?
+
+# T-0094 OPT 3: a BDD suite depends on the shared steps and test utilities its
+# generated tests import, and buildgen derives those deps from them. So after
+# generating, bring the BUILD files buildgen owns (feature packages, generated
+# wiring groups) up to date; with --check, fail when one is stale. A
+# hand-written BUILD file is checked by gen itself (MISSING_DEP lines).
+# MC_GEN_NO_BUILDGEN=1 skips this (the mcgen tests' throwaway workspaces).
+check=0; scaffold=0; all=0; since=0; dirs=()
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --check) check=1 ;;
+    --scaffold) scaffold=1 ;;
+    --all) all=1 ;;
+    --since) since=1; shift ;;
+    --jobs) shift ;;
+    -*) ;;
+    *) dirs+=("$1") ;;
+  esac
+  shift
+done
+if [[ $rc -eq 0 && $scaffold -eq 0 && -z "${MC_GEN_NO_BUILDGEN:-}" && -d "$ROOT/tool/mcgen" ]]; then
+  resolve "$ROOT/tool/mcgen"
+  bg=(buildgen --root "$ROOT")
+  [[ $check -eq 1 ]] && bg+=(--check)
+  # --all and --since may touch any package: all of buildgen's files.
+  if [[ $all -eq 0 && $since -eq 0 ]]; then
+    for d in ${dirs[@]+"${dirs[@]}"}; do bg+=("$ROOT/${d#"$ROOT"/}"); done
+  fi
+  (cd "$ROOT/tool/mcgen" && "${DART[@]}" run bin/mcgen.dart "${bg[@]}") || rc=$?
+  if [[ $rc -ne 0 && $check -eq 1 ]]; then
+    echo "tool/gen.sh: a BUILD file buildgen owns is stale; run tool/gen.sh ${dirs[*]+"${dirs[*]}"} (it runs mcgen buildgen)" >&2
+  fi
+fi
+exit $rc

@@ -70,7 +70,7 @@
       "ownership": "owned"
     },
     "test/feature/step/i_open_the_appearance_settings.dart": {
-      "hash": "9778a24543c5eb59453af417628be33d4bf1ba621f5540f172a58dbb37a2fa31",
+      "hash": "d45512a174cc3b16141bc09075fc281e1c5e70aa410263a3e058ced74c30135c",
       "ownership": "managed"
     },
     "test/feature/step/i_scroll_through_the_settings.dart": {
@@ -86,19 +86,19 @@
       "ownership": "owned"
     },
     "test/feature/step/signing_in_fails.dart": {
-      "hash": "686aa5e025b5429ce6ca96283f3342cbde7c1b33d6285d71517e47ec9c356c34",
+      "hash": "f187af809361ce3a8a677ec69f09c808eeb1f6dc1eb5d78901a7c03833f44ed0",
       "ownership": "managed"
     },
     "test/feature/step/signing_in_is_cancelled.dart": {
-      "hash": "a5121bc927ed9b24b0f05eccade04d35db2475f589bbf7d0481f33a18df9eb07",
+      "hash": "bf6b62bc9f6dd967964fd834a084d65b89748b4ae806909781fa6df3b5e0d29b",
       "ownership": "managed"
     },
     "test/feature/step/signing_in_succeeds_as.dart": {
-      "hash": "664254fdedcb3072fdeba5876dc876586a42dfd67cbe03ff1eaf0981c439f84e",
+      "hash": "0f6ba07cd428d233b7c7f990bf0a1c6018204caa8bb68ff594e63917a95a76d8",
       "ownership": "managed"
     },
     "test/feature/step/signs_in_elsewhere.dart": {
-      "hash": "017a6e338322428435c728e644b5d95809581a73816c98fe5b3e0f7d356737d5",
+      "hash": "591bfc27dcda9b0abd1d9a8f13f5d5f5b6a5e5d2541438202ae957dfc7f9d1ab",
       "ownership": "managed"
     },
     "test/feature/step/the_account_of_holds.dart": {
@@ -134,7 +134,7 @@
       "ownership": "owned"
     },
     "test/feature/step/the_session_ends_elsewhere.dart": {
-      "hash": "ec6159b4e0d74d291131bcc5b4c0b6225ffa787ce12ab85c2bded0a770d021e9",
+      "hash": "f8d8c001a21873fb9d0b3aee58b10fb2208a01af02c00cf55c348bd9cd0bbb05",
       "ownership": "managed"
     },
     "test/feature/step/the_settings_changes_tracked_are.dart": {

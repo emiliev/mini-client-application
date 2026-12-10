@@ -125,15 +125,15 @@
       "ownership": "managed"
     },
     "test/feature/step/i_open_the_locations_list.dart": {
-      "hash": "834a66b68645681f206e8bc0a718323c486814cbd40bfbdcb5f452b979ca9615",
+      "hash": "3ccd1fc16ca0fc72619e9b7eba3553b7126cdb6d9edaf347b4c00ef789b42aeb",
       "ownership": "managed"
     },
     "test/feature/step/i_scroll_the_locations_list_until_i_see.dart": {
-      "hash": "0d8e446528822a51bf1adc17741da85fdda145a90b482e5a8344307d4c1fd350",
+      "hash": "0c34460a65b7b72e7217677bfe54331ef67b79f1da52bd304bc2291e03dc6250",
       "ownership": "managed"
     },
     "test/feature/step/i_scroll_the_locations_list_until_the_next_page_loads.dart": {
-      "hash": "e74aa06c9d1f26f71731bdac85a2bccaf495537ead06c25eb85df89d2e024372",
+      "hash": "17468107e82769ae236cdbb173854b04d9420906090e4d3f1e83208d50a0a408",
       "ownership": "managed"
     },
     "test/feature/step/i_see_the_first_locations_in_name_order_with_their_bundled_art.dart": {
@@ -161,7 +161,7 @@
       "ownership": "owned"
     },
     "test/flow_scope_test.dart": {
-      "hash": "971b9edca8631a602ad96f67aa8c12df6413578ecdc4f388851ebfc1979a1190",
+      "hash": "a20a5ecde7f68f0e2080cf655cb3acead1e2b62923e5e4b9695201904b27e265",
       "ownership": "managed"
     }
   },

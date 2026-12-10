@@ -114,15 +114,15 @@
       "ownership": "managed"
     },
     "test/feature/step/i_open_event.dart": {
-      "hash": "e6063065630ec4bde0d895ca2ec4d06c33991c4a582721992111709ddc25db10",
+      "hash": "a0808c446b54f4365b4a8eac561038efb449013b7b05e343bdd50dfe80d3548c",
       "ownership": "managed"
     },
     "test/feature/step/i_open_event_on_two_pages.dart": {
-      "hash": "255a57defa70c9460bccb879c4424abf1623c16e243fed81e7ea6495082eae64",
+      "hash": "a694d14607ef3711aa1e4b7b048f52f11171c35a40f9af9e6e04e32fc661c35e",
       "ownership": "managed"
     },
     "test/feature/step/i_tap_on_page.dart": {
-      "hash": "6dced1335dd38b0c11e46f43937e4f86525c361d5222268800f1d3433c2fab77",
+      "hash": "4be2f9e145250fc3f23d07e2b50162f310f2e67948f6d059376d20b1af2b7248",
       "ownership": "managed"
     },
     "test/feature/step/page_shows.dart": {
@@ -130,7 +130,7 @@
       "ownership": "managed"
     },
     "test/feature/step/signing_in_is_cancelled.dart": {
-      "hash": "d7029fcc80a801f9987c4cba30989ba7beb8ffd8026fcdfbd7db928eaca912bb",
+      "hash": "0594e587ea0a5c0ab066b7d0351692bdd32fd219dcaa229716f7659b30181a94",
       "ownership": "managed"
     },
     "test/feature/step/the_app_announced_change_to.dart": {
@@ -150,7 +150,7 @@
       "ownership": "owned"
     },
     "test/feature/util/favourites_probe.dart": {
-      "hash": "1b276623bef634cc203c8231b3fc01442be2a4e9dce01875728907de4e481281",
+      "hash": "368aec1d5ab5e18b179b265ba2b0ac6b095fd0e77a3999730544719aa1dabc83",
       "ownership": "managed"
     },
     "test/flow_scope_test.dart": {

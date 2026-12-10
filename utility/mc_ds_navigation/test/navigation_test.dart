@@ -8,7 +8,8 @@ import 'package:mc_ds_buttons/mc_ds_buttons.dart';
 import 'package:mc_ds_navigation/mc_ds_navigation.dart';
 import 'package:mc_ds_theme/mc_ds_theme.dart';
 import 'package:mc_ds_tokens/mc_ds_tokens.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/fonts.dart';
+import 'package:mc_test_utils/golden.dart';
 
 const _long =
     'A very long page title that keeps going well past the width of any phone';

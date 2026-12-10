@@ -125,15 +125,15 @@
       "ownership": "managed"
     },
     "test/feature/step/i_open_the_issues_list.dart": {
-      "hash": "66eac11cb558f00d61f24b81f92441e59c7b90440f35ae58dc7829f5d7ca3b97",
+      "hash": "d956957a5c23db39a1d0ce325ff6006c3996bee611f977389a3e74ec1e51e6f7",
       "ownership": "managed"
     },
     "test/feature/step/i_scroll_the_issues_list_until_i_see.dart": {
-      "hash": "c294d97a3eec82cf326c8606ef2a4c1b0c43b0de9562ed513a18c261a9804a87",
+      "hash": "87ff610a1295672effdbafa0d2ce1933f17c5661e5aba1a46d8d6434566f30ff",
       "ownership": "managed"
     },
     "test/feature/step/i_scroll_the_issues_list_until_the_next_page_loads.dart": {
-      "hash": "592aab75437fa55c231e291f84f51efcd086b9cb1c9fb31af5149e39f50b96c1",
+      "hash": "b5894837607365f5dabb0dc693cde1ebe5333ec956341cb3dcd964c940132711",
       "ownership": "managed"
     },
     "test/feature/step/i_see_the_first_issues_in_title_order_with_their_bundled_art.dart": {
@@ -161,7 +161,7 @@
       "ownership": "owned"
     },
     "test/flow_scope_test.dart": {
-      "hash": "d0896d8d6cf548fa2d98215b0cad9de52000024bcaed90044b9649446e7bb9f4",
+      "hash": "fec98014009c18a4ce99600ecc9227dcb00dfa37706dcf44c97eae0ecde4443a",
       "ownership": "managed"
     }
   },

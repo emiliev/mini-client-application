@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mc_test_steps/mc_test_steps.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_steps/data_table.dart';
+import 'package:mc_test_utils/session.dart';
 
 /// Usage: the requests to the list went in the order
 ///   | 'route'                |

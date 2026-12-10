@@ -179,11 +179,11 @@
       "ownership": "managed"
     },
     "test/feature/step/i_open_a_dialog_over_the_store_and_close_it.dart": {
-      "hash": "d16a2d530eb97d878f14d1cc0e3705e1f1b7350d31860a15803813fab0788016",
+      "hash": "c10ed19521074eed5525e1a16a1e7d5a613de078e1a3030b90982f0b3f402de0",
       "ownership": "managed"
     },
     "test/feature/step/i_open_the_store.dart": {
-      "hash": "cf917674519f1dddeb125050ece197258ec2c238e7b2258b6e8088af9f48083e",
+      "hash": "f4a7777953761e5069111556c1031dda791c513439e73b967fb5ae147d504181",
       "ownership": "managed"
     },
     "test/feature/step/i_open_the_store_at_category.dart": {
@@ -323,7 +323,7 @@
       "ownership": "managed"
     },
     "test/feature/step/the_section_was_viewed_times.dart": {
-      "hash": "326f7daf5326709c9ee41b45018f34078efe27fb5fc9c3747fdda744416dbfca",
+      "hash": "da5d2bc3cb623d2b1dac5a1d3957e2f1e0d739e6720a435eb76c31e7c7345aac",
       "ownership": "managed"
     },
     "test/feature/step/the_sections_are.dart": {
@@ -335,7 +335,7 @@
       "ownership": "owned"
     },
     "test/feature/step/the_store_tap_was_tracked_with_section_kind_and_id.dart": {
-      "hash": "88f623e7b15a064df8682d474c75e14d2fcf038b47e0932e284715deb0fd08ea",
+      "hash": "5d4d81d00eee88b53d3560b63b9eb9669ec6936b5ceb3e9ba6494ef4bb788181",
       "ownership": "managed"
     },
     "test/feature/store_home.feature": {

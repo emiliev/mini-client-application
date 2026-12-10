@@ -6,8 +6,6 @@ BUILD files call them by hand.
 
 load("@rules_flutter//flutter:defs.bzl", "flutter_test")
 
-_TEST_STEPS = "//utility/mc_test_steps"
-
 # The committed generator outputs, by path inside a package (ADR-0019,
 # T-0086): `tool/gen.sh` writes them and `tool/gen.sh --check` guards them.
 # Libraries glob them as ordinary sources; this list is for the globs that
@@ -56,7 +54,9 @@ def mc_bdd_tests(
             `Future<void>` or `FutureOr<void>` `bddSetUpAll()`, run once in
             `setUpAll` (fixture sets). tool/gen.sh reads it from this call, so
             the committed suite main imports exactly this file.
-        deps: Extra deps of the step files.
+        deps: What the suite's files import beyond `lib`, flutter and
+            flutter_test: the shared steps (`//utility/mc_test_steps:<step>`),
+            the test utilities and the step files' own deps.
         data: Extra runfiles (fixture assets). The DS fonts are always added.
         language_version: The package's language version.
         size: Test size.
@@ -100,10 +100,12 @@ def mc_bdd_tests(
         # bdd_suite_main's bytes, F-0086); tool/checks/lib/format_gate.sh
         # checks the hand-written step files.
         tags = ["bdd", "no-dart-format"] + tags,
+        # T-0094 OPT 3: no step library or test utilities here. The suite
+        # depends on the steps and utilities its files import, each its own
+        # target, so an edit to one step re-runs only the suites that use it;
+        # `deps` lists them (mcgen buildgen derives them from the imports).
         deps = [
             lib,
-            _TEST_STEPS,
-            "//utility/mc_test_utils",
             "@pub_deps//:flutter",
             "@pub_deps//:flutter_test",
         ] + deps,

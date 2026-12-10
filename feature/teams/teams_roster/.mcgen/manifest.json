@@ -106,15 +106,15 @@
       "ownership": "managed"
     },
     "test/feature/step/i_open_team.dart": {
-      "hash": "2ea2d52079ba940c36be19c96d56b1bfeb034c1248a06badf525e55c1f677643",
+      "hash": "9595a34be93e33c6a766df0d2dce299ae4236a10f4d92a2ba1f43efd37fa0f00",
       "ownership": "managed"
     },
     "test/feature/step/i_open_team_on_two_pages.dart": {
-      "hash": "6f82f00232de65fbfc43da4c50213e88dc0e3d0ba8f217a8d0cba5c58edaf634",
+      "hash": "ec4e0c9755ede1015183fb055b39824a02a2fb69ee328ed081b91c407d0cf60e",
       "ownership": "managed"
     },
     "test/feature/step/i_tap_on_page.dart": {
-      "hash": "86bad4f39dba5c7e962d2c9e78b34019def4ea700207e4ae6aebb6e383c6afc4",
+      "hash": "553598a98e9b8f5724d77aeec7d2c53211efc7f99222c84023f0a32236e23cf7",
       "ownership": "managed"
     },
     "test/feature/step/page_shows.dart": {
@@ -122,7 +122,7 @@
       "ownership": "managed"
     },
     "test/feature/step/signing_in_is_cancelled.dart": {
-      "hash": "1347092bcad91e8bb9cbe319df3bea5605cfa514de8f8daaa39676466e93d669",
+      "hash": "28df4a8651c921865800b4db7ac0cc3e38682636c25fa4fe6a6ffd0fd5942154",
       "ownership": "managed"
     },
     "test/feature/step/team_is_a_favourite_of.dart": {
@@ -146,7 +146,7 @@
       "ownership": "managed"
     },
     "test/feature/util/favourites_probe.dart": {
-      "hash": "620b4f14740297cc008b048945ede7c18ac6058e2158f7578bd8cf509c5f0235",
+      "hash": "92ab549b01046dc07247661ba22025ef5bfe9ff1aafa5665b5622aed7c522fb8",
       "ownership": "managed"
     },
     "test/feature/util/teams_roster_env.dart": {

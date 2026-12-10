@@ -391,7 +391,8 @@ Future<void> <<fn>>(WidgetTester tester, String titles) async {
 ''',
   'the_{k}_tap_was_tracked_with_section_kind_and_id': r'''
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mc_test_steps/mc_test_steps.dart';
+import 'package:mc_test_steps/analytics/the_analytics_event_was_tracked_with.dart';
+import 'package:mc_test_steps/data_table.dart';
 
 /// Usage: <<usage>>
 ///

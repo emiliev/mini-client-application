@@ -2,8 +2,13 @@
 // ignore_for_file: type=lint, type=warning
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mc_test_steps/mc_test_steps.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_steps/assertions/nothing_overflows.dart';
+import 'package:mc_test_steps/backend/the_backend_serves.dart';
+import 'package:mc_test_steps/environment/the_device_locale_is.dart';
+import 'package:mc_test_steps/environment/the_pseudolocale_is_active.dart';
+import 'package:mc_test_steps/environment/the_text_scale_is.dart';
+import 'package:mc_test_steps/interaction/i_tap_the_icon_button.dart';
+import 'package:mc_test_utils/session.dart';
 
 import './step/i_open_the_characters_list.dart';
 import './step/i_tap_the_icon_button_twice_in_quick_succession.dart';

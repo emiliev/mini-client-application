@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/session.dart';
 
 /// Usage: the answers were tracked with the buckets {'q1 q4 timeout'}
 ///

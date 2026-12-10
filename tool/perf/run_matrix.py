@@ -65,7 +65,8 @@ SERIES_EDITS = {
     "B1": ["E01", "E02", "E03", "E04", "E07", "E09", "E11"],
     "B2": ["E01", "E01A", "E03", "E03A", "E04", "E07", "E09", "E11"],  # E01A/E03A survive AOT
     "B3": ["E01", "E02", "E03", "E04", "E07", "E09", "E11", "E13",
-           "E20", "E21", "E22", "E23", "E24", "E25", "E26"],  # E20-E26: T-0094's edit matrix
+           "E20", "E21", "E22", "E23", "E24", "E25", "E26",  # E20-E26: T-0094's edit matrix
+           "E27", "E28", "E29"],  # T-0094 OPT 3: the test container, golden harness, common step
     "B4": ["E01", "E02", "E03", "E04", "E07", "E13"],
 }
 REPEATS = {"B1": 5, "B2": 3, "B3": 5, "B4": 5}
@@ -1422,7 +1423,7 @@ def _resolve(run_id, repo, tree, clone_fn, expect_absent=()):
             out["pair_counts"][b] = len(ps)
         for eid, e in editsmod.EDITS.items():
             for b in e.builds:
-                terms = editsmod.expected_terms(e, b)
+                terms = editsmod.expected_terms(e, b, repo)
                 lo = editsmod.resolve_terms(terms["lo"], q, pairs[b])
                 hi = editsmod.resolve_terms(terms["hi"], q, pairs[b]) | lo
                 out["edits"].setdefault(eid, {})[b] = {"lo": sorted(lo), "hi": sorted(hi)}
@@ -1463,7 +1464,7 @@ def leftover_edits(run, out_root=None, modified_fn=None):
             if os.path.exists(st) and os.path.realpath(st) != own:
                 problems.append("another run's edit state exists: %s (revert it: run_matrix.py "
                                 "revert-all)" % st)
-    modified = (modified_fn or (lambda paths: git_modified(run.repo, paths)))(editsmod.all_paths())
+    modified = (modified_fn or (lambda paths: git_modified(run.repo, paths)))(editsmod.all_paths(run.repo))
     for rel in modified:
         if rel not in run.editor.pre:
             problems.append("edit-corpus file modified in the checkout without a recorded "

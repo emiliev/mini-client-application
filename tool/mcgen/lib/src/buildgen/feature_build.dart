@@ -27,8 +27,10 @@ const _pureCandidates = [
 ];
 
 /// What a test target of the bdd/flow-scope family gets without importing it
-/// in the step files: the BDD macro adds them itself.
-const _bddOwn = {'flutter', 'flutter_test', 'mc_test_steps', 'mc_test_utils'};
+/// in the step files: the BDD macro adds them itself. Since T-0094 OPT 3 the
+/// step library and the test utilities are not among them: the suite depends
+/// on the steps and utilities its files import.
+const _bddOwn = {'flutter', 'flutter_test'};
 
 bool _matches(String glob, String path) {
   if (glob.endsWith('/**/*.dart')) {
@@ -82,6 +84,22 @@ class FeaturePackage {
 
   Iterable<DartFile> get lib => files.where((f) => f.path.startsWith('lib/'));
   Iterable<DartFile> get test => files.where((f) => f.path.startsWith('test/'));
+
+  /// The committed BDD tests `tool/gen.sh` writes (`test/feature/*_test.dart`,
+  /// ADR-0019). Not hand-written, so not in [files]; read for the shared
+  /// steps they import, which the suite depends on (T-0094 OPT 3).
+  late final List<DartFile> bddTests = () {
+    final d = Directory(p.join(dir, 'test/feature'));
+    if (!d.existsSync()) return const <DartFile>[];
+    return [
+      for (final e in d.listSync()..sort((a, b) => a.path.compareTo(b.path)))
+        if (e is File && e.path.endsWith('_test.dart'))
+          DartFile(
+            'test/feature/${p.basename(e.path)}',
+            e.readAsStringSync(),
+          ),
+    ];
+  }();
 
   DartFile? file(String path) {
     for (final f in files) {
@@ -430,6 +448,15 @@ String featureBuild(
     );
   }
   if (features.isNotEmpty) {
+    // T-0094 OPT 3: beyond `_TEST_DEPS`, the suite depends on what its
+    // committed tests import: the shared steps they use, each its own target,
+    // and the test utilities.
+    final suiteDeps = w.kept(
+      'rule:bdd_test',
+      'deps',
+      {...labels(packagesOf(pkg.bddTests).difference(_bddOwn))},
+      minus: testSet,
+    );
     // T-0094 OPT 2: no image assets on the BDD suite. Removing them from every
     // suite failed none (data_probe, evidence/T-0094/opt2-*); only goldens draw
     // the images. The fonts come from mc_bdd_tests itself.
@@ -446,7 +473,7 @@ String featureBuild(
           '        "test/feature/step/**/*.dart",\n'
           '        "test/feature/util/*.dart",\n'
           '    ]),\n'
-          '    deps = _TEST_DEPS,\n'
+          '${suiteDeps.isEmpty ? '    deps = _TEST_DEPS,\n' : w.listAttr('deps', suiteDeps, keptOf: 'rule:bdd_test', prefix: '_TEST_DEPS + ')}'
           ')\n',
     );
   }

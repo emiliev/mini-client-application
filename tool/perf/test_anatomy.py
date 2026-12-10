@@ -28,8 +28,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import execlog  # noqa: E402
 
-KERNEL = ("DartKernel", "DartKernelLink", "DartModuleCompilerKernel", "DartModuleCompilerSnapshot",
-          "FlutterKernelCompile", "DartTestRunnerSnapshot", "DartCompile")
+# T-0094 after T-0093 (rules_dart-v0.44.0): DartOutlineStable copies each module's outline
+# (`.koutline.raw` -> `.koutline`), DartKernelBig is the module compile of a 2,048+ source library,
+# DartLinkCheck a binary's dart:mirrors check.
+KERNEL = ("DartKernel", "DartKernelBig", "DartKernelLink", "DartOutlineStable", "DartLinkCheck",
+          "DartModuleCompilerKernel", "DartModuleCompilerSnapshot", "FlutterKernelCompile",
+          "DartTestRunnerSnapshot", "DartCompile")
 PER_TEST = ("TestRunner", "FlutterAssets", "FlutterExtractLibraryTags")
 CFG = re.compile(r"^bazel-out/([^/]+)/bin/")
 
@@ -76,17 +80,23 @@ def kernel_kind(sp):
     m = sp.get("mnemonic")
     joined = " ".join(outs)
     variant = "flutter" if any(is_flutter_output(o) for o in outs) else "dart"
-    if m == "DartKernel":
-        if ".flutter_entry.kmod" in joined or ".entry.kmod" in joined:
-            return "entry", variant
+    if m == "DartOutlineStable":
+        return "outline", variant
+    if m in ("DartKernel", "DartKernelBig"):
+        # Exec first: since v0.44.0 the rules' own tools compile their closures as modules plus
+        # an `.entry.kmod` too, which is no test entry.
         if "-opt-exec/" in joined:
             return "tool", variant
+        if ".flutter_entry.kmod" in joined or ".entry.kmod" in joined:
+            return "entry", variant
         if "app_debug" in joined:
             return "lib", "app_debug"
         return "lib", variant
     if m == "DartKernelLink":
         if "base.dill" in joined:
             return "base-link", variant
+        if ".linked.dill" in joined or "-opt-exec/" in joined:
+            return "tool", variant  # a dart_binary's link (v0.44.0), not a test's
         return "link", variant
     return "tool", variant
 
@@ -96,7 +106,7 @@ def input_class(path):
     other: sources, params, package configs, assets."""
     if "/dart-sdk/" in path or "flutter_darwin-arm64/" in path and not path.startswith("bazel-out/"):
         return "sdk"
-    if path.endswith((".dill", ".koutline")) or ".kmod/" in path or ".klib/" in path:
+    if path.endswith((".dill", ".koutline", ".koutline.raw")) or ".kmod/" in path or ".klib/" in path:
         return "module"
     return "other"
 

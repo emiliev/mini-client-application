@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mc_mocked_backend/mc_mocked_backend.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/session.dart';
 
 /// A test-only domain: no routes of its own, one scenario that replaces the
 /// results route with one that keeps the contract's shape but scores every

@@ -105,8 +105,8 @@ flutter_test(
     deps = _TEST_DEPS + [
         ":{{{name}}}",
         "//utility/mc_di",
-        "//utility/mc_test_steps",
-        "//utility/mc_test_utils",
+        # T-0094 OPT 3: no step or test-utility barrel; mcgen buildgen (run by
+        # tool/gen.sh, which mcgen gen calls) adds the libraries the tests import.
         "@pub_deps//:dio",
         "@pub_deps//:flutter",
         "@pub_deps//:flutter_test",

@@ -2,9 +2,20 @@
 // ignore_for_file: type=lint, type=warning
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mc_test_steps/mc_test_steps.dart' as bdd;
-import 'package:mc_test_steps/mc_test_steps.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_steps/analytics/the_analytics_event_was_tracked_with.dart';
+import 'package:mc_test_steps/analytics/the_screens_tracked_are.dart';
+import 'package:mc_test_steps/assertions/i_dont_see.dart';
+import 'package:mc_test_steps/assertions/i_see.dart';
+import 'package:mc_test_steps/backend/the_backend_received_requests_for.dart';
+import 'package:mc_test_steps/backend/the_backend_serves.dart';
+import 'package:mc_test_steps/data_table.dart' as bdd;
+import 'package:mc_test_steps/environment/i_am_signed_in_as.dart';
+import 'package:mc_test_steps/environment/the_app_can_no_longer_write_to_storage.dart';
+import 'package:mc_test_steps/interaction/i_cancel_the_dialog.dart';
+import 'package:mc_test_steps/interaction/i_confirm_the_dialog.dart';
+import 'package:mc_test_steps/interaction/i_tap.dart';
+import 'package:mc_test_steps/interaction/i_tap_twice_in_quick_succession.dart';
+import 'package:mc_test_utils/session.dart';
 
 import './step/i_choose_the_density.dart';
 import './step/i_choose_the_theme_mode.dart';

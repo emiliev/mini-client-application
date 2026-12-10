@@ -256,7 +256,7 @@ DartLibrary skelEnv(SrModel m, Map<String, String> v) {
       'package:mc_ds_media/mc_ds_media.dart',
       'package:${v['fixturePackage']}/${v['fixturePackage']}.dart',
       'package:mc_fixtures_media/mc_fixtures_media.dart',
-      'package:mc_test_steps/mc_test_steps.dart',
+      'package:mc_test_steps/storage_io.dart',
       'package:mc_test_utils/mc_test_utils.dart',
       'package:mocktail/mocktail.dart',
     ],

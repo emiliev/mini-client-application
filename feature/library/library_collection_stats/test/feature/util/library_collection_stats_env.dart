@@ -6,7 +6,10 @@ import 'package:mc_ds_navigation/mc_ds_navigation.dart';
 import 'package:mc_fixtures_library/mc_fixtures_library.dart';
 import 'package:mc_fixtures_media/mc_fixtures_media.dart';
 import 'package:mc_l10n_core/mc_l10n_core.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/backend_harness.dart';
+import 'package:mc_test_utils/fixture_assets.dart';
+import 'package:mc_test_utils/session.dart';
+import 'package:mc_test_utils/test_container.dart';
 import 'package:mocktail/mocktail.dart';
 
 /// The app's side of the feature contract, doubled (plan 05 §3.5).

@@ -2,9 +2,32 @@
 // ignore_for_file: type=lint, type=warning
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mc_test_steps/mc_test_steps.dart' as bdd;
-import 'package:mc_test_steps/mc_test_steps.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_steps/analytics/no_analytics_event_was_tracked.dart';
+import 'package:mc_test_steps/analytics/the_analytics_event_was_tracked_with.dart';
+import 'package:mc_test_steps/analytics/the_screens_tracked_are.dart';
+import 'package:mc_test_steps/assertions/i_dont_see.dart';
+import 'package:mc_test_steps/assertions/i_see.dart';
+import 'package:mc_test_steps/assertions/no_error_was_reported.dart';
+import 'package:mc_test_steps/backend/the_app_sends.dart';
+import 'package:mc_test_steps/backend/the_backend_fails_with.dart';
+import 'package:mc_test_steps/backend/the_backend_holds.dart';
+import 'package:mc_test_steps/backend/the_backend_holds_the_next.dart';
+import 'package:mc_test_steps/backend/the_backend_received_requests_for.dart';
+import 'package:mc_test_steps/backend/the_backend_received_with_a_token_of.dart';
+import 'package:mc_test_steps/backend/the_backend_received_with_the_bearer_of.dart';
+import 'package:mc_test_steps/backend/the_backend_recovers.dart';
+import 'package:mc_test_steps/backend/the_backend_releases.dart';
+import 'package:mc_test_steps/backend/the_backend_runs_the_scenario.dart';
+import 'package:mc_test_steps/backend/the_backend_serves.dart';
+import 'package:mc_test_steps/data_table.dart' as bdd;
+import 'package:mc_test_steps/environment/i_am_signed_in_as.dart';
+import 'package:mc_test_steps/environment/milliseconds_pass.dart';
+import 'package:mc_test_steps/environment/signs_in_just_before_the_app_sends.dart';
+import 'package:mc_test_steps/environment/the_app_finishes_writing_to_storage.dart';
+import 'package:mc_test_steps/interaction/i_confirm_the_dialog.dart';
+import 'package:mc_test_steps/interaction/i_tap.dart';
+import 'package:mc_test_steps/interaction/i_tap_twice_in_quick_succession.dart';
+import 'package:mc_test_utils/session.dart';
 
 import './step/every_question_showed_four_choices_and_a_countdown_of_seconds.dart';
 import './step/i_answer_after_milliseconds.dart';

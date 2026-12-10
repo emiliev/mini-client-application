@@ -114,15 +114,15 @@
       "ownership": "managed"
     },
     "test/feature/step/i_open_article.dart": {
-      "hash": "30ee714fde7daa4277936a9dbbd029a8d9f722d1bba8bde58a89ed38325ec874",
+      "hash": "765a49303fa4f2ad3e9e2f21d8927d1014089cfc362dad1168680195b8474e69",
       "ownership": "managed"
     },
     "test/feature/step/i_open_article_on_two_pages.dart": {
-      "hash": "d1a24c7591657c40906737f52414c59e6b6780ba685edeafc91ec52e2a943254",
+      "hash": "0b989a0dc894701368f4fa07de6f09eb4866bfa47fa75a8560ca22bd84fc9fc7",
       "ownership": "managed"
     },
     "test/feature/step/i_tap_on_page.dart": {
-      "hash": "63adc84a6278c2cb6efd1541f8d570b7eb77ee8be3abbd7d6f2536c8d5decb1c",
+      "hash": "cb997d5b4b81ecb9d6cad42123bee773dde1278ce1d01d7965a04f9d56e0c091",
       "ownership": "managed"
     },
     "test/feature/step/page_shows.dart": {
@@ -130,7 +130,7 @@
       "ownership": "managed"
     },
     "test/feature/step/signing_in_is_cancelled.dart": {
-      "hash": "3cef002a79bd75902e20236b9425790f802273d5ca07db8e5123c0ce75bc2889",
+      "hash": "88130ed0b5e56a37d423ecf787383747be71df93663a3a17df13aa704db3ebd7",
       "ownership": "managed"
     },
     "test/feature/step/the_app_announced_change_to.dart": {
@@ -146,7 +146,7 @@
       "ownership": "managed"
     },
     "test/feature/util/favourites_probe.dart": {
-      "hash": "e8059cf5fa4eca57c599d1a74767c48f702e858090eb5eb9e21415d4e0374a62",
+      "hash": "32dd554e575e5263ffb69532cfcd0cc2a525ce65158df1a74f9f40a95e6ede4b",
       "ownership": "managed"
     },
     "test/feature/util/news_article_env.dart": {

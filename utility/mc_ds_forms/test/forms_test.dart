@@ -10,7 +10,8 @@ import 'package:mc_ds_theme/mc_ds_theme.dart';
 import 'package:mc_ds_tokens/mc_ds_tokens.dart';
 import 'package:mc_forms/mc_forms.dart';
 import 'package:mc_prelude/mc_prelude.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/fonts.dart';
+import 'package:mc_test_utils/golden.dart';
 
 String _stepLabel(int step, int total) => 'Step $step of $total';
 

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mc_test_steps/mc_test_steps.dart';
+import 'package:mc_test_steps/analytics/the_analytics_event_was_tracked_with.dart';
+import 'package:mc_test_steps/data_table.dart';
 
 /// Usage: the store tap was tracked with section {'deals'}, kind {'comic'} and id {'501501'}
 ///

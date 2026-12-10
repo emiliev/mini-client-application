@@ -1,14 +1,16 @@
 // BDD for every archetype: `.feature` files from the spec's `bdd` (plan 05
 // section 3, ADR-0017) and bdd_widget_test's step naming, plus the table of
 // the shared steps in `mc_test_steps` (checked against its barrel by
-// test/bdd_test.dart), so an archetype knows which steps it must provide.
+// test/list_detail_test.dart), so an archetype knows which steps it must
+// provide.
 
 import 'package:mcgen/src/core/naming.dart';
 import 'package:mcgen/src/core/spec/spec.dart';
 
-/// The step files `mc_test_steps` exports (its `:step_index`): a feature's
-/// own step with one of these names is a build error, and one of these
-/// needs no step file in the feature.
+/// The step files of `mc_test_steps` (`lib/<group>/<step>.dart`, each its own
+/// target since T-0094 OPT 3, all exported by the barrel): a feature's own
+/// step with one of these names is a generation error (tool/gen.sh), and one
+/// of these needs no step file in the feature.
 const sharedSteps = {
   'errors_were_reported',
   'i_am_signed_in_as',

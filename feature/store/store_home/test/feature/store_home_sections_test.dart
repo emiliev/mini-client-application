@@ -2,9 +2,23 @@
 // ignore_for_file: type=lint, type=warning
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mc_test_steps/mc_test_steps.dart' as bdd;
-import 'package:mc_test_steps/mc_test_steps.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_steps/analytics/the_analytics_event_was_tracked_with.dart';
+import 'package:mc_test_steps/analytics/the_screen_was_tracked.dart';
+import 'package:mc_test_steps/analytics/the_screens_tracked_are.dart';
+import 'package:mc_test_steps/assertions/no_error_was_reported.dart';
+import 'package:mc_test_steps/backend/the_app_sends.dart';
+import 'package:mc_test_steps/backend/the_backend_fails_with.dart';
+import 'package:mc_test_steps/backend/the_backend_holds.dart';
+import 'package:mc_test_steps/backend/the_backend_holds_the_next.dart';
+import 'package:mc_test_steps/backend/the_backend_received_requests_for.dart';
+import 'package:mc_test_steps/backend/the_backend_recovers.dart';
+import 'package:mc_test_steps/backend/the_backend_releases.dart';
+import 'package:mc_test_steps/backend/the_backend_runs_the_scenario.dart';
+import 'package:mc_test_steps/backend/the_backend_serves.dart';
+import 'package:mc_test_steps/data_table.dart' as bdd;
+import 'package:mc_test_steps/environment/i_am_signed_in_as.dart';
+import 'package:mc_test_steps/interaction/i_swipe_back.dart';
+import 'package:mc_test_utils/session.dart';
 
 import './step/every_section_but_is_ready.dart';
 import './step/every_section_but_shows_its_error.dart';

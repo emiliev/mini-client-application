@@ -125,15 +125,15 @@
       "ownership": "managed"
     },
     "test/feature/step/i_open_the_releases_list.dart": {
-      "hash": "830da8c2edf44f0ccf4bacd3e51a24cf012cd5f9cbb5d23035c3103714733304",
+      "hash": "1dc026f12fbdfb69168b171c4e0d29f8333c2ffca3a213a32f59ab586abfaa27",
       "ownership": "managed"
     },
     "test/feature/step/i_scroll_the_releases_list_until_i_see.dart": {
-      "hash": "44070ea622c4c9392b254cbce88d9d013e14d946ee7441af2f56059e450bae1e",
+      "hash": "47cb1cbb76b0247ebda287c61342e36e9103850c89b862371c6ac13d6ac118aa",
       "ownership": "managed"
     },
     "test/feature/step/i_scroll_the_releases_list_until_the_next_page_loads.dart": {
-      "hash": "9b1a28155c462dbcc942e497ab7d8cbab4738b0a089cee447a2a553e1e5a42e3",
+      "hash": "8bf2565ad1ba8a72a8596cc3d7fab5135dffbc7009c8a4a082418650da33cbea",
       "ownership": "managed"
     },
     "test/feature/step/i_see_the_first_releases_in_title_order_with_their_bundled_art.dart": {
@@ -161,7 +161,7 @@
       "ownership": "owned"
     },
     "test/flow_scope_test.dart": {
-      "hash": "5e0970193c5a0f3b3f62d091857ebdf051020362331a24d6f5dfae1f337108d1",
+      "hash": "07ed6779ec9018f1c26742b252c7e3537af65319e83c60e4332321b6967c8922",
       "ownership": "managed"
     }
   },

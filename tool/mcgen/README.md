@@ -61,6 +61,18 @@ Writes, from every spec and package:
 With package directories, `wire` writes only their flow scopes (a module
 generated outside the app, as `tool/T-0069-AC3_ld_probe.sh` does).
 
+### split-imports (T-0094 OPT 3; F-0094)
+`mc_test_steps` and `mc_test_utils` are built as one Bazel target per public
+library (`//utility/mc_test_steps:i_tap`, `//utility/mc_test_utils:session`),
+so a test depends on the libraries it imports only. `mcgen split-imports
+[--check] <dir>...` rewrites an import of either barrel into the libraries
+whose names the file uses (`lib/src/core/split_imports.dart`). Every Dart file
+mcgen renders goes through the same rewrite, so a module and its render agree.
+The libraries and their names are a table (`lib/src/core/split_libraries.dart`)
+that `test/split_imports_test.dart` checks against the files: add a new step or
+utility library there. buildgen maps such an import to the library's target
+(`splitPackages` in `buildgen/dart_scan.dart`).
+
 ### buildgen (T-0074; ADR-0018)
 Writes the BUILD.bazel of every feature package and every generated wiring
 group from the package's files: its imports, parts, annotations, tests and

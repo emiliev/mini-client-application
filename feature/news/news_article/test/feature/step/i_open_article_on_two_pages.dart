@@ -2,7 +2,8 @@
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/init_flow.dart';
+import 'package:mc_test_utils/session.dart';
 import 'package:news_article/news_article.dart';
 
 import '../util/news_article_env.dart';

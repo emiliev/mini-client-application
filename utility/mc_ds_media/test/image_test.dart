@@ -5,7 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mc_ds_media/mc_ds_media.dart';
 import 'package:mc_fixtures_media/mc_fixtures_media.dart';
 import 'package:mc_media/mc_media.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/fixture_assets.dart';
+import 'package:mc_test_utils/golden.dart';
 
 const _art = 'packages/mc_fixtures_media/assets/characters/000.png';
 const _good = ApiImage(path: 'mock-asset://characters/0');

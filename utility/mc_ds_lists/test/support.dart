@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mc_api_errors/mc_api_errors.dart';
 import 'package:mc_paging/mc_paging.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/golden.dart';
 
 /// A [PagedState] of `n` ints with more to load, unless overridden.
 PagedState<int> pagedState(

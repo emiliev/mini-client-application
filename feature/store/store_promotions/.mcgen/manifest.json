@@ -117,15 +117,15 @@
       "ownership": "managed"
     },
     "test/feature/step/i_open_the_promotions_list.dart": {
-      "hash": "3099bdf7f2254cea8065134123023c7f7a40da46b776501936714d49fd344414",
+      "hash": "0a404dc5b8ae1afb315114f457442eaf6e77bd5d6f008408ddf7ac8d6ec3924b",
       "ownership": "managed"
     },
     "test/feature/step/i_scroll_the_promotions_list_until_i_see.dart": {
-      "hash": "00d4b673e24331a41a98ec78fc33c5e839d39f663d9fc968cf9398d91a1eb61d",
+      "hash": "46d5584dec67dce558c8d98b19d2944432c686c5c28e6d2e6aa2f3e46eacabee",
       "ownership": "managed"
     },
     "test/feature/step/i_scroll_the_promotions_list_until_the_next_page_loads.dart": {
-      "hash": "672260f67e4d3a350b1d49291bdc24ed9d1aa36f4a3548edb8c0ccb178223eaa",
+      "hash": "0e4f54a53e1e86c592d1c00511b583f0a000d49091302c1cb307e5c78f6a7d9e",
       "ownership": "managed"
     },
     "test/feature/step/i_see_the_first_promotions_in_name_order_with_their_bundled_art.dart": {
@@ -161,7 +161,7 @@
       "ownership": "owned"
     },
     "test/flow_scope_test.dart": {
-      "hash": "5436ae3f1b04606cda92ca3454afbf5c9780d95f41f63416485d582c58adc516",
+      "hash": "89329e31a3b2b6ce030d6c0885bea00d67aa6cf2d0258f03fe1cc5c79ad95ed0",
       "ownership": "managed"
     }
   },

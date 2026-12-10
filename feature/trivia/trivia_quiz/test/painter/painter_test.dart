@@ -10,7 +10,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mc_ds_charts/mc_ds_charts.dart';
 import 'package:mc_ds_theme/mc_ds_theme.dart';
 import 'package:mc_ds_tokens/mc_ds_tokens.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/init_flow.dart';
+import 'package:mc_test_utils/session.dart';
 
 import '../feature/util/trivia_quiz_env.dart';
 

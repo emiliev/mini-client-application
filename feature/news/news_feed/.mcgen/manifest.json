@@ -125,15 +125,15 @@
       "ownership": "managed"
     },
     "test/feature/step/i_open_the_articles_list.dart": {
-      "hash": "62da1eed2a9503758e6af5825c48b578fe466d541b4920d259f0d42784d1c400",
+      "hash": "a656fb1ddcb68d1373bfe97daac3d1bb6e661b4a7c0c8e5359f02c717b513d60",
       "ownership": "managed"
     },
     "test/feature/step/i_scroll_the_articles_list_until_i_see.dart": {
-      "hash": "c1b1541a5a2332ec498a01a1cc4ba4b7bc7444e3c7cdfed9548615370eb20763",
+      "hash": "3123b856875f8b18b0260629d92366e15c9738a35d6dcc828b8bce3535b0e374",
       "ownership": "managed"
     },
     "test/feature/step/i_scroll_the_articles_list_until_the_next_page_loads.dart": {
-      "hash": "9339eb9111f20ed1e224888e08d62dc698198b8b6803a289d22ebb08945b16f3",
+      "hash": "cf042eb61278af537b1e9e1ecc98e09cfc080f766b54ad0159ac042f0195e6eb",
       "ownership": "managed"
     },
     "test/feature/step/i_see_the_article_preview_for.dart": {
@@ -161,7 +161,7 @@
       "ownership": "owned"
     },
     "test/flow_scope_test.dart": {
-      "hash": "8e3ebb2b75d4799cc8e00af1150024ad388a52570f0e2bba16d79bc3b0b9911d",
+      "hash": "7a27ed42941ed2f596c227be093660ca242fb633b646bac320047d463e5452ad",
       "ownership": "managed"
     }
   },

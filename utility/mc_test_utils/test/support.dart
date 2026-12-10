@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:mc_di/mc_di.dart';
 import 'package:mc_feature_flow/mc_feature_flow.dart';
 import 'package:mc_mocked_backend/mc_mocked_backend.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_utils/backend_harness.dart';
 
 /// A tiny domain: `GET /v1/things` answers two items.
 class ThingsDomain implements MockDomain {

@@ -174,7 +174,7 @@ class BaselinesTest(unittest.TestCase):
         closures = {"//u/a:a_test": {"u/a/lib/a.dart"}, "//u/b:b_test": {"u/b/lib/b.dart"},
                     "//f/x:x_test": {"u/b/lib/b.dart"}, "//f/x:arch_test": set()}
         saved = eb.label_of
-        eb.label_of = lambda rel: {"u/a/lib/a.dart": "//u/a:lib/a.dart", "u/b/lib/b.dart": "//u/b:lib/b.dart",
+        eb.label_of = lambda rel, root=None: {"u/a/lib/a.dart": "//u/a:lib/a.dart", "u/b/lib/b.dart": "//u/b:lib/b.dart",
                                    "u/a/data.json": "//u/a:data.json"}.get(rel, "//?:" + rel)
         try:
             e = edits.Edit("EX", "x", "u/a/lib/a.dart", [], ["B3"], {})
@@ -190,6 +190,36 @@ class BaselinesTest(unittest.TestCase):
         finally:
             eb.label_of = saved
 
+    def test_T_0094_AC1_a_tree_before_a_move_gets_its_own_floor_and_terms(self):
+        # The same edit measured on a tree before the move (lib/src/) and after it (lib/).
+        graph = ('digraph g {\n'
+                 '  "//u/s:a_test" -> "//u/s:old"\n  "//u/s:old" -> "//u/s:lib/src/x.dart"\n'
+                 '  "//u/s:b_test" -> "//u/s:new"\n  "//u/s:new" -> "//u/s:lib/x.dart"\n}\n')
+        g = br.Graph(*br.parse_graph(graph), ["//u/s:a_test", "//u/s:b_test"])
+        e = edits.Edit("EX", "x", "u/s/lib/x.dart", [], ["B3"],
+                       {"test": {"lo": [("TR", "rdeps(//..., //u/s:lib/x.dart)")], "hi": []}},
+                       moved_from=["u/s/lib/src/x.dart"])
+        trees = {}
+        try:
+            for name, rel in (("old", "u/s/lib/src/x.dart"), ("new", "u/s/lib/x.dart")):
+                root = tempfile.mkdtemp(prefix="mc-t0094-%s-" % name)
+                trees[name] = root
+                os.makedirs(os.path.join(root, os.path.dirname(rel)))
+                open(os.path.join(root, rel), "w").close()
+                open(os.path.join(root, "u/s/BUILD.bazel"), "w").close()
+            closures = {"//u/s:a_test": {"u/s/lib/src/x.dart"}, "//u/s:b_test": {"u/s/lib/x.dart"}}
+            old = eb.baselines(e, g, {}, None, closures, root=trees["old"])
+            new = eb.baselines(e, g, {}, None, closures, root=trees["new"])
+            self.assertEqual((old["floor"], old["ideal"]), (1, 1))
+            self.assertEqual((new["floor"], new["ideal"]), (1, 1))
+            self.assertEqual(edits.expected_terms(e, "B3", trees["old"])["lo"],
+                             [("TR", "rdeps(//..., //u/s:lib/src/x.dart)")])
+            self.assertEqual(edits.expected_terms(e, "B3", trees["new"])["lo"],
+                             [("TR", "rdeps(//..., //u/s:lib/x.dart)")])
+        finally:
+            for r in trees.values():
+                shutil.rmtree(r, ignore_errors=True)
+
     def test_T_0094_AC1_measured_counts_come_from_the_run_records(self):
         d = tempfile.mkdtemp(prefix="mc-t0094-m-")
         try:
@@ -203,6 +233,15 @@ class BaselinesTest(unittest.TestCase):
                 f.write("\n".join(json.dumps(r) for r in recs) + "\n")
             m = eb.measured([d])
             self.assertEqual((m["E20"]["tests"], m["E20"]["kernel"], m["E20"]["spawns"]), (3, 5, 9))
+            # One side of an A/B run.
+            ab = [{"cell": "AB-B3-E24", "ab": {"side": s, "pair": 0, "cell": "B3-E24"},
+                   "stats": {"executed_spawns": n, "exec_by_mnemonic": {}}}
+                  for s, n in (("A", 219), ("B", 6))]
+            with open(os.path.join(d, "results.jsonl"), "a") as f:
+                f.write("\n".join(json.dumps(r) for r in ab) + "\n")
+            self.assertEqual(eb.measured([d], side="A")["E24"]["spawns"], 219)
+            self.assertEqual(eb.measured([d], side="B")["E24"]["spawns"], 6)
+            self.assertNotIn("E24", eb.measured([d]))
         finally:
             shutil.rmtree(d, ignore_errors=True)
 
@@ -268,6 +307,77 @@ class DataProbeTest(unittest.TestCase):
                 self.assertIn(self.A, f.read())
         finally:
             shutil.rmtree(root, ignore_errors=True)
+
+    def test_T_0094_AC1_v044_mnemonics_and_suffixes(self):
+        import test_anatomy as ta
+
+        def sp(m, *outs):
+            return {"mnemonic": m, "listedOutputs": list(outs)}
+        fb = "bazel-out/darwin_arm64-fastbuild/bin/"
+        ex = "bazel-out/darwin_arm64-opt-exec/bin/"
+        self.assertIn("DartOutlineStable", ta.KERNEL)
+        self.assertEqual(ta.kernel_kind(sp("DartOutlineStable", fb + "u/a/a.flutter.koutline")),
+                         ("outline", "flutter"))
+        # A rules tool's closure: modules plus an .entry.kmod, in exec: a tool, not a test entry.
+        self.assertEqual(ta.kernel_kind(sp("DartKernel", ex + "external/r/t.entry.kmod/entry.dill"))[0],
+                         "tool")
+        self.assertEqual(ta.kernel_kind(sp("DartKernel", fb + "u/a/t.flutter_entry.kmod/entry.dill"))[0],
+                         "entry")
+        self.assertEqual(ta.kernel_kind(sp("DartKernelBig", fb + "u/a/a.flutter.kmod/0.dill"))[0], "lib")
+        self.assertEqual(ta.kernel_kind(sp("DartKernelLink", fb + "tool/x/bin.linked.dill"))[0], "tool")
+        self.assertEqual(ta.kernel_kind(sp("DartKernelLink", fb + "u/a/t.dill"))[0], "link")
+        self.assertEqual(ta.input_class(fb + "u/a/a.flutter.koutline.raw"), "module")
+
+    def test_T_0094_AC1_a_moved_file_is_edited_where_the_tree_has_it(self):
+        import edits
+        e = edits.Edit("EX", "x", "lib/new/a.dart", [edits.Append("// v{k}\n")], ["B3"], {},
+                       moved_from=["lib/src/new/a.dart"])
+        top = tempfile.mkdtemp(prefix="mc-t0094-mv-")
+        try:
+            old = os.path.join(top, "lib/src/new/a.dart")
+            os.makedirs(os.path.dirname(old))
+            with open(old, "w") as f:
+                f.write("x\n")
+            self.assertEqual(e.path_in(top), "lib/src/new/a.dart")
+            ed = edits.Editor(top, regen=False)
+            ed.apply(e, 1)
+            with open(old) as f:
+                self.assertEqual(f.read(), "x\n// v1\n")
+            ed.revert(e)
+            with open(old) as f:
+                self.assertEqual(f.read(), "x\n")
+            new = os.path.join(top, "lib/new/a.dart")
+            os.makedirs(os.path.dirname(new))
+            os.rename(old, new)
+            self.assertEqual(e.path_in(top), "lib/new/a.dart")
+        finally:
+            shutil.rmtree(top, ignore_errors=True)
+
+    def test_T_0094_AC1_runfiles_labels_under_an_output_base_with_bin(self):
+        import data_probe as dp
+        top = tempfile.mkdtemp(prefix="mc-t0094-rfbin-")
+        try:
+            ob = os.path.join(top, "bin", "ob")
+            b = os.path.join(ob, "execroot", "_main", "bazel-out", "cfg", "bin", "u", "d")
+            os.makedirs(b)
+            with open(os.path.join(b, "w_test.runfiles_manifest"), "w") as f:
+                f.write("_main/empty \n")
+            self.assertEqual(dp.runfiles_stats(ob), {"//u/d:w_test": (0, 0)})
+        finally:
+            shutil.rmtree(top, ignore_errors=True)
+
+    def test_T_0094_AC1_probe_query_failure_raises(self):
+        import data_probe as dp
+        top = tempfile.mkdtemp(prefix="mc-t0094-q-")
+        try:
+            fake = os.path.join(top, "bazelw")
+            with open(fake, "w") as f:
+                f.write("#!/bin/sh\necho 'ERROR: no' >&2\nexit 7\n")
+            os.chmod(fake, 0o755)
+            with self.assertRaises(dp.QueryFailed):
+                dp._query(fake, os.path.join(top, "ob"), top, "build")
+        finally:
+            shutil.rmtree(top, ignore_errors=True)
 
     def test_T_0094_AC1_test_classes_and_runfiles_sizes(self):
         import data_probe as dp

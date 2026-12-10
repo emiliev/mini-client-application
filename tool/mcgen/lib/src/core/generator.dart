@@ -15,6 +15,8 @@ import 'package:mcgen/src/core/manifest.dart';
 import 'package:mcgen/src/core/repo.dart';
 import 'package:mcgen/src/core/rng.dart';
 import 'package:mcgen/src/core/spec/spec.dart';
+import 'package:mcgen/src/core/split_imports.dart';
+import 'package:mcgen/src/core/split_libraries.dart';
 
 /// The first line of every managed file (plan 02 section 2.6), followed by
 /// one blank line. A comment, so it never counts toward D8.
@@ -137,7 +139,7 @@ class Generator {
       packages: PackageCatalog(config, index, specs: [spec, ...specs]),
       bricks: bricks,
     );
-    final List<EmittedFile> emitted;
+    List<EmittedFile> emitted;
     final UseGraph graph;
     try {
       archetype.emit(ctx);
@@ -159,6 +161,16 @@ class Generator {
         'archetype "${spec.archetype}" failed (${e.runtimeType}): $e',
       );
     }
+
+    // T-0094 OPT 3: a test imports the split test libraries it uses, not
+    // their barrels (split_imports.dart).
+    const split = SplitImports(splitLibraries);
+    emitted = [
+      for (final f in emitted)
+        f.path.endsWith('.dart')
+            ? EmittedFile(f.path, split.rewrite(f.content), owned: f.owned)
+            : f,
+    ];
 
     final ownedGlobs = [for (final g in spec.owned) globToRegExp(g)];
     String ownershipOf(EmittedFile f) =>

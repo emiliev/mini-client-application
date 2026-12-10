@@ -1,7 +1,8 @@
 // Scaffolded by mcgen from mcgen.yaml; edit the spec or a keep region.
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mc_test_steps/mc_test_steps.dart';
+import 'package:mc_test_steps/analytics/the_analytics_event_was_tracked_with.dart';
+import 'package:mc_test_steps/data_table.dart';
 
 /// Usage: the profile overview tap was tracked with section {'creators'}, kind {'creator'} and id {'320000'}
 ///

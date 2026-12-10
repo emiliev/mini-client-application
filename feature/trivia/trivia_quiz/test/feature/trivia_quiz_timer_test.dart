@@ -2,9 +2,12 @@
 // ignore_for_file: type=lint, type=warning
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mc_test_steps/mc_test_steps.dart' as bdd;
-import 'package:mc_test_steps/mc_test_steps.dart';
-import 'package:mc_test_utils/mc_test_utils.dart';
+import 'package:mc_test_steps/analytics/the_analytics_event_was_tracked_with.dart';
+import 'package:mc_test_steps/assertions/i_see.dart';
+import 'package:mc_test_steps/backend/the_backend_serves.dart';
+import 'package:mc_test_steps/data_table.dart' as bdd;
+import 'package:mc_test_steps/environment/milliseconds_pass.dart';
+import 'package:mc_test_utils/session.dart';
 
 import './step/i_answer_after_milliseconds.dart';
 import './step/i_ask_to_quit_the_round.dart';

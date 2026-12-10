@@ -453,9 +453,11 @@ void main() {
         'utility/mc_test_steps/lib/mc_test_steps.dart',
       );
       final steps = {
-        for (final m in RegExp(r"src/[a-z_]+/([a-z_]+)\.dart'").allMatches(
-          File(barrel).readAsStringSync(),
-        ))
+        // T-0094 OPT 3: steps are `lib/<group>/<step>.dart` (lib/src holds
+        // helpers only).
+        for (final m in RegExp(
+          r"mc_test_steps/(?!src/)[a-z_]+/([a-z_]+)\.dart'",
+        ).allMatches(File(barrel).readAsStringSync()))
           m[1]!,
       };
       expect(sharedSteps, steps);

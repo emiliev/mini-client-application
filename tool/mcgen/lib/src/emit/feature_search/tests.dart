@@ -126,7 +126,7 @@ Map<String, _Step> _stepTemplates(SrModel m, String env) {
           '    await iType(tester, query);\n'
           '  }\n'
           '}',
-      imports: ['package:mc_test_steps/mc_test_steps.dart'],
+      imports: ['package:mc_test_steps/interaction/i_type.dart'],
     ),
     'i_tap_the_recent_search': _Step(
       'Taps the recent search [query] and draws one frame with no fake time\n'

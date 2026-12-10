@@ -123,7 +123,7 @@
       "ownership": "managed"
     },
     "test/feature/step/i_open_the_explore.dart": {
-      "hash": "64bf1c00ffb517c21047cf0df976ff37a02a9a91aa217b80ed28b2fdbf239c71",
+      "hash": "b0cbb13954460a82622cec0e9ad76b42a1918ae2cccdc0af908a1dc9b14fe606",
       "ownership": "managed"
     },
     "test/feature/step/i_tap_in_the_section_twice_in_quick_succession.dart": {
@@ -143,7 +143,7 @@
       "ownership": "owned"
     },
     "test/feature/step/the_discovery_explore_tap_was_tracked_with_section_kind_and_id.dart": {
-      "hash": "989bbf4babc49c409ed162b8247e55f388120e509eb4bf4e9cc1c5be4fdab254",
+      "hash": "df5d8b934917ee84e392cbe0ee5b96c965d068d1eeee47f0f5f07ec87c37bf2d",
       "ownership": "managed"
     },
     "test/feature/step/the_section_is_ready.dart": {
@@ -159,7 +159,7 @@
       "ownership": "managed"
     },
     "test/feature/step/the_section_was_viewed_times.dart": {
-      "hash": "af9a7b3d3718193d1d15ac14444d9a1d4165addc96846e5a20ccd4a7649dfccf",
+      "hash": "125018f904f93948ee519a7aa9d07e76caa5c1f72776131696181b035db93b4d",
       "ownership": "managed"
     },
     "test/feature/step/the_sections_are.dart": {

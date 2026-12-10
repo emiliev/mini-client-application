@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mc_test_steps/mc_test_steps.dart';
+import 'package:mc_test_steps/data_table.dart';
 
 void main() {
   test('T-0029-AC4 DataTable keeps the generated const shape', () {
