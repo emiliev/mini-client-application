@@ -25,6 +25,7 @@ Reproduction on an exported tree of `6fad1346` (unchanged), own output bases, `-
 - R2 run 126: another case of the same target, `Deletion failed … Directory not empty, errno = 66` in `McTestSession._finish` (`…run126-deletion-failed.log`): failure 2's race in the shared helper.
 - R3 run 11: `reading_list_route_test`, "a double tap on New reading list…", `FileSystemException: Deletion failed` at the `tearDown`'s `deleteSync` (`…reading_list-run11-deletion-failed.log`): failure 2, in the sibling case of the one in F-0097.
 - **Which write:** an instrumented copy of the original `FileStore` (`evidence/T-0096/probe-instrumentation.py.txt`) printed every call and completion in `reading_list_route_test` (`probe-reading_list_route_test-io-trace.txt`). In the deep-link case four calls start (a flags cache write at boot, the cache delete and the session write of the sign-in, the cache write of the new epoch's fetch) and three finish: one `feature_flags.cache` write is still running when the body ends, and it never finishes. Earlier tests of the same file leave one each (the count at the start of a test is not 0).
+- **After the fix, same recipe as R3:** discovery 0 of 1,110 (+ 0 of 200), reading_list 0 of 1,110, chronicle 0 of 7,560: ten times the runs each took to fail first (111, 111, 756). `evidence/T-0096/post-fix-flake-check.log`.
 - The failure logs of F-0097 are copied in `evidence/T-0096/failure2-…log` and `failure3-…log`.
 
 ## The fix (T-0096)
