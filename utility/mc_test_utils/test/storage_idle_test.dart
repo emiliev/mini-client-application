@@ -135,6 +135,51 @@ void main() {
     expect(store.readSync('k').getOrNull(), 'v');
   });
 
+  mcTestWidgets('T-0096-AC3 failure 3: the old 20-round budget gives up '
+      'before a sign-in whose save lands after round 20, so awaiting its '
+      'answer would hang; mcSettleWithStorageIo waits for it', (tester) async {
+    store = await _registerStore(
+      FileStore(
+        _SlowDirectory(
+          McTestSession.current.storageDirectory,
+          const Duration(seconds: 5),
+        ),
+      ),
+    );
+    // The stand-in sign-in of the wiring tests: Sign in answers once the
+    // session is saved.
+    bool? answer;
+    Future<void> signIn() async {
+      await store.write('session', {'userId': 'u-1'});
+      answer = true;
+    }
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: TextButton(onPressed: signIn, child: const Text('Sign in')),
+      ),
+    );
+    await tester.tap(find.text('Sign in'));
+
+    // `_settleRealIo` of the wiring routes tests before T-0096.
+    for (var i = 0; i < 20; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pumpAndSettle();
+    }
+    expect(
+      answer,
+      isNull,
+      reason:
+          'the budget ran out first: `await pending` here never returns, '
+          'as nothing pumps the fake zone again (the 50 s hang of F-0097)',
+    );
+
+    await mcSettleWithStorageIo(tester);
+    expect(answer, isTrue);
+  });
+
   mcTestWidgets('T-0096-AC3 mcSettleWithStorageIo settles a screen whose '
       'spinner runs until a slow write lands', (tester) async {
     store = await _registerStore(
