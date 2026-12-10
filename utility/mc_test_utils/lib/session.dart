@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mc_analytics/mc_analytics.dart';
 import 'package:mc_di/mc_di.dart';
 import 'package:mc_ds_tokens/mc_ds_tokens.dart';
+import 'package:mc_storage/mc_storage.dart';
 import 'package:mc_test_utils/backend_harness.dart';
 import 'package:mc_test_utils/fonts.dart';
 import 'package:mc_test_utils/mocks.dart';
@@ -75,6 +76,10 @@ final class McTestSession {
     try {
       // Unmount first, so flows dispose their child containers.
       await tester.pumpWidget(const SizedBox.shrink());
+      // Then let the storage I/O still running land (a session or cache
+      // write the screen did not wait for): deleting the directory under it
+      // fails, or it recreates a file there (T-0096).
+      await mcAwaitStorageIdle(tester);
     } finally {
       debugDefaultTargetPlatformOverride = null;
       tester.view.reset();
@@ -171,3 +176,98 @@ Future<void> mcSettle(WidgetTester tester) async {
   }
   await tester.pumpAndSettle();
 }
+
+/// Pumps until no [FileStore] has a read, write or delete left
+/// ([FileStore.pendingOperationsInIsolate] is 0), so the app's real file I/O
+/// has landed and the code that awaited it has run (T-0096).
+///
+/// A `testWidgets` body runs on fake time, and a real read or write only
+/// completes once real time passes (F-0038 fact 1). Each `dart:io` call is
+/// one hop: real time completes it, then a pump runs the code that awaited
+/// it, which may start the next call. So this alternates a short `runAsync`
+/// (real time) and a `pump` until no store is busy. It knows the I/O is
+/// done; it does not guess from the clock or from the directory, so a slow
+/// disk or a loaded machine only makes it take longer (F-0098). It counts
+/// every store, also one a container has not published yet (boot reading
+/// the saved session).
+///
+/// Call it before deleting the storage directory and before reading what the
+/// I/O changes. It does not advance fake time (no debounce fires) and does
+/// not settle the screen. [afterEachPump] runs after every pump, so a caller
+/// can check what the screen shows while the I/O lands (a state that must
+/// never show). It fails if I/O is still pending after [limit] of real time:
+/// a call that never completes, rather than a slow one.
+Future<void> mcAwaitStorageIdle(
+  WidgetTester tester, {
+  void Function()? afterEachPump,
+  Duration limit = const Duration(seconds: 20),
+}) async {
+  await tester.pump();
+  afterEachPump?.call();
+  final waited = Stopwatch()..start();
+  while (FileStore.pendingOperationsInIsolate > 0) {
+    if (waited.elapsed > limit) {
+      fail(
+        'storage I/O did not finish within $limit: '
+        '${FileStore.pendingOperationsInIsolate} FileStore calls pending '
+        '(also counted: a call an earlier test left running, which never '
+        'ends once its test is over)',
+      );
+    }
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 1)),
+    );
+    await tester.pump();
+    afterEachPump?.call();
+  }
+}
+
+/// `pumpAndSettle` for a screen that waits on the app's real file I/O (a
+/// sign-in saves the session before the form closes, and its spinner runs
+/// meanwhile, so `pumpAndSettle` alone never ends): frames of 100 ms, each
+/// after [mcAwaitStorageIdle], until no frame is scheduled and no
+/// [FileStore] has anything pending (T-0096).
+///
+/// How far it gets does not depend on how fast the machine is: every round
+/// waits for the I/O to be done, rather than for a number of milliseconds.
+/// It fails after [timeout] of fake time, as `pumpAndSettle` does.
+Future<void> mcSettleWithStorageIo(
+  WidgetTester tester, {
+  Duration timeout = const Duration(minutes: 10),
+}) async {
+  const frame = Duration(milliseconds: 100);
+  var left = timeout;
+  do {
+    if (left <= Duration.zero) {
+      fail('mcSettleWithStorageIo: the screen did not settle within $timeout');
+    }
+    await mcAwaitStorageIdle(tester);
+    await tester.pump(frame);
+    left -= frame;
+  } while (tester.binding.hasScheduledFrame ||
+      FileStore.pendingOperationsInIsolate > 0);
+}
+
+/// `testWidgets` for a test that boots the whole app over its own storage
+/// directory (`rootInitializers` or `appRootInitializers`), not an
+/// [McTestSession]. After [body], also when it throws, it unmounts the app
+/// and lets the storage I/O still running land ([mcAwaitStorageIdle]), inside
+/// the test's fake-async zone (T-0096).
+///
+/// A plain `testWidgets` would end with a write in flight (the session, the
+/// flags cache): its next step can only run on a pump, which never comes, and
+/// the call already handed to the I/O thread races the file's `tearDown`
+/// that deletes the directory (`FileSystemException: Deletion failed`).
+/// The `tearDown` still resets the container and deletes the directory.
+void mcAppTestWidgets(
+  String description,
+  WidgetTesterCallback body, {
+  Timeout? timeout,
+}) => testWidgets(description, (tester) async {
+  try {
+    await body(tester);
+  } finally {
+    await tester.pumpWidget(const SizedBox.shrink());
+    await mcAwaitStorageIdle(tester);
+  }
+}, timeout: timeout);

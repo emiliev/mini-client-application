@@ -101,17 +101,9 @@ void main() {
     await tester.tap(find.byKey(_reader));
     await tester.pump();
     await tester.tap(find.byKey(McFormScaffold.submitKey));
-    for (var i = 0; i < 20; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 20)),
-      );
-      // Not `pumpAndSettle`: the form's spinner runs until the answer.
-      await tester.pump(const Duration(milliseconds: 100));
-      if (find.byKey(_signInForm).evaluate().isEmpty) {
-        break;
-      }
-    }
-    await tester.pumpAndSettle();
+    // The answer, then the session's real file write (F-0038): every
+    // frame waits for the I/O to land (T-0096).
+    await mcSettleWithStorageIo(tester);
     expect(find.byKey(_signInForm), findsNothing);
     expect(diContainer<SessionReader>().isSignedIn, isTrue);
   }
@@ -134,46 +126,50 @@ void main() {
     await tap(tester, find.text('Create list'));
   }
 
-  testWidgets("T-0066-AC2 home's New reading list while signed out goes to "
-      'sign-in with from, then to the editor with home below it', (
-    tester,
-  ) async {
-    await boot(tester);
+  mcAppTestWidgets(
+    "T-0066-AC2 home's New reading list while signed out goes to "
+    'sign-in with from, then to the editor with home below it',
+    (tester) async {
+      await boot(tester);
 
-    await tap(tester, find.byKey(newReadingListKey));
+      await tap(tester, find.byKey(newReadingListKey));
 
-    expect(
-      location(tester),
-      AppLocations.signIn(from: AppLocations.newReadingList),
-    );
-    expect(find.byKey(_signInForm), findsOneWidget);
-    await signInOnTheForm(tester);
+      expect(
+        location(tester),
+        AppLocations.signIn(from: AppLocations.newReadingList),
+      );
+      expect(find.byKey(_signInForm), findsOneWidget);
+      await signInOnTheForm(tester);
 
-    expect(find.byKey(_details), findsOneWidget, reason: 'the editor');
-    expect(router(tester).canPop(), isTrue, reason: 'home is below it');
-    await tap(tester, find.byType(BackButton));
-    expect(find.byKey(_home), findsOneWidget);
-    expect(find.byKey(_signInForm), findsNothing);
-    expect(find.byKey(readingListResultKey), findsNothing);
-  });
+      expect(find.byKey(_details), findsOneWidget, reason: 'the editor');
+      expect(router(tester).canPop(), isTrue, reason: 'home is below it');
+      await tap(tester, find.byType(BackButton));
+      expect(find.byKey(_home), findsOneWidget);
+      expect(find.byKey(_signInForm), findsNothing);
+      expect(find.byKey(readingListResultKey), findsNothing);
+    },
+  );
 
-  testWidgets('T-0066-AC2 the editor result after a guard (F-0049 note 11): '
-      'home never gets the list id, learns of the change through the '
-      "editor's DataChanged announcement, and says so", (tester) async {
-    await boot(tester);
+  mcAppTestWidgets(
+    'T-0066-AC2 the editor result after a guard (F-0049 note 11): '
+    'home never gets the list id, learns of the change through the '
+    "editor's DataChanged announcement, and says so",
+    (tester) async {
+      await boot(tester);
 
-    await tap(tester, find.byKey(newReadingListKey));
-    await signInOnTheForm(tester);
-    await createList(tester);
+      await tap(tester, find.byKey(newReadingListKey));
+      await signInOnTheForm(tester);
+      await createList(tester);
 
-    expect(find.byKey(_home), findsOneWidget);
-    expect(find.byKey(readingListsChangedKey), findsOneWidget);
-    expect(find.text('Reading lists changed'), findsOneWidget);
-    expect(find.byKey(readingListResultKey), findsNothing);
-    expect(find.text('List created: l-5'), findsNothing);
-  });
+      expect(find.byKey(_home), findsOneWidget);
+      expect(find.byKey(readingListsChangedKey), findsOneWidget);
+      expect(find.text('Reading lists changed'), findsOneWidget);
+      expect(find.byKey(readingListResultKey), findsNothing);
+      expect(find.text('List created: l-5'), findsNothing);
+    },
+  );
 
-  testWidgets('T-0066-AC2 Not now on the guarded sign-in ends at home, '
+  mcAppTestWidgets('T-0066-AC2 Not now on the guarded sign-in ends at home, '
       'signed out, with nothing changed', (tester) async {
     await boot(tester);
 
@@ -189,7 +185,7 @@ void main() {
     expect(find.byKey(_signInForm), findsOneWidget);
   });
 
-  testWidgets('T-0066-AC2 signed in, a link to /me/lists/new opens the '
+  mcAppTestWidgets('T-0066-AC2 signed in, a link to /me/lists/new opens the '
       'editor with no sign-in', (tester) async {
     await boot(tester);
     await tap(tester, find.byKey(signInKey));
@@ -202,42 +198,48 @@ void main() {
     expect(find.byKey(_signInForm), findsNothing);
   });
 
-  testWidgets('T-0066-AC2 a running link to /me/lists/new while signed out '
-      'goes to sign-in, then to the editor', (tester) async {
-    await boot(tester);
+  mcAppTestWidgets(
+    'T-0066-AC2 a running link to /me/lists/new while signed out '
+    'goes to sign-in, then to the editor',
+    (tester) async {
+      await boot(tester);
 
-    await _pushLink(tester, 'miniclient://app/me/lists/new');
-    await tester.pumpAndSettle();
-    expect(
-      location(tester),
-      AppLocations.signIn(from: AppLocations.newReadingList),
-    );
-    await signInOnTheForm(tester);
-
-    expect(find.byKey(_details), findsOneWidget);
-    expect(router(tester).canPop(), isTrue);
-  });
-
-  testWidgets('T-0066-AC2 /store/checkout and /library/** are guarded too: '
-      'a signed-out link goes to sign-in with from', (tester) async {
-    await boot(tester);
-
-    for (final target in ['/store/checkout', '/library/shelf']) {
-      await _pushLink(tester, 'miniclient://app$target');
+      await _pushLink(tester, 'miniclient://app/me/lists/new');
       await tester.pumpAndSettle();
-
       expect(
         location(tester),
-        AppLocations.signIn(from: target),
-        reason: target,
+        AppLocations.signIn(from: AppLocations.newReadingList),
       );
-      expect(find.byKey(_signInForm), findsOneWidget, reason: target);
-      await tap(tester, find.byKey(_notNow));
-      expect(find.byKey(_home), findsOneWidget, reason: target);
-    }
-  });
+      await signInOnTheForm(tester);
 
-  testWidgets('T-0066-AC2 signing out on the editor redirects to sign-in, '
+      expect(find.byKey(_details), findsOneWidget);
+      expect(router(tester).canPop(), isTrue);
+    },
+  );
+
+  mcAppTestWidgets(
+    'T-0066-AC2 /store/checkout and /library/** are guarded too: '
+    'a signed-out link goes to sign-in with from',
+    (tester) async {
+      await boot(tester);
+
+      for (final target in ['/store/checkout', '/library/shelf']) {
+        await _pushLink(tester, 'miniclient://app$target');
+        await tester.pumpAndSettle();
+
+        expect(
+          location(tester),
+          AppLocations.signIn(from: target),
+          reason: target,
+        );
+        expect(find.byKey(_signInForm), findsOneWidget, reason: target);
+        await tap(tester, find.byKey(_notNow));
+        expect(find.byKey(_home), findsOneWidget, reason: target);
+      }
+    },
+  );
+
+  mcAppTestWidgets('T-0066-AC2 signing out on the editor redirects to sign-in, '
       'and signing in again returns to the editor', (tester) async {
     await boot(tester);
     await tap(tester, find.byKey(signInKey));
@@ -263,7 +265,7 @@ void main() {
     expect(find.byKey(_home), findsOneWidget);
   });
 
-  testWidgets('T-0066-AC2 a foreign from falls back to home after the '
+  mcAppTestWidgets('T-0066-AC2 a foreign from falls back to home after the '
       'sign-in', (tester) async {
     await boot(tester);
 
@@ -277,7 +279,7 @@ void main() {
     expect(find.byKey(_home), findsOneWidget);
   });
 
-  testWidgets("T-0066-AC4 home's Sign in and Sign out entries", (
+  mcAppTestWidgets("T-0066-AC4 home's Sign in and Sign out entries", (
     tester,
   ) async {
     await boot(tester);
@@ -292,10 +294,7 @@ void main() {
     expect(find.byKey(signInKey), findsNothing);
 
     await tap(tester, find.byKey(signOutKey));
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 50)),
-    );
-    await tester.pumpAndSettle();
+    await mcSettleWithStorageIo(tester);
     expect(find.text('Signed out'), findsOneWidget);
     expect(diContainer<SessionReader>().isSignedIn, isFalse);
   });

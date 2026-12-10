@@ -45,15 +45,12 @@ Future<void> _pushLink(WidgetTester tester, String location) =>
 
 /// The recent searches live in a real file (mc_storage): under fake time a
 /// read or write completes only once real time passes (F-0038 fact 1). This
-/// alternates real time and settling, so the search's history read and its
-/// saves finish.
+/// lets 500 ms pass, so the typing debounce fires (the repo-wide maximum, as
+/// `mcSettle`), then settles the screen, each frame after the storage I/O
+/// has landed, so the search's history read and its saves finish (T-0096).
 Future<void> _settleRealIo(WidgetTester tester) async {
-  for (var i = 0; i < 40; i++) {
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 5)),
-    );
-    await tester.pumpAndSettle();
-  }
+  await tester.pump(const Duration(milliseconds: 500));
+  await mcSettleWithStorageIo(tester);
 }
 
 void main() {
@@ -120,67 +117,76 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('T-0046-AC5 the link miniclient://app/search?q=spi opens the '
-      'search with its results over the app mock domains', (tester) async {
-    await boot(tester);
+  mcAppTestWidgets(
+    'T-0046-AC5 the link miniclient://app/search?q=spi opens the '
+    'search with its results over the app mock domains',
+    (tester) async {
+      await boot(tester);
 
-    await _pushLink(tester, 'miniclient://app/search?q=spi');
-    await _settleRealIo(tester);
+      await _pushLink(tester, 'miniclient://app/search?q=spi');
+      await _settleRealIo(tester);
 
-    expect(
-      tester
-          .widget<EditableText>(
-            find.descendant(
-              of: find.byKey(_searchField),
-              matching: find.byType(EditableText),
-            ),
-          )
-          .controller
-          .text,
-      'spi',
-    );
-    expect(find.text(_first('character').title), findsOneWidget);
-    expect(find.text(_first('comic').title), findsOneWidget);
-  });
+      expect(
+        tester
+            .widget<EditableText>(
+              find.descendant(
+                of: find.byKey(_searchField),
+                matching: find.byType(EditableText),
+              ),
+            )
+            .controller
+            .text,
+        'spi',
+      );
+      expect(find.text(_first('character').title), findsOneWidget);
+      expect(find.text(_first('comic').title), findsOneWidget);
+    },
+  );
 
-  testWidgets('T-0046-AC5 a cold-start link to the search opens it with its '
-      'results', (tester) async {
-    await boot(tester, coldStartLink: 'miniclient://app/search?q=spi');
-    await _settleRealIo(tester);
+  mcAppTestWidgets(
+    'T-0046-AC5 a cold-start link to the search opens it with its '
+    'results',
+    (tester) async {
+      await boot(tester, coldStartLink: 'miniclient://app/search?q=spi');
+      await _settleRealIo(tester);
 
-    expect(find.byKey(const Key('home.placeholder')), findsNothing);
-    expect(find.text(_first('character').title), findsOneWidget);
-  });
+      expect(find.byKey(const Key('home.placeholder')), findsNothing);
+      expect(find.text(_first('character').title), findsOneWidget);
+    },
+  );
 
-  testWidgets('T-0046-AC5 home, Search, typing spi and a comic open the comic '
-      'page', (tester) async {
-    await boot(tester);
+  mcAppTestWidgets(
+    'T-0046-AC5 home, Search, typing spi and a comic open the comic '
+    'page',
+    (tester) async {
+      await boot(tester);
 
-    await tester.tap(find.text('Search'));
-    await _settleRealIo(tester);
-    await tester.enterText(find.byType(EditableText), 'spi');
-    await _settleRealIo(tester);
-    final comic = _first('comic');
-    await tapResult(tester, comic.title);
+      await tester.tap(find.text('Search'));
+      await _settleRealIo(tester);
+      await tester.enterText(find.byType(EditableText), 'spi');
+      await _settleRealIo(tester);
+      final comic = _first('comic');
+      await tapResult(tester, comic.title);
 
-    expect(tester.widget<Text>(find.byKey(_comicTitle)).data, comic.title);
+      expect(tester.widget<Text>(find.byKey(_comicTitle)).data, comic.title);
 
-    // Back returns to the results, still for "spi".
-    final router = diContainer<RouterRef>().router;
-    expect(router.canPop(), isTrue);
-    router.pop();
-    await tester.pumpAndSettle();
-    expect(find.byKey(_comicTitle), findsNothing);
-    expect(
-      find.descendant(
-        of: find.byKey(_results),
-        matching: find.text(comic.title),
-      ),
-      findsOneWidget,
-    );
-  });
+      // Back returns to the results, still for "spi".
+      final router = diContainer<RouterRef>().router;
+      expect(router.canPop(), isTrue);
+      router.pop();
+      await tester.pumpAndSettle();
+      expect(find.byKey(_comicTitle), findsNothing);
+      expect(
+        find.descendant(
+          of: find.byKey(_results),
+          matching: find.text(comic.title),
+        ),
+        findsOneWidget,
+      );
+    },
+  );
 
-  testWidgets('T-0046-AC3 in the app, a character result opens the '
+  mcAppTestWidgets('T-0046-AC3 in the app, a character result opens the '
       'character profile', (tester) async {
     await boot(tester);
     await _pushLink(tester, 'miniclient://app/search?q=spi');

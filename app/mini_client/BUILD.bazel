@@ -68,6 +68,7 @@ flutter_test(
         ":mini_client_lib",
         "//utility/mc_mocked_backend",
         "//utility/mc_monitoring",
+        "//utility/mc_test_utils:session",
         "@pub_deps//:dio",
         "@pub_deps//:flutter_test",
     ],
@@ -86,6 +87,7 @@ flutter_test(
         "//utility/mc_monitoring",
         "@pub_deps//:flutter_test",
         "//utility/mc_test_utils:fixture_assets",
+        "//utility/mc_test_utils:session",
     ],
 )
 

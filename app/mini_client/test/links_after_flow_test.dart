@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mc_di/mc_di.dart';
 import 'package:mc_monitoring/mc_monitoring.dart';
 import 'package:mc_test_utils/fixture_assets.dart';
+import 'package:mc_test_utils/session.dart';
 import 'package:mini_client/src/mini_client_app.dart';
 
 const _config =
@@ -43,7 +44,7 @@ void main() {
   // `flutter/navigation` handler once a flow mounted and dropped
   // `pushRouteInformation`, so a link sent to the running app was lost. The
   // vendored flow_builder forwards it (T-0035).
-  testWidgets(
+  mcAppTestWidgets(
     'T-0033-AC4 a link sent to the running app opens its route after the '
     'characters list (a flow) is shown',
     (tester) async {

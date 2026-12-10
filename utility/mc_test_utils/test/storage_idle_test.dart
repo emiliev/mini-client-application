@@ -1,0 +1,149 @@
+// T-0096: a widget test waits for the app's storage I/O by asking the
+// FileStore, not by the clock, and never ends with a write in flight.
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mc_di/mc_di.dart';
+import 'package:mc_storage/mc_storage.dart';
+import 'package:mc_test_utils/session.dart';
+
+/// A directory whose `create`, the first I/O call of every [FileStore.write],
+/// waits [delay] of real time: one I/O call slower than any fixed real-time
+/// budget, as on a loaded machine, made deterministic. The directory does
+/// not change while it waits.
+final class _SlowDirectory implements Directory {
+  _SlowDirectory(this._real, this.delay);
+
+  final Directory _real;
+  final Duration delay;
+
+  @override
+  String get path => _real.path;
+
+  @override
+  Future<Directory> create({bool recursive = false}) async {
+    // A root-zone timer runs on real time, also under the test's fake time.
+    await Zone.root.run(() => Future<void>.delayed(delay));
+    return _real.create(recursive: recursive);
+  }
+
+  @override
+  void createSync({bool recursive = false}) =>
+      _real.createSync(recursive: recursive);
+
+  @override
+  bool existsSync() => _real.existsSync();
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+Future<FileStore> _registerStore(FileStore store) async {
+  await initializeDIContainer([
+    McDIInitializer((getIt, _) => getIt.registerSingleton<FileStore>(store)),
+  ]);
+  return store;
+}
+
+void main() {
+  late FileStore store;
+
+  mcTestWidgets('T-0096-AC3 mcTestWidgets lets a write still running when the '
+      'body ends land before it deletes the storage directory', (tester) async {
+    final directory = McTestSession.current.storageDirectory;
+    store = await _registerStore(FileStore(directory));
+    unawaited(store.write('k', 'v'));
+    expect(store.pendingOperations, 1);
+    addTearDown(() {
+      // Runs after the session's own clean-up, outside fake time: a write
+      // left in flight there would never finish (its next step needs a pump).
+      expect(store.pendingOperations, 0, reason: 'the write landed');
+      expect(directory.existsSync(), isFalse, reason: 'and was deleted');
+    });
+  });
+
+  group('T-0096-AC3 mcAppTestWidgets', () {
+    late Directory storage;
+
+    setUp(() async {
+      await resetDIContainer();
+      storage = Directory.systemTemp.createTempSync('storage_idle_test');
+    });
+
+    tearDown(() async {
+      // What the app tests' tearDown does: no I/O may still be running.
+      expect(store.pendingOperations, 0, reason: 'the write landed');
+      await resetDIContainer();
+      storage.deleteSync(recursive: true);
+    });
+
+    mcAppTestWidgets('T-0096-AC3 mcAppTestWidgets lets a write still running '
+        'when the body ends land before the tearDown deletes the directory', (
+      tester,
+    ) async {
+      store = await _registerStore(FileStore(storage));
+      await tester.pumpWidget(const SizedBox.shrink());
+      unawaited(store.write('k', 'v'));
+      expect(store.pendingOperations, 1);
+    });
+  });
+
+  mcTestWidgets('T-0096-AC3 mcAwaitStorageIdle waits for a write slower than '
+      'any fixed budget, and the code that awaited it has run', (tester) async {
+    store = await _registerStore(
+      FileStore(
+        _SlowDirectory(
+          McTestSession.current.storageDirectory,
+          const Duration(milliseconds: 600),
+        ),
+      ),
+    );
+    var saved = false;
+    unawaited(store.write('k', 'v').then((_) => saved = true));
+
+    await mcAwaitStorageIdle(tester);
+
+    expect(saved, isTrue);
+    expect(store.pendingOperations, 0);
+    expect(store.readSync('k').getOrNull(), 'v');
+  });
+
+  mcTestWidgets('T-0096-AC3 mcSettleWithStorageIo settles a screen whose '
+      'spinner runs until a slow write lands', (tester) async {
+    store = await _registerStore(
+      FileStore(
+        _SlowDirectory(
+          McTestSession.current.storageDirectory,
+          const Duration(milliseconds: 600),
+        ),
+      ),
+    );
+    final saving = store.write('k', 'v');
+    await tester.pumpWidget(
+      MaterialApp(
+        home: FutureBuilder<Object?>(
+          future: saving,
+          builder: (context, snapshot) => snapshot.hasData
+              ? const Text('saved')
+              : const CircularProgressIndicator(),
+        ),
+      ),
+    );
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
+    await mcSettleWithStorageIo(tester);
+
+    expect(find.text('saved'), findsOneWidget);
+    expect(store.pendingOperations, 0);
+  });
+
+  mcTestWidgets('T-0096-AC3 mcAwaitStorageIdle with nothing pending only '
+      'pumps', (tester) async {
+    expect(FileStore.pendingOperationsInIsolate, 0);
+    var pumps = 0;
+    await mcAwaitStorageIdle(tester, afterEachPump: () => pumps++);
+    expect(pumps, 1);
+  });
+}

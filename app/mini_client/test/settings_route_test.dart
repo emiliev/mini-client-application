@@ -52,29 +52,18 @@ void main() {
   });
 
   /// Real file I/O (the session) completes only in real time (F-0038):
-  /// alternate real time and settling until [done].
+  /// settle, each frame after the storage I/O has landed (T-0096), then
+  /// check [done].
   Future<void> settleIo(WidgetTester tester, bool Function() done) async {
-    for (var i = 0; i < 40 && !done(); i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 10)),
-      );
-      await tester.pumpAndSettle();
-    }
+    await mcSettleWithStorageIo(tester);
     expect(done(), isTrue, reason: 'the app got there');
   }
 
-  /// Like [settleIo], for a screen that never settles while a request is on
-  /// its way (the sign-in form's spinner, F-0066): real time and fake time
-  /// alternate in small steps until [done].
-  Future<void> pumpIo(WidgetTester tester, bool Function() done) async {
-    for (var i = 0; i < 100 && !done(); i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 10)),
-      );
-      await tester.pump(const Duration(milliseconds: 100));
-    }
-    expect(done(), isTrue, reason: 'the app got there');
-  }
+  /// [settleIo] for a screen that never settles while a request is on its
+  /// way (the sign-in form's spinner, F-0066): `mcSettleWithStorageIo` pumps
+  /// frames until the answer and its I/O are in, so it is the same wait.
+  Future<void> pumpIo(WidgetTester tester, bool Function() done) =>
+      settleIo(tester, done);
 
   /// A launch of the app on [storage]: a new root container and a new mocked
   /// backend (it forgets everything, as the app's does when it is killed).
@@ -200,7 +189,7 @@ void main() {
     return response?.data?['themeMode'];
   }
 
-  testWidgets("T-0063-AC6 T-0070-AC3 home's Settings entry opens the "
+  mcAppTestWidgets("T-0063-AC6 T-0070-AC3 home's Settings entry opens the "
       'index, its Appearance row opens the appearance, and Dark re-themes the '
       'whole app at once: home and the characters list render dark, with no '
       'restart', (tester) async {
@@ -233,7 +222,7 @@ void main() {
     );
   });
 
-  testWidgets('T-0063-AC6 signed out, the choice survives a restart: the '
+  mcAppTestWidgets('T-0063-AC6 signed out, the choice survives a restart: the '
       'next launch is dark from its first routed frame', (tester) async {
     await boot(tester);
     await openAppearance(tester);
@@ -249,31 +238,33 @@ void main() {
     );
   });
 
-  testWidgets('T-0063-AC6 the boot page of the next launch is already in the '
-      'saved Dark: no light flash while booting (review round)', (
-    tester,
-  ) async {
-    await boot(tester);
-    await openAppearance(tester);
-    await choose(tester, _dark);
-    await kill(tester);
+  mcAppTestWidgets(
+    'T-0063-AC6 the boot page of the next launch is already in the '
+    'saved Dark: no light flash while booting (review round)',
+    (tester) async {
+      await boot(tester);
+      await openAppearance(tester);
+      await choose(tester, _dark);
+      await kill(tester);
 
-    final hold = Completer<void>();
-    await boot(tester, holdBoot: hold.future);
-    expect(find.byKey(BootPage.loadingKey), findsOneWidget, reason: 'booting');
-    expect(
-      Theme.of(tester.element(find.byKey(BootPage.loadingKey))).brightness,
-      Brightness.dark,
-    );
-    hold.complete();
-    await settleIo(
-      tester,
-      () => find.byKey(_home).evaluate().isNotEmpty,
-    );
-    expect(brightnessOf(tester, _home), Brightness.dark);
-  });
+      final hold = Completer<void>();
+      await boot(tester, holdBoot: hold.future);
+      expect(
+        find.byKey(BootPage.loadingKey),
+        findsOneWidget,
+        reason: 'booting',
+      );
+      expect(
+        Theme.of(tester.element(find.byKey(BootPage.loadingKey))).brightness,
+        Brightness.dark,
+      );
+      hold.complete();
+      await settleIo(tester, () => find.byKey(_home).evaluate().isNotEmpty);
+      expect(brightnessOf(tester, _home), Brightness.dark);
+    },
+  );
 
-  testWidgets('T-0063-AC6 with nothing saved the boot page follows the '
+  mcAppTestWidgets('T-0063-AC6 with nothing saved the boot page follows the '
       'platform (light here)', (tester) async {
     final hold = Completer<void>();
     await boot(tester, holdBoot: hold.future);
@@ -282,42 +273,42 @@ void main() {
       Brightness.light,
     );
     hold.complete();
-    await settleIo(
-      tester,
-      () => find.byKey(_home).evaluate().isNotEmpty,
-    );
+    await settleIo(tester, () => find.byKey(_home).evaluate().isNotEmpty);
   });
 
-  testWidgets('T-0063-AC6 signed in, the choice survives a restart through '
-      'the account: Light, killed and relaunched, is still Light, and the '
-      'account holds Light', (tester) async {
-    await boot(tester);
-    await signIn(tester, 'collector@mini-client.test');
-    await openAppearance(tester);
-    expect(
-      brightnessOf(tester, _settingsBody),
-      Brightness.dark,
-      reason: "the collector's seed",
-    );
-    await choose(tester, _light);
-    await diContainer<Appearance>().settled();
-    expect(await accountTheme(tester, 'u-101'), 'light');
-    await kill(tester);
+  mcAppTestWidgets(
+    'T-0063-AC6 signed in, the choice survives a restart through '
+    'the account: Light, killed and relaunched, is still Light, and the '
+    'account holds Light',
+    (tester) async {
+      await boot(tester);
+      await signIn(tester, 'collector@mini-client.test');
+      await openAppearance(tester);
+      expect(
+        brightnessOf(tester, _settingsBody),
+        Brightness.dark,
+        reason: "the collector's seed",
+      );
+      await choose(tester, _light);
+      await diContainer<Appearance>().settled();
+      expect(await accountTheme(tester, 'u-101'), 'light');
+      await kill(tester);
 
-    await boot(tester);
-    expect(diContainer<SessionReader>().userId, 'u-101');
-    await settleIo(
-      tester,
-      () =>
-          diContainer<Appearance>().snapshot.status ==
-          AppearanceSyncStatus.synced,
-    );
-    expect(brightnessOf(tester, _home), Brightness.light);
-    // The new process's backend had forgotten it; the device sent it again.
-    expect(await accountTheme(tester, 'u-101'), 'light');
-  });
+      await boot(tester);
+      expect(diContainer<SessionReader>().userId, 'u-101');
+      await settleIo(
+        tester,
+        () =>
+            diContainer<Appearance>().snapshot.status ==
+            AppearanceSyncStatus.synced,
+      );
+      expect(brightnessOf(tester, _home), Brightness.light);
+      // The new process's backend had forgotten it; the device sent it again.
+      expect(await accountTheme(tester, 'u-101'), 'light');
+    },
+  );
 
-  testWidgets('T-0063-AC5 T-0070-AC3 miniclient://app/settings/appearance '
+  mcAppTestWidgets('T-0063-AC5 T-0070-AC3 miniclient://app/settings/appearance '
       'cold opens the appearance with the settings index and home below: '
       'Back goes to the index, then home', (tester) async {
     await boot(tester, coldStartLink: 'miniclient://app/settings/appearance');
@@ -338,20 +329,17 @@ void main() {
     expect(find.byKey(_home), findsOneWidget);
   });
 
-  testWidgets('T-0070-AC3 miniclient://app/settings cold opens the index '
+  mcAppTestWidgets('T-0070-AC3 miniclient://app/settings cold opens the index '
       'with home below, and Back goes home', (tester) async {
     await boot(tester, coldStartLink: 'miniclient://app/settings');
 
     expect(router(tester).state.uri.toString(), AppLocations.settings);
-    await settleIo(
-      tester,
-      () => find.byKey(_indexBody).evaluate().isNotEmpty,
-    );
+    await settleIo(tester, () => find.byKey(_indexBody).evaluate().isNotEmpty);
     await back(tester);
     expect(find.byKey(_home), findsOneWidget);
   });
 
-  testWidgets('T-0070-AC1 the index in the real app: signed out it shows '
+  mcAppTestWidgets('T-0070-AC1 the index in the real app: signed out it shows '
       'Not signed in, the theme, the version, build and seed from the app '
       'config', (tester) async {
     await boot(tester);
@@ -364,7 +352,7 @@ void main() {
     expect(subtitleOf(tester, _seedRow), '42');
   });
 
-  testWidgets('T-0070-AC2 the index in the real app: Sign in opens the '
+  mcAppTestWidgets('T-0070-AC2 the index in the real app: Sign in opens the '
       'sign-in screen, signing in shows the user, and Sign out ends the '
       'session', (tester) async {
     await boot(tester);

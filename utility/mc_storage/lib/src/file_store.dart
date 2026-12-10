@@ -25,6 +25,43 @@ class FileStore {
 
   final Map<String, Future<void>> _tails = <String, Future<void>>{};
   int _tempCounter = 0;
+  int _pending = 0;
+  static int _pendingInIsolate = 0;
+
+  /// How many [read], [write] and [delete] calls of this store have not
+  /// completed yet, counting those still queued behind an earlier write or
+  /// delete of their key. It rises when the call is made and falls once its
+  /// future has its result, so 0 means no asynchronous I/O of this store is
+  /// running or waiting to start (the synchronous calls never count).
+  int get pendingOperations => _pending;
+
+  /// [pendingOperations] of every store in this isolate, summed: also the
+  /// stores no container has published yet (the root container's, while
+  /// boot reads the saved session) and those a flow or a test made itself.
+  ///
+  /// For widget tests (T-0096): a `testWidgets` body runs on fake time, where
+  /// real I/O moves on only between pumps, so it cannot await the I/O, and
+  /// it must not delete the storage directory under it. It pumps until this
+  /// is 0 instead of guessing from the clock or from the directory.
+  static int get pendingOperationsInIsolate => _pendingInIsolate;
+
+  Future<T> _counted<T>(Future<T> Function() operation) {
+    _pending++;
+    _pendingInIsolate++;
+    void done() {
+      _pending--;
+      _pendingInIsolate--;
+    }
+
+    final Future<T> result;
+    try {
+      result = operation();
+    } on Object {
+      done();
+      rethrow;
+    }
+    return result.whenComplete(done);
+  }
 
   /// Hex of the UTF-8 key: safe on case-insensitive file systems.
   File _file(String key) {
@@ -52,20 +89,22 @@ class FileStore {
 
   /// Writes [value] (any JSON-encodable value) under [key].
   Future<Result<void, StorageFailure>> write(String key, Object? value) =>
-      _serialised(key, () async {
-        try {
-          await directory.create(recursive: true);
-          final target = _file(key);
-          final temp = File('${target.path}.${_tempCounter++}.tmp');
-          await temp.writeAsString(jsonEncode(value), flush: true);
-          await temp.rename(target.path);
-          return success<void, StorageFailure>(null);
-        } on Object catch (e) {
-          return failure<void, StorageFailure>(
-            StorageFailure(key, 'write failed: $e'),
-          );
-        }
-      });
+      _counted(
+        () => _serialised(key, () async {
+          try {
+            await directory.create(recursive: true);
+            final target = _file(key);
+            final temp = File('${target.path}.${_tempCounter++}.tmp');
+            await temp.writeAsString(jsonEncode(value), flush: true);
+            await temp.rename(target.path);
+            return success<void, StorageFailure>(null);
+          } on Object catch (e) {
+            return failure<void, StorageFailure>(
+              StorageFailure(key, 'write failed: $e'),
+            );
+          }
+        }),
+      );
 
   /// Whether a value is saved under [key], without any asynchronous I/O (a
   /// file that exists may still be corrupt). For boot code that must not
@@ -74,7 +113,10 @@ class FileStore {
 
   /// The value under [key]; success(null) when absent, a failure when the
   /// file is corrupt.
-  Future<Result<Object?, StorageFailure>> read(String key) async {
+  Future<Result<Object?, StorageFailure>> read(String key) =>
+      _counted(() => _read(key));
+
+  Future<Result<Object?, StorageFailure>> _read(String key) async {
     try {
       return success(jsonDecode(await _file(key).readAsString()));
     } on PathNotFoundException {
@@ -131,17 +173,18 @@ class FileStore {
   }
 
   /// Removes [key]; deleting an absent key succeeds.
-  Future<Result<void, StorageFailure>> delete(String key) =>
-      _serialised(key, () async {
-        try {
-          await _file(key).delete();
-          return success<void, StorageFailure>(null);
-        } on PathNotFoundException {
-          return success<void, StorageFailure>(null);
-        } on Object catch (e) {
-          return failure<void, StorageFailure>(
-            StorageFailure(key, 'delete failed: $e'),
-          );
-        }
-      });
+  Future<Result<void, StorageFailure>> delete(String key) => _counted(
+    () => _serialised(key, () async {
+      try {
+        await _file(key).delete();
+        return success<void, StorageFailure>(null);
+      } on PathNotFoundException {
+        return success<void, StorageFailure>(null);
+      } on Object catch (e) {
+        return failure<void, StorageFailure>(
+          StorageFailure(key, 'delete failed: $e'),
+        );
+      }
+    }),
+  );
 }
