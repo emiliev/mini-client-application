@@ -88,8 +88,8 @@ ok=1; [[ -z "$sel" ]] && ok=0
 row "T-0081-AC5 3 docs-only change selects nothing" $ok "the selector prints '${sel:-nothing}'"
 if [[ $RUNS -eq 1 ]]; then
   gate2 docs; rc=$?
-  ok=1; [[ $rc -eq 0 ]] && grep -q 'nothing to test (PASS)' "$WORK/docs.log" && ok=0
-  row "T-0081-AC5 3 docs-only gate 2 passes and says so" $ok "exit $rc; $(grep -c 'nothing to test (PASS)' "$WORK/docs.log") log line(s)"
+  ok=1; [[ $rc -eq 0 ]] && grep -q 'nothing to run (PASS)' "$WORK/docs.log" && ok=0
+  row "T-0081-AC5 3 docs-only gate 2 passes and says so" $ok "exit $rc; $(grep -c 'nothing to run (PASS)' "$WORK/docs.log") log line(s)"
 fi
 
 # 4

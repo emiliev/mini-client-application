@@ -69,7 +69,7 @@ warn_no_base() {
   local msg="affected mode is on but $BASE_REF has no merge base with HEAD in this checkout (a shallow clone, or no such ref): every narrowed gate runs its full scope"
   : > "$LOG_DIR/no-merge-base"
   echo "affected mode: $msg" >&2
-  [[ -z "${GITHUB_ACTIONS:-}" ]] || echo "::warning title=Affected mode inactive (no merge base)::$msg"
+  [[ -z "${GITHUB_ACTIONS:-}" ]] || echo "::warning title=Affected mode inactive (no merge base)::$msg" >&2
   [[ -z "${GITHUB_STEP_SUMMARY:-}" ]] || printf '\n> **Warning:** %s\n\n' "$msg" >> "$GITHUB_STEP_SUMMARY"
 }
 # selection <kind>: prints the targets, "//..." for everything, nothing for nothing (cached per run).
@@ -97,7 +97,7 @@ narrowed() {
   if no_base; then
     label "$name //... (affected mode: no merge base)"; "$@" //...; return
   elif [[ -z "$sel" ]]; then
-    label "$name (affected: nothing to do)"
+    label "$name (affected: nothing selected)"
     echo "affected mode: nothing selected by the change since the merge base: nothing to run (PASS)"
     return 0
   elif [[ "$sel" == "//..." ]]; then
@@ -177,7 +177,7 @@ g_apptests() {
     bzc test --config=ci --config=app //...; return
   fi
   if [[ -z "$sel" ]]; then
-    label "app-tagged tests (affected: nothing to do)"; echo "affected mode: no test is affected: nothing to run (PASS)"; return 0
+    label "app-tagged tests (affected: nothing selected)"; echo "affected mode: no test is affected: nothing to run (PASS)"; return 0
   fi
   # the app-tagged tests among gate 2's selection
   printf 'attr(tags, "\\bapp\\b", set(%s))\n' "$(tr '\n' ' ' <<< "$sel")" > "$qf"
@@ -190,17 +190,18 @@ g_apptests() {
   echo "affected mode: $(wc -l < "$file" | tr -d ' ') app-tagged target(s) (the list is $file)"
   bzc test --config=ci --config=app --target_pattern_file="$file"
 }
-# T-0081: the selector's own unit tests (a few seconds; the rest of tool/perf/tests runs in the TL merge gates).
+# T-0081: the selector's own unit tests and the stub-driven tests of this script's affected mode, of gen.sh's
+# cleanup and of the merge gates' preflight (seconds; the rest of tool/perf/tests runs in the TL merge gates).
 # Bytecode is not written: a __pycache__ in the tree would be an untracked file the selector sees.
 g_selector_tests() {
-  cd "$ROOT/tool/perf/tests" || return 1
-  PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_t0081_ac5 test_t0094_ac1.AffectedTest
+  (cd "$ROOT/tool/perf/tests" && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_t0081_ac5 test_t0094_ac1.AffectedTest) \
+    && "$ROOT/tool/test/ci_infra_test.sh"
 }
 
 NAMES=("rules_fork.sh check" "bazel test //..." "bazel build lint //..." "mc_arch_check" "format gate" "mcgen analyze, test, wire and buildgen --check" \
        "l10n_check" "flow_builder provenance" "no direct overlays" "sim app build" "app-tagged tests" \
        "flutter_library pubspec in data" "no code generator in the build" "Dart matches Flutter's Dart" "one test asset tree" \
-       "affected-test selector unit tests")
+       "affected-mode unit tests")
 FUNCS=(g_rules_fork g_test g_lint g_arch g_format g_mcgen g_l10n g_provenance g_overlays g_sim g_apptests g_pubspec_data g_no_generator \
        g_dart_matches_flutter g_one_test_asset_tree g_selector_tests)
 
