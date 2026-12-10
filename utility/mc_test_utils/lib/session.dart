@@ -191,6 +191,15 @@ Future<void> mcSettle(WidgetTester tester) async {
 /// every store, also one a container has not published yet (boot reading
 /// the saved session).
 ///
+/// It stops after two rounds in a row (each a `runAsync` turn and a pump)
+/// that end with nothing pending. A call can be queued behind a future of the
+/// real zone (a session first used inside `runAsync`, as `I am signed in as`
+/// does): its next step is a microtask of the real zone, which runs at the
+/// next `runAsync` turn, and only then does the [FileStore] call start. One
+/// turn always runs it, whatever the machine's speed (microtasks run before
+/// any timer); the second quiet round covers a call queued behind such a
+/// step (T-0096, F-0098).
+///
 /// Call it before deleting the storage directory and before reading what the
 /// I/O changes. It does not advance fake time (no debounce fires) and does
 /// not settle the screen. [afterEachPump] runs after every pump, so a caller
@@ -205,7 +214,8 @@ Future<void> mcAwaitStorageIdle(
   await tester.pump();
   afterEachPump?.call();
   final waited = Stopwatch()..start();
-  while (FileStore.pendingOperationsInIsolate > 0) {
+  var quietRounds = 0;
+  while (quietRounds < 2) {
     if (waited.elapsed > limit) {
       fail(
         'storage I/O did not finish within $limit: '
@@ -219,6 +229,9 @@ Future<void> mcAwaitStorageIdle(
     );
     await tester.pump();
     afterEachPump?.call();
+    quietRounds = FileStore.pendingOperationsInIsolate == 0
+        ? quietRounds + 1
+        : 0;
   }
 }
 

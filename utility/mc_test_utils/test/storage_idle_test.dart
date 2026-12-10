@@ -110,6 +110,31 @@ void main() {
     expect(store.readSync('k').getOrNull(), 'v');
   });
 
+  mcTestWidgets('T-0096-AC3 mcAwaitStorageIdle waits for a write queued '
+      'behind a future of the real zone, which starts only at a runAsync '
+      'turn', (tester) async {
+    store = await _registerStore(
+      FileStore(McTestSession.current.storageDirectory),
+    );
+    // A queue first used inside runAsync, as Session's is after
+    // `I am signed in as`: its tail is a future of the real zone.
+    late Future<void> tail;
+    await tester.runAsync(() async {
+      tail = Future<void>.value();
+      await tail;
+    });
+    var saved = false;
+    unawaited(
+      tail.then((_) => store.write('k', 'v')).then((_) => saved = true),
+    );
+    expect(store.pendingOperations, 0, reason: 'the write has not started');
+
+    await mcAwaitStorageIdle(tester);
+
+    expect(saved, isTrue);
+    expect(store.readSync('k').getOrNull(), 'v');
+  });
+
   mcTestWidgets('T-0096-AC3 mcSettleWithStorageIo settles a screen whose '
       'spinner runs until a slow write lands', (tester) async {
     store = await _registerStore(
@@ -139,11 +164,14 @@ void main() {
     expect(store.pendingOperations, 0);
   });
 
-  mcTestWidgets('T-0096-AC3 mcAwaitStorageIdle with nothing pending only '
-      'pumps', (tester) async {
-    expect(FileStore.pendingOperationsInIsolate, 0);
-    var pumps = 0;
-    await mcAwaitStorageIdle(tester, afterEachPump: () => pumps++);
-    expect(pumps, 1);
-  });
+  mcTestWidgets(
+    'T-0096-AC3 mcAwaitStorageIdle with nothing pending stops after '
+    'two quiet rounds',
+    (tester) async {
+      expect(FileStore.pendingOperationsInIsolate, 0);
+      var pumps = 0;
+      await mcAwaitStorageIdle(tester, afterEachPump: () => pumps++);
+      expect(pumps, 3, reason: 'the first pump, then two quiet rounds');
+    },
+  );
 }
