@@ -43,9 +43,23 @@ class FileStore {
   /// real I/O moves on only between pumps, so it cannot await the I/O, and
   /// it must not delete the storage directory under it. It pumps until this
   /// is 0 instead of guessing from the clock or from the directory.
+  ///
+  /// Counted only while asserts are enabled (debug builds, `flutter test`,
+  /// `dart test`): a profile or release build makes the call directly and
+  /// both counts stay 0.
   static int get pendingOperationsInIsolate => _pendingInIsolate;
 
+  /// Whether this isolate runs with asserts (decided once).
+  static final bool _counting = () {
+    var asserts = false;
+    assert(asserts = true, 'only evaluated with asserts enabled');
+    return asserts;
+  }();
+
   Future<T> _counted<T>(Future<T> Function() operation) {
+    if (!_counting) {
+      return operation();
+    }
     _pending++;
     _pendingInIsolate++;
     void done() {
