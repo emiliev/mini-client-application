@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| Status | Paused (PO 2026-11-28: Bazel profiling first, T-0082) |
+| Status | In Progress (resumed 2026-12-10 with a narrower first step: affected-test selection in CI) |
 | Owner | crew: Engineer (Sonnet, worktree). The TL pushes the branch and relays CI logs and artifacts, because crew never push. |
 | Verification | ADR-0015: `/code-review`, TL merge gates, **plus green CI runs on GitHub that show the time saved** |
-| Branch | `fleet/T-0081-ci-warm-speed` |
+| Branch | `fleet/T-0081-ci-affected-tests` (from `origin/main` on 2026-12-10; the old `fleet/T-0081-ci-warm-speed` holds one WIP commit from November, 370 commits behind: read it, do not merge it) |
 | Created | 2026-11-28 |
 | Depends on | T-0068 (CI) |
 | Related | P-123; F-0068; ADR-0015 |
@@ -33,12 +33,27 @@ Every merge to `main` starts a macOS run. Private-repo macOS minutes bill at 10Ã
   - **Budget:** at most 4 GitHub runs, each pushed by the TL on `fleet/T-0081-ci-warm-speed`. Make each one count, and ask the TL for a push with a clear hypothesis.
 - **Out:** remote cache or remote execution, self-hosted runners, dropping gates, Linux runners for subsets (note the idea in the finding if the numbers support it).
 
+## Step A, 2026-12-10 (PO: "do it"): only the affected tests on branches and pull requests
+**Why now.** T-0094 made the set of tests an edit can reach small (F-0094, F-0097), and `tool/ci/affected_tests.sh` computes it from a diff. CI still runs `bazel test //...` and relies on the restored disk cache to skip the rest; when the cache misses (it is restored from the newest saved entry and saved only on non-PR runs), a one-line change runs all 500 tests. Since 2026-12-09 CI has 15 gates; gate 2 (`bazel test //...`) took 319 to 648 s and gate 3 (lint) 9 to 2,307 s in the last five runs on `main`.
+
+**What to build.**
+- On pushes to `fleet/**` and on pull requests, gate 2 runs the tests `affected_tests.sh` selects against the merge base with `origin/main` (the checkout must have that history: check `fetch-depth`). When the script answers `//...` (a change to the build graph: `MODULE.bazel`, `.bazelrc`, `*.bzl`, lock filesâ€¦) the gate runs everything, as today. Nothing selected is a pass that says so in the log.
+- On pushes to `main` and on `workflow_dispatch`, gate 2 stays `bazel test //...`: the backstop.
+- Decide with evidence whether gate 3 (lint), gate 10 (the simulator app build) and gate 11 (app-tagged tests) can be narrowed the same way on branches (lint over the changed packages and their dependents; the app build only when the app's closure changed). Propose it in the task file before you build it; lint narrowing needs proof that a seeded analyzer error in a changed file, and one that only shows in a dependent of a changed API, still fail.
+- `tool/ci/ci.sh` keeps working locally with no arguments (everything) and gets one switch for the affected mode, so that crew can run exactly what CI will run on their branch.
+
+**Negative controls (each is a check named `T-0081-AC5_*`, runnable locally on a clone):** a body edit in one leaf feature selects that feature's tests and the app-level tests that reach it, and nothing else; a `.bazelrc` edit selects `//...`; a seeded failing test in an affected package fails the gate; a deleted or renamed file still selects the tests that depended on it (the script already handles renames: keep its test); a docs-only change selects nothing.
+
+**Budget:** at most 4 GitHub runs on the branch, pushed by the TL. One run must be a branch push whose disk cache is cold or stale, to show the bound.
+
 ## Acceptance criteria
 - **T-0081-AC1:** a warm-run breakdown table goes in the finding: local warm with a fresh output base, plus at least one GitHub warm run, with the profile attached as evidence. It shows where the minutes go.
 - **T-0081-AC2:** a warm GitHub run of the final branch is measurably faster than the median of recent warm `main` runs. Record before and after per gate. Every gate still runs and still fails when it should; re-run the T-0068-AC4 style negative only if the gate wiring changed.
 - **T-0081-AC3:** `tool/ci/ci.sh` still passes on a fresh local clone, and `actionlint` is clean, with actions pinned to SHAs. `test --lockfile_mode=error //...` stays green, and the lockfiles are unchanged.
+- **T-0081-AC5 (step A):** branch and pull-request runs test only the affected set (and whatever else the proposal narrows), `main` runs everything; the negative controls pass; a GitHub branch run with a small change shows gate 2's time against the last full runs; `actionlint` clean; the T-0068-AC4 style negative (a failing test fails the run) re-run because the gate wiring changes.
 - **T-0081-AC4:** finding `F-0081-ci-warm-speed.md` exists, and `tool/README.md` has the new CI durations.
 
 ## Log
 - 2026-11-28: Created and dispatched (TL). Recent warm `main` runs took 9, 12, 21, 22 and 23 min. Runs on `main` cancel older runs of the same ref.
 - 2026-11-28: Paused by the TL. The PO paused feature work to profile Bazel (T-0082), which needs a quiet machine and the agent slot. Resume after T-0082.
+- 2026-12-10: Resumed by the TL with step A (affected-test selection). The profiling scope above stays for after step A.
