@@ -12,7 +12,8 @@ cannot be placed:
  - MODULE.bazel, MODULE.bazel.lock, .bazelrc, .bazelversion, WORKSPACE files, pubspec.lock;
  - any *.bzl, and anything under tool/bazel/ or third_party/rules_patches/;
  - a file outside every Bazel package.
-A changed BUILD file, or a file that no target declares (new, deleted, or not in any glob), maps
+A changed BUILD file, a deleted file (or the old side of a rename), or a file that no target declares (new,
+or not in any glob), maps
 to every target of its package (`//pkg:all`), so the tests of anything defined or changed there
 are included. The result is Bazel's floor, never less: the tests a warm `bazel test //...` could
 re-run after the same change.
@@ -46,8 +47,11 @@ def package_of(rel, exists=None):
         d = os.path.dirname(d)
 
 
-def classify(files, exists=None):
-    """(labels, package patterns, reasons) for the changed files; raises Everything."""
+def classify(files, exists=None, present=None):
+    """(labels, package patterns, reasons) for the changed files; raises Everything.
+    `present(rel)` says whether a changed path is still in the tree; a path that is gone (deleted or the
+    old side of a rename) maps to its package's targets, never to its own label: a BUILD file that still
+    lists it leaves the label dangling, and a query from a dangling label reaches (almost) nothing."""
     labels, pkgs, notes = set(), set(), []
     for rel in sorted(set(files)):
         if rel.startswith(IGNORED_PREFIXES):
@@ -60,7 +64,7 @@ def classify(files, exists=None):
         pkg = package_of(rel, exists)
         if pkg is None:
             raise Everything("%s is outside every Bazel package" % rel)
-        if base in ("BUILD.bazel", "BUILD"):
+        if base in ("BUILD.bazel", "BUILD") or (present is not None and not present(rel)):
             pkgs.add("//%s:all" % pkg)
             notes.append("%s: its package's targets" % rel)
             continue
@@ -117,7 +121,7 @@ def main(argv=None):
         return subprocess.run(bazelw + ["query", "--lockfile_mode=error", expr], cwd=REPO,
                               capture_output=True, text=True)
     try:
-        labels, pkgs, notes = classify(files)
+        labels, pkgs, notes = classify(files, present=lambda rel: os.path.exists(os.path.join(REPO, rel)))
     except Everything as e:
         if a.explain:
             print("affected: every test: %s" % e, file=sys.stderr)
