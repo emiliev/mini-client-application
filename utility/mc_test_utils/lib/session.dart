@@ -72,15 +72,13 @@ final class McTestSession {
       ..physicalSize = mcReferenceSurface;
   }
 
-  Future<void> _finish(WidgetTester tester) async {
-    try {
-      // Unmount first, so flows dispose their child containers.
-      await tester.pumpWidget(const SizedBox.shrink());
-      // Then let the storage I/O still running land (a session or cache
-      // write the screen did not wait for): deleting the directory under it
-      // fails, or it recreates a file there (T-0096).
-      await mcAwaitStorageIdle(tester);
-    } finally {
+  Future<void> _finish(WidgetTester tester) => mcRunThenCleanUp(
+    // Unmount first, so flows dispose their child containers; then let the
+    // storage I/O still running land (a session or cache write the screen
+    // did not wait for), also when the unmount threw: deleting the directory
+    // under it fails, or it recreates a file there (T-0096).
+    () => mcUnmountAndAwaitStorage(tester),
+    () async {
       debugDefaultTargetPlatformOverride = null;
       tester.view.reset();
       _current = null;
@@ -88,8 +86,8 @@ final class McTestSession {
       if (storageDirectory.existsSync()) {
         storageDirectory.deleteSync(recursive: true);
       }
-    }
-  }
+    },
+  );
 
   /// Runs [body], then fails on unmatched requests and unreleased holds. When
   /// [body] itself throws after an unmatched request, the failure names the
@@ -152,11 +150,14 @@ void mcTestWidgets(
     (tester) async {
       // Constructed first: nothing global is touched if it fails.
       final session = McTestSession._();
+      _StorageLedger.startTest(name);
       try {
-        await session._setUp(tester);
-        await session.guard(() => body(tester));
+        await mcRunThenCleanUp(() async {
+          await session._setUp(tester);
+          await session.guard(() => body(tester));
+        }, () => session._finish(tester));
       } finally {
-        await session._finish(tester);
+        _StorageLedger.endTest(name);
       }
     },
     tags: dartTags.isEmpty ? null : dartTags,
@@ -219,9 +220,8 @@ Future<void> mcAwaitStorageIdle(
     if (waited.elapsed > limit) {
       fail(
         'storage I/O did not finish within $limit: '
-        '${FileStore.pendingOperationsInIsolate} FileStore calls pending '
-        '(also counted: a call an earlier test left running, which never '
-        'ends once its test is over)',
+        '${_StorageLedger.pendingOfThisTest} FileStore calls of this test '
+        'pending${_StorageLedger.leakNote}',
       );
     }
     await tester.runAsync(
@@ -229,11 +229,111 @@ Future<void> mcAwaitStorageIdle(
     );
     await tester.pump();
     afterEachPump?.call();
-    quietRounds = FileStore.pendingOperationsInIsolate == 0
-        ? quietRounds + 1
-        : 0;
+    quietRounds = _StorageLedger.pendingOfThisTest == 0 ? quietRounds + 1 : 0;
   }
 }
+
+/// What earlier tests of this isolate left running (T-0096).
+///
+/// A call still running when its test is over never completes (its next
+/// step belongs to that test's fake-async zone, which no one pumps again),
+/// so [FileStore.pendingOperationsInIsolate] never returns to 0. Each test
+/// therefore waits for the count it started with, not for 0, and the
+/// earlier test that left calls running is named when this one times out.
+abstract final class _StorageLedger {
+  static int _baseline = 0;
+  static int _atLastEnd = 0;
+  static String? _lastTest;
+  static String? _leakedBy;
+  static int _leaked = 0;
+
+  /// Called by [mcTestWidgets] and [mcAppTestWidgets] before the body.
+  static void startTest(String description) {
+    final now = FileStore.pendingOperationsInIsolate;
+    if (now > _atLastEnd) {
+      // Left by a test between the last wrapped one and this one.
+      _leakedBy ??= _lastTest == null
+          ? 'a test before "$description" that is not mcTestWidgets or '
+                'mcAppTestWidgets'
+          : 'a test after "$_lastTest" that is not mcTestWidgets or '
+                'mcAppTestWidgets';
+      _leaked += now - _atLastEnd;
+    }
+    _baseline = now;
+    _lastTest = description;
+  }
+
+  /// Called after the clean-up of a wrapped test, also when it failed.
+  static void endTest(String description) {
+    final now = FileStore.pendingOperationsInIsolate;
+    if (now > _baseline) {
+      _leakedBy ??= '"$description"';
+      _leaked += now - _baseline;
+    }
+    _atLastEnd = now;
+  }
+
+  static int get pendingOfThisTest =>
+      FileStore.pendingOperationsInIsolate - _baseline;
+
+  static String get leakNote => _leaked == 0
+      ? ''
+      : ' ($_leaked more, never ending, were left running by earlier tests, '
+            'first by $_leakedBy; they are not waited for)';
+}
+
+/// Runs [body], then [cleanUp], also when [body] throws (T-0096).
+///
+/// When [body] failed, its error is the one rethrown: a clean-up failure
+/// must not replace the test's real failure. The clean-up's error is then
+/// printed next to it. When only the clean-up fails, its error is thrown.
+@visibleForTesting
+Future<void> mcRunThenCleanUp(
+  Future<void> Function() body,
+  Future<void> Function() cleanUp,
+) async {
+  Object? error;
+  StackTrace? stack;
+  try {
+    await body();
+  } on Object catch (e, s) {
+    error = e;
+    stack = s;
+  }
+  try {
+    await cleanUp();
+  } on Object catch (e, s) {
+    if (error == null) {
+      rethrow;
+    }
+    debugPrint(
+      'T-0096: the clean-up after the failed test also failed (reported '
+      'below the test failure, which is the one thrown): $e\n$s',
+    );
+  }
+  if (error != null) {
+    Error.throwWithStackTrace(error, stack!);
+  }
+}
+
+/// Lets the storage I/O land while the app is still mounted, unmounts the
+/// tree, then [mcAwaitStorageIdle] again; each step runs even when the one
+/// before it threw, so the storage directory is never deleted under a write
+/// in flight (T-0096). The first wait matters: code that awaited the I/O
+/// (a sign-out's request after the session file is gone) runs while its
+/// widgets and timers can still be pumped, not after the tree is disposed.
+/// [unmount] replaces the default `pumpWidget(SizedBox.shrink())` in tests.
+@visibleForTesting
+Future<void> mcUnmountAndAwaitStorage(
+  WidgetTester tester, {
+  Future<void> Function()? unmount,
+}) => mcRunThenCleanUp(
+  () => mcRunThenCleanUp(
+    () => mcAwaitStorageIdle(tester),
+    unmount ?? () => tester.pumpWidget(const SizedBox.shrink()),
+  ),
+  () => mcAwaitStorageIdle(tester),
+);
 
 /// `pumpAndSettle` for a screen that waits on the app's real file I/O (a
 /// sign-in saves the session before the form closes, and its spinner runs
@@ -243,22 +343,37 @@ Future<void> mcAwaitStorageIdle(
 ///
 /// How far it gets does not depend on how fast the machine is: every round
 /// waits for the I/O to be done, rather than for a number of milliseconds.
-/// It fails after [timeout] of fake time, as `pumpAndSettle` does.
+/// The storage wait also runs after every frame, before the exit check, so a
+/// call a frame queued behind a future of the real zone has started (and
+/// landed) before the screen counts as settled.
+///
+/// It fails after [timeout] of fake time (30 s by default: a screen that
+/// needs more is not settling), or after [realLimit] of real time, before a
+/// `small` test target's 60 s limit would kill it without a message.
 Future<void> mcSettleWithStorageIo(
   WidgetTester tester, {
-  Duration timeout = const Duration(minutes: 10),
+  Duration timeout = const Duration(seconds: 30),
+  Duration realLimit = const Duration(seconds: 30),
 }) async {
   const frame = Duration(milliseconds: 100);
+  final waited = Stopwatch()..start();
   var left = timeout;
-  do {
-    if (left <= Duration.zero) {
-      fail('mcSettleWithStorageIo: the screen did not settle within $timeout');
+  await mcAwaitStorageIdle(tester);
+  while (true) {
+    if (left <= Duration.zero || waited.elapsed > realLimit) {
+      fail(
+        'mcSettleWithStorageIo: the screen did not settle within $timeout '
+        'of fake time (${waited.elapsed} of real time)',
+      );
     }
-    await mcAwaitStorageIdle(tester);
     await tester.pump(frame);
     left -= frame;
-  } while (tester.binding.hasScheduledFrame ||
-      FileStore.pendingOperationsInIsolate > 0);
+    await mcAwaitStorageIdle(tester);
+    if (!tester.binding.hasScheduledFrame &&
+        _StorageLedger.pendingOfThisTest == 0) {
+      return;
+    }
+  }
 }
 
 /// `testWidgets` for a test that boots the whole app over its own storage
@@ -277,10 +392,13 @@ void mcAppTestWidgets(
   WidgetTesterCallback body, {
   Timeout? timeout,
 }) => testWidgets(description, (tester) async {
+  _StorageLedger.startTest(description);
   try {
-    await body(tester);
+    await mcRunThenCleanUp(
+      () => body(tester),
+      () => mcUnmountAndAwaitStorage(tester),
+    );
   } finally {
-    await tester.pumpWidget(const SizedBox.shrink());
-    await mcAwaitStorageIdle(tester);
+    _StorageLedger.endTest(description);
   }
 }, timeout: timeout);

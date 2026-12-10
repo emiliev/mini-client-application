@@ -180,6 +180,83 @@ void main() {
     expect(answer, isTrue);
   });
 
+  mcTestWidgets('T-0096-AC3 mcSettleWithStorageIo waits for a write a frame '
+      'queues behind a future of the real zone', (tester) async {
+    store = await _registerStore(
+      FileStore(McTestSession.current.storageDirectory),
+    );
+    late Future<void> tail;
+    await tester.runAsync(() async {
+      tail = Future<void>.value();
+      await tail;
+    });
+    var saved = false;
+    // Fires inside the settle's first frame; its write starts only at the
+    // next runAsync turn.
+    Timer(const Duration(milliseconds: 50), () {
+      unawaited(
+        tail.then((_) => store.write('k', 'v')).then((_) => saved = true),
+      );
+    });
+
+    await mcSettleWithStorageIo(tester);
+
+    expect(saved, isTrue);
+  });
+
+  test('T-0096-AC3 mcRunThenCleanUp: a clean-up failure does not replace the '
+      "body's failure", () async {
+    var cleaned = false;
+    await expectLater(
+      mcRunThenCleanUp(
+        () async => throw StateError('the body'),
+        () async {
+          cleaned = true;
+          throw StateError('the clean-up');
+        },
+      ),
+      throwsA(
+        isA<StateError>().having((e) => e.message, 'message', 'the body'),
+      ),
+    );
+    expect(cleaned, isTrue);
+  });
+
+  test('T-0096-AC3 mcRunThenCleanUp: a clean-up failure after a passing body '
+      'is thrown', () async {
+    await expectLater(
+      mcRunThenCleanUp(
+        () async {},
+        () async => throw StateError('the clean-up'),
+      ),
+      throwsA(
+        isA<StateError>().having((e) => e.message, 'message', 'the clean-up'),
+      ),
+    );
+  });
+
+  mcTestWidgets('T-0096-AC3 an unmount that throws still lets the storage I/O '
+      'land before the directory goes', (tester) async {
+    store = await _registerStore(
+      FileStore(McTestSession.current.storageDirectory),
+    );
+    Object? thrown;
+    try {
+      await mcUnmountAndAwaitStorage(
+        tester,
+        // A dispose that starts a write, then throws.
+        unmount: () async {
+          unawaited(store.write('k', 'v'));
+          throw StateError('the unmount');
+        },
+      );
+    } on StateError catch (e) {
+      thrown = e;
+    }
+    expect(thrown, isA<StateError>(), reason: 'the unmount error is kept');
+    expect(store.pendingOperations, 0, reason: 'the write landed');
+  });
+
   mcTestWidgets('T-0096-AC3 mcSettleWithStorageIo settles a screen whose '
       'spinner runs until a slow write lands', (tester) async {
     store = await _registerStore(
@@ -219,4 +296,68 @@ void main() {
       expect(pumps, 3, reason: 'the first pump, then two quiet rounds');
     },
   );
+
+  group('T-0096-AC3 a call an earlier test left running', () {
+    late Directory leakDirectory;
+
+    setUpAll(
+      () => leakDirectory = Directory.systemTemp.createTempSync('mc_leak_'),
+    );
+
+    tearDownAll(() async {
+      // The leaked write's last I/O call ended long ago; only its next step
+      // (in the finished test's zone) never runs.
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      leakDirectory.deleteSync(recursive: true);
+    });
+
+    // Not a wrapper, on purpose: it ends with a write running, which then
+    // never ends.
+    testWidgets('T-0096-AC3 (a plain testWidgets that leaves a write '
+        'running)', (tester) async {
+      unawaited(FileStore(leakDirectory).write('k', 'v'));
+      expect(FileStore.pendingOperationsInIsolate, greaterThan(0));
+    });
+
+    mcTestWidgets('T-0096-AC3 it does not hold up the next test: its storage '
+        'wait returns at once', (tester) async {
+      expect(FileStore.pendingOperationsInIsolate, greaterThan(0));
+      final waited = Stopwatch()..start();
+      await mcAwaitStorageIdle(tester);
+      expect(waited.elapsed, lessThan(const Duration(seconds: 5)));
+    });
+
+    mcTestWidgets('T-0096-AC3 a storage wait that times out names the test '
+        'that left it running', (tester) async {
+      store = await _registerStore(
+        FileStore(
+          _SlowDirectory(
+            McTestSession.current.storageDirectory,
+            const Duration(seconds: 2),
+          ),
+        ),
+      );
+      unawaited(store.write('k', 'v'));
+      TestFailure? failure;
+      try {
+        await mcAwaitStorageIdle(
+          tester,
+          limit: const Duration(milliseconds: 200),
+        );
+      } on TestFailure catch (f) {
+        failure = f;
+      }
+      expect(
+        failure?.message,
+        allOf(
+          contains('1 FileStore calls of this test pending'),
+          contains('left running by earlier tests'),
+          contains(
+            'a test after "T-0096-AC3 mcAwaitStorageIdle with nothing '
+            'pending',
+          ),
+        ),
+      );
+    });
+  });
 }

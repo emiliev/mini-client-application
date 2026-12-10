@@ -54,8 +54,23 @@ void main() {
   /// Real file I/O (the session) completes only in real time (F-0038):
   /// settle, each frame after the storage I/O has landed (T-0096), then
   /// check [done].
+  ///
+  /// At least one and up to 40 rounds until [done]: real time (for work
+  /// outside `FileStore` that needs it, as the old loop allowed), then a
+  /// settle in which every frame waits for the storage I/O
+  /// (`mcSettleWithStorageIo`, T-0096). At least one, because [done] can
+  /// hold before the work it starts has run (a sign-out clears the session
+  /// at once, then deletes its file and posts the logout).
   Future<void> settleIo(WidgetTester tester, bool Function() done) async {
-    await mcSettleWithStorageIo(tester);
+    for (var i = 0; i < 40; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await mcSettleWithStorageIo(tester);
+      if (done()) {
+        break;
+      }
+    }
     expect(done(), isTrue, reason: 'the app got there');
   }
 

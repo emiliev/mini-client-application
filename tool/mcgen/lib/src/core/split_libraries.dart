@@ -172,9 +172,11 @@ const splitLibraries = <String, Map<String, Set<String>>>{
       'mcAppTestWidgets',
       'mcAwaitStorageIdle',
       'mcReferenceSurface',
+      'mcRunThenCleanUp',
       'mcSettle',
       'mcSettleWithStorageIo',
       'mcTestWidgets',
+      'mcUnmountAndAwaitStorage',
     },
     'package:mc_test_utils/test_container.dart': {
       'ExternalDouble',

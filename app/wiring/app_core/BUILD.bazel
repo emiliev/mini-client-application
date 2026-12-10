@@ -63,7 +63,6 @@ flutter_library(
         "@pub_deps//:flutter_test",
     ],
 ) for t in [
-    "boot_test",
     "links_and_hooks_test",
     "router_ref_and_scheme_test",
     "formatters_root_test",
@@ -71,6 +70,22 @@ flutter_library(
     "route_nesting_test",
     "router_observers_test",
 ]]
+
+# T-0021: boot. Its widget tests end through mcAppTestWidgets, so no boot read
+# of the saved session is in flight when the tearDown deletes the directory
+# (T-0096).
+flutter_test(
+    name = "boot_test",
+    size = "small",
+    package_name = "app_core",
+    language_version = _LANG,
+    main = "test/boot_test.dart",
+    deps = _DEPS + [
+        ":app_core",
+        "//utility/mc_test_utils:session",
+        "@pub_deps//:flutter_test",
+    ],
+)
 
 # T-0052: the flags at boot. It waits for the flags cache write with
 # mcAwaitStorageIdle and ends through mcAppTestWidgets (T-0096).

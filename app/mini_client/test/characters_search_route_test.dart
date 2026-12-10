@@ -47,11 +47,19 @@ Future<void> _pushLink(WidgetTester tester, String location) =>
 /// The recent searches live in a real file (mc_storage): under fake time a
 /// read or write completes only once real time passes (F-0038 fact 1). This
 /// lets 500 ms pass, so the typing debounce fires (the repo-wide maximum, as
-/// `mcSettle`), then settles the screen, each frame after the storage I/O
-/// has landed, so the search's history read and its saves finish (T-0096).
+/// `mcSettle`), then runs the old 40 rounds of real time and settling, with
+/// a settle in which every frame waits for the storage I/O
+/// (`mcSettleWithStorageIo`), so the search's history read and its saves
+/// finish however slow the machine (T-0096), and other real-time work gets
+/// the time it had before.
 Future<void> _settleRealIo(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 500));
-  await mcSettleWithStorageIo(tester);
+  for (var i = 0; i < 40; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 5)),
+    );
+    await mcSettleWithStorageIo(tester);
+  }
 }
 
 String _fieldText(WidgetTester tester) => tester
