@@ -8,7 +8,10 @@
 #
 # Environment (optional):
 #   MC_TL_OUTPUT_BASE  Bazel output base (default /tmp/mc-ob-TL-merge)
-#   MC_TL_GEN_SINCE    a git ref: use `tool/gen.sh --check --since <ref>` instead of `--check --all`
+#   MC_TL_MIN_FREE_GB  free space the temporary directory's volume needs before anything runs (default 20); the
+#                      generated-code check copies the tree (several GB) and its ENOSPC looked like a gate failure
+#   MC_TL_PREFLIGHT_ONLY=1  stop after the free-space check (for its test)
+#   MC_TL_GEN_SINCE   a git ref: use `tool/gen.sh --check --since <ref>` instead of `--check --all`
 # The 20-run uncached flake check on new targets is not here: the engineer runs it per task
 # (protocol DoD) and the TL repeats it when a handoff does not show it.
 set -uo pipefail
@@ -16,14 +19,23 @@ ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)" || e
 cd "$ROOT" || exit 2
 L="${1:?usage: tool/checks/tl_merge_gates.sh <log dir>}"
 mkdir -p "$L"
+# Preflight (T-0081): a full disk fails gates in confusing ways (a generator's ENOSPC read as a stale file).
+need_gb="${MC_TL_MIN_FREE_GB:-20}"
+free_gb=$(( $(df -Pk "${TMPDIR:-/tmp}" | awk 'NR==2 {print $4}') / 1048576 ))
+if (( free_gb < need_gb )); then
+  echo "tl_merge_gates: only ${free_gb} GB free on the volume of ${TMPDIR:-/tmp}; the gates need ${need_gb} GB (MC_TL_MIN_FREE_GB). Free space first (old /tmp/mc-ob-*, mc-gen-check-* directories, the Bazel disk cache); nothing was run." >&2
+  exit 2
+fi
+[[ -z "${MC_TL_PREFLIGHT_ONLY:-}" ]] || { echo "preflight ok: ${free_gb} GB free (need ${need_gb})"; exit 0; }
 OB="${MC_TL_OUTPUT_BASE:-/tmp/mc-ob-TL-merge}"
 B=(tool/bazelw "--output_base=$OB")
 rc=0
+failed=()
 run() {  # run <name> <command...>
   local n="$1" s e; shift
   s=$(date +%s); "$@" > "$L/$n.log" 2>&1; e=$?
   echo "$n EXIT $e ($(( $(date +%s) - s ))s)"
-  [[ $e -eq 0 ]] || rc=1
+  [[ $e -eq 0 ]] || { rc=1; failed+=("$n"); }
 }
 mcgen() { (cd "$ROOT/tool/mcgen" && fvm dart run bin/mcgen.dart "$@"); }
 
@@ -49,6 +61,7 @@ run dart_matches_flutter env "MC_BAZEL_STARTUP=--output_base=$OB" tool/checks/T-
 # T-0095 (U-0007, queue patch ai_rules_flutter/0001): one FlutterAssets for every test that bundles nothing of its own.
 run one_test_asset_tree env "MC_BAZEL_STARTUP=--output_base=$OB" tool/checks/T-0095-AC1_one_test_asset_tree.sh
 run mcgen_gates tool/checks/T-0065-AC5_gates.sh
+run ci_infra tool/test/ci_infra_test.sh
 run perf_unittest bash -c "cd '$ROOT/tool/perf' && python3 -I -m unittest discover -s tests"
 run loc_tests bash -c "cd '$ROOT/tool/loc' && fvm dart test"
 run wire mcgen wire --check
@@ -64,7 +77,8 @@ run gencheck mcgen gen --check "${mods[@]}"
 git status --porcelain > "$L/status.txt"
 dirty=$(wc -l < "$L/status.txt" | tr -d ' ')
 echo "dirty files: $dirty"
-[[ "$dirty" == "0" ]] || rc=1
+[[ "$dirty" == "0" ]] || { rc=1; failed+=("dirty tree"); }
 grep -h "Executed" "$L/test.log" | tail -1
-tail -1 "$L/mcgen_gates.log"
+echo "mcgen gates (T-0065-AC5): $(tail -1 "$L/mcgen_gates.log")"
+if [[ $rc -eq 0 ]]; then echo "RESULT: ALL GATES PASSED"; else echo "RESULT: FAILED (${failed[*]})"; fi
 exit $rc

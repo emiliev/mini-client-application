@@ -44,7 +44,28 @@ resolve "$ROOT/tool/build_runner_overlay/injectable"
 resolve "$ROOT/tool/gen"
 
 rc=0
-"${DART[@]}" --packages="$ROOT/tool/gen/.dart_tool/package_config.json" "$ROOT/tool/gen/bin/gen.dart" "$@" || rc=$?
+# T-0081: `--check` copies the tree into a temporary directory (up to 3.6 GB) that the generator removes itself,
+# but not when the run is interrupted or killed: three were left behind. It is made inside a directory of this
+# script's own (TMPDIR for the child), which an EXIT, INT or TERM trap removes, whatever happens to the child.
+GEN_TMP="" GEN_PID=""
+for a in "$@"; do
+  if [[ "$a" == "--check" ]]; then GEN_TMP="$(mktemp -d "${TMPDIR:-/tmp}/mc-gen-check-run.XXXXXX")"; fi
+done
+gen_cleanup() {
+  if [[ -n "$GEN_PID" ]]; then
+    pkill -TERM -P "$GEN_PID" 2>/dev/null || true   # the dart VM behind the `fvm` wrapper
+    kill "$GEN_PID" 2>/dev/null || true
+  fi
+  [[ -z "$GEN_TMP" ]] || rm -rf "$GEN_TMP"
+}
+trap gen_cleanup EXIT
+trap 'gen_cleanup; trap - EXIT; exit 130' INT
+trap 'gen_cleanup; trap - EXIT; exit 143' TERM
+# In the background and waited for, so that a signal runs the trap at once instead of after the child.
+TMPDIR="${GEN_TMP:-${TMPDIR:-/tmp}}" "${DART[@]}" --packages="$ROOT/tool/gen/.dart_tool/package_config.json" "$ROOT/tool/gen/bin/gen.dart" "$@" &
+GEN_PID=$!
+wait "$GEN_PID" || rc=$?
+GEN_PID=""
 
 # T-0094 OPT 3: a BDD suite depends on the shared steps and test utilities its
 # generated tests import, and buildgen derives those deps from them. So after
