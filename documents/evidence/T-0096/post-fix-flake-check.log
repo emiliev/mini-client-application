@@ -1,0 +1,23 @@
+# T-0096 post-fix flake check, 2026-12-10: an export of 6d16f496 (the three targets are the same at e23ce1a2),
+# own output base, warm build first (not counted), 10 CPU busy loops beside it, --local_test_jobs=28,
+# --nocache_test_results --keep_going. Same recipe as pre-fix run R3.
+## Run A: discovery alone (machine load average 44 to 50)
+INFO: Elapsed time: 2777.946s, Critical Path: 41.47s
+//feature/discovery/discovery_search:bdd_test                            PASSED in 41.4s
+  Stats over 1110 runs: max = 41.4s, min = 12.8s, avg = 34.9s, dev = 3.5s
+Executed 1 out of 1 test: 1 test passes.
+## Run B: all three together, as R3
+INFO: Elapsed time: 3541.663s, Critical Path: 33.59s
+//feature/discovery/discovery_search:bdd_test                            PASSED in 33.6s
+  Stats over 200 runs: max = 33.6s, min = 12.6s, avg = 31.3s, dev = 2.8s
+//app/mini_client:reading_list_route_test                                PASSED in 18.1s
+  Stats over 1110 runs: max = 18.1s, min = 6.4s, avg = 16.0s, dev = 1.4s
+//app/wiring/chronicle_wiring:routes_test                                PASSED in 4.5s
+  Stats over 7560 runs: max = 4.5s, min = 1.6s, avg = 3.4s, dev = 0.2s
+Executed 3 out of 3 tests: 3 tests pass.
+# Per-run times were lower than in R3 (R3 averages: discovery 68.6 s, reading_list 15.6 s, chronicle 5.6 s):
+# the same recipe, but in R3 other tenants' builds also ran on the machine (load average up to 99 earlier that hour).
+## New and changed targets, 20 uncached runs each (HEAD e23ce1a2, no extra load)
+//utility/mc_storage:file_store_test        20 of 20 (avg 0.4 s)
+//utility/mc_test_steps:storage_io_test     20 of 20 (avg 1.0 s)
+//utility/mc_test_utils:storage_idle_test   20 of 20 (avg 7.0 s)
