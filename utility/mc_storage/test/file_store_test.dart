@@ -233,7 +233,7 @@ void main() {
       expect(counts.last, 0, reason: 'nothing pending once all answered');
       expect(
         counts,
-        orderedEquals([...counts]..sort((a, b) => b.compareTo(a))),
+        orderedEquals(List<int>.of(counts)..sort((a, b) => b.compareTo(a))),
         reason: 'it only falls',
       );
     });

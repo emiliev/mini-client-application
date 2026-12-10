@@ -169,8 +169,11 @@ const splitLibraries = <String, Map<String, Set<String>>>{
     },
     'package:mc_test_utils/session.dart': {
       'McTestSession',
+      'mcAppTestWidgets',
+      'mcAwaitStorageIdle',
       'mcReferenceSurface',
       'mcSettle',
+      'mcSettleWithStorageIo',
       'mcTestWidgets',
     },
     'package:mc_test_utils/test_container.dart': {
