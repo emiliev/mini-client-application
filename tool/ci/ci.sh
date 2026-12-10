@@ -6,11 +6,21 @@
 #   tool/ci/ci.sh                  # all gates
 #   tool/ci/ci.sh --list           # print the gate names and exit
 #   tool/ci/ci.sh --only 5         # run just gate 5 (by number)
+#   tool/ci/ci.sh --affected       # gate 2 tests only what tool/ci/affected_tests.sh selects against the
+#                                  # merge base with origin/main (T-0081); the other gates are unchanged
+#
+# Affected mode is what CI runs on pushes to `fleet/**` and on pull requests; pushes to `main` and manual runs
+# use the default (every test). Run `tool/ci/ci.sh --affected` on your branch to see exactly what CI will run.
+# Gate 2 in this mode: the selected targets; `//...` when the selector says the build graph may have changed
+# (MODULE.bazel, .bazelrc, *.bzl, lock files...) or when the base or its merge base is not in this clone;
+# nothing selected is a PASS that says so in the log.
 #
 # Environment (all optional; the defaults work on the dev Mac):
 #   MC_BAZEL_STARTUP   extra Bazel startup options, e.g. "--output_base=/tmp/mc-ob-x"
 #   MC_CI_CACHE_DIR    put the Bazel disk and repository caches under this directory instead of
 #                      ~/.cache/mc-bazel (a cold, measurable cache; CI uses the default)
+#   MC_CI_AFFECTED     1 = the same as --affected (the workflow sets it from the event and the ref)
+#   MC_CI_BASE         the ref the change is measured against in affected mode (default origin/main)
 #   MC_CI_LOG_DIR      where the per-gate logs and summary.md go (default: a fresh temp dir)
 #   MC_BAZELISK        bazelisk binary; default Homebrew's, else `bazelisk` on PATH (tool/bazelw)
 #   MC_DART            Dart command for the format gate; default `fvm dart` (tool/checks/lib/format_gate.sh).
@@ -35,7 +45,31 @@ bz() { "$BZW" ${STARTUP[@]+"${STARTUP[@]}"} "$@"; }  # bz <command> <args>: star
 bzc() { local c="$1"; shift; bz "$c" ${CACHE_FLAGS[@]+"${CACHE_FLAGS[@]}"} "$@"; }
 
 g_rules_fork()  { "$ROOT/tool/rules_fork.sh" check; }
-g_test()        { bzc test --config=ci //...; }
+# Gate 2. Affected mode (T-0081): the tests in the reverse closure of the files changed since the merge base
+# with $MC_CI_BASE (tool/ci/affected_tests.sh; its answer is Bazel's floor, never less than a warm `//...` would
+# re-run). A missing base is not an error: it runs everything, which is always safe.
+g_test() {
+  [[ "$AFFECTED" == 1 ]] || { bzc test --config=ci //...; return; }
+  local base="${MC_CI_BASE:-origin/main}" targets mb file="$LOG_DIR/affected-targets.txt"
+  echo "affected mode: tests selected against the merge base with $base"
+  if ! mb="$(git -C "$ROOT" merge-base "$base" HEAD 2>/dev/null)"; then
+    echo "affected mode: no merge base of $base and HEAD in this clone (shallow checkout or no such ref): testing //..."
+    bzc test --config=ci //...; return
+  fi
+  echo "affected mode: merge base ${mb:0:12}, HEAD $(git -C "$ROOT" rev-parse --short=12 HEAD)"
+  targets="$("$ROOT/tool/ci/affected_tests.sh" "$base" --explain)" || { echo "affected mode: the selector failed" >&2; return 1; }
+  if [[ -z "$targets" ]]; then
+    echo "affected mode: no test target is affected by the change since the merge base: nothing to test (PASS)"
+    return 0
+  fi
+  if [[ "$targets" == "//..." ]]; then
+    echo "affected mode: the change can affect the build graph: testing //..."
+    bzc test --config=ci //...; return
+  fi
+  printf '%s\n' "$targets" > "$file"
+  echo "affected mode: $(wc -l < "$file" | tr -d ' ') test target(s) (the list is $file)"
+  bzc test --config=ci --target_pattern_file="$file"
+}
 g_lint()        { bzc build --config=ci --config=lint //...; }
 g_arch()        { bzc run --config=ci //tool/mc_arch_check:bin; }
 g_format()      { "$ROOT/tool/checks/lib/format_gate.sh"; }
@@ -89,16 +123,20 @@ FUNCS=(g_rules_fork g_test g_lint g_arch g_format g_mcgen g_l10n g_provenance g_
        g_dart_matches_flutter g_one_test_asset_tree)
 
 only=""
-case "${1:-}" in
-  --list) for i in "${!NAMES[@]}"; do echo "$((i+1)). ${NAMES[$i]}"; done; exit 0 ;;
-  --only) only="${2:?--only needs a gate number}" ;;
-  "") ;;
-  *) echo "usage: tool/ci/ci.sh [--list | --only N]" >&2; exit 2 ;;
-esac
+AFFECTED="${MC_CI_AFFECTED:-0}"
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --list) for i in "${!NAMES[@]}"; do echo "$((i+1)). ${NAMES[$i]}"; done; exit 0 ;;
+    --only) only="${2:?--only needs a gate number}"; shift 2 ;;
+    --affected) AFFECTED=1; shift ;;
+    *) echo "usage: tool/ci/ci.sh [--list] [--only N] [--affected]" >&2; exit 2 ;;
+  esac
+done
+[[ "$AFFECTED" == 1 ]] || AFFECTED=0
 
 SUMMARY="$LOG_DIR/summary.md"
 printf '| # | Gate | Result | Seconds |\n|---|---|---|---|\n' > "$SUMMARY"
-echo "ci.sh: repo $ROOT, logs $LOG_DIR"
+echo "ci.sh: repo $ROOT, logs $LOG_DIR, mode $([[ $AFFECTED == 1 ]] && echo "affected (base ${MC_CI_BASE:-origin/main})" || echo "everything")"
 total_start=$SECONDS
 rc=0
 for i in "${!NAMES[@]}"; do

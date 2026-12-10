@@ -31,6 +31,10 @@ env:
   MC_DART: dart
   # `flutter pub get` also initialises the fresh SDK clone (bin/cache/pkg/sky_engine); `dart pub get` cannot.
   MC_PUB_GET: flutter pub get
+  # T-0081: gate 2 tests only the affected targets (tool/ci/affected_tests.sh against the merge base with
+  # origin/main) on pull requests and on pushes to fleet/** branches; pushes to main and manual runs test //...
+  # (the backstop). The same switch locally: `tool/ci/ci.sh --affected`.
+  MC_CI_AFFECTED: ${{ (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref != 'refs/heads/main')) && '1' || '0' }}
 
 jobs:
   ci:
@@ -39,6 +43,10 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Affected mode needs the merge base with origin/main, so the history (all branches, ~60 MB of
+          # packs); the backstop runs (main, manual) keep the depth-1 checkout.
+          fetch-depth: ${{ env.MC_CI_AFFECTED == '1' && 0 || 1 }}
 
       - name: Tool versions
         run: |
