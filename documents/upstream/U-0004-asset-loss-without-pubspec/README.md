@@ -2,6 +2,8 @@
 
 ## Filing
 
+- **Filed:** 2026-12-10 as https://github.com/Mivr/ai_rules_dart/issues/190 ; the exact text is `filed.md` in this folder (it differs from `issue.md` by the timed numbers, the release check and the attached script).
+
 - **Title:** A `flutter_library` without its own `pubspec.yaml` in `data` silently drops the assets of every package behind it
 - **Target:** https://github.com/Mivr/ai_rules_dart (issues and pull requests; the repository holds both `rules_dart/` and `rules_flutter/`)
 - **Pull request:** no (an issue only).

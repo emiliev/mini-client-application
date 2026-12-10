@@ -2,6 +2,8 @@
 
 ## Filing
 
+- **Filed:** 2026-12-10 as https://github.com/Mivr/ai_rules_dart/issues/191 ; the exact text is `filed.md` in this folder (it differs from `issue.md` by the timed numbers, the release check and the attached script).
+
 - **Title:** On macOS arm64, Dart 3.14.2's `dartaotruntime` is killed running the rules' prebuilt AOT tools, so builds fail with the default SDK
 - **Target:** https://github.com/Mivr/ai_rules_dart (issues and pull requests; the repository holds both `rules_dart/` and `rules_flutter/`)
 - **Pull request:** no (an issue only).

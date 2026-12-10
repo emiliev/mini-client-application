@@ -2,6 +2,8 @@
 
 ## Filing
 
+- **Filed:** 2026-12-10 as https://github.com/Mivr/ai_rules_dart/issues/193 ; the exact text is `filed.md` in this folder (it differs from `issue.md` by the timed numbers, the release check and the attached script and patch).
+
 - **Title:** Every `flutter_test` bundles its own `flutter_assets/`, the same bytes for each test without a pubspec
 - **Target:** https://github.com/Mivr/ai_rules_dart (issues and pull requests; the repository holds both `rules_dart/` and `rules_flutter/`)
 - **Pull request:** yes. `patch/0001-perf-test-bundle-one-asset-tree-for-the-tests-that-h.patch` applies with `git am` to `rules_flutter-v0.49.0` (checked on a fresh clone, T-0095); its author line is neutral (`Downstream Contributor <noreply@example.invalid>`). Open the issue first, then the PR from that commit, with the body in `pr.md`.

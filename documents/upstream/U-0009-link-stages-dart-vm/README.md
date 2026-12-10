@@ -2,6 +2,8 @@
 
 ## Filing
 
+- **Filed:** 2026-12-10 as https://github.com/Mivr/ai_rules_dart/issues/195 ; the exact text is `filed.md` in this folder (it differs from `issue.md` by the timed numbers, the release check and the attached script and patch).
+
 - **Title:** Every `DartKernelLink` declares the Dart VM and the SDK snapshots, which the AOT `kernel_link` never reads
 - **Target:** https://github.com/Mivr/ai_rules_dart (issues and pull requests; the repository holds both `rules_dart/` and `rules_flutter/`)
 - **Pull request:** yes. `patch/0001-perf-kernel-stage-only-dartaotruntime-for-an-AOT-ker.patch` applies with `git am` to `rules_dart-v0.44.0` (checked on a fresh clone, T-0095); its author line is neutral (`Downstream Contributor <noreply@example.invalid>`). Open the issue first, then the PR from that commit, with the issue text as its body.
