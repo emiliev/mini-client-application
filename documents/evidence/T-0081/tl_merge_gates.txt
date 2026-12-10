@@ -1,0 +1,26 @@
+fork EXIT 0 (4s)
+rootpubget EXIT 0 (1s)
+gen_check_all EXIT 255 (758s)
+test EXIT 0 (4s)
+lint EXIT 0 (2s)
+arch EXIT 0 (2s)
+sim EXIT 0 (8s)
+format EXIT 0 (6s)
+provenance EXIT 0 (1s)
+pubspec_data EXIT 0 (1s)
+no_generator EXIT 0 (2s)
+dart_matches_flutter EXIT 0 (1s)
+one_test_asset_tree EXIT 0 (3s)
+mcgen_gates EXIT 0 (830s)
+perf_unittest EXIT 0 (87s)
+loc_tests EXIT 0 (17s)
+wire EXIT 0 (9s)
+buildgen EXIT 0 (6s)
+checkall EXIT 0 (16s)
+lintall EXIT 0 (5s)
+fixtures EXIT 0 (5s)
+gencheck EXIT 0 (13s)
+dirty files: 0
+Executed 0 out of 500 tests: 500 tests pass.
+**PASS T-0065-AC5**
+tl done 1

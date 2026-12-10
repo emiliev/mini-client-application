@@ -1,0 +1,7 @@
+affected mode: tests selected against the merge base with origin/main
+affected mode: merge base ff7b0657be7b, HEAD d31c9310d17a
+affected: documents/evidence/T-0081/AC5_controls.md: not a build input (ignored)
+affected: documents/tasks/T-0081-ci-warm-speed.md: not a build input (ignored)
+affected: 8 changed file(s), 6 label(s)
+affected: 0 test target(s)
+affected mode: no test target is affected by the change since the merge base: nothing to test (PASS)
