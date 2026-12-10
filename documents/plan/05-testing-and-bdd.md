@@ -290,7 +290,7 @@ feature/characters_list/
   test/golden/characters_list_golden.feature
   test/golden/goldens/*.png
   test/contract/characters_api_contract_test.dart
-utility/mc_test_steps/lib/src/<group>/<snake_case_step>.dart
+utility/mc_test_steps/lib/<group>/<snake_case_step>.dart
 app/mini_client/test/journey/<journey>.feature                 # host (L2)
 app/mini_client/integration_test/journeys/{smoke,mvp,tour}/*.feature   # simulator (L4)
 ```
@@ -675,7 +675,7 @@ mc_bdd_tests(                      # called by mcgen buildgen [P2 C4]; PL-3 impl
 
 It expands to:
 1. **One `mc_bdd_gen` action per `.feature`** (1:1, cacheable).
-   - Inputs: the feature file, the local step basenames, and `//utility/mc_test_steps:step_index.json`.
+   - Inputs: the feature file, the local step basenames, and `//utility/mc_test_steps:step_index.json`. _(Superseded: generation left the build with ADR-0019 and `step_index.json` no longer exists; `tool/gen` indexes `lib/<group>/<step>.dart` directly, and since T-0094 OPT 3 each step is its own Bazel target.)_
    - Output: `<stem>_test.dart`.
    - Requirements:
      - stock `bdd_widget_test` dialect;
@@ -926,7 +926,7 @@ Every task follows ADR-0006. The order: P5-01 to P5-04 come with PL-3's skeleton
 | | | AC3 | Given `fail(route, serverError, times: 1)` and `hold`/`release`, then the first request fails, the retry succeeds, and the loading state is observable without timers. |
 | | | AC4 | Given `initFlow`, then inside the flow `Theme.of` is the design-system theme, the locale is `en`, and `defaultTargetPlatform` is iOS. `MockMonitoring` and `McTestContainer` are exported, and package coverage is ≥ 90 %. |
 | **P5-02** | `mc_test_steps` v1 (P5-01) | AC1 | Given each catalogue step (§3.2), then it has a passing test, and each assertion step also has a test proving it can fail. |
-| | | AC2 | Given `bazel run //tool/bdd:catalogue`, then the README and `step_index.json` list every step's usage line, and a diff test guards both against drift. |
+| | | AC2 | Given `bazel run //tool/bdd:catalogue`, then the README and `step_index.json` list every step's usage line, and a diff test guards both against drift. _(Superseded: `//tool/bdd:catalogue` and `step_index.json` no longer exist, ADR-0019 and T-0094 OPT 3.)_ |
 | **P5-03** | BDD under Bazel, `mc_bdd_tests` (PL-3 codegen) | AC1 | Given `characters_list` with the two §3.5 feature files, when `bazel test //feature/characters_list:bdd_test` runs, then every scenario passes, and `test.xml` names contain `[T-0123-AC1]` … `[T-0123-AC14]`. |
 | | | AC2 | Given one `.feature` edited, then the execution log shows exactly one generation action, one compile, one link and one test run, and other packages' results come from the cache. |
 | | | AC3 | Given `--test_filter='T-0123-AC9'`, then only that AC's three Outline rows run. Given a local step that shadows a shared one, generation fails, naming both. |

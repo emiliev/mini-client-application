@@ -24,6 +24,7 @@ This repo is run as a **fleet**: a Tech Lead session orchestrates crew-member ag
 
 ## Toolchain
 - **Generated code is committed (ADR-0019).** After changing a generator input (a freezed, json, retrofit, injectable or go_router source, an ARB file, a `.feature`, a step file name), run `tool/gen.sh <package dir>` and commit the result. Never edit a generated file by hand. `tool/gen.sh --check --all` must pass before handoff and at merge; CI does not run it.
+- **Test libraries are split (T-0094).** Import the step or test utility you use (`package:mc_test_steps/<group>/<step>.dart`, `package:mc_test_utils/<lib>.dart`), never the barrels, and depend on its own Bazel target. `tool/gen.sh <pkg>` also runs `mcgen buildgen` for BUILD files buildgen owns; for a hand-written BUILD file it fails with a `MISSING_DEP` line naming the `//utility/mc_test_steps:<step>` or `//utility/mc_test_utils:<lib>` to add to the BDD suite's deps.
 - **iOS first:** Android is deferred by the PO (Q-009). Don't build or verify Android unless a task says so.
 - Flutter/Dart via FVM. Always run `fvm flutter …` / `fvm dart …`. The bare `flutter` alias only exists in interactive zsh (see F-0001).
 
