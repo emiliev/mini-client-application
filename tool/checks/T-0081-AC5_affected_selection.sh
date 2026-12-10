@@ -46,9 +46,9 @@ g() { git -C "$CLONE" -c user.name=t -c user.email=t@example.com "$@"; }
 reset() { g reset -q --hard "$(g rev-parse refs/remotes/origin/main 2>/dev/null || echo "$BASE")" && g clean -qfd; }
 BASE="$(g rev-parse HEAD)"
 commit() { g add -A && g commit -q -m "seed: $1"; }
-select_tests() { (cd "$CLONE" && MC_BAZEL_STARTUP="--output_base=$OB" tool/ci/affected_tests.sh origin/main 2>"$WORK/select.err"); }
+select_tests() { (cd "$CLONE" && MC_BAZEL_STARTUP="--output_base=$OB --host_jvm_args=-Xmx3g" tool/ci/affected_tests.sh origin/main 2>"$WORK/select.err"); }
 gate2() {  # gate2 <name>: ci.sh gate 2 in affected mode; its log is $WORK/<name>.log
-  (cd "$CLONE" && MC_BAZEL_STARTUP="--output_base=$OB" MC_CI_LOG_DIR="$WORK/logs-$1" tool/ci/ci.sh --only 2 --affected) >"$WORK/$1.log" 2>&1
+  (cd "$CLONE" && MC_BAZEL_STARTUP="--output_base=$OB --host_jvm_args=-Xmx3g" MC_CI_LOG_DIR="$WORK/logs-$1" tool/ci/ci.sh --only 2 --affected) >"$WORK/$1.log" 2>&1
 }
 count() { printf '%s\n' "$1" | grep -c '^//'; }
 has() { printf '%s\n' "$1" | grep -q -E "$2"; }
@@ -139,9 +139,20 @@ printf '#!/bin/bash\necho "STUB bazelw $*"\n' > "$WORK/stub/bazelw"
 chmod +x "$WORK/stub/bazelw"
 sed -e "s#^BZW=.*#BZW=$WORK/stub/bazelw#" -e "s#^ROOT=.*#ROOT=$CLONE#" "$CLONE/tool/ci/ci.sh" > "$WORK/stub/ci.sh"
 chmod +x "$WORK/stub/ci.sh"
-(cd "$CLONE" && MC_CI_LOG_DIR="$WORK/logs-nomb" "$WORK/stub/ci.sh" --only 2 --affected) >"$WORK/nomb.log" 2>&1; rc=$?
+: > "$WORK/nomb.sum"
+(cd "$CLONE" && GITHUB_ACTIONS=true GITHUB_STEP_SUMMARY="$WORK/nomb.sum" MC_CI_LOG_DIR="$WORK/logs-nomb" "$WORK/stub/ci.sh" --only 2 --affected) >"$WORK/nomb.log" 2>&1; rc=$?
 ok=1; [[ $rc -eq 0 ]] && grep -q 'no merge base' "$WORK/nomb.log" && grep -q 'STUB bazelw test .*//\.\.\.' "$WORK/nomb.log" && ok=0
 row "T-0081-AC5 8 no merge base falls back to //..." $ok "exit $rc; $(grep -m1 'STUB' "$WORK/nomb.log")"
+ok=1; grep -q '^::warning title=Affected mode inactive' "$WORK/nomb.log" && grep -q 'Warning:.*no merge base' "$WORK/nomb.sum" && ok=0
+row "T-0081-AC5 8 no merge base is loud on GitHub (annotation and job summary)" $ok "annotation: $(grep -c '^::warning' "$WORK/nomb.log"), summary lines: $(grep -c 'Warning' "$WORK/nomb.sum")"
+
+# 9: the CI mechanism itself is a graph file: a branch that edits it runs everything
+reset
+g update-ref refs/remotes/origin/main "$BASE"
+printf '\n# seeded\n' >> "$CLONE/tool/ci/ci.sh"; commit mechanism
+sel="$(select_tests)"
+ok=1; [[ "$sel" == "//..." ]] && ok=0
+row "T-0081-AC5 9 an edit of the CI mechanism (tool/ci/ci.sh) selects //..." $ok "the selector prints '$sel'"
 
 echo
 { echo "| Control | Result | Detail |"; echo "|---|---|---|"; printf '%s\n' "${rows[@]}"; } | tee ${OUT:+"$OUT"}
