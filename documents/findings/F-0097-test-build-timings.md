@@ -10,6 +10,7 @@
 - **One shared test asset tree (queue patch, upstream #193):** an image edit takes 5.5 s where it took 14.4 s; a clean build uses 16 % less CPU and about 7 % less wall-clock (noisy). The patch stays in the queue.
 - **The analysis aspect under `--config=lint` only (OPT 1b, upstream #194):** a clean build uses 9 % less CPU, 5 % less wall-clock and 0.6 GiB less peak memory.
 - **The split test libraries (OPT 3):** a rarely used step 51.2 s to 2.9 s; the golden harness 74.2 s to 9.0 s; the test container 78.7 s to 68.7 s; the session flags 74.9 s to 73.2 s. A clean build costs nothing more.
+- **Everything together, clean build:** 149.1 s to 131.8 s, CPU 0.72×, peak memory 7.6 to 6.8 GiB, 4,454 to 3,432 spawns.
 - **Three tests failed once each under load during these runs** (see Flaky tests). They are not caused by any change measured here, as far as the evidence goes, and are not root-caused.
 
 ## Method
@@ -61,8 +62,14 @@ The 339 extra spawns of a clean build on the new rules (328 of them `DartOutline
 
 E23 and E27 stay high by design: most tests really use the session helper and the container.
 
+### Everything: `de252ecf` (old rules, analysis inside every test, no optimisation) against `2193b121`
+| Cell | Pairs | Wall A | Wall B | Wall ratio | CPU A | CPU B | Peak A | Peak B | Spawns A / B |
+|---|---|---|---|---|---|---|---|---|---|
+| clean | 3 | 149.1 s | 131.8 s | 0.87 (0.81 to 0.90) | 1,267 s | 907 s | 7.6 GiB | 6.8 GiB | 4,454 / 3,432 |
+
+The first attempt stopped on a failing test (below); this is the second. The edits were not timed across the whole span; their gains are in the sections above.
+
 ### Not measured
-- Everything before against everything after (`de252ecf` against `2193b121`): the first attempt stopped on a failing test (below); one A build gave 144.8 s, 1,274 CPU-s, 7.9 GiB, 4,454 spawns. A second attempt was started; see the journal for its result.
 - Lint (`build --config=lint //...`): CI gate 3 took 2,307 s on the push that rewrote 536 files' imports. Not timed here.
 - OPT 2's own contribution on a clean build, and any `budget16` arm.
 
