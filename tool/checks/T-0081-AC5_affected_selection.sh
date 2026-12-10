@@ -119,14 +119,14 @@ EOF
   commit failing-test
   gate2 failing; rc=$?
   ok=1; [[ $rc -ne 0 ]] && grep -q 'engine_test.*FAILED' "$WORK/failing.log" && ok=0
-  row "T-0081-AC5 6 seeded failing test fails gate 2" $ok "exit $rc; $(grep -E 'affected mode: [0-9]+ test target' "$WORK/failing.log" | head -1)"
+  row "T-0081-AC5 6 seeded failing test fails gate 2" $ok "exit $rc; $(grep -E 'affected mode: [0-9]+ target' "$WORK/failing.log" | head -1)"
 
   # 7
   reset
   printf '\n// seeded test-file edit\n' >> "$CLONE/$TESTFILE"; commit test-edit
   gate2 passing; rc=$?
-  line="$(grep -E 'affected mode: [0-9]+ test target' "$WORK/passing.log" | head -1)"
-  cnt=$(printf '%s' "$line" | sed -E 's/.*mode: ([0-9]+) test.*/\1/')
+  line="$(grep -E 'affected mode: [0-9]+ target' "$WORK/passing.log" | head -1)"
+  cnt=$(printf '%s' "$line" | sed -E 's/.*mode: ([0-9]+) target.*/\1/')
   ok=1; [[ $rc -eq 0 && "$cnt" =~ ^[0-9]+$ && $cnt -gt 0 && $cnt -lt 100 ]] && ok=0
   row "T-0081-AC5 7 small passing change passes with a small set" $ok "exit $rc; $line"
 fi
