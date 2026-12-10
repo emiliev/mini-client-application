@@ -9,6 +9,12 @@
 #      without --affected nothing changes.
 #   tool/test/ci_infra_test.sh
 set -uo pipefail
+# Every case sets what it depends on and nothing leaks in: CI exports MC_CI_AFFECTED=1 and GITHUB_ACTIONS for the
+# whole job, which made two "without --affected" cases run in affected mode on GitHub (run 48573401644).
+# Gate 16 runs this file twice, once with those exported and once under `env -i`; both must pass.
+unset MC_CI_AFFECTED MC_CI_BASE MC_BAZEL_STARTUP MC_CI_CACHE_DIR MC_CI_LOG_DIR MC_BAZELISK MC_DART \
+  GITHUB_ACTIONS GITHUB_STEP_SUMMARY GITHUB_EVENT_NAME GITHUB_REF GITHUB_REF_NAME GITHUB_OUTPUT GITHUB_ENV \
+  MC_TL_MIN_FREE_GB MC_TL_PREFLIGHT_ONLY MC_TL_OUTPUT_BASE MC_TL_GEN_SINCE STUB_SEL STUB_LOG
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 W="$(mktemp -d /tmp/mc-T-0081-infra.XXXXXX)"
 trap 'chmod -R u+w "$W" 2>/dev/null; rm -rf "$W"' EXIT

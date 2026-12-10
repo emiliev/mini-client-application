@@ -191,11 +191,13 @@ g_apptests() {
   bzc test --config=ci --config=app --target_pattern_file="$file"
 }
 # T-0081: the selector's own unit tests and the stub-driven tests of this script's affected mode, of gen.sh's
-# cleanup and of the merge gates' preflight (seconds; the rest of tool/perf/tests runs in the TL merge gates).
+# cleanup and of the merge gates' preflight, run with CI's variables exported and again in an empty environment
+# (seconds; the rest of tool/perf/tests runs in the TL merge gates).
 # Bytecode is not written: a __pycache__ in the tree would be an untracked file the selector sees.
 g_selector_tests() {
   (cd "$ROOT/tool/perf/tests" && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_t0081_ac5 test_t0094_ac1.AffectedTest) \
-    && "$ROOT/tool/test/ci_infra_test.sh"
+    && env MC_CI_AFFECTED=1 GITHUB_ACTIONS=true "$ROOT/tool/test/ci_infra_test.sh" \
+    && env -i PATH="$PATH" HOME="$HOME" "$ROOT/tool/test/ci_infra_test.sh"
 }
 
 NAMES=("rules_fork.sh check" "bazel test //..." "bazel build lint //..." "mc_arch_check" "format gate" "mcgen analyze, test, wire and buildgen --check" \
