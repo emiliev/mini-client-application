@@ -160,6 +160,22 @@ Each change is measured before and after with the `ab` mode on a quiet machine, 
     - the bricks (`feature_search_build`, `feature_section_detail_package`) still name the barrels. They are buildable, and `buildgen` narrows them;
     - the `closed_outlines` A/B (next).
     - OPT 4: per T-0095, the `test/` data fan-out has only the package-boundary workaround. E13 was not in this round's counts.
+- 2026-12-10 (Engineer): **OPT 3 review fix round** (`7bfbf96c` … `1c63b7d0`, then the merge of `origin/main` `1fa40102` in `4edfd523`).
+  - **The five findings:**
+    - the barrel no longer exports the internal failure names, and the table test covers each barrel's whole export closure;
+    - the T-0029 scaffold and stock-fallback checks run on the split layout, and both PASS;
+    - `tool/gen.sh` runs buildgen for the BUILD files it owns and names a hand-written suite's missing step deps (`MISSING_DEP`), with a scenario check;
+    - the one-pass comment and string scanner, under which re-splitting the 540 migrated files changes none;
+    - `edit_baselines --tree-root/--side` and tree-aware edit terms, proved by a counts-only A/B across the layout change (E24 109 → 2, E28 227 → 21, nothing outside the floor on either side).
+  - **Nits 6 to 8:** done, except the plan 05 lines, which go to the TL.
+  - **The two bricks:** they no longer name the barrels.
+  - **On the merged tree:**
+    - all 22 gates pass;
+    - JUnit cases identical (5,592);
+    - a clean `test //...` goes 3,249 → 3,432 (+183);
+    - the 20-run flake check passes for 12 of 12.
+  - **Pending:** `discovery_search_typing` T-0046-AC6 "Clearing the recent searches while a search is being saved…" failed once under heavy load. It waits on real I/O with `mcFinishStorageIo`'s 50 ms quiet window. It is pre-existing; OPT 3 changed only its imports.
+  - [Evidence](../evidence/T-0094/opt3-fix/README.md).
 - 2026-12-09: Created and dispatched (TL). The one timed window of T-0089 that completed (old rules against `rules_dart-v0.38.0`: the app build and lint about half the time, F-0089) did not reach the test build; this task takes it up.
 
 ## Merge of step 1 and OPT 1 (TL)
