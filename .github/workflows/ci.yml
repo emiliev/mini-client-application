@@ -45,8 +45,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # Affected mode needs the merge base with origin/main, so the history (all branches, ~60 MB of
-          # packs); the backstop runs (main, manual) keep the depth-1 checkout.
-          fetch-depth: ${{ env.MC_CI_AFFECTED == '1' && 0 || 1 }}
+          # packs); the backstop runs (main, manual) keep the depth-1 checkout. The operands are the strings
+          # '0' and '1' on purpose: the number 0 is falsy in an expression, so `a && 0 || 1` is always 1 (the
+          # first version of this line never fetched the history). A full fetch is the simplest way to get the
+          # merge base of any branch; ci.sh warns loudly (annotation and job summary) when it is missing anyway.
+          fetch-depth: ${{ env.MC_CI_AFFECTED == '1' && '0' || '1' }}
 
       - name: Tool versions
         run: |
