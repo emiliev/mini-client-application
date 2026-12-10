@@ -16,7 +16,7 @@ This repo is run as a **fleet**: a Tech Lead session orchestrates crew-member ag
 
 ## Verification (ADR-0006 as amended by ADR-0015, PO 2026-11-27)
 - Every acceptance criterion `T-XXXX-ACn` needs a test whose name contains that ID, or a screenshot checkpoint if it's purely visual. Every test cited in a handoff must exist.
-- Engineers run the gates (and the e2e script for feature tasks) before handing off. `bazel test` runs no analysis or format check (T-0094); the lint step does (`build --config=lint //...`), so run both.
+- Engineers run the gates (and the e2e script for feature tasks) before handing off. `bazel test` runs no analysis or format check (T-0094); the lint step does (`build --config=lint //...`), so run both. `tool/ci/ci.sh --affected` runs what CI will run for your branch (T-0081): on branches and pull requests CI tests, lints and builds only what the change since the merge base with `origin/main` can affect, and everything when the build graph or the CI mechanism changes; pushes to `main` run everything.
 - **Verification = it compiles and the tests pass.** The TL reviews the diff (`/code-review`), sends back one fix round, then runs the merge gates on the merge result: build, `test --lockfile_mode=error //...`, lint, `mc_arch_check`, `rules_fork.sh check`, the format gate, `tool/gen.sh --check --all`, and a 20-run uncached flake check on new targets. Green means merge. There is no separate Verifier agent; the TL calls one only for the exceptions listed in ADR-0015.
 - Never delete, skip or weaken tests, or add `// ignore:`, without saying so in the handoff. Never retry a flaky test until it passes; root-cause it.
 - E2E agents create their own simulator (`mc-<task>-<role>`) and always delete it. Never touch the shared simulators.
