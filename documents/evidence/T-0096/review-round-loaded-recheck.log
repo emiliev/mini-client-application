@@ -1,0 +1,46 @@
+INFO: Elapsed time: 4496.797s, Critical Path: 41.02s
+//app/mini_client:reading_list_route_test                                PASSED in 24.0s
+  Stats over 1110 runs: max = 24.0s, min = 10.8s, avg = 17.8s, dev = 2.0s
+//feature/discovery/discovery_search:bdd_test                            PASSED in 41.0s
+  Stats over 1110 runs: max = 41.0s, min = 13.3s, avg = 32.9s, dev = 4.1s
+//app/wiring/chronicle_wiring:routes_test                                PASSED in 4.1s
+  Stats over 2000 runs: max = 4.1s, min = 1.6s, avg = 3.3s, dev = 0.2s
+Executed 3 out of 3 tests: 3 tests pass.
+ERROR: build interrupted
+INFO: Elapsed time: 3068.975s, Critical Path: 20.50s
+//app/mini_client:trivia_route_test                                   NO STATUS
+//app/wiring/universe_wiring:routes_test                             INCOMPLETE in 2.2s
+  Stats over 20 runs: max = 2.2s, min = 1.6s, avg = 1.8s, dev = 0.2s
+//app/wiring/app_core:feature_flags_boot_test                        INCOMPLETE in 2.5s
+  Stats over 112 runs: max = 2.5s, min = 1.3s, avg = 2.0s, dev = 0.2s
+//app/mini_client:search_route_test                                  INCOMPLETE in 7.2s
+  Stats over 206 runs: max = 7.2s, min = 6.4s, avg = 6.6s, dev = 0.1s
+//app/mini_client:analytics_screens_test                                 PASSED in 19.0s
+  Stats over 300 runs: max = 19.0s, min = 16.7s, avg = 17.9s, dev = 0.4s
+//app/mini_client:app_test                                               PASSED in 7.7s
+  Stats over 300 runs: max = 7.7s, min = 3.2s, avg = 6.8s, dev = 0.4s
+//app/mini_client:characters_search_route_test                           PASSED in 12.1s
+  Stats over 300 runs: max = 12.1s, min = 7.2s, avg = 10.9s, dev = 0.6s
+//app/mini_client:comic_route_test                                       PASSED in 8.4s
+  Stats over 300 runs: max = 8.4s, min = 4.8s, avg = 7.6s, dev = 0.3s
+//app/mini_client:deep_link_back_stack_test                              PASSED in 18.6s
+  Stats over 300 runs: max = 18.6s, min = 7.1s, avg = 15.8s, dev = 2.3s
+//app/mini_client:links_after_flow_test                                  PASSED in 4.7s
+  Stats over 300 runs: max = 4.7s, min = 3.3s, avg = 3.7s, dev = 0.2s
+//app/mini_client:not_found_test                                         PASSED in 14.3s
+  Stats over 300 runs: max = 14.3s, min = 5.9s, avg = 11.7s, dev = 0.7s
+//app/mini_client:settings_route_test                                    PASSED in 14.9s
+  Stats over 300 runs: max = 14.9s, min = 6.3s, avg = 13.2s, dev = 1.7s
+//app/mini_client:sign_in_guard_app_test                                 PASSED in 20.5s
+  Stats over 300 runs: max = 20.5s, min = 8.8s, avg = 19.0s, dev = 1.7s
+//app/mini_client:store_route_test                                       PASSED in 11.6s
+  Stats over 300 runs: max = 11.6s, min = 10.0s, avg = 10.8s, dev = 0.3s
+//app/wiring/account_wiring:routes_test                                  PASSED in 11.4s
+  Stats over 300 runs: max = 11.4s, min = 5.3s, avg = 10.5s, dev = 0.6s
+//app/wiring/app_core:boot_test                                          PASSED in 3.6s
+  Stats over 300 runs: max = 3.6s, min = 1.6s, avg = 2.2s, dev = 0.6s
+//app/wiring/commerce_wiring:routes_test                                 PASSED in 4.5s
+  Stats over 300 runs: max = 4.5s, min = 3.4s, avg = 4.0s, dev = 0.3s
+//app/wiring/library_wiring:routes_test                                  PASSED in 3.7s
+  Stats over 300 runs: max = 3.7s, min = 2.0s, avg = 3.3s, dev = 0.2s
+Executed 17 out of 19 tests: 14 tests pass, 3 fail locally, and 2 were skipped.
