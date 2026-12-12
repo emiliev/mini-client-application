@@ -66,8 +66,9 @@ BUILDS = {
     "B2": ("build", ["--config=device", "//app/mini_client:__mini_client_ios_app_framework"]),
     "B3": ("test", ["--build_tests_only", "--test_tag_filters=-ios_integration,-app", "//..."]),
     "B4": ("build", ["--config=lint", "//..."]),
-    # T-0097 step 2: on a tree with that change, `--config=lint` is the two checks only (what arm A was);
-    # before it, the checks plus every default output. A record's tree commit says which.
+    # B4 is the full lint build (the checks plus every default output) on every tree. Arm A is the checks
+    # only, what `--config=analyze` asks for since T-0097 (it cannot be named here: the two configs would
+    # attach the aspect twice); its bounds are B4's without the kernel groups (edits.analyze_only).
 }
 # Arm T: tool/bazelw --budget16 adds exactly these (plan 04 §3.3).
 ARMS = {"D": ([], []), "T": (["--host_jvm_args=-Xmx3g"], ["--config=budget16"]),
@@ -825,6 +826,8 @@ def run_series(run, build, arm, perf_lock, edit_ids=None, repeats=None, n_null=N
                 rec = dict({"cell": label, "repeat": i, "variant": k - 1, "stats": run.lean(s)},
                            **regen)
                 exp = run.exp_for(build, eid)
+                if exp and arm == "A":  # T-0097: the checks-only build runs no kernel, link or test
+                    exp = editsmod.analyze_only(exp)
                 if exp:
                     rec["minimality"] = minimality(s["pairs_executed"], exp)
                 run.record(rec)

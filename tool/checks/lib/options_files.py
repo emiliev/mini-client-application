@@ -9,6 +9,8 @@ package-level file may hold only: the shared include (`include: package:mc_analy
 and `analyzer: exclude:` entries the root's excludes already cover. Exempt (EXEMPT): the standalone tool
 packages (no Bazel target; CI gate 6 runs `dart analyze` with their own files), the shared ruleset itself,
 and vendored `no-dart-analyze` code.
+A non-exempt file must also include the shared rules: without the include it replaces the root options for the
+stock analyzer and the IDE (`NOINCLUDE <file>`).
 TRACKED: `git ls-files '*analysis_options.yaml'`. Prints `EXTRA <file>: <line>` per offending line and a
 summary; exits 1 if there is any.
 """
@@ -79,6 +81,10 @@ def verdict(files):
         checked += 1
         pkg = os.path.dirname(path)
         lines = significant(files[path])
+        # A file without the shared include replaces the root options entirely for the stock analyzer and the
+        # IDE (an empty file included): every rule of the ruleset is off there, and Bazel still applies them.
+        if not any(c == SHARED_INCLUDE and ind == 0 for ind, c in lines):
+            problems.append("NOINCLUDE %s: it does not include the shared rules (%s)" % (path, SHARED_INCLUDE))
         ex = set(excludes(lines))
         for ind, c in lines:
             if c == SHARED_INCLUDE and ind == 0:

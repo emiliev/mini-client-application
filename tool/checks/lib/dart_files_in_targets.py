@@ -1,6 +1,6 @@
 """T-0097: every tracked .dart file is analysed by Bazel, or allow-listed with a reason.
 
-    python3 -I dart_files_in_targets.py ALLOWLIST TRACKED ANALYSED
+    python3 -I dart_files_in_targets.py ALLOWLIST TRACKED ANALYSED [VIA_TEST [RULES ROOT]]
 
 TRACKED: `git ls-files '*.dart'`, one path per line. ANALYSED: the labels of the files the analysis aspect
 checks (`bazel query` of `srcs` and `main` of every target `//...` reaches, plus those `dart_analysis_test`
@@ -12,14 +12,21 @@ Prints one line per problem, then a summary, and exits 1 if there is any:
   STALE <glob>                an entry that matches no tracked .dart file
   ANALYSED <glob> <path>      an entry that matches a file Bazel analyses (the entry hides nothing: drop it
                               or narrow it)
-  CROSSPART <library> <part>  (with RULES) a `part` listed by other targets than its library
+  CROSSPART <library> <part>  (with RULES ROOT) a `part` listed by other targets than its library
 
-With a fourth argument RULES (`bazel query --output=build` of the rules) and the tree's root as a fifth,
+With RULES (`bazel query --output=build` of the rules) and the tree's ROOT after VIA_TEST,
 it also checks that every `part '...';` of a tracked library is listed by exactly the targets that list the
 library (T-0097 step 3). `//dart:analyzer_split_summaries` (rules patch ai_rules_dart/0001) summarizes a
 target that adds libraries to a package split across targets; a part listed in another target than its
 library looks the same in Starlark and would be in neither summary, so a dependent that uses what the
 part declares would get an error the stock analyzer does not give (upstream kept the flag opt-in for that).
+VIA_TEST (optional): the labels of the files only a `dart_analysis_test` reaches (its targets are `manual`).
+Which command checks a file (printed per file as `COVERED <path> <how>`, information, not a problem):
+  - a source of a target `//...` reaches: `build --config=lint` (gate 3), `build --config=analyze`
+    (tool/analyze.sh), and nothing in `bazel test` (the test gate runs no analysis, T-0094);
+  - a source of a `manual` target a `dart_analysis_test` names: `build --config=lint` and `bazel test` (both
+    build the test's runfiles, which carry the checks), and tool/analyze.sh, which names the manual target
+    (`--config=analyze` builds no runfiles).
 """
 import os
 import re
@@ -149,13 +156,13 @@ def cross_target_parts(files, read, targets):
 
 
 def main(argv):
-    if len(argv) == 6:
-        rc = main(argv[:4])
-        with open(argv[4]) as f:
+    if len(argv) == 7:
+        rc = main(argv[:5])
+        with open(argv[5]) as f:
             targets = file_targets(f.read())
         with open(argv[2]) as f:
             tracked = [ln.strip() for ln in f if ln.strip().endswith(".dart")]
-        root = argv[5]
+        root = argv[6]
 
         def read(p):
             with open(os.path.join(root, p), errors="replace") as f:
@@ -166,7 +173,7 @@ def main(argv):
         print("%d part directive(s) checked across targets; %d listed apart from their library" % (
             sum(len(_PART.findall(read(p))) for p in tracked if p in targets), len(bad)))
         return 1 if (rc or bad) else 0
-    if len(argv) != 4:
+    if len(argv) not in (4, 5):
         print(__doc__, file=sys.stderr)
         return 2
     with open(argv[1]) as f:
@@ -175,9 +182,19 @@ def main(argv):
         tracked = [ln.strip() for ln in f if ln.strip()]
     with open(argv[3]) as f:
         analysed = {label_path(ln.strip()) for ln in f if ln.strip()} - {None}
-    problems, summary = verdict(allow, tracked, analysed)
+    via_test = set()
+    if len(argv) == 5:
+        with open(argv[4]) as f:
+            via_test = {label_path(ln.strip()) for ln in f if ln.strip()} - {None}
+    problems, summary = verdict(allow, tracked, analysed | via_test)
     for p in problems:
         print(p)
+    only_test = sorted(p for p in via_test - analysed if p in set(tracked))
+    for p in only_test:
+        print("COVERED %s lint build, test gate (dart_analysis_test), tool/analyze.sh (names the manual target)" % p)
+    if via_test:
+        summary += "; of the analysed, %d only through a dart_analysis_test (lint build, test gate, tool/analyze.sh)" % (
+            len(only_test))
     print(summary)
     return 1 if problems else 0
 

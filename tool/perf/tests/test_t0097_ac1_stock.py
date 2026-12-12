@@ -277,6 +277,10 @@ class StockCellsTest(unittest.TestCase):
         self.assertIn("--worker_max_instances=DartAnalyze=14", flags)
         self.assertIn("--worker_max_instances=DartAnalyzerSummary=14", flags)
         self.assertEqual(rm.ARMS["A"][1], ["--output_groups=dart_analyze,dart_format"])
+        b = {"lo": [["DartAnalyze", "//a:a"], ["DartKernel", "//a:a"]],
+             "hi": [["DartKernelLink", "//a:t"], ["DartImportCheck", "//a:a"], ["TestRunner", "//a:t"]]}
+        self.assertEqual(edits.analyze_only(b), {"lo": [["DartAnalyze", "//a:a"]],
+                                                 "hi": [["DartImportCheck", "//a:a"]]})
 
     def test_T_0097_AC1_the_stock_series_measures_every_edit_and_reverts(self):
         run = self.run_()

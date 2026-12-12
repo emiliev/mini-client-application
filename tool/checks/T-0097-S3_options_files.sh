@@ -13,5 +13,5 @@ report "# T-0097: package-level analysis_options.yaml files say nothing the root
 git ls-files '*analysis_options.yaml' > "$t_out"
 python3 -I -B "$REPO/tool/checks/lib/options_files.py" "$REPO" "$t_out" > "$v_out"; rc=$?
 report "- $(tail -1 "$v_out")"
-grep -E '^EXTRA ' "$v_out" | sed 's/^/  - /' | while IFS= read -r l; do report "$l"; done
+grep -E '^(EXTRA|NOINCLUDE) ' "$v_out" | sed 's/^/  - /' | while IFS= read -r l; do report "$l"; done
 finish T-0097-S3_options_files "$rc"
