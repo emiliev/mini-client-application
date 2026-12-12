@@ -25,22 +25,22 @@ common --disk_cache=~/.cache/mc-bazel/disk          # shared across fleet worktr
 common --experimental_disk_cache_gc_max_size=30G
 common --experimental_disk_cache_gc_max_age=7d
 common --repository_cache=~/.cache/mc-bazel/repo
-# Analysis + format [rules_dart §13], under `--config=lint` or `--config=lint_all` only
+# Analysis + format [rules_dart §13], under `--config=lint` or `--config=analyze` only
 # (never both: Bazel refuses a duplicate aspect). The aspect is attached there and
 # nowhere else: attached at all, it builds the analyzer summaries of the target's
 # closure through its `default` output group even when no analysis is requested
 # (T-0094: 285 spawns of a clean `test //...`, read by nothing).
-# - `lint` (T-0097, F-0100): the two checks only. Its output groups replace
-#   `default`, so `build --config=lint //...` compiles and links no kernel: 2,318
-#   spawns where adding to `default` ran 4,696 (half a full build). This is what
-#   `tool/analyze.sh` runs. `test` inherits it: `bazel test --config=lint //...`
-#   still builds and runs every test (the test command asks for test results
-#   whatever the output groups) and runs both checks, in one invocation.
-# - `lint_all`: the checks plus everything `//...` builds, as `lint` was before
-#   T-0097 step 2. CI gate 3 and the TL merge gate's lint step use it: they are
-#   also the repository's only `build //...`.
-build:lint     --aspects=@rules_dart//dart:analyze.bzl%dart_analyze
-build:lint_all --aspects=@rules_dart//dart:analyze.bzl%dart_analyze
+# - `lint`: the two checks plus everything the targets build (their `default`
+#   outputs). CI gate 3, the TL merge gate and every `*_gates.sh` use it; it is
+#   also the repository's only `build //...`. `test` inherits it, so
+#   `bazel test --config=lint //...` runs the tests and both checks at once.
+# - `analyze` (T-0097, F-0100): the two checks only. Its output groups replace
+#   `default`, so it compiles and links no kernel (2,322 spawns where `lint`
+#   runs 4,708). `tool/analyze.sh` uses it. It does not build a test's
+#   runfiles, so a `dart_analysis_test` checks nothing under it: analyze.sh
+#   names the `manual` targets those tests check instead.
+build:lint    --aspects=@rules_dart//dart:analyze.bzl%dart_analyze
+build:analyze --aspects=@rules_dart//dart:analyze.bzl%dart_analyze
 common --@rules_dart//dart:analysis_config=//:analysis_config
 # T-0095 (U-0007): every pubspec-less `flutter_test` runs with one shared asset tree (`//:test_assets`)
 # instead of bundling its own (343 FlutterAssets -> 1). The flag exists only with rules patch queue
@@ -56,8 +56,8 @@ test --local_test_jobs=8
 build:sim     -c dbg --ios_multi_cpus=sim_arm64
 build:device  -c opt --ios_multi_cpus=arm64
 build:device-profile --config=device --@rules_flutter//flutter:profile
-build:lint     --output_groups=dart_analyze,dart_format
-build:lint_all --output_groups=+dart_analyze,+dart_format
+build:lint    --output_groups=+dart_analyze,+dart_format
+build:analyze --output_groups=dart_analyze,dart_format
 build:ci      --lockfile_mode=error --worker_sandboxing --keep_going --color=no --curses=no
 build:cold    --disk_cache=                         # empty value disables it; nightly: --config=ci --config=cold
 test:app      --build_tests_only --test_tag_filters=app   # sim build tests, own invocation (R14, H-TEST-2)

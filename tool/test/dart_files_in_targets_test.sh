@@ -38,6 +38,11 @@ check "T-0097-S3 an entry without a reason fails" "$([[ $rc == 1 ]] && grep -qx 
 check "T-0097-S3 an entry that hides an analysed file fails" \
   "$(grep -qx 'ANALYSED feature/\*\*/lib/\*.dart feature/a/lib/a.dart' "$W/out4" && echo 0 || echo 1)"
 
+printf '//app/a:integration_test/j_test.dart\n' > "$W/viatest"
+python3 -I -B "$PY" <(grep -v "^gone" "$W/allow") "$W/tracked" "$W/analysed" "$W/viatest" > "$W/out2b"; rc=$?
+check "T-0097-S3 a file reached only through a dart_analysis_test counts as analysed and says which commands check it" \
+  "$([[ $rc == 0 ]] && grep -qx 'COVERED app/a/integration_test/j_test.dart lint build, test gate (dart_analysis_test), tool/analyze.sh (names the manual target)' "$W/out2b" && tail -1 "$W/out2b" | grep -q '1 only through a dart_analysis_test' && echo 0 || echo 1)" "exit $rc: $(cat "$W/out2b")"
+
 r="$(python3 -I -B -c "
 import sys; sys.path.insert(0, '$REPO/tool/checks/lib')
 import dart_files_in_targets as d

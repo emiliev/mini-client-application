@@ -1,18 +1,21 @@
 #!/bin/bash
-# T-0097 step 2: `--config=lint` is the two checks only, `--config=lint_all` the checks plus everything the
-# targets build; both, and `bazel test --config=lint`, still fail on a seeded analyzer error, and
-# `bazel test --config=lint` still runs the tests.
+# T-0097: `--config=lint` is the checks plus everything the targets build (gate 3, the merge gate),
+# `--config=analyze` the checks only (tool/analyze.sh); both, and `bazel test --config=lint`, still fail on a
+# seeded analyzer error; `bazel test --config=lint` still runs the tests; tool/analyze.sh checks a journey of the
+# e2e suite (a manual target only a dart_analysis_test reaches).
 #
 #   tool/checks/T-0097-S2_lint_configs.sh [--out FILE]
 #
 # On a private clone of HEAD (never the checkout), own output base, no disk cache, package
 # //utility/mc_formatters (a library and its test):
-#   1. build --config=lint, clean tree: passes and executes no DartKernel / DartKernelLink spawn;
-#   2. build --config=lint_all, clean tree: passes and executes DartKernel spawns (the library compiled);
+#   1. build --config=analyze, clean tree: passes and executes no first-party DartKernel / DartKernelLink spawn;
+#   2. build --config=lint, clean tree: passes and executes DartKernel spawns (the library compiled);
 #   3. test --config=lint, clean tree: passes and the test ran (its test.xml exists);
 #   4-6. the same three with `mcSeed() => 1;` (always_declare_return_types) in lib/: each fails;
 #   7. test --config=lint with the seed in test/: fails;
-#   8. tool/analyze.sh --all with the seed in lib/: exits 1 and prints the diagnostic line.
+#   8. tool/analyze.sh //utility/mc_formatters/... with the seed in lib/: exits 1 and prints the diagnostic line;
+#   9. tool/analyze.sh --base HEAD with the seed in an e2e journey (app/mini_client/integration_test): exits 1
+#      and prints it (the journey is analysed only through //app/mini_client:e2e_sources_analysis_test).
 # The clone, the output base and the server are removed whatever happens.
 set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -62,31 +65,37 @@ row() {  # row <name> <ok: 0|1> <detail>
   rows+=("| $1 | $3 | $v |")
 }
 
-bz build lint; rc=$?; k=$(spawns DartKernel); l=$(spawns DartKernelLink)
-row "1. build --config=lint, clean: passes, no kernel compiled" "$([[ $rc == 0 && $k == 0 && $l == 0 ]] && echo 0 || echo 1)" "exit $rc; DartKernel $k, DartKernelLink $l"
-bz build lint_all; rc=$?; k=$(spawns DartKernel)
-row "2. build --config=lint_all, clean: passes, kernels compiled" "$([[ $rc == 0 && $k -gt 0 ]] && echo 0 || echo 1)" "exit $rc; DartKernel $k"
+bz build analyze; rc=$?; k=$(spawns DartKernel); l=$(spawns DartKernelLink)
+row "1. build --config=analyze, clean: passes, no kernel compiled" "$([[ $rc == 0 && $k == 0 && $l == 0 ]] && echo 0 || echo 1)" "exit $rc; DartKernel $k, DartKernelLink $l"
+bz build lint; rc=$?; k=$(spawns DartKernel)
+row "2. build --config=lint, clean: passes, kernels compiled" "$([[ $rc == 0 && $k -gt 0 ]] && echo 0 || echo 1)" "exit $rc; DartKernel $k"
 bz test lint; rc=$?
 t=$(find -L "$OB/execroot/_main/bazel-out" -path "*testlogs/$PKG/formatters_test/test.xml" 2>/dev/null | head -1)
 row "3. test --config=lint, clean: passes and the test ran" "$([[ $rc == 0 && -n "$t" ]] && echo 0 || echo 1)" "exit $rc; test.xml ${t:+found}"
 
 printf '\nmcSeed() => 1;\n' >> "$CLONE/$LIB"
+bz build analyze; rc=$?
+row "4. build --config=analyze, analyzer seed in lib/: fails" "$([[ $rc != 0 ]] && grep -q always_declare_return_types "$WORK/last.log" && echo 0 || echo 1)" "exit $rc"
 bz build lint; rc=$?
-row "4. build --config=lint, analyzer seed in lib/: fails" "$([[ $rc != 0 ]] && grep -q always_declare_return_types "$WORK/last.log" && echo 0 || echo 1)" "exit $rc"
-bz build lint_all; rc=$?
-row "5. build --config=lint_all, analyzer seed in lib/: fails" "$([[ $rc != 0 ]] && grep -q always_declare_return_types "$WORK/last.log" && echo 0 || echo 1)" "exit $rc"
+row "5. build --config=lint, analyzer seed in lib/: fails" "$([[ $rc != 0 ]] && grep -q always_declare_return_types "$WORK/last.log" && echo 0 || echo 1)" "exit $rc"
 bz test lint; rc=$?
 row "6. test --config=lint, analyzer seed in lib/: fails" "$([[ $rc != 0 ]] && grep -q always_declare_return_types "$WORK/last.log" && echo 0 || echo 1)" "exit $rc"
-(cd "$CLONE" && MC_BAZEL_STARTUP="--output_base=$OB" tool/analyze.sh --all -- --lockfile_mode=error --disk_cache= --symlink_prefix=/ \
+(cd "$CLONE" && MC_BAZEL_STARTUP="--output_base=$OB" tool/analyze.sh "//$PKG/..." -- --lockfile_mode=error --disk_cache= --symlink_prefix=/ \
   >"$WORK/analyze.log" 2>&1); rc=$?
-row "8. tool/analyze.sh --all, analyzer seed in lib/: exits 1 and prints the diagnostic" "$([[ $rc == 1 ]] && grep -q "^$LIB:[0-9]*:[0-9]*  info  always_declare_return_types " "$WORK/analyze.log" && echo 0 || echo 1)" "exit $rc"
+row "8. tool/analyze.sh //$PKG/..., analyzer seed in lib/: exits 1 and prints the diagnostic" "$([[ $rc == 1 ]] && grep -q "^$LIB:[0-9]*:[0-9]*  info  always_declare_return_types " "$WORK/analyze.log" && echo 0 || echo 1)" "exit $rc"
 restore
 printf '\nmcSeed() => 1;\n' >> "$CLONE/$TST"
 bz test lint; rc=$?
 row "7. test --config=lint, analyzer seed in test/: fails" "$([[ $rc != 0 ]] && grep -q always_declare_return_types "$WORK/last.log" && echo 0 || echo 1)" "exit $rc"
 restore
+JOURNEY=app/mini_client/integration_test/characters_journey_test.dart
+printf '\nmcSeed() => 1;\n' >> "$CLONE/$JOURNEY"
+(cd "$CLONE" && MC_BAZEL_STARTUP="--output_base=$OB" tool/analyze.sh --base HEAD -- --lockfile_mode=error --disk_cache= --symlink_prefix=/ \
+  >"$WORK/analyze-e2e.log" 2>&1); rc=$?
+row "9. tool/analyze.sh --base HEAD, analyzer seed in an e2e journey: exits 1 and prints it" "$([[ $rc == 1 ]] && grep -q "^$JOURNEY:[0-9]*:[0-9]*  info  always_declare_return_types " "$WORK/analyze-e2e.log" && echo 0 || echo 1)" "exit $rc; $(grep -m1 'Analyzing' "$WORK/analyze-e2e.log")"
+git -C "$CLONE" checkout -q -- "$JOURNEY"
 
-report=("# T-0097 step 2: the lint configs" ""
+report=("# T-0097: the lint and analyze configs" ""
   "Clone of HEAD \`$commit\`, package \`//$PKG/...\`, own output base, no disk cache; seed \`mcSeed() => 1;\`." ""
   "| Step | Detail | Verdict |" "|---|---|---|" "${rows[@]}" ""
   "RESULT: $([[ $fail == 0 ]] && echo PASS || echo FAIL)")

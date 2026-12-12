@@ -27,6 +27,12 @@ check "T-0097-S3 options: a lint rule a package enables for itself fails, named"
 check "T-0097-S3 options: an exclude the root does not cover and an errors: section fail" \
   "$(grep -qx 'EXTRA utility/d/analysis_options.yaml: - build/\*\*' "$W/out2" && grep -qx 'EXTRA utility/d/analysis_options.yaml: errors:' "$W/out2" && echo 0 || echo 1)" "$(cat "$W/out2")"
 
+put utility/e/analysis_options.yaml ''
+put utility/f/analysis_options.yaml 'analyzer:\n  exclude:\n    - "test/fixtures/**"\n'
+python3 -I -B "$PY" "$W" "$W/list" > "$W/out3"; rc=$?
+check "T-0097-S3 options: a file without the shared include fails, empty or with only a covered exclude" \
+  "$([[ $rc == 1 ]] && grep -q '^NOINCLUDE utility/e/analysis_options.yaml' "$W/out3" && grep -q '^NOINCLUDE utility/f/analysis_options.yaml' "$W/out3" && ! grep -q '^NOINCLUDE utility/a/' "$W/out3" && echo 0 || echo 1)" "$(cat "$W/out3")"
+
 "$REPO/tool/checks/T-0097-S3_options_files.sh" > "$W/repo.out" 2>&1; rc=$?
 check "T-0097-S3 options: the committed tree passes" "$([[ $rc == 0 ]] && echo 0 || echo 1)" "$(cat "$W/repo.out")"
 

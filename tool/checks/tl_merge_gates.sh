@@ -47,8 +47,7 @@ else
   run gen_check_all tool/gen.sh --check --all
 fi
 run test "${B[@]}" test --lockfile_mode=error --keep_going //...
-# T-0097: lint_all = the analysis and format checks plus everything //... builds (the gates' only build //...).
-run lint "${B[@]}" build --lockfile_mode=error --config=lint_all //...
+run lint "${B[@]}" build --lockfile_mode=error --config=lint //...
 run arch "${B[@]}" run //tool/mc_arch_check:bin
 run sim "${B[@]}" build --lockfile_mode=error --config=sim //app/mini_client:mini_client_ios
 run format tool/checks/lib/format_gate.sh

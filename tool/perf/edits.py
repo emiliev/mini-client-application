@@ -472,6 +472,16 @@ def _t0097(E):
         ["B4"], {"lint": lint}, probe="a failing lint build after one edit", fails=["B4"])
 
 
+# T-0097: what arm A (`--output_groups=dart_analyze,dart_format`, i.e. `--config=analyze`) does not run of B4.
+NOT_UNDER_ANALYZE = ("DartKernel", "DartKernelLink", "FlutterExtractLibraryTags", "TestRunner")
+
+
+def analyze_only(bounds):
+    """B4's resolved bounds ({"lo": [[m, l]…], "hi": …}) without the kernel, link, tag and test pairs: the
+    bounds of the checks-only build (arm A)."""
+    return {k: [p for p in v if p[0] not in NOT_UNDER_ANALYZE] for k, v in bounds.items() if k in ("lo", "hi")}
+
+
 def expected_exit(edit, build):
     """The exit code a build of kind `build` must have with `edit` applied: 1 (Bazel's build
     failure) when the edit breaks that build by design (E31 in B4), else 0."""

@@ -9,21 +9,27 @@
 set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 cd "$REPO"
-t_out="$(mktemp)"; q_out="$(mktemp)"; q_err="$(mktemp)"; v_out="$(mktemp)"
-trap 'rm -f "$t_out" "$q_out" "$q_err" "$v_out"' EXIT
+t_out="$(mktemp)"; q_out="$(mktemp)"; p_out="$(mktemp)"; q_err="$(mktemp)"; v_out="$(mktemp)"
+trap 'rm -f "$t_out" "$q_out" "$p_out" "$q_err" "$v_out"' EXIT
 report "# T-0097: every tracked .dart file is analysed by Bazel or allow-listed" ""
 git ls-files '*.dart' > "$t_out"
-# The targets the aspect checks: `//...` as a build reaches it (no `manual`), the targets a
-# dart_analysis_test names (it reaches `manual` ones), less `no-dart-analyze`; their files are `srcs` and `main`.
-q='let reached = (kind(".* rule", //...) except attr(tags, "\bmanual\b", //...)) + labels(targets, kind("dart_analysis_test rule", //...)) in let ana = $reached except attr(tags, "no-dart-analyze", //...) in labels(srcs, $ana) + labels(main, $ana)'
-if ! bzw query --noshow_progress --lockfile_mode=error --output=label "$q" > "$q_out" 2> "$q_err"; then
-  report "The query failed; its stderr:" '```'
-  report "$(tail -40 "$q_err")"
-  report '```'
-  finish T-0097-S3_dart_files_in_targets 1
-fi
+# The files the aspect checks: sources and entry points (`srcs`, `main`) of the targets `//...` reaches as a build
+# (no `manual`), and of the `manual` targets a dart_analysis_test names, less `no-dart-analyze`. They are two
+# queries because the commands that check them differ (see the logic's docstring and its COVERED lines).
+q_direct='let ana = kind(".* rule", //...) except attr(tags, "\bmanual\b", //...) except attr(tags, "no-dart-analyze", //...) in labels(srcs, $ana) + labels(main, $ana)'
+q_test='let ana = labels(targets, kind("dart_analysis_test rule", //...)) except attr(tags, "no-dart-analyze", //...) in labels(srcs, $ana) + labels(main, $ana)'
+run_q() {  # run_q <query> <out file>
+  if ! bzw query --noshow_progress --lockfile_mode=error --output=label "$1" > "$2" 2> "$q_err"; then
+    report "The query failed; its stderr:" '```'
+    report "$(tail -40 "$q_err")"
+    report '```'
+    finish T-0097-S3_dart_files_in_targets 1
+  fi
+}
+run_q "$q_direct" "$q_out"
+run_q "$q_test" "$p_out"
 python3 -I -B "$REPO/tool/checks/lib/dart_files_in_targets.py" "$REPO/tool/checks/T-0097-S3_dart_files_allowlist.txt" \
-  "$t_out" "$q_out" > "$v_out"; rc=$?
+  "$t_out" "$q_out" "$p_out" > "$v_out"; rc=$?
 report "- $(tail -1 "$v_out")"
-grep -E '^(UNLISTED|STALE|NOREASON|ANALYSED) ' "$v_out" | sed 's/^/  - /' | while IFS= read -r l; do report "$l"; done
+grep -E '^(UNLISTED|STALE|NOREASON|ANALYSED|COVERED) ' "$v_out" | sed 's/^/  - /' | while IFS= read -r l; do report "$l"; done
 finish T-0097-S3_dart_files_in_targets "$rc"

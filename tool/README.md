@@ -155,9 +155,10 @@ Per package, in dependency order over the whole workspace (`dependencies`, plus 
 tool/analyze.sh                  # the targets your change since the merge base with origin/main can affect
 tool/analyze.sh --all            # every target
 tool/analyze.sh --stock          # fvm flutter analyze at the root, for comparison
+tool/analyze.sh //pkg/...        # these target patterns
 tool/analyze.sh --all -- ARGS    # ARGS go to Bazel
 ```
-The Bazel analyzer (`build --config=lint`: the analysis and format checks only, no kernels), the same check as `flutter analyze` on every file a target lists (F-0100). One line per diagnostic (`path:line:col  severity  rule  message`), one per file `dart format` would change, a summary; exit 1 on any of them, infos included. Files in no target are not checked: `tool/checks/T-0097-S3_dart_files_in_targets.sh` keeps that list short and explained. Tests: `tool/test/analyze_test.sh` (stubs, no Bazel).
+The Bazel analyzer (`build --config=analyze`: the analysis and format checks only, no kernels; plus the `manual` targets a selected `dart_analysis_test` checks, which that config would not reach), the same check as `flutter analyze` on every file a target lists (F-0100). One line per diagnostic (`path:line:col  severity  rule  message`), one per file `dart format` would change, a summary; exit 1 on any of them, infos included. Files in no target are not checked: `tool/checks/T-0097-S3_dart_files_in_targets.sh` keeps that list short and explained. Tests: `tool/test/analyze_test.sh` (stubs, no Bazel).
 
 ## `checks/lib/format_gate.sh`: the one `dart format` gate
 
@@ -198,7 +199,7 @@ tool/ci/ci.sh --affected # gates 2, 3, 10 and 11 narrow to what the change can a
 |---|---|
 | 1 | `tool/rules_fork.sh check` |
 | 2 | `bazel test --config=ci //...` (lockfile `error`, `--keep_going`) |
-| 3 | `bazel build --config=ci --config=lint_all //...` (T-0097: the checks plus everything `//...` builds; `--config=lint` is the checks only, `tool/analyze.sh`) |
+| 3 | `bazel build --config=ci --config=lint //...` (the checks plus everything `//...` builds; `--config=analyze` is the checks only, `tool/analyze.sh`, T-0097) |
 | 4 | `bazel run //tool/mc_arch_check:bin` |
 | 5 | the format gate (`checks/lib/format_gate.sh`) |
 | 6 | `tool/mcgen`: `pub get` (also in `tool/gen` and `tool/loc`), `dart analyze --fatal-infos` (also of `tool/gen` and `tool/loc`, T-0097: standalone packages the Bazel analyzer never sees), `dart test --exclude-tags generators` (standalone package, not built by Bazel, F-0065; the generator tests are excluded, see below) |
@@ -219,7 +220,7 @@ tool/ci/ci.sh --affected # gates 2, 3, 10 and 11 narrow to what the change can a
 | Gate | Branch or pull request | Name in the table |
 |---|---|---|
 | 2 tests | the tests of the changed files' reverse closure, as a `--target_pattern_file` | `bazel test (affected: N targets)` |
-| 3 lint | every rule target of that closure (`--kind all`), `--config=lint_all` | `bazel build lint (affected: N targets)` |
+| 3 lint | every rule target of that closure (`--kind all`), `--config=lint` | `bazel build lint (affected: N targets)` |
 | 10 simulator app build | skipped when no changed file is in `deps(//app/mini_client:mini_client_ios)` (`--kind app`; an asset or font the app bundles is in it) | `sim app build (skipped: app closure unchanged)` |
 | 11 app-tagged tests | the app-tagged tests among gate 2's selection | `app-tagged tests (affected: N targets)` |
 
