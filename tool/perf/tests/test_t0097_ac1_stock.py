@@ -174,8 +174,9 @@ class StockCellsTest(unittest.TestCase):
         for rel in edits.all_paths():
             os.makedirs(os.path.join(self.tree, os.path.dirname(rel)), exist_ok=True)
             shutil.copy(os.path.join(rm.REPO, rel), os.path.join(self.tree, rel))
+        shutil.copy(os.path.join(rm.REPO, "analysis_options.yaml"), os.path.join(self.tree, "analysis_options.yaml"))
         os.symlink(self.root, os.path.join(self.tree, "bazel-out"))
-        self.calls, self.setups = [], []
+        self.calls, self.setups, self.options = [], [], []
 
         def fake_stock(repo, kind, d, perf_lock=None, cache_dir=None, classes=None, poll=1.0, env=None):
             d = rm.fresh_dir(d)
@@ -183,6 +184,8 @@ class StockCellsTest(unittest.TestCase):
             for eid in rm.STOCK_EDITS:
                 with open(os.path.join(repo, edits.EDITS[eid].path), "rb") as f:
                     body[eid] = edits.sha(f.read())
+            with open(os.path.join(repo, "analysis_options.yaml")) as f:
+                self.options.append('"bazel-*/**"' in f.read())
             self.calls.append((kind, os.path.relpath(d, rm.OUT_ROOT), cache_dir,
                                cache_dir is not None and os.path.exists(cache_dir), body,
                                [x["name"] for x in rm.bazel_links(repo)]))
@@ -252,11 +255,25 @@ class StockCellsTest(unittest.TestCase):
             made.append("built")
             return Lbz()
         rm.make_links = fake_links
-        rm.run_stock_cell(run, "SF", "warm", None, 1, links=True)
-        self.assertEqual([c[5] for c in self.calls], [["bazel-bin", "bazel-out"]] * 2)
-        self.assertEqual(made, ["built", "shutdown"])
+        with open(os.path.join(self.tree, "analysis_options.yaml"), "rb") as f:
+            options0 = f.read()
+        rm.run_stock_cell(run, "SF", "warm", None, 1, links="links+excluded")
+        self.assertEqual([c[5] for c in self.calls], [["bazel-bin", "bazel-out"]] * 4)
+        self.assertEqual(made, ["built", "shutdown"])  # one lint build for both variants
         self.assertEqual(rm.bazel_links(self.tree), [])
-        self.assertEqual([r["cell"] for r in self.records(run)][1:], ["SF-warm-links-warmup", "SF-warm-links"])
+        self.assertEqual([r["cell"] for r in self.records(run)][1:],
+                         ["SF-warm-links-warmup", "SF-warm-links",
+                          "SF-warm-links-excluded-warmup", "SF-warm-links-excluded"])
+        self.assertEqual(self.options, [False, False, True, True])  # the exclude only in the second
+        with open(os.path.join(self.tree, "analysis_options.yaml"), "rb") as f:
+            self.assertEqual(f.read(), options0)  # reverted byte for byte
+        with self.assertRaises(rm.SeriesFailure):
+            rm.run_stock_cell(run, "SF", "warm", None, 1, links="nope")
+
+    def test_T_0097_AC1_arm_w_lifts_the_analyzer_worker_caps(self):
+        flags = rm.ARMS["W"][1]
+        self.assertIn("--worker_max_instances=DartAnalyze=14", flags)
+        self.assertIn("--worker_max_instances=DartAnalyzerSummary=14", flags)
 
     def test_T_0097_AC1_the_stock_series_measures_every_edit_and_reverts(self):
         run = self.run_()

@@ -23,6 +23,8 @@ Cell groups (`--cells`):
   stock:SD:clean          (T-0097) the stock analyzer beside B4: `dart analyze` with a fresh cache
   stock:SD:warm, stock:SF:warm   … with a warm cache (SF: `flutter analyze`, the user's cache)
   stock:SF:warm:links     … with live `bazel-*` links in the root, as in a developer's checkout
+  stock:SF:warm:links+excluded  … then again with `bazel-*/**` excluded in the root options
+  clean:B4:W              (T-0097) arm W: 14 analyzer workers per mnemonic instead of 4
   stockseries:SD|SF       … N ×5, then E01-E04, E30, E31 (warm-up + measured variants)
 
 Every Bazel call goes through tool/bazelw with its own output base under /tmp/mc-perf-T-0082-*, and
@@ -65,7 +67,12 @@ BUILDS = {
     "B4": ("build", ["--config=lint", "//..."]),
 }
 # Arm T: tool/bazelw --budget16 adds exactly these (plan 04 §3.3).
-ARMS = {"D": ([], []), "T": (["--host_jvm_args=-Xmx3g"], ["--config=budget16"])}
+ARMS = {"D": ([], []), "T": (["--host_jvm_args=-Xmx3g"], ["--config=budget16"]),
+        # T-0097 (question 5): Bazel starts at most 4 persistent workers per mnemonic
+        # (--worker_max_instances, default 4) and .bazelrc sets nothing for the analyzer in arm D,
+        # so a lint build runs at most 4 DartAnalyze and 4 DartAnalyzerSummary at once. Arm W lifts
+        # both to the core count.
+        "W": ([], ["--worker_max_instances=DartAnalyze=14", "--worker_max_instances=DartAnalyzerSummary=14"])}
 COMMON = ["--lockfile_mode=error", "--color=no", "--curses=no"]
 SERIES_EDITS = {
     "B1": ["E01", "E02", "E03", "E04", "E07", "E09", "E11"],
@@ -926,42 +933,65 @@ def stock_cache(run, kind, tag):
     return OB_PREFIX + "%s-%s-cache-%s" % (run.id, kind, tag) if kind == "SD" else None
 
 
-def run_stock_cell(run, kind, mode, perf_lock, repeats, links=False):
+# T-0097: the root options file with the `bazel-*` links excluded (the change measured by
+# `…:links+excluded`; applied and reverted by the run's editor, never a corpus edit).
+EXCLUDE_LINKS = editsmod.Edit(
+    "X01", "exclude bazel-* from the stock analyzer", "analysis_options.yaml",
+    [editsmod.Replace("analyzer:\n  exclude:\n",
+                      "analyzer:\n  exclude:\n    - \"bazel-*\" # mc-perf X01\n    - \"bazel-*/**\" # mc-perf X01\n")],
+    [], {})
+
+
+def run_stock_cell(run, kind, mode, perf_lock, repeats, links=None):
     """`stock:SD:clean` (a fresh cache per repeat), `stock:SD:warm`, `stock:SF:warm` (one unmeasured
-    warm-up, then `repeats`); `:links` measures with live `bazel-*` links in the root (a
-    developer's checkout), otherwise the links are removed first. Records `<kind>-<mode>[-links]`."""
+    warm-up, then `repeats`). `links`: None removes any `bazel-*` links first; "links" measures
+    with live links in the root (a developer's checkout; one lint build first, unmeasured);
+    "links+excluded" measures that, then the same with `bazel-*/**` excluded in the root options
+    file (EXCLUDE_LINKS). Records `<kind>-<mode>[-links|-links-excluded]`."""
     if kind == "SF" and mode == "clean":
         raise SeriesFailure("SF has no clean mode: `flutter analyze` keeps its cache in ~/.dartServer")
     if mode not in ("clean", "warm"):
         raise SeriesFailure("stock mode %r: clean or warm" % mode)
+    if links not in (None, "links", "links+excluded"):
+        raise SeriesFailure("stock links mode %r: links or links+excluded" % links)
     ensure_stock_setup(run)
-    label = "%s-%s%s" % (kind, mode, "-links" if links else "")
     lbz = make_links(run, perf_lock) if links else None
     if not links:
         drop_bazel_links(run.repo)
+    variants = [("", False)] if not links else [("-links", False)] + (
+        [("-links-excluded", True)] if links == "links+excluded" else [])
     caches = []
     try:
-        if mode == "warm":
-            cache = stock_cache(run, kind, "warm")
-            caches.append(cache)
-            rm_tree(cache)
-            s = run_stock(run.repo, kind, run.cell_dir("stock", label, "warmup"), perf_lock, cache, run.classes)
-            run.record({"cell": label + "-warmup", "stats": run.lean(s), "bazel_links": bazel_links(run.repo)})
-        for i in range(repeats):
-            if mode == "clean":
-                cache = stock_cache(run, kind, "r%d" % i)
+        for suffix, exclude in variants:
+            label = "%s-%s%s" % (kind, mode, suffix)
+            if exclude:
+                apply_edit(run.editor, EXCLUDE_LINKS, 1)
+            if mode == "warm":
+                cache = stock_cache(run, kind, "warm" + suffix)
                 caches.append(cache)
                 rm_tree(cache)
-                load = round(os.getloadavg()[0], 2) if run.counts_only else cooldown()
-            else:
-                load = round(os.getloadavg()[0], 2)
-            s = run_stock(run.repo, kind, run.cell_dir("stock", label, "r%d" % i), perf_lock, cache,
-                          run.classes)
-            s["bazel_links"] = bazel_links(run.repo)
-            run.record(stock_rec(run, {"cell": label, "repeat": i, "load_before": load}, s))
-            if mode == "clean":
-                rm_tree(cache)
+                s = run_stock(run.repo, kind, run.cell_dir("stock", label, "warmup"), perf_lock, cache,
+                              run.classes)
+                run.record({"cell": label + "-warmup", "stats": run.lean(s),
+                            "bazel_links": bazel_links(run.repo)})
+            for i in range(repeats):
+                if mode == "clean":
+                    cache = stock_cache(run, kind, "r%d%s" % (i, suffix))
+                    caches.append(cache)
+                    rm_tree(cache)
+                    load = round(os.getloadavg()[0], 2) if run.counts_only else cooldown()
+                else:
+                    load = round(os.getloadavg()[0], 2)
+                s = run_stock(run.repo, kind, run.cell_dir("stock", label, "r%d" % i), perf_lock, cache,
+                              run.classes)
+                s["bazel_links"] = bazel_links(run.repo)
+                run.record(stock_rec(run, {"cell": label, "repeat": i, "load_before": load}, s))
+                if mode == "clean":
+                    rm_tree(cache)
+            if exclude:
+                run.editor.revert(EXCLUDE_LINKS)
     finally:
+        run.editor.revert(EXCLUDE_LINKS)
         for c in caches:
             rm_tree(c)
         if lbz is not None:
@@ -1972,7 +2002,7 @@ def _run_cells(run, cells, repeats, edits_filter, n_null, n_nr, clean_repeats, s
                 elif kind == "stock":
                     # T-0097: stock:SD:clean, stock:SD:warm, stock:SF:warm, …:links
                     parts = rest.split(":")
-                    links = parts[-1] == "links"
+                    links = parts[-1] if parts[-1] in ("links", "links+excluded") else None
                     parts = parts[:-1] if links else parts
                     if len(parts) != 2:
                         raise SeriesFailure("stock cell %r: stock:<SF|SD>:<clean|warm>[:links]" % cell)

@@ -317,6 +317,63 @@ def cause(d, bazel_files, no_analyze_pkgs=("third_party/flow_builder/",),
     return "UNEXPLAINED"
 
 
+# The stock-only noise of a developer's checkout, excluded in the root options (T-0097, TL decision):
+# `bazel-*` links lead into the output base; `documents/` holds copies of Dart files as evidence.
+ROOT_EXCLUDES = ("bazel-*", "bazel-*/**", "documents/**")
+MC_INCLUDE = "include: package:mc_analysis/analysis_options.yaml"
+
+
+def add_root_excludes(root, patterns=ROOT_EXCLUDES):
+    """Add `patterns` (those not there yet) to `analyzer: exclude:` of the root options file.
+    Returns the patterns added."""
+    path = os.path.join(root, "analysis_options.yaml")
+    with open(path) as f:
+        text = f.read()
+    anchor = "analyzer:\n  exclude:\n"
+    if text.count(anchor) != 1:
+        raise ValueError("the root options file has no single `analyzer: exclude:` block")
+    new = [x for x in patterns if '"%s"' % x not in text]
+    lines = "".join('    - "%s"\n' % x for x in new)
+    with open(path, "w") as f:
+        f.write(text.replace(anchor, anchor + lines))
+    return new
+
+
+def _significant(text):
+    """An options file's lines without comments and blank lines."""
+    out = []
+    for ln in text.splitlines():
+        ln = ln.split("#", 1)[0].rstrip()
+        if ln.strip():
+            out.append(ln)
+    return out
+
+
+def package_options(root, tracked):
+    """Every options file below the root (tracked) other than the root's, with what it adds to the
+    shared ruleset: [{path, includes_mc_analysis, extra}] (`extra`: its significant lines other
+    than the include)."""
+    out = []
+    for rel in sorted(tracked):
+        if os.path.basename(rel) != "analysis_options.yaml" or rel == "analysis_options.yaml":
+            continue
+        with open(os.path.join(root, rel)) as f:
+            sig = _significant(f.read())
+        out.append({"path": rel, "includes_mc_analysis": MC_INCLUDE in sig,
+                    "extra": [ln for ln in sig if ln != MC_INCLUDE]})
+    return out
+
+
+def unlisted_dart(tracked, bazel_files):
+    """Tracked `.dart` files no Bazel target lists, grouped: {directory (3 levels): [paths]}."""
+    out = {}
+    for rel in sorted(tracked):
+        if rel.endswith(".dart") and rel not in bazel_files:
+            key = "/".join(rel.split("/")[:3])
+            out.setdefault(key, []).append(rel)
+    return out
+
+
 def summarise(diags):
     by = {}
     for d in diags:
@@ -358,6 +415,31 @@ def render(rep):
             L += ["| Cause | Directory | Code | Count |", "|---|---|---|---|"]
             L += ["| %s | `%s` | %s | %d |" % r for r in rows]
             L.append("")
+    po = rep.get("package_options")
+    if po is not None:
+        L += ["## Package-level analysis_options.yaml (the Bazel config lists only the root's)", "",
+              "| File | Includes mc_analysis | What it adds |", "|---|---|---|"]
+        for o in po:
+            L.append("| `%s` | %s | %s |" % (o["path"], "yes" if o["includes_mc_analysis"] else "no",
+                                           "; ".join("`%s`" % x.strip() for x in o["extra"]) or "nothing"))
+        L.append("")
+    ul = rep.get("unlisted")
+    if ul is not None:
+        L += ["## Tracked Dart files in no Bazel target (%d)" % sum(len(v) for v in ul.values()), "",
+              "| Directory | Files | Example |", "|---|---|---|"]
+        for k, v in sorted(ul.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+            L.append("| `%s` | %d | `%s` |" % (k, len(v), v[0]))
+        L.append("")
+    x = rep.get("excludes")
+    if x:
+        L += ["## The root excludes (%s), seeded tree" % ", ".join("`%s`" % p for p in x["patterns"]), "",
+              "- Bazel: diagnostics %s (%d before, %d after); `DartAnalyze` spawns executed: %d of %d "
+              "targets analysed, `DartAnalyzerSummary` %d." % (
+                  "identical" if x["bazel_same"] else "DIFFERENT", x["bazel_before"], x["bazel_after"],
+                  x["analyze_executed"], x["analyze_total"], x["summary_executed"]),
+              "- Stock: %(stock_before)s before, %(stock_after)s after." % x, ""]
+        if not x["bazel_same"]:
+            L += ["Only before: %s" % x["only_before"][:20], "", "Only after: %s" % x["only_after"][:20], ""]
     e = rep.get("exits")
     if e:
         L += ["## Exit codes with one info-level lint (`%s`)" % e["file"], "",
@@ -412,9 +494,15 @@ class Clone:
         return _run([os.path.join(self.root, "tool", "bazelw"), "--output_base=" + self.ob] + args,
                     self.root, log, timeout)
 
-    def lint(self, targets, log):
+    def lint(self, targets, log, exec_log=None):
+        extra = ["--execution_log_json_file=" + exec_log, "--noexecution_log_sort"] if exec_log else []
         return self.bazel(["build", "--lockfile_mode=error", "--disk_cache=", "--symlink_prefix=/",
-                           "--config=lint", "--keep_going", "--color=no", "--curses=no"] + targets, log)
+                           "--config=lint", "--keep_going", "--color=no", "--curses=no"] + extra + targets,
+                          log)
+
+    def tracked(self):
+        r = subprocess.run(["git", "ls-files"], cwd=self.root, capture_output=True, text=True, check=True)
+        return [ln for ln in r.stdout.splitlines() if ln]
 
     def restore(self):
         subprocess.run(["git", "checkout", "-q", "--", "."], cwd=self.root, check=True)
@@ -465,6 +553,9 @@ def run(ref="HEAD", keep_logs=None):
                 _run(["fvm", "dart", "pub", "get", "--offline"], os.path.join(clone.root, t),
                      os.path.join(logs, "pub-%s.log" % t.replace("/", "_")))
             files = bazel_source_files(clone, os.path.join(logs, "query-files.log"))
+            tracked = clone.tracked()
+            rep["package_options"] = package_options(clone.root, tracked)
+            rep["unlisted"] = unlisted_dart(tracked, files)
             # 1. baseline
             s_rc, s = stock_flutter(clone, [], os.path.join(logs, "base-stock.log"))
             b_rc, b_out = clone.lint(["//..."], os.path.join(logs, "base-bazel.log"))
@@ -501,6 +592,27 @@ def run(ref="HEAD", keep_logs=None):
             rep["seeded"] = {"stock_counts": summarise(s), "stock_exit": s_rc, "bazel_counts": summarise(b),
                              "bazel_exit": b_rc, "stock_only": group_one_sided(so, files),
                              "bazel_only": group_one_sided(bo, files)}
+            # 4. the root excludes (ROOT_EXCLUDES) on the seeded tree: the Bazel analyzer's findings
+            #    must not change; the options file is an input of every analysis action.
+            added = add_root_excludes(clone.root)
+            if added:
+                ex_log = os.path.join(logs, "excluded-exec.json")
+                b2_rc, b2_out = clone.lint(["//..."], os.path.join(logs, "excluded-bazel.log"), ex_log)
+                b2 = parse_bazel(b2_out)
+                s2_rc, s2 = stock_flutter(clone, [], os.path.join(logs, "excluded-stock.log"))
+                import buildstats
+                ex = buildstats.parse_exec(ex_log)
+                bm = ex["by_mnemonic"]
+                rep["excludes"] = {
+                    "patterns": added, "bazel_same": set(b) == set(b2), "bazel_before": len(b),
+                    "bazel_after": len(b2), "bazel_exit": b2_rc,
+                    "only_before": [list(d) for d in sorted(set(b) - set(b2))],
+                    "only_after": [list(d) for d in sorted(set(b2) - set(b))],
+                    "analyze_executed": bm.get("DartAnalyze", {}).get("executed", 0),
+                    "analyze_total": sum(bm.get("DartAnalyze", {}).values()),
+                    "summary_executed": bm.get("DartAnalyzerSummary", {}).get("executed", 0),
+                    "stock_before": summarise(s), "stock_after": summarise(dedup(s2))}
+                os.remove(ex_log)
             rep["result"] = verdict(rep)
         finally:
             clone.close()

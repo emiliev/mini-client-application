@@ -145,5 +145,48 @@ class TableTest(unittest.TestCase):
         self.assertTrue(md.rstrip().endswith("RESULT: PASS"))
 
 
+class DifferencesTest(unittest.TestCase):
+    def setUp(self):
+        self.root = tempfile.mkdtemp(prefix="mc-t0097-diff-")
+
+    def tearDown(self):
+        shutil.rmtree(self.root)
+
+    def write(self, rel, text):
+        os.makedirs(os.path.dirname(os.path.join(self.root, rel)) or self.root, exist_ok=True)
+        with open(os.path.join(self.root, rel), "w") as f:
+            f.write(text)
+
+    def test_T_0097_AC2_root_excludes_are_added_once(self):
+        with open(os.path.join(ap.REPO, "analysis_options.yaml")) as f:
+            self.write("analysis_options.yaml", f.read())
+        self.assertEqual(ap.add_root_excludes(self.root, ("bazel-*/**", "documents/**")),
+                         ["bazel-*/**", "documents/**"])
+        self.assertEqual(ap.add_root_excludes(self.root, ("bazel-*/**",)), [])
+        with open(os.path.join(self.root, "analysis_options.yaml")) as f:
+            text = f.read()
+        self.assertEqual(text.count('"bazel-*/**"'), 1)
+        self.assertIn('  exclude:\n    - "bazel-*/**"\n    - "documents/**"\n', text)
+
+    def test_T_0097_AC2_package_options_say_what_they_add(self):
+        self.write("analysis_options.yaml", "x: 1\n")
+        self.write("u/a/analysis_options.yaml", "# c\n" + ap.MC_INCLUDE + "\n")
+        self.write("u/b/analysis_options.yaml", ap.MC_INCLUDE + "\nanalyzer:\n  exclude:\n    - x/**\n")
+        self.write("t/c/analysis_options.yaml", "analyzer:\n  language:\n")
+        got = {o["path"]: o for o in ap.package_options(self.root, [
+            "analysis_options.yaml", "u/a/analysis_options.yaml", "u/b/analysis_options.yaml",
+            "t/c/analysis_options.yaml", "u/a/lib/a.dart"])}
+        self.assertEqual(sorted(got), ["t/c/analysis_options.yaml", "u/a/analysis_options.yaml",
+                                       "u/b/analysis_options.yaml"])
+        self.assertEqual(got["u/a/analysis_options.yaml"]["extra"], [])
+        self.assertEqual(got["u/b/analysis_options.yaml"]["extra"], ["analyzer:", "  exclude:", "    - x/**"])
+        self.assertFalse(got["t/c/analysis_options.yaml"]["includes_mc_analysis"])
+
+    def test_T_0097_AC2_dart_files_in_no_target_are_listed(self):
+        got = ap.unlisted_dart(["u/a/lib/a.dart", "u/a/tool/t.dart", "documents/e/x.dart", "u/a/BUILD.bazel"],
+                               {"u/a/lib/a.dart"})
+        self.assertEqual(got, {"u/a/tool": ["u/a/tool/t.dart"], "documents/e/x.dart": ["documents/e/x.dart"]})
+
+
 if __name__ == "__main__":
     unittest.main()
