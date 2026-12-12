@@ -631,6 +631,15 @@ def _parse_dart_text(text, under=""):
 def verdict(rep):
     """PASS when the check ran: every seed row and every one-sided diagnostic is listed with a cause.
     The parity question itself is answered by the table, not by this line."""
+    # T-0097 step 3: a Bazel build that failed for another reason than a diagnostic (exit 1 is a build
+    # failure, which includes a failing check; anything else, e.g. 37 for a failed fetch, ran no analysis)
+    # or a seeded build that reported nothing is no parity result.
+    broken = ["%s exit %s" % (k, rep[k]["bazel_exit"]) for k in ("baseline", "seeded")
+              if rep[k]["bazel_exit"] not in (0, 1)]
+    if rep["seeded"]["bazel_exit"] == 0 or not any(r["bazel"] for r in rep["seeds"]):
+        broken.append("the seeded Bazel build reported no seed")
+    if broken:
+        return "FAIL (Bazel did not analyse: %s)" % "; ".join(broken)
     unexplained = sum(r[3] for k in ("baseline", "seeded") for r in rep[k]["stock_only"]
                       if r[0] == "UNEXPLAINED")
     return "PASS (table complete; %d stock-only diagnostic(s) without a known cause, %d Bazel-only)" % (
