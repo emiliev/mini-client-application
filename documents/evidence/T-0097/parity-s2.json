@@ -1,0 +1,807 @@
+{
+ "baseline": {
+  "bazel_counts": {
+   "error": 0,
+   "info": 0,
+   "warning": 0
+  },
+  "bazel_exit": 0,
+  "bazel_only": [],
+  "stock_counts": {
+   "error": 0,
+   "info": 2,
+   "warning": 2
+  },
+  "stock_exit": 1,
+  "stock_only": [
+   [
+    "a pubspec.yaml diagnostic: Bazel analyses .dart files and options files only",
+    "app/mini_client",
+    "asset_does_not_exist",
+    1
+   ],
+   [
+    "a pubspec.yaml diagnostic: Bazel analyses .dart files and options files only",
+    "app/sandbox",
+    "asset_does_not_exist",
+    1
+   ],
+   [
+    "the target is tagged `no-dart-analyze` (vendored code)",
+    "third_party/flow_builder",
+    "deprecated_member_use",
+    2
+   ]
+  ]
+ },
+ "commit": "38225eb3c313e315f0fd8f605b4a90f26cd5f0a5",
+ "dart": "3.13.5",
+ "exits": {
+  "file": "utility/mc_formatters/lib/src/money.dart",
+  "rows": [
+   {
+    "cmd": "fvm flutter analyze --no-pub utility/mc_formatters",
+    "exit": 1,
+    "reported": "unnecessary_parenthesis"
+   },
+   {
+    "cmd": "fvm flutter analyze --no-pub --no-fatal-infos utility/mc_formatters",
+    "exit": 0,
+    "reported": "unnecessary_parenthesis"
+   },
+   {
+    "cmd": "fvm dart analyze utility/mc_formatters",
+    "exit": 0,
+    "reported": "unnecessary_parenthesis"
+   },
+   {
+    "cmd": "fvm dart analyze --fatal-infos utility/mc_formatters",
+    "exit": 1,
+    "reported": "unnecessary_parenthesis"
+   },
+   {
+    "cmd": "tool/bazelw build --config=lint //utility/mc_formatters/...",
+    "exit": 1,
+    "reported": "unnecessary_parenthesis"
+   }
+  ]
+ },
+ "flutter": "3.47.7",
+ "package_options": [
+  {
+   "extra": [
+    "analyzer:",
+    "  exclude:",
+    "    - build/**"
+   ],
+   "includes_mc_analysis": false,
+   "path": "third_party/flow_builder/analysis_options.yaml"
+  },
+  {
+   "extra": [
+    "analyzer:",
+    "  language:",
+    "    strict-casts: true",
+    "    strict-raw-types: true",
+    "    strict-inference: true",
+    "formatter:",
+    "  trailing_commas: preserve"
+   ],
+   "includes_mc_analysis": false,
+   "path": "tool/gen/analysis_options.yaml"
+  },
+  {
+   "extra": [
+    "formatter:",
+    "  trailing_commas: preserve"
+   ],
+   "includes_mc_analysis": false,
+   "path": "tool/loc/analysis_options.yaml"
+  },
+  {
+   "extra": [
+    "analyzer:",
+    "  exclude:",
+    "    - \"test/fixtures/**\""
+   ],
+   "includes_mc_analysis": true,
+   "path": "tool/mc_arch_check/analysis_options.yaml"
+  },
+  {
+   "extra": [
+    "analyzer:",
+    "  exclude:",
+    "    - \"bricks/**/__brick__/**\"",
+    "    - \"test/golden/**\"",
+    "  language:",
+    "    strict-casts: true",
+    "    strict-raw-types: true",
+    "    strict-inference: true",
+    "formatter:",
+    "  trailing_commas: preserve"
+   ],
+   "includes_mc_analysis": false,
+   "path": "tool/mcgen/analysis_options.yaml"
+  },
+  {
+   "extra": [
+    "analyzer:",
+    "  exclude:",
+    "    - \"test/fixtures/**\""
+   ],
+   "includes_mc_analysis": true,
+   "path": "utility/mc_analysis/analysis_options.yaml"
+  },
+  {
+   "extra": [
+    "analyzer:",
+    "  exclude:",
+    "    - \"**/*.g.dart\"",
+    "    - \"**/*.freezed.dart\"",
+    "    - \"**/*.config.dart\"",
+    "    - \"**/lib/src/l10n/*_l10n*.dart\"",
+    "    - \"**/test/feature/*_test.dart\"",
+    "  language:",
+    "    strict-casts: true",
+    "    strict-raw-types: true",
+    "    strict-inference: true",
+    "  errors:",
+    "    missing_required_param: error",
+    "    missing_return: error",
+    "    invalid_assignment: warning",
+    "    invalid_annotation_target: ignore",
+    "linter:",
+    "  rules:",
+    "    - always_declare_return_types",
+    "    - always_put_control_body_on_new_line",
+    "    - always_use_package_imports",
+    "    - annotate_overrides",
+    "    - directives_ordering",
+    "    - null_check_on_nullable_type_parameter",
+    "    - package_names",
+    "    - parameter_assignments",
+    "    - unnecessary_brace_in_string_interps",
+    "    - unnecessary_const",
+    "    - unnecessary_constructor_name",
+    "    - unnecessary_getters_setters",
+    "    - unnecessary_library_directive",
+    "    - unnecessary_new",
+    "    - unnecessary_null_aware_assignments",
+    "    - unnecessary_null_checks",
+    "    - unnecessary_null_in_if_null_operators",
+    "    - unnecessary_nullable_for_final_variable_declarations",
+    "    - unnecessary_overrides",
+    "    - unnecessary_parenthesis",
+    "    - unawaited_futures"
+   ],
+   "includes_mc_analysis": false,
+   "path": "utility/mc_analysis/lib/analysis_options.yaml"
+  }
+ ],
+ "pins": "rules_dart-v0.44.0, rules_flutter-v0.49.0",
+ "ref": "HEAD",
+ "result": "PASS (table complete; 0 stock-only diagnostic(s) without a known cause, 0 Bazel-only)",
+ "seeded": {
+  "bazel_counts": {
+   "error": 2,
+   "info": 6,
+   "warning": 7
+  },
+  "bazel_exit": 1,
+  "bazel_only": [],
+  "stock_counts": {
+   "error": 2,
+   "info": 9,
+   "warning": 10
+  },
+  "stock_exit": 1,
+  "stock_only": [
+   [
+    "a pubspec.yaml diagnostic: Bazel analyses .dart files and options files only",
+    "app/mini_client",
+    "asset_does_not_exist",
+    1
+   ],
+   [
+    "a pubspec.yaml diagnostic: Bazel analyses .dart files and options files only",
+    "app/sandbox",
+    "asset_does_not_exist",
+    1
+   ],
+   [
+    "the target is tagged `no-dart-analyze` (vendored code)",
+    "third_party/flow_builder",
+    "deprecated_member_use",
+    2
+   ]
+  ]
+ },
+ "seeds": [
+  {
+   "bazel": [
+    "undefined_function"
+   ],
+   "expected": [
+    "undefined_function"
+   ],
+   "id": "S01",
+   "location": "feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:57",
+   "stock": [
+    "undefined_function"
+   ],
+   "verdict": "same",
+   "what": "error (undefined function)",
+   "where": "library"
+  },
+  {
+   "bazel": [
+    "invalid_assignment"
+   ],
+   "expected": [
+    "invalid_assignment"
+   ],
+   "id": "S02",
+   "location": "feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:62",
+   "stock": [
+    "invalid_assignment"
+   ],
+   "verdict": "same",
+   "what": "error demoted to warning by `errors:` (invalid_assignment)",
+   "where": "library"
+  },
+  {
+   "bazel": [
+    "unused_local_variable"
+   ],
+   "expected": [
+    "unused_local_variable"
+   ],
+   "id": "S03",
+   "location": "feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:68",
+   "stock": [
+    "unused_local_variable"
+   ],
+   "verdict": "same",
+   "what": "warning (unused local variable)",
+   "where": "library"
+  },
+  {
+   "bazel": [
+    "always_declare_return_types",
+    "inference_failure_on_function_return_type"
+   ],
+   "expected": [
+    "always_declare_return_types",
+    "inference_failure_on_function_return_type"
+   ],
+   "id": "S04",
+   "location": "feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:73",
+   "stock": [
+    "always_declare_return_types",
+    "inference_failure_on_function_return_type"
+   ],
+   "verdict": "same",
+   "what": "lint from analysis_options.yaml, plus strict-inference",
+   "where": "library"
+  },
+  {
+   "bazel": [],
+   "expected": [
+    "deprecated_member_use_from_same_package"
+   ],
+   "id": "S05",
+   "location": "feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:76",
+   "stock": [],
+   "verdict": "same (none)",
+   "what": "info: deprecated member of the same package",
+   "where": "library"
+  },
+  {
+   "bazel": [],
+   "expected": [
+    "unused_import"
+   ],
+   "id": "S06",
+   "location": "feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:1",
+   "stock": [],
+   "verdict": "same (none)",
+   "what": "unused import",
+   "where": "library"
+  },
+  {
+   "bazel": [],
+   "expected": [],
+   "id": "S07",
+   "location": "feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:82",
+   "stock": [],
+   "verdict": "same (none)",
+   "what": "lint suppressed by `// ignore:`",
+   "where": "library"
+  },
+  {
+   "bazel": [],
+   "expected": [],
+   "id": "S08",
+   "location": "utility/mc_ds_charts/lib/mc_ds_charts.dart:29",
+   "stock": [],
+   "verdict": "same (none)",
+   "what": "info: deprecated member of another first-party package (declaration)",
+   "where": "library"
+  },
+  {
+   "bazel": [
+    "deprecated_member_use"
+   ],
+   "expected": [
+    "deprecated_member_use"
+   ],
+   "id": "S09",
+   "location": "feature/trivia/trivia_quiz/lib/src/presentation/widget/trivia_common.dart:45",
+   "stock": [
+    "deprecated_member_use"
+   ],
+   "verdict": "same",
+   "what": "info: deprecated member of another first-party package (use)",
+   "where": "library"
+  },
+  {
+   "bazel": [],
+   "expected": [],
+   "id": "S09i",
+   "location": "feature/trivia/trivia_quiz/lib/src/presentation/widget/trivia_common.dart:3",
+   "stock": [],
+   "verdict": "same (none)",
+   "what": "the import S09 needs",
+   "where": "library"
+  },
+  {
+   "bazel": [
+    "deprecated_member_use"
+   ],
+   "expected": [
+    "deprecated_member_use"
+   ],
+   "id": "S10",
+   "location": "feature/trivia/trivia_quiz/lib/src/presentation/widget/trivia_common.dart:48",
+   "stock": [
+    "deprecated_member_use"
+   ],
+   "verdict": "same",
+   "what": "info: deprecated member of the Flutter SDK (`Color.value`)",
+   "where": "library"
+  },
+  {
+   "bazel": [
+    "always_declare_return_types",
+    "inference_failure_on_function_return_type"
+   ],
+   "expected": [
+    "always_declare_return_types",
+    "inference_failure_on_function_return_type"
+   ],
+   "id": "S11",
+   "location": "utility/mc_formatters/test/formatters_test.dart:96",
+   "stock": [
+    "always_declare_return_types",
+    "inference_failure_on_function_return_type"
+   ],
+   "verdict": "same",
+   "what": "lint in a test",
+   "where": "test"
+  },
+  {
+   "bazel": [
+    "undefined_function"
+   ],
+   "expected": [
+    "undefined_function"
+   ],
+   "id": "S12",
+   "location": "utility/mc_formatters/test/formatters_test.dart:99",
+   "stock": [
+    "undefined_function"
+   ],
+   "verdict": "same",
+   "what": "error in a test",
+   "where": "test"
+  },
+  {
+   "bazel": [
+    "unused_local_variable"
+   ],
+   "expected": [
+    "unused_local_variable"
+   ],
+   "id": "S13",
+   "location": "utility/mc_formatters/test/formatters_test.dart:104",
+   "stock": [
+    "unused_local_variable"
+   ],
+   "verdict": "same",
+   "what": "warning in a test",
+   "where": "test"
+  },
+  {
+   "bazel": [
+    "always_declare_return_types",
+    "inference_failure_on_function_return_type"
+   ],
+   "expected": [],
+   "id": "S14",
+   "location": "feature/trivia/trivia_quiz/lib/src/domain/model/trivia_dto.g.dart:174",
+   "stock": [],
+   "verdict": "Bazel only",
+   "what": "lint in committed generated code (`*.g.dart`, excluded by the options)",
+   "where": "generated"
+  },
+  {
+   "bazel": [],
+   "expected": [],
+   "id": "S15",
+   "location": "feature/trivia/trivia_quiz/test/feature/trivia_quiz_timer_test.dart:256",
+   "stock": [],
+   "verdict": "same (none)",
+   "what": "lint in a committed generated BDD test (`test/feature/*_test.dart`, excluded)",
+   "where": "generated"
+  },
+  {
+   "bazel": [],
+   "expected": [
+    "always_declare_return_types",
+    "inference_failure_on_function_return_type"
+   ],
+   "id": "S16",
+   "location": "feature/trivia/trivia_quiz/tool/mc_seed_unlisted.dart:1",
+   "stock": [
+    "always_declare_return_types",
+    "inference_failure_on_function_return_type"
+   ],
+   "verdict": "stock only",
+   "what": "lint in a Dart file no Bazel target lists",
+   "where": "no target"
+  },
+  {
+   "bazel": [],
+   "expected": [
+    "inference_failure_on_function_return_type"
+   ],
+   "id": "S17",
+   "location": "tool/gen/lib/src/since.dart:105",
+   "stock": [
+    "inference_failure_on_function_return_type"
+   ],
+   "verdict": "stock only",
+   "what": "lint in a standalone tool package (`tool/gen`, not a workspace member)",
+   "where": "tool"
+  },
+  {
+   "bazel": [
+    "always_declare_return_types",
+    "inference_failure_on_function_return_type"
+   ],
+   "expected": [
+    "always_declare_return_types",
+    "inference_failure_on_function_return_type"
+   ],
+   "id": "S18",
+   "location": "tool/mc_arch_check/lib/src/arch_check.dart:448",
+   "stock": [
+    "always_declare_return_types",
+    "inference_failure_on_function_return_type"
+   ],
+   "verdict": "same",
+   "what": "lint in a Bazel-built tool package (`tool/mc_arch_check`)",
+   "where": "tool"
+  },
+  {
+   "bazel": [],
+   "expected": [],
+   "id": "S19",
+   "location": "utility/mc_analysis/test/fixtures/lints/unnecessary_overrides.dart:10",
+   "stock": [],
+   "verdict": "same (none)",
+   "what": "lint in an excluded fixture (`**/test/fixtures/**`)",
+   "where": "excluded"
+  },
+  {
+   "bazel": [],
+   "expected": [],
+   "id": "S20o",
+   "location": "utility/mc_media/analysis_options.yaml:1",
+   "stock": [],
+   "verdict": "same (none)",
+   "what": "a package-level analysis_options.yaml enables `avoid_print`",
+   "where": "options"
+  },
+  {
+   "bazel": [],
+   "expected": [
+    "avoid_print"
+   ],
+   "id": "S20",
+   "location": "utility/mc_media/lib/src/image_resolver.dart:84",
+   "stock": [
+    "avoid_print"
+   ],
+   "verdict": "stock only",
+   "what": "`print` under that package's own options file",
+   "where": "library"
+  }
+ ],
+ "unlisted": {
+  "documents/evidence/T-0018": [
+   "documents/evidence/T-0018/verifier/verifier_blackbox_test.dart"
+  ],
+  "documents/evidence/T-0029": [
+   "documents/evidence/T-0029/engineer/generated/greeting_browse_test.dart",
+   "documents/evidence/T-0029/engineer/generated/greeting_table_test.dart",
+   "documents/evidence/T-0029/engineer/generated/t0029_ac3_probe_test.dart"
+  ],
+  "documents/evidence/T-0031": [
+   "documents/evidence/T-0031/verifier/cards_a11y_test.dart",
+   "documents/evidence/T-0031/verifier/lists_probe2_test.dart",
+   "documents/evidence/T-0031/verifier/lists_probe_test.dart",
+   "documents/evidence/T-0031/verifier/media_probe_test.dart"
+  ],
+  "documents/evidence/T-0034": [
+   "documents/evidence/T-0034/verifier/r2/verifier_probe_test.dart",
+   "documents/evidence/T-0034/verifier/verifier_probe_test.dart"
+  ],
+  "documents/evidence/T-0035": [
+   "documents/evidence/T-0035/verifier/verifier_probe_test.dart"
+  ],
+  "documents/evidence/T-0036": [
+   "documents/evidence/T-0036/verifier/verifier_back_test.dart"
+  ],
+  "documents/evidence/T-0037": [
+   "documents/evidence/T-0037/verifier/verifier_back_t0037_test.dart"
+  ],
+  "documents/evidence/T-0039": [
+   "documents/evidence/T-0039/verifier/reverify-e055107/verifier_probe_test.dart",
+   "documents/evidence/T-0039/verifier/verifier_probe_test.dart",
+   "documents/evidence/T-0039/verifier/verifier_session_restore_t0039_test.dart"
+  ],
+  "documents/evidence/T-0040": [
+   "documents/evidence/T-0040/verifier/verifier_back_t0040_test.dart"
+  ],
+  "documents/evidence/T-0050": [
+   "documents/evidence/T-0050/verifier/verifier_favourite_probe_test.dart",
+   "documents/evidence/T-0050/verifier/verifier_pin_probe_test.dart",
+   "documents/evidence/T-0050/verifier/verifier_root_dio_probe_test.dart",
+   "documents/evidence/T-0050/verifier/verifier_xa_golden_test.dart"
+  ],
+  "documents/evidence/T-0086": [
+   "documents/evidence/T-0086/verifier/scripts/levels_demo.dart",
+   "documents/evidence/T-0086/verifier/scripts/levels_repo.dart"
+  ],
+  "spike/bdd_sample/test": [
+   "spike/bdd_sample/test/negative/step/i_see.dart"
+  ],
+  "spike/di_sample/testdata": [
+   "spike/di_sample/testdata/di_without_init.dart"
+  ],
+  "tool/gen/bin": [
+   "tool/gen/bin/gen.dart"
+  ],
+  "tool/gen/lib": [
+   "tool/gen/lib/src/bdd/bdd_generator.dart",
+   "tool/gen/lib/src/bdd/scaffold.dart",
+   "tool/gen/lib/src/bdd/suite.dart",
+   "tool/gen/lib/src/bdd/suite_deps.dart",
+   "tool/gen/lib/src/build_runner.dart",
+   "tool/gen/lib/src/gen.dart",
+   "tool/gen/lib/src/l10n.dart",
+   "tool/gen/lib/src/since.dart",
+   "tool/gen/lib/src/workspace.dart"
+  ],
+  "tool/gen/test": [
+   "tool/gen/test/bdd_generator_test.dart",
+   "tool/gen/test/gen_test.dart",
+   "tool/gen/test/rejected_output_test.dart",
+   "tool/gen/test/since_test.dart",
+   "tool/gen/test/step_index_test.dart",
+   "tool/gen/test/suite_deps_test.dart",
+   "tool/gen/test/verifier_round_test.dart"
+  ],
+  "tool/loc/bin": [
+   "tool/loc/bin/loc.dart"
+  ],
+  "tool/loc/lib": [
+   "tool/loc/lib/count.dart",
+   "tool/loc/lib/loc.dart"
+  ],
+  "tool/loc/test": [
+   "tool/loc/test/loc_test.dart"
+  ],
+  "tool/mcgen/bin": [
+   "tool/mcgen/bin/mcgen.dart"
+  ],
+  "tool/mcgen/bricks": [
+   "tool/mcgen/bricks/feature_form_wizard_di/__brick__/lib/src/di/di_initializer.dart",
+   "tool/mcgen/bricks/feature_list_detail_di/__brick__/lib/src/di/di_initializer.dart",
+   "tool/mcgen/bricks/feature_list_detail_failure/__brick__/lib/src/presentation/widget/failure_message.dart",
+   "tool/mcgen/bricks/feature_search_di/__brick__/lib/src/di/di_initializer.dart"
+  ],
+  "tool/mcgen/lib": [
+   "tool/mcgen/lib/mcgen.dart",
+   "tool/mcgen/lib/src/analyze/analyze.dart",
+   "tool/mcgen/lib/src/analyze/roles.dart",
+   "tool/mcgen/lib/src/analyze/stubs.dart",
+   "tool/mcgen/lib/src/archetypes.dart",
+   "tool/mcgen/lib/src/buildgen/adopt.dart",
+   "tool/mcgen/lib/src/buildgen/buildgen.dart",
+   "tool/mcgen/lib/src/buildgen/dart_scan.dart",
+   "tool/mcgen/lib/src/buildgen/feature_build.dart",
+   "tool/mcgen/lib/src/buildgen/merge.dart",
+   "tool/mcgen/lib/src/buildgen/starlark.dart",
+   "tool/mcgen/lib/src/buildgen/wiring_build.dart",
+   "tool/mcgen/lib/src/catalogue/catalogue.dart",
+   "tool/mcgen/lib/src/catalogue/catalogue_cli.dart",
+   "tool/mcgen/lib/src/cli.dart",
+   "tool/mcgen/lib/src/core/archetype.dart",
+   "tool/mcgen/lib/src/core/brick.dart",
+   "tool/mcgen/lib/src/core/check.dart",
+   "tool/mcgen/lib/src/core/config.dart",
+   "tool/mcgen/lib/src/core/diagnostics.dart",
+   "tool/mcgen/lib/src/core/emit.dart",
+   "tool/mcgen/lib/src/core/format.dart",
+   "tool/mcgen/lib/src/core/generator.dart",
+   "tool/mcgen/lib/src/core/ir/code.dart",
+   "tool/mcgen/lib/src/core/ir/dart_ir.dart",
+   "tool/mcgen/lib/src/core/ir/render.dart",
+   "tool/mcgen/lib/src/core/ir/symbols.dart",
+   "tool/mcgen/lib/src/core/ir/use_graph.dart",
+   "tool/mcgen/lib/src/core/keep.dart",
+   "tool/mcgen/lib/src/core/l10n_names.dart",
+   "tool/mcgen/lib/src/core/lint.dart",
+   "tool/mcgen/lib/src/core/manifest.dart",
+   "tool/mcgen/lib/src/core/naming.dart",
+   "tool/mcgen/lib/src/core/repo.dart",
+   "tool/mcgen/lib/src/core/rng.dart",
+   "tool/mcgen/lib/src/core/roundtrip.dart",
+   "tool/mcgen/lib/src/core/spec/schema_validator.dart",
+   "tool/mcgen/lib/src/core/spec/spec.dart",
+   "tool/mcgen/lib/src/core/spec/types.dart",
+   "tool/mcgen/lib/src/core/split_imports.dart",
+   "tool/mcgen/lib/src/core/split_libraries.dart",
+   "tool/mcgen/lib/src/core/writer.dart",
+   "tool/mcgen/lib/src/emit/common/barrel_scan.dart",
+   "tool/mcgen/lib/src/emit/common/bdd.dart",
+   "tool/mcgen/lib/src/emit/common/kit_symbols.dart",
+   "tool/mcgen/lib/src/emit/common/options_reader.dart",
+   "tool/mcgen/lib/src/emit/feature_dashboard/blocs.dart",
+   "tool/mcgen/lib/src/emit/feature_dashboard/dashboard.dart",
+   "tool/mcgen/lib/src/emit/feature_dashboard/flow.dart",
+   "tool/mcgen/lib/src/emit/feature_dashboard/model.dart",
+   "tool/mcgen/lib/src/emit/feature_dashboard/package.dart",
+   "tool/mcgen/lib/src/emit/feature_dashboard/page.dart",
+   "tool/mcgen/lib/src/emit/feature_dashboard/step_templates.dart",
+   "tool/mcgen/lib/src/emit/feature_dashboard/tests.dart",
+   "tool/mcgen/lib/src/emit/feature_dashboard/text.dart",
+   "tool/mcgen/lib/src/emit/feature_form_wizard/flow.dart",
+   "tool/mcgen/lib/src/emit/feature_form_wizard/form_wizard.dart",
+   "tool/mcgen/lib/src/emit/feature_form_wizard/model.dart",
+   "tool/mcgen/lib/src/emit/feature_form_wizard/package.dart",
+   "tool/mcgen/lib/src/emit/feature_form_wizard/skeleton.dart",
+   "tool/mcgen/lib/src/emit/feature_form_wizard/skeleton_templates.dart",
+   "tool/mcgen/lib/src/emit/feature_form_wizard/skeleton_test_templates.dart",
+   "tool/mcgen/lib/src/emit/feature_form_wizard/skeleton_tests.dart",
+   "tool/mcgen/lib/src/emit/feature_form_wizard/tests.dart",
+   "tool/mcgen/lib/src/emit/feature_form_wizard/text.dart",
+   "tool/mcgen/lib/src/emit/feature_interactive/flow.dart",
+   "tool/mcgen/lib/src/emit/feature_interactive/interactive.dart",
+   "tool/mcgen/lib/src/emit/feature_interactive/model.dart",
+   "tool/mcgen/lib/src/emit/feature_interactive/package.dart",
+   "tool/mcgen/lib/src/emit/feature_interactive/play.dart",
+   "tool/mcgen/lib/src/emit/feature_interactive/results.dart",
+   "tool/mcgen/lib/src/emit/feature_interactive/tests.dart",
+   "tool/mcgen/lib/src/emit/feature_interactive/text.dart",
+   "tool/mcgen/lib/src/emit/feature_list_detail/blocs.dart",
+   "tool/mcgen/lib/src/emit/feature_list_detail/common.dart",
+   "tool/mcgen/lib/src/emit/feature_list_detail/domain.dart",
+   "tool/mcgen/lib/src/emit/feature_list_detail/flow.dart",
+   "tool/mcgen/lib/src/emit/feature_list_detail/list_detail.dart",
+   "tool/mcgen/lib/src/emit/feature_list_detail/model.dart",
+   "tool/mcgen/lib/src/emit/feature_list_detail/package.dart",
+   "tool/mcgen/lib/src/emit/feature_list_detail/pages.dart",
+   "tool/mcgen/lib/src/emit/feature_list_detail/tests.dart",
+   "tool/mcgen/lib/src/emit/feature_search/bloc_templates.dart",
+   "tool/mcgen/lib/src/emit/feature_search/blocs.dart",
+   "tool/mcgen/lib/src/emit/feature_search/flow.dart",
+   "tool/mcgen/lib/src/emit/feature_search/model.dart",
+   "tool/mcgen/lib/src/emit/feature_search/package.dart",
+   "tool/mcgen/lib/src/emit/feature_search/pages.dart",
+   "tool/mcgen/lib/src/emit/feature_search/search.dart",
+   "tool/mcgen/lib/src/emit/feature_search/skeleton.dart",
+   "tool/mcgen/lib/src/emit/feature_search/skeleton_build.dart",
+   "tool/mcgen/lib/src/emit/feature_search/skeleton_templates.dart",
+   "tool/mcgen/lib/src/emit/feature_search/tests.dart",
+   "tool/mcgen/lib/src/emit/feature_search/text.dart",
+   "tool/mcgen/lib/src/emit/feature_section_detail/blocs.dart",
+   "tool/mcgen/lib/src/emit/feature_section_detail/common.dart",
+   "tool/mcgen/lib/src/emit/feature_section_detail/domain.dart",
+   "tool/mcgen/lib/src/emit/feature_section_detail/favourite_templates.dart",
+   "tool/mcgen/lib/src/emit/feature_section_detail/flow.dart",
+   "tool/mcgen/lib/src/emit/feature_section_detail/model.dart",
+   "tool/mcgen/lib/src/emit/feature_section_detail/package.dart",
+   "tool/mcgen/lib/src/emit/feature_section_detail/pages.dart",
+   "tool/mcgen/lib/src/emit/feature_section_detail/section_detail.dart",
+   "tool/mcgen/lib/src/emit/feature_section_detail/step_templates.dart",
+   "tool/mcgen/lib/src/emit/feature_section_detail/tests.dart",
+   "tool/mcgen/lib/src/emit/feature_settings/flow.dart",
+   "tool/mcgen/lib/src/emit/feature_settings/model.dart",
+   "tool/mcgen/lib/src/emit/feature_settings/package.dart",
+   "tool/mcgen/lib/src/emit/feature_settings/settings.dart",
+   "tool/mcgen/lib/src/emit/feature_settings/skeleton.dart",
+   "tool/mcgen/lib/src/emit/feature_settings/step_templates.dart",
+   "tool/mcgen/lib/src/emit/feature_settings/tests.dart",
+   "tool/mcgen/lib/src/emit/feature_settings/text.dart",
+   "tool/mcgen/lib/src/emit/utility_hello/utility_hello.dart",
+   "tool/mcgen/lib/src/fixtures/adopt.dart",
+   "tool/mcgen/lib/src/fixtures/fixtures_cli.dart",
+   "tool/mcgen/lib/src/fixtures/fixtures_gen.dart",
+   "tool/mcgen/lib/src/fixtures/new_package.dart",
+   "tool/mcgen/lib/src/spec_synth/archetypes/common.dart",
+   "tool/mcgen/lib/src/spec_synth/archetypes/db.dart",
+   "tool/mcgen/lib/src/spec_synth/archetypes/fw.dart",
+   "tool/mcgen/lib/src/spec_synth/archetypes/ix.dart",
+   "tool/mcgen/lib/src/spec_synth/archetypes/ld.dart",
+   "tool/mcgen/lib/src/spec_synth/archetypes/sc.dart",
+   "tool/mcgen/lib/src/spec_synth/archetypes/sr.dart",
+   "tool/mcgen/lib/src/spec_synth/archetypes/st.dart",
+   "tool/mcgen/lib/src/spec_synth/imported_names.dart",
+   "tool/mcgen/lib/src/spec_synth/synth.dart",
+   "tool/mcgen/lib/src/spec_synth/synth_cli.dart",
+   "tool/mcgen/lib/src/spec_synth/yaml_out.dart",
+   "tool/mcgen/lib/src/wire/app.dart",
+   "tool/mcgen/lib/src/wire/dart_carry.dart",
+   "tool/mcgen/lib/src/wire/flow_scope.dart",
+   "tool/mcgen/lib/src/wire/groups.dart",
+   "tool/mcgen/lib/src/wire/route_spec.dart",
+   "tool/mcgen/lib/src/wire/spec_groups.dart",
+   "tool/mcgen/lib/src/wire/wire.dart"
+  ],
+  "tool/mcgen/test": [
+   "tool/mcgen/test/analyze_fw_test.dart",
+   "tool/mcgen/test/analyze_review_test.dart",
+   "tool/mcgen/test/analyze_sc_test.dart",
+   "tool/mcgen/test/analyze_st_test.dart",
+   "tool/mcgen/test/brick_test.dart",
+   "tool/mcgen/test/buildgen_test.dart",
+   "tool/mcgen/test/catalogue_test.dart",
+   "tool/mcgen/test/cli_test.dart",
+   "tool/mcgen/test/codegen_test.dart",
+   "tool/mcgen/test/corpus_test.dart",
+   "tool/mcgen/test/dashboard_test.dart",
+   "tool/mcgen/test/determinism_test.dart",
+   "tool/mcgen/test/fixtures_gen_test.dart",
+   "tool/mcgen/test/form_wizard_test.dart",
+   "tool/mcgen/test/format_gate_test.dart",
+   "tool/mcgen/test/gen_test.dart",
+   "tool/mcgen/test/golden/utility_hello/lib/mc_hello.dart",
+   "tool/mcgen/test/golden/utility_hello/lib/src/greeting.dart",
+   "tool/mcgen/test/golden/utility_hello/lib/src/mood.dart",
+   "tool/mcgen/test/imports_test.dart",
+   "tool/mcgen/test/interactive_test.dart",
+   "tool/mcgen/test/keep_test.dart",
+   "tool/mcgen/test/kit_symbols_test.dart",
+   "tool/mcgen/test/l10n_names_test.dart",
+   "tool/mcgen/test/list_detail_test.dart",
+   "tool/mcgen/test/review_round_t0069_test.dart",
+   "tool/mcgen/test/review_round_test.dart",
+   "tool/mcgen/test/rng_test.dart",
+   "tool/mcgen/test/route_spec_test.dart",
+   "tool/mcgen/test/search_test.dart",
+   "tool/mcgen/test/section_detail_review_test.dart",
+   "tool/mcgen/test/section_detail_test.dart",
+   "tool/mcgen/test/settings_test.dart",
+   "tool/mcgen/test/spec_synth_test.dart",
+   "tool/mcgen/test/spec_test.dart",
+   "tool/mcgen/test/split_imports_test.dart",
+   "tool/mcgen/test/support/analyze_support.dart",
+   "tool/mcgen/test/support/support.dart",
+   "tool/mcgen/test/t0087_review_test.dart",
+   "tool/mcgen/test/wire_test.dart"
+  ]
+ }
+}

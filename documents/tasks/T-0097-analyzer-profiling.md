@@ -112,4 +112,12 @@ tool/checks/T-0097-AC2_analyzer_parity.sh --out documents/evidence/T-0097/parity
 # 7. the TL merge gates
 tool/checks/tl_merge_gates.sh /tmp/mc-T-0097-gates
 ```
+- 2026-12-12 evening (Engineer), **step 2 validated** on mains power, nothing else running; evidence `documents/evidence/T-0097/s2-*` and `parity-s2.md`:
+  - the new targets build; `e2e_sources_analysis_test` (app, sandbox) and the 9 contract tests with the scripts pass; **gate 17's first run**: 5,223 tracked .dart files, 4,920 analysed, 303 allow-listed, 0 problems;
+  - `T-0097-S2_lint_configs.sh` PASS (8 rows; its first run failed row 1 because the rules build their own tools as kernels under external labels: the row now counts first-party kernels, `648c77c4`); `T-0094-OPT1` PASS; `T-0081-AC5_gates_3_10_11` PASS (14 rows, gate 3 through `lint_all`);
+  - `flutter analyze` before (`be149121`) and after the options-file deletions: identical (4 diagnostics); the format gate passes and changes nothing; gate 6 passes with tool/gen and tool/loc; `tool/analyze.sh --base HEAD` on a real one-lint edit: exit 1, one line, 242 affected targets;
+  - parity on HEAD: the same 22 seed verdicts; the unseeded tree's stock-only diagnostics are 4 (the vendored `flow_builder` and the generated asset), the fixture-script lints gone;
+  - `tool/checks/tl_merge_gates.sh`: **RESULT: ALL GATES PASSED** (29 gates), 0 dirty files; `tool/ci/ci.sh` and `tool/ci/ci.sh --affected`: 17 of 17 PASS each, 0 dirty files.
+  - Gotcha: the first gate run failed `ci_infra` (two SIGINT cases of the T-0081 gen.sh test) because the script was started with `nohup … &`: a background job starts with SIGINT ignored, and a non-interactive shell cannot un-ignore it, so the test's SIGINT never reached `gen.sh`. Rerun with SIGINT restored to the default (a `python3` exec wrapper): all pass. Not a defect of the test or the script; a way to run them that cannot pass.
+- F-0100 rewritten from the TL's timed windows (summary, questions 1, 2, 3, 5, the table of ours and upstream's, the recommendation); `timed-summary.md` and `timed-records.tsv` in the evidence. Arm W: the counts show the same 717 and 348 analyzer actions in arms D and W (no duplicated work); the summed DartAnalyze action time was 2.5× and the analyzer CPU 4.4× (timed 5.3×): each action costs more under 28 analyzer processes; the mechanism (contention, or the VM's collector threads) is a guess.
 
