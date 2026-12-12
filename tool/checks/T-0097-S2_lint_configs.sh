@@ -12,6 +12,7 @@
 #   3. test --config=lint, clean tree: passes and the test ran (its test.xml exists);
 #   4-6. the same three with `mcSeed() => 1;` (always_declare_return_types) in lib/: each fails;
 #   7. test --config=lint with the seed in test/: fails;
+#   8. tool/analyze.sh --all with the seed in lib/: exits 1 and prints the diagnostic line.
 # The clone, the output base and the server are removed whatever happens.
 set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -74,6 +75,9 @@ bz build lint_all; rc=$?
 row "5. build --config=lint_all, analyzer seed in lib/: fails" "$([[ $rc != 0 ]] && grep -q always_declare_return_types "$WORK/last.log" && echo 0 || echo 1)" "exit $rc"
 bz test lint; rc=$?
 row "6. test --config=lint, analyzer seed in lib/: fails" "$([[ $rc != 0 ]] && grep -q always_declare_return_types "$WORK/last.log" && echo 0 || echo 1)" "exit $rc"
+(cd "$CLONE" && MC_BAZEL_STARTUP="--output_base=$OB" tool/analyze.sh --all -- --lockfile_mode=error --disk_cache= --symlink_prefix=/ \
+  >"$WORK/analyze.log" 2>&1); rc=$?
+row "8. tool/analyze.sh --all, analyzer seed in lib/: exits 1 and prints the diagnostic" "$([[ $rc == 1 ]] && grep -q "^$LIB:[0-9]*:[0-9]*  info  always_declare_return_types " "$WORK/analyze.log" && echo 0 || echo 1)" "exit $rc"
 restore
 printf '\nmcSeed() => 1;\n' >> "$CLONE/$TST"
 bz test lint; rc=$?

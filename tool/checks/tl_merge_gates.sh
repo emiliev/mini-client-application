@@ -63,6 +63,7 @@ run dart_matches_flutter env "MC_BAZEL_STARTUP=--output_base=$OB" tool/checks/T-
 run one_test_asset_tree env "MC_BAZEL_STARTUP=--output_base=$OB" tool/checks/T-0095-AC1_one_test_asset_tree.sh
 run mcgen_gates tool/checks/T-0065-AC5_gates.sh
 run ci_infra tool/test/ci_infra_test.sh
+run analyze_sh tool/test/analyze_test.sh
 run perf_unittest bash -c "cd '$ROOT/tool/perf' && python3 -I -m unittest discover -s tests"
 run loc_tests bash -c "cd '$ROOT/tool/loc' && fvm dart test"
 run wire mcgen wire --check

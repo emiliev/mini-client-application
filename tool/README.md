@@ -150,6 +150,15 @@ Per package, in dependency order over the whole workspace (`dependencies`, plus 
 - Time on this Mac: `--all` about 90 s, one package about 10 to 20 s (each build_runner run starts a fresh analyzer).
 - Tests: `cd tool/gen && fvm dart test` (`T-0086-AC1_*` and the BDD generator's own tests); `tool/checks/T-0065-AC5_gates.sh` runs them as a local gate. They run generators, so they are not in `tool/ci/ci.sh`. `tool/gen` is a standalone package like `tool/mcgen` (not a workspace member, not built by Bazel).
 
+## `analyze.sh`: the analysis instead of `flutter analyze` (T-0097)
+```
+tool/analyze.sh                  # the targets your change since the merge base with origin/main can affect
+tool/analyze.sh --all            # every target
+tool/analyze.sh --stock          # fvm flutter analyze at the root, for comparison
+tool/analyze.sh --all -- ARGS    # ARGS go to Bazel
+```
+The Bazel analyzer (`build --config=lint`: the analysis and format checks only, no kernels), the same check as `flutter analyze` on every file a target lists (F-0100). One line per diagnostic (`path:line:col  severity  rule  message`), one per file `dart format` would change, a summary; exit 1 on any of them, infos included. Files in no target are not checked: `tool/checks/T-0097-S3_dart_files_in_targets.sh` keeps that list short and explained. Tests: `tool/test/analyze_test.sh` (stubs, no Bazel).
+
 ## `checks/lib/format_gate.sh`: the one `dart format` gate
 
 ```sh
@@ -202,7 +211,7 @@ tool/ci/ci.sh --affected # gates 2, 3, 10 and 11 narrow to what the change can a
 | 13 | `checks/T-0091-AC3_no_generator_in_build.sh`: the deliberate guard for [ADR-0019](../documents/adr/0019-committed-generated-code.md). It fails, naming the file or target, on three things: (1) any `l10n.yaml` in the tree (rules_flutter would run gen-l10n in Bazel and drop the committed copies; options live in `l10n.gen.yaml`; no exceptions); (2) any target of a generator rule kind in `//...`, which covers `flutter_gen_l10n` (the implicit `_gen_l10n`), `dart_build_runner_rule` and the build_runner support rules (read from the pinned rules' source); (3) any `FlutterGenL10n` or `DartBuildRunner*` action in `aquery --config=sim deps(//app/mini_client:mini_client_ios)`, which reuses gate 10's analysis. Verdicts are in `checks/lib/no_generator_in_build.py`; tests are in `tool/test/no_generator_in_build_test.sh`. `tool/gen.sh` also refuses a package with an `l10n.yaml` |
 | 14 | `checks/T-0093-AC3_dart_matches_flutter.sh`: rules_dart's own Dart SDK (the host SDK of its repository-phase tools: the pub scanner) is the Dart inside the pinned Flutter SDK, on which every build action runs. MODULE.bazel pins the first by hand (`dart.toolchain(dart_version = ...)`, the macOS workaround of [F-0093](../documents/findings/F-0093-rules-bump-0-44-macos-tools.md)), so a Flutter bump must move it too. It resolves the host's `@dart_<host>` and `@flutter_<host>` through Bazel's repository mappings, fetches them (no build) and compares the Dart repository's `version`, the Flutter SDK's `dart-sdk/version` and the pin. Verdicts are in `checks/lib/dart_matches_flutter.py`; tests are in `tool/test/dart_matches_flutter_test.sh` |
 | 15 | `checks/T-0095-AC1_one_test_asset_tree.sh`: the tests share one asset tree, `//:test_assets`, through queue patch `ai_rules_flutter/0001` and the `--@rules_flutter//flutter:test_assets` line in `.bazelrc` (T-0095, U-0007). An aquery of `deps(tests(//...))` must hold exactly 1 `FlutterAssets`, owned by `//:test_assets`. The negative control (the flag reset to its default on the command line) must give one per `flutter_test`. Two aqueries; about 3 s on a warm server. Drop it with the patch |
-| 16 | the selector's unit tests (`tool/perf/tests`: `test_t0081_ac5`, the selector part of `test_t0094_ac1`) and `tool/test/ci_infra_test.sh` (affected mode with stubs, `gen.sh --check` cleanup, the merge gates' preflight). No Bazel, 3 s. |
+| 16 | the selector's unit tests (`tool/perf/tests`: `test_t0081_ac5`, the selector part of `test_t0094_ac1`) and `tool/test/ci_infra_test.sh` (affected mode with stubs, `gen.sh --check` cleanup, the merge gates' preflight, the lint configs' callers), and `tool/test/analyze_test.sh` (T-0097: `tool/analyze.sh` with stubs). No Bazel, 3 s. |
 
 **Affected mode (T-0081).** On pushes to `fleet/**` and on pull requests the workflow sets `MC_CI_AFFECTED=1` (from the event and the ref; `main` pushes and `workflow_dispatch` leave it unset, so `main` runs every gate whole) and checks out the full history (`fetch-depth: '0'`, about 60 MB of packs; the operands are strings because the number 0 is falsy in an expression) so that `origin/main` and the merge base exist. `tool/ci/affected_tests.sh` (logic in `tool/perf/affected.py`) answers for the files changed since the merge base with `origin/main` (`MC_CI_BASE` changes the base), Bazel's floor, never less than a warm `//...` would re-run, `manual` targets left out:
 

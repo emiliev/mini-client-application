@@ -199,7 +199,8 @@ g_apptests() {
 g_selector_tests() {
   (cd "$ROOT/tool/perf/tests" && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_t0081_ac5 test_t0094_ac1.AffectedTest) \
     && env MC_CI_AFFECTED=1 GITHUB_ACTIONS=true "$ROOT/tool/test/ci_infra_test.sh" \
-    && env -i PATH="$PATH" HOME="$HOME" "$ROOT/tool/test/ci_infra_test.sh"
+    && env -i PATH="$PATH" HOME="$HOME" "$ROOT/tool/test/ci_infra_test.sh" \
+    && "$ROOT/tool/test/analyze_test.sh"  # T-0097: tool/analyze.sh with stubs
 }
 
 NAMES=("rules_fork.sh check" "bazel test //..." "bazel build lint //..." "mc_arch_check" "format gate" "mcgen analyze, test, wire and buildgen --check" \
