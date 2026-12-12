@@ -1,13 +1,20 @@
-cases 5592 -> 5604, targets 500 -> 502, identical: False, all pass: True
+cases 5592 -> 5611, targets 500 -> 502, identical: False, all pass: True
 only_after	//utility/mc_storage:file_store_test	test/file_store_test.dart T-0096-AC3 pendingOperations: what a widget test waits for T-0096-AC3 a failed call is no longer pending	pass
 only_after	//utility/mc_storage:file_store_test	test/file_store_test.dart T-0096-AC3 pendingOperations: what a widget test waits for T-0096-AC3 it counts every read, write and delete from the call until its result, queued ones included	pass
 only_after	//utility/mc_storage:file_store_test	test/file_store_test.dart T-0096-AC3 pendingOperations: what a widget test waits for T-0096-AC3 it is already lower when the caller resumes	pass
 only_after	//utility/mc_storage:file_store_test	test/file_store_test.dart T-0096-AC3 pendingOperations: what a widget test waits for T-0096-AC3 the synchronous calls are never pending	pass
 only_after	//utility/mc_test_steps:storage_io_test	utility/mc_test_steps/test/storage_io_test.dart T-0096-AC3 mcFinishStorageIo waits for a write whose I/O starts after a long quiet spell, and the code that awaited it runs	pass
+only_after	//utility/mc_test_utils:storage_idle_test	utility/mc_test_utils/test/storage_idle_test.dart T-0096-AC3 a call an earlier test left running T-0096-AC3 (a plain testWidgets that leaves a write running)	pass
+only_after	//utility/mc_test_utils:storage_idle_test	utility/mc_test_utils/test/storage_idle_test.dart T-0096-AC3 a call an earlier test left running T-0096-AC3 a storage wait that times out names the test that left it running	pass
+only_after	//utility/mc_test_utils:storage_idle_test	utility/mc_test_utils/test/storage_idle_test.dart T-0096-AC3 a call an earlier test left running T-0096-AC3 it does not hold up the next test: its storage wait returns at once	pass
+only_after	//utility/mc_test_utils:storage_idle_test	utility/mc_test_utils/test/storage_idle_test.dart T-0096-AC3 an unmount that throws still lets the storage I/O land before the directory goes	pass
 only_after	//utility/mc_test_utils:storage_idle_test	utility/mc_test_utils/test/storage_idle_test.dart T-0096-AC3 failure 3: the old 20-round budget gives up before a sign-in whose save lands after round 20, so awaiting its answer would hang; mcSettleWithStorageIo waits for it	pass
 only_after	//utility/mc_test_utils:storage_idle_test	utility/mc_test_utils/test/storage_idle_test.dart T-0096-AC3 mcAppTestWidgets T-0096-AC3 mcAppTestWidgets lets a write still running when the body ends land before the tearDown deletes the directory	pass
 only_after	//utility/mc_test_utils:storage_idle_test	utility/mc_test_utils/test/storage_idle_test.dart T-0096-AC3 mcAwaitStorageIdle waits for a write queued behind a future of the real zone, which starts only at a runAsync turn	pass
 only_after	//utility/mc_test_utils:storage_idle_test	utility/mc_test_utils/test/storage_idle_test.dart T-0096-AC3 mcAwaitStorageIdle waits for a write slower than any fixed budget, and the code that awaited it has run	pass
 only_after	//utility/mc_test_utils:storage_idle_test	utility/mc_test_utils/test/storage_idle_test.dart T-0096-AC3 mcAwaitStorageIdle with nothing pending stops after two quiet rounds	pass
+only_after	//utility/mc_test_utils:storage_idle_test	utility/mc_test_utils/test/storage_idle_test.dart T-0096-AC3 mcRunThenCleanUp: a clean-up failure after a passing body is thrown	pass
+only_after	//utility/mc_test_utils:storage_idle_test	utility/mc_test_utils/test/storage_idle_test.dart T-0096-AC3 mcRunThenCleanUp: a clean-up failure does not replace the body's failure	pass
 only_after	//utility/mc_test_utils:storage_idle_test	utility/mc_test_utils/test/storage_idle_test.dart T-0096-AC3 mcSettleWithStorageIo settles a screen whose spinner runs until a slow write lands	pass
+only_after	//utility/mc_test_utils:storage_idle_test	utility/mc_test_utils/test/storage_idle_test.dart T-0096-AC3 mcSettleWithStorageIo waits for a write a frame queues behind a future of the real zone	pass
 only_after	//utility/mc_test_utils:storage_idle_test	utility/mc_test_utils/test/storage_idle_test.dart T-0096-AC3 mcTestWidgets lets a write still running when the body ends land before it deletes the storage directory	pass
