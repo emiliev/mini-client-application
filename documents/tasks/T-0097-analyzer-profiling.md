@@ -82,3 +82,34 @@ python3 -I tool/perf/run_matrix.py ab --run-id $(date +%Y%m%dT%H%M)-T0097-opt3 -
   --builds B4 --edits E01 E03 --pairs 4 --clean B4:D --clean-pairs 2 --no-control
 ```
 Every record lands in `tool/perf/perf-out/<run-id>/results.jsonl`; stock records have `build` SF or SD and `issues`.
+
+### Step 2 (TL decisions of 2026-12-12 afternoon): edits done, validation waiting for the TL's go
+- 2026-12-12 (Engineer): `ff882016` filed.md for U-0013 (#238) and U-0014 (#237); `a828ce1b` lint = the checks only, lint_all for gate 3 and the TL lint step; `b1b22df1` tool/analyze.sh; `3fccc9b2` the 3 fixture-script lints fixed; `2580ecd6` targets for the e2e journeys and the fixture scripts; `89270673` tool/gen and tool/loc in gate 6; `be149121` gate 17 (every .dart file analysed or allow-listed); `99c11eb4` 13 package-level options files deleted, a check for the rest; F-0100 section and placeholders. Tests without Bazel pass: `tool/test/ci_infra_test.sh` (36), `tool/test/analyze_test.sh` (16), `tool/test/dart_files_in_targets_test.sh` (8), `tool/test/options_files_test.sh` (4), `tool/perf/tests` T-0097 (29).
+
+Commands to run once the timed windows are done, in this order (own output base; nothing timed):
+```
+OB=/tmp/mc-ob-T-0097-engineer-s2
+# 1. the new targets build and the aspect accepts them (e2e_sources is manual: name it; the contract tests with the scripts)
+tool/bazelw --output_base=$OB build --lockfile_mode=error --config=lint //app/mini_client:e2e_sources //app/sandbox/universe_sandbox:e2e_sources \
+  //utility/mc_fixtures_characters:provider_contract_test //utility/mc_fixtures_media:media_contract_test
+tool/bazelw --output_base=$OB test --lockfile_mode=error //app/mini_client:e2e_sources_analysis_test //app/sandbox/universe_sandbox:e2e_sources_analysis_test \
+  //utility/mc_fixtures_characters:provider_contract_test //utility/mc_fixtures_comics:provider_contract_test \
+  //utility/mc_fixtures_commerce:provider_contract_test //utility/mc_fixtures_discovery:provider_contract_test \
+  //utility/mc_fixtures_editorial:provider_contract_test //utility/mc_fixtures_identity:provider_contract_test \
+  //utility/mc_fixtures_library:provider_contract_test //utility/mc_fixtures_platform:provider_contract_test //utility/mc_fixtures_media:media_contract_test
+# 2. gate 17's first real run (expect 0 problems; fix the allow-list or add targets for anything it names)
+MC_BAZEL_STARTUP=--output_base=$OB tool/checks/T-0097-S3_dart_files_in_targets.sh --out documents/evidence/T-0097/s2-dart-files.md
+# 3. the lint configs and tool/analyze.sh against seeds (lint, lint_all, test --config=lint; 8 rows)
+tool/checks/T-0097-S2_lint_configs.sh --out documents/evidence/T-0097/s2-lint-configs.md
+# 4. the older seeded controls of the lint gate, through ci.sh's gate 3 (now lint_all)
+tool/checks/T-0094-OPT1_lint_catches_seeds.sh --out documents/evidence/T-0097/s2-opt1.md
+tool/checks/T-0081-AC5_gates_3_10_11.sh --out documents/evidence/T-0097/s2-t0081-gates.md
+# 5. the deleted options files change nothing: stock analysis and format before (2f5c6e5c) and after (HEAD), on clones
+#    (fvm flutter pub get --offline in each; tool/analyze.sh --stock in each; diff the diagnostic lines; tool/checks/lib/format_gate.sh in the HEAD clone)
+# 6. gate 6 as CI runs it (tool/gen and tool/loc analysed), then the parity check again on HEAD (S20o now writes a new options file)
+tool/ci/ci.sh --only 6
+tool/checks/T-0097-AC2_analyzer_parity.sh --out documents/evidence/T-0097/parity-s2.md --json documents/evidence/T-0097/parity-s2.json
+# 7. the TL merge gates
+tool/checks/tl_merge_gates.sh /tmp/mc-T-0097-gates
+```
+
