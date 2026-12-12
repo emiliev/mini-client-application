@@ -66,6 +66,8 @@ BUILDS = {
     "B2": ("build", ["--config=device", "//app/mini_client:__mini_client_ios_app_framework"]),
     "B3": ("test", ["--build_tests_only", "--test_tag_filters=-ios_integration,-app", "//..."]),
     "B4": ("build", ["--config=lint", "//..."]),
+    # T-0097 step 2: on a tree with that change, `--config=lint` is the two checks only (what arm A was);
+    # before it, the checks plus every default output. A record's tree commit says which.
 }
 # Arm T: tool/bazelw --budget16 adds exactly these (plan 04 §3.3).
 ARMS = {"D": ([], []), "T": (["--host_jvm_args=-Xmx3g"], ["--config=budget16"]),

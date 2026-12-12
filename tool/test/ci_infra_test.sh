@@ -123,6 +123,24 @@ check "T-0081 ci.sh: without --affected gate 10 always builds" "$([[ $rc == 0 ]]
 MC_CI_AFFECTED=1 runci envmode "$W/sel-empty" --only 2; rc=$?
 check "T-0081 ci.sh: MC_CI_AFFECTED=1 is the same as --affected" "$([[ $rc == 0 ]] && grep -q 'nothing to run (PASS)' "$W/envmode.log" && echo 0 || echo 1)" "exit $rc"
 
+# ---- 3b. T-0097 step 2: gate 3 and the TL lint step build the checks plus everything (lint_all) ---------------
+runci plain3 "$W/sel-empty" --only 3; rc=$?
+check "T-0097-S2 ci.sh: gate 3 without --affected builds --config=lint_all //..." \
+  "$([[ $rc == 0 ]] && grep -q 'STUB bazelw build --config=ci --config=lint_all //\.\.\.' "$W/plain3.log" && echo 0 || echo 1)" "exit $rc"
+runci two3 "$W/sel-two" --only 3 --affected; rc=$?
+check "T-0097-S2 ci.sh: gate 3 in affected mode builds --config=lint_all over the target list" \
+  "$([[ $rc == 0 ]] && grep -q 'STUB bazelw build --config=ci --config=lint_all --target_pattern_file=' "$W/two3.log" && echo 0 || echo 1)" "exit $rc"
+check "T-0097-S2 tl_merge_gates: the lint step builds --config=lint_all //..." \
+  "$(grep -q '^run lint .* build --lockfile_mode=error --config=lint_all //\.\.\.$' "$REPO/tool/checks/tl_merge_gates.sh" && echo 0 || echo 1)"
+rc_lines="$(grep -E '^(build|test|common):lint(_all)? ' "$REPO/.bazelrc")"
+check "T-0097-S2 .bazelrc: lint asks for the two check groups only (no + : default is not built)" \
+  "$(grep -qx 'build:lint *--output_groups=dart_analyze,dart_format' <<< "$rc_lines" && echo 0 || echo 1)" "$rc_lines"
+check "T-0097-S2 .bazelrc: lint_all adds the two groups to default" \
+  "$(grep -qx 'build:lint_all *--output_groups=+dart_analyze,+dart_format' <<< "$rc_lines" && echo 0 || echo 1)" "$rc_lines"
+n_aspect="$(grep -cE '^[a-z]+(:[a-z_0-9]+)? .*--aspects=@rules_dart//dart:analyze.bzl%dart_analyze' "$REPO/.bazelrc")"
+check "T-0097-S2 .bazelrc: the aspect is attached under lint and lint_all and nowhere else" \
+  "$([[ $n_aspect == 2 ]] && grep -qE '^build:lint +--aspects=' "$REPO/.bazelrc" && grep -qE '^build:lint_all +--aspects=' "$REPO/.bazelrc" && echo 0 || echo 1)" "$n_aspect lines"
+
 # ---- 4. the selector passes Bazel startup options as a list ---------------------------------------------
 S="$W/sel"
 mkdir -p "$S/tool/ci" "$S/tool/perf" "$S/a/lib"

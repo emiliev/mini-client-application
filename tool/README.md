@@ -189,7 +189,7 @@ tool/ci/ci.sh --affected # gates 2, 3, 10 and 11 narrow to what the change can a
 |---|---|
 | 1 | `tool/rules_fork.sh check` |
 | 2 | `bazel test --config=ci //...` (lockfile `error`, `--keep_going`) |
-| 3 | `bazel build --config=ci --config=lint //...` |
+| 3 | `bazel build --config=ci --config=lint_all //...` (T-0097: the checks plus everything `//...` builds; `--config=lint` is the checks only, `tool/analyze.sh`) |
 | 4 | `bazel run //tool/mc_arch_check:bin` |
 | 5 | the format gate (`checks/lib/format_gate.sh`) |
 | 6 | `tool/mcgen`: `pub get` (also in `tool/loc`), `dart analyze --fatal-infos`, `dart test --exclude-tags generators` (standalone package, not built by Bazel, F-0065; the generator tests are excluded, see below) |
@@ -209,7 +209,7 @@ tool/ci/ci.sh --affected # gates 2, 3, 10 and 11 narrow to what the change can a
 | Gate | Branch or pull request | Name in the table |
 |---|---|---|
 | 2 tests | the tests of the changed files' reverse closure, as a `--target_pattern_file` | `bazel test (affected: N targets)` |
-| 3 lint | every rule target of that closure (`--kind all`), `--config=lint` | `bazel build lint (affected: N targets)` |
+| 3 lint | every rule target of that closure (`--kind all`), `--config=lint_all` | `bazel build lint (affected: N targets)` |
 | 10 simulator app build | skipped when no changed file is in `deps(//app/mini_client:mini_client_ios)` (`--kind app`; an asset or font the app bundles is in it) | `sim app build (skipped: app closure unchanged)` |
 | 11 app-tagged tests | the app-tagged tests among gate 2's selection | `app-tagged tests (affected: N targets)` |
 

@@ -114,9 +114,11 @@ g_test() {
   [[ "$AFFECTED" == 1 ]] || { bzc test --config=ci //...; return; }
   narrowed "bazel test" tests bzc test --config=ci
 }
+# T-0097: `lint_all` is the checks plus everything the targets build (gate 3 is also CI's only `build //...`);
+# `lint` alone builds the checks only (tool/analyze.sh).
 g_lint() {
-  [[ "$AFFECTED" == 1 ]] || { bzc build --config=ci --config=lint //...; return; }
-  narrowed "bazel build lint" all bzc build --config=ci --config=lint
+  [[ "$AFFECTED" == 1 ]] || { bzc build --config=ci --config=lint_all //...; return; }
+  narrowed "bazel build lint" all bzc build --config=ci --config=lint_all
 }
 g_arch()        { bzc run --config=ci //tool/mc_arch_check:bin; }
 g_format()      { "$ROOT/tool/checks/lib/format_gate.sh"; }
