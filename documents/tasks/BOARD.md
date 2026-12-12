@@ -5,7 +5,7 @@ _Owned by Tech Lead. Last updated 2026-11-24._ Status values and lifecycle: [fle
 ## Active and recent
 | ID | Title | Status | Owner | Depends on | Branch |
 |---|---|---|---|---|---|
-| [T-0097](T-0097-analyzer-profiling.md) | Profile the Bazel analyzer against the stock analyzer (time, memory, parity) | **In Progress** | Engineer (Opus) + TL timed windows / ADR-0015 | T-0093, T-0094 | `fleet/T-0097-analyzer-profiling` |
+| [T-0097](T-0097-analyzer-profiling.md) | Profile the Bazel analyzer against the stock analyzer (time, memory, parity) | **In Progress**: steps 1 and 2 merged 2026-12-12 (`2f7058d9`; F-0100; upstream #237, #238); step 3 (backport of upstream's #242, window 7) open | Engineer (Opus) + TL timed windows / ADR-0015 | T-0093, T-0094 | `fleet/T-0097-analyzer-profiling` |
 | [T-0096](T-0096-flaky-storage-tests.md) | Root-cause the three tests that fail rarely under load (storage I/O in tests) | Done 2026-12-12 (`a06d4b79`; 0 failures in the loaded re-check of 36 targets; F-0098) | Engineer (Opus) / ADR-0015 + flake check | — | `fleet/T-0096-flaky-storage-tests` |
 | [T-0095](T-0095-rules-test-perf-patches.md) | Rules-side test performance: patches and upstream reports | Done 2026-12-10: patch 1 merged (Verifier PASS on `7e2f7317`) and timed (F-0097); U-0004 to U-0012 filed as issues #190 to #198 | Engineer (Opus) / ADR-0015 + Verifier per patch + timed A/B | T-0093, T-0094 step 1 | `fleet/T-0095-rules-test-perf-patches` |
 | [T-0094](T-0094-test-speed.md) | `bazel test` as fast as it can be: kernel use and blast radius | **In Progress** | Engineer (Opus) / ADR-0015; TL timed windows | T-0093 for the timed runs | `fleet/T-0094-test-speed` |
