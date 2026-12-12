@@ -1,0 +1,11 @@
+# T-0097: tracked .dart files the Bazel analyzer does not check, each with the reason (F-0100, question 4).
+# Read by tool/checks/T-0097-S3_dart_files_in_targets.sh. One entry per line: <glob> <reason>.
+# `**` spans directories. An entry that matches nothing, or matches a file Bazel analyses, fails the check.
+tool/mcgen/**                     standalone package (not a workspace member, no Bazel target): CI gate 6 and the TL merge gates run `dart analyze --fatal-infos` on it
+tool/gen/**                       standalone package (not a workspace member, no Bazel target): CI gate 6 and the TL merge gates run `dart analyze --fatal-infos` on it (T-0097)
+tool/loc/**                       standalone package (not a workspace member, no Bazel target): CI gate 6 and the TL merge gates run `dart analyze --fatal-infos` on it (T-0097)
+documents/**                      evidence copies of Dart files, compiled nowhere; the root analysis_options.yaml excludes them from the stock analyzer too
+**/test/fixtures/**               deliberately broken analyzer and arch-check fixtures (test data); the root analysis_options.yaml excludes them from the stock analyzer too
+third_party/flow_builder/**       vendored upstream source, tagged `no-dart-analyze`: it keeps upstream's lints so the archive diff stays the patch alone (VENDORED.md)
+spike/di_sample/testdata/di_without_init.dart    T-0028-AC4 negative fixture: an init file without @InjectableInit, test data of the spike
+spike/bdd_sample/test/negative/step/i_see.dart   T-0029-AC2 negative fixture: shadows a shared step on purpose
