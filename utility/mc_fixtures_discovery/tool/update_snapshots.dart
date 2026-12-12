@@ -25,6 +25,8 @@ Object? _sorted(Object? value) {
     final keys = value.keys.cast<String>().toList()..sort();
     return {for (final k in keys) k: _sorted(value[k])};
   }
-  if (value is List) return [for (final v in value) _sorted(v)];
+  if (value is List) {
+    return [for (final v in value) _sorted(v)];
+  }
   return value;
 }
