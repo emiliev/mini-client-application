@@ -1,5 +1,7 @@
 {"version": 2, "classes": [
  ["bazel-server", ["A-server.jar", "jspawnhelper"]],
+ ["stock_analyzer", ["language-server", "analysis_server_aot.dart.snapshot", "analysis_server.dart.snapshot"]],
+ ["stock_driver", ["flutter_tools.snapshot analyze", "fvm flutter analyze", "fvm dart analyze", "bin/dart analyze", "bin/flutter analyze"]],
  ["gen_snapshot", ["gen_snapshot"]],
  ["frontend_server", ["frontend_server"]],
  ["flutter_tester", ["flutter_tester"]],

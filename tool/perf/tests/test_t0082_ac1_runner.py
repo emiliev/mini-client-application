@@ -211,12 +211,15 @@ class FakeBazel(rm.Bazel):
 
 class RunBuildTest(unittest.TestCase):
     def setUp(self):
-        self.saved = rm.power_state
+        self.saved = (rm.power_state, rm.battery_pct)
         self.power = {"source": "ac", "low_power": False, "ok": True}
         rm.power_state = lambda: dict(self.power)
+        # T-0097: the faked battery state must not meet the real battery's level (the runner
+        # refuses below 30 %, which made this test fail whenever the Mac's battery was low).
+        rm.battery_pct = lambda: 80
 
     def tearDown(self):
-        rm.power_state = self.saved
+        rm.power_state, rm.battery_pct = self.saved
 
     def test_T_0082_AC1_battery_power_marks_the_build_contaminated(self):
         self.power = {"source": "battery", "low_power": False, "ok": False}
