@@ -4,6 +4,14 @@ include: package:mc_analysis/analysis_options.yaml
 
 analyzer:
   exclude:
+    # T-0097: never source, only noise for `flutter analyze` / `dart analyze` run at the root.
+    # Bazel's convenience links lead into the output base (the SDK, pub packages, generated
+    # copies): with them, the stock analyzer read the whole output base. The Bazel analyzer stages
+    # its own project and never sees them.
+    - "bazel-*"
+    - "bazel-*/**"
+    # Evidence: copies of Dart files kept with the documents, not compiled anywhere.
+    - "documents/**"
     # Deliberately broken arch-check and lint fixtures.
     - "**/test/fixtures/**"
 
