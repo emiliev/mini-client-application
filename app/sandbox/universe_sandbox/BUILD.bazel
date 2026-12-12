@@ -1,6 +1,7 @@
 # T-0033: the universe sandbox app (plan 01 §6.3): McApp over universe_wiring
 # alone, with its own bundle id.
 #   tool/bazelw build --config=sim //app/sandbox/universe_sandbox:universe_sandbox_ios
+load("@rules_dart//dart:defs.bzl", "dart_analysis_test")
 load("@rules_flutter//flutter:defs.bzl", "flutter_application", "flutter_library", "flutter_test")
 load("@rules_flutter//flutter:ios.bzl", "IOS_MINIMUM_OS_VERSION", "flutter_ios_app")
 
@@ -77,4 +78,35 @@ flutter_ios_app(
     application = ":universe_sandbox_app",
     bundle_id = "com.emiliev.miniclient.sandbox.universe",
     tags = ["manual"],
+)
+
+# T-0097: the e2e journeys and their driver run on a simulator through `flutter drive` (tool/e2e_ios.sh), never
+# through Bazel, so no target had them and nothing analysed them. One `manual` flutter_test holds them as
+# sources (it is never run: its main is a journey, which needs a device), and `dart_analysis_test` applies the
+# analysis and format checks to it, which `//...` cannot reach (rules_dart README, "Checking targets //... does
+# not reach"). tool/checks/T-0097-S3_dart_files_in_targets.sh keeps every journey in it.
+_E2E = glob(["integration_test/*.dart", "test_driver/*.dart"])
+
+flutter_test(
+    name = "e2e_sources",
+    package_name = _PKG,
+    language_version = _LANG,
+    main = "integration_test/characters_sandbox_test.dart",
+    srcs = [f for f in _E2E if f != "integration_test/characters_sandbox_test.dart"],
+    tags = ["manual"],
+    deps = [
+        ":universe_sandbox_lib",
+        "//app/wiring/app_core",
+        "//utility/mc_e2e_utils",
+        "//utility/mc_fixtures_characters",
+        "//utility/mc_mocked_backend",
+        "@pub_deps//:flutter",
+        "@pub_deps//:flutter_test",
+        "@pub_deps//:integration_test",
+    ],
+)
+
+dart_analysis_test(
+    name = "e2e_sources_analysis_test",
+    targets = [":e2e_sources"],
 )
