@@ -39,7 +39,7 @@ bz() {  # bz <command> <config> -> exit code; exec log in $WORK/exec-<n>.json
     "--config=$2" "--execution_log_json_file=$WORK/exec-$n.json" --noexecution_log_sort "//$PKG/..." \
     >"$WORK/last.log" 2>&1)
 }
-spawns() {  # spawns <mnemonic>: executed spawns of that mnemonic in the last build
+spawns() {  # spawns <mnemonic>: executed first-party spawns of that mnemonic in the last build
   python3 -I - "$WORK/exec-$n.json" "$1" <<'PY'
 import json, sys
 dec, buf, i, k = json.JSONDecoder(), open(sys.argv[1]).read(), 0, 0
@@ -47,7 +47,9 @@ while True:
     while i < len(buf) and buf[i].isspace(): i += 1
     if i >= len(buf): break
     o, i = dec.raw_decode(buf, i)
-    if o.get("mnemonic") == sys.argv[2] and not o.get("cacheHit"): k += 1
+    # First-party targets only: the rules build their own tools (the analyzer, the compile wrapper) as
+    # kernels too, under external labels, whichever output groups are asked for.
+    if o.get("mnemonic") == sys.argv[2] and not o.get("cacheHit") and o.get("targetLabel", "").startswith("//"): k += 1
 print(k)
 PY
 }
