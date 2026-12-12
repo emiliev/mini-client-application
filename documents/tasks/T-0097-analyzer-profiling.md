@@ -55,15 +55,20 @@
 ### Timed invocations for the TL (T-0097-AC3)
 From a dedicated worktree at this branch's HEAD (the harness), building a private clone of `origin/main` (the product); quiet machine, mains power, no other Bazel server. Each window fits the 2-hour cap of a background job; run them in this order, any day:
 ```
-# Window 1 (about 45 min): question 1, the full check. B4 clean, arms D and T; stock clean and warm.
+# Window 1 (about 60 min): question 1, the full check. B4 clean in arms D, T and W (W: 14 analyzer
+# workers per mnemonic instead of Bazel's 4); stock clean and warm.
 python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-full --tree origin/main \
-  --cells clean:B4:D clean:B4:T stock:SD:clean stock:SD:warm stock:SF:warm
+  --cells clean:B4:D clean:B4:T clean:B4:W stock:SD:clean stock:SD:warm stock:SF:warm
 # Window 2 (about 75 min): questions 1 and 2 on a warm server: N x5, NR x3, E01-E04, E07, E13, E30, E31 x5 each,
 # and what stays resident (records B4-D-resident-after-*).
 python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-series --tree origin/main --cells series:B4
 # Window 3 (about 40 min): the stock analyzer after the same edits (warm cache).
 python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-stockseries --tree origin/main --cells stockseries:SD
-# Window 4 (about 75 min): arm T series, then a developer's checkout (live bazel-* links; one lint build first, unmeasured).
-python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-armT --tree origin/main --cells series:B4:T stock:SF:warm:links
+# Window 4 (about 50 min): arm T series.
+python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-armT --tree origin/main --cells series:B4:T
+# Window 5 (about 40 min): a developer's checkout, on the tree BEFORE the root excludes (2f5c6e5c, the
+# commit before "Exclude the bazel-* links ..."): no links, live links, live links with the exclude.
+python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-links --tree 2f5c6e5c \
+  --cells stock:SF:warm stock:SF:warm:links+excluded
 ```
 Every record lands in `tool/perf/perf-out/<run-id>/results.jsonl`; stock records have `build` SF or SD and `issues`.

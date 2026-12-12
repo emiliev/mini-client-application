@@ -25,6 +25,7 @@ Cell groups (`--cells`):
   stock:SF:warm:links     … with live `bazel-*` links in the root, as in a developer's checkout
   stock:SF:warm:links+excluded  … then again with `bazel-*/**` excluded in the root options
   clean:B4:W              (T-0097) arm W: 14 analyzer workers per mnemonic instead of 4
+  clean:B4:A              (T-0097) arm A: the analysis and format groups only, no default outputs
   stockseries:SD|SF       … N ×5, then E01-E04, E30, E31 (warm-up + measured variants)
 
 Every Bazel call goes through tool/bazelw with its own output base under /tmp/mc-perf-T-0082-*, and
@@ -72,7 +73,11 @@ ARMS = {"D": ([], []), "T": (["--host_jvm_args=-Xmx3g"], ["--config=budget16"]),
         # (--worker_max_instances, default 4) and .bazelrc sets nothing for the analyzer in arm D,
         # so a lint build runs at most 4 DartAnalyze and 4 DartAnalyzerSummary at once. Arm W lifts
         # both to the core count.
-        "W": ([], ["--worker_max_instances=DartAnalyze=14", "--worker_max_instances=DartAnalyzerSummary=14"])}
+        "W": ([], ["--worker_max_instances=DartAnalyze=14", "--worker_max_instances=DartAnalyzerSummary=14"]),
+        # T-0097: `--config=lint` adds its groups to `default` (`+dart_analyze,+dart_format`), so the
+        # lint build also compiles and links every kernel. Arm A asks for the two checks only (a
+        # value without + resets the list; the config's + lines after it add only those two).
+        "A": ([], ["--output_groups=dart_analyze,dart_format"])}
 COMMON = ["--lockfile_mode=error", "--color=no", "--curses=no"]
 SERIES_EDITS = {
     "B1": ["E01", "E02", "E03", "E04", "E07", "E09", "E11"],
