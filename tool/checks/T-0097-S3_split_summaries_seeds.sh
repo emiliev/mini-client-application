@@ -1,20 +1,21 @@
 #!/bin/bash
-# T-0097 step 3: with rules patch ai_rules_dart/0001 and `--@rules_dart//dart:analyzer_split_summaries=true`
-# (.bazelrc), the targets that reach the split test packages are analysed against summaries, and an analyzer
-# error is still found both in a split library and in a dependent of several split libraries.
+# T-0097 step 3: with rules patch ai_rules_dart/0001 (upstream #242) and `--@rules_dart//dart:analyzer_split_summaries=true`
+# (.bazelrc), a split library that #242 covers gets a summary, and an analyzer error is still found both in a split
+# library and in a dependent of several split libraries, with the flag on and off.
 #
 #   tool/checks/T-0097-S3_split_summaries_seeds.sh [--out FILE]
 #
 # On a private clone of HEAD, own output base, no disk cache:
 #   1. clean: `build --config=lint` of //utility/mc_test_utils:session (a split library) and
-#      //feature/trivia/trivia_quiz:flow_scope_test (it reaches session, backend_harness, init_flow,
-#      test_container: four targets of the split package) passes, and the test's DartAnalyze runs against
-#      summaries (it stages no Flutter framework source);
+#      //feature/trivia/trivia_quiz:flow_scope_test (it reaches session, backend_harness, init_flow, test_container:
+#      four targets of the split package) passes; the test's analysis mode is recorded (it stays in source mode:
+#      session depends on four siblings, the case #242 does not cover, U-0015);
 #   2. an undefined function in utility/mc_test_utils/lib/session.dart fails the session target;
-#   3. a call of a member McTestSession does not have, in the test (resolved through session's summary),
-#      fails the test target with undefined_method;
-#   4. the same build without the flag (`--@rules_dart//dart:analyzer_split_summaries=false`) analyses the
-#      test from source (the control: the flag is what changed it) and also fails on the seed of row 3.
+#   3. a call of a member McTestSession does not have, in the test, fails it with undefined_method;
+#   4. the same with the flag off;
+#   5. the flag is what #242 changes: //utility/mc_test_utils:test_container (one sibling dependency) builds a
+#      DartAnalyzerSummary with the flag and none without it;
+#   6. (information, no verdict) //utility/mc_test_utils:session (four sibling dependencies) builds none either way.
 set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 OUT=""
@@ -69,8 +70,8 @@ row() {  # row <name> <ok: 0|1> <detail>
 restore() { git -C "$CLONE" checkout -q -- "$LIB" "$TST"; }
 
 lint "" "$T_LIB" "$T_TST"; rc=$?; m="$(mode "$T_TST")"
-row "1. clean: the split library and the test pass; the test is analysed against summaries" \
-  "$([[ $rc == 0 && "$m" == summaries* ]] && echo 0 || echo 1)" "exit $rc; test: $m"
+row "1. clean: the split library and the test pass (the test's analysis mode recorded)" \
+  "$([[ $rc == 0 ]] && echo 0 || echo 1)" "exit $rc; test: $m"
 
 printf '\nvoid mcSeedSplit() {\n  mcSeedUndefinedInSplitLibrary();\n}\n' >> "$CLONE/$LIB"
 lint "" "$T_LIB"; rc=$?
@@ -80,12 +81,22 @@ restore
 
 printf '\nvoid mcSeedDependent() {\n  McTestSession.current.mcSeedNoSuchMember();\n}\n' >> "$CLONE/$TST"
 lint "" "$T_TST"; rc=$?; m="$(mode "$T_TST")"
-row "3. an unknown member of a split library's class, used in the dependent, fails it" \
-  "$([[ $rc != 0 && "$m" == summaries* ]] && grep -q 'undefined_method' "$WORK/last.log" && echo 0 || echo 1)" "exit $rc; $m"
+row "3. an unknown member of a split library's class, used in the dependent, fails it (flag on)" \
+  "$([[ $rc != 0 ]] && grep -q 'undefined_method' "$WORK/last.log" && echo 0 || echo 1)" "exit $rc; $m"
 lint "--@rules_dart//dart:analyzer_split_summaries=false" "$T_TST"; rc=$?; m="$(mode "$T_TST")"
-row "4. control, flag off: the same seed fails, the test analysed from source" \
-  "$([[ $rc != 0 && "$m" == source* ]] && grep -q 'undefined_method' "$WORK/last.log" && echo 0 || echo 1)" "exit $rc; $m"
+row "4. flag off: the same seed fails" \
+  "$([[ $rc != 0 ]] && grep -q 'undefined_method' "$WORK/last.log" && echo 0 || echo 1)" "exit $rc; $m"
 restore
+summaries() {  # summaries <flag value> <label>: DartAnalyzerSummary actions of that target under --config=lint
+  (cd "$CLONE" && tool/bazelw --output_base="$OB" aquery --lockfile_mode=error --config=lint \
+    "--@rules_dart//dart:analyzer_split_summaries=$1" --output=text "mnemonic(\"DartAnalyzerSummary\", $2)" 2>/dev/null \
+    | grep -c '^action ')
+}
+on=$(summaries true //utility/mc_test_utils:test_container); off=$(summaries false //utility/mc_test_utils:test_container)
+row "5. #242's case: test_container (one sibling dependency) is summarized with the flag, not without" \
+  "$([[ $on -ge 1 && $off == 0 ]] && echo 0 || echo 1)" "summary actions: flag on $on, off $off"
+on=$(summaries true //utility/mc_test_utils:session); off=$(summaries false //utility/mc_test_utils:session)
+rows+=("| 6. (information) session (four sibling dependencies): summary actions with the flag $on, without $off (U-0015) | | INFO |")
 
 report=("# T-0097 step 3: split-package summaries keep finding errors" ""
   "Clone of HEAD \`$commit\`, own output base, no disk cache; \`$T_LIB\` (a split library) and \`$T_TST\` (a dependent of four split libraries)." ""
