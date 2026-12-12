@@ -48,3 +48,22 @@
 
 ## Log
 - 2026-12-12: Created and dispatched (TL).
+- 2026-12-12 (Engineer): harness and parity check committed (`c8e91713`): `run_matrix.py` measures the stock analyzer with the same `measure()`, sampler, class table and record shape as B4 (cells `stock:*`, `stockseries:*`, `series:B4:T`, resident snapshots after B4's clean build and edits); edits E30 (test file) and E31 (introduces a lint; B4 exits 1 by design); `tool/checks/T-0097-AC2_analyzer_parity.sh`. Tests `T-0097-AC1` (11) and `T-0097-AC2` (9).
+- 2026-12-12 (Engineer), **found on a loaded machine (indicative only):** in a checkout with `bazel-*` convenience links in the root, `fvm flutter analyze` walks into the output base: 317,718 issues in 708 s and about 7.4 GB resident, against 4,868 issues (all outside the Bazel targets) in 51 s without the links. Every developer checkout and fleet worktree has those links. To be measured as `stock:SF:warm:links`.
+- 2026-12-12 (Engineer): the counts run and the parity run stopped at 09:02: the Mac went on battery (28 %), and the runner refuses builds under 30 %. They resume on mains power.
+
+### Timed invocations for the TL (T-0097-AC3)
+From a dedicated worktree at this branch's HEAD (the harness), building a private clone of `origin/main` (the product); quiet machine, mains power, no other Bazel server. Each window fits the 2-hour cap of a background job; run them in this order, any day:
+```
+# Window 1 (about 45 min): question 1, the full check. B4 clean, arms D and T; stock clean and warm.
+python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-full --tree origin/main \
+  --cells clean:B4:D clean:B4:T stock:SD:clean stock:SD:warm stock:SF:warm
+# Window 2 (about 75 min): questions 1 and 2 on a warm server: N x5, NR x3, E01-E04, E07, E13, E30, E31 x5 each,
+# and what stays resident (records B4-D-resident-after-*).
+python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-series --tree origin/main --cells series:B4
+# Window 3 (about 40 min): the stock analyzer after the same edits (warm cache).
+python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-stockseries --tree origin/main --cells stockseries:SD
+# Window 4 (about 75 min): arm T series, then a developer's checkout (live bazel-* links; one lint build first, unmeasured).
+python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-armT --tree origin/main --cells series:B4:T stock:SF:warm:links
+```
+Every record lands in `tool/perf/perf-out/<run-id>/results.jsonl`; stock records have `build` SF or SD and `issues`.
