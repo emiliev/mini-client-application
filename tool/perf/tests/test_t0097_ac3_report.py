@@ -60,5 +60,25 @@ class ReportTest(unittest.TestCase):
         self.assertIn("not reported", md)
 
 
+class SourceModeTest(unittest.TestCase):
+    def test_T_0097_AC3_source_mode_actions_are_counted_from_the_exec_log(self):
+        d = tempfile.mkdtemp(prefix="mc-t0097-sm-")
+        try:
+            def sp(label, n_ext, wall):
+                ins = [{"path": "external/pub_deps__flutter/lib/f%d.dart" % i} for i in range(n_ext)]
+                ins += [{"path": "external/x/dart-sdk/lib/core/c.dart"}] * 200 + [{"path": "a/lib/a.dart"}]
+                return {"mnemonic": "DartAnalyze", "targetLabel": label, "inputs": ins,
+                        "metrics": {"executionWallTime": "%ss" % wall}}
+            p = os.path.join(d, "exec.json.gz")
+            with gzip.open(p, "wt") as f:
+                for o in (sp("//a:t", 500, 9.0), sp("//a:a", 3, 1.0), {"mnemonic": "DartKernel", "inputs": []}):
+                    f.write(json.dumps(o, indent=2))
+            got = ar.source_mode(p)
+            self.assertEqual(got[:4], (1, 2, 10.0, 0.9))
+            self.assertEqual(got[4], [("//a:t", 500)])
+        finally:
+            shutil.rmtree(d)
+
+
 if __name__ == "__main__":
     unittest.main()
