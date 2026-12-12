@@ -201,7 +201,7 @@ tool/ci/ci.sh --affected # gates 2, 3, 10 and 11 narrow to what the change can a
 | 3 | `bazel build --config=ci --config=lint_all //...` (T-0097: the checks plus everything `//...` builds; `--config=lint` is the checks only, `tool/analyze.sh`) |
 | 4 | `bazel run //tool/mc_arch_check:bin` |
 | 5 | the format gate (`checks/lib/format_gate.sh`) |
-| 6 | `tool/mcgen`: `pub get` (also in `tool/loc`), `dart analyze --fatal-infos`, `dart test --exclude-tags generators` (standalone package, not built by Bazel, F-0065; the generator tests are excluded, see below) |
+| 6 | `tool/mcgen`: `pub get` (also in `tool/gen` and `tool/loc`), `dart analyze --fatal-infos` (also of `tool/gen` and `tool/loc`, T-0097: standalone packages the Bazel analyzer never sees), `dart test --exclude-tags generators` (standalone package, not built by Bazel, F-0065; the generator tests are excluded, see below) |
 | 7 | `bazel run //tool/l10n_check:bin` |
 | 8 | `checks/T-0035-AC4_provenance.sh` (needs network) |
 | 9 | `checks/T-0058-AC4_no_direct_overlays.sh` |

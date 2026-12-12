@@ -66,6 +66,9 @@ run ci_infra tool/test/ci_infra_test.sh
 run analyze_sh tool/test/analyze_test.sh
 run perf_unittest bash -c "cd '$ROOT/tool/perf' && python3 -I -m unittest discover -s tests"
 run loc_tests bash -c "cd '$ROOT/tool/loc' && fvm dart test"
+# T-0097: tool/gen and tool/loc are standalone packages the Bazel analyzer never sees (as CI gate 6).
+run gen_analyze bash -c "cd '$ROOT/tool/gen' && fvm dart pub get --offline && fvm dart analyze --fatal-infos"
+run loc_analyze bash -c "cd '$ROOT/tool/loc' && fvm dart pub get --offline && fvm dart analyze --fatal-infos"
 run wire mcgen wire --check
 run buildgen mcgen buildgen --check
 run checkall mcgen check --all

@@ -128,11 +128,15 @@ g_mcgen() {
   local dart pub=() d
   read -r -a dart <<< "${MC_DART:-fvm dart}"
   pub=(pub get --offline); [[ -z "${MC_DART:-}" ]] || pub=(pub get)
-  for d in tool/loc tool/mcgen; do
+  for d in tool/gen tool/loc tool/mcgen; do
     (cd "$ROOT/$d" && "${dart[@]}" "${pub[@]}") || return 1
   done
+  # T-0097: the three standalone packages have no Bazel target, so the Bazel analyzer never sees them;
+  # they are analysed here (tool/gen and tool/loc were analysed nowhere before).
+  for d in tool/gen tool/loc tool/mcgen; do
+    (cd "$ROOT/$d" && "${dart[@]}" analyze --fatal-infos) || return 1
+  done
   cd "$ROOT/tool/mcgen" || return 1
-  "${dart[@]}" analyze --fatal-infos || return 1
   # T-0092: not the `generators` tests: they run the stock code generators (the analyze step), which
   # need the generator packages in the pub cache; CI runs no code generator (ADR-0019). The local
   # gate (tool/checks/T-0065-AC5_gates.sh) runs them.
