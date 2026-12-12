@@ -174,7 +174,9 @@ class StockCellsTest(unittest.TestCase):
         for rel in edits.all_paths():
             os.makedirs(os.path.join(self.tree, os.path.dirname(rel)), exist_ok=True)
             shutil.copy(os.path.join(rm.REPO, rel), os.path.join(self.tree, rel))
-        shutil.copy(os.path.join(rm.REPO, "analysis_options.yaml"), os.path.join(self.tree, "analysis_options.yaml"))
+        with open(os.path.join(self.tree, "analysis_options.yaml"), "w") as f:  # as before T-0097's exclude
+            f.write("include: package:mc_analysis/analysis_options.yaml\n\nanalyzer:\n  exclude:\n"
+                    '    - "**/test/fixtures/**"\n')
         os.symlink(self.root, os.path.join(self.tree, "bazel-out"))
         self.calls, self.setups, self.options = [], [], []
 

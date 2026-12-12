@@ -572,7 +572,7 @@ def run(ref="HEAD", keep_logs=None):
                          ["fvm", "dart", "analyze", INFO_PKG],
                          ["fvm", "dart", "analyze", "--fatal-infos", INFO_PKG]):
                 rc, out = _run(argv, clone.root, os.path.join(logs, "exit-%d.log" % len(rows)))
-                got = parse_flutter(out) if argv[1] == "flutter" else _parse_dart_text(out)
+                got = parse_flutter(out) if argv[1] == "flutter" else _parse_dart_text(out, INFO_PKG)
                 rows.append({"cmd": " ".join(argv), "exit": rc,
                              "reported": ", ".join(sorted({d.code for d in got if in_region(d, loc["I01"])}))
                              or "nothing"})
@@ -619,9 +619,11 @@ def run(ref="HEAD", keep_logs=None):
     return rep
 
 
-def _parse_dart_text(text):
-    """`dart analyze` default text: "  info - path:line:col - message - code" (as the rules print)."""
-    return parse_bazel(text)
+def _parse_dart_text(text, under=""):
+    """`dart analyze DIR` default text: "  info - path:line:col - message - code" (as the rules print),
+    with paths relative to DIR: `under` puts them back under the workspace root."""
+    pre = under.rstrip("/") + "/" if under else ""
+    return [Diag(d.severity, pre + d.path, d.line, d.col, d.code) for d in parse_bazel(text)]
 
 
 def verdict(rep):

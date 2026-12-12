@@ -40,6 +40,11 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(d, [ap.Diag("error", "feature/a/lib/a.dart", 12, 3, "undefined_function"),
                              ap.Diag("info", "feature/a/lib/a.dart", 30, 1, "always_declare_return_types")])
 
+    def test_T_0097_AC2_dart_analyze_of_a_directory_is_put_back_under_the_root(self):
+        txt = "Analyzing mc_formatters...\n\n   info - lib/src/money.dart:61:23 - Unnecessary use. Try. - unnecessary_parenthesis\n"
+        self.assertEqual(ap._parse_dart_text(txt, "utility/mc_formatters"),
+                         [ap.Diag("info", "utility/mc_formatters/lib/src/money.dart", 61, 23, "unnecessary_parenthesis")])
+
     def test_T_0097_AC2_dart_machine_output_is_parsed_relative_to_the_root(self):
         root = tempfile.mkdtemp(prefix="mc-t0097-")
         try:
@@ -158,8 +163,8 @@ class DifferencesTest(unittest.TestCase):
             f.write(text)
 
     def test_T_0097_AC2_root_excludes_are_added_once(self):
-        with open(os.path.join(ap.REPO, "analysis_options.yaml")) as f:
-            self.write("analysis_options.yaml", f.read())
+        self.write("analysis_options.yaml", ap.MC_INCLUDE + "\n\nanalyzer:\n  exclude:\n"
+                   '    - "**/test/fixtures/**"\n\nformatter:\n  trailing_commas: preserve\n')
         self.assertEqual(ap.add_root_excludes(self.root, ("bazel-*/**", "documents/**")),
                          ["bazel-*/**", "documents/**"])
         self.assertEqual(ap.add_root_excludes(self.root, ("bazel-*/**",)), [])
