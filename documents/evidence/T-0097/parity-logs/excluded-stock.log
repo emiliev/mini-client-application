@@ -1,0 +1,30 @@
+$ fvm flutter analyze --no-pub
+# exit 1, 28.1 s (untimed: not a measurement)
+Analyzing src...                                                
+
+warning • The asset file 'assets/app_config.json' doesn't exist. Try creating the file or fixing the path to the file • app/mini_client/pubspec.yaml:62:7 • asset_does_not_exist
+warning • The asset file 'assets/app_config.json' doesn't exist. Try creating the file or fixing the path to the file • app/sandbox/universe_sandbox/pubspec.yaml:40:7 • asset_does_not_exist
+  error • The function 'mcSeedUndefined' isn't defined. Try importing the library that defines 'mcSeedUndefined', correcting the name to the name of an existing function, or defining a function named 'mcSeedUndefined' • feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:59:3 • undefined_function
+warning • A value of type 'String' can't be assigned to a variable of type 'int'. Try changing the type of the variable, or casting the right-hand type to 'int' • feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:64:17 • invalid_assignment
+warning • The value of the local variable 'unused' isn't used. Try removing the variable or using it • feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:70:9 • unused_local_variable
+   info • The function 'mcSeedNoReturnType' should have a return type but doesn't. Try adding a return type to the function • feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:74:1 • always_declare_return_types
+warning • The return type of 'mcSeedNoReturnType' can't be inferred. Declare the return type of 'mcSeedNoReturnType' • feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:74:1 • inference_failure_on_function_return_type
+   info • 'mcSeedDeprecatedConst' is deprecated and shouldn't be used. mc-seed. Try replacing the use of the deprecated member with the replacement • feature/trivia/trivia_quiz/lib/src/presentation/widget/trivia_common.dart:46:37 • deprecated_member_use
+   info • 'value' is deprecated and shouldn't be used. Use component accessors like .r or .g, or toARGB32 for an explicit conversion. Try replacing the use of the deprecated member with the replacement • feature/trivia/trivia_quiz/lib/src/presentation/widget/trivia_common.dart:49:58 • deprecated_member_use
+   info • The function 'mcSeedUnlisted' should have a return type but doesn't. Try adding a return type to the function • feature/trivia/trivia_quiz/tool/mc_seed_unlisted.dart:2:1 • always_declare_return_types
+warning • The return type of 'mcSeedUnlisted' can't be inferred. Declare the return type of 'mcSeedUnlisted' • feature/trivia/trivia_quiz/tool/mc_seed_unlisted.dart:2:1 • inference_failure_on_function_return_type
+   info • 'onPopPage' is deprecated and shouldn't be used. Use onDidRemovePage instead. This feature was deprecated after v3.16.0-17.0.pre. Try replacing the use of the deprecated member with the replacement • third_party/flow_builder/lib/flow_builder.dart:202:11 • deprecated_member_use
+   info • 'onPopInvoked' is deprecated and shouldn't be used. Override onPopInvokedWithResult instead. This feature was deprecated after v3.22.0-12.0.pre. Try replacing the use of the deprecated member with the replacement • third_party/flow_builder/lib/flow_builder.dart:212:19 • deprecated_member_use
+warning • The return type of 'mcSeedToolGen' can't be inferred. Declare the return type of 'mcSeedToolGen' • tool/gen/lib/src/since.dart:106:1 • inference_failure_on_function_return_type
+   info • The function 'mcSeedArchCheck' should have a return type but doesn't. Try adding a return type to the function • tool/mc_arch_check/lib/src/arch_check.dart:449:1 • always_declare_return_types
+warning • The return type of 'mcSeedArchCheck' can't be inferred. Declare the return type of 'mcSeedArchCheck' • tool/mc_arch_check/lib/src/arch_check.dart:449:1 • inference_failure_on_function_return_type
+   info • Statement should be on a separate line. Try moving the statement to a new line • utility/mc_fixtures_characters/tool/update_snapshots.dart:28:22 • always_put_control_body_on_new_line
+   info • Statement should be on a separate line. Try moving the statement to a new line • utility/mc_fixtures_comics/tool/update_snapshots.dart:28:22 • always_put_control_body_on_new_line
+   info • Statement should be on a separate line. Try moving the statement to a new line • utility/mc_fixtures_discovery/tool/update_snapshots.dart:28:22 • always_put_control_body_on_new_line
+   info • The function 'mcSeedTestNoReturnType' should have a return type but doesn't. Try adding a return type to the function • utility/mc_formatters/test/formatters_test.dart:97:1 • always_declare_return_types
+warning • The return type of 'mcSeedTestNoReturnType' can't be inferred. Declare the return type of 'mcSeedTestNoReturnType' • utility/mc_formatters/test/formatters_test.dart:97:1 • inference_failure_on_function_return_type
+  error • The function 'mcSeedUndefinedInTest' isn't defined. Try importing the library that defines 'mcSeedUndefinedInTest', correcting the name to the name of an existing function, or defining a function named 'mcSeedUndefinedInTest' • utility/mc_formatters/test/formatters_test.dart:101:3 • undefined_function
+warning • The value of the local variable 'unused' isn't used. Try removing the variable or using it • utility/mc_formatters/test/formatters_test.dart:106:9 • unused_local_variable
+   info • Don't invoke 'print' in production code. Try using a logging framework • utility/mc_media/lib/src/image_resolver.dart:86:3 • avoid_print
+
+24 issues found. (ran in 25.7s)

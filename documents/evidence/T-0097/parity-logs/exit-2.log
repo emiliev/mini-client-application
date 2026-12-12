@@ -1,0 +1,7 @@
+$ fvm dart analyze utility/mc_formatters
+# exit 0, 1.0 s (untimed: not a measurement)
+Analyzing mc_formatters...
+
+   info - lib/src/money.dart:61:23 - Unnecessary use of parentheses. Try removing the parentheses. - unnecessary_parenthesis
+
+1 issue found.

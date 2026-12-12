@@ -1,0 +1,36 @@
+$ /tmp/mc-T-0097-parity-uois01hl/src/tool/bazelw --output_base=/tmp/mc-ob-T-0097-engineer-parity-39159 build --lockfile_mode=error --disk_cache= --symlink_prefix=/ --config=lint --keep_going --color=no --curses=no //utility/mc_formatters/... //feature/characters/characters_list/...
+# exit 1, 83.5 s (untimed: not a measurement)
+Starting local Bazel server (9.3.0) and connecting to it...
+Computing main repo mapping: 
+Loading: 
+Loading: 2 packages loaded
+DEBUG: /private/tmp/mc-ob-T-0097-engineer-parity-39159/external/ai_rules_dart+/dart/extensions.bzl:92:18: NOTE: Dart toolchain dart uses 3.13.5 requested by the root module, which is older than 3.14.2 requested by a dependency
+Loading: 2 packages loaded
+    currently loading: utility/mc_formatters ... (2 packages)
+Analyzing: 11 targets (8 packages loaded, 6 targets configured)
+Analyzing: 11 targets (8 packages loaded, 6 targets configured)
+
+Analyzing: 11 targets (163 packages loaded, 3345 targets configured)
+Analyzing: 11 targets (305 packages loaded, 15160 targets configured)
+Analyzing: 11 targets (310 packages loaded, 15611 targets configured, 1218 aspect applications)
+INFO: Analyzed 11 targets (310 packages loaded, 15611 targets configured, 1220 aspect applications).
+ERROR: /private/tmp/mc-T-0097-parity-uois01hl/src/utility/mc_formatters/BUILD.bazel:6:13: Checking Dart formatting of //utility/mc_formatters:mc_formatters failed: (Exit 1): dart failed: error executing DartFormat command (from aspects [@@ai_rules_dart+//dart/private:dart_analyzer_summary.bzl%dart_analyzer_summary, @@ai_rules_dart+//dart/private:dart_analyze_aspect.bzl%dart_analyze] on dart_library rule target //utility/mc_formatters:mc_formatters) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dart bazel-out/darwin_arm64-opt-exec/bin/external/ai_rules_dart+/dart/private/tools/format_runner.dill ... (remaining 1 argument skipped)
+Changed utility/mc_formatters/lib/src/money.dart
+Formatted 4 files (1 changed) in 0.00 seconds.
+ERROR: /private/tmp/mc-T-0097-parity-uois01hl/src/utility/mc_formatters/BUILD.bazel:6:13: Analyzing Dart sources of //utility/mc_formatters:mc_formatters against summaries failed: (Exit 1): dartaotruntime failed: error executing DartAnalyze command (from aspects [@@ai_rules_dart+//dart/private:dart_analyzer_summary.bzl%dart_analyzer_summary, @@ai_rules_dart+//dart/private:dart_analyze_aspect.bzl%dart_analyze] on dart_library rule target //utility/mc_formatters:mc_formatters) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dartaotruntime bazel-out/darwin_arm64-opt-exec/bin/external/ai_rules_dart+/dart/private/tools/analyzer_summary.aot ... (remaining 1 argument skipped)
+
+warning - utility/mc_formatters/lib/src/money.dart:1:8 - Unused import: 'package:intl/intl.dart'. Try removing the import directive. - unused_import
+warning - utility/mc_formatters/lib/src/money.dart:2:8 - Unused import: 'dart:collection'. Try removing the import directive. - unused_import
+   info - utility/mc_formatters/lib/src/money.dart:2:1 - Place 'dart:' imports before other imports. Try sorting the directives. - directives_ordering
+
+3 issues found.
+ERROR: /private/tmp/mc-T-0097-parity-uois01hl/src/feature/characters/characters_list/BUILD.bazel:74:16: Analyzing Dart sources of //feature/characters/characters_list:characters_list against summaries failed: (Exit 1): dartaotruntime failed: error executing DartAnalyze command (from aspects [@@ai_rules_dart+//dart/private:dart_analyzer_summary.bzl%dart_analyzer_summary, @@ai_rules_dart+//dart/private:dart_analyze_aspect.bzl%dart_analyze] on flutter_library rule target //feature/characters/characters_list:characters_list) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dartaotruntime bazel-out/darwin_arm64-opt-exec/bin/external/ai_rules_dart+/dart/private/tools/analyzer_summary.aot ... (remaining 1 argument skipped)
+
+warning - feature/characters/characters_list/lib/src/domain/model/character_dto.g.dart:59:1 - The return type of 'mcSeedGenerated' can't be inferred. Declare the return type of 'mcSeedGenerated'. - inference_failure_on_function_return_type
+   info - feature/characters/characters_list/lib/src/domain/model/character_dto.g.dart:59:1 - The function 'mcSeedGenerated' should have a return type but doesn't. Try adding a return type to the function. - always_declare_return_types
+
+2 issues found.
+INFO: Found 11 targets...
+INFO: Elapsed time: 83.091s, Critical Path: 73.65s
+INFO: 738 processes: 95 internal, 99 darwin-sandbox, 180 local, 364 worker.
+ERROR: Build did NOT complete successfully

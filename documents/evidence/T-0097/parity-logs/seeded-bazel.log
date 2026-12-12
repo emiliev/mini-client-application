@@ -1,0 +1,62 @@
+$ /tmp/mc-T-0097-parity-z5dnd6u4/src/tool/bazelw --output_base=/tmp/mc-ob-T-0097-engineer-parity-43016 build --lockfile_mode=error --disk_cache= --symlink_prefix=/ --config=lint --keep_going --color=no --curses=no //...
+# exit 1, 933.8 s (untimed: not a measurement)
+Computing main repo mapping: 
+ERROR: /private/tmp/mc-T-0097-parity-z5dnd6u4/src/utility/mc_formatters/BUILD.bazel:32:10: Compiling Dart kernel module utility/mc_formatters/formatters_test.entry.kmod failed: (Exit 1): dartaotruntime failed: error executing DartKernel command (from dart_test rule target //utility/mc_formatters:formatters_test) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dartaotruntime bazel-out/darwin_arm64-opt-exec/bin/external/ai_rules_flutter++flutter+flutter_darwin-arm64/module_compiler.aot ... (remaining 2 arguments skipped)
+org-dartlang-root:///utility/mc_formatters/test/formatters_test.dart:101:3: Error: Method not found: 'mcSeedUndefinedInTest'.
+  mcSeedUndefinedInTest();
+  ^^^^^^^^^^^^^^^^^^^^^
+ERROR: /private/tmp/mc-T-0097-parity-z5dnd6u4/src/tool/mc_arch_check/BUILD.bazel:3:13: Analyzing Dart sources of //tool/mc_arch_check:mc_arch_check against summaries failed: (Exit 1): dartaotruntime failed: error executing DartAnalyze command (from aspects [@@ai_rules_dart+//dart/private:dart_analyzer_summary.bzl%dart_analyzer_summary, @@ai_rules_dart+//dart/private:dart_analyze_aspect.bzl%dart_analyze] on dart_library rule target //tool/mc_arch_check:mc_arch_check) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dartaotruntime bazel-out/darwin_arm64-opt-exec/bin/external/ai_rules_dart+/dart/private/tools/analyzer_summary.aot ... (remaining 1 argument skipped)
+
+warning - tool/mc_arch_check/lib/src/arch_check.dart:449:1 - The return type of 'mcSeedArchCheck' can't be inferred. Declare the return type of 'mcSeedArchCheck'. - inference_failure_on_function_return_type
+   info - tool/mc_arch_check/lib/src/arch_check.dart:449:1 - The function 'mcSeedArchCheck' should have a return type but doesn't. Try adding a return type to the function. - always_declare_return_types
+
+2 issues found.
+ERROR: /private/tmp/mc-T-0097-parity-z5dnd6u4/src/utility/mc_formatters/BUILD.bazel:32:10: Analyzing Dart sources of //utility/mc_formatters:formatters_test against summaries failed: (Exit 1): dartaotruntime failed: error executing DartAnalyze command (from aspects [@@ai_rules_dart+//dart/private:dart_analyzer_summary.bzl%dart_analyzer_summary, @@ai_rules_dart+//dart/private:dart_analyze_aspect.bzl%dart_analyze] on dart_test rule target //utility/mc_formatters:formatters_test) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dartaotruntime bazel-out/darwin_arm64-opt-exec/bin/external/ai_rules_dart+/dart/private/tools/analyzer_summary.aot ... (remaining 1 argument skipped)
+
+  error - utility/mc_formatters/test/formatters_test.dart:101:3 - The function 'mcSeedUndefinedInTest' isn't defined. Try importing the library that defines 'mcSeedUndefinedInTest', correcting the name to the name of an existing function, or defining a function named 'mcSeedUndefinedInTest'. - undefined_function
+warning - utility/mc_formatters/test/formatters_test.dart:97:1 - The return type of 'mcSeedTestNoReturnType' can't be inferred. Declare the return type of 'mcSeedTestNoReturnType'. - inference_failure_on_function_return_type
+warning - utility/mc_formatters/test/formatters_test.dart:106:9 - The value of the local variable 'unused' isn't used. Try removing the variable or using it. - unused_local_variable
+   info - utility/mc_formatters/test/formatters_test.dart:97:1 - The function 'mcSeedTestNoReturnType' should have a return type but doesn't. Try adding a return type to the function. - always_declare_return_types
+
+4 issues found.
+ERROR: /private/tmp/mc-T-0097-parity-z5dnd6u4/src/feature/trivia/trivia_quiz/BUILD.bazel:243:13: Compiling Dart kernel module feature/trivia/trivia_quiz/_engine.kmod failed: (Exit 1): dartaotruntime failed: error executing DartKernel command (from dart_library rule target //feature/trivia/trivia_quiz:_engine) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dartaotruntime bazel-out/darwin_arm64-opt-exec/bin/external/ai_rules_flutter++flutter+flutter_darwin-arm64/module_compiler.aot ... (remaining 2 arguments skipped)
+org-dartlang-root:///feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:59:3: Error: Method not found: 'mcSeedUndefined'.
+  mcSeedUndefined();
+  ^^^^^^^^^^^^^^^
+org-dartlang-root:///feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:64:17: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  final int x = 'a';
+                ^
+ERROR: /private/tmp/mc-T-0097-parity-z5dnd6u4/src/feature/trivia/trivia_quiz/BUILD.bazel:243:13: Analyzing Dart sources of //feature/trivia/trivia_quiz:_engine against summaries failed: (Exit 1): dartaotruntime failed: error executing DartAnalyze command (from aspects [@@ai_rules_dart+//dart/private:dart_analyzer_summary.bzl%dart_analyzer_summary, @@ai_rules_dart+//dart/private:dart_analyze_aspect.bzl%dart_analyze] on dart_library rule target //feature/trivia/trivia_quiz:_engine) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dartaotruntime bazel-out/darwin_arm64-opt-exec/bin/external/ai_rules_dart+/dart/private/tools/analyzer_summary.aot ... (remaining 1 argument skipped)
+
+  error - feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:59:3 - The function 'mcSeedUndefined' isn't defined. Try importing the library that defines 'mcSeedUndefined', correcting the name to the name of an existing function, or defining a function named 'mcSeedUndefined'. - undefined_function
+warning - feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:64:17 - A value of type 'String' can't be assigned to a variable of type 'int'. Try changing the type of the variable, or casting the right-hand type to 'int'. - invalid_assignment
+warning - feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:70:9 - The value of the local variable 'unused' isn't used. Try removing the variable or using it. - unused_local_variable
+warning - feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:74:1 - The return type of 'mcSeedNoReturnType' can't be inferred. Declare the return type of 'mcSeedNoReturnType'. - inference_failure_on_function_return_type
+   info - feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:74:1 - The function 'mcSeedNoReturnType' should have a return type but doesn't. Try adding a return type to the function. - always_declare_return_types
+
+5 issues found.
+ERROR: /private/tmp/mc-T-0097-parity-z5dnd6u4/src/feature/trivia/trivia_quiz/BUILD.bazel:81:16: Compiling Dart kernel module feature/trivia/trivia_quiz/trivia_quiz.flutter.kmod failed: (Exit 1): dartaotruntime failed: error executing DartKernel command (from aspects [@@ai_rules_flutter+//flutter/private:flutter_kernel_module.bzl%flutter_kernel_module_aspect] on flutter_library rule target //feature/trivia/trivia_quiz:trivia_quiz) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dartaotruntime bazel-out/darwin_arm64-opt-exec/bin/external/ai_rules_flutter++flutter+flutter_darwin-arm64/module_compiler.aot ... (remaining 2 arguments skipped)
+org-dartlang-app:///feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:59:3: Error: Method not found: 'mcSeedUndefined'.
+  mcSeedUndefined();
+  ^^^^^^^^^^^^^^^
+org-dartlang-app:///feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:64:17: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  final int x = 'a';
+                ^
+ERROR: /private/tmp/mc-T-0097-parity-z5dnd6u4/src/feature/trivia/trivia_quiz/BUILD.bazel:81:16: Analyzing Dart sources of //feature/trivia/trivia_quiz:trivia_quiz against summaries failed: (Exit 1): dartaotruntime failed: error executing DartAnalyze command (from aspects [@@ai_rules_dart+//dart/private:dart_analyzer_summary.bzl%dart_analyzer_summary, @@ai_rules_dart+//dart/private:dart_analyze_aspect.bzl%dart_analyze] on flutter_library rule target //feature/trivia/trivia_quiz:trivia_quiz) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dartaotruntime bazel-out/darwin_arm64-opt-exec/bin/external/ai_rules_dart+/dart/private/tools/analyzer_summary.aot ... (remaining 1 argument skipped)
+
+  error - feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:59:3 - The function 'mcSeedUndefined' isn't defined. Try importing the library that defines 'mcSeedUndefined', correcting the name to the name of an existing function, or defining a function named 'mcSeedUndefined'. - undefined_function
+warning - feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:64:17 - A value of type 'String' can't be assigned to a variable of type 'int'. Try changing the type of the variable, or casting the right-hand type to 'int'. - invalid_assignment
+warning - feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:70:9 - The value of the local variable 'unused' isn't used. Try removing the variable or using it. - unused_local_variable
+warning - feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:74:1 - The return type of 'mcSeedNoReturnType' can't be inferred. Declare the return type of 'mcSeedNoReturnType'. - inference_failure_on_function_return_type
+warning - feature/trivia/trivia_quiz/lib/src/domain/model/trivia_dto.g.dart:175:1 - The return type of 'mcSeedGenerated' can't be inferred. Declare the return type of 'mcSeedGenerated'. - inference_failure_on_function_return_type
+   info - feature/trivia/trivia_quiz/lib/src/domain/engine/scoring.dart:74:1 - The function 'mcSeedNoReturnType' should have a return type but doesn't. Try adding a return type to the function. - always_declare_return_types
+   info - feature/trivia/trivia_quiz/lib/src/domain/model/trivia_dto.g.dart:175:1 - The function 'mcSeedGenerated' should have a return type but doesn't. Try adding a return type to the function. - always_declare_return_types
+   info - feature/trivia/trivia_quiz/lib/src/presentation/widget/trivia_common.dart:46:37 - 'mcSeedDeprecatedConst' is deprecated and shouldn't be used. mc-seed. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - feature/trivia/trivia_quiz/lib/src/presentation/widget/trivia_common.dart:49:58 - 'value' is deprecated and shouldn't be used. Use component accessors like .r or .g, or toARGB32 for an explicit conversion. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+
+9 issues found.
+INFO: Build succeeded for only 878 of 901 top-level targets
+INFO: Found 901 targets...
+INFO: Elapsed time: 933.668s, Critical Path: 141.06s
+INFO: 1410 processes: 249 action cache hit, 309 internal, 13 darwin-sandbox, 6 local, 1082 worker.
+ERROR: Build did NOT complete successfully

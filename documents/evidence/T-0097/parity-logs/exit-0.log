@@ -1,0 +1,7 @@
+$ fvm flutter analyze --no-pub utility/mc_formatters
+# exit 1, 3.2 s (untimed: not a measurement)
+Analyzing mc_formatters...                                      
+
+   info • Unnecessary use of parentheses. Try removing the parentheses • utility/mc_formatters/lib/src/money.dart:61:23 • unnecessary_parenthesis
+
+1 issue found. (ran in 0.8s)

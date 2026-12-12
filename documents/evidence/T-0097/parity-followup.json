@@ -1,0 +1,76 @@
+{
+ "commit": "2f5c6e5cb4cc7e0fb7de200b21c60357e06b3768",
+ "rows": [
+  {
+   "id": "F01",
+   "what": "unused import (dart:collection)",
+   "where": "library",
+   "location": "utility/mc_formatters/lib/src/money.dart:2",
+   "expected": [
+    "unused_import"
+   ],
+   "stock": [
+    "directives_ordering",
+    "unused_import"
+   ],
+   "bazel": [
+    "directives_ordering",
+    "unused_import"
+   ],
+   "verdict": "same"
+  },
+  {
+   "id": "F02",
+   "what": "unused import (package:)",
+   "where": "library",
+   "location": "utility/mc_formatters/lib/src/money.dart:1",
+   "expected": [
+    "unused_import"
+   ],
+   "stock": [
+    "unused_import"
+   ],
+   "bazel": [
+    "unused_import"
+   ],
+   "verdict": "same"
+  },
+  {
+   "id": "F03",
+   "what": "deprecated member of the same package",
+   "where": "library",
+   "location": "utility/mc_formatters/lib/src/money.dart:62",
+   "expected": [
+    "deprecated_member_use_from_same_package"
+   ],
+   "stock": [],
+   "bazel": [],
+   "verdict": "same (none)"
+  },
+  {
+   "id": "F04",
+   "what": "lint in a committed `*.g.dart` (excluded by the options)",
+   "where": "generated",
+   "location": "feature/characters/characters_list/lib/src/domain/model/character_dto.g.dart:58",
+   "expected": [],
+   "stock": [],
+   "bazel": [
+    "always_declare_return_types",
+    "inference_failure_on_function_return_type"
+   ],
+   "verdict": "Bazel only"
+  },
+  {
+   "id": "F05",
+   "what": "lint in a committed generated BDD test (excluded by the options)",
+   "where": "generated",
+   "location": "feature/characters/characters_list/test/feature/characters_list_paging_test.dart:66",
+   "expected": [],
+   "stock": [],
+   "bazel": [],
+   "verdict": "same (none)"
+  }
+ ],
+ "stock_exit": 1,
+ "bazel_exit": 1
+}
