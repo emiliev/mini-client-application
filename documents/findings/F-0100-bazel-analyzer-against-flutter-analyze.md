@@ -1,23 +1,23 @@
-# F-0100: The Bazel analyzer against `flutter analyze`: the same check where both look, and where the time and memory go
+# F-0100: The Bazel analyzer against `flutter analyze`: the same check where both look; slower since the test packages were split
 
 - **Date:** 2026-12-12
-- **Author:** crew: Engineer (T-0097)
-- **Type:** Benchmark (counts and memory; the timed cells are the TL's) and parity check
-- **Related:** T-0097, F-0089 (lint on the old and new rules), F-0097 (test timings), T-0094 OPT 3, U-0013, U-0014, upstream `main` at `b0156a9c`
+- **Author:** crew: Engineer (T-0097); timed windows by the Tech Lead
+- **Type:** Benchmark (timed by the TL; counts and memory by the engineer) and parity check
+- **Related:** T-0097, F-0089 (lint on the old and new rules), F-0097 (test timings), T-0094 OPT 3, U-0013 (#238), U-0014 (#237, fixed upstream by #242, unreleased), upstream `main` at `b0156a9c`
 
 ## Summary
-- **It is the same check on every file both analyse.** 19 of 22 seeds agree; on the whole tree no diagnostic differs on a file both checked. Bazel fails on any diagnostic down to an info, like `flutter analyze`'s default. **Four gaps:** Bazel ignores package-level options files (nothing lost today), files in no target (266 tracked files, 29 of them the e2e journeys and drivers and 9 fixture scripts that no gate analysed), pubspecs (only noise today), and it reports lints in committed `*.g.dart` that the shared ruleset excludes (the rules: U-0013).
-- **What made `flutter analyze` slow and heavy here was the `bazel-*` links.** In a checkout that has them (every developer checkout and fleet worktree), `flutter analyze` analysed the output base: 312,964 issues, 10.1 GiB peak, 305 s, against 114 issues, 1.6 GiB, 12 s without them (loaded machine, indicative). The root excludes (`0c14fee0`, TL decision) bring it back to 114 issues and 1.7 GiB with the links present; the Bazel analyzer's findings are unchanged by them, and every `DartAnalyze` runs once more.
-- **97 % of the Bazel analyzer's time is 268 of 717 targets analysed from source.** Every target that reaches two targets of the split test packages (`mc_test_utils`, `mc_test_steps`, T-0094 OPT 3) is analysed over its whole closure (up to 5,335 files) instead of against summaries, so a body edit in `mc_prelude` re-analyses 250 tests. A rules matter, reproduced on two libraries: U-0014.
-- **A lint build is half a full build:** `--config=lint` adds its groups to `default`, so 2,931 of its 4,696 spawns compile and link kernels. Asking for the checks only (arm A) leaves 2,318 spawns and a 5.3 GiB peak instead of 7.8.
-- **Parallelism is Bazel's default of 4 workers per mnemonic**, not a setting of ours (8 analyzer processes in arm D, 21 with 14 allowed); lifting it costs 6 GiB of peak memory while U-0014 stands.
-- **Memory:** a clean lint peaks at 7.8 GiB and leaves 6.0 GiB resident (server 1.1, 8 kernel workers 2.7, 8 analyzer workers 1.4); the stock analyzer peaks at 1.6 to 2.0 GiB and leaves nothing.
-- **Recommendation:** the Bazel lint build stays the check of record; it replaces `flutter analyze` for developers once the gaps of question 4 are closed (ours), with a lint-only command; it becomes the *faster* check after an edit only with U-0014 fixed upstream.
+- **The stock analyzer is neither slow nor memory-hungry here, once the `bazel-*` links are excluded.** `dart analyze` of the whole root takes 17.5 s and 2.0 GiB cold, about 9 to 10 s and 1.5 GiB warm, and **3.9 s and 0.55 GiB after any edit**. What made `flutter analyze` slow and heavy was the convenience links every checkout has: it analysed the output base (312,964 issues, 227 s and 9.4 GiB the first time, 80.5 s warm). The root excludes (`0c14fee0`) bring that to 5.1 s and under 1 GiB with the links present; the Bazel analyzer's findings are unchanged by them.
+- **The Bazel analyzer is the same check on every file both analyse** (19 of 22 seeds agree, no other diagnostic differs). Its gaps were ours (files in no target, package-level options files) and are closed by T-0097 step 2; one is the rules' (U-0013, #238: a shared ruleset's excludes are not applied).
+- **It is far slower than the stock analyzer today, and it was faster before T-0094 OPT 3.** A clean lint is 438.8 s and 8.6 GiB; after a leaf body edit 60.4 s, after a core body edit 378.4 s. Before the test packages were split (window 6): 59.7 s clean, **0.8 s** after a leaf body edit, **1.8 s** after a core body edit: faster than `dart analyze`'s 3.9 s. Since the split, 268 of 717 analyses run over the sources of their whole closure (97 % of the analysis time): 7× slower clean, 67× and 196× after the two edits. The cause is in the rules (U-0014, #237); upstream fixed it on its `main` today (#242, unreleased).
+- **Lint was half a full build** (`--config=lint` added its groups to `default`): 425.2 s and 5.3 GiB with the checks only (arm A). Step 2 makes that `--config=lint`; CI gate 3 and the TL gate keep the full build as `--config=lint_all`.
+- **More analyzer workers make it worse:** with 14 per mnemonic instead of Bazel's 4, a clean lint takes 1,019 s, 11,899 CPU-s and 13.6 GiB. The same 717 analyses run (no work is duplicated); each one costs more.
+- **Recommendation:** keep the Bazel lint build as the check of record (CI gate 3, the merge gate). Do not tell developers to drop `flutter analyze` yet: today it is the faster check after an edit by 13× to 100×. They can drop it when the summary fix (#242 now as a queue patch, or the next release) brings the Bazel lint after a body edit back below `dart analyze`'s 3.9 s, which T-0097 step 3's window 7 measures.
 
 ## Method
-- Parity: `tool/checks/T-0097-AC2_analyzer_parity.sh --ref 2f5c6e5c` (a private clone; `pub get --offline` at the root and in the three standalone tool packages; `fvm flutter analyze --no-pub` at the root against `tool/bazelw build --config=lint --keep_going //...` with no disk cache and `--symlink_prefix=/`), unseeded, then 22 seeds, then the root excludes on the seeded tree; a follow-up of five seeds in packages with no error seed (`documents/evidence/T-0097/parity-followup.py`).
-- Counts and memory: `run_matrix.py run --run-id T-0097-engineer-counts2 --tree 2f5c6e5c --counts-only --shared-machine --repeats 1 --n-null 2 --n-nr 1 --clean-repeats 1 --cells series:B4 clean:B4:W stock:SD:clean stock:SD:warm stock:SF:warm stock:SF:warm:links+excluded stockseries:SD`; `clean:B4:A` in `T-0097-engineer-counts3`. The machine was shared with T-0096's loaded reproductions (load 20 to 130): **no wall-clock or CPU figure here is a result**; spawn counts, re-run targets, process counts and memory are.
-- Upstream: `git log rules_dart-v0.44.0..b0156a9c` and its `ai-docs/performance/analysis-61k.md`, read-only.
+- **Timed (TL, 2026-12-12):** `tool/perf/run_matrix.py` from a dedicated worktree at `32e30da7`, private clones of `origin/main` (`1a553e6b`) unless stated, quiet machine, mains power, one Apple M4 Pro (14 cores). Windows 1a, 1b (clean, 3 runs; stock warm 5), 2 (warm server, 5 runs per edit), 3 (stock after the same edits, 5 runs), 5 (a developer's checkout, tree `2f5c6e5c`), 6 (`ab`, ABBA pairs, `1fa40102` against `2193b121`). Window 4 (arm T series) was not run. Medians; every build is a row of [`documents/evidence/T-0097/timed-records.tsv`](../evidence/T-0097/timed-records.tsv), summary [`timed-summary.md`](../evidence/T-0097/timed-summary.md).
+- **Parity:** `tool/checks/T-0097-AC2_analyzer_parity.sh --ref 2f5c6e5c` (a private clone; `pub get --offline` at the root and in the three standalone tool packages; `fvm flutter analyze --no-pub` at the root against `tool/bazelw build --config=lint --keep_going //...` with no disk cache and `--symlink_prefix=/`), unseeded, then 22 seeds, then the root excludes on the seeded tree; a follow-up of five seeds (`documents/evidence/T-0097/parity-followup.py`).
+- **Counts and memory (engineer):** `run_matrix.py … --counts-only --shared-machine` runs `T-0097-engineer-counts2` and `-counts3` on `2f5c6e5c` ([`counts2.md`](../evidence/T-0097/counts2.md), [`counts3.md`](../evidence/T-0097/counts3.md)). Spawn counts, re-run targets, process counts and memory from those; times only from the TL's windows.
+- **Upstream:** `git log rules_dart-v0.44.0..b0156a9c` and its `ai-docs/performance/analysis-61k.md`, read-only.
 
 ## Question 4: is it the same check? (measured: `tool/checks/T-0097-AC2_analyzer_parity.sh` on `2f5c6e5c`, 2026-12-12)
 Full table: [`documents/evidence/T-0097/parity.md`](../evidence/T-0097/parity.md) (22 seeds, the unseeded and seeded trees, the exit codes), and a follow-up of five seeds the main run could not settle ([`parity-followup.json`](../evidence/T-0097/parity-followup.json), script beside it).
@@ -42,7 +42,7 @@ Full table: [`documents/evidence/T-0097/parity.md`](../evidence/T-0097/parity.md
 
 **Exit codes** with one info-level lint in one package: `flutter analyze` 1 (`--no-fatal-infos`: 0); `dart analyze` 0 (`--fatal-infos`: 1); the Bazel lint build 1. Bazel behaves like `flutter analyze`'s default: any diagnostic, down to an info, fails. (The table in `parity.md` shows "nothing" for the two `dart analyze` rows: it read `dart analyze DIR`'s directory-relative paths as workspace paths; fixed in `363a15f0`, the logs `exit-2.log` and `exit-3.log` show the lint reported.)
 
-### The four differences, what they mean here, and who closes them
+### The four differences, what they mean here, and who closes them (all of ours closed in step 2: see "What is ours to do")
 1. **Package-level options files are ignored by Bazel: confirmed (S20).** 19 options files besides the root's. 12 under `utility/` and `tool/l10n_check` only `include:` the shared ruleset and add nothing; `utility/mc_analysis`, `utility/mc_feature_flow` and `tool/mc_arch_check` add an exclude the root already has (`**/test/fixtures/**`) or one with no file under it (`build/**`); `utility/mc_analysis/lib/analysis_options.yaml` *is* the shared ruleset; `third_party/flow_builder` is `no-dart-analyze`; `tool/gen`, `tool/loc`, `tool/mcgen` have no Bazel target. **So today nothing is lost**, but a rule someone adds to a package's own file is enforced by the IDE and `flutter analyze` only. **Ours to close:** either list every options file in `//:analysis_config` (the rules support it: each file is judged by the nearest listed one) or delete the 12 redundant files and add a check that no new one appears outside the listed set.
 2. **Files in no target are not checked by Bazel: confirmed (S16, and three live lints in `utility/mc_fixtures_*/tool/update_snapshots.dart`).** 266 tracked `.dart` files are in no target (a query against `git ls-files`): `tool/mcgen` 182 (analysed by CI gate 6), `tool/gen` 17 and `tool/loc` 4 (**analysed by no gate**), `app/mini_client/integration_test` 24 + `test_driver` 1 and `app/sandbox/universe_sandbox` 4 (the e2e journeys: **analysed by no gate**), 9 fixture scripts `utility/mc_fixtures_*/tool/*.dart` (**no gate**; 3 have a lint today), 2 deliberate spike fixtures, 23 evidence copies under `documents/`. **Ours to close:** a target (or `dart_analysis_test`) for the integration tests and the fixture scripts; `dart analyze` of `tool/gen` and `tool/loc` in gate 6 beside `tool/mcgen`; and a check that every tracked `.dart` file outside `documents/`, `tool/{gen,loc,mcgen}` and the spike fixtures is in some target.
 3. **pubspecs are not analysed by Bazel: confirmed.** The only pubspec diagnostics today are two `asset_does_not_exist` for `assets/app_config.json`, a file Bazel generates (`//app/mini_client:BUILD.bazel`, git-ignored): noise by construction. What Bazel would miss is a pubspec mistake the analyzer catches (an asset path, an unknown key); CI gate 12 and the build itself cover the asset lists Bazel uses. **Accept**, nothing to close.
@@ -56,66 +56,71 @@ Plus one Bazel-only difference that is **the rules'** (U-0013): the shared rules
 - **Stock:** 131 diagnostics to 24 (the 107 evidence copies gone). On the unseeded tree the 114 become 7, all real: two in vendored `flow_builder` (deliberately unlinted, `no-dart-analyze` for Bazel), three lints in fixture scripts (difference 2), two pubspec warnings (difference 3).
 - **Not excluded, on purpose:** `tool/mcgen`, `tool/gen`, `tool/loc`. They are real source with their own options. Their 4,754 issues in the first run came only from a missing `pub get` in those standalone packages; with `pub get` (as CI gate 6 does for `tool/mcgen`, and as the harness's `stock-setup` does for all three) they report 0 issues. A developer who runs `flutter analyze` at the root needs `pub get` there too.
 
-## Questions 1, 2 and 5: counts (measured; run `T-0097-engineer-counts2` on `2f5c6e5c`, counts-only on a shared machine)
-Every wall-clock or CPU figure from this run is **loaded machine, indicative**: load averages of 20 to 130 from T-0096's reproductions. Report: [`documents/evidence/T-0097/counts2.md`](../evidence/T-0097/counts2.md) (`tool/perf/analyzer_report.py`).
+## Question 1: one full check (timed; windows 1a, 1b, 2, 3)
+| Check | Wall | CPU | Peak | Spawns |
+|---|---|---|---|---|
+| Bazel lint clean, arm D (fresh server, no disk cache) | 438.8 s (435.1 to 440.4) | 2,247 s | 8.62 GiB | 4,708 |
+| Bazel lint clean, arm A (the checks only: `--output_groups=dart_analyze,dart_format`) | 425.2 s | 2,074 s | 5.25 GiB | 2,322 |
+| Bazel lint clean, arm T (`budget16`) | 696.9 s | 1,887 s | 5.36 GiB | 4,708 |
+| Bazel lint clean, arm W (14 analyzer workers per mnemonic) | 1,019.4 s | 11,899 s | 13.63 GiB | 4,708 |
+| Bazel lint, null build, warm server | 0.6 s | 7 s | 5.81 GiB | 0 |
+| Bazel lint, null build after a server restart | 7.1 s | 81 s | 1.47 GiB | 0 |
+| `dart analyze` of the root, cold analyzer cache | 17.5 s | 28 s | 1.99 GiB | |
+| `dart analyze`, warm cache | 10.1 s (7.2 to 13.6, falling run by run) | 16 s | 1.46 GiB | |
+| `flutter analyze`, warm cache | 8.7 s (5.9 to 13.5, falling) | 12 s | 1.58 GiB | |
 
-### One full check (question 1)
-| Build | Spawns | DartAnalyze | DartAnalyzerSummary | DartFormat | DartKernel | DartKernelLink | other | Peak Σfootprint |
-|---|---|---|---|---|---|---|---|---|
-| B4 clean, arm D (fresh server, no disk cache) | 4,696 | 717 | 348 | 545 | 906 | 508 | 1,672 | 7.8 GiB |
-| B4 clean, arm W (14 analyzer workers per mnemonic) | 4,696 | same | | | | | | 14.1 GiB |
-| B4 clean, arm A (`--output_groups=dart_analyze,dart_format`: the checks only) | 2,318 | 717 | 300 | 545 | 5 | 0 | 751 | 5.3 GiB |
-| B4 null, warm server | 0 | | | | | | | 6.0 GiB (the resident server) |
-| B4 null after a server restart | 0 | | | | | | | 1.7 GiB |
-| stock `dart analyze`, fresh cache (`SD-clean`) | (one process) | | | | | | | 2.0 GiB |
-| stock `dart analyze` / `flutter analyze`, warm cache | | | | | | | | 1.7 / 1.6 GiB |
+- **The stock analyzer checks the whole root 25× faster than a clean Bazel lint, in a quarter of its memory**, and leaves nothing resident. A warm Bazel server answers a null build in 0.6 s but holds 5.8 GiB to do it.
+- **Arm A** (the checks without the kernels) saves half the spawns and 3.4 GiB of peak, but almost no time (425 s against 439 s): the analysis is the critical path, not the compile. Step 2 makes it the meaning of `--config=lint`.
+- **Arm W is worse in every column.** The counts (run `counts2`, same tree) show the same 717 `DartAnalyze` and 348 `DartAnalyzerSummary` actions in arms D and W: no action is duplicated. What grows is the cost of each: the summed action time of `DartAnalyze` went from 4,414 s to 11,242 s and the analyzer processes' CPU from 1,993 s to 8,867 s (4.4×; the TL's timed CPU 5.3×), with 21 analyzer processes alive at once against 8. Each source-mode analysis stages and resolves up to 5,335 files (0.45 GiB per worker), so 28 of them on 14 cores contend for memory bandwidth and cores, and each takes longer. That the cost is contention, and not, for example, the Dart VM's parallel collector threads spinning across 28 processes, is a guess; the counts only exclude duplicated work.
+- **Arm T** (`budget16`: 2 analyzer workers) trades 59 % more time for 38 % less peak.
 
-- **Half of a lint build is not analysis.** `build:lint` adds `dart_analyze,dart_format` to the `default` output group, so `bazel build --config=lint //...` also compiles every kernel module (906), links every test (508), extracts library tags (343) and so on: 2,931 of 4,696 spawns. In CI this costs little (gate 2 has built them on the same server); a developer who runs the lint command alone pays for a full build. **Arm A** (`--output_groups=dart_analyze,dart_format`) asks for the checks only: **2,318 spawns, the same 717 analyses and 545 format checks, peak 5.3 GiB instead of 7.8** (in the TL's window 1 for time).
-- **A likely regression since F-0089, to be confirmed by a timed A/B.** F-0089 timed a clean lint at 68 s on 2026-12-05 (rules 0.38, before T-0094 OPT 3). Arm A's clean build took 418 s here on a nearly quiet machine (load 1.9 when it started; counts-only, so indicative), and its critical path is again one app test analysed from source (32 s). The split of the test packages (OPT 3, `1fa40102` → `2193b121`) is the suspect (U-0014); window 6 of the TL's list isolates it.
-- **The stock analyzer's peak is about a quarter of Bazel's** (1.6 to 2.0 GiB against 7.8 GiB for a clean lint), and nothing stays resident after it.
+## Question 2: after an edit (timed; windows 2 and 3, 5 runs each)
+| Edit | Bazel lint, warm server | Spawns | Analyses re-run | `dart analyze`, warm cache |
+|---|---|---|---|---|
+| E30 one test file | **0.6 s** | 5 | 1 (`trivia_quiz:engine_test`) | 3.9 s |
+| E13 BDD scenario (regenerated) | 4.7 s | 4 | 1 (`trivia_quiz:bdd_test`) | |
+| E01 leaf body (`trivia_quiz` bloc) | 60.4 s (59.2 to 66.3) | 45 | 19: the library and 18 source-mode tests | 4.5 s |
+| E02 leaf API | 63.8 s | 56 | 24 | 3.9 s |
+| E07 freezed field (regenerated) | 60.8 s | 55 | 24 | |
+| E31 one new lint (fails, as it must) | 55.3 s | 38 to 42 | 16 | 3.9 s (the lint reported: 115 issues) |
+| E03 core body (`mc_prelude`) | **378.4 s** | 577 | 251: `mc_prelude` and all 250 source-mode targets | 3.9 s |
+| E04 core API | 384.9 s | 1,041 | 465 | 3.9 s |
 
-### Where the Bazel time goes (question 5)
-- **97 % of `DartAnalyze` action time is 268 of 717 actions**: every target whose closure reaches two targets of the split test packages (`mc_test_utils`, 12 targets; `mc_test_steps`, 45; split in T-0094 OPT 3). They are analyzed **over the staged sources of their whole closure** (an app test: 5,335 `.dart` files, the Flutter framework and sky_engine among them, 3,037 of ours), never against summaries: 4,278 of 4,414 s of action time. The other 449 targets use summaries, about 0.3 s each. Reproduced on a two-library workspace with the release archive: upstream draft **U-0014**.
-- **Critical path 125 s** of the clean build: one app test's analysis (`comic_route_test`, 73 s under load), after building the rules' analyzer tool from source (44 s: `RULES_DART_TOOLS=source`, F-0093/U-0006; a released prebuilt would remove it).
-- **Parallelism: Bazel's default of 4 workers per mnemonic, not a setting of ours.** `.bazelrc` sets no analyzer cap in arm D; the rules declare singleplex workers with no resource estimate; Bazel starts at most 4 per worker key. The samples show 8 analyzer processes in arm D (4 `DartAnalyze`, 4 `DartAnalyzerSummary`) and 21 in arm W. Arm W's cost: peak 14.1 GiB against 7.8 GiB (each source-mode analyzer worker holds about 0.45 GiB). One line, `build:lint --worker_max_instances=DartAnalyze=N --worker_max_instances=DartAnalyzerSummary=N`, to be timed in both arms (window 1); it is cheaper in memory once U-0014 is fixed. Arm T caps both at 2.
-- **Scaling with packages:** F-0089 measured an exponent of about 1.0 for lint. The mechanism above explains why it cannot fall below: each new test target re-reads its whole closure.
+**Before T-0094 OPT 3 (window 6, ABBA, `1fa40102` against `2193b121`):**
+| Cell | Before the split | After | Ratio | Spawns |
+|---|---|---|---|---|
+| clean | 59.7 s, 7.37 GiB | 424.3 s, 8.32 GiB | 7.1 | 4,344 / 4,696 |
+| E01 leaf body | **0.8 s** | 54.3 s | 67 | 25 / 43 |
+| E03 core body | **1.8 s** | 365.3 s | 196 | 339 / 569 |
 
-### After an edit (question 2): what re-ran
-| Edit | Spawns | DartAnalyze | Summary | Kernel | Test links | What re-ran |
-|---|---|---|---|---|---|---|
-| E01 leaf body (`trivia_quiz` bloc) | 43 | 19 | 1 | 1 | 21 | the library, and **18 source-mode tests** (13 app tests, 2 chronicle wiring tests, 3 trivia tests) that a summary would cut off |
-| E02 leaf API | 56 | 24 | 2 | 7 | 21 | as E01, plus the app library and its tests |
-| E03 core body (`mc_prelude`) | 569 | 251 | 2 | 2 | 311 | **`mc_prelude` and all 250 source-mode targets**; no other library (the summary cut-off works) |
-| E04 core API | 1,035 | 465 | 95 | 159 | 311 | every dependent library and test |
-| E07 freezed field (regenerated) | 55 | 24 | 2 | 6 | 21 | as E02 |
-| E13 BDD scenario (regenerated) | 4 | 1 | 0 | 1 | 1 | `trivia_quiz:bdd_test` only |
-| E30 one test file | 5 | 1 | 0 | 1 | 1 | `trivia_quiz:engine_test` only |
-| E31 one new lint (build exits 1, as it must) | 40 | 16 | 1 | 1 | 21 | as E01 |
+- **Before the split, the Bazel analyzer was the faster check after a body edit** (0.8 s and 1.8 s against `dart analyze`'s 3.9 to 4.5 s): summaries cut the edit off at the edited package. After it, every test that reaches two targets of `mc_test_utils` or `mc_test_steps` is analysed from source, so any body edit in its closure re-analyses it in full.
+- A test-file edit is still the Bazel analyzer's best case (0.6 s): only that test re-runs.
+- `dart analyze` costs the same after any edit (3.9 s, 0.55 GiB), because it re-checks everything against its cache.
 
-Stock re-analyses the whole root after every edit, against its cache: its edit series is in the run (`SD-E01` …) and the TL's window 3.
+## Question 5: where the Bazel time goes (counts)
+- **97 % of `DartAnalyze` action time is 268 of 717 actions**: every target whose closure reaches two targets of the split test packages (`mc_test_utils`, 12 targets; `mc_test_steps`, 45). They stage their whole closure (an app test: 5,335 `.dart` files, the Flutter framework and sky_engine among them, 3,037 of ours) and resolve it from source: 4,278 of 4,414 s of action time. The other 449 use summaries, about 0.3 s each. Reproduced on two libraries with the release archive; filed as #237 (U-0014); fixed on upstream `main` by #242 ("summarize a target that adds libraries to a split package"), unreleased.
+- **The critical path** of a clean build is one app test's analysis, after building the rules' analyzer tool from source (`RULES_DART_TOOLS=source`, F-0093/U-0006).
+- **Parallelism** is Bazel's default of 4 workers per mnemonic (8 analyzer processes in arm D): not a setting of ours, and raising it does not help (arm W).
+- **Lint was half a full build:** 2,931 of 4,708 spawns compiled and linked kernels (`--config=lint` added to `default`); arm A shows the analysis alone (2,322 spawns).
+- **Scaling:** F-0089's exponent of about 1.0 predates the split; with source-mode tests each new test re-reads its closure, so the clean lint grows faster than linearly while U-0014 stands.
 
-## Question 3: memory (sampled, untimed; `tool/perf/sampler.py`, Σ`phys_footprint` of the process tree)
+## Question 3: memory (timed peaks; resident from the counts run)
 | Run | Peak | What it is |
 |---|---|---|
-| B4 lint clean, arm D | 7.8 GiB | the largest Σ per class during the build: analyzer workers 3.3, kernel workers 3.4, server 1.7 |
-| B4 lint clean, arm W | 14.1 GiB | analyzer workers 9.4 GiB: 21 processes of about 0.45 GiB |
-| B4 null build, warm | 6.0 GiB | the resident server and workers, nothing executed |
-| B4 null build after a restart | 1.7 GiB | a new server, no worker started |
-| B4 edits E01 to E31 | 4.7 to 6.6 GiB | |
-| `dart analyze`, fresh cache | 2.0 GiB | one analysis-server process (`stock_analyzer`) |
-| `dart analyze` / `flutter analyze`, warm cache | 1.7 / 1.6 GiB | |
-| `dart analyze` after an edit (warm cache) | 0.5 to 1.3 GiB | falling run by run as the cache fills; E31's lint reported (infos 8 → 9) |
-| B4 clean, arm A | 5.3 GiB | the checks only, no kernels |
-| **`flutter analyze` with `bazel-*` links in the root** | **10.1 GiB** | it analyses the output base: 312,964 issues |
-| `flutter analyze` with the links and the root excludes | 1.7 GiB | 114 issues, as without the links |
+| Bazel lint clean, arm D / A / T / W | 8.62 / 5.25 / 5.36 / 13.63 GiB | arm D's largest Σ per class: analyzer workers 3.3, kernel workers 3.4, server 1.7 (counts run) |
+| Bazel lint null, warm / after a restart | 5.81 / 1.47 GiB | the resident server and workers / a new server |
+| Bazel lint after an edit (E01 to E31) | 4.7 to 6.7 GiB | |
+| `dart analyze` cold / warm / after an edit | 1.99 / 1.46 / 0.55 GiB | one analysis-server process |
+| `flutter analyze` warm, no links | 1.14 to 1.58 GiB | window 5 and window 1a |
+| **`flutter analyze` with live `bazel-*` links** | **9.42 GiB** first run, 2.95 GiB warm | it analyses the output base: 312,964 issues, 227 s / 80.5 s |
+| `flutter analyze` with the links and the root excludes | 0.95 GiB | 114 issues, 7.2 s first run, 5.1 s warm |
 
-**What stays resident.** After the clean lint build the idle server tree holds **6.0 GiB in 23 processes**: the server 1.1 GiB, 8 kernel (module compiler) workers 2.7 GiB (up to 0.69 each), **8 analyzer workers 1.4 GiB (0.13 to 0.23 each; 4 per mnemonic)**, 4 format workers 0.5 GiB, 2 kernel-link workers 0.2 GiB. After the edit series (fewer workers alive, Bazel shrinks idle pools: `--experimental_shrink_worker_pool`) it is 2.7 GiB in 11 processes, the 3 analyzer workers then up to 0.35 GiB each. Workers do grow with what they analysed, but slowly: an analyzer worker keeps no state between requests at `rules_dart-v0.44.0` (upstream's byte store and sessions add that). The stock analyzer exits and leaves nothing but its cache on disk; the IDE's analysis server (not replaceable, not measured here) is the one that stays.
+**What stays resident** after a clean lint (counts run): **6.0 GiB in 23 processes**: the server 1.1, 8 kernel workers 2.7 (up to 0.69 each), 8 analyzer workers 1.4 (0.13 to 0.23 each), 4 format workers 0.5, 2 link workers 0.2. After the edit series Bazel had shrunk the idle pools to 2.7 GiB in 11 processes. The stock analyzer exits and leaves nothing but its cache on disk; the IDE's analysis server (not replaceable by Bazel, not measured) is the one that stays.
 
-## Question 6: what "replace" needs in practice
-- **One command.** `tool/bazelw build --config=lint //...` checks every target but builds everything as well (question 1). A `tool/analyze.sh` should ask for the two groups only (arm A's `--output_groups=dart_analyze,dart_format`), default to the targets the working tree's changes affect (`tool/ci/affected_tests.sh`'s selector, as CI gate 3 does on branches since T-0081), and take `//...` for everything.
-- **Readable output.** The rules' analyzer already prints `flutter analyze`'s shape, one line per diagnostic: `  info - feature/a/lib/x.dart:12:3 - message - rule` (with the workspace path), followed by Bazel's failure lines; a script can keep the diagnostic lines only and sort them. One target's diagnostics are printed together; a file listed by two targets prints twice (the parity check de-duplicates).
-- **Exit status.** Any diagnostic fails, as `flutter analyze` (fatal infos on by default); there is no `--no-fatal-infos` equivalent short of a baseline file (`dart_analysis_options` can take one).
-- **What stays stock.** The IDE's analysis server; `dart analyze` for `tool/mcgen` (gate 6), and, to add, `tool/gen` and `tool/loc`; and the e2e journeys and fixture scripts until they have targets (question 4, difference 2).
+## Question 6: what "replace" needs in practice (done in step 2)
+- **One command:** `tool/analyze.sh` lints what the change since the merge base affects (as CI gate 3), `--all` for everything, `--stock` for `flutter analyze`; one line per diagnostic (`path:line:col  severity  rule  message`), a summary, exit 1 on any.
+- **Exit status:** any diagnostic fails, as `flutter analyze` (fatal infos on by default).
+- **What stays stock:** the IDE's analysis server; `dart analyze` for `tool/mcgen`, `tool/gen` and `tool/loc` (gate 6).
 
 ## Question 7: what upstream is changing (read from `main` at `b0156a9c`, 2026-12-12; not released)
 24 `perf(analyze)` / `feat(analyze)` commits after `rules_dart-v0.44.0`, measured upstream on a generated 61k-file workspace whose biggest package has 20,000 files. Ours are small: 144 packages, none near 1,024 files. What each does, and whether it reaches a cost we have:
@@ -132,40 +137,34 @@ Stock re-analyses the whole root after every edit, against its cache: its edit s
 | `6e49d21a` format skips files already found formatted | | `DartFormat` on every edit of a target | yes |
 
 **To try at the next bump** (each a `.bazelrc` line, measured as an arm against the default):
-`--worker_extra_flag=DartAnalyze=--analysis-cache-dir=<abs dir>` and the same for `DartAnalyzerSummary` (null after restart, E01-E04); `--worker_extra_flag=DartAnalyze=--analysis-fine-dependencies` (E04); and the worker count (arm W, below), which none of this changes.
-
-## Timed results (the TL's windows, quiet machine, mains power)
-<!-- TL-TIMED: window 1a (clean B4 arms D and T; stock SD clean and warm, SF warm): table goes here -->
-<!-- TL-TIMED: window 1b (clean B4 arms W and A): table goes here -->
-<!-- TL-TIMED: window 2 (series:B4: N, NR, E01-E04, E07, E13, E30, E31; resident): table goes here -->
-<!-- TL-TIMED: window 3 (stockseries:SD): table goes here -->
-<!-- TL-TIMED: window 4 (series:B4:T): table goes here -->
-<!-- TL-TIMED: window 5 (stock SF: no links, live links, live links + excludes): table goes here -->
-<!-- TL-TIMED: window 6 (A/B of T-0094 OPT 3 on lint: 1fa40102 against 2193b121): table goes here -->
+`--worker_extra_flag=DartAnalyze=--analysis-cache-dir=<abs dir>` and the same for `DartAnalyzerSummary` (null after restart, E01-E04); `--worker_extra_flag=DartAnalyze=--analysis-fine-dependencies` (E04). Not the worker count (arm W, question 1).
 
 ## What is ours to do, what is upstream's (state after T-0097 step 2)
+Evidence of the validation: `documents/evidence/T-0097/s2-*.md`.
+
 | Gap | Whose | State after step 2 | Validated |
 |---|---|---|---|
-| `flutter analyze` reads the output base through the `bazel-*` links | ours | **closed**: the root options file excludes `bazel-*`, `bazel-*/**` and `documents/**` (`0c14fee0`) | parity run (Bazel unchanged) and counts run (10.1 → 1.7 GiB); timed in window 5 |
-| A lint build is half a full build | ours | **closed**: `--config=lint` asks for `dart_analyze,dart_format` only; `--config=lint_all` (the old meaning) for CI gate 3 and the TL merge gate, the repository's only `build //...` (`a828ce1b`) | rc lines and callers by `tool/test/ci_infra_test.sh`; the seeded control `tool/checks/T-0097-S2_lint_configs.sh` **waits for a build** |
-| No developer command beside `flutter analyze` | ours | **closed**: `tool/analyze.sh` (affected targets by default, `--all`, `--stock`; one line per diagnostic; exit 1 on any) (`b1b22df1`) | stubs (`tool/test/analyze_test.sh`, 16 cases); row 8 of the S2 control **waits for a build** |
-| Files in no target are not analysed (266) | ours | **closed**: the 27 e2e journeys and 2 drivers are sources of a `manual` flutter_test checked by `dart_analysis_test` (app and sandbox); the 9 fixture scripts are sources of their package's contract test, their 3 lints fixed; the rest (standalone tool packages, evidence, fixtures, vendored code, 2 spike negative fixtures: 303 files) is allow-listed with reasons; CI gate 17 and a TL merge gate fail on any new unlisted file (`3fccc9b2`, `2580ecd6`, `be149121`) | verdict logic by stubs (8 cases); **the new targets and gate 17's first real run wait for a build** |
-| `tool/gen` and `tool/loc` analysed by no gate | ours | **closed**: `dart analyze --fatal-infos` in CI gate 6 and the TL merge gates (`89270673`) | both reported 0 issues in the parity run (with `pub get`); the gate itself **waits for a run** |
-| Package-level options files ignored by Bazel (19) | ours | **closed**: 13 deleted (12 only included the shared rules; `mc_feature_flow`'s also excluded the untracked `build/`); the 7 left are the three standalone tool packages' (exempt), the shared ruleset (exempt), vendored `flow_builder`'s (exempt) and two (`utility/mc_analysis`, `tool/mc_arch_check`) whose only exclude the root covers; a check in gate 16 and the TL gates fails on any line the root does not say (`99c11eb4`) | stubs and the committed tree (4 cases); the stock/IDE effect is argued below, its run **waits** |
+| `flutter analyze` reads the output base through the `bazel-*` links | ours | **closed**: the root options file excludes `bazel-*`, `bazel-*/**` and `documents/**` (`0c14fee0`) | Bazel's findings identical on the seeded tree (every `DartAnalyze` re-runs once); window 5: 227 s / 9.4 GiB → 7.2 s / 0.95 GiB with the links present |
+| A lint build is half a full build | ours | **closed**: `--config=lint` asks for `dart_analyze,dart_format` only; `--config=lint_all` (the old meaning) for CI gate 3 and the TL merge gate, the repository's only `build //...` (`a828ce1b`) | `s2-lint-configs.md` (8 rows: no first-party kernel under `lint`; seeds fail `lint`, `lint_all` and `test --config=lint`; `test --config=lint` runs the tests); `s2-opt1.md`, `s2-t0081-gates.md` (gate 3 through `ci.sh`) pass |
+| No developer command beside `flutter analyze` | ours | **closed**: `tool/analyze.sh` (`b1b22df1`) | stub tests (16); row 8 of the lint-config control; a real edit (`s2-stock-format-gate6-analyze.md`) |
+| Files in no target are not analysed (266) | ours | **closed**: the 27 e2e journeys and 2 drivers are sources of a `manual` flutter_test checked by `dart_analysis_test` (app and sandbox); the 9 fixture scripts are sources of their package's contract test, their 3 lints fixed; 303 files allow-listed with reasons (standalone tool packages, evidence, fixtures, vendored code, 2 spike negative fixtures); CI gate 17 and a TL merge gate (`3fccc9b2`, `2580ecd6`, `be149121`) | the new targets build and the 11 tests pass; gate 17's first run: 5,223 files, 4,920 analysed, 303 allow-listed, 0 problems (`s2-gate17.md`) |
+| `tool/gen` and `tool/loc` analysed by no gate | ours | **closed**: `dart analyze --fatal-infos` in CI gate 6 and the TL merge gates (`89270673`) | gate 6 passes |
+| Package-level options files ignored by Bazel (19) | ours | **closed**: 13 deleted; the 7 left are the three standalone tool packages', the shared ruleset, vendored `flow_builder`'s (all exempt) and two whose only exclude the root covers; a check in gate 16 and the TL gates (`99c11eb4`) | `flutter analyze` before and after the deletions: identical (4 diagnostics each); the format gate passes and changes nothing |
 | pubspecs not analysed | accepted | the only diagnostics are two `asset_does_not_exist` for a Bazel-generated asset | — |
-| Lints in committed `*.g.dart` reported despite the shared ruleset's exclude | upstream | **filed** as Mivr/ai_rules_dart#238 (U-0013); no effect today | repro on the release archive |
-| 268 analyses from source because of the split test packages (97 % of the time) | upstream | **filed** as Mivr/ai_rules_dart#237 (U-0014); merging the packages back would undo OPT 3 | repro on the release archive; window 6 measures the cost |
+| Lints in committed `*.g.dart` reported despite the shared ruleset's exclude | upstream | **filed** as #238 (U-0013); open, marked stuck upstream; our answer to their question in step 3 | repro on the release archive |
+| 268 analyses from source because of the split test packages (97 % of the time) | upstream | **filed** as #237 (U-0014); **fixed on upstream `main` by #242** (opt-in `//dart:analyzer_split_summaries`), unreleased; backport as a queue patch and window 7 in step 3 | window 6: 7× clean, 67× and 196× after body edits |
 | Analyzer version drift (pinned 14.5.0 against the SDK's) | upstream, watched | rerun `tool/checks/T-0097-AC2_analyzer_parity.sh` at every rules or Flutter bump | no difference today |
-| Analysis parallelism (Bazel's 4 workers per mnemonic) | ours, after timing | arm W in window 1b; one `.bazelrc` line if it pays for its memory | counts only |
+| Analysis parallelism | ours | **leave the default** (4 per mnemonic): arm W is 2.3× slower | windows 1a, 1b |
 
-**Why deleting the 13 options files changes nothing for the stock analyzer and the IDE (argued; the run waits).** For a file in those packages the analyzer now takes the nearest options file, the root's: the same `include: package:mc_analysis/analysis_options.yaml`, plus the root's excludes (`bazel-*`, `documents/**`, `**/test/fixtures/**`: none of those packages has such a path) and the root's `formatter: trailing_commas: preserve`. The analyzer settings are identical. The formatter setting is new for the IDE and the format gate in those packages, but the Bazel format check already formats them with it (it reads only the root file) and passes, and the format gate passes without it: every file is a fixed point of both, so no file changes. `mc_feature_flow`'s extra `build/**` exclude covered only untracked `flutter build` output. F-0021 had already recommended no per-package files (`flutter pub get` rewrites a Flutter package's own file).
+**Why deleting the 13 options files changes nothing for the stock analyzer and the IDE.** For a file in those packages the analyzer now takes the nearest options file, the root's: the same `include: package:mc_analysis/analysis_options.yaml`, plus the root's excludes (`bazel-*`, `documents/**`, `**/test/fixtures/**`: none of those packages has such a path) and the root's `formatter: trailing_commas: preserve`. The analyzer settings are identical. The formatter setting is new for the IDE and the format gate in those packages, but the Bazel format check already formats them with it (it reads only the root file) and passes, and the format gate passes without it: every file is a fixed point of both, so no file changes. Measured: `flutter analyze` before and after the deletions gives the same 4 diagnostics, and the format gate passes and changes nothing. `mc_feature_flow`'s extra `build/**` exclude covered only untracked `flutter build` output. F-0021 had already recommended no per-package files (`flutter pub get` rewrites a Flutter package's own file).
 
 ## Recommendation
-**Replace `flutter analyze` with the Bazel lint build as the check of record, yes; as the developer's everyday command, not before three fixes.**
-- **Already true:** CI gate 3 and the merge gate's lint step are the Bazel analyzer, and it is the same check as `flutter analyze` on every file it covers (question 4).
-- **Ours, before a developer is told to stop running `flutter analyze`** (all three done in T-0097 step 2, see the table above; validation waits for a build):
-  1. **Cover what Bazel does not see:** a target or `dart_analysis_test` for `app/*/integration_test` and the `utility/mc_fixtures_*/tool` scripts; `dart analyze` of `tool/gen` and `tool/loc` in gate 6; a check that every tracked `.dart` file is in a target or on a short allow-list; one options file (list them all in `//:analysis_config`, or delete the 12 that add nothing).
-  2. **A lint-only command:** `build:lint` adds its groups to `default`, so `bazel build --config=lint //...` also compiles and links every kernel (half of its spawns; arm A measures the alternative). A `tool/analyze.sh` that runs `--output_groups=dart_analyze,dart_format` (affected targets by default, as gate 3 on branches) and prints `file:line:col - message - rule` lines as the analyzer already does.
-  3. **Keep `flutter analyze` honest in the meantime:** the root excludes (`0c14fee0`) make a developer's `flutter analyze` read the workspace instead of the output base (question 3).
-- **The rules':** U-0014 (a split package turns off summaries: 97 % of the analysis time) is the change that decides whether the Bazel check is *faster* than `flutter analyze` after an edit; U-0013 (included excludes ignored) decides whether it can be stricter than the stock one on generated code. The analyzer-version drift is watched by rerunning the parity check at every bump.
-- **What stays stock:** the IDE's analysis server (live diagnostics; Bazel cannot replace it), and `dart analyze` for the standalone tool packages (gate 6).
+- **The check of record stays the Bazel lint build** (CI gate 3, the merge gate's lint step, now `--config=lint_all`). On every file a target lists it is the same check as `flutter analyze` (question 4), and step 2 made every tracked `.dart` file either such a file or an explained exception (gate 17).
+- **The stock analyzer is not the problem it seemed.** Without the `bazel-*` links it checks the whole root in 9 to 17 s and 1.5 to 2 GiB, and in 3.9 s and 0.55 GiB after any edit. The memory and time the PO saw came from the links (227 s, 9.4 GiB); the root excludes remove that for everyone.
+- **Developers should not drop `flutter analyze` yet.** After a body edit it answers in 3.9 s where the Bazel lint takes 60 s (leaf) to 378 s (core). Before the test packages were split the Bazel lint answered the same edits in 0.8 s and 1.8 s, faster than `dart analyze`. What must be true before developers drop it:
+  1. **The summary fix is in our pin:** #242 (upstream `main`, unreleased) as a temporary queue patch (T-0097 step 3) or the next release. Window 7 times it; the bar is a Bazel lint after a leaf or core body edit below `dart analyze`'s 3.9 s, as before the split.
+  2. **`tool/analyze.sh` is the command** (step 2): the checks only, over what the change affects, `flutter analyze`'s output shape and exit status.
+  3. **The gaps stay closed:** gate 17 (every `.dart` file analysed or allow-listed), the options-file check (gate 16), gate 6 for the standalone tool packages, and the parity check rerun at every rules or Flutter bump (the analyzer-version drift).
+- **Until then:** run `flutter analyze` (or `tool/analyze.sh --stock`) while editing; the gates run the Bazel check.
+- **Do not raise the analyzer worker count** (arm W: 2.3× slower, 5.3× the CPU, 1.6× the memory). `budget16` (arm T) remains the low-memory option at 59 % more time.
+- **What stays stock regardless:** the IDE's analysis server (live diagnostics; Bazel cannot replace it), and `dart analyze` of the standalone tool packages (gate 6).
