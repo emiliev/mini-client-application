@@ -1,4 +1,0 @@
-analyzer:
-  exclude:
-    - build/**
-include: package:mc_analysis/analysis_options.yaml

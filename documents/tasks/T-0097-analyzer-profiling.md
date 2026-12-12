@@ -48,3 +48,76 @@
 
 ## Log
 - 2026-12-12: Created and dispatched (TL).
+- 2026-12-12 (Engineer): harness and parity check committed (`c8e91713`): `run_matrix.py` measures the stock analyzer with the same `measure()`, sampler, class table and record shape as B4 (cells `stock:*`, `stockseries:*`, `series:B4:T`, resident snapshots after B4's clean build and edits); edits E30 (test file) and E31 (introduces a lint; B4 exits 1 by design); `tool/checks/T-0097-AC2_analyzer_parity.sh`. Tests `T-0097-AC1` (11) and `T-0097-AC2` (9).
+- 2026-12-12 (Engineer), **found on a loaded machine (indicative only):** in a checkout with `bazel-*` convenience links in the root, `fvm flutter analyze` walks into the output base: 317,718 issues in 708 s and about 7.4 GB resident, against 4,868 issues (all outside the Bazel targets) in 51 s without the links. Every developer checkout and fleet worktree has those links. To be measured as `stock:SF:warm:links`.
+- 2026-12-12 (Engineer): the counts run and the parity run stopped at 09:02: the Mac went on battery (28 %), and the runner refuses builds under 30 %. They resume on mains power.
+
+- 2026-12-12 (Engineer), TL decisions of 09:29 applied: parity run and counts run on mains power from 09:54 (one script; T-0096 loaded the machine, so no timing here is a result). Parity: [`evidence/T-0097/parity.md`](../evidence/T-0097/parity.md); the same check on every file both analyse; the four differences and U-0013 in F-0100. Root excludes (`bazel-*`, `bazel-*/**`, `documents/**`) committed as `0c14fee0`: Bazel's diagnostics identical on the seeded tree, every `DartAnalyze` re-runs once; with live `bazel-*` links `flutter analyze` drops from 312,964 issues and 10.1 GiB to 114 issues and 1.7 GiB. Parallelism: Bazel's default of 4 workers per mnemonic (8 analyzer processes; 21 in arm W, peak 7.8 → 14.1 GiB). Found: 268 of 717 analyses run from source because the test packages are split (97 % of the analysis time; U-0014); a lint build is half a full build (arm A: 4,696 → 2,318 spawns). Counts: [`evidence/T-0097/counts2.md`](../evidence/T-0097/counts2.md), [`counts3.md`](../evidence/T-0097/counts3.md). Finding: F-0100.
+
+### Timed invocations for the TL (T-0097-AC3)
+From a dedicated worktree at this branch's HEAD (the harness), building a private clone of `origin/main` (the product); quiet machine, mains power, no other Bazel server. Each window fits the 2-hour cap of a background job; run them in this order, any day:
+```
+# A clean lint build now takes about 7 minutes (418 s for arm A on a nearly quiet machine, indicative;
+# F-0100), not the 68 s of F-0089: the estimates below assume that; split a window if it nears 2 hours.
+# Window 1a (about 60 min): question 1, the full check: B4 clean in arms D and T; stock clean and warm.
+python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-full --tree origin/main \
+  --cells clean:B4:D clean:B4:T stock:SD:clean stock:SD:warm stock:SF:warm
+# Window 1b (about 50 min): arms W (14 analyzer workers per mnemonic instead of Bazel's 4) and A (the
+# analysis and format groups only, no kernels).
+python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-arms --tree origin/main \
+  --cells clean:B4:W clean:B4:A
+# Window 2 (about 100 min): questions 1 and 2 on a warm server: N x5, NR x3, E01-E04, E07, E13, E30, E31 x5 each,
+# and what stays resident (records B4-D-resident-after-*).
+python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-series --tree origin/main --cells series:B4
+# Window 3 (about 40 min): the stock analyzer after the same edits (warm cache).
+python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-stockseries --tree origin/main --cells stockseries:SD
+# Window 4 (about 50 min): arm T series.
+python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-armT --tree origin/main --cells series:B4:T
+# Window 5 (about 40 min): a developer's checkout, on the tree BEFORE the root excludes (2f5c6e5c, the
+# commit before "Exclude the bazel-* links ..."): no links, live links, live links with the exclude.
+python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-links --tree 2f5c6e5c \
+  --cells stock:SF:warm stock:SF:warm:links+excluded
+# Window 6 (about 60 min): did T-0094 OPT 3 (the split test packages) make lint slower? (F-0100, U-0014)
+python3 -I tool/perf/run_matrix.py ab --run-id $(date +%Y%m%dT%H%M)-T0097-opt3 --base 1fa40102 --head 2193b121 \
+  --builds B4 --edits E01 E03 --pairs 4 --clean B4:D --clean-pairs 2 --no-control
+```
+Every record lands in `tool/perf/perf-out/<run-id>/results.jsonl`; stock records have `build` SF or SD and `issues`.
+
+### Step 2 (TL decisions of 2026-12-12 afternoon): edits done, validation waiting for the TL's go
+- 2026-12-12 (Engineer): `ff882016` filed.md for U-0013 (#238) and U-0014 (#237); `a828ce1b` lint = the checks only, lint_all for gate 3 and the TL lint step; `b1b22df1` tool/analyze.sh; `3fccc9b2` the 3 fixture-script lints fixed; `2580ecd6` targets for the e2e journeys and the fixture scripts; `89270673` tool/gen and tool/loc in gate 6; `be149121` gate 17 (every .dart file analysed or allow-listed); `99c11eb4` 13 package-level options files deleted, a check for the rest; F-0100 section and placeholders. Tests without Bazel pass: `tool/test/ci_infra_test.sh` (36), `tool/test/analyze_test.sh` (16), `tool/test/dart_files_in_targets_test.sh` (8), `tool/test/options_files_test.sh` (4), `tool/perf/tests` T-0097 (29).
+
+Commands to run once the timed windows are done, in this order (own output base; nothing timed):
+```
+OB=/tmp/mc-ob-T-0097-engineer-s2
+# 1. the new targets build and the aspect accepts them (e2e_sources is manual: name it; the contract tests with the scripts)
+tool/bazelw --output_base=$OB build --lockfile_mode=error --config=lint //app/mini_client:e2e_sources //app/sandbox/universe_sandbox:e2e_sources \
+  //utility/mc_fixtures_characters:provider_contract_test //utility/mc_fixtures_media:media_contract_test
+tool/bazelw --output_base=$OB test --lockfile_mode=error //app/mini_client:e2e_sources_analysis_test //app/sandbox/universe_sandbox:e2e_sources_analysis_test \
+  //utility/mc_fixtures_characters:provider_contract_test //utility/mc_fixtures_comics:provider_contract_test \
+  //utility/mc_fixtures_commerce:provider_contract_test //utility/mc_fixtures_discovery:provider_contract_test \
+  //utility/mc_fixtures_editorial:provider_contract_test //utility/mc_fixtures_identity:provider_contract_test \
+  //utility/mc_fixtures_library:provider_contract_test //utility/mc_fixtures_platform:provider_contract_test //utility/mc_fixtures_media:media_contract_test
+# 2. gate 17's first real run (expect 0 problems; fix the allow-list or add targets for anything it names)
+MC_BAZEL_STARTUP=--output_base=$OB tool/checks/T-0097-S3_dart_files_in_targets.sh --out documents/evidence/T-0097/s2-dart-files.md
+# 3. the lint configs and tool/analyze.sh against seeds (lint, lint_all, test --config=lint; 8 rows)
+tool/checks/T-0097-S2_lint_configs.sh --out documents/evidence/T-0097/s2-lint-configs.md
+# 4. the older seeded controls of the lint gate, through ci.sh's gate 3 (now lint_all)
+tool/checks/T-0094-OPT1_lint_catches_seeds.sh --out documents/evidence/T-0097/s2-opt1.md
+tool/checks/T-0081-AC5_gates_3_10_11.sh --out documents/evidence/T-0097/s2-t0081-gates.md
+# 5. the deleted options files change nothing: stock analysis and format before (2f5c6e5c) and after (HEAD), on clones
+#    (fvm flutter pub get --offline in each; tool/analyze.sh --stock in each; diff the diagnostic lines; tool/checks/lib/format_gate.sh in the HEAD clone)
+# 6. gate 6 as CI runs it (tool/gen and tool/loc analysed), then the parity check again on HEAD (S20o now writes a new options file)
+tool/ci/ci.sh --only 6
+tool/checks/T-0097-AC2_analyzer_parity.sh --out documents/evidence/T-0097/parity-s2.md --json documents/evidence/T-0097/parity-s2.json
+# 7. the TL merge gates
+tool/checks/tl_merge_gates.sh /tmp/mc-T-0097-gates
+```
+- 2026-12-12 evening (Engineer), **step 2 validated** on mains power, nothing else running; evidence `documents/evidence/T-0097/s2-*` and `parity-s2.md`:
+  - the new targets build; `e2e_sources_analysis_test` (app, sandbox) and the 9 contract tests with the scripts pass; **gate 17's first run**: 5,223 tracked .dart files, 4,920 analysed, 303 allow-listed, 0 problems;
+  - `T-0097-S2_lint_configs.sh` PASS (8 rows; its first run failed row 1 because the rules build their own tools as kernels under external labels: the row now counts first-party kernels, `648c77c4`); `T-0094-OPT1` PASS; `T-0081-AC5_gates_3_10_11` PASS (14 rows, gate 3 through `lint_all`);
+  - `flutter analyze` before (`be149121`) and after the options-file deletions: identical (4 diagnostics); the format gate passes and changes nothing; gate 6 passes with tool/gen and tool/loc; `tool/analyze.sh --base HEAD` on a real one-lint edit: exit 1, one line, 242 affected targets;
+  - parity on HEAD: the same 22 seed verdicts; the unseeded tree's stock-only diagnostics are 4 (the vendored `flow_builder` and the generated asset), the fixture-script lints gone;
+  - `tool/checks/tl_merge_gates.sh`: **RESULT: ALL GATES PASSED** (29 gates), 0 dirty files; `tool/ci/ci.sh` and `tool/ci/ci.sh --affected`: 17 of 17 PASS each, 0 dirty files.
+  - Gotcha: the first gate run failed `ci_infra` (two SIGINT cases of the T-0081 gen.sh test) because the script was started with `nohup … &`: a background job starts with SIGINT ignored, and a non-interactive shell cannot un-ignore it, so the test's SIGINT never reached `gen.sh`. Rerun with SIGINT restored to the default (a `python3` exec wrapper): all pass. Not a defect of the test or the script; a way to run them that cannot pass.
+- F-0100 rewritten from the TL's timed windows (summary, questions 1, 2, 3, 5, the table of ours and upstream's, the recommendation); `timed-summary.md` and `timed-records.tsv` in the evidence. Arm W: the counts show the same 717 and 348 analyzer actions in arms D and W (no duplicated work); the summed DartAnalyze action time was 2.5× and the analyzer CPU 4.4× (timed 5.3×): each action costs more under 28 analyzer processes; the mechanism (contention, or the VM's collector threads) is a guess.
+- 2026-12-12 night (Engineer), **review fix round** (TL `/code-review` of `5ef635bd`), on branch `fleet/T-0097-analyzer-profiling-s2fix` from `5ef635bd` (step 3's commits are on the task branch after `5ef635bd` and are not in it): `--config=lint` keeps its meaning (the checks plus everything `//...` builds) for gate 3, the TL gates and every other caller; the checks alone are `--config=analyze` (`tool/analyze.sh`); `lint_all` is gone. `tool/analyze.sh` adds the `manual` targets of the selected `dart_analysis_test`s (the e2e journeys), keeps workspace paths of files to format, prints the other build errors and keeps the log when the analysis is incomplete, takes target patterns, leaves no temporary directory; gate 17 says per file which commands cover it; the options check fails on a package file without the shared include; `**/build/**` joins the root excludes; arm A's bounds drop the kernel groups. Validated on `fbcf55fd` (SIGINT at its default): S2 control 9/9 (row 9: a lint in an e2e journey makes `tool/analyze.sh` exit 1), OPT1, T-0081 gates 3/10/11, gate 17 (4,920 analysed, 29 of them only through a dart_analysis_test, 303 allow-listed, 0 problems), **tl_merge_gates.sh ALL GATES PASSED (29), 0 dirty files**, `ci.sh` and `ci.sh --affected` 17/17, 0 dirty files. Evidence: `s2-*` (replaced).

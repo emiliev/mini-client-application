@@ -178,8 +178,11 @@ class PngText:
 
 class Edit:
     def __init__(self, eid, desc, path, transforms, builds, expected, probe="", regen=(),
-                 moved_from=()):
+                 moved_from=(), fails=()):
         self.id = eid
+        # T-0097: build kinds whose build this edit makes fail by design (E31 introduces a lint,
+        # so the lint build exits 1); the runner requires that exit code instead of 0.
+        self.fails = tuple(fails)
         self.desc = desc
         self.path = path  # repo-relative
         # T-0094 OPT 3: where the file was before a move, so a tree from before the move is edited
@@ -438,7 +441,51 @@ def _corpus():
         {"test": test, "lint": _lint(test)},
         probe="BDD shim granularity", regen=[F_DIR])
     _t0094(E)
+    _t0097(E)
     return E
+
+
+def _t0097(E):
+    """T-0097 (question 2): the edits B4 lacked: one test file, and one edit that introduces a lint.
+    Both are also edits of the stock analyzer's series (run_matrix.STOCK_EDITS)."""
+    # E30: a test file's body. The engine's unit test (`:engine_test`, a pure-Dart test of the
+    # engine library): its own kernel, analysis and format re-run, nothing else depends on it.
+    # Its import check and format are not written as terms: P-132 (b)'s form for them names the
+    # non-test owners of a file, and a test file has none (no bounds file holds E30).
+    src = fsrc("test/unit/trivia_engine_test.dart")
+    own_test = direct_tests(src)
+    lo = [("K", own_test), ("Az", own_test), ("L", own_test), ("TR", own_test)]
+    test = {"lo": lo, "hi": lo + [("LT", own_test)]}
+    E["E30"] = Edit(
+        "E30", "test file body", F_DIR + "/test/unit/trivia_engine_test.dart",
+        [Insert("void main() {\n", "  assert('mc-perf E30 v{k}'.isNotEmpty);\n")],
+        ["B3", "B4"], {"test": test, "lint": _lint(test)}, probe="a test edit re-checks one target")
+    # E31: E01's place, with one info-level lint (`unnecessary_parenthesis`) in the statement. The
+    # lint build fails on it (any diagnostic fails, down to an info): its builds exit 1 by design.
+    src = fsrc("lib/src/presentation/bloc/trivia_play_bloc.dart")
+    lint = {"lo": _own(src), "hi": _own(src)}
+    E["E31"] = Edit(
+        "E31", "introduces a lint", F_DIR + "/lib/src/presentation/bloc/trivia_play_bloc.dart",
+        [Replace("    _due?.cancel();\n    return super.close();\n",
+                 "    _due?.cancel();\n    assert(('mc-perf E31 v{k}').isNotEmpty);\n"
+                 "    return super.close();\n")],
+        ["B4"], {"lint": lint}, probe="a failing lint build after one edit", fails=["B4"])
+
+
+# T-0097: what arm A (`--output_groups=dart_analyze,dart_format`, i.e. `--config=analyze`) does not run of B4.
+NOT_UNDER_ANALYZE = ("DartKernel", "DartKernelLink", "FlutterExtractLibraryTags", "TestRunner")
+
+
+def analyze_only(bounds):
+    """B4's resolved bounds ({"lo": [[m, l]…], "hi": …}) without the kernel, link, tag and test pairs: the
+    bounds of the checks-only build (arm A)."""
+    return {k: [p for p in v if p[0] not in NOT_UNDER_ANALYZE] for k, v in bounds.items() if k in ("lo", "hi")}
+
+
+def expected_exit(edit, build):
+    """The exit code a build of kind `build` must have with `edit` applied: 1 (Bazel's build
+    failure) when the edit breaks that build by design (E31 in B4), else 0."""
+    return 1 if build in getattr(edit, "fails", ()) else 0
 
 
 def _test_only(src, lo_extra=()):

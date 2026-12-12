@@ -44,7 +44,12 @@ flutter_test(
     package_name = "mc_fixtures_characters",
     language_version = _LANG,
     size = "small",
-    srcs = ["test/contract/snapshot_cases.dart"],
+    # T-0097: the snapshot writer (`fvm dart run …/tool/update_snapshots.dart`) is a source here only so
+    # that the analysis checks it (tool/checks/T-0097-S3_dart_files_in_targets.sh); the test never runs it.
+    srcs = [
+        "test/contract/snapshot_cases.dart",
+        "tool/update_snapshots.dart",
+    ],
     data = glob(["test/contract/snapshots/*.json"]) + [
         "CONTRACT.md",
         "fixtures/routes.json",

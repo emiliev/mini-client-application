@@ -60,10 +60,18 @@ run no_generator env "MC_BAZEL_STARTUP=--output_base=$OB" tool/checks/T-0091-AC3
 run dart_matches_flutter env "MC_BAZEL_STARTUP=--output_base=$OB" tool/checks/T-0093-AC3_dart_matches_flutter.sh
 # T-0095 (U-0007, queue patch ai_rules_flutter/0001): one FlutterAssets for every test that bundles nothing of its own.
 run one_test_asset_tree env "MC_BAZEL_STARTUP=--output_base=$OB" tool/checks/T-0095-AC1_one_test_asset_tree.sh
+# T-0097: every tracked .dart file is checked by the Bazel analyzer or allow-listed with a reason.
+run dart_files_in_targets env "MC_BAZEL_STARTUP=--output_base=$OB" tool/checks/T-0097-S3_dart_files_in_targets.sh
 run mcgen_gates tool/checks/T-0065-AC5_gates.sh
 run ci_infra tool/test/ci_infra_test.sh
+run analyze_sh tool/test/analyze_test.sh
+run dart_files_test tool/test/dart_files_in_targets_test.sh
+run options_files tool/test/options_files_test.sh
 run perf_unittest bash -c "cd '$ROOT/tool/perf' && python3 -I -m unittest discover -s tests"
 run loc_tests bash -c "cd '$ROOT/tool/loc' && fvm dart test"
+# T-0097: tool/gen and tool/loc are standalone packages the Bazel analyzer never sees (as CI gate 6).
+run gen_analyze bash -c "cd '$ROOT/tool/gen' && fvm dart pub get --offline && fvm dart analyze --fatal-infos"
+run loc_analyze bash -c "cd '$ROOT/tool/loc' && fvm dart pub get --offline && fvm dart analyze --fatal-infos"
 run wire mcgen wire --check
 run buildgen mcgen buildgen --check
 run checkall mcgen check --all

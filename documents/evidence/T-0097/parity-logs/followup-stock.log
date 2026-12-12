@@ -1,0 +1,9 @@
+$ fvm flutter analyze --no-pub utility/mc_formatters feature/characters/characters_list
+# exit 1, 11.5 s (untimed: not a measurement)
+Analyzing 2 items...                                            
+
+warning • Unused import: 'package:intl/intl.dart'. Try removing the import directive • utility/mc_formatters/lib/src/money.dart:1:8 • unused_import
+   info • Place 'dart:' imports before other imports. Try sorting the directives • utility/mc_formatters/lib/src/money.dart:2:1 • directives_ordering
+warning • Unused import: 'dart:collection'. Try removing the import directive • utility/mc_formatters/lib/src/money.dart:2:8 • unused_import
+
+3 issues found. (ran in 8.8s)

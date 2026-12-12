@@ -1,0 +1,8 @@
+$ /tmp/mc-T-0097-parity-z5dnd6u4/src/tool/bazelw --output_base=/tmp/mc-ob-T-0097-engineer-parity-43016 build --lockfile_mode=error --disk_cache= --symlink_prefix=/ --config=lint --keep_going --color=no --curses=no //...
+# exit 0, 1079.1 s (untimed: not a measurement)
+Computing main repo mapping: 
+
+INFO: Found 901 targets...
+INFO: Elapsed time: 1078.954s, Critical Path: 113.79s
+INFO: 9334 processes: 4638 internal, 1294 darwin-sandbox, 389 local, 3013 worker.
+INFO: Build completed successfully, 9334 total actions

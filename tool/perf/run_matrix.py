@@ -18,6 +18,15 @@ Cell groups (`--cells`):
   e16:B1, e16:B3          E16 control: apply E01, build, revert, build with a private disk cache
   clean:B1:D …            fresh server, fresh output base, no disk cache, ×3
   o1                      two clones at different paths share a fresh disk cache; B1 and B3 clean
+  series:B4:T             (T-0097) a series in arm T; B4's series records what stays resident
+                          after the clean build and after the edits (`…-resident-after-*`)
+  stock:SD:clean          (T-0097) the stock analyzer beside B4: `dart analyze` with a fresh cache
+  stock:SD:warm, stock:SF:warm   … with a warm cache (SF: `flutter analyze`, the user's cache)
+  stock:SF:warm:links     … with live `bazel-*` links in the root, as in a developer's checkout
+  stock:SF:warm:links+excluded  … then again with `bazel-*/**` excluded in the root options
+  clean:B4:W              (T-0097) arm W: 14 analyzer workers per mnemonic instead of 4
+  clean:B4:A              (T-0097) arm A: the analysis and format groups only, no default outputs
+  stockseries:SD|SF       … N ×5, then E01-E04, E30, E31 (warm-up + measured variants)
 
 Every Bazel call goes through tool/bazelw with its own output base under /tmp/mc-perf-T-0082-*, and
 every server is shut down (KD-4). Each measured build records: client wall time; CPU (wait4 rusage of
@@ -57,9 +66,21 @@ BUILDS = {
     "B2": ("build", ["--config=device", "//app/mini_client:__mini_client_ios_app_framework"]),
     "B3": ("test", ["--build_tests_only", "--test_tag_filters=-ios_integration,-app", "//..."]),
     "B4": ("build", ["--config=lint", "//..."]),
+    # B4 is the full lint build (the checks plus every default output) on every tree. Arm A is the checks
+    # only, what `--config=analyze` asks for since T-0097 (it cannot be named here: the two configs would
+    # attach the aspect twice); its bounds are B4's without the kernel groups (edits.analyze_only).
 }
 # Arm T: tool/bazelw --budget16 adds exactly these (plan 04 §3.3).
-ARMS = {"D": ([], []), "T": (["--host_jvm_args=-Xmx3g"], ["--config=budget16"])}
+ARMS = {"D": ([], []), "T": (["--host_jvm_args=-Xmx3g"], ["--config=budget16"]),
+        # T-0097 (question 5): Bazel starts at most 4 persistent workers per mnemonic
+        # (--worker_max_instances, default 4) and .bazelrc sets nothing for the analyzer in arm D,
+        # so a lint build runs at most 4 DartAnalyze and 4 DartAnalyzerSummary at once. Arm W lifts
+        # both to the core count.
+        "W": ([], ["--worker_max_instances=DartAnalyze=14", "--worker_max_instances=DartAnalyzerSummary=14"]),
+        # T-0097: `--config=lint` adds its groups to `default` (`+dart_analyze,+dart_format`), so the
+        # lint build also compiles and links every kernel. Arm A asks for the two checks only (a
+        # value without + resets the list; the config's + lines after it add only those two).
+        "A": ([], ["--output_groups=dart_analyze,dart_format"])}
 COMMON = ["--lockfile_mode=error", "--color=no", "--curses=no"]
 SERIES_EDITS = {
     "B1": ["E01", "E02", "E03", "E04", "E07", "E09", "E11"],
@@ -67,7 +88,7 @@ SERIES_EDITS = {
     "B3": ["E01", "E02", "E03", "E04", "E07", "E09", "E11", "E13",
            "E20", "E21", "E22", "E23", "E24", "E25", "E26",  # E20-E26: T-0094's edit matrix
            "E27", "E28", "E29"],  # T-0094 OPT 3: the test container, golden harness, common step
-    "B4": ["E01", "E02", "E03", "E04", "E07", "E13"],
+    "B4": ["E01", "E02", "E03", "E04", "E07", "E13", "E30", "E31"],  # T-0097: E31 last (it fails)
 }
 REPEATS = {"B1": 5, "B2": 3, "B3": 5, "B4": 5}
 NOISE = ("B1", "E01", 10)
@@ -133,9 +154,11 @@ def fresh_dir(d):
     return cand
 
 
-def require_ok(stats, what):
-    """Issue 3: every measured build must exit 0 and (unless bare) leave an exec log."""
-    if stats.get("exit") != 0:
+def require_ok(stats, what, expect_exit=0):
+    """Issue 3: every measured build must exit 0 and (unless bare) leave an exec log. T-0097: an
+    edit that introduces a lint (E31) makes the lint build fail by design: its builds must exit
+    `expect_exit` (1, Bazel's build failure) instead."""
+    if stats.get("exit") != expect_exit:
         raise SeriesFailure("%s exited %s, see %s" % (what, stats.get("exit"),
                                                      os.path.join(stats.get("dir", "?"), "bazel.log")))
     if stats.get("tree_moved"):
@@ -353,32 +376,25 @@ def build_argv(bz, build, arm, d, explain=False, disk_cache=None, extra=(), bare
     return bz.argv(command, COMMON + arm_flags + inst + list(extra) + target_args)
 
 
-def run_build(bz, build, arm, d, perf_lock=None, explain=False, disk_cache=None, classes=None,
-              keep_outputs=False, poll=1.0, bare=False, resident_fn=None):
-    """One measured Bazel invocation. Returns the stats dict (also written to d/stats.json).
-    `bare`: no profile, BEP or exec log (the instrument-overhead control).
-    `resident_fn` (T-0089, the dev-session cell): a callable returning the root pids of a resident
-    load (the task's Simulator and the app). Its tree is sampled on its own (`resident` in the
-    stats: peak, mean, CPU, and the peak of Bazel tree + resident summed per sample); it is neither
-    part of the Bazel tree's numbers nor foreign CPU.
-    If `d` already holds a measurement (a re-run under the same run id), a fresh `d-aN` is used."""
-    d = fresh_dir(d)
-    argv = build_argv(bz, build, arm, d, explain, disk_cache, bare=bare)
+def measure(argv, cwd, d, perf_lock, classes, env=None, log_name="bazel.log", extra_roots=None,
+            poll=1.0, resident_fn=None):
+    """One measured command (T-0097: shared by the Bazel builds and the stock analyzer, so both are
+    measured the same way): the sampler on the client's tree plus `extra_roots()` (the Bazel
+    server), the client's exit timed by a blocking wait4 and its reaped children's CPU, foreign CPU,
+    the perf lock's contamination events, power and the tree's commit before and after.
+    Returns {"stats": the common record, "peaks", "smp"}."""
     power0 = power_state()
     if not power0["ok"]:
         pct = battery_pct()
         if pct is not None and pct < MIN_BATTERY_PCT:
             raise SeriesFailure("battery at %d %% (< %d %%): no more builds on battery" % (
                 pct, MIN_BATTERY_PCT))
-    head0 = git_head(bz.repo)
-    srv = bz.server_pid()
-    cpu_srv0 = tree_cpu(srv) if srv else 0.0
+    head0 = git_head(cwd)
     client = {"pid": None}
 
     def roots():
         r = [client["pid"]] if client["pid"] else []
-        s = bz.server_pid()
-        return r + ([s] if s else [])
+        return r + (list(extra_roots()) if extra_roots else [])
 
     smp = samplermod.Sampler(roots, d, classes=classes, keep_argv=True)
     res = None
@@ -387,12 +403,12 @@ def run_build(bz, build, arm, d, perf_lock=None, explain=False, disk_cache=None,
                                  group="resident", keep_argv=True)
     watch = ForeignCpuWatch(lambda: smp._tree | (res._tree if res else set()))
     ev0 = len(perf_lock.events) if perf_lock else 0
-    log = open(os.path.join(d, "bazel.log"), "w")
+    log = open(os.path.join(d, log_name), "w")
     if res:
         res.start()
     smp.start()
     t0 = time.time()
-    p = subprocess.Popen(argv, cwd=bz.repo, stdout=log, stderr=subprocess.STDOUT, env=bz.env)
+    p = subprocess.Popen(argv, cwd=cwd, stdout=log, stderr=subprocess.STDOUT, env=env)
     client["pid"] = p.pid
     # The client is reaped by a blocking wait4 in its own thread, so its exit is timed exactly
     # (a poll loop quantised the wall time to the poll interval).
@@ -413,29 +429,147 @@ def run_build(bz, build, arm, d, perf_lock=None, explain=False, disk_cache=None,
     ru = done["ru"]
     wall = done["t"] - t0
     log.close()
-    srv_after = bz.server_pid()
-    cpu_srv = (tree_cpu(srv_after) - cpu_srv0) if srv_after else 0.0
     peaks = smp.stop()
     res_stats = resident_stats(smp, res.stop(), res) if res else None
     cpu_client = ru.ru_utime + ru.ru_stime
     cont = (perf_lock.events[ev0:] if perf_lock else []) + watch.events
     power1 = power_state()
-    head1 = git_head(bz.repo)
+    head1 = git_head(cwd)
     if head0 != head1:  # someone moved the tree during the build: never a valid record
         cont = cont + [{"kind": "tree-moved", "before": head0, "after": head1}]
     if perf_lock is not None and not isinstance(perf_lock, SmokeLock) and \
             not (power0["ok"] and power1["ok"]):
         cont = cont + [{"kind": "power", "before": power0, "after": power1}]
-    stats = {"build": build, "arm": arm, "argv": argv, "exit": p.returncode, "wall_s": round(wall, 3),
-             "cpu_s": round(cpu_client + max(cpu_srv, 0.0), 2), "cpu_client_s": round(cpu_client, 2),
-             "cpu_server_s": round(cpu_srv, 2), "contaminated": bool(cont), "contamination": cont,
+    stats = {"argv": argv, "exit": p.returncode, "wall_s": round(wall, 3),
+             "cpu_s": round(cpu_client, 2), "cpu_client_s": round(cpu_client, 2), "cpu_server_s": 0.0,
+             "contaminated": bool(cont), "contamination": cont,
              "helper_cpu_s": {k: round(v, 1) for k, v in watch.helper_cpu.items()},
              "helper_max_cores": dict(watch.helper_max_cores),
-             "sampler_t0": smp._t0, "dir": d, "bare": bare, "tree_commit": head1,
+             "sampler_t0": smp._t0, "dir": d, "tree_commit": head1,
              "tree_moved": [head0, head1] if head0 != head1 else None,
-             "exec_log_present": bare or os.path.exists(os.path.join(d, "exec.json")),
              "resident": res_stats}
-    stats.update(derive(d, peaks, smp, keep_outputs))
+    return {"stats": stats, "peaks": peaks, "smp": smp}
+
+
+# --- the stock analyzer (T-0097) -----------------------------------------------------------------
+# What a developer runs today, measured beside B4 with the same sampler and record shape. Both read
+# the workspace's pub resolution (`.dart_tool/package_config.json`), which `setup_stock` writes.
+#   SF: `flutter analyze`: the flutter tool starts `dart language-server`; its analysis cache is the
+#       user's (~/.dartServer), so every SF build after the first of a machine is warm.
+#   SD: `dart analyze --cache=<dir>`: the same analyzer with a cache the run owns: `clean` gives it a
+#       fresh directory per repeat (nothing cached), the series reuses one (warm).
+STOCK = {"SF": ["fvm", "flutter", "analyze", "--no-pub"], "SD": ["fvm", "dart", "analyze"]}
+STOCK_EDITS = ["E01", "E02", "E03", "E04", "E30", "E31"]  # B4's edits without the regenerating ones
+STOCK_TOOLS = ("tool/gen", "tool/mcgen", "tool/loc")  # standalone packages under the root, pub get'd
+_ISSUE = re.compile(r"^\s*(error|warning|info) (?:•|-) .* (?:•|-) ([a-z0-9_]+)\s*$")
+
+
+def stock_argv(kind, cache_dir=None):
+    if kind not in STOCK:
+        raise SeriesFailure("unknown stock analyzer kind %r (SF or SD)" % kind)
+    argv = list(STOCK[kind])
+    if kind == "SD" and cache_dir:
+        argv.append("--cache=" + cache_dir)
+    return argv
+
+
+def stock_issues(text):
+    """{severity: n} and {code: n} of an analyzer's text output (`flutter analyze` prints `•`,
+    `dart analyze` `-`)."""
+    sev, codes = {"error": 0, "warning": 0, "info": 0}, {}
+    for ln in text.splitlines():
+        m = _ISSUE.match(ln)
+        if m:
+            sev[m.group(1)] += 1
+            codes[m.group(2)] = codes.get(m.group(2), 0) + 1
+    return {"by_severity": sev, "by_code": codes, "total": sum(sev.values())}
+
+
+def derive_samples(peaks, smp):
+    """The sampler's part of a record: tree and class peaks, peak attribution, top processes."""
+    by_class = {k: v["peak_footprint"] for k, v in peaks["by_class"].items()}
+    at_peak = {}
+    t_peak = peaks["tree_peak_footprint_t"]
+    for t, _p, _pp, c, fp, _rss, _cpu in smp.rows:
+        if t == t_peak:
+            at_peak[c] = at_peak.get(c, 0) + fp
+    class_sum, cur = {}, {}
+    for t, _p, _pp, c, fp, _rss, _cpu in smp.rows:
+        cur.setdefault(t, {}).setdefault(c, 0)
+        cur[t][c] += fp
+    for m in cur.values():
+        for c, v in m.items():
+            class_sum[c] = max(class_sum.get(c, 0), v)
+    return {"tree_peak_footprint": peaks["tree_peak_footprint"], "tree_peak_rss": peaks["tree_peak_rss"],
+            "class_peak_footprint": by_class, "class_sum_peak_footprint": class_sum,
+            "at_peak_by_class": at_peak, "top_processes": peaks.get("top_processes", [])[:15],
+            "samples": peaks["samples"]}
+
+
+def run_stock(repo, kind, d, perf_lock=None, cache_dir=None, classes=None, poll=1.0, env=None):
+    """One measured stock-analyzer run in `repo` (T-0097-AC1): the record has B4's shape (`build`
+    is SF or SD, `arm` is "-"), no Bazel fields (spawns, BEP, trace: None), plus `issues`. The
+    analyzer's exit code is recorded, never required: the stock check exits 1 on any issue, and the
+    workspace has issues outside every Bazel target (the T-0097 parity table)."""
+    d = fresh_dir(d)
+    m = measure(stock_argv(kind, cache_dir), repo, d, perf_lock, classes, env=env,
+                log_name="analyze.log", poll=poll)
+    stats = m["stats"]
+    stats.update({"build": kind, "arm": "-", "bare": True, "exec_log_present": True,
+                  "cache_dir": cache_dir, "executed_spawns": None, "spawns": None,
+                  "exec_by_mnemonic": None, "phases_ms": None, "critical_path": None, "bep": {},
+                  "wall_precise_s": stats["wall_s"], "launch_s": 0.0})
+    stats.update(derive_samples(m["peaks"], m["smp"]))
+    with open(os.path.join(d, "analyze.log")) as f:
+        stats["issues"] = stock_issues(f.read())
+    with open(os.path.join(d, "stats.json"), "w") as f:
+        json.dump(stats, f, indent=1, sort_keys=True)
+    return stats
+
+
+def setup_stock(repo, log_dir):
+    """`pub get` (offline) at the workspace root and in the standalone tool packages, so the stock
+    analyzer resolves what a developer's checkout resolves (untimed; recorded)."""
+    out = []
+    for rel, argv in [("", ["fvm", "flutter", "pub", "get", "--offline"])] + \
+            [(t, ["fvm", "dart", "pub", "get", "--offline"]) for t in STOCK_TOOLS]:
+        cwd = os.path.join(repo, rel) if rel else repo
+        if not os.path.isdir(cwd):
+            continue
+        t0 = time.time()
+        p = subprocess.run(argv, cwd=cwd, capture_output=True, text=True, timeout=1800)
+        with open(os.path.join(log_dir, "pub-get-%s.log" % (rel.replace("/", "_") or "root")), "w") as f:
+            f.write((p.stdout or "") + (p.stderr or ""))
+        out.append({"dir": rel or ".", "exit": p.returncode, "s": round(time.time() - t0, 1)})
+        if p.returncode != 0:
+            raise SeriesFailure("`%s` in %s exited %d" % (" ".join(argv), cwd, p.returncode))
+    return out
+
+
+def run_build(bz, build, arm, d, perf_lock=None, explain=False, disk_cache=None, classes=None,
+              keep_outputs=False, poll=1.0, bare=False, resident_fn=None):
+    """One measured Bazel invocation. Returns the stats dict (also written to d/stats.json).
+    `bare`: no profile, BEP or exec log (the instrument-overhead control).
+    `resident_fn` (T-0089, the dev-session cell): a callable returning the root pids of a resident
+    load (the task's Simulator and the app). Its tree is sampled on its own (`resident` in the
+    stats: peak, mean, CPU, and the peak of Bazel tree + resident summed per sample); it is neither
+    part of the Bazel tree's numbers nor foreign CPU.
+    If `d` already holds a measurement (a re-run under the same run id), a fresh `d-aN` is used."""
+    d = fresh_dir(d)
+    argv = build_argv(bz, build, arm, d, explain, disk_cache, bare=bare)
+    srv = bz.server_pid()
+    cpu_srv0 = tree_cpu(srv) if srv else 0.0
+    m = measure(argv, bz.repo, d, perf_lock, classes, env=bz.env, log_name="bazel.log",
+                extra_roots=lambda: [s for s in [bz.server_pid()] if s], poll=poll,
+                resident_fn=resident_fn)
+    srv_after = bz.server_pid()
+    cpu_srv = (tree_cpu(srv_after) - cpu_srv0) if srv_after else 0.0
+    stats = m["stats"]
+    stats.update({"build": build, "arm": arm, "bare": bare,
+                  "cpu_s": round(stats["cpu_client_s"] + max(cpu_srv, 0.0), 2),
+                  "cpu_server_s": round(cpu_srv, 2),
+                  "exec_log_present": bare or os.path.exists(os.path.join(d, "exec.json"))})
+    stats.update(derive(d, m["peaks"], m["smp"], keep_outputs))
     # Issue 1: everything the report needs is fixed in the record at measure time, so a re-run that
     # reuses a cell name can never pair an old record with new raw files.
     bw = ((stats.get("bep") or {}).get("timing_ms") or {}).get("wallTimeInMs")
@@ -490,35 +624,20 @@ def derive(d, peaks, smp, keep_outputs=False):
         with open(os.path.join(d, "spawn_outputs.json"), "w") as f:
             json.dump(ex.pop("outputs", {}), f)  # an empty or missing log has no outputs
     cp = buildstats.critical_path(trace)
-    by_class = {k: v["peak_footprint"] for k, v in peaks["by_class"].items()}
-    # Σ footprint per class at the tree peak (peak attribution).
-    at_peak = {}
-    t_peak = peaks["tree_peak_footprint_t"]
-    for t, _p, _pp, c, fp, _rss, _cpu in smp.rows:
-        if t == t_peak:
-            at_peak[c] = at_peak.get(c, 0) + fp
-    # Σ footprint per class over time, peak of each class's sum (Σ over pools).
-    class_sum = {}
-    cur = {}
-    for t, _p, _pp, c, fp, _rss, _cpu in smp.rows:
-        cur.setdefault(t, {}).setdefault(c, 0)
-        cur[t][c] += fp
-    for t, m in cur.items():
-        for c, v in m.items():
-            class_sum[c] = max(class_sum.get(c, 0), v)
-    return {
+    # The sampler's part (peak attribution: Σ footprint per class at the tree peak; the peak of
+    # each class's Σ over time) is shared with the stock analyzer's records (T-0097).
+    out = derive_samples(peaks, smp)
+    out.update({
         "bep": bep, "phases_ms": totals, "critical_path": cp,
-        "tree_peak_footprint": peaks["tree_peak_footprint"], "tree_peak_rss": peaks["tree_peak_rss"],
-        "class_peak_footprint": by_class, "class_sum_peak_footprint": class_sum,
-        "at_peak_by_class": at_peak, "phase_peak_footprint": ph_peak, "family_peak_footprint": fam_peak,
-        "top_processes": peaks.get("top_processes", [])[:15], "samples": peaks["samples"],
+        "phase_peak_footprint": ph_peak, "family_peak_footprint": fam_peak,
         "executed_spawns": ex["executed"], "spawn_cache_hits": ex["cache_hits"], "spawns": ex["spawns"],
         "exec_by_mnemonic": ex["by_mnemonic"], "exec_wall_s_by_mnemonic": ex["exec_wall_s_by_mnemonic"],
         "pairs_executed": ex["pairs_executed"], "spawn_runners": ex["runners"],
         "inputs_total": ex["inputs_total"], "max_inputs": ex["max_inputs"],
         "actions_executed": bep.get("actions_executed"),
         "action_cache_hits": (bep.get("action_cache") or {}).get("hits"),
-    }
+    })
+    return out
 
 
 def minimality(executed_pairs, exp):
@@ -602,7 +721,8 @@ class Run:
                 "actions_executed", "action_cache_hits", "inputs_total", "max_inputs",
                 "exec_wall_s_by_mnemonic", "spawn_runners", "top_processes", "helper_cpu_s",
                 "pairs_executed", "wall_precise_s", "launch_s", "helper_max_cores",
-                "exec_log_present", "bare", "tree_commit", "tree_moved", "resident")
+                "exec_log_present", "bare", "tree_commit", "tree_moved", "resident",
+                "issues", "cache_dir", "bazel_links")  # T-0097: the stock analyzer's records
         out = {k: s.get(k) for k in keep}
         if s.get("dir"):
             out["dir"] = os.path.relpath(s["dir"], self.dir)
@@ -645,7 +765,7 @@ def measured_edit(run, bz, build, arm, eid, k, perf_lock, label, max_attempts=3)
         d = run.cell_dir(build + "-" + arm, "warm", eid, "v%d" % k)
         s = run_build(bz, build, arm, d, perf_lock, explain=True, classes=run.classes)
         k += 1
-        require_ok(s, "%s %s variant %d" % (build, eid, k - 1))
+        require_ok(s, "%s %s variant %d" % (build, eid, k - 1), editsmod.expected_exit(e, build))
         if not s["contaminated"] or run.smoke or run.counts_only:  # timings never reported
             return s, k, s["dir"], regen
         run.record(dict({"cell": label, "variant": k - 1, "discarded": "contaminated",
@@ -667,6 +787,9 @@ def run_series(run, build, arm, perf_lock, edit_ids=None, repeats=None, n_null=N
         run.record({"cell": "%s-%s-warmclean" % (build, arm), "stats": run.lean(s),
                     "du_output_base_kb": du_kb(ob)})
         buildstats.gzip_file(os.path.join(s["dir"], "exec.json"))
+        run.record({"cell": "%s-%s-resident-after-clean" % (build, arm),
+                    "resident": resident_snapshot(bz, run.cell_dir(build + "-" + arm, "warm", "resident-clean"),
+                                                  run.classes)})
         for i in range(n_null):
             d = run.cell_dir(build + "-" + arm, "warm", "N", "r%d" % i)
             s = run_build(bz, build, arm, d, perf_lock, explain=True, classes=run.classes)
@@ -694,7 +817,7 @@ def run_series(run, build, arm, perf_lock, edit_ids=None, repeats=None, n_null=N
             regen = apply_edit(run.editor, editsmod.EDITS[eid], k)
             d = run.cell_dir(build + "-" + arm, "warm", eid, "warmup")
             s = run_build(bz, build, arm, d, perf_lock, explain=True, classes=run.classes)
-            require_ok(s, "%s warm-up" % label)
+            require_ok(s, "%s warm-up" % label, editsmod.expected_exit(editsmod.EDITS[eid], build))
             if regen:
                 run.record(dict({"cell": label + "-warmup", "variant": k}, **regen))
             k += 1
@@ -703,12 +826,17 @@ def run_series(run, build, arm, perf_lock, edit_ids=None, repeats=None, n_null=N
                 rec = dict({"cell": label, "repeat": i, "variant": k - 1, "stats": run.lean(s)},
                            **regen)
                 exp = run.exp_for(build, eid)
+                if exp and arm == "A":  # T-0097: the checks-only build runs no kernel, link or test
+                    exp = editsmod.analyze_only(exp)
                 if exp:
                     rec["minimality"] = minimality(s["pairs_executed"], exp)
                 run.record(rec)
             if du0 is not None:
                 run.record({"cell": label + "-du", "du_before_kb": du0, "du_after_kb": du_kb(ob),
                             "builds": reps + 1})
+        run.record({"cell": "%s-%s-resident-after-edits" % (build, arm),
+                    "resident": resident_snapshot(bz, run.cell_dir(build + "-" + arm, "warm", "resident-edits"),
+                                                  run.classes)})
         # Restore the tree and check that the restored state builds to a 0-action null build.
         run.editor.revert_all()
         d = run.cell_dir(build + "-" + arm, "warm", "restore")
@@ -723,6 +851,202 @@ def run_series(run, build, arm, perf_lock, edit_ids=None, repeats=None, n_null=N
         run.editor.revert_all()
         bz.shutdown()
         rm_tree(ob)
+
+
+def summarize_resident(procs):
+    """procs: [(class, footprint, argv)] of one idle sample of a server tree (T-0097, question 3):
+    the tree's total, and per class the number of processes, their sum and the largest. Worker
+    processes are named by the tool they run (the argv's snapshot or script), so the analyzer's
+    workers can be told from the kernel's."""
+    by, workers = {}, []
+    for c, fp, a in procs:
+        b = by.setdefault(c, {"n": 0, "sum": 0, "max": 0})
+        b["n"] += 1
+        b["sum"] += fp
+        b["max"] = max(b["max"], fp)
+        if c != "bazel-server":
+            tool = re.findall(r"[\w.-]+\.(?:snapshot|dart|aot|jar)\b", a)
+            workers.append({"class": c, "footprint": fp, "tool": tool[-1] if tool else a[-80:]})
+    workers.sort(key=lambda w: -w["footprint"])
+    return {"total_footprint": sum(fp for _c, fp, _a in procs), "processes": len(procs),
+            "by_class": by, "workers": workers[:40]}
+
+
+def resident_snapshot(bz, d, classes, seconds=3.0, interval=0.5):
+    """What stays resident after a build: the idle server tree (server and persistent workers)
+    sampled for `seconds`; the last sample is summarised (summarize_resident). None without a
+    server."""
+    srv = bz.server_pid()
+    if not srv:
+        return None
+    smp = samplermod.Sampler([srv], d, interval=interval, classes=classes, keep_argv=True)
+    smp.start()
+    time.sleep(seconds)
+    smp.stop()
+    if not smp.rows:
+        return None
+    t_last = smp.rows[-1][0]
+    argv = {k[0]: v[2] for k, v in smp.procs.items()}
+    procs = [(c, fp, argv.get(p, "")) for t, p, _pp, c, fp, _rss, _cpu in smp.rows if t == t_last]
+    return summarize_resident(procs)
+
+
+# --- the stock analyzer's cells (T-0097-AC1) -----------------------------------------------------
+def bazel_links(root):
+    """The `bazel-*` convenience links in a tree's root: {name, target, live}. The stock analyzer
+    walks every directory under the root, and these links lead into the output base (T-0097)."""
+    out = []
+    for n in sorted(os.listdir(root)):
+        p = os.path.join(root, n)
+        if n.startswith("bazel-") and os.path.islink(p):
+            out.append({"name": n, "target": os.readlink(p), "live": os.path.exists(p)})
+    return out
+
+
+def drop_bazel_links(root):
+    for lk in bazel_links(root):
+        os.remove(os.path.join(root, lk["name"]))
+
+
+def ensure_stock_setup(run):
+    if getattr(run, "stock_setup", None) is not None:
+        return run.stock_setup
+    if not run.tree:
+        raise SeriesFailure("the stock analyzer's cells run `pub get` in the tree: they need --tree")
+    res = setup_stock(run.repo, run.cell_dir("stock-setup"))
+    run.record({"cell": "stock-setup", "pub_get": res})
+    run.stock_setup = res
+    return res
+
+
+def make_links(run, perf_lock):
+    """A lint build (unmeasured) in an output base the cell owns, which leaves live `bazel-*`
+    links in the tree's root, as a developer's checkout has them. Returns its Bazel."""
+    bz = Bazel(OB_PREFIX + "%s-links" % run.id, run.repo)
+    rm_tree(bz.output_base)
+    s = run_build(bz, "B4", "D", run.cell_dir("stock-links", "build"), perf_lock, classes=run.classes)
+    require_ok(s, "the lint build that makes the bazel-* links")
+    run.record({"cell": "stock-links-build", "stats": run.lean(s), "bazel_links": bazel_links(run.repo)})
+    return bz
+
+
+def stock_rec(run, rec, s):
+    """A measured stock record; a contaminated one in a timed run is marked discarded (the stock
+    cells do not re-measure: a report drops it and the TL re-runs the cell)."""
+    rec = dict(rec, stats=run.lean(s))
+    if s.get("contaminated") and not (run.smoke or run.counts_only or run.shared_machine):
+        rec["discarded"] = "contaminated"
+    return rec
+
+
+def stock_cache(run, kind, tag):
+    return OB_PREFIX + "%s-%s-cache-%s" % (run.id, kind, tag) if kind == "SD" else None
+
+
+# T-0097: the root options file with the `bazel-*` links excluded (the change measured by
+# `…:links+excluded`; applied and reverted by the run's editor, never a corpus edit).
+EXCLUDE_LINKS = editsmod.Edit(
+    "X01", "exclude bazel-* from the stock analyzer", "analysis_options.yaml",
+    [editsmod.Replace("analyzer:\n  exclude:\n",
+                      "analyzer:\n  exclude:\n    - \"bazel-*\" # mc-perf X01\n    - \"bazel-*/**\" # mc-perf X01\n")],
+    [], {})
+
+
+def run_stock_cell(run, kind, mode, perf_lock, repeats, links=None):
+    """`stock:SD:clean` (a fresh cache per repeat), `stock:SD:warm`, `stock:SF:warm` (one unmeasured
+    warm-up, then `repeats`). `links`: None removes any `bazel-*` links first; "links" measures
+    with live links in the root (a developer's checkout; one lint build first, unmeasured);
+    "links+excluded" measures that, then the same with `bazel-*/**` excluded in the root options
+    file (EXCLUDE_LINKS). Records `<kind>-<mode>[-links|-links-excluded]`."""
+    if kind == "SF" and mode == "clean":
+        raise SeriesFailure("SF has no clean mode: `flutter analyze` keeps its cache in ~/.dartServer")
+    if mode not in ("clean", "warm"):
+        raise SeriesFailure("stock mode %r: clean or warm" % mode)
+    if links not in (None, "links", "links+excluded"):
+        raise SeriesFailure("stock links mode %r: links or links+excluded" % links)
+    ensure_stock_setup(run)
+    lbz = make_links(run, perf_lock) if links else None
+    if not links:
+        drop_bazel_links(run.repo)
+    variants = [("", False)] if not links else [("-links", False)] + (
+        [("-links-excluded", True)] if links == "links+excluded" else [])
+    caches = []
+    try:
+        for suffix, exclude in variants:
+            label = "%s-%s%s" % (kind, mode, suffix)
+            if exclude:
+                apply_edit(run.editor, EXCLUDE_LINKS, 1)
+            if mode == "warm":
+                cache = stock_cache(run, kind, "warm" + suffix)
+                caches.append(cache)
+                rm_tree(cache)
+                s = run_stock(run.repo, kind, run.cell_dir("stock", label, "warmup"), perf_lock, cache,
+                              run.classes)
+                run.record({"cell": label + "-warmup", "stats": run.lean(s),
+                            "bazel_links": bazel_links(run.repo)})
+            for i in range(repeats):
+                if mode == "clean":
+                    cache = stock_cache(run, kind, "r%d%s" % (i, suffix))
+                    caches.append(cache)
+                    rm_tree(cache)
+                    load = round(os.getloadavg()[0], 2) if run.counts_only else cooldown()
+                else:
+                    load = round(os.getloadavg()[0], 2)
+                s = run_stock(run.repo, kind, run.cell_dir("stock", label, "r%d" % i), perf_lock, cache,
+                              run.classes)
+                s["bazel_links"] = bazel_links(run.repo)
+                run.record(stock_rec(run, {"cell": label, "repeat": i, "load_before": load}, s))
+                if mode == "clean":
+                    rm_tree(cache)
+            if exclude:
+                run.editor.revert(EXCLUDE_LINKS)
+    finally:
+        run.editor.revert(EXCLUDE_LINKS)
+        for c in caches:
+            rm_tree(c)
+        if lbz is not None:
+            lbz.shutdown()
+            rm_tree(lbz.output_base)
+            drop_bazel_links(run.repo)
+
+
+def run_stock_series(run, kind, perf_lock, edit_ids=None, repeats=None, n_null=N_REPEATS):
+    """The stock analyzer's edit series, as B4's: on a warm cache (SD: the run's own; SF: the
+    user's), one unmeasured warm-up, `n_null` runs with nothing changed (`<kind>-N`), then each edit
+    of STOCK_EDITS: a warm-up variant and `repeats` measured variants (`<kind>-<edit>`). Stock
+    re-analyses the whole root each time; the analysis cache is what an edit can reuse."""
+    ensure_stock_setup(run)
+    drop_bazel_links(run.repo)
+    edit_ids = STOCK_EDITS if edit_ids is None else edit_ids
+    cache = stock_cache(run, kind, "series")
+    rm_tree(cache)
+    reps = repeats if repeats is not None else REPEATS["B4"]
+    try:
+        s = run_stock(run.repo, kind, run.cell_dir("stock", kind + "-series", "warmup"), perf_lock,
+                      cache, run.classes)
+        run.record({"cell": "%s-series-warmup" % kind, "stats": run.lean(s)})
+        for i in range(n_null):
+            s = run_stock(run.repo, kind, run.cell_dir("stock", kind + "-series", "N", "r%d" % i),
+                          perf_lock, cache, run.classes)
+            run.record(stock_rec(run, {"cell": "%s-N" % kind, "repeat": i}, s))
+        for eid in edit_ids:
+            e = editsmod.EDITS[eid]
+            k = 1
+            regen = apply_edit(run.editor, e, k)
+            s = run_stock(run.repo, kind, run.cell_dir("stock", kind + "-series", eid, "warmup"), perf_lock,
+                          cache, run.classes)
+            if regen:
+                run.record(dict({"cell": "%s-%s-warmup" % (kind, eid), "variant": k}, **regen))
+            for i in range(reps):
+                k += 1
+                regen = apply_edit(run.editor, e, k)
+                s = run_stock(run.repo, kind, run.cell_dir("stock", kind + "-series", eid, "v%d" % k),
+                              perf_lock, cache, run.classes)
+                run.record(stock_rec(run, dict({"cell": "%s-%s" % (kind, eid), "repeat": i,
+                                                "variant": k}, **regen), s))
+    finally:
+        run.editor.revert_all()
+        rm_tree(cache)
 
 
 def run_e16(run, build, perf_lock, repeats=5, arm="D"):
@@ -1201,7 +1525,8 @@ def run_ab(run, perf_lock, base_ref, builds=("B1", "B3"), edit_ids=("E01", "E03"
                 before()
             st = run_build(bzs[s], build, "D", make_dir(), perf_lock, explain=True,
                            classes=run.classes)
-            require_ok(st, "A/B %s %s %s pair %d" % (s, build, label, pair))
+            require_ok(st, "A/B %s %s %s pair %d" % (s, build, label, pair),
+                       editsmod.expected_exit(editsmod.EDITS[label], build) if label in editsmod.EDITS else 0)
             if st.get("tree_commit") not in (None, shas[s]):
                 raise SeriesFailure("A/B %s built %s, not %s" % (s, st.get("tree_commit"), shas[s]))
             base = {"cell": "AB-%s-%s" % (build, label), "attempt": attempt,
@@ -1255,7 +1580,7 @@ def run_ab(run, perf_lock, base_ref, builds=("B1", "B3"), edit_ids=("E01", "E03"
                         apply_edit(editors[s], e, 1)
                         require_ok(run_build(bz, build, "D", run.cell_dir("AB", s, build, eid, "warmup"),
                                              perf_lock, explain=True, classes=run.classes),
-                                   "A/B %s %s %s warm-up" % (s, build, eid))
+                                   "A/B %s %s %s warm-up" % (s, build, eid), editsmod.expected_exit(e, build))
                     for i in range(pairs):
                         for s in abba_order(i):
                             def apply_next(s=s, e=e, eid=eid):
@@ -1676,12 +2001,29 @@ def _run_cells(run, cells, repeats, edits_filter, n_null, n_nr, clean_repeats, s
             run.record({"cell": "begin " + cell})
             try:
                 if kind == "series":
-                    b = rest
-                    ob = OB_PREFIX + "%s-%s-%s" % (run.id, b, "D")
+                    # T-0097: `series:B4:T` runs the series in arm T (default D).
+                    b, _, arm = rest.partition(":")
+                    arm = arm or "D"
+                    ob = OB_PREFIX + "%s-%s-%s" % (run.id, b, arm)
                     own_bases.extend([ob, os.path.realpath(ob)])
                     ids = SERIES_EDITS[b] if not edits_filter else [e for e in SERIES_EDITS[b]
                                                                     if e in edits_filter]
-                    run_series(run, b, "D", lk, ids, repeats, n_null, n_nr)
+                    run_series(run, b, arm, lk, ids, repeats, n_null, n_nr)
+                elif kind == "stock":
+                    # T-0097: stock:SD:clean, stock:SD:warm, stock:SF:warm, …:links
+                    parts = rest.split(":")
+                    links = parts[-1] if parts[-1] in ("links", "links+excluded") else None
+                    parts = parts[:-1] if links else parts
+                    if len(parts) != 2:
+                        raise SeriesFailure("stock cell %r: stock:<SF|SD>:<clean|warm>[:links]" % cell)
+                    if links:
+                        ob = OB_PREFIX + "%s-links" % run.id
+                        own_bases.extend([ob, os.path.realpath(ob)])
+                    reps = clean_repeats if parts[1] == "clean" else (repeats or N_REPEATS)
+                    run_stock_cell(run, parts[0], parts[1], lk, reps, links=links)
+                elif kind == "stockseries":
+                    ids = STOCK_EDITS if not edits_filter else [e for e in STOCK_EDITS if e in edits_filter]
+                    run_stock_series(run, rest, lk, ids, repeats, n_null)
                 elif kind == "devsession":
                     if rest not in ("", "B1"):
                         raise SeriesFailure("the dev-session cell is B1 only (plan 04 B5)")

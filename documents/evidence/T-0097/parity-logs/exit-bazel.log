@@ -1,0 +1,13 @@
+$ /tmp/mc-T-0097-parity-z5dnd6u4/src/tool/bazelw --output_base=/tmp/mc-ob-T-0097-engineer-parity-43016 build --lockfile_mode=error --disk_cache= --symlink_prefix=/ --config=lint --keep_going --color=no --curses=no //utility/mc_formatters/...
+# exit 1, 1.2 s (untimed: not a measurement)
+Computing main repo mapping: 
+
+ERROR: /private/tmp/mc-T-0097-parity-z5dnd6u4/src/utility/mc_formatters/BUILD.bazel:6:13: Analyzing Dart sources of //utility/mc_formatters:mc_formatters against summaries failed: (Exit 1): dartaotruntime failed: error executing DartAnalyze command (from aspects [@@ai_rules_dart+//dart/private:dart_analyzer_summary.bzl%dart_analyzer_summary, @@ai_rules_dart+//dart/private:dart_analyze_aspect.bzl%dart_analyze] on dart_library rule target //utility/mc_formatters:mc_formatters) external/ai_rules_flutter++flutter+flutter_darwin-arm64/dart-sdk/bin/dartaotruntime bazel-out/darwin_arm64-opt-exec/bin/external/ai_rules_dart+/dart/private/tools/analyzer_summary.aot ... (remaining 1 argument skipped)
+
+   info - utility/mc_formatters/lib/src/money.dart:61:23 - Unnecessary use of parentheses. Try removing the parentheses. - unnecessary_parenthesis
+
+1 issue found.
+INFO: Found 3 targets...
+INFO: Elapsed time: 1.149s, Critical Path: 0.16s
+INFO: 16 processes: 4 internal, 1 darwin-sandbox, 1 local, 10 worker.
+ERROR: Build did NOT complete successfully

@@ -11,6 +11,8 @@
 #   5. `test` of the package with the analyzer seed in its test file passes: tests no longer
 #      analyse (the behaviour OPT 1 changes on purpose).
 # The clone and the output base are removed and the server shut down, whatever happens.
+# T-0097: `--config=analyze` is the checks without the kernels; tool/checks/T-0097-S2_lint_configs.sh
+# covers it, `lint` and `test --config=lint`.
 set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 OUT=""

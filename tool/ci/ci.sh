@@ -114,6 +114,8 @@ g_test() {
   [[ "$AFFECTED" == 1 ]] || { bzc test --config=ci //...; return; }
   narrowed "bazel test" tests bzc test --config=ci
 }
+# `lint` is the checks plus everything the targets build (gate 3 is also CI's only `build //...`); the
+# checks alone are `--config=analyze` (tool/analyze.sh, T-0097).
 g_lint() {
   [[ "$AFFECTED" == 1 ]] || { bzc build --config=ci --config=lint //...; return; }
   narrowed "bazel build lint" all bzc build --config=ci --config=lint
@@ -126,11 +128,15 @@ g_mcgen() {
   local dart pub=() d
   read -r -a dart <<< "${MC_DART:-fvm dart}"
   pub=(pub get --offline); [[ -z "${MC_DART:-}" ]] || pub=(pub get)
-  for d in tool/loc tool/mcgen; do
+  for d in tool/gen tool/loc tool/mcgen; do
     (cd "$ROOT/$d" && "${dart[@]}" "${pub[@]}") || return 1
   done
+  # T-0097: the three standalone packages have no Bazel target, so the Bazel analyzer never sees them;
+  # they are analysed here (tool/gen and tool/loc were analysed nowhere before).
+  for d in tool/gen tool/loc tool/mcgen; do
+    (cd "$ROOT/$d" && "${dart[@]}" analyze --fatal-infos) || return 1
+  done
   cd "$ROOT/tool/mcgen" || return 1
-  "${dart[@]}" analyze --fatal-infos || return 1
   # T-0092: not the `generators` tests: they run the stock code generators (the analyze step), which
   # need the generator packages in the pub cache; CI runs no code generator (ADR-0019). The local
   # gate (tool/checks/T-0065-AC5_gates.sh) runs them.
@@ -168,6 +174,8 @@ g_dart_matches_flutter() { "$ROOT/tool/checks/T-0093-AC3_dart_matches_flutter.sh
 # T-0095 (U-0007, queue patch ai_rules_flutter/0001): the tests share one asset tree, //:test_assets (1 FlutterAssets,
 # not one per test), with a negative control. Two aqueries; no action runs.
 g_one_test_asset_tree() { "$ROOT/tool/checks/T-0095-AC1_one_test_asset_tree.sh"; }
+# T-0097: every tracked .dart file is checked by the Bazel analyzer or allow-listed with a reason (queries only).
+g_dart_files_in_targets() { "$ROOT/tool/checks/T-0097-S3_dart_files_in_targets.sh"; }
 g_apptests() {
   local q sel file="$LOG_DIR/app-tests.txt" qf="$LOG_DIR/app-query.txt"
   if [[ "$AFFECTED" != 1 ]] || { sel="$(selection tests)" || return 1; no_base || [[ "$sel" == "//..." ]]; }; then
@@ -197,15 +205,18 @@ g_apptests() {
 g_selector_tests() {
   (cd "$ROOT/tool/perf/tests" && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_t0081_ac5 test_t0094_ac1.AffectedTest) \
     && env MC_CI_AFFECTED=1 GITHUB_ACTIONS=true "$ROOT/tool/test/ci_infra_test.sh" \
-    && env -i PATH="$PATH" HOME="$HOME" "$ROOT/tool/test/ci_infra_test.sh"
+    && env -i PATH="$PATH" HOME="$HOME" "$ROOT/tool/test/ci_infra_test.sh" \
+    && "$ROOT/tool/test/analyze_test.sh" \
+    && "$ROOT/tool/test/dart_files_in_targets_test.sh" \
+    && "$ROOT/tool/test/options_files_test.sh"  # T-0097: tool/analyze.sh, gate 17's verdict, the options files
 }
 
 NAMES=("rules_fork.sh check" "bazel test //..." "bazel build lint //..." "mc_arch_check" "format gate" "mcgen analyze, test, wire and buildgen --check" \
        "l10n_check" "flow_builder provenance" "no direct overlays" "sim app build" "app-tagged tests" \
        "flutter_library pubspec in data" "no code generator in the build" "Dart matches Flutter's Dart" "one test asset tree" \
-       "affected-mode unit tests")
+       "affected-mode unit tests" "every .dart file analysed or allow-listed")
 FUNCS=(g_rules_fork g_test g_lint g_arch g_format g_mcgen g_l10n g_provenance g_overlays g_sim g_apptests g_pubspec_data g_no_generator \
-       g_dart_matches_flutter g_one_test_asset_tree g_selector_tests)
+       g_dart_matches_flutter g_one_test_asset_tree g_selector_tests g_dart_files_in_targets)
 
 only=""
 AFFECTED="${MC_CI_AFFECTED:-0}"

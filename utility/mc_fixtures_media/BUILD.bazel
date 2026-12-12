@@ -47,6 +47,9 @@ flutter_test(
     language_version = _LANG,
     size = "small",
     main = "test/media_contract_test.dart",
+    # T-0097: the placeholder generator (`fvm dart run …/tool/generate_placeholders.dart`) is a source here
+    # only so that the analysis checks it (tool/checks/T-0097-S3_dart_files_in_targets.sh); never run.
+    srcs = ["tool/generate_placeholders.dart"],
     deps = _DEPS + [
         ":mc_fixtures_media",
         "@pub_deps//:flutter_test",

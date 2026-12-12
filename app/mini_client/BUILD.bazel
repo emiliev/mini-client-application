@@ -3,6 +3,7 @@
 # The go_router part and the BDD tests are committed (tool/gen.sh, ADR-0019).
 #   tool/bazelw build --config=sim //app/mini_client:mini_client_ios
 #   tool/bazelw build --config=sim --//tool/bazel/config:env=e2e //app/mini_client:mini_client_ios
+load("@rules_dart//dart:defs.bzl", "dart_analysis_test")
 load("@rules_flutter//flutter:defs.bzl", "flutter_application", "flutter_library", "flutter_test")
 load("@rules_flutter//flutter:ios.bzl", "IOS_MINIMUM_OS_VERSION", "flutter_ios_app")
 load("//app/mini_client:wirings.bzl", "WIRINGS")
@@ -363,4 +364,43 @@ flutter_ios_app(
     application = ":mini_client_app",
     bundle_id = "com.emiliev.miniclient",
     tags = ["manual"],
+)
+
+# T-0097: the e2e journeys and their driver run on a simulator through `flutter drive` (tool/e2e_ios.sh), never
+# through Bazel, so no target had them and nothing analysed them. One `manual` flutter_test holds them as
+# sources (it is never run: its main is a journey, which needs a device), and `dart_analysis_test` applies the
+# analysis and format checks to it, which `//...` cannot reach (rules_dart README, "Checking targets //... does
+# not reach"). tool/checks/T-0097-S3_dart_files_in_targets.sh keeps every journey in it.
+_E2E = glob(["integration_test/*.dart", "test_driver/*.dart"])
+
+flutter_test(
+    name = "e2e_sources",
+    package_name = _PKG,
+    language_version = _LANG,
+    main = "integration_test/characters_journey_test.dart",
+    srcs = [f for f in _E2E if f != "integration_test/characters_journey_test.dart"],
+    tags = ["manual"],
+    deps = [
+        ":mini_client_lib",
+        "//app/wiring/app_core",
+        "//utility/mc_analytics",
+        "//utility/mc_appearance",
+        "//utility/mc_di",
+        "//utility/mc_ds_forms",
+        "//utility/mc_e2e_utils",
+        "//utility/mc_fixtures_characters",
+        "//utility/mc_fixtures_comics",
+        "//utility/mc_fixtures_discovery",
+        "//utility/mc_mocked_backend",
+        "//utility/mc_session",
+        "@pub_deps//:dio",
+        "@pub_deps//:flutter",
+        "@pub_deps//:flutter_test",
+        "@pub_deps//:integration_test",
+    ],
+)
+
+dart_analysis_test(
+    name = "e2e_sources_analysis_test",
+    targets = [":e2e_sources"],
 )

@@ -26,6 +26,21 @@ Python 3.9 stdlib only, no pip. Run every script as `python3 -I`. Plan: `documen
 - Untimed runs (`--smoke`, `--counts-only --shared-machine`) hold `/tmp/mc-perf.lock` *shared*: they refuse to start inside a timed window, and a timed run refuses to start while one is going (P-135 a).
 - The A/B summary pairs only records of its own invocation (`invocation` in every record), only uncontaminated and timing-valid ones; a contaminated repeat is recorded as discarded and re-measured with a fresh variant (at most 3 attempts); a cell with fewer pairs than requested makes the verdict inconclusive. `run --cells ab` is refused; a failed clone is removed and fails the cell (P-135 b to e).
 
+## The stock analyzer beside B4 (T-0097)
+`run` measures `flutter analyze` / `dart analyze` with the same `measure()` as a Bazel build: the same sampler and class table (`stock_analyzer`: the analysis server; `stock_driver`: fvm, the flutter tool, the `dart analyze` front), the same record shape (`build` is `SF` or `SD`, `arm` is `-`, no spawn counts), plus `issues` (by severity and code). The analyzer's exit code is recorded, never required. Stock cells need `--tree`: they run `pub get --offline` in the clone (root and the standalone `tool/gen`, `tool/mcgen`, `tool/loc`), recorded as `stock-setup`.
+
+| Cell | What |
+|---|---|
+| `stock:SD:clean` | `fvm dart analyze --cache=<fresh dir>` per repeat (`--clean-repeats`): nothing cached |
+| `stock:SD:warm`, `stock:SF:warm` | one unmeasured warm-up, then `--repeats` runs (SF: `fvm flutter analyze --no-pub`, the user's `~/.dartServer` cache) |
+| `…:links` | the same with live `bazel-*` links in the root (a lint build first, unmeasured), as in a developer's checkout; without `:links` the links are removed before measuring |
+| `stockseries:SD`, `stockseries:SF` | warm cache: N ×`--n-null`, then E01-E04, E30, E31 (a warm-up and `--repeats` variants each) |
+| `series:B4:T` | B4's series in arm T; B4's series also records `…-resident-after-clean` and `…-resident-after-edits` (the idle server tree: processes per class, each worker's footprint) |
+
+B4's series has two more edits: **E30** (a test file's body) and **E31** (one `unnecessary_parenthesis` in E01's place). E31 makes the lint build fail by design: its builds must exit 1 (`edits.expected_exit`), and it is last in the series.
+
+**Parity** (`tool/checks/T-0097-AC2_analyzer_parity.sh`, logic in `analyzer_parity.py`): seeds diagnostics on a private clone and tables what each check reports; untimed, refuses on battery under 30 %.
+
 ## Test speed analysis (T-0094)
 Counts only; none of these runs a build.
 ```
