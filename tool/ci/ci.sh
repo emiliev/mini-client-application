@@ -207,7 +207,8 @@ g_selector_tests() {
     && env MC_CI_AFFECTED=1 GITHUB_ACTIONS=true "$ROOT/tool/test/ci_infra_test.sh" \
     && env -i PATH="$PATH" HOME="$HOME" "$ROOT/tool/test/ci_infra_test.sh" \
     && "$ROOT/tool/test/analyze_test.sh" \
-    && "$ROOT/tool/test/dart_files_in_targets_test.sh"  # T-0097: tool/analyze.sh, gate 17's verdict
+    && "$ROOT/tool/test/dart_files_in_targets_test.sh" \
+    && "$ROOT/tool/test/options_files_test.sh"  # T-0097: tool/analyze.sh, gate 17's verdict, the options files
 }
 
 NAMES=("rules_fork.sh check" "bazel test //..." "bazel build lint //..." "mc_arch_check" "format gate" "mcgen analyze, test, wire and buildgen --check" \

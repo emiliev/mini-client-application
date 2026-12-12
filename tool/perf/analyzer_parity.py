@@ -194,8 +194,10 @@ SEEDS = [
          "append", "\n// mc-seed S18\nmcSeedArchCheck() => 1;\n", NO_RETURN),
     Seed("S19", "lint in an excluded fixture (`**/test/fixtures/**`)", "excluded", T_FIXTURE, "append",
          "\n// mc-seed S19\nmcSeedFixture() => 1;\n", []),
+    # T-0097 step 2 deleted the package-level files that only included the shared rules: the seed writes one.
     Seed("S20o", "a package-level analysis_options.yaml enables `avoid_print`", "options",
-         T_PKG_OPTIONS, "options", "\nlinter:\n  rules:\n    - avoid_print # mc-seed S20o\n", []),
+         T_PKG_OPTIONS, "new", "include: package:mc_analysis/analysis_options.yaml\n\nlinter:\n  rules:\n"
+         "    - avoid_print # mc-seed S20o\n", []),
     Seed("S20", "`print` under that package's own options file", "library", T_PKG_LIB, "append",
          "\n// mc-seed S20\nvoid mcSeedPrint() {\n  print('mc-seed');\n}\n", ["avoid_print"]),
 ]

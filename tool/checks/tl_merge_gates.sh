@@ -67,6 +67,7 @@ run mcgen_gates tool/checks/T-0065-AC5_gates.sh
 run ci_infra tool/test/ci_infra_test.sh
 run analyze_sh tool/test/analyze_test.sh
 run dart_files_test tool/test/dart_files_in_targets_test.sh
+run options_files tool/test/options_files_test.sh
 run perf_unittest bash -c "cd '$ROOT/tool/perf' && python3 -I -m unittest discover -s tests"
 run loc_tests bash -c "cd '$ROOT/tool/loc' && fvm dart test"
 # T-0097: tool/gen and tool/loc are standalone packages the Bazel analyzer never sees (as CI gate 6).
