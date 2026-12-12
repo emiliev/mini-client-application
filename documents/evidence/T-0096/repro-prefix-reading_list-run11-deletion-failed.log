@@ -1,0 +1,7 @@
+  FAIL  T-0048-AC5 a double tap on New reading list opens one editor
+        FileSystemException: Deletion failed
+        dart:io                                                                      FileSystemEntity.deleteSync
+        org-dartlang-app:///app/mini_client/test/reading_list_route_test.dart 53:13  main.<fn>
+
+
+4 passed, 1 failed

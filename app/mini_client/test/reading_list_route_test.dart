@@ -95,17 +95,9 @@ void main() {
     );
     await tester.pump();
     await tester.tap(find.byKey(McFormScaffold.submitKey));
-    for (var i = 0; i < 20; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 20)),
-      );
-      // Not `pumpAndSettle`: the form's spinner runs until the answer.
-      await tester.pump(const Duration(milliseconds: 100));
-      if (find.byKey(_signInForm).evaluate().isEmpty) {
-        break;
-      }
-    }
-    await tester.pumpAndSettle();
+    // The answer, then the session's real file write (F-0038): every
+    // frame waits for the I/O to land (T-0096).
+    await mcSettleWithStorageIo(tester);
     expect(find.byKey(_signInForm), findsNothing);
     expect(diContainer<SessionReader>().isSignedIn, isTrue);
   }
@@ -126,51 +118,57 @@ void main() {
     expect(find.text('Signed in as u-100'), findsOneWidget);
   }
 
-  testWidgets('T-0048-AC6 home awaits the editor and shows the list id the '
-      'wiring returned', (tester) async {
-    await boot(tester);
-    await signInFromHome(tester);
+  mcAppTestWidgets(
+    'T-0048-AC6 home awaits the editor and shows the list id the '
+    'wiring returned',
+    (tester) async {
+      await boot(tester);
+      await signInFromHome(tester);
 
-    await tap(tester, find.byKey(newReadingListKey));
-    expect(find.text('New reading list'), findsWidgets);
-    await tester.enterText(find.byType(TextField).first, 'Amber reads');
-    await tester.pumpAndSettle();
-    await tap(tester, find.text('Next'));
-    await tap(tester, find.byKey(_result(500060)));
-    await tap(tester, find.byKey(_result(500061)));
-    await tap(tester, find.text('Next'));
-    await tap(tester, find.text('Create list'));
+      await tap(tester, find.byKey(newReadingListKey));
+      expect(find.text('New reading list'), findsWidgets);
+      await tester.enterText(find.byType(TextField).first, 'Amber reads');
+      await tester.pumpAndSettle();
+      await tap(tester, find.text('Next'));
+      await tap(tester, find.byKey(_result(500060)));
+      await tap(tester, find.byKey(_result(500061)));
+      await tap(tester, find.text('Next'));
+      await tap(tester, find.text('Create list'));
 
-    expect(find.byKey(const Key('home.placeholder')), findsOneWidget);
-    expect(find.text('List created: l-5'), findsOneWidget);
-  });
+      expect(find.byKey(const Key('home.placeholder')), findsOneWidget);
+      expect(find.text('List created: l-5'), findsOneWidget);
+    },
+  );
 
-  testWidgets('T-0048-AC3 home opens the created list in the editor, which '
-      'returns the same id once saved', (tester) async {
-    await boot(tester);
-    await signInFromHome(tester);
-    await tap(tester, find.byKey(newReadingListKey));
-    await tester.enterText(find.byType(TextField).first, 'Amber reads');
-    await tester.pumpAndSettle();
-    await tap(tester, find.text('Next'));
-    await tap(tester, find.byKey(_result(500060)));
-    await tap(tester, find.text('Next'));
-    await tap(tester, find.text('Create list'));
+  mcAppTestWidgets(
+    'T-0048-AC3 home opens the created list in the editor, which '
+    'returns the same id once saved',
+    (tester) async {
+      await boot(tester);
+      await signInFromHome(tester);
+      await tap(tester, find.byKey(newReadingListKey));
+      await tester.enterText(find.byType(TextField).first, 'Amber reads');
+      await tester.pumpAndSettle();
+      await tap(tester, find.text('Next'));
+      await tap(tester, find.byKey(_result(500060)));
+      await tap(tester, find.text('Next'));
+      await tap(tester, find.text('Create list'));
 
-    await tap(tester, find.byKey(editReadingListKey));
-    expect(find.text('Edit reading list'), findsOneWidget);
-    expect(
-      tester.widget<TextField>(find.byType(TextField).first).controller!.text,
-      'Amber reads',
-    );
-    await tap(tester, find.text('Next'));
-    await tap(tester, find.text('Next'));
-    await tap(tester, find.text('Save changes'));
+      await tap(tester, find.byKey(editReadingListKey));
+      expect(find.text('Edit reading list'), findsOneWidget);
+      expect(
+        tester.widget<TextField>(find.byType(TextField).first).controller!.text,
+        'Amber reads',
+      );
+      await tap(tester, find.text('Next'));
+      await tap(tester, find.text('Next'));
+      await tap(tester, find.text('Save changes'));
 
-    expect(find.text('List saved: l-5'), findsOneWidget);
-  });
+      expect(find.text('List saved: l-5'), findsOneWidget);
+    },
+  );
 
-  testWidgets('T-0048-AC6 leaving the editor by Back gives home nothing', (
+  mcAppTestWidgets('T-0048-AC6 leaving the editor by Back gives home nothing', (
     tester,
   ) async {
     await boot(tester);
@@ -183,38 +181,42 @@ void main() {
     expect(find.byKey(readingListResultKey), findsNothing);
   });
 
-  testWidgets('T-0048-AC5 the link miniclient://app/me/lists/new opens the '
-      'editor (after the sign-in it asks for)', (tester) async {
-    await boot(tester);
+  mcAppTestWidgets(
+    'T-0048-AC5 the link miniclient://app/me/lists/new opens the '
+    'editor (after the sign-in it asks for)',
+    (tester) async {
+      await boot(tester);
 
-    await _pushLink(tester, 'miniclient://app/me/lists/new');
-    await tester.pumpAndSettle();
-    await signInOnTheForm(tester);
+      await _pushLink(tester, 'miniclient://app/me/lists/new');
+      await tester.pumpAndSettle();
+      await signInOnTheForm(tester);
 
-    expect(find.byKey(_details), findsOneWidget);
-    expect(find.text('New reading list'), findsOneWidget);
-    expect(find.text('Step 1 of 3'), findsOneWidget);
-  });
+      expect(find.byKey(_details), findsOneWidget);
+      expect(find.text('New reading list'), findsOneWidget);
+      expect(find.text('Step 1 of 3'), findsOneWidget);
+    },
+  );
 
-  testWidgets('T-0048-AC5 a double tap on New reading list opens one editor', (
-    tester,
-  ) async {
-    await boot(tester);
-    await tester.ensureVisible(find.byKey(newReadingListKey));
-    await tester.pumpAndSettle();
+  mcAppTestWidgets(
+    'T-0048-AC5 a double tap on New reading list opens one editor',
+    (tester) async {
+      await boot(tester);
+      await tester.ensureVisible(find.byKey(newReadingListKey));
+      await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(newReadingListKey));
-    await tester.tap(find.byKey(newReadingListKey), warnIfMissed: false);
-    await tester.pumpAndSettle();
-    await signInOnTheForm(tester);
-    expect(find.byKey(_signInForm), findsNothing, reason: 'one sign-in');
+      await tester.tap(find.byKey(newReadingListKey));
+      await tester.tap(find.byKey(newReadingListKey), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      await signInOnTheForm(tester);
+      expect(find.byKey(_signInForm), findsNothing, reason: 'one sign-in');
 
-    await tap(tester, find.byType(BackButton));
-    expect(
-      find.byKey(const Key('home.placeholder')),
-      findsOneWidget,
-      reason: 'one Back leads home: there was one editor',
-    );
-    expect(find.byKey(_details), findsNothing);
-  });
+      await tap(tester, find.byType(BackButton));
+      expect(
+        find.byKey(const Key('home.placeholder')),
+        findsOneWidget,
+        reason: 'one Back leads home: there was one editor',
+      );
+      expect(find.byKey(_details), findsNothing);
+    },
+  );
 }

@@ -105,64 +105,71 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets("T-0056-AC5 home's Store entry opens the store, whose sections "
-      'load from the app mock domains', (tester) async {
-    await boot(tester);
-    expect(find.byKey(_home), findsOneWidget);
+  mcAppTestWidgets(
+    "T-0056-AC5 home's Store entry opens the store, whose sections "
+    'load from the app mock domains',
+    (tester) async {
+      await boot(tester);
+      expect(find.byKey(_home), findsOneWidget);
 
-    await openStoreFromHome(tester);
+      await openStoreFromHome(tester);
 
-    expect(router(tester).state.uri.toString(), AppLocations.store);
-    for (final text in ['Highlights', 'Deals', 'New this week']) {
-      expect(find.text(text), findsWidgets, reason: text);
-    }
-    // The deals count down against the mocked backend's clock.
-    expect(find.text('Ends in 1 day'), findsOneWidget);
-    await back(tester);
-    expect(find.byKey(_home), findsOneWidget);
-  });
+      expect(router(tester).state.uri.toString(), AppLocations.store);
+      for (final text in ['Highlights', 'Deals', 'New this week']) {
+        expect(find.text(text), findsWidgets, reason: text);
+      }
+      // The deals count down against the mocked backend's clock.
+      expect(find.text('Ends in 1 day'), findsOneWidget);
+      await back(tester);
+      expect(find.byKey(_home), findsOneWidget);
+    },
+  );
 
-  testWidgets('T-0056-AC3 a deal opens its comic page, and Back returns to '
-      'the store', (tester) async {
-    await boot(tester);
-    await openStoreFromHome(tester);
+  mcAppTestWidgets(
+    'T-0056-AC3 a deal opens its comic page, and Back returns to '
+    'the store',
+    (tester) async {
+      await boot(tester);
+      await openStoreFromHome(tester);
 
-    await tapInStore(tester, 'Amber Frontier #2');
+      await tapInStore(tester, 'Amber Frontier #2');
 
-    expect(router(tester).state.uri.toString(), AppLocations.comic(501501));
-    expect(
-      tester.widget<Text>(find.byKey(_comicTitle)).data,
-      'Amber Frontier #2',
-    );
-    await back(tester);
-    expect(find.byKey(_storeBody), findsOneWidget);
-  });
+      expect(router(tester).state.uri.toString(), AppLocations.comic(501501));
+      expect(
+        tester.widget<Text>(find.byKey(_comicTitle)).data,
+        'Amber Frontier #2',
+      );
+      await back(tester);
+      expect(find.byKey(_storeBody), findsOneWidget);
+    },
+  );
 
-  testWidgets('T-0056-AC3 a search banner opens the search with its query', (
-    tester,
-  ) async {
-    await boot(tester);
-    await openStoreFromHome(tester);
+  mcAppTestWidgets(
+    'T-0056-AC3 a search banner opens the search with its query',
+    (tester) async {
+      await boot(tester);
+      await openStoreFromHome(tester);
 
-    final carousel = find
-        .descendant(
-          of: find.byKey(const ValueKey('store_home.banners.content')),
-          matching: find.byType(Scrollable),
-        )
-        .first;
-    await tester.scrollUntilVisible(
-      find.text('Amber season'),
-      150,
-      scrollable: carousel,
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Amber season'));
-    await tester.pumpAndSettle();
+      final carousel = find
+          .descendant(
+            of: find.byKey(const ValueKey('store_home.banners.content')),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      await tester.scrollUntilVisible(
+        find.text('Amber season'),
+        150,
+        scrollable: carousel,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Amber season'));
+      await tester.pumpAndSettle();
 
-    expect(router(tester).state.uri.toString(), AppLocations.search('amber'));
-  });
+      expect(router(tester).state.uri.toString(), AppLocations.search('amber'));
+    },
+  );
 
-  testWidgets('T-0056-AC5 the cold link miniclient://app/store opens the '
+  mcAppTestWidgets('T-0056-AC5 the cold link miniclient://app/store opens the '
       'store over home, and Back goes home', (tester) async {
     await boot(tester, coldStartLink: 'miniclient://app/store');
 
@@ -172,35 +179,41 @@ void main() {
     expect(find.byKey(_home), findsOneWidget);
   });
 
-  testWidgets('T-0056-AC5 the cold link to a category opens it over the store '
-      'over home, and Back walks that path', (tester) async {
-    await boot(
-      tester,
-      coldStartLink: 'miniclient://app/store/categories/heroes',
-    );
+  mcAppTestWidgets(
+    'T-0056-AC5 the cold link to a category opens it over the store '
+    'over home, and Back walks that path',
+    (tester) async {
+      await boot(
+        tester,
+        coldStartLink: 'miniclient://app/store/categories/heroes',
+      );
 
-    expect(find.byKey(_categoryGrid), findsOneWidget);
-    expect(tester.widget<Text>(find.byKey(_categoryTitle)).data, 'Heroes');
-    expect(find.text('Ember Chronicles #1'), findsOneWidget);
+      expect(find.byKey(_categoryGrid), findsOneWidget);
+      expect(tester.widget<Text>(find.byKey(_categoryTitle)).data, 'Heroes');
+      expect(find.text('Ember Chronicles #1'), findsOneWidget);
 
-    await back(tester);
-    expect(find.byKey(_storeBody), findsOneWidget);
-    expect(router(tester).state.uri.toString(), AppLocations.store);
-    await back(tester);
-    expect(find.byKey(_home), findsOneWidget);
-  });
+      await back(tester);
+      expect(find.byKey(_storeBody), findsOneWidget);
+      expect(router(tester).state.uri.toString(), AppLocations.store);
+      await back(tester);
+      expect(find.byKey(_home), findsOneWidget);
+    },
+  );
 
-  testWidgets('T-0056-AC3 a category opens inside the store flow: the route '
-      'stays /store, and Back returns to the store', (tester) async {
-    await boot(tester);
-    await openStoreFromHome(tester);
+  mcAppTestWidgets(
+    'T-0056-AC3 a category opens inside the store flow: the route '
+    'stays /store, and Back returns to the store',
+    (tester) async {
+      await boot(tester);
+      await openStoreFromHome(tester);
 
-    await tapInStore(tester, 'Cosmic');
+      await tapInStore(tester, 'Cosmic');
 
-    expect(tester.widget<Text>(find.byKey(_categoryTitle)).data, 'Cosmic');
-    expect(router(tester).state.uri.toString(), AppLocations.store);
-    await back(tester);
-    expect(find.byKey(_storeBody), findsOneWidget);
-    expect(find.byKey(_categoryGrid), findsNothing);
-  });
+      expect(tester.widget<Text>(find.byKey(_categoryTitle)).data, 'Cosmic');
+      expect(router(tester).state.uri.toString(), AppLocations.store);
+      await back(tester);
+      expect(find.byKey(_storeBody), findsOneWidget);
+      expect(find.byKey(_categoryGrid), findsNothing);
+    },
+  );
 }

@@ -1,0 +1,8 @@
+  PASS  T-0048-AC6 home awaits the editor and shows the list id the wiring returned
+  PASS  T-0048-AC3 home opens the created list in the editor, which returns the same id once saved
+  PASS  T-0048-AC6 leaving the editor by Back gives home nothing
+  FAIL  T-0048-AC5 the link miniclient://app/me/lists/new opens the editor (after the sign-in it asks for)
+        FileSystemException: Deletion failed
+        dart:io                                                                      FileSystemEntity.deleteSync
+        org-dartlang-app:///app/mini_client/test/reading_list_route_test.dart 53:13  main.<fn>
+  PASS  T-0048-AC5 a double tap on New reading list opens one editor

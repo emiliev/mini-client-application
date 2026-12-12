@@ -1,0 +1,24 @@
+# Review round (T-0096): //utility/mc_test_utils:storage_idle_test against a pre-fix simulation
+# of the five helper fixes (scratch edit, restored afterwards):
+#  1. no baseline (wait for the isolate-wide count to reach 0), no leak note;
+#  2. mcRunThenCleanUp = try { body } finally { cleanUp };
+#  3. mcUnmountAndAwaitStorage = unmount, then the wait (skipped when the unmount throws);
+#  4. mcSettleWithStorageIo = the 08e3cbc4 loop (wait, frame, check once).
+# The target was killed at 60 s by item 1's leak cascade (the review's description), so the last
+# case ("a storage wait that times out names the test that left it running") did not run.
+  PASS  T-0096-AC3 mcTestWidgets lets a write still running when the body ends land before it deletes the storage directory
+  PASS  T-0096-AC3 mcAppTestWidgets T-0096-AC3 mcAppTestWidgets lets a write still running when the body ends land before the tearDown deletes the directory
+  PASS  T-0096-AC3 mcAwaitStorageIdle waits for a write slower than any fixed budget, and the code that awaited it has run
+  PASS  T-0096-AC3 mcAwaitStorageIdle waits for a write queued behind a future of the real zone, which starts only at a runAsync turn
+  PASS  T-0096-AC3 failure 3: the old 20-round budget gives up before a sign-in whose save lands after round 20, so awaiting its answer would hang; mcSettleWithStorageIo waits for it
+  FAIL  T-0096-AC3 mcSettleWithStorageIo waits for a write a frame queues behind a future of the real zone
+  FAIL  T-0096-AC3 mcRunThenCleanUp: a clean-up failure does not replace the body's failure
+           Which: threw StateError:<Bad state: the clean-up>
+  PASS  T-0096-AC3 mcRunThenCleanUp: a clean-up failure after a passing body is thrown
+  FAIL  T-0096-AC3 an unmount that throws still lets the storage I/O land before the directory goes
+  PASS  T-0096-AC3 mcSettleWithStorageIo settles a screen whose spinner runs until a slow write lands
+  PASS  T-0096-AC3 mcAwaitStorageIdle with nothing pending stops after two quiet rounds
+  PASS  T-0096-AC3 a call an earlier test left running T-0096-AC3 (a plain testWidgets that leaves a write running)
+  FAIL  T-0096-AC3 a call an earlier test left running T-0096-AC3 it does not hold up the next test: its storage wait returns at once
+//utility/mc_test_utils:storage_idle_test                               TIMEOUT in 60.0s
+# With the fixes (HEAD): 14 of 14 pass.

@@ -107,7 +107,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets("T-0064-AC5 home's Trivia entry opens the setup, whose "
+  mcAppTestWidgets("T-0064-AC5 home's Trivia entry opens the setup, whose "
       'categories come from the app mock domains, and Back goes home', (
     tester,
   ) async {
@@ -129,41 +129,42 @@ void main() {
     expect(find.byKey(_home), findsOneWidget);
   });
 
-  testWidgets('T-0064-AC5 the cold link to a round plays it over the setup '
-      'over home; quitting goes to the setup, and Back goes home', (
-    tester,
-  ) async {
-    await boot(
-      tester,
-      coldStartLink: 'miniclient://app/trivia/play?category=characters&difficulty=easy&seed=42',
-    );
-    await land(tester);
+  mcAppTestWidgets(
+    'T-0064-AC5 the cold link to a round plays it over the setup '
+    'over home; quitting goes to the setup, and Back goes home',
+    (tester) async {
+      await boot(
+        tester,
+        coldStartLink: 'miniclient://app/trivia/play?category=characters&difficulty=easy&seed=42',
+      );
+      await land(tester);
 
-    expect(find.byKey(_prompt), findsOneWidget);
-    expect(find.text('Question 1 of 10'), findsOneWidget);
-    expect(find.byKey(_home), findsNothing);
-    expect(
-      router(tester).state.uri.toString(),
-      AppLocations.triviaPlay(
-        category: 'characters',
-        difficulty: 'easy',
-        seed: 42,
-      ),
-    );
+      expect(find.byKey(_prompt), findsOneWidget);
+      expect(find.text('Question 1 of 10'), findsOneWidget);
+      expect(find.byKey(_home), findsNothing);
+      expect(
+        router(tester).state.uri.toString(),
+        AppLocations.triviaPlay(
+          category: 'characters',
+          difficulty: 'easy',
+          seed: 42,
+        ),
+      );
 
-    await tester.tap(find.byKey(_quit));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(mcConfirmButtonKey));
-    await tester.pumpAndSettle();
-    expect(find.byKey(_setupBody), findsOneWidget);
-    // go_router keeps the popped child's query on the parent's location.
-    expect(router(tester).state.uri.path, AppLocations.trivia);
+      await tester.tap(find.byKey(_quit));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(mcConfirmButtonKey));
+      await tester.pumpAndSettle();
+      expect(find.byKey(_setupBody), findsOneWidget);
+      // go_router keeps the popped child's query on the parent's location.
+      expect(router(tester).state.uri.path, AppLocations.trivia);
 
-    await back(tester);
-    expect(find.byKey(_home), findsOneWidget);
-  });
+      await back(tester);
+      expect(find.byKey(_home), findsOneWidget);
+    },
+  );
 
-  testWidgets('T-0064-AC3 a comic of the results opens its page, and Back '
+  mcAppTestWidgets('T-0064-AC3 a comic of the results opens its page, and Back '
       'returns to the results', (tester) async {
     await boot(
       tester,
@@ -215,7 +216,7 @@ void main() {
       if (e is ErrorEntry) e,
   ];
 
-  testWidgets('T-0064-AC3 a link that replaces the round while the quit '
+  mcAppTestWidgets('T-0064-AC3 a link that replaces the round while the quit '
       'dialog is open fails nothing (review round)', (tester) async {
     await openLinkedRound(tester);
     await tester.tap(find.byKey(_quit));
@@ -231,23 +232,26 @@ void main() {
     expect(errors(), isEmpty, reason: 'nothing reported to monitoring');
   });
 
-  testWidgets('T-0064-AC3 a system back on a linked round asks to quit and '
-      'leaves nothing behind it (review round)', (tester) async {
-    await openLinkedRound(tester);
-    final location = router(tester).state.uri.toString();
+  mcAppTestWidgets(
+    'T-0064-AC3 a system back on a linked round asks to quit and '
+    'leaves nothing behind it (review round)',
+    (tester) async {
+      await openLinkedRound(tester);
+      final location = router(tester).state.uri.toString();
 
-    await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
 
-    expect(find.text('Quit this round?'), findsOneWidget);
-    expect(router(tester).state.uri.toString(), location);
-    await tester.tap(find.byKey(mcCancelButtonKey));
-    await tester.pumpAndSettle();
-    expect(find.byKey(_prompt), findsOneWidget, reason: 'the round goes on');
-    expect(router(tester).state.uri.toString(), location);
-  });
+      expect(find.text('Quit this round?'), findsOneWidget);
+      expect(router(tester).state.uri.toString(), location);
+      await tester.tap(find.byKey(mcCancelButtonKey));
+      await tester.pumpAndSettle();
+      expect(find.byKey(_prompt), findsOneWidget, reason: 'the round goes on');
+      expect(router(tester).state.uri.toString(), location);
+    },
+  );
 
-  testWidgets('T-0064-AC3 the iOS back swipe does not pop a round in play '
+  mcAppTestWidgets('T-0064-AC3 the iOS back swipe does not pop a round in play '
       '(review round)', (tester) async {
     // The swipe exists only on iOS pages (the test default is Android).
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;

@@ -122,7 +122,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('T-0053-AC4 home to the characters list and back records '
+  mcAppTestWidgets('T-0053-AC4 home to the characters list and back records '
       'home, characters_list, home', (tester) async {
     await boot(tester);
     expect(find.byKey(_home), findsOneWidget);
@@ -171,31 +171,34 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('T-0056-AC7 home, store, a category, back, back records home, '
-      'store_home, store_category, store_home, home: the category page is '
-      'tracked from inside the flow', (tester) async {
-    await boot(tester);
-    await openStore(tester);
-    await tapInStore(tester, 'Heroes');
-    expect(find.byKey(_categoryGrid), findsOneWidget);
+  mcAppTestWidgets(
+    'T-0056-AC7 home, store, a category, back, back records home, '
+    'store_home, store_category, store_home, home: the category page is '
+    'tracked from inside the flow',
+    (tester) async {
+      await boot(tester);
+      await openStore(tester);
+      await tapInStore(tester, 'Heroes');
+      expect(find.byKey(_categoryGrid), findsOneWidget);
 
-    await tester.tap(find.byType(BackButton).last);
-    await tester.pumpAndSettle();
-    expect(find.byKey(_storeBody), findsOneWidget);
-    await tester.tap(find.byType(BackButton).last);
-    await tester.pumpAndSettle();
-    expect(find.byKey(_home), findsOneWidget);
+      await tester.tap(find.byType(BackButton).last);
+      await tester.pumpAndSettle();
+      expect(find.byKey(_storeBody), findsOneWidget);
+      await tester.tap(find.byType(BackButton).last);
+      await tester.pumpAndSettle();
+      expect(find.byKey(_home), findsOneWidget);
 
-    expect(sink.screens, [
-      'home',
-      'store_home',
-      'store_category',
-      'store_home',
-      'home',
-    ]);
-  });
+      expect(sink.screens, [
+        'home',
+        'store_home',
+        'store_category',
+        'store_home',
+        'home',
+      ]);
+    },
+  );
 
-  testWidgets('T-0056-AC7 back from a comic opened on the category page '
+  mcAppTestWidgets('T-0056-AC7 back from a comic opened on the category page '
       'tracks the category again, not the store route', (tester) async {
     await boot(tester);
     await openStore(tester);
@@ -217,7 +220,7 @@ void main() {
     ]);
   });
 
-  testWidgets('T-0056-AC7 a cold link to a category: the store below it '
+  mcAppTestWidgets('T-0056-AC7 a cold link to a category: the store below it '
       'loads and tracks nothing; after Back each section loads and is viewed '
       'once, and a comic opened and closed over it changes nothing (one '
       'visit, review round)', (tester) async {
@@ -261,7 +264,7 @@ void main() {
     expect(viewed(), hasLength(4));
   });
 
-  testWidgets('T-0056-AC7 a cold link to a category tracks store_category '
+  mcAppTestWidgets('T-0056-AC7 a cold link to a category tracks store_category '
       'once, and Back walks store_home then home', (tester) async {
     await boot(
       tester,
@@ -277,18 +280,19 @@ void main() {
     expect(sink.screens, ['store_category', 'store_home', 'home']);
   });
 
-  testWidgets('T-0053-AC4 a cold-start link tracks the linked screen, once', (
-    tester,
-  ) async {
-    await boot(
-      tester,
-      coldStartLink: 'miniclient://app${AppLocations.character(100366)}',
-    );
+  mcAppTestWidgets(
+    'T-0053-AC4 a cold-start link tracks the linked screen, once',
+    (tester) async {
+      await boot(
+        tester,
+        coldStartLink: 'miniclient://app${AppLocations.character(100366)}',
+      );
 
-    expect(sink.screens, ['character_details']);
-  });
+      expect(sink.screens, ['character_details']);
+    },
+  );
 
-  testWidgets('T-0067-AC1 a cold link to a character: Back walks the list '
+  mcAppTestWidgets('T-0067-AC1 a cold link to a character: Back walks the list '
       'and home, each tracked once', (tester) async {
     await boot(
       tester,
@@ -309,19 +313,16 @@ void main() {
     expect(sink.screens, ['character_details', 'characters_list', 'home']);
   });
 
-  testWidgets('T-0067-AC3 in the app, a favourite saved from a profile '
+  mcAppTestWidgets('T-0067-AC3 in the app, a favourite saved from a profile '
       'tracks character_favourited with its id', (tester) async {
     await boot(
       tester,
       coldStartLink: 'miniclient://app${AppLocations.character(100366)}',
     );
-    expect(
-      [
-        for (final e in sink.events)
-          if (e.name == 'character_favourited') e,
-      ],
-      isEmpty,
-    );
+    expect([
+      for (final e in sink.events)
+        if (e.name == 'character_favourited') e,
+    ], isEmpty);
 
     await tester.tap(find.text('Add to favourites'));
     await tester.pumpAndSettle();
@@ -334,17 +335,9 @@ void main() {
     );
     await tester.pump();
     await tester.tap(find.byKey(McFormScaffold.submitKey));
-    for (var i = 0; i < 20; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 20)),
-      );
-      // Not `pumpAndSettle`: the form's spinner runs until the answer.
-      await tester.pump(const Duration(milliseconds: 100));
-      if (find.text('Remove from favourites').evaluate().isNotEmpty) {
-        break;
-      }
-    }
-    await tester.pumpAndSettle();
+    // The answer, then the session's real file write (F-0038): every
+    // frame waits for the I/O to land (T-0096).
+    await mcSettleWithStorageIo(tester);
 
     expect(find.text('Remove from favourites'), findsOneWidget);
     final tracked = [
@@ -356,7 +349,7 @@ void main() {
     ]);
   });
 
-  testWidgets('T-0053-AC4 every route of the app is named for analytics, '
+  mcAppTestWidgets('T-0053-AC4 every route of the app is named for analytics, '
       'with a valid unique screen name', (tester) async {
     await boot(tester);
 
@@ -373,7 +366,7 @@ void main() {
     }
   });
 
-  testWidgets('T-0053-AC1 with consent unknown (a release-like config) '
+  mcAppTestWidgets('T-0053-AC1 with consent unknown (a release-like config) '
       'nothing reaches the sink while the app runs', (tester) async {
     await boot(
       tester,
@@ -392,7 +385,7 @@ void main() {
     expect(diContainer<Analytics>().bufferedCount, 3);
   });
 
-  testWidgets('T-0053-AC1 granting consent in the running app flushes the '
+  mcAppTestWidgets('T-0053-AC1 granting consent in the running app flushes the '
       'screens seen so far, in order', (tester) async {
     await boot(
       tester,
@@ -415,54 +408,62 @@ void main() {
     expect(sink.records.map((r) => r.seq), [1, 2, 3]);
   });
 
-  testWidgets('T-0064-AC7 home, the quiz, a round, quit, back records home, '
-      'trivia_setup, trivia_play, trivia_setup, home; a cold link to a round '
-      'records trivia_play once, and Back the setup', (tester) async {
-    await boot(tester);
-    await tester.scrollUntilVisible(
-      find.text('Trivia'),
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.tap(find.text('Trivia'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey<String>('trivia_setup.start')));
-    for (var i = 0; i < 10; i++) {
-      await tester.pump(const Duration(milliseconds: 100));
-    }
-    await tester.tap(find.byKey(const ValueKey<String>('trivia_play.quit')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('mc_overlays.confirm')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byType(BackButton).last);
-    await tester.pumpAndSettle();
-    expect(find.byKey(_home), findsOneWidget);
+  mcAppTestWidgets(
+    'T-0064-AC7 home, the quiz, a round, quit, back records home, '
+    'trivia_setup, trivia_play, trivia_setup, home; a cold link to a round '
+    'records trivia_play once, and Back the setup',
+    (tester) async {
+      await boot(tester);
+      await tester.scrollUntilVisible(
+        find.text('Trivia'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text('Trivia'));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const ValueKey<String>('trivia_setup.start')),
+      );
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      await tester.tap(find.byKey(const ValueKey<String>('trivia_play.quit')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('mc_overlays.confirm')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(BackButton).last);
+      await tester.pumpAndSettle();
+      expect(find.byKey(_home), findsOneWidget);
 
-    expect(sink.screens, [
-      'home',
-      'trivia_setup',
-      'trivia_play',
-      'trivia_setup',
-      'home',
-    ]);
-  });
+      expect(sink.screens, [
+        'home',
+        'trivia_setup',
+        'trivia_play',
+        'trivia_setup',
+        'home',
+      ]);
+    },
+  );
 
-  testWidgets('T-0064-AC7 a cold link to a round: the setup below it tracks '
-      'nothing until Back shows it', (tester) async {
-    await boot(
-      tester,
-      coldStartLink:
-          'miniclient://app/trivia/play?category=all&difficulty=easy&seed=42',
-    );
-    for (var i = 0; i < 10; i++) {
-      await tester.pump(const Duration(milliseconds: 100));
-    }
-    expect(sink.screens, ['trivia_play']);
-    await tester.tap(find.byKey(const ValueKey<String>('trivia_play.quit')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('mc_overlays.confirm')));
-    await tester.pumpAndSettle();
+  mcAppTestWidgets(
+    'T-0064-AC7 a cold link to a round: the setup below it tracks '
+    'nothing until Back shows it',
+    (tester) async {
+      await boot(
+        tester,
+        coldStartLink:
+            'miniclient://app/trivia/play?category=all&difficulty=easy&seed=42',
+      );
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(sink.screens, ['trivia_play']);
+      await tester.tap(find.byKey(const ValueKey<String>('trivia_play.quit')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('mc_overlays.confirm')));
+      await tester.pumpAndSettle();
 
-    expect(sink.screens, ['trivia_play', 'trivia_setup']);
-  });
+      expect(sink.screens, ['trivia_play', 'trivia_setup']);
+    },
+  );
 }

@@ -46,14 +46,19 @@ Future<void> _pushLink(WidgetTester tester, String location) =>
 
 /// The recent searches live in a real file (mc_storage): under fake time a
 /// read or write completes only once real time passes (F-0038 fact 1). This
-/// alternates real time and settling, so the search's history read and its
-/// saves finish.
+/// lets 500 ms pass, so the typing debounce fires (the repo-wide maximum, as
+/// `mcSettle`), then runs the old 40 rounds of real time and settling, with
+/// a settle in which every frame waits for the storage I/O
+/// (`mcSettleWithStorageIo`), so the search's history read and its saves
+/// finish however slow the machine (T-0096), and other real-time work gets
+/// the time it had before.
 Future<void> _settleRealIo(WidgetTester tester) async {
+  await tester.pump(const Duration(milliseconds: 500));
   for (var i = 0; i < 40; i++) {
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 5)),
     );
-    await tester.pumpAndSettle();
+    await mcSettleWithStorageIo(tester);
   }
 }
 
@@ -111,25 +116,31 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('T-0071-AC5 a cold-start link to the search opens it with its '
-      'results, over the list and home', (tester) async {
-    await boot(tester, coldStartLink: 'miniclient://app/characters/search?q=a');
-    await _settleRealIo(tester);
+  mcAppTestWidgets(
+    'T-0071-AC5 a cold-start link to the search opens it with its '
+    'results, over the list and home',
+    (tester) async {
+      await boot(
+        tester,
+        coldStartLink: 'miniclient://app/characters/search?q=a',
+      );
+      await _settleRealIo(tester);
 
-    expect(find.byKey(const Key('home.placeholder')), findsNothing);
-    expect(_fieldText(tester), 'a');
-    expect(find.text(_matches('a').first.name), findsOneWidget);
+      expect(find.byKey(const Key('home.placeholder')), findsNothing);
+      expect(_fieldText(tester), 'a');
+      expect(find.text(_matches('a').first.name), findsOneWidget);
 
-    final router = diContainer<RouterRef>().router;
-    router.pop();
-    await tester.pumpAndSettle();
-    expect(find.byKey(_grid), findsOneWidget, reason: 'the list is below');
-    router.pop();
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('home.placeholder')), findsOneWidget);
-  });
+      final router = diContainer<RouterRef>().router;
+      router.pop();
+      await tester.pumpAndSettle();
+      expect(find.byKey(_grid), findsOneWidget, reason: 'the list is below');
+      router.pop();
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('home.placeholder')), findsOneWidget);
+    },
+  );
 
-  testWidgets('T-0071-AC5 a link to the running app opens the search with '
+  mcAppTestWidgets('T-0071-AC5 a link to the running app opens the search with '
       'its query', (tester) async {
     await boot(tester);
 
@@ -140,39 +151,42 @@ void main() {
     expect(find.text(_matches('spi').first.name), findsOneWidget);
   });
 
-  testWidgets('T-0071-AC4 home, Characters, the search action, typing and a '
-      'result open the profile; Back returns to the results', (tester) async {
-    await boot(tester);
+  mcAppTestWidgets(
+    'T-0071-AC4 home, Characters, the search action, typing and a '
+    'result open the profile; Back returns to the results',
+    (tester) async {
+      await boot(tester);
 
-    await tester.tap(find.text('Characters'));
-    await _settleRealIo(tester);
-    expect(find.byKey(_grid), findsOneWidget);
-    await tester.tap(find.byTooltip('Search characters'));
-    await _settleRealIo(tester);
-    expect(find.byKey(_searchField), findsOneWidget);
-    await tester.enterText(find.byType(EditableText), 'amber');
-    await _settleRealIo(tester);
-    final character = _matches('amber').first;
-    final row = find.descendant(
-      of: find.byKey(_results),
-      matching: find.text(character.name),
-    );
-    expect(row, findsOneWidget);
-    await tester.tap(row.hitTestable());
-    await tester.pumpAndSettle();
+      await tester.tap(find.text('Characters'));
+      await _settleRealIo(tester);
+      expect(find.byKey(_grid), findsOneWidget);
+      await tester.tap(find.byTooltip('Search characters'));
+      await _settleRealIo(tester);
+      expect(find.byKey(_searchField), findsOneWidget);
+      await tester.enterText(find.byType(EditableText), 'amber');
+      await _settleRealIo(tester);
+      final character = _matches('amber').first;
+      final row = find.descendant(
+        of: find.byKey(_results),
+        matching: find.text(character.name),
+      );
+      expect(row, findsOneWidget);
+      await tester.tap(row.hitTestable());
+      await tester.pumpAndSettle();
 
-    expect(
-      tester.widget<Text>(find.byKey(_characterName)).data,
-      character.name,
-    );
+      expect(
+        tester.widget<Text>(find.byKey(_characterName)).data,
+        character.name,
+      );
 
-    // Back returns to the results, still for "amber".
-    final router = diContainer<RouterRef>().router;
-    expect(router.canPop(), isTrue);
-    router.pop();
-    await tester.pumpAndSettle();
-    expect(find.byKey(_characterName), findsNothing);
-    expect(_fieldText(tester), 'amber');
-    expect(row, findsOneWidget);
-  });
+      // Back returns to the results, still for "amber".
+      final router = diContainer<RouterRef>().router;
+      expect(router.canPop(), isTrue);
+      router.pop();
+      await tester.pumpAndSettle();
+      expect(find.byKey(_characterName), findsNothing);
+      expect(_fieldText(tester), 'amber');
+      expect(row, findsOneWidget);
+    },
+  );
 }

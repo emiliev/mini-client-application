@@ -79,22 +79,25 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('T-0041-AC5 the link miniclient://app/comics/501500 opens the '
-      'comic page over the app mock domains', (tester) async {
-    await boot(tester);
+  mcAppTestWidgets(
+    'T-0041-AC5 the link miniclient://app/comics/501500 opens the '
+    'comic page over the app mock domains',
+    (tester) async {
+      await boot(tester);
 
-    await _pushLink(tester, 'miniclient://app/comics/501500');
-    await tester.pumpAndSettle();
+      await _pushLink(tester, 'miniclient://app/comics/501500');
+      await tester.pumpAndSettle();
 
-    expect(find.byKey(_comicTitle), findsOneWidget);
-    expect(
-      tester.widget<Text>(find.byKey(_comicTitle)).data,
-      'Amber Frontier #1',
-    );
-    expect(find.text('Add to favourites'), findsOneWidget);
-  });
+      expect(find.byKey(_comicTitle), findsOneWidget);
+      expect(
+        tester.widget<Text>(find.byKey(_comicTitle)).data,
+        'Amber Frontier #1',
+      );
+      expect(find.text('Add to favourites'), findsOneWidget);
+    },
+  );
 
-  testWidgets('T-0041-AC5 home, Characters, a preview and a related comic '
+  mcAppTestWidgets('T-0041-AC5 home, Characters, a preview and a related comic '
       'open the comic page', (tester) async {
     await boot(tester);
 
@@ -116,7 +119,7 @@ void main() {
     );
   });
 
-  testWidgets('T-0041-AC3 in the app, a cast member opens the character '
+  mcAppTestWidgets('T-0041-AC3 in the app, a cast member opens the character '
       'profile', (tester) async {
     await boot(tester);
     await _pushLink(tester, 'miniclient://app/comics/501500');
@@ -148,7 +151,7 @@ void main() {
     'miniclient://app/comics/abc',
     'miniclient://app/creators/1x',
   ]) {
-    testWidgets('T-0041-AC5 a non-numeric id ($link) shows the not-found '
+    mcAppTestWidgets('T-0041-AC5 a non-numeric id ($link) shows the not-found '
         'page', (tester) async {
       await boot(tester);
 
@@ -161,12 +164,15 @@ void main() {
     });
   }
 
-  testWidgets('T-0041-AC5 a cold-start link with a non-numeric comic id shows '
-      'the not-found page', (tester) async {
-    await boot(tester, coldStartLink: 'miniclient://app/comics/abc');
+  mcAppTestWidgets(
+    'T-0041-AC5 a cold-start link with a non-numeric comic id shows '
+    'the not-found page',
+    (tester) async {
+      await boot(tester, coldStartLink: 'miniclient://app/comics/abc');
 
-    expect(tester.takeException(), isNull);
-    expect(find.byKey(const Key('not.found')), findsOneWidget);
-    expect(find.text('Nothing lives at /comics/abc'), findsOneWidget);
-  });
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const Key('not.found')), findsOneWidget);
+      expect(find.text('Nothing lives at /comics/abc'), findsOneWidget);
+    },
+  );
 }
