@@ -52,14 +52,21 @@
 - 2026-12-12 (Engineer), **found on a loaded machine (indicative only):** in a checkout with `bazel-*` convenience links in the root, `fvm flutter analyze` walks into the output base: 317,718 issues in 708 s and about 7.4 GB resident, against 4,868 issues (all outside the Bazel targets) in 51 s without the links. Every developer checkout and fleet worktree has those links. To be measured as `stock:SF:warm:links`.
 - 2026-12-12 (Engineer): the counts run and the parity run stopped at 09:02: the Mac went on battery (28 %), and the runner refuses builds under 30 %. They resume on mains power.
 
+- 2026-12-12 (Engineer), TL decisions of 09:29 applied: parity run and counts run on mains power from 09:54 (one script; T-0096 loaded the machine, so no timing here is a result). Parity: [`evidence/T-0097/parity.md`](../evidence/T-0097/parity.md); the same check on every file both analyse; the four differences and U-0013 in F-0100. Root excludes (`bazel-*`, `bazel-*/**`, `documents/**`) committed as `0c14fee0`: Bazel's diagnostics identical on the seeded tree, every `DartAnalyze` re-runs once; with live `bazel-*` links `flutter analyze` drops from 312,964 issues and 10.1 GiB to 114 issues and 1.7 GiB. Parallelism: Bazel's default of 4 workers per mnemonic (8 analyzer processes; 21 in arm W, peak 7.8 → 14.1 GiB). Found: 268 of 717 analyses run from source because the test packages are split (97 % of the analysis time; U-0014); a lint build is half a full build (arm A: 4,696 → 2,318 spawns). Counts: [`evidence/T-0097/counts2.md`](../evidence/T-0097/counts2.md), [`counts3.md`](../evidence/T-0097/counts3.md). Finding: F-0100.
+
 ### Timed invocations for the TL (T-0097-AC3)
 From a dedicated worktree at this branch's HEAD (the harness), building a private clone of `origin/main` (the product); quiet machine, mains power, no other Bazel server. Each window fits the 2-hour cap of a background job; run them in this order, any day:
 ```
-# Window 1 (about 60 min): question 1, the full check. B4 clean in arms D, T and W (W: 14 analyzer
-# workers per mnemonic instead of Bazel's 4); stock clean and warm.
+# A clean lint build now takes about 7 minutes (418 s for arm A on a nearly quiet machine, indicative;
+# F-0100), not the 68 s of F-0089: the estimates below assume that; split a window if it nears 2 hours.
+# Window 1a (about 60 min): question 1, the full check: B4 clean in arms D and T; stock clean and warm.
 python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-full --tree origin/main \
-  --cells clean:B4:D clean:B4:T clean:B4:W stock:SD:clean stock:SD:warm stock:SF:warm
-# Window 2 (about 75 min): questions 1 and 2 on a warm server: N x5, NR x3, E01-E04, E07, E13, E30, E31 x5 each,
+  --cells clean:B4:D clean:B4:T stock:SD:clean stock:SD:warm stock:SF:warm
+# Window 1b (about 50 min): arms W (14 analyzer workers per mnemonic instead of Bazel's 4) and A (the
+# analysis and format groups only, no kernels).
+python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-arms --tree origin/main \
+  --cells clean:B4:W clean:B4:A
+# Window 2 (about 100 min): questions 1 and 2 on a warm server: N x5, NR x3, E01-E04, E07, E13, E30, E31 x5 each,
 # and what stays resident (records B4-D-resident-after-*).
 python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-series --tree origin/main --cells series:B4
 # Window 3 (about 40 min): the stock analyzer after the same edits (warm cache).
@@ -70,5 +77,8 @@ python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-armT 
 # commit before "Exclude the bazel-* links ..."): no links, live links, live links with the exclude.
 python3 -I tool/perf/run_matrix.py run --run-id $(date +%Y%m%dT%H%M)-T0097-links --tree 2f5c6e5c \
   --cells stock:SF:warm stock:SF:warm:links+excluded
+# Window 6 (about 60 min): did T-0094 OPT 3 (the split test packages) make lint slower? (F-0100, U-0014)
+python3 -I tool/perf/run_matrix.py ab --run-id $(date +%Y%m%dT%H%M)-T0097-opt3 --base 1fa40102 --head 2193b121 \
+  --builds B4 --edits E01 E03 --pairs 4 --clean B4:D --clean-pairs 2 --no-control
 ```
 Every record lands in `tool/perf/perf-out/<run-id>/results.jsonl`; stock records have `build` SF or SD and `issues`.
