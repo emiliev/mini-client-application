@@ -42,6 +42,13 @@ common --repository_cache=~/.cache/mc-bazel/repo
 build:lint     --aspects=@rules_dart//dart:analyze.bzl%dart_analyze
 build:lint_all --aspects=@rules_dart//dart:analyze.bzl%dart_analyze
 common --@rules_dart//dart:analysis_config=//:analysis_config
+# T-0097 step 3 (U-0014, upstream #237, F-0100): summaries for a package split across targets
+# (mc_test_utils, mc_test_steps: T-0094 OPT 3). Without it every target that reaches two of their targets
+# is analysed from the sources of its whole closure. The flag exists only with rules patch queue
+# `ai_rules_dart/0001` (upstream's #242, unreleased); it leaves at the next bump, with the patch. Upstream keeps
+# it opt-in because a `part` listed in another target than its library cannot be told apart in Starlark;
+# tool/checks/T-0097-S3_dart_files_in_targets.sh fails on a cross-target part.
+common --@rules_dart//dart:analyzer_split_summaries=true
 # T-0095 (U-0007): every pubspec-less `flutter_test` runs with one shared asset tree (`//:test_assets`)
 # instead of bundling its own (343 FlutterAssets -> 1). The flag exists only with rules patch queue
 # `ai_rules_flutter/0001`; drop this line, and `//:test_assets`, with that patch. Without the patch,

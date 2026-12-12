@@ -9,8 +9,8 @@
 set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 cd "$REPO"
-t_out="$(mktemp)"; q_out="$(mktemp)"; q_err="$(mktemp)"; v_out="$(mktemp)"
-trap 'rm -f "$t_out" "$q_out" "$q_err" "$v_out"' EXIT
+t_out="$(mktemp)"; q_out="$(mktemp)"; q_err="$(mktemp)"; v_out="$(mktemp)"; b_out="$(mktemp)"
+trap 'rm -f "$t_out" "$q_out" "$q_err" "$v_out" "$b_out"' EXIT
 report "# T-0097: every tracked .dart file is analysed by Bazel or allow-listed" ""
 git ls-files '*.dart' > "$t_out"
 # The targets the aspect checks: `//...` as a build reaches it (no `manual`), the targets a
@@ -22,8 +22,16 @@ if ! bzw query --noshow_progress --lockfile_mode=error --output=label "$q" > "$q
   report '```'
   finish T-0097-S3_dart_files_in_targets 1
 fi
+# T-0097 step 3: no `part` listed by other targets than its library (the case rules patch
+# ai_rules_dart/0001's `analyzer_split_summaries` cannot see; see the logic's docstring).
+if ! bzw query --noshow_progress --lockfile_mode=error --output=build 'kind(".* rule", //...)' > "$b_out" 2> "$q_err"; then
+  report "The rules query failed; its stderr:" '```'
+  report "$(tail -40 "$q_err")"
+  report '```'
+  finish T-0097-S3_dart_files_in_targets 1
+fi
 python3 -I -B "$REPO/tool/checks/lib/dart_files_in_targets.py" "$REPO/tool/checks/T-0097-S3_dart_files_allowlist.txt" \
-  "$t_out" "$q_out" > "$v_out"; rc=$?
-report "- $(tail -1 "$v_out")"
-grep -E '^(UNLISTED|STALE|NOREASON|ANALYSED) ' "$v_out" | sed 's/^/  - /' | while IFS= read -r l; do report "$l"; done
+  "$t_out" "$q_out" "$b_out" "$REPO" > "$v_out"; rc=$?
+grep -E '(tracked .dart files|part directive)' "$v_out" | sed 's/^/- /' | while IFS= read -r l; do report "$l"; done
+grep -E '^(UNLISTED|STALE|NOREASON|ANALYSED|CROSSPART) ' "$v_out" | sed 's/^/  - /' | while IFS= read -r l; do report "$l"; done
 finish T-0097-S3_dart_files_in_targets "$rc"

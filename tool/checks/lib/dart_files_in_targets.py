@@ -12,7 +12,16 @@ Prints one line per problem, then a summary, and exits 1 if there is any:
   STALE <glob>                an entry that matches no tracked .dart file
   ANALYSED <glob> <path>      an entry that matches a file Bazel analyses (the entry hides nothing: drop it
                               or narrow it)
+  CROSSPART <library> <part>  (with RULES) a `part` listed by other targets than its library
+
+With a fourth argument RULES (`bazel query --output=build` of the rules) and the tree's root as a fifth,
+it also checks that every `part '...';` of a tracked library is listed by exactly the targets that list the
+library (T-0097 step 3). `//dart:analyzer_split_summaries` (rules patch ai_rules_dart/0001) summarizes a
+target that adds libraries to a package split across targets; a part listed in another target than its
+library looks the same in Starlark and would be in neither summary, so a dependent that uses what the
+part declares would get an error the stock analyzer does not give (upstream kept the flag opt-in for that).
 """
+import os
 import re
 import sys
 
@@ -91,7 +100,72 @@ def verdict(allow, tracked, analysed):
     return problems, summary
 
 
+_RULE = re.compile(r"^[a-z_]+\(\s*$")
+_NAME = re.compile(r'^\s*name = "([^"]+)",?\s*$')
+_LABEL = re.compile(r'"(//[^":]*:[^"]+\.dart)"')
+_PKG = re.compile(r"^# (.+?)/BUILD(?:\.bazel)?:\d+:\d+")  # the rule's BUILD file (its package)
+
+
+def file_targets(build_text):
+    """{workspace path of a .dart file: {<BUILD dir>:<rule name>}} from `query --output=build`: every .dart label a rule
+    names in `srcs` or `main` (data lists hold no .dart that the analysis reads)."""
+    out, pkg, name, attr = {}, None, None, None
+    for ln in build_text.splitlines():
+        m = _PKG.match(ln)
+        if m:
+            pkg, name, attr = m.group(1), None, None
+            continue
+        m = _NAME.match(ln)
+        if m:
+            name = m.group(1)
+            continue
+        st = ln.strip()
+        if "=" in st and not st.startswith('"'):
+            attr = st.split("=", 1)[0].strip()
+        if attr in ("srcs", "main") and name is not None:
+            for lab in _LABEL.findall(ln):
+                path = label_path(lab)
+                if path:
+                    out.setdefault(path, set()).add("%s:%s" % (pkg, name))
+    return out
+
+
+_PART = re.compile(r"^part\s+'([^']+)'\s*;", re.M)
+
+
+def cross_target_parts(files, read, targets):
+    """[(library, part)] where the targets listing the part differ from those listing its library.
+    files: tracked .dart paths; read(path) -> text; targets: file_targets()."""
+    import posixpath
+    bad = []
+    for lib in sorted(files):
+        if lib not in targets:
+            continue
+        for rel in _PART.findall(read(lib)):
+            part = posixpath.normpath(posixpath.join(posixpath.dirname(lib), rel))
+            if targets.get(part, set()) != targets[lib]:
+                bad.append((lib, part))
+    return bad
+
+
 def main(argv):
+    if len(argv) == 6:
+        rc = main(argv[:4])
+        with open(argv[4]) as f:
+            targets = file_targets(f.read())
+        with open(argv[2]) as f:
+            tracked = [ln.strip() for ln in f if ln.strip().endswith(".dart")]
+        root = argv[5]
+
+        def read(p):
+            with open(os.path.join(root, p), errors="replace") as f:
+                return f.read()
+        bad = cross_target_parts(tracked, read, targets)
+        for lib, part in bad:
+            print("CROSSPART %s %s" % (lib, part))
+        print("%d part directive(s) checked across targets; %d listed apart from their library" % (
+            sum(len(_PART.findall(read(p))) for p in tracked if p in targets), len(bad)))
+        return 1 if (rc or bad) else 0
     if len(argv) != 4:
         print(__doc__, file=sys.stderr)
         return 2

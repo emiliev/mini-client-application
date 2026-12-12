@@ -4,9 +4,9 @@ Patches against our two pinned rule sets, applied by the override's `patches = [
 
 **Current state (T-0091, ADR-0020):**
 - Both modules are pinned with `archive_override` to the `rules_dart-v0.44.0` and `rules_flutter-v0.49.0` release archives (T-0093; T-0091 pinned 0.38.0 / 0.42.0) of the `Mivr/ai_rules_dart` monorepo. Each override carries a `# rules_fork:` comment.
-- **The queue holds one patch** (T-0095):
+- **The queue holds two patches** (T-0095, T-0097):
   - `ai_rules_flutter/0001-perf-test-bundle-one-asset-tree-for-the-tests-that-h.patch`: the rule `flutter_test_assets` and the flag `--@rules_flutter//flutter:test_assets`. A `flutter_test` that bundles nothing of its own (no pubspec) then runs with one shared asset tree instead of its own `FlutterAssets` action: 343 → 1 in a clean `test //...`. It is used by `//:test_assets` (root `BUILD.bazel`) and one `.bazelrc` line; drop all three together. Upstream draft `documents/upstream/U-0007-per-test-asset-bundles/`. It stays only if the TL's timed A/B shows the gain.
-  - `ai_rules_dart/` is empty. U-0008 and U-0009 have `rules_dart` patches in their draft folders, deliberately not queued.
+  - `ai_rules_dart/0001-perf-analyze-opt-in-summaries-for-a-package-split-ac.patch` (T-0097 step 3): upstream's own fix of our #237 (U-0014), their PR #242, commit `817cfdfc` on `main` (unreleased), backported with upstream's message and author, its `rules_dart/` part only (the upstream commit also carried unrelated changes outside `rules_dart/`, reverted upstream by `57a5c090`). It adds the opt-in flag `--@rules_dart//dart:analyzer_split_summaries`, set by one `.bazelrc` line, so the tests that reach the split `mc_test_utils` / `mc_test_steps` targets are analysed against summaries again (F-0100). **Temporary: it leaves at the next bump** (the release that contains #242), with its `.bazelrc` line; the timed window 7 decides whether it stays until then. U-0008 and U-0009 still have `rules_dart` patches in their draft folders, deliberately not queued.
   - The old `0001` to `0003` left with ADR-0019; their patches are in `documents/upstream/U-D-*`. `0004` is fixed upstream by `529a3827`; it is kept in `documents/upstream/U-0003-per-target-symlink-staging/patch/`.
 - A new patch is relative to the module directory, `rules_dart/` or `rules_flutter/` (see "To move the pin" below).
 
