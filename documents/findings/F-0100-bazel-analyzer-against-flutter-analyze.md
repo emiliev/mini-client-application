@@ -139,6 +139,39 @@ Plus one Bazel-only difference that is **the rules'** (U-0013): the shared rules
 **To try at the next bump** (each a `.bazelrc` line, measured as an arm against the default):
 `--worker_extra_flag=DartAnalyze=--analysis-cache-dir=<abs dir>` and the same for `DartAnalyzerSummary` (null after restart, E01-E04); `--worker_extra_flag=DartAnalyze=--analysis-fine-dependencies` (E04). Not the worker count (arm W, question 1).
 
+## Step 3: the upstream summary fixes as queue patches (counts, not timed; 2026-12-13)
+**What is in the pin.** Queue patches `ai_rules_dart/0001-0004` on `rules_dart-v0.44.0`, with `--@rules_dart//dart:analyzer_split_summaries=true` in `.bazelrc`:
+- `0001` is #242: a target that adds libraries to a split package gets a summary when it depends on one sibling.
+- `0002` is #291: a target that depends on two siblings, one inside the other (`{a}` and `{a,b}`), gets one too (our U-0015, filed as #283).
+- `0003-0004` are #295: a target that depends on a diamond of siblings gets one too (upstream's #292).
+
+All of these are on upstream `main` and in no release yet. Each patch is trimmed to the files the release archive ships, keeps upstream's message and author, and leaves at the next bump. #291 depends on no other unreleased commit. #295 is in the queue because without it the diamond case stays in source mode.
+
+**What they cover (measured; counts-only run on HEAD `07669860`, `documents/evidence/T-0097/s3-counts5.md`, against `s3-counts4.md` with `0001` alone):**
+
+| | `0001` only | `0001-0004` |
+|---|---|---|
+| Split library targets (`mc_test_utils`, `mc_test_steps`) with a summary | 51 of 65 | **65 of 65** |
+| `DartAnalyze` actions in source mode, clean | 268 of 719 (96 % of 2,174 s action time) | **13 of 721** (45 % of 222 s action time) |
+| Critical path, clean | 66.1 s | 34.4 s |
+| Analyses re-run after E01, leaf body | 19 | **1** (the edited target) |
+| E02, leaf API | 25 | 25 (the real dependents) |
+| E03, core body (`mc_prelude`) | 251 | **12** (11 in source mode) |
+| E04, core API | 467 | 469 (11 in source mode) |
+
+Parity is unchanged: `documents/evidence/T-0097/parity-s3b.md` is identical to `parity-s3.md` beyond its header, with every seed found the same and 0 unexplained differences. In the seeds control, an error is still found in each of three places, with the flag on and against summaries:
+- a split library;
+- a dependent of four split libraries;
+- a dependent of a diamond (`isolation_test`).
+
+With the flag off, the dependent's seed still fails, in source mode. `session` (four siblings) is summarized only with the flag. These are rows 1 to 6 of `s3-seeds.md`. Upstream's own tests of the three fixes pass on the fork (16 of 16, `s3-fork-tests.md`).
+
+**What they do not cover (measured; U-0016, a draft):** the 13 actions still in source mode are not dependents. They are split library targets analysing themselves while they depend on a sibling: `:session`, `:init_flow`, `:test_container`, `:golden`, the `mc_test_utils` barrel, the `mc_test_steps` barrel and 7 steps. Each stages about 1,600 Flutter and pub files, because `_own_keys_conflict` sends a target to source mode when a dependency's summary covers its own package. That is still so on upstream `main` at `e92518c8`, and `documents/upstream/U-0016-*/repro/run.sh` reproduces it there. These actions run after every edit in their closure:
+- E03 (a body edit in `mc_prelude`) re-runs 12 analyses, and 11 of them are these, 99.9 % of the re-run action time;
+- E04 re-runs 469, and 11 of them are these.
+
+**Inferred, not measured:** wall time. Window 7 (the TL's timed `ab` between `0162f056` and HEAD) measures it. The counts suggest the clean build and E01 improve the most. E03 is still bounded by the chain of source-mode analyses `session` → `test_container` → `init_flow` (the clean critical path's longest action is `init_flow`'s, 13.9 s), so it likely stays above `dart analyze`'s 3.9 s until U-0016 is fixed.
+
 ## What is ours to do, what is upstream's (state after T-0097 step 2)
 Evidence of the validation: `documents/evidence/T-0097/s2-*.md`.
 
@@ -152,7 +185,7 @@ Evidence of the validation: `documents/evidence/T-0097/s2-*.md`.
 | Package-level options files ignored by Bazel (19) | ours | **closed**: 13 deleted; the 7 left are the three standalone tool packages', the shared ruleset, vendored `flow_builder`'s (all exempt) and two whose only exclude the root covers; a check in gate 16 and the TL gates (`99c11eb4`) | `flutter analyze` before and after the deletions: identical (4 diagnostics each); the format gate passes and changes nothing |
 | pubspecs not analysed | accepted | the only diagnostics are two `asset_does_not_exist` for a Bazel-generated asset | — |
 | Lints in committed `*.g.dart` reported despite the shared ruleset's exclude | upstream | **filed** as #238 (U-0013); open, marked stuck upstream; our answer to their question in step 3 | repro on the release archive |
-| 268 analyses from source because of the split test packages (97 % of the time) | upstream | **filed** as #237 (U-0014); **fixed on upstream `main` by #242** (opt-in `//dart:analyzer_split_summaries`), unreleased; backport as a queue patch and window 7 in step 3 | window 6: 7× clean, 67× and 196× after body edits |
+| 268 analyses from source because of the split test packages (97 % of the time) | upstream | **filed** as #237 (U-0014); **fixed on upstream `main` by #242** (opt-in `//dart:analyzer_split_summaries`), unreleased; backport as a queue patch and window 7 in step 3. **Step 3:** #242, #291 (our #283, U-0015) and #295 as queue patches `0001-0004`: 268 → 13 source-mode analyses; the 13 left are U-0016 (draft) | window 6: 7× clean, 67× and 196× after body edits; step 3 counts (`s3-counts5.md`) |
 | Analyzer version drift (pinned 14.5.0 against the SDK's) | upstream, watched | rerun `tool/checks/T-0097-AC2_analyzer_parity.sh` at every rules or Flutter bump | no difference today |
 | Analysis parallelism | ours | **leave the default** (4 per mnemonic): arm W is 2.3× slower | windows 1a, 1b |
 
