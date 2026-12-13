@@ -9,7 +9,7 @@
 | Created | 2026-12-13 |
 | Updated | 2026-12-13 |
 | Depends on | the upstream release (checked at every session start: `https://api.github.com/repos/SimpleSoftwareOrg/ai_rules_dart/releases`) |
-| Related | [ADR-0020](../adr/0020-rules-monorepo-release-pins.md) (the pins), [T-0093](T-0093-rules-bump-0-44.md) (the last bump), [F-0097](../findings/F-0097-test-build-timings.md) (test timings), [F-0100](../findings/F-0100-bazel-analyzer-against-flutter-analyze.md) (analyzer timings), [upstream index](../upstream/README.md), P-146, P-150 |
+| Related | [ADR-0020](../adr/0020-rules-monorepo-release-pins.md) (the pins), [T-0093](T-0093-rules-bump-latest.md) (the last bump), [F-0097](../findings/F-0097-test-build-timings.md) (test timings), [F-0100](../findings/F-0100-bazel-analyzer-against-flutter-analyze.md) (analyzer timings), [upstream index](../upstream/README.md), P-146, P-150 |
 
 ## Goal
 The PO, 2026-12-12: "all patches have been addressed, we're looking for a new release version to have the next set of profiling done." Every report this project filed is fixed or answered on upstream `main` (state on 2026-12-13); none of the fixes after `rules_dart-v0.44.0` is released. When the release appears: take it, remove what we carry in its place, and measure tests and lint again on the released rules.
