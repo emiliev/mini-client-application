@@ -129,3 +129,30 @@ tool/checks/tl_merge_gates.sh /tmp/mc-T-0097-gates
   - **Parity** on HEAD with the patch: unchanged (22 seeds, same verdicts; `parity-s3.md`). **Gate 17** with the cross-target `part` check: 725 part directives, 0 apart; 0 problems (`s3-gate17.md`).
   - **Recommendation for the TL:** the patch, as it stands, buys nothing measurable here (counts above); keep it out of `main` until U-0015 is answered, or drop it. Window 7 is therefore optional; if wanted, a short one: `python3 -I tool/perf/run_matrix.py ab --run-id $(date +%Y%m%dT%H%M)-T0097-w7 --base 994b671e --head fleet/T-0097-analyzer-profiling --builds B4 --edits E01 E03 --pairs 2 --clean B4:D --clean-pairs 1 --no-control` (about 80 minutes; both sides should match).
   - **Next commands:** merge `origin/main` (`d4aaa539`) into the task branch; re-run `tool/checks/T-0097-S3_split_summaries_seeds.sh --out documents/evidence/T-0097/s3-seeds.md`; F-0100 section on step 3 (the counts, U-0015); `tool/checks/tl_merge_gates.sh` started with SIGINT at its default; hand off "T-0097 STEP 3 READY".
+- 2026-12-13 (Engineer), **step 3 continued** (TL message of the morning). On AC power.
+  - **Merge:** merged `origin/main` `0162f056` (`9e919e58`). U-0015's `filed.md` and the "Filed" line added (#283, fixed by #291; `c55b2b94`).
+  - **Queue patches** (`07669860`):
+    - #291 (`ee5a95f3`) is `ai_rules_dart/0002`. It needs no other unreleased commit.
+    - #295 is `0003-0004` (`b54f2a49` for the diamond, `193d770f` for the docs). It is merged on upstream `main`; #292 was only its issue.
+    - Each patch keeps upstream's message and author and is trimmed to what the archive ships. The README says all four leave at the next bump.
+    - `rules_fork.sh check`: 4 apply.
+  - **Counts** (`s3-counts5.md`, counts-only, HEAD `07669860`):
+    - 65 of 65 split library targets build a summary.
+    - **13 of 721 `DartAnalyze` actions remain in source mode**, against 268 of 719 with `0001` alone. Source mode is now 45 % of 222 s of action time, against 96 % of 2,174 s.
+    - The clean critical path went from 66.1 s to 34.4 s.
+    - Analyses re-run, against `s3-counts4.md`: E01 1 (was 19), E02 25 (25), E03 12 (251), E04 469 (467).
+    - The 13 are split libraries with a sibling dependency analysing themselves: `_own_keys_conflict`. It is unchanged on upstream `main` at `e92518c8`, and the repro reproduces it there. New draft **U-0016**.
+  - **Seeds control** (rewritten: summary mode asserted for the dependents; row 4b, a diamond dependent, `isolation_test`; row 6, `session` summarized only with the flag; row 7 for information): **PASS** (`s3-seeds.md`).
+  - **Parity** on HEAD: identical to `parity-s3.md` beyond its header (`parity-s3b.md`).
+  - **Fork tests:** upstream's own tests of #242, #291 and #295 on `fork-full` (Dart pinned to 3.13.5 for the run, reverted): 16 of 16 pass (`s3-fork-tests.md`).
+  - **Window 7, the tooling proven:** an untimed counts-only `ab` (`--base 0162f056 --head HEAD --builds B4 --edits E01 --pairs 4 --clean`) ran in 884 s and completed 4 of 4 pairs. E01 spawns: A 45, B 25. The harness left no clone or output base behind.
+  - **Window 7 invocation for the TL** (timed, quiet machine, mains power). Split in two, because one run is estimated (inferred from windows 2 and 6) at well over two hours:
+```bash
+# 7a: clean and the leaf edits (about 50 minutes)
+python3 -I tool/perf/run_matrix.py ab --run-id $(date +%Y%m%dT%H%M)-T0097-w7a --base 0162f056 \
+  --head fleet/T-0097-analyzer-profiling --builds B4 --edits E01 E02 --pairs 4 --clean B4:D --clean-pairs 2 --no-control
+# 7b: the core edits (about 85 minutes; side A spends about 380 s per E03 or E04 build)
+python3 -I tool/perf/run_matrix.py ab --run-id $(date +%Y%m%dT%H%M)-T0097-w7b --base 0162f056 \
+  --head fleet/T-0097-analyzer-profiling --builds B4 --edits E03 E04 --pairs 4 --clean --no-control
+```
+    `--no-control`: the rules differ between the sides, so every cell may move. Expected from the counts (inferred, not measured): clean and E01 move the most. E03 and E04 stay bounded by the source-mode chain `session` → `test_container` → `init_flow` until U-0016 is fixed.
