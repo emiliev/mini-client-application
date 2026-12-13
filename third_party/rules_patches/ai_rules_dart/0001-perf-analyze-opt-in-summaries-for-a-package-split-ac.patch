@@ -1,0 +1,113 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: "claude[bot]" <41898282+claude[bot]@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 12:23:04 +0000
+Subject: [PATCH 1/4] perf(analyze): opt-in summaries for a package split
+ across targets
+
+A dart_library that only adds libraries to a package its dependency already
+summarizes was marked `conflict:`, so it built no summary and every dependent
+was analyzed from the staged sources of its closure. With
+`//dart:analyzer_split_summaries` on, such a target builds a summary from its
+own files, with its dependencies' summaries as inputs. A target that lists a
+library a dependency defines too keeps the marker.
+
+A cross-target `part` cannot be told from a new library in Starlark, so the
+behaviour is off by default, which keeps the previous conflict marker and
+source fallback.
+
+Changelog: `dart_analyze` can keep summaries for split packages with `analyzer_split_summaries`
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+diff --git a/dart/BUILD.bazel b/dart/BUILD.bazel
+index 6bed1702..b38f0535 100644
+--- a/dart/BUILD.bazel
++++ b/dart/BUILD.bazel
+@@ -181,6 +181,20 @@ bool_flag(
+     visibility = ["//visibility:public"],
+ )
+ 
++# Opt-in: with summaries on, a `dart_library` that only adds libraries to a
++# package its dependency already summarizes (one package split over several
++# targets) gets a summary of its own files, so its dependents stay in summary
++# mode instead of falling back to source. Off by default because a `part`
++# listed in a different target than its library cannot be told from such a
++# library in Starlark: it is in neither summary, and a dependent that uses what
++# it declares gets an error that source analysis would not give.
++#   common --@rules_dart//dart:analyzer_split_summaries=true
++bool_flag(
++    name = "analyzer_split_summaries",
++    build_setting_default = False,
++    visibility = ["//visibility:public"],
++)
++
+ # The worker `dart_analyze` runs on supported SDKs (3.13 to 3.14, bounded by
+ # `ANALYZER_MIN_LANGUAGE_VERSION` and `ANALYZER_MAX_LANGUAGE_VERSION`) in both
+ # summary and full-source modes. A `label_flag` (rather than a direct label)
+diff --git a/dart/private/dart_analyzer_summary.bzl b/dart/private/dart_analyzer_summary.bzl
+index 3f4847c7..fd7aa2d4 100644
+--- a/dart/private/dart_analyzer_summary.bzl
++++ b/dart/private/dart_analyzer_summary.bzl
+@@ -813,8 +813,15 @@ def _summary_sibling_conflicts(deps):
+                 seen_pkg_files[pkg_k] = file_map
+     return sibling_conflicts
+ 
+-def _summary_split_state(deps, srcs, own_keys, lib_keys, inherited):
+-    """Returns (split, redundant) for a target whose package a dependency covers."""
++def _summary_split_state(deps, srcs, own_keys, lib_keys, inherited, add_libraries):
++    """Returns (split, redundant) for a target whose package a dependency covers.
++
++    With `add_libraries`, a target whose own `lib/` files are all new to the
++    package is not `split`: it is summarized from its own files, with its
++    dependencies' summaries beside them, as `dart_analyze` does in summary
++    mode. A `part` listed apart from its library looks the same in Starlark,
++    which is why this is opt-in (`//dart:analyzer_split_summaries`).
++    """
+     split = False
+     redundant = False
+     if srcs and any([k in inherited for k in own_keys]):
+@@ -825,8 +832,9 @@ def _summary_split_state(deps, srcs, own_keys, lib_keys, inherited):
+         # the target re-lists its dependency's library (a `dart_test_package`
+         # over its `test_library`, say) and adds nothing.
+         defined = {k: True for k in depset(transitive = _dep_summary_own_files(deps)).to_list()}
+-        split = any([k not in defined for k in lib_keys])
+-        redundant = not split
++        new = [k for k in lib_keys if k not in defined]
++        split = bool(new) and (not add_libraries or len(new) != len(lib_keys))
++        redundant = not new
+     return split, redundant
+ 
+ def _summary_stage_own(info, own_records, srcs, stage_root):
+@@ -1297,7 +1305,7 @@ def _dart_analyzer_summary_impl(target, ctx):
+     else:
+         inherited = _summary_inherited_keys(deps)
+         sibling_conflicts = _summary_sibling_conflicts(deps)
+-        split, redundant = _summary_split_state(deps, srcs, own_keys, lib_keys, inherited)
++        split, redundant = _summary_split_state(deps, srcs, own_keys, lib_keys, inherited, ctx.attr._split_summaries[BuildSettingInfo].value)
+     covered = bool(srcs) or not _has_own_sources(files)
+     own = _summary_own_names(own_keys, embedder, split, sibling_conflicts, redundant, covered)
+     packages = depset(own, transitive = _dep_summary_packages(deps))
+@@ -1363,6 +1371,11 @@ dart_analyzer_summary = aspect(
+             default = "//dart:analyzer_summaries",
+             providers = [BuildSettingInfo],
+         ),
++        "_split_summaries": attr.label(
++            doc = "Build setting: summarize a target that only adds libraries to a package its dependency covers. Defaults to `//dart:analyzer_split_summaries`.",
++            default = "//dart:analyzer_split_summaries",
++            providers = [BuildSettingInfo],
++        ),
+         "_sdk_summary": attr.label(
+             doc = "Prebuilt summary of the SDK's own libraries, read alongside each package summary because dependency summaries refer to SDK libraries. Defaults to `//dart/private:analyzer_sdk_summary_input`.",
+             default = "//dart/private:analyzer_sdk_summary_input",
+diff --git a/docs/ARCHITECTURE.md b/docs/ARCHITECTURE.md
+index 7730e084..1a870a5b 100644
+--- a/docs/ARCHITECTURE.md
++++ b/docs/ARCHITECTURE.md
+@@ -31,6 +31,8 @@
+ 
+ **One package name can reach a target through two records, and they must agree.** Two pub hubs independently supplying one package — rules*flutter's `flutter.pub()` and rules_dart's `pub.from_lock()` both generating a spoke for `ffi` — is normal and supported, as is a package deliberately split across `dart_library` targets. Deduplication keeps the first record, so where two records disagree, dependency order silently decides which one's entire source tree is used: a pair of lock files that drift apart compiles a package against sources its own lock does not pin, with nothing reported. `merge_package_records` therefore refuses that outright, via `package_agreement_error`, whenever two records state different `version`s or `language_version`s. Only two \_known* values can conflict — the fields are optional and a producer that does not emit one carries `""` — which is what lets a rule set outside rules_dart adopt them on its own schedule rather than in lockstep. `hook_error` stays order-decided on purpose: it is derived at repository generation rather than stated by a developer, and two hubs can legitimately disagree when the package is in a merged dependency cycle in one and not in the other.
+ 
++**A package split across `dart_library` targets keeps its summaries only on request.** By default, a target that lists a library no dependency defines, in a package a dependency already summarizes, marks the package `conflict:` and builds no summary, so its dependents are analyzed from source. A `part` listed in a different target than its library looks the same to Starlark, and summarizing it would give dependents errors that source analysis does not. With `--@rules_dart//dart:analyzer_split_summaries=true`, a target whose libraries are all new gets a summary of its own files, read next to its dependencies' summaries, and its dependents stay in summary mode; the flag is for builds with no `part` apart from its library. A library two targets list (partial overlap) or two siblings that define the package differently keep the marker either way.
++
+ **A package's name and language version are stated once, and the rules building it are checked against each other.** `package_name` and `language_version` describe a package, not a rule, and a package is routinely built by several rules — several `dart_library` and `dart_package_member` targets contributing to it, sometimes in different BUILD files, where no macro can hold them together. `dart_package_metadata` declares both once and the rules reference it with `package = ":pkg"`; setting `package` and an inline attribute on the same rule fails, whether or not they currently agree, so there is never a silently ignored value. The inline attributes remain the contract, and are what generated spoke repositories emit: a generator writing both from one derived value has no duplication to remove. Gazelle emits the inline form by default and switches to references in any directory that already declares a `dart_package_metadata`, so adopting one is incremental and re-running Gazelle never undoes it.
+ 
+ **`DartInfo` means "valid as a dep"; `DartAnalyzableInfo` means "has Dart sources to analyze".** Every `deps` attribute in this rule set and in the ones built on it gates on `providers = [DartInfo]`, so which provider a target hands out is what decides whether it can be depended on. That is why `dart_binary`/`dart_test`/`dart_js_binary`/`dart_wasm_binary` deliberately provide only the second: an executable is not a dependency, Bazel has no negative provider constraint to say so, and returning `DartInfo` would silently make `dart_library(deps = [":some_binary"])` legal. The `dart_analyze` aspect accepts either, which is also what keeps `dart_proto_library` analyzable with no adoption work — the `DartInfo` branch is permanent, not a migration shim. A library needs nothing extra because for a library `DartInfo` already _is_ the analyzable closure and its `DefaultInfo` lists its own sources; an executable needs the wrapper because its `main` lives outside every package's `lib/`, so no `DartPackageInfo` can name it and no `package:` URI reaches it. The wrapper nests a `dart_info_no_package()`-built `DartInfo` rather than restating its fields, for exactly the reason `dart_info()` exists: a provider re-enumerating `transitive_srcs`/`transitive_resources`/`transitive_packages` would be a second place for a merge to be forgotten.

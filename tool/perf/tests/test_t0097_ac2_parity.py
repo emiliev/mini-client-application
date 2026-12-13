@@ -193,5 +193,18 @@ class DifferencesTest(unittest.TestCase):
         self.assertEqual(got, {"u/a/tool": ["u/a/tool/t.dart"], "documents/e/x.dart": ["documents/e/x.dart"]})
 
 
+class VerdictTest(unittest.TestCase):
+    def rep(self, base_exit, seeded_exit, bazel_codes):
+        side = {"stock_only": [], "bazel_only": []}
+        return {"baseline": dict(side, bazel_exit=base_exit), "seeded": dict(side, bazel_exit=seeded_exit),
+                "seeds": [{"bazel": bazel_codes}]}
+
+    def test_T_0097_AC2_a_bazel_build_that_analysed_nothing_fails_the_check(self):
+        self.assertTrue(ap.verdict(self.rep(0, 1, ["x"])).startswith("PASS"))
+        self.assertTrue(ap.verdict(self.rep(37, 37, [])).startswith("FAIL"))
+        self.assertIn("seeded exit 37", ap.verdict(self.rep(0, 37, [])))
+        self.assertTrue(ap.verdict(self.rep(0, 1, [])).startswith("FAIL"))
+
+
 if __name__ == "__main__":
     unittest.main()

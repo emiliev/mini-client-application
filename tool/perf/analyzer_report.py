@@ -40,6 +40,32 @@ def pool_sizes(samples_path):
     return out
 
 
+def source_mode(exec_path, threshold=100):
+    """(source-mode DartAnalyze actions, all DartAnalyze actions, their summed wall s, the source-mode share of it,
+    [(label, staged pub .dart files)] of the source-mode ones) from an exec log (`.json` or `.json.gz`). An
+    action that stages more than `threshold` `.dart` files of external packages (the SDK's own library files
+    aside) is analysed over the sources of its closure instead of against summaries (T-0097, U-0014)."""
+    import execlog
+    if not os.path.exists(exec_path):
+        return None
+    opener = gzip.open if exec_path.endswith(".gz") else open
+    with opener(exec_path, "rt") as f:
+        objs = list(execlog.iter_json_objects(f))
+    src, n, wall, wall_src = [], 0, 0.0, 0.0
+    for sp in objs:
+        if sp.get("mnemonic") != "DartAnalyze":
+            continue
+        n += 1
+        w = float((sp.get("metrics") or {}).get("executionWallTime", "0s").rstrip("s") or 0)
+        wall += w
+        ext = sum(1 for i in sp.get("inputs", []) if i["path"].endswith(".dart") and "external/" in i["path"]
+                  and "dart-sdk/lib" not in i["path"] and "/lib/_" not in i["path"])
+        if ext > threshold:
+            src.append((sp.get("targetLabel", ""), ext))
+            wall_src += w
+    return len(src), n, round(wall, 1), (round(wall_src / wall, 3) if wall else None), sorted(src)
+
+
 def analyze_targets(pairs):
     return sorted({lab for m, lab in pairs if m == "DartAnalyze"})
 
@@ -67,6 +93,10 @@ def rows(records, run_dir):
         row["critical_path_s"] = round(cp.get("total_ms", 0) / 1000.0, 1) if cp else None
         if st.get("dir") and (r["cell"].endswith("warmclean") or "-C" in r["cell"]):
             row["concurrency"] = pool_sizes(os.path.join(run_dir, st["dir"], "samples.csv.gz"))
+            sm = source_mode(os.path.join(run_dir, st["dir"], "exec.json.gz")) or \
+                source_mode(os.path.join(run_dir, st["dir"], "exec.json"))
+            if sm:
+                row["source_mode"] = sm[:4]
         out.append(row)
     return out
 
@@ -100,6 +130,12 @@ def render(run_dir):
             L.append("- **%s**: critical path %s s (%s); processes alive at once, by class: %s" % (
                 x["cell"], x["critical_path_s"], "; ".join("%s %s s" % c for c in x["critical_path"]),
                 ", ".join("%s %d" % kv for kv in sorted(x["concurrency"].items()))))
+    L += ["", "## DartAnalyze in source mode (the whole closure staged, no summaries)", ""]
+    for x in rs:
+        if x.get("source_mode"):
+            k, n, w, share = x["source_mode"]
+            L.append("- **%s**: %d of %d actions; %s of %s s of action time" % (
+                x["cell"], k, n, "%.0f %%" % (100 * share) if share is not None else "-", w))
     L += ["", "## Peak footprint by class (GiB)", ""]
     for x in rs:
         if x["class_peak"] and ("warmclean" in x["cell"] or "-C" in x["cell"] or x["cell"].startswith("S")):

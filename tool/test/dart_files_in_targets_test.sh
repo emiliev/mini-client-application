@@ -63,5 +63,35 @@ print(len(a), sum(1 for g, r in a if not r))
 ")"
 check "T-0097-S3 the committed allow-list gives a reason for every entry" "$([[ "${r#* }" == 0 && "${r% *}" -gt 0 ]] && echo 0 || echo 1)" "$r"
 
+# T-0097 step 3: a part listed by other targets than its library.
+R="$W/tree"; mkdir -p "$R/feature/a/lib"
+printf "part 'a_part.dart';\n" > "$R/feature/a/lib/a.dart"; printf "part of 'a.dart';\n" > "$R/feature/a/lib/a_part.dart"
+printf "part 'b_part.dart';\n" > "$R/feature/a/lib/b.dart"; printf "part of 'b.dart';\n" > "$R/feature/a/lib/b_part.dart"
+printf 'feature/a/lib/a.dart\nfeature/a/lib/a_part.dart\nfeature/a/lib/b.dart\nfeature/a/lib/b_part.dart\n' > "$W/tracked5"
+printf '//feature/a:lib/a.dart\n//feature/a:lib/a_part.dart\n//feature/a:lib/b.dart\n//feature/a:lib/b_part.dart\n' > "$W/analysed5"
+cat > "$W/rules-ok" <<'EOF'
+# /abs/feature/a/BUILD.bazel:3:13
+dart_library(
+  name = "a",
+  srcs = ["//feature/a:lib/a.dart", "//feature/a:lib/a_part.dart"],
+)
+# /abs/feature/a/BUILD.bazel:9:13
+dart_library(
+  name = "b",
+  srcs = [
+    "//feature/a:lib/b.dart",
+    "//feature/a:lib/b_part.dart",
+  ],
+  deps = [":a"],
+)
+EOF
+: > "$W/allow5"
+python3 -I -B "$PY" "$W/allow5" "$W/tracked5" "$W/analysed5" /dev/null "$W/rules-ok" "$R" > "$W/out5"; rc=$?
+check "T-0097-S3 parts listed with their libraries pass" "$([[ $rc == 0 ]] && grep -q '^2 part directive(s) checked across targets; 0 listed apart' "$W/out5" && echo 0 || echo 1)" "exit $rc: $(cat "$W/out5")"
+sed 's#"//feature/a:lib/a_part.dart"\]#"//feature/a:lib/a_part.dart", "//feature/a:lib/b_part.dart"]#; s#^    "//feature/a:lib/b_part.dart",##' "$W/rules-ok" > "$W/rules-bad"
+python3 -I -B "$PY" "$W/allow5" "$W/tracked5" "$W/analysed5" /dev/null "$W/rules-bad" "$R" > "$W/out6"; rc=$?
+check "T-0097-S3 a part listed in another target than its library fails, named" \
+  "$([[ $rc == 1 ]] && grep -qx 'CROSSPART feature/a/lib/b.dart feature/a/lib/b_part.dart' "$W/out6" && echo 0 || echo 1)" "exit $rc: $(cat "$W/out6")"
+
 echo; echo "dart_files_in_targets_test: $pass passed, $fail failed"
 [[ $fail == 0 ]]
