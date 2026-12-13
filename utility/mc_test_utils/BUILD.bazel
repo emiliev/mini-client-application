@@ -55,6 +55,7 @@ _LIBS = {
         "//utility/mc_analytics",
         "//utility/mc_di",
         "//utility/mc_ds_tokens",
+        "//utility/mc_storage",
         "@pub_deps//:flutter",
         "@pub_deps//:flutter_test",
     ],
@@ -156,6 +157,8 @@ _TEST_DEPS = [
     ("auth_container_test", [":backend_harness", ":session", ":test_container"]),
     ("formatters_container_test", [":backend_harness", ":session", ":test_container"]),
     ("flags_container_test", [":backend_harness", ":session", ":test_container"]),
+    # T-0096-AC3: waiting for storage I/O by the FileStore, not the clock.
+    ("storage_idle_test", [":session"]),
 ]]
 
 flutter_test(

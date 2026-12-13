@@ -211,4 +211,55 @@ void main() {
       });
     },
   );
+
+  group('T-0096-AC3 pendingOperations: what a widget test waits for', () {
+    test('T-0096-AC3 it counts every read, write and delete from the call '
+        'until its result, queued ones included', () async {
+      final store = FileStore(dir);
+      expect(store.pendingOperations, 0);
+      final writes = [for (var i = 0; i < 5; i++) store.write('k', i)];
+      final read = store.read('other');
+      final delete = store.delete('k');
+      expect(
+        store.pendingOperations,
+        7,
+        reason: 'counted when called, before any I/O ran',
+      );
+      final counts = <int>[];
+      for (final f in [...writes, read, delete]) {
+        await f;
+        counts.add(store.pendingOperations);
+      }
+      expect(counts.last, 0, reason: 'nothing pending once all answered');
+      expect(
+        counts,
+        orderedEquals(List<int>.of(counts)..sort((a, b) => b.compareTo(a))),
+        reason: 'it only falls',
+      );
+    });
+
+    test('T-0096-AC3 it is already lower when the caller resumes', () async {
+      final store = FileStore(dir);
+      final first = store.write('k', 1);
+      final second = store.write('k', 2);
+      await first;
+      expect(store.pendingOperations, 1, reason: 'only the second is left');
+      await second;
+      expect(store.pendingOperations, 0);
+    });
+
+    test('T-0096-AC3 a failed call is no longer pending', () async {
+      final blocker = File('${dir.path}/file')..writeAsStringSync('x');
+      final store = FileStore(Directory('${blocker.path}/sub'));
+      final written = await store.write('k', 1);
+      expect(_failureOf(written), isA<StorageFailure>());
+      expect(store.pendingOperations, 0);
+    });
+
+    test('T-0096-AC3 the synchronous calls are never pending', () {
+      final store = FileStore(dir)..writeSync('k', 1);
+      expect(store.readSync('k').getOrNull(), 1);
+      expect(store.pendingOperations, 0);
+    });
+  });
 }

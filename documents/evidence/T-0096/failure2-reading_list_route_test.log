@@ -1,0 +1,38 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 500 targets (0 packages loaded, 0 targets configured)
+INFO: Analyzed 500 targets (0 packages loaded, 0 targets configured).
+INFO: Found 500 test targets...
+INFO: Writing explanation of rebuilds to '<perf-worktree>/tool/perf/perf-out/20261210T1311-w3c-opt3-edits2/AB/A/B3/E23/v2/explain.log'
+[0 / 32] [Prepa] BazelWorkspaceStatusAction stable-status.txt
+[319 / 973] 275 / 500 tests; Testing //utility/mc_test_utils:harness_test; 1s darwin-sandbox ... (14 actions, 13 running)
+[333 / 979] 276 / 500 tests; Testing //app/mini_client:comic_route_test; 1s darwin-sandbox ... (14 actions, 9 running)
+[345 / 982] 279 / 500 tests; Testing //app/mini_client:sign_in_guard_app_test; 3s darwin-sandbox ... (14 actions, 8 running)
+[353 / 984] 281 / 500 tests; Testing //app/mini_client:sign_in_guard_app_test; 4s darwin-sandbox ... (14 actions, 8 running)
+[369 / 988] 285 / 500 tests; Testing //app/mini_client:sign_in_guard_app_test; 5s darwin-sandbox ... (14 actions, 8 running)
+FAIL: //app/mini_client:reading_list_route_test (Exit 1) (see /private/tmp/mc-perf-T-0082-20261210T1311-w3c-opt3-edits2-abA-B3/execroot/_main/bazel-out/darwin_arm64-fastbuild/testlogs/app/mini_client/reading_list_route_test/test.log)
+INFO: From Testing //app/mini_client:reading_list_route_test:
+==================== Test output for //app/mini_client:reading_list_route_test:
+[debug] BootBloc: BootStarted BootBooting -> BootBooting
+[debug] BootBloc: _BootSucceeded BootBooting -> BootReady
+  PASS  T-0048-AC6 home awaits the editor and shows the list id the wiring returned
+[debug] BootBloc: BootStarted BootBooting -> BootBooting
+[debug] BootBloc: _BootSucceeded BootBooting -> BootReady
+  PASS  T-0048-AC3 home opens the created list in the editor, which returns the same id once saved
+[debug] BootBloc: BootStarted BootBooting -> BootBooting
+[debug] BootBloc: _BootSucceeded BootBooting -> BootReady
+  PASS  T-0048-AC6 leaving the editor by Back gives home nothing
+[debug] BootBloc: BootStarted BootBooting -> BootBooting
+[debug] BootBloc: _BootSucceeded BootBooting -> BootReady
+  FAIL  T-0048-AC5 the link miniclient://app/me/lists/new opens the editor (after the sign-in it asks for)
+        FileSystemException: Deletion failed
+        dart:io                                                                      FileSystemEntity.deleteSync
+        org-dartlang-app:///app/mini_client/test/reading_list_route_test.dart 52:13  main.<fn>
+
+[debug] BootBloc: BootStarted BootBooting -> BootBooting
+[debug] BootBloc: _BootSucceeded BootBooting -> BootReady
+  PASS  T-0048-AC5 a double tap on New reading list opens one editor
+
+4 passed, 1 failed
+================================================================================

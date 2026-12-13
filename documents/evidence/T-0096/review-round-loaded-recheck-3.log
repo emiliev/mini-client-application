@@ -1,0 +1,74 @@
+09:29:53 AC power ok (start)
+09:30:00 warm build rc=0
+11:19:46 loaded re-check:
+INFO: Elapsed time: 6584.886s, Critical Path: 72.02s
+//app/mini_client:trivia_route_test                                      PASSED in 24.3s
+  Stats over 300 runs: max = 24.3s, min = 9.4s, avg = 14.2s, dev = 1.3s
+//app/wiring/app_core:feature_flags_boot_test                            PASSED in 2.6s
+  Stats over 300 runs: max = 2.6s, min = 1.0s, avg = 2.1s, dev = 0.2s
+//app/wiring/publishing_wiring:routes_test                               PASSED in 5.3s
+  Stats over 300 runs: max = 5.3s, min = 3.8s, avg = 4.6s, dev = 0.3s
+//app/wiring/universe_wiring:routes_test                                 PASSED in 5.3s
+  Stats over 300 runs: max = 5.3s, min = 2.0s, avg = 4.2s, dev = 0.4s
+//feature/auth/auth_signin:bdd_test                                      PASSED in 27.0s
+  Stats over 300 runs: max = 27.0s, min = 6.9s, avg = 17.0s, dev = 2.0s
+//feature/characters/characters_search:bdd_test                          PASSED in 48.4s
+  Stats over 300 runs: max = 48.4s, min = 37.8s, avg = 45.1s, dev = 1.2s
+//feature/comics/comics_details:bdd_test                                 PASSED in 31.6s
+  Stats over 300 runs: max = 31.6s, min = 11.7s, avg = 19.8s, dev = 1.7s
+//feature/comics/comics_search:bdd_test                                  PASSED in 9.7s
+  Stats over 300 runs: max = 9.7s, min = 3.6s, avg = 8.0s, dev = 1.0s
+//feature/creators/creators_search:bdd_test                              PASSED in 9.6s
+  Stats over 300 runs: max = 9.6s, min = 7.5s, avg = 8.5s, dev = 0.4s
+//feature/events/events_search:bdd_test                                  PASSED in 11.0s
+  Stats over 300 runs: max = 11.0s, min = 6.6s, avg = 9.4s, dev = 0.5s
+//feature/help/help_center:bdd_test                                      PASSED in 9.8s
+  Stats over 300 runs: max = 9.8s, min = 7.2s, avg = 8.6s, dev = 0.4s
+//feature/library/library_reading_list_editor:bdd_test                   PASSED in 57.3s
+  Stats over 300 runs: max = 57.3s, min = 17.5s, avg = 43.1s, dev = 5.0s
+//feature/series/series_search:bdd_test                                  PASSED in 9.6s
+  Stats over 300 runs: max = 9.6s, min = 5.1s, avg = 8.3s, dev = 0.4s
+//feature/store/store_home:bdd_test                                      PASSED in 59.7s
+  Stats over 300 runs: max = 59.7s, min = 27.6s, avg = 48.8s, dev = 3.5s
+//feature/stories/stories_search:bdd_test                                PASSED in 15.8s
+  Stats over 300 runs: max = 15.8s, min = 4.8s, avg = 8.9s, dev = 0.8s
+//feature/trivia/trivia_quiz:bdd_test                                    PASSED in 72.0s
+  Stats over 300 runs: max = 72.0s, min = 20.2s, avg = 55.9s, dev = 6.2s
+Executed 16 out of 16 tests: 16 tests pass.
+rc=0
+11:19:46 AC power ok (before the gates)
+11:55:12 gates rc=1
+fork EXIT 0 (3s)
+rootpubget EXIT 0 (1s)
+gen_check_all EXIT 0 (985s)
+test EXIT 0 (5s)
+lint EXIT 0 (703s)
+arch EXIT 0 (2s)
+sim EXIT 0 (7s)
+format EXIT 0 (6s)
+provenance EXIT 0 (1s)
+pubspec_data EXIT 0 (1s)
+no_generator EXIT 0 (1s)
+dart_matches_flutter EXIT 0 (2s)
+one_test_asset_tree EXIT 0 (3s)
+mcgen_gates EXIT 0 (298s)
+ci_infra EXIT 1 (24s)
+perf_unittest EXIT 0 (61s)
+loc_tests EXIT 0 (3s)
+wire EXIT 0 (2s)
+buildgen EXIT 0 (2s)
+checkall EXIT 0 (7s)
+lintall EXIT 0 (1s)
+fixtures EXIT 0 (1s)
+gencheck EXIT 0 (6s)
+dirty files: 0
+Executed 0 out of 502 tests: 502 tests pass.
+mcgen gates (T-0065-AC5): **PASS T-0065-AC5**
+RESULT: FAILED (ci_infra)
+origin/main test rc=0
+Executed 0 out of 500 tests: 500 tests pass.
+11:55:23 junit compare rc=1
+cases 5592 -> 5611, targets 500 -> 502, identical: False, all pass: True
+19
+0
+11:55:23 all done

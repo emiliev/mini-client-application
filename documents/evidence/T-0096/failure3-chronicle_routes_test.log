@@ -1,0 +1,59 @@
+[6,397 / 6,611] 286 / 500 tests; Testing //feature/creators/creators_search:flow_scope_test; 2s darwin-sandbox ... (14 actions, 9 running)
+[6,409 / 6,611] 298 / 500 tests; Testing //app/wiring/commerce_wiring:generated_routes_test; 0s darwin-sandbox ... (14 actions, 9 running)
+[6,418 / 6,611] 307 / 500 tests; Testing //app/wiring/universe_wiring:routes_test; 1s darwin-sandbox ... (14 actions, 8 running)
+[6,423 / 6,611] 312 / 500 tests; Testing //feature/stories/stories_search:flow_scope_test; 2s darwin-sandbox ... (14 actions, 8 running)
+[6,430 / 6,611] 319 / 500 tests; Testing //feature/series/series_search:flow_scope_test; 2s darwin-sandbox ... (14 actions, 8 running)
+[6,437 / 6,611] 326 / 500 tests; Testing //feature/help/help_center:flow_scope_test; 3s darwin-sandbox ... (14 actions, 8 running)
+[6,442 / 6,611] 331 / 500 tests; Testing //app/wiring/chronicle_wiring:routes_test; 1s darwin-sandbox ... (14 actions, 8 running)
+[6,449 / 6,611] 338 / 500 tests; Testing //app/wiring/chronicle_wiring:routes_test; 2s darwin-sandbox ... (14 actions, 8 running)
+[6,457 / 6,611] 346 / 500 tests; Testing //app/wiring/chronicle_wiring:routes_test; 3s darwin-sandbox ... (14 actions, 8 running)
+[6,467 / 6,611] 356 / 500 tests; Testing //app/wiring/chronicle_wiring:routes_test; 4s darwin-sandbox ... (14 actions, 8 running)
+[6,476 / 6,611] 365 / 500 tests; Testing //app/wiring/chronicle_wiring:routes_test; 5s darwin-sandbox ... (14 actions, 8 running)
+[6,486 / 6,611] 375 / 500 tests; Testing //app/wiring/chronicle_wiring:routes_test; 6s darwin-sandbox ... (14 actions, 8 running)
+[6,493 / 6,611] 382 / 500 tests; Testing //app/wiring/chronicle_wiring:routes_test; 7s darwin-sandbox ... (14 actions, 8 running)
+[6,566 / 6,611] 455 / 500 tests; Testing //app/wiring/chronicle_wiring:routes_test; 40s darwin-sandbox ... (14 actions, 8 running)
+[6,571 / 6,611] 460 / 500 tests; Testing //app/wiring/chronicle_wiring:routes_test; 41s darwin-sandbox ... (14 actions, 8 running)
+[6,572 / 6,611] 461 / 500 tests; Testing //app/wiring/chronicle_wiring:routes_test; 42s darwin-sandbox ... (14 actions, 8 running)
+[6,575 / 6,611] 464 / 500 tests; Testing //app/wiring/chronicle_wiring:routes_test; 43s darwin-sandbox ... (14 actions, 8 running)
+[6,577 / 6,611] 466 / 500 tests; Testing //app/wiring/chronicle_wiring:routes_test; 44s darwin-sandbox ... (14 actions, 8 running)
+[6,580 / 6,611] 469 / 500 tests; Testing //app/wiring/chronicle_wiring:routes_test; 45s darwin-sandbox ... (14 actions, 8 running)
+[6,584 / 6,611] 473 / 500 tests; Testing //app/wiring/chronicle_wiring:routes_test; 46s darwin-sandbox ... (14 actions, 8 running)
+[6,587 / 6,611] 476 / 500 tests; Testing //app/wiring/chronicle_wiring:routes_test; 47s darwin-sandbox ... (14 actions, 8 running)
+[6,591 / 6,611] 480 / 500 tests; Testing //app/wiring/chronicle_wiring:routes_test; 48s darwin-sandbox ... (14 actions, 9 running)
+[6,596 / 6,611] 485 / 500 tests; Testing //app/wiring/chronicle_wiring:routes_test; 49s darwin-sandbox ... (14 actions, 9 running)
+[6,599 / 6,611] 488 / 500 tests; Testing //app/wiring/chronicle_wiring:routes_test; 50s darwin-sandbox ... (12 actions, 9 running)
+FAIL: //app/wiring/chronicle_wiring:routes_test (Exit 1) (see /private/tmp/mc-perf-T-0082-20261210T1322-w4a-all-clean-abB-B3-C-p0-a0/execroot/_main/bazel-out/darwin_arm64-fastbuild/testlogs/app/wiring/chronicle_wiring/routes_test/test.log)
+INFO: From Testing //app/wiring/chronicle_wiring:routes_test:
+==================== Test output for //app/wiring/chronicle_wiring:routes_test:
+  PASS  T-0064-AC3 /trivia builds the quiz at its setup
+  PASS  T-0064-AC5 /trivia/play opens the quiz at that round, over the setup
+  PASS  T-0064-AC5 /trivia/play with no values plays all/easy with a new seed
+  PASS  T-0064-AC5 the link forms normalise to the trivia routes
+  PASS  T-0064-AC3 openComic pushes the comic location, and Back returns to the quiz
+flutter_test: test "T-0066-AC3 requestSignIn: the trivia quiz signs in on the screen and gets true only once a session exists" did not finish within 50s; killing flutter_tester.
+  FAIL  T-0066-AC3 requestSignIn: the trivia quiz signs in on the screen and gets true only once a session exists
+        TestDeviceException: flutter_tester disconnected mid-test (or test timed out)
+
+  FAIL  T-0064-AC3 T-0066-AC3 requestSignIn: signed in it answers true at once, with no sign-in screen
+        TestDeviceException: flutter_tester disconnected before this test ran
+
+  FAIL  T-0064-AC3 T-0066-AC3 requestSignIn: signed out it opens the sign-in screen for the trivia results, and Not now answers false
+        TestDeviceException: flutter_tester disconnected before this test ran
+
+  FAIL  T-0064-AC5 the wiring initializer registers the navigator and route targets that build the real flow
+        TestDeviceException: flutter_tester disconnected before this test ran
+
+  FAIL  T-0064-AC5 the clock is monotonic milliseconds and the seeds stay in the contract range
+        TestDeviceException: flutter_tester disconnected before this test ran
+
+  FAIL  T-0064-AC5 every AppLocations entry of the group equals its typed route
+        TestDeviceException: flutter_tester disconnected before this test ran
+
+  FAIL  (tearDownAll)
+        TestDeviceException: flutter_tester disconnected before this test ran
+
+
+5 passed, 7 failed
+================================================================================
+[6,602 / 6,611] 491 / 500 tests, 1 failed; Testing //feature/characters/characters_search:bdd_test; 21s darwin-sandbox ... (9 actions running)
+[6,605 / 6,611] 494 / 500 tests, 1 failed; Testing //feature/characters/characters_search:bdd_test; 22s darwin-sandbox ... (6 actions running)

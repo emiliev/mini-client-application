@@ -1,0 +1,23 @@
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following FileSystemException was thrown running a test:
+Deletion failed, path = '/var/folders/fj/1dh73k217x5gx70k2qwdlzr80000gn/T/mc_test_d6ecgI' (OS Error:
+Directory not empty, errno = 66)
+
+When the exception was thrown, this was the stack:
+#0      _Directory._deleteSync (dart:io/directory_impl.dart:216:7)
+#1      FileSystemEntity.deleteSync (dart:io/file_system_entity.dart:425:7)
+#2      McTestSession._finish (package:mc_test_utils/session.dart:84:26)
+<asynchronous suspension>
+#3      mcTestWidgets.<anonymous closure> (package:mc_test_utils/session.dart:154:9)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1707:12)
+<asynchronous suspension>
+
+The test description was:
+  The pseudo-locale renders every state without overflow [T-0046-AC4]
+════════════════════════════════════════════════════════════════════════════════════════════════════
+  FAIL  discovery_search Search characters and comics The pseudo-locale renders every state without overflow [T-0046-AC4]

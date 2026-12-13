@@ -132,18 +132,13 @@ Future<bool> _signInFixtureUser() async {
   return result.getOrNull() != null;
 }
 
-/// Lets the session's real file write finish (F-0038), then settles, until
-/// the stand-in sign-in screen is gone.
+/// Lets the session's real file write land (F-0038), then settles: every
+/// frame waits for the storage I/O (T-0096), so the stand-in sign-in screen
+/// has closed afterwards, however slow the machine. If it has not, the test
+/// fails here rather than waiting forever on the answer.
 Future<void> _settleRealIo(WidgetTester tester) async {
-  for (var i = 0; i < 20; i++) {
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 20)),
-    );
-    await tester.pumpAndSettle();
-    if (find.byKey(standInSignInKey).evaluate().isEmpty) {
-      return;
-    }
-  }
+  await mcSettleWithStorageIo(tester);
+  expect(find.byKey(standInSignInKey), findsNothing, reason: 'signed in');
 }
 
 void main() {
@@ -212,9 +207,7 @@ void main() {
       bool? answer;
       final pending = diContainer<ReadingListEditorNavigator>()
           .requestSignIn()
-          .then(
-            (a) => answer = a,
-          );
+          .then((a) => answer = a);
       await tester.pumpAndSettle();
       expect(find.text(standInSignInText('readingLists')), findsOneWidget);
       expect(answer, isNull, reason: 'the caller waits');

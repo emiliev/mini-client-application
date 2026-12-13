@@ -15,6 +15,7 @@ import 'package:mc_mocked_backend/mc_mocked_backend.dart';
 import 'package:mc_monitoring/mc_monitoring.dart';
 import 'package:mc_session/mc_session.dart';
 import 'package:mc_storage/mc_storage.dart';
+import 'package:mc_test_utils/session.dart';
 import 'package:mini_client/src/mini_client_app.dart';
 import 'package:mini_client/src/router/app_router.dart';
 import 'package:mini_client/src/router/app_routes.dart';
@@ -74,7 +75,7 @@ void main() {
         wirings: [...wiringInitializers, ...extra],
       );
 
-  testWidgets(
+  mcAppTestWidgets(
     'T-0021-AC4 a cold-start link held during boot shows its route once boot '
     'succeeds, and no route builder or redirect ran before ready',
     (tester) async {
@@ -90,9 +91,7 @@ void main() {
         MiniClientApp(
           links: links,
           probe: probe,
-          initializers: roots(
-            extra: [McDIInitializer((_, _) => hold.future)],
-          ),
+          initializers: roots(extra: [McDIInitializer((_, _) => hold.future)]),
         ),
       );
       await tester.pump(const Duration(seconds: 2));
@@ -118,7 +117,7 @@ void main() {
     },
   );
 
-  testWidgets(
+  mcAppTestWidgets(
     'T-0021-AC4 a link pushed while boot is held wins and is not seen by the '
     'boot navigator',
     (tester) async {
@@ -130,9 +129,7 @@ void main() {
         MiniClientApp(
           links: links,
           probe: probe,
-          initializers: roots(
-            extra: [McDIInitializer((_, _) => hold.future)],
-          ),
+          initializers: roots(extra: [McDIInitializer((_, _) => hold.future)]),
         ),
       );
       await _pushLink(tester, 'miniclient://app/placeholder/3');
@@ -156,7 +153,7 @@ void main() {
     },
   );
 
-  testWidgets(
+  mcAppTestWidgets(
     'T-0021-AC5 with the same link and a failing first boot, Retry replays '
     'the link once and every root type is registered exactly once',
     (tester) async {
@@ -206,10 +203,7 @@ void main() {
       expect(routersCreated, 1);
       expect(links.takes, 1, reason: 'the held link is replayed once');
       expect(probe.beforeReady, 0);
-      expect(
-        probe.builds.where((b) => b == 'placeholder'),
-        hasLength(1),
-      );
+      expect(probe.builds.where((b) => b == 'placeholder'), hasLength(1));
 
       // Each root initializer ran once per attempt, into a fresh container
       // per attempt, and the published root holds attempt 2's instances.
@@ -234,7 +228,7 @@ void main() {
     },
   );
 
-  testWidgets(
+  mcAppTestWidgets(
     'T-0021-AC3 a miniclient://app/placeholder link delivered on the '
     'platform navigation channel to the running app shows that route',
     (tester) async {
@@ -265,7 +259,7 @@ void main() {
     },
   );
 
-  testWidgets(
+  mcAppTestWidgets(
     'T-0021-AC4 a link delivered between BootReady and the router\'s first '
     'frame is held and forwarded to go_router, not lost',
     (tester) async {
@@ -293,7 +287,7 @@ void main() {
     },
   );
 
-  testWidgets(
+  mcAppTestWidgets(
     'T-0021-AC3 a link for another host or scheme shows home, not its path',
     (tester) async {
       final links = PendingLinks.install(tester.binding);
@@ -311,14 +305,12 @@ void main() {
     },
   );
 
-  testWidgets('the home placeholder shows the bundled config env', (
+  mcAppTestWidgets('the home placeholder shows the bundled config env', (
     tester,
   ) async {
     final links = PendingLinks.install(tester.binding);
     addTearDown(links.detach);
-    await tester.pumpWidget(
-      MiniClientApp(links: links, initializers: roots()),
-    );
+    await tester.pumpWidget(MiniClientApp(links: links, initializers: roots()));
     await tester.pump();
     await tester.pumpAndSettle();
     expect(find.text('Marvel universe'), findsOneWidget);
@@ -332,7 +324,7 @@ void main() {
     expect(find.text('Placeholder detail 7'), findsOneWidget);
   });
 
-  testWidgets('T-0033-AC4 the app boots with its own router wired for the '
+  mcAppTestWidgets('T-0033-AC4 the app boots with its own router wired for the '
       'navigators and the characters domain on the backend', (tester) async {
     final links = PendingLinks.install(tester.binding);
     addTearDown(links.detach);
@@ -348,7 +340,7 @@ void main() {
     );
   });
 
-  testWidgets('an unknown path shows the not-found page', (tester) async {
+  mcAppTestWidgets('an unknown path shows the not-found page', (tester) async {
     final links = PendingLinks.install(tester.binding);
     addTearDown(links.detach);
     await tester.pumpWidget(

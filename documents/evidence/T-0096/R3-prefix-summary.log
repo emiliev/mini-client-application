@@ -1,0 +1,12 @@
+FAIL: //app/mini_client:reading_list_route_test (run 11 of 500) (Exit 1) (see <ob-base>/execroot/_main/bazel-out/darwin_arm64-fastbuild/testlogs/app/mini_client/reading_list_route_test/run_11_of_500/test.log)
+FAIL: //app/mini_client:reading_list_route_test (run 203 of 500) (Exit 1) (see <ob-base>/execroot/_main/bazel-out/darwin_arm64-fastbuild/testlogs/app/mini_client/reading_list_route_test/run_203_of_500/test.log)
+FAIL: //feature/discovery/discovery_search:bdd_test (run 108 of 200) (Exit 1) (see <ob-base>/execroot/_main/bazel-out/darwin_arm64-fastbuild/testlogs/feature/discovery/discovery_search/bdd_test/run_108_of_200/test.log)
+FAIL: //app/wiring/chronicle_wiring:routes_test (run 456 of 500) (Exit 1) (see <ob-base>/execroot/_main/bazel-out/darwin_arm64-fastbuild/testlogs/app/wiring/chronicle_wiring/routes_test/run_456_of_500/test.log)
+INFO: Elapsed time: 1780.317s, Critical Path: 96.67s
+//feature/discovery/discovery_search:bdd_test                            FAILED in 1 out of 200 in 96.6s
+  Stats over 200 runs: max = 96.6s, min = 59.1s, avg = 68.6s, dev = 8.8s
+//app/mini_client:reading_list_route_test                                FAILED in 2 out of 500 in 21.2s
+  Stats over 500 runs: max = 21.2s, min = 12.8s, avg = 15.6s, dev = 1.4s
+//app/wiring/chronicle_wiring:routes_test                                FAILED in 1 out of 500 in 53.4s
+  Stats over 500 runs: max = 53.4s, min = 3.8s, avg = 5.6s, dev = 2.3s
+Executed 3 out of 3 tests: 3 fail locally.

@@ -1,0 +1,20 @@
+  PASS  T-0064-AC3 /trivia builds the quiz at its setup
+  PASS  T-0064-AC5 /trivia/play opens the quiz at that round, over the setup
+  PASS  T-0064-AC5 /trivia/play with no values plays all/easy with a new seed
+  PASS  T-0064-AC5 the link forms normalise to the trivia routes
+  PASS  T-0064-AC3 openComic pushes the comic location, and Back returns to the quiz
+flutter_test: test "T-0066-AC3 requestSignIn: the trivia quiz signs in on the screen and gets true only once a session exists" did not finish within 50s; killing flutter_tester.
+  FAIL  T-0066-AC3 requestSignIn: the trivia quiz signs in on the screen and gets true only once a session exists
+        TestDeviceException: flutter_tester disconnected mid-test (or test timed out)
+  FAIL  T-0064-AC3 T-0066-AC3 requestSignIn: signed in it answers true at once, with no sign-in screen
+        TestDeviceException: flutter_tester disconnected before this test ran
+  FAIL  T-0064-AC3 T-0066-AC3 requestSignIn: signed out it opens the sign-in screen for the trivia results, and Not now answers false
+        TestDeviceException: flutter_tester disconnected before this test ran
+  FAIL  T-0064-AC5 the wiring initializer registers the navigator and route targets that build the real flow
+        TestDeviceException: flutter_tester disconnected before this test ran
+  FAIL  T-0064-AC5 the clock is monotonic milliseconds and the seeds stay in the contract range
+        TestDeviceException: flutter_tester disconnected before this test ran
+  FAIL  T-0064-AC5 every AppLocations entry of the group equals its typed route
+        TestDeviceException: flutter_tester disconnected before this test ran
+  FAIL  (tearDownAll)
+        TestDeviceException: flutter_tester disconnected before this test ran

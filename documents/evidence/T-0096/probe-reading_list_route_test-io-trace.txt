@@ -1,0 +1,52 @@
+DBG-T0096 call write feature_flags.cache pending=1
+DBG-T0096 call delete feature_flags.cache pending=2
+DBG-T0096 call write session pending=3
+DBG-T0096 call write feature_flags.cache pending=4
+DBG-T0096 done write feature_flags.cache pending=3
+DBG-T0096 done write session pending=2
+DBG-T0096 done delete feature_flags.cache pending=1
+DBG-T0096 tearDown start pending=1
+DBG-T0096 before delete pending=1 [73657373696f6e.json, 666561747572655f666c6167732e6361636865.json, 617070656172616e6365.json]
+  PASS  T-0048-AC6 home awaits the editor and shows the list id the wiring returned
+DBG-T0096 call write feature_flags.cache pending=2
+DBG-T0096 call delete feature_flags.cache pending=3
+DBG-T0096 call write session pending=4
+DBG-T0096 call write feature_flags.cache pending=5
+DBG-T0096 done write feature_flags.cache pending=4
+DBG-T0096 done write session pending=3
+DBG-T0096 done delete feature_flags.cache pending=2
+DBG-T0096 tearDown start pending=2
+DBG-T0096 before delete pending=2 [73657373696f6e.json, 666561747572655f666c6167732e6361636865.json, 617070656172616e6365.json]
+  PASS  T-0048-AC3 home opens the created list in the editor, which returns the same id once saved
+DBG-T0096 call write feature_flags.cache pending=3
+DBG-T0096 call delete feature_flags.cache pending=4
+DBG-T0096 call write session pending=5
+DBG-T0096 call write feature_flags.cache pending=6
+DBG-T0096 done write feature_flags.cache pending=5
+DBG-T0096 done delete feature_flags.cache pending=4
+DBG-T0096 done write session pending=3
+DBG-T0096 tearDown start pending=3
+DBG-T0096 before delete pending=3 [73657373696f6e.json, 666561747572655f666c6167732e6361636865.json, 617070656172616e6365.json]
+  PASS  T-0048-AC6 leaving the editor by Back gives home nothing
+DBG-T0096 call write feature_flags.cache pending=4
+DBG-T0096 call delete feature_flags.cache pending=5
+DBG-T0096 call write session pending=6
+DBG-T0096 call write feature_flags.cache pending=7
+DBG-T0096 done write feature_flags.cache pending=6
+DBG-T0096 done delete feature_flags.cache pending=5
+DBG-T0096 done write session pending=4
+DBG-T0096 body end pending=4 [73657373696f6e.json, 666561747572655f666c6167732e6361636865.json, 617070656172616e6365.json]
+DBG-T0096 tearDown start pending=4
+DBG-T0096 before delete pending=4 [73657373696f6e.json, 666561747572655f666c6167732e6361636865.json, 617070656172616e6365.json]
+  PASS  T-0048-AC5 the link miniclient://app/me/lists/new opens the editor (after the sign-in it asks for)
+DBG-T0096 call write feature_flags.cache pending=5
+DBG-T0096 call delete feature_flags.cache pending=6
+DBG-T0096 call write session pending=7
+DBG-T0096 call write feature_flags.cache pending=8
+DBG-T0096 done write feature_flags.cache pending=7
+DBG-T0096 done write session pending=6
+DBG-T0096 done delete feature_flags.cache pending=5
+DBG-T0096 tearDown start pending=5
+DBG-T0096 before delete pending=5 [73657373696f6e.json, 666561747572655f666c6167732e6361636865.json, 617070656172616e6365.json]
+  PASS  T-0048-AC5 a double tap on New reading list opens one editor
+//app/mini_client:reading_list_route_test                                PASSED in 5.0s

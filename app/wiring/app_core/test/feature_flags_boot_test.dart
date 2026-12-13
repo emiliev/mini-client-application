@@ -10,6 +10,7 @@ import 'package:mc_feature_flags/mc_feature_flags.dart';
 import 'package:mc_fixtures_platform/mc_fixtures_platform.dart';
 import 'package:mc_mocked_backend/mc_mocked_backend.dart';
 import 'package:mc_monitoring/mc_monitoring.dart';
+import 'package:mc_test_utils/session.dart';
 
 const _config =
     '{"env":"e2e","backend":{"seed":7,"latencyMs":0,"scenario":"happy"},'
@@ -65,63 +66,62 @@ void main() {
     storage.deleteSync(recursive: true);
   });
 
-  testWidgets('T-0052-AC3 boot reaches home while the flags response is held '
-      'on a completer, with the default value; the value arrives later', (
-    tester,
-  ) async {
-    final links = PendingLinks.install(tester.binding);
-    addTearDown(links.detach);
-    final held = _HeldFlagsDomain();
-    final sink = InMemorySink();
-    final initializers = rootInitializers(
-      config: () async => _config,
-      storageDirectory: storage,
-      monitoringSinks: [sink],
-      mockDomains: [held],
-    );
-    expect(
-      initializers.whereType<FeatureFlagsDIInitializer>(),
-      hasLength(1),
-      reason: 'the flags are in the root list',
-    );
+  mcAppTestWidgets(
+    'T-0052-AC3 boot reaches home while the flags response is held '
+    'on a completer, with the default value; the value arrives later',
+    (
+      tester,
+    ) async {
+      final links = PendingLinks.install(tester.binding);
+      addTearDown(links.detach);
+      final held = _HeldFlagsDomain();
+      final sink = InMemorySink();
+      final initializers = rootInitializers(
+        config: () async => _config,
+        storageDirectory: storage,
+        monitoringSinks: [sink],
+        mockDomains: [held],
+      );
+      expect(
+        initializers.whereType<FeatureFlagsDIInitializer>(),
+        hasLength(1),
+        reason: 'the flags are in the root list',
+      );
 
-    await tester.pumpWidget(
-      McApp(
-        boot: () => initializeDIContainer(initializers),
-        router: _router,
-        links: links,
-      ),
-    );
-    await tester.pump();
-    await tester.pump();
-
-    expect(find.text('home'), findsOneWidget, reason: 'boot did not wait');
-    expect(find.byType(BootPage), findsNothing);
-    // The request leaves through Dio's interceptors a few timer turns later.
-    await tester.pump(const Duration(milliseconds: 10));
-    expect(held.calls, 1, reason: 'the fetch was started at boot');
-    expect(held.release.isCompleted, isFalse);
-    final flags = diContainer<FeatureFlagsReader>();
-    expect(flags.value(_layout), 'compact', reason: 'the default meanwhile');
-
-    held.release.complete();
-    await tester.pump(const Duration(milliseconds: 10));
-    expect(flags.value(_layout), 'grid');
-    // The fetch saved its cache (real file I/O): wait for it before the
-    // temp directory is deleted.
-    // The write's continuations run on the fake clock, so the wait alternates
-    // real time (for the I/O) and a pump, and ends as soon as nothing runs.
-    final saving = diContainer<FeatureFlags>();
-    for (var i = 0; i < 400 && saving.pendingWrites > 0; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 5)),
+      await tester.pumpWidget(
+        McApp(
+          boot: () => initializeDIContainer(initializers),
+          router: _router,
+          links: links,
+        ),
       );
       await tester.pump();
-    }
-    expect(saving.pendingWrites, 0, reason: 'the cache write finished');
-  });
+      await tester.pump();
 
-  testWidgets('T-0052-AC3 boot reaches home when the flags backend fails, '
+      expect(find.text('home'), findsOneWidget, reason: 'boot did not wait');
+      expect(find.byType(BootPage), findsNothing);
+      // The request leaves through Dio's interceptors a few timer turns later.
+      await tester.pump(const Duration(milliseconds: 10));
+      expect(held.calls, 1, reason: 'the fetch was started at boot');
+      expect(held.release.isCompleted, isFalse);
+      final flags = diContainer<FeatureFlagsReader>();
+      expect(flags.value(_layout), 'compact', reason: 'the default meanwhile');
+
+      held.release.complete();
+      await tester.pump(const Duration(milliseconds: 10));
+      expect(flags.value(_layout), 'grid');
+      // The fetch saved its cache (real file I/O): wait for it before the
+      // temp directory is deleted. The write's continuations run on the fake
+      // clock, so the wait alternates real time (for the I/O) and a pump, and
+      // ends once no storage call is pending, however slow the machine
+      // (T-0096).
+      final saving = diContainer<FeatureFlags>();
+      await mcAwaitStorageIdle(tester);
+      expect(saving.pendingWrites, 0, reason: 'the cache write finished');
+    },
+  );
+
+  mcAppTestWidgets('T-0052-AC3 boot reaches home when the flags backend fails, '
       'and the flags are the defaults', (tester) async {
     final links = PendingLinks.install(tester.binding);
     addTearDown(links.detach);

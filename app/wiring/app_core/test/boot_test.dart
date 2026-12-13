@@ -16,6 +16,7 @@ import 'package:mc_mocked_backend/mc_mocked_backend.dart';
 import 'package:mc_monitoring/mc_monitoring.dart';
 import 'package:mc_session/mc_session.dart';
 import 'package:mc_storage/mc_storage.dart';
+import 'package:mc_test_utils/session.dart';
 
 const _config =
     '{"env":"e2e","backend":{"seed":7,"latencyMs":0,"scenario":"happy"},'
@@ -60,7 +61,7 @@ void main() {
         wirings: wirings,
       );
 
-  testWidgets(
+  mcAppTestWidgets(
     'T-0021-AC1 a failing root initializer shows the error and Retry '
     'succeeds on the second attempt',
     (tester) async {
@@ -97,7 +98,7 @@ void main() {
     },
   );
 
-  testWidgets(
+  mcAppTestWidgets(
     'T-0021-AC2 boot taking longer than 10 s shows the timeout state, and '
     'Retry abandons the attempt and starts a fresh one',
     (tester) async {
@@ -144,7 +145,7 @@ void main() {
     },
   );
 
-  testWidgets(
+  mcAppTestWidgets(
     'T-0021-AC2 Retry escapes a never-completing root initializer: the hung '
     'mc_di run is abandoned and a fresh one boots (P-028)',
     (tester) async {
@@ -182,7 +183,7 @@ void main() {
     },
   );
 
-  testWidgets(
+  mcAppTestWidgets(
     'T-0021-AC2 a boot that succeeds after the timeout showed goes to ready',
     (tester) async {
       final links = PendingLinks.install(tester.binding);
@@ -201,7 +202,7 @@ void main() {
     },
   );
 
-  testWidgets(
+  mcAppTestWidgets(
     'T-0021-AC1 a boot that fails after the timeout showed shows the error '
     'and records it to monitoring',
     (tester) async {

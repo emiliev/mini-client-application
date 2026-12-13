@@ -1,0 +1,66 @@
+P = '<probe-tree>/'
+p = P + 'utility/mc_storage/lib/src/file_store.dart'
+s = open(p).read()
+s = s.replace("""  Future<Result<void, StorageFailure>> write(String key, Object? value) =>
+      _serialised(key, () async {""", """  Future<Result<void, StorageFailure>> write(String key, Object? value) =>
+      _dbg('write', key, () => _serialised(key, () async {""", 1)
+s = s.replace("""            StorageFailure(key, 'write failed: $e'),
+          );
+        }
+      });""", """            StorageFailure(key, 'write failed: $e'),
+          );
+        }
+      }));""", 1)
+s = s.replace("""  Future<Result<void, StorageFailure>> delete(String key) =>
+      _serialised(key, () async {""", """  Future<Result<void, StorageFailure>> delete(String key) =>
+      _dbg('delete', key, () => _serialised(key, () async {""", 1)
+s = s.replace("""            StorageFailure(key, 'delete failed: $e'),
+          );
+        }
+      });""", """            StorageFailure(key, 'delete failed: $e'),
+          );
+        }
+      }));""", 1)
+s = s.replace("""  Future<Result<Object?, StorageFailure>> read(String key) async {""", """  Future<Result<Object?, StorageFailure>> read(String key) =>
+      _dbg('read', key, () => _read(key));
+
+  Future<Result<Object?, StorageFailure>> _read(String key) async {""", 1)
+s = s.replace("""  Future<T> _serialised<T>(""", """  static int dbgPending = 0;
+
+  Future<T> _dbg<T>(String op, String key, Future<T> Function() f) {
+    dbgPending++;
+    // ignore: avoid_print
+    print('DBG-T0096 call $op $key pending=$dbgPending');
+    return f().whenComplete(() {
+      dbgPending--;
+      // ignore: avoid_print
+      print('DBG-T0096 done $op $key pending=$dbgPending');
+    });
+  }
+
+  Future<T> _serialised<T>(""", 1)
+assert s.count('_dbg(') == 3, s.count('_dbg(')
+open(p, 'w').write(s)
+
+p = P + 'app/mini_client/test/reading_list_route_test.dart'
+s = open(p).read()
+old = """    expect(find.text('Step 1 of 3'), findsOneWidget);
+  });"""
+assert old in s
+s = s.replace(old, """    expect(find.text('Step 1 of 3'), findsOneWidget);
+    // ignore: avoid_print
+    print('DBG-T0096 body end pending=${FileStore.dbgPending} '
+        '${storage.listSync().map((e) => e.path.split('/').last).toList()}');
+  });""", 1)
+s = s.replace("""  tearDown(() async {
+    await resetDIContainer();
+    storage.deleteSync(recursive: true);""", """  tearDown(() async {
+    // ignore: avoid_print
+    print('DBG-T0096 tearDown start pending=${FileStore.dbgPending}');
+    await resetDIContainer();
+    // ignore: avoid_print
+    print('DBG-T0096 before delete pending=${FileStore.dbgPending} '
+        '${storage.listSync().map((e) => e.path.split('/').last).toList()}');
+    storage.deleteSync(recursive: true);""", 1)
+s = s.replace("import 'package:mc_session/mc_session.dart';", "import 'package:mc_session/mc_session.dart';\nimport 'package:mc_storage/mc_storage.dart';", 1)
+open(p, 'w').write(s)

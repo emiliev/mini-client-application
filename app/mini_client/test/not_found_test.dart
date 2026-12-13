@@ -96,39 +96,48 @@ void main() {
   }
 
   for (final path in _missing) {
-    testWidgets('T-0054-AC4 a cold start at $path shows not-found with a back '
-        'button and Go home, over home', (tester) async {
-      await boot(tester, coldStartLink: 'miniclient://app$path');
+    mcAppTestWidgets(
+      'T-0054-AC4 a cold start at $path shows not-found with a back '
+      'button and Go home, over home',
+      (tester) async {
+        await boot(tester, coldStartLink: 'miniclient://app$path');
 
-      expect(find.byKey(_notFound), findsOneWidget);
-      expect(find.text('Nothing lives at $path'), findsOneWidget);
-      expect(find.byType(BackButton), findsOneWidget);
-      expect(find.byKey(notFoundHomeKey), findsOneWidget);
-      expect(find.text('Go home'), findsOneWidget);
-      expect(depth(tester, _notFound), 2, reason: '[home, not-found]');
-    });
+        expect(find.byKey(_notFound), findsOneWidget);
+        expect(find.text('Nothing lives at $path'), findsOneWidget);
+        expect(find.byType(BackButton), findsOneWidget);
+        expect(find.byKey(notFoundHomeKey), findsOneWidget);
+        expect(find.text('Go home'), findsOneWidget);
+        expect(depth(tester, _notFound), 2, reason: '[home, not-found]');
+      },
+    );
 
-    testWidgets('T-0054-AC4 a cold start at $path: Back reaches home in one '
-        'action', (tester) async {
-      await boot(tester, coldStartLink: 'miniclient://app$path');
+    mcAppTestWidgets(
+      'T-0054-AC4 a cold start at $path: Back reaches home in one '
+      'action',
+      (tester) async {
+        await boot(tester, coldStartLink: 'miniclient://app$path');
 
-      await tester.tap(find.byType(BackButton));
-      await tester.pumpAndSettle();
+        await tester.tap(find.byType(BackButton));
+        await tester.pumpAndSettle();
 
-      expectHomeAlone('one Back');
-    });
+        expectHomeAlone('one Back');
+      },
+    );
 
-    testWidgets('T-0054-AC4 a cold start at $path: Go home reaches home in '
-        'one action', (tester) async {
-      await boot(tester, coldStartLink: 'miniclient://app$path');
+    mcAppTestWidgets(
+      'T-0054-AC4 a cold start at $path: Go home reaches home in '
+      'one action',
+      (tester) async {
+        await boot(tester, coldStartLink: 'miniclient://app$path');
 
-      await tester.tap(find.byKey(notFoundHomeKey));
-      await tester.pumpAndSettle();
+        await tester.tap(find.byKey(notFoundHomeKey));
+        await tester.pumpAndSettle();
 
-      expectHomeAlone('one Go home');
-    });
+        expectHomeAlone('one Go home');
+      },
+    );
 
-    testWidgets('T-0054-AC4 a link to $path in the running app stacks '
+    mcAppTestWidgets('T-0054-AC4 a link to $path in the running app stacks '
         '[home, not-found]', (tester) async {
       await boot(tester);
       // Something else is open first: it is gone after the link (go).
@@ -147,7 +156,7 @@ void main() {
       expectHomeAlone('Back leads home, not to the characters list');
     });
 
-    testWidgets('T-0054-AC4 a link to $path in the running app: Go home', (
+    mcAppTestWidgets('T-0054-AC4 a link to $path in the running app: Go home', (
       tester,
     ) async {
       await boot(tester);
@@ -161,7 +170,7 @@ void main() {
     });
   }
 
-  testWidgets('T-0054-AC4 not-found shows the query a link carried, and a '
+  mcAppTestWidgets('T-0054-AC4 not-found shows the query a link carried, and a '
       'second missing link replaces the first', (tester) async {
     await boot(tester, coldStartLink: 'miniclient://app/nope?x=1');
     expect(find.text('Nothing lives at /nope?x=1'), findsOneWidget);
@@ -173,7 +182,7 @@ void main() {
     expect(depth(tester, _notFound), 2);
   });
 
-  testWidgets('T-0054-AC4 a not-found that was pushed over a page pops '
+  mcAppTestWidgets('T-0054-AC4 a not-found that was pushed over a page pops '
       'instead of going home', (tester) async {
     await boot(tester);
     final router = GoRouter.of(tester.element(find.byKey(_home)));
@@ -193,18 +202,21 @@ void main() {
     );
   });
 
-  testWidgets('T-0054-AC4 not-found keeps the #fragment a link carried, cold '
-      'and running', (tester) async {
-    await boot(tester, coldStartLink: 'miniclient://app/nope?x=1#frag');
-    expect(find.text('Nothing lives at /nope?x=1#frag'), findsOneWidget);
+  mcAppTestWidgets(
+    'T-0054-AC4 not-found keeps the #fragment a link carried, cold '
+    'and running',
+    (tester) async {
+      await boot(tester, coldStartLink: 'miniclient://app/nope?x=1#frag');
+      expect(find.text('Nothing lives at /nope?x=1#frag'), findsOneWidget);
 
-    await _pushLink(tester, 'miniclient://app/other#top');
-    await tester.pumpAndSettle();
+      await _pushLink(tester, 'miniclient://app/other#top');
+      await tester.pumpAndSettle();
 
-    expect(find.text('Nothing lives at /other#top'), findsOneWidget);
-  });
+      expect(find.text('Nothing lives at /other#top'), findsOneWidget);
+    },
+  );
 
-  testWidgets('T-0054-AC4 a route state restored with a location that no '
+  mcAppTestWidgets('T-0054-AC4 a route state restored with a location that no '
       'longer matches shows not-found with Back and Go home (an error that '
       'does not come from a link)', (tester) async {
     await boot(tester);
@@ -248,36 +260,36 @@ void main() {
   });
 
   for (final byButton in [false, true]) {
-    testWidgets('T-0054-AC4 a not-found with nothing under it goes home on '
-        '${byButton ? 'Go home' : 'Back'}', (tester) async {
-      final router = GoRouter(
-        initialLocation: '/lonely',
-        routes: [
-          GoRoute(path: '/', builder: (c, s) => const Text('home')),
-          GoRoute(
-            path: '/lonely',
-            builder: (c, s) => const NotFoundPage(location: '/lonely'),
-          ),
-        ],
-      );
-      addTearDown(router.dispose);
-      await tester.pumpWidget(
-        MaterialApp.router(
-          theme: McTheme.light,
-          routerConfig: router,
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(router.canPop(), isFalse);
+    mcAppTestWidgets(
+      'T-0054-AC4 a not-found with nothing under it goes home on '
+      '${byButton ? 'Go home' : 'Back'}',
+      (tester) async {
+        final router = GoRouter(
+          initialLocation: '/lonely',
+          routes: [
+            GoRoute(path: '/', builder: (c, s) => const Text('home')),
+            GoRoute(
+              path: '/lonely',
+              builder: (c, s) => const NotFoundPage(location: '/lonely'),
+            ),
+          ],
+        );
+        addTearDown(router.dispose);
+        await tester.pumpWidget(
+          MaterialApp.router(theme: McTheme.light, routerConfig: router),
+        );
+        await tester.pumpAndSettle();
+        expect(router.canPop(), isFalse);
 
-      await tester.tap(
-        byButton ? find.byKey(notFoundHomeKey) : find.byType(BackButton),
-      );
-      await tester.pumpAndSettle();
+        await tester.tap(
+          byButton ? find.byKey(notFoundHomeKey) : find.byType(BackButton),
+        );
+        await tester.pumpAndSettle();
 
-      expect(find.text('home'), findsOneWidget);
-      expect(find.byKey(_notFound), findsNothing);
-    });
+        expect(find.text('home'), findsOneWidget);
+        expect(find.byKey(_notFound), findsNothing);
+      },
+    );
   }
 
   test('T-0054-AC4 every error path reaches onException: go_router 17.5 '

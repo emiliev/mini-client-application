@@ -110,17 +110,9 @@ void main() {
     );
     await tester.pump();
     await tester.tap(find.byKey(McFormScaffold.submitKey));
-    for (var i = 0; i < 20; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 20)),
-      );
-      // Not `pumpAndSettle`: the form's spinner runs until the answer.
-      await tester.pump(const Duration(milliseconds: 100));
-      if (find.byKey(_signInForm).evaluate().isEmpty) {
-        break;
-      }
-    }
-    await tester.pumpAndSettle();
+    // The answer, then the session's real file write (F-0038): every
+    // frame waits for the I/O to land (T-0096).
+    await mcSettleWithStorageIo(tester);
     expect(find.byKey(_signInForm), findsNothing);
     expect(diContainer<SessionReader>().isSignedIn, isTrue);
   }
@@ -150,7 +142,7 @@ void main() {
   }
 
   for (final entry in _links.entries) {
-    testWidgets('T-0049-AC1 a cold start from ${entry.key} shows a back '
+    mcAppTestWidgets('T-0049-AC1 a cold start from ${entry.key} shows a back '
         'button that leads home', (tester) async {
       await boot(tester, coldStartLink: 'miniclient://app${entry.key}');
       if (entry.key == AppLocations.newReadingList) {
@@ -164,7 +156,7 @@ void main() {
       await walkHome(tester, entry.key);
     });
 
-    testWidgets(
+    mcAppTestWidgets(
       'T-0049-AC2 ${entry.key == AppLocations.character(100366) ? 'T-0054-AC4 ' : ''}a link to the running app (${entry.key}) '
       'stacks [home, target]; Back returns to home',
       (tester) async {
@@ -200,7 +192,7 @@ void main() {
     expect(router.configuration.extraCodec, isA<FlowExtraCodec>());
   });
 
-  testWidgets('T-0049-AC3 a link to home replaces an open editor: its '
+  mcAppTestWidgets('T-0049-AC3 a link to home replaces an open editor: its '
       'buttons work again', (tester) async {
     await boot(tester);
     await tester.ensureVisible(find.byKey(newReadingListKey));

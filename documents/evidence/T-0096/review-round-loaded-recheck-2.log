@@ -1,0 +1,32 @@
+ERROR: build interrupted
+INFO: Elapsed time: 3508.471s, Critical Path: 68.52s
+//app/wiring/universe_wiring:routes_test                              NO STATUS
+//feature/help/help_center:bdd_test                                   NO STATUS
+//feature/series/series_search:bdd_test                               NO STATUS
+//feature/comics/comics_search:bdd_test                              INCOMPLETE in 8.0s
+//feature/comics/comics_details:bdd_test                             INCOMPLETE in 29.6s
+  Stats over 2 runs: max = 29.6s, min = 18.4s, avg = 24.0s, dev = 5.6s
+//app/mini_client:trivia_route_test                                  INCOMPLETE in 23.6s
+  Stats over 27 runs: max = 23.6s, min = 12.7s, avg = 14.8s, dev = 3.2s
+//app/wiring/publishing_wiring:routes_test                           INCOMPLETE in 4.8s
+  Stats over 46 runs: max = 4.8s, min = 3.7s, avg = 4.1s, dev = 0.2s
+//feature/library/library_reading_list_editor:bdd_test               INCOMPLETE in 61.1s
+  Stats over 53 runs: max = 61.1s, min = 37.6s, avg = 40.1s, dev = 3.3s
+//feature/events/events_search:bdd_test                              INCOMPLETE in 9.1s
+  Stats over 65 runs: max = 9.1s, min = 4.5s, avg = 7.6s, dev = 0.8s
+//app/wiring/app_core:feature_flags_boot_test                        INCOMPLETE in 4.4s
+  Stats over 72 runs: max = 4.4s, min = 2.0s, avg = 2.4s, dev = 0.3s
+//feature/creators/creators_search:bdd_test                          INCOMPLETE in 9.0s
+  Stats over 133 runs: max = 9.0s, min = 4.9s, avg = 7.3s, dev = 0.6s
+//feature/trivia/trivia_quiz:bdd_test                                INCOMPLETE in 68.5s
+  Stats over 178 runs: max = 68.5s, min = 44.4s, avg = 50.1s, dev = 3.5s
+//feature/characters/characters_search:bdd_test                      INCOMPLETE in 45.8s
+  Stats over 244 runs: max = 45.8s, min = 32.2s, avg = 38.0s, dev = 3.6s
+//feature/store/store_home:bdd_test                                  INCOMPLETE in 61.7s
+  Stats over 290 runs: max = 61.7s, min = 20.0s, avg = 43.8s, dev = 5.6s
+//app/mini_client:search_route_test                                      PASSED in 21.4s
+  Stats over 300 runs: max = 21.4s, min = 9.6s, avg = 12.1s, dev = 1.3s
+//feature/characters/characters_details:bdd_test                         PASSED in 35.4s
+  Stats over 300 runs: max = 35.4s, min = 11.7s, avg = 22.3s, dev = 2.7s
+//feature/settings/settings_appearance:bdd_test                          PASSED in 12.3s
+  Stats over 300 runs: max = 12.3s, min = 5.9s, avg = 10.1s, dev = 0.7s

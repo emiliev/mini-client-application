@@ -141,19 +141,13 @@ Future<bool> _signInFixtureUser() async {
   return result.getOrNull() != null;
 }
 
-/// Lets the session's real file write finish (F-0038), then settles, until
-/// the stand-in sign-in screen is gone.
+/// Lets the session's real file write land (F-0038), then settles: every
+/// frame waits for the storage I/O (T-0096), so the stand-in sign-in screen
+/// has closed afterwards, however slow the machine. If it has not, the test
+/// fails here rather than waiting forever on the answer.
 Future<void> _settleRealIo(WidgetTester tester) async {
-  for (var i = 0; i < 20; i++) {
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 20)),
-    );
-    await tester.pumpAndSettle();
-    if (find.byKey(standInSignInKey).evaluate().isEmpty) {
-      return;
-    }
-  }
-  fail('the sign-in sheet did not close');
+  await mcSettleWithStorageIo(tester);
+  expect(find.byKey(standInSignInKey), findsNothing, reason: 'signed in');
 }
 
 void main() {
@@ -254,9 +248,7 @@ void main() {
 
   mcTestWidgets('T-0067-AC3 T-0066-AC3 the profile\'s requestSignIn opens '
       'the sign-in screen for the favourite: Sign in signs the fixture user '
-      'in and answers true', (
-    tester,
-  ) async {
+      'in and answers true', (tester) async {
     await _boot(tester, initial: '/characters/100001');
     final reader = diContainer<SessionReader>();
     expect(reader.isSignedIn, isFalse);
@@ -399,10 +391,9 @@ void main() {
       expect(entry.value.location, entry.value.route, reason: entry.key);
     }
     // A new route in the wiring must be added to the table above.
-    expect(
-      {for (final row in drift.values) row.template},
-      _templates(universeRoutes, '').toSet(),
-    );
+    expect({
+      for (final row in drift.values) row.template,
+    }, _templates(universeRoutes, '').toSet());
   });
 
   mcTestWidgets('T-0071-AC4 the list\'s openSearch pushes the search location, '
@@ -456,10 +447,7 @@ void main() {
   for (final (link, shown) in [
     ('/characters/search', 'fake search -'),
     ('/characters/search?q=a', 'fake search a'),
-    (
-      '/characters/search?q=Spire%20W%20%26%20%231',
-      'fake search Spire W & #1',
-    ),
+    ('/characters/search?q=Spire%20W%20%26%20%231', 'fake search Spire W & #1'),
   ]) {
     mcTestWidgets(
       'T-0071-AC5 the link $link builds the search flow with its query, '
