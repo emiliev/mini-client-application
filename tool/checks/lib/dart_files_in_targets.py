@@ -137,7 +137,7 @@ def file_targets(build_text):
     return out
 
 
-_PART = re.compile(r"^part\s+'([^']+)'\s*;", re.M)
+_PART = re.compile(r"""^part\s+(?:'([^']+)'|"([^"]+)")\s*;""", re.M)  # either quote style
 
 
 def cross_target_parts(files, read, targets):
@@ -148,7 +148,7 @@ def cross_target_parts(files, read, targets):
     for lib in sorted(files):
         if lib not in targets:
             continue
-        for rel in _PART.findall(read(lib)):
+        for rel in (a or b for a, b in _PART.findall(read(lib))):
             part = posixpath.normpath(posixpath.join(posixpath.dirname(lib), rel))
             if targets.get(part, set()) != targets[lib]:
                 bad.append((lib, part))

@@ -11,7 +11,8 @@
 - **It is far slower than the stock analyzer today, and it was faster before T-0094 OPT 3.** A clean lint is 438.8 s and 8.6 GiB; after a leaf body edit 60.4 s, after a core body edit 378.4 s. Before the test packages were split (window 6): 59.7 s clean, **0.8 s** after a leaf body edit, **1.8 s** after a core body edit: faster than `dart analyze`'s 3.9 s. Since the split, 268 of 717 analyses run over the sources of their whole closure (97 % of the analysis time): 7× slower clean, 67× and 196× after the two edits. The cause is in the rules (U-0014, #237); upstream fixed it on its `main` today (#242, unreleased).
 - **Lint was half a full build** (`--config=lint` added its groups to `default`): 425.2 s and 5.3 GiB with the checks only (arm A). Step 2 names that `--config=analyze` (`tool/analyze.sh`); `--config=lint` keeps its meaning, the checks plus the full build, for CI gate 3, the TL gate and every other caller.
 - **More analyzer workers make it worse:** with 14 per mnemonic instead of Bazel's 4, a clean lint takes 1,019 s, 11,899 CPU-s and 13.6 GiB. The same 717 analyses run (no work is duplicated); each one costs more.
-- **Recommendation:** keep the Bazel lint build as the check of record (CI gate 3, the merge gate). Do not tell developers to drop `flutter analyze` yet: today it is the faster check after an edit by 13× to 100×. They can drop it when the summary fix (#242 now as a queue patch, or the next release) brings the Bazel lint after a body edit back below `dart analyze`'s 3.9 s, which T-0097 step 3's window 7 measures.
+- **With upstream's summary fixes backported (window 7, 2026-12-13) most of that is recovered:** a clean lint 77.6 s, a leaf body edit 0.9 s, a leaf API edit 2.0 s, a core body edit 15.7 s, a core API edit 36.2 s. 13 split libraries still analyse themselves from source (upstream #330).
+- **Recommendation:** keep the Bazel lint build as the check of record (CI gate 3, the merge gate). `tool/analyze.sh` now answers faster than `flutter analyze` for leaf edits (0.9 to 2.0 s against 3.9 s) and slower for core edits (15.7 to 36.2 s) until #330 is fixed; `flutter analyze` itself is fast and small once the `bazel-*` links are excluded, so nobody needs to stop using it.
 
 ## Method
 - **Timed (TL, 2026-12-12):** `tool/perf/run_matrix.py` from a dedicated worktree at `32e30da7`, private clones of `origin/main` (`1a553e6b`) unless stated, quiet machine, mains power, one Apple M4 Pro (14 cores). Windows 1a, 1b (clean, 3 runs; stock warm 5), 2 (warm server, 5 runs per edit), 3 (stock after the same edits, 5 runs), 5 (a developer's checkout, tree `2f5c6e5c`), 6 (`ab`, ABBA pairs, `1fa40102` against `2193b121`). Window 4 (arm T series) was not run. Medians; every build is a row of [`documents/evidence/T-0097/timed-records.tsv`](../evidence/T-0097/timed-records.tsv), summary [`timed-summary.md`](../evidence/T-0097/timed-summary.md).
@@ -170,7 +171,23 @@ With the flag off, the dependent's seed still fails, in source mode. `session` (
 - E03 (a body edit in `mc_prelude`) re-runs 12 analyses, and 11 of them are these, 99.9 % of the re-run action time;
 - E04 re-runs 469, and 11 of them are these.
 
-**Inferred, not measured:** wall time. Window 7 (the TL's timed `ab` between `0162f056` and HEAD) measures it. The counts suggest the clean build and E01 improve the most. E03 is still bounded by the chain of source-mode analyses `session` → `test_container` → `init_flow` (the clean critical path's longest action is `init_flow`'s, 13.9 s), so it likely stays above `dart analyze`'s 3.9 s until U-0016 is fixed.
+**Measured after this section was written:** see "Window 7" below. The counts suggest the clean build and E01 improve the most. E03 is still bounded by the chain of source-mode analyses `session` → `test_container` → `init_flow` (the clean critical path's longest action is `init_flow`'s, 13.9 s), so it likely stays above `dart analyze`'s 3.9 s until U-0016 is fixed.
+
+### Window 7 (TL, timed, 2026-12-13): `0162f056` against the tree with patches 0001 to 0004 and the flag on (`99498774`)
+Quiet machine, mains power, ABBA pairs, B4 arm D; no build discarded.
+
+| Cell | Pairs | Without | With | Ratio | CPU without | CPU with | Peak without | Peak with | Spawns |
+|---|---|---|---|---|---|---|---|---|---|
+| clean | 2 | 433.6 s | 77.6 s | 0.18 | 2,228 s | 591 s | 8.5 GiB | 7.7 GiB | 4,719 / 4,739 |
+| E01 leaf body | 4 | 60.2 s | **0.9 s** | 0.015 | 264 s | 9 s | 8.9 GiB | 6.6 GiB | 45 / 25 |
+| E02 leaf API | 4 | 60.7 s | **2.0 s** | 0.03 | 267 s | 15 s | 8.9 GiB | 6.7 GiB | 57 / 57 |
+| E03 core body (`mc_prelude`) | 4 | 374.3 s | 15.7 s | 0.042 | 1,773 s | 77 s | 8.2 GiB | 7.8 GiB | 577 / 332 |
+| E04 core API | 4 | 385.5 s | 36.2 s | 0.094 | 1,857 s | 207 s | 9.0 GiB | 8.2 GiB | 1,043 / 1,043 |
+
+- **Leaf edits are below `dart analyze`'s 3.9 s again** (0.9 s and 2.0 s), as before the split (0.8 s for the body edit).
+- **Core edits are not:** 15.7 s and 36.2 s, against 1.8 s for the core body edit before the split. The 13 split libraries that still analyse themselves from source (U-0016, upstream #330) re-run after any edit in their closure.
+- **A clean lint is 77.6 s**, against 59.7 s before the split and 433.6 s without the patches.
+- **TL decision:** the four patches and the flag go to `main` until the next release replaces them.
 
 ## What is ours to do, what is upstream's (state after T-0097 step 2)
 Evidence of the validation: `documents/evidence/T-0097/s2-*.md`.
@@ -194,10 +211,10 @@ Evidence of the validation: `documents/evidence/T-0097/s2-*.md`.
 ## Recommendation
 - **The check of record stays the Bazel lint build** (CI gate 3, the merge gate's lint step: `--config=lint`). On every file a target lists it is the same check as `flutter analyze` (question 4), and step 2 made every tracked `.dart` file either such a file or an explained exception (gate 17).
 - **The stock analyzer is not the problem it seemed.** Without the `bazel-*` links it checks the whole root in 9 to 17 s and 1.5 to 2 GiB, and in 3.9 s and 0.55 GiB after any edit. The memory and time the PO saw came from the links (227 s, 9.4 GiB); the root excludes remove that for everyone.
-- **Developers should not drop `flutter analyze` yet.** After a body edit it answers in 3.9 s where the Bazel lint takes 60 s (leaf) to 378 s (core). Before the test packages were split the Bazel lint answered the same edits in 0.8 s and 1.8 s, faster than `dart analyze`. What must be true before developers drop it:
-  1. **The summary fix is in our pin:** #242 (upstream `main`, unreleased) as a temporary queue patch (T-0097 step 3) or the next release. Window 7 times it; the bar is a Bazel lint after a leaf or core body edit below `dart analyze`'s 3.9 s, as before the split.
-  2. **`tool/analyze.sh` is the command** (step 2): the checks only, over what the change affects, `flutter analyze`'s output shape and exit status.
-  3. **The gaps stay closed:** gate 17 (every `.dart` file analysed or allow-listed), the options-file check (gate 16), gate 6 for the standalone tool packages, and the parity check rerun at every rules or Flutter bump (the analyzer-version drift).
-- **Until then:** run `flutter analyze` (or `tool/analyze.sh --stock`) while editing; the gates run the Bazel check.
+- **Developers can use `tool/analyze.sh` instead of `flutter analyze` for leaf work now, and should keep `flutter analyze` for edits in core libraries** (state after window 7, 2026-12-13). With upstream's three summary fixes as queue patches, a Bazel lint after a leaf body or leaf API edit takes 0.9 s and 2.0 s (`dart analyze`: 3.9 s); after a core body or core API edit it takes 15.7 s and 36.2 s. The remaining cost is upstream #330 (U-0016). What keeps this true:
+  1. **The summary fixes stay in our pin** (queue patches `ai_rules_dart/0001` to `0004` and the flag, until the release that contains #242, #291 and #295).
+  2. **`tool/analyze.sh` is the command**: the checks only, over what the change affects, `flutter analyze`'s output shape and exit status.
+  3. **The gaps stay closed:** gate 17 (every `.dart` file analysed or allow-listed; no `part` listed apart from its library), the options-file check (gate 16), gate 6 for the standalone tool packages, and the parity check rerun at every rules or Flutter bump.
+- **Either way** the gates run the Bazel check; `tool/analyze.sh --stock` runs `flutter analyze` with the root excludes for a core edit.
 - **Do not raise the analyzer worker count** (arm W: 2.3× slower, 5.3× the CPU, 1.6× the memory). `budget16` (arm T) remains the low-memory option at 59 % more time.
 - **What stays stock regardless:** the IDE's analysis server (live diagnostics; Bazel cannot replace it), and `dart analyze` of the standalone tool packages (gate 6).
