@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | In Progress |
+| Status | Done 2026-12-13 (what waits for the upstream release is in [T-0098](T-0098-rules-bump-and-second-profiling-round.md)) |
 | Owner | crew: Engineer (Opus, worktree) for the harness, the parity check and the counts; the TL for the timed windows |
 | Verification | ADR-0015: `/code-review`, one fix round, the TL merge gates |
 | Branch | `fleet/T-0097-analyzer-profiling` |
@@ -156,3 +156,13 @@ python3 -I tool/perf/run_matrix.py ab --run-id $(date +%Y%m%dT%H%M)-T0097-w7b --
   --head fleet/T-0097-analyzer-profiling --builds B4 --edits E03 E04 --pairs 4 --clean --no-control
 ```
     `--no-control`: the rules differ between the sides, so every cell may move. Expected from the counts (inferred, not measured): clean and E01 move the most. E03 and E04 stay bounded by the source-mode chain `session` → `test_container` → `init_flow` until U-0016 is fixed.
+- 2026-12-13 (TL), **window 7 timed** (11:54 to 14:00, mains power, quiet, no build discarded; `0162f056` against `99498774`): clean 433.6 s to 77.6 s; E01 60.2 s to 0.9 s; E02 60.7 s to 2.0 s; E03 374.3 s to 15.7 s; E04 385.5 s to 36.2 s. Decision: the four patches and the flag go to `main` until the release replaces them. U-0016 filed as upstream #330.
+- 2026-12-13 (TL), **step 3 merged** (`99a71ee1`) after `/code-review` (one nit: gate 17's `part` check matched single-quoted directives only; fixed in the merge). No narrow Verifier for the rules patches (deviation, P-150 b); instead the seeds control (7 of 7), the parity check (the same 22 verdicts) and the merge gates (29, 504 tests, 0 dirty files) on the merge result: `documents/evidence/T-0097/tl-merge/`. Pushed (`d0f9aa1b`). CI on `main` green: 17 gates in 697 s, the lint gate 96 s (1,620 s and 2,722 s in the two earlier pushes that re-ran every analysis).
+- 2026-12-13 (TL), **upstream, 16:24 and 16:47 UTC:** #238 closed as fixed by their PR #241 and #330 by their PR #334, both on upstream `main`, unreleased. No fifth backport (31 files on top of another unreleased change); the release brings them.
+- 2026-12-13 (TL): **closed.**
+
+## Outcome
+- **AC1 to AC5 met.** Harness and tests (`T-0097-AC1`), parity check (`T-0097-AC2`, 22 seeds), counts and the TL's timed windows 1a to 7, the memory picture, [F-0100](../findings/F-0100-bazel-analyzer-against-flutter-analyze.md) with the recommendation, upstream reports U-0013 to U-0016 (#238, #237, #283, #330: all fixed on upstream `main`).
+- **Answer to the PO's question:** the stock analyzer was slow and heavy only because it walked the `bazel-*` links (227 s, 9.4 GiB); with the root excludes it takes 3.9 s and 0.55 GiB after an edit. The Bazel lint build is the same check and stays the check of record. `tool/analyze.sh` is faster than the stock analyzer after leaf edits (0.9 to 2.0 s) and slower after core edits (15.7 to 36.2 s) until the release with #334; it needs more memory in every case.
+- **Shipped on `main`:** the root excludes; `--config=analyze` and `tool/analyze.sh`; CI gate 17 with its allow-list; the options-file check; gate 6 for `tool/gen` and `tool/loc`; queue patches `ai_rules_dart/0001` to `0004` with the flag (temporary).
+- **Left open, all in [T-0098](T-0098-rules-bump-and-second-profiling-round.md) part 2, all waiting for the release:** the lint timings on the released rules (core edits above all); E07, E13, E30 and E31 again; `tool/analyze.sh` and arm A with the summary fixes, time and memory, which window 7 did not run; upstream's two opt-in analyzer flags as arms; the parity check after #241 and #336. Not planned: the IDE analysis server's memory. Small follow-ups: P-150 (a), (b).
