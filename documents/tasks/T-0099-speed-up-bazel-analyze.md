@@ -59,4 +59,6 @@ The Bazel analyze command at or below the stock analyzer's 3.9 s after **every**
 Append-only, newest last.
 - 2026-12-14: Created and dispatched (TL): three Opus engineers, one per track. The Mac is on battery at dispatch (100 %).
 
+- 2026-12-14 (TL), **PO: "If you have identified and fixes any issues - report them upstream to the rules repository so they could be fixed."** Standing instruction for this goal: every rules-side issue a track identifies is filed on the rules repository by the TL as soon as its draft has a standalone reproduction (rule 7 stays: the tracks write drafts, only the TL posts). Checked the index for anything identified earlier and never sent: one, U-0001 (a body edit in a dependency re-runs `dart_build_runner`), filed today as #343.
+
 ## Outcome
