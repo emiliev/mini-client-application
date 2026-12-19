@@ -4,11 +4,23 @@
 common --java_runtime_version=remotejdk_25
 common --tool_java_language_version=25
 common --tool_java_runtime_version=remotejdk_25
-# rules_dart consumer preset (dart/consumer.bazelrc @ rules_dart-v0.44.0, unchanged since v0.38.0; T-0093)
-common --reuse_sandbox_directories
+# rules_dart consumer preset: the settings of dart/consumer.bazelrc @ rules_dart-v1.1.0, verbatim (T-0098).
+# 1.1.0 dropped --reuse_sandbox_directories (Bazel 9's default) and --experimental_shrink_worker_pool, and
+# added the worker pool caps below. Small DartAnalyzerSummary actions share the DartAnalyze pool
+# (`worker-key-mnemonic`), so DartAnalyze=2 bounds both; DartKernelLink and DartFormat are multiplex workers.
+# The caps change the lint build's parallelism against rules_dart 0.44 (8 analyzer workers alive in
+# T-0097's counts): the TL's timed round compares them (an arm without them, if the timings move).
 common --nobuild_runfile_links
-common --experimental_shrink_worker_pool
 common --incompatible_exclude_starlark_flags_from_exec_config
+common --worker_max_instances=DartAnalyzeBig=1
+common --worker_max_instances=DartAnalyzerSummaryBig=1
+common --worker_max_instances=DartKernelBig=1
+common --worker_max_instances=DartKernelLink=1
+common --worker_extra_flag=DartKernelLink=--max-cache-mb=512
+common --worker_max_instances=DartFormat=1
+common --worker_max_instances=DartBuildRunner=1
+common --worker_max_instances=DartAnalyze=2
+test --@rules_dart//dart:analyzer_fix_outputs=false
 # T-0093 (F-0093): no prebuilt rules tools. The release's prebuilt pub archive scanner is used on any host the
 # table lists, whatever the SDK; its macos-arm64 build (an `app-aot-elf` snapshot under Dart 3.14.2's
 # dartaotruntime) is SIGKILLed (exit 137), so every pub fetch fails. With this line the scanner compiles
@@ -76,10 +88,15 @@ build:budget16 --local_resources=memory=9000 --local_resources=cpu=14 --jobs=14
 build:budget16 --worker_max_instances=DartKernel=2              # singleplex kernel workers
 build:budget16 --worker_max_multiplex_instances=DartKernel=4    # rules_dart multiplex kernel workers
 build:budget16 --worker_max_instances=DartKernelBig=1           # modules of >= 2,048 sources (rules_dart >= 0.43; none here yet)
-# No multiplex twin for DartKernelBig: at rules_dart 0.44.0 the module compile (DartKernel and DartKernelBig,
-# dart/private/dart_kernel.bzl `kernel_module_action`) declares only supports-workers, "Not multiplexed: the
-# front end compiles one module at a time", and no rules_dart or rules_flutter action sets
-# supports-multiplex-workers. So the DartKernel multiplex cap above is inert too (P4 owns that value; T-0093).
+# No multiplex twin for DartKernelBig: at rules_dart 1.1.0 (as at 0.44.0) the module compile (DartKernel and
+# DartKernelBig, dart/private/dart_kernel.bzl `kernel_module_action`) declares only supports-workers, "Not
+# multiplexed: the front end compiles one module at a time". So the DartKernel multiplex cap above is inert
+# (P4 owns that value; T-0093). Since rules_dart 1.1.0 the multiplex workers are DartKernelLink and DartFormat
+# (T-0098), and the preset above already caps DartKernelLink, DartFormat, DartAnalyze, DartKernelBig and the
+# *Big analysis pools.
+# DartAnalyzerSummary: inert since rules_dart 1.1.0, whose small summary actions run in the DartAnalyze pool
+# (`worker-key-mnemonic`) and whose big ones are DartAnalyzerSummaryBig (capped at 1 by the preset); kept
+# so that P4 sees the value it chose. DartAnalyze=2 and DartKernelLink=1 equal the preset's.
 build:budget16 --worker_max_instances=DartAnalyzerSummary=2
 build:budget16 --worker_max_instances=DartAnalyze=2 --worker_max_instances=DartKernelLink=1
 build:budget16 --worker_max_instances=FlutterKernelCompile=1
