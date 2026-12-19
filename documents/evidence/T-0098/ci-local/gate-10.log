@@ -1,0 +1,16 @@
+INFO: Invocation ID: c611f1b3-2f03-4caa-8161-3e549e4290a1
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build options --compilation_mode and --ios_multi_cpus have changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: target //app/mini_client:mini_client_ios (0 packages loaded, 0 targets configured)
+Analyzing: target //app/mini_client:mini_client_ios (0 packages loaded, 0 targets configured)
+
+DEBUG: /private/tmp/mc-ob-T-0098-engineer/external/ai_rules_flutter+/flutter/private/validation.bzl:536:14: @@//app/mini_client:mini_client_app: `min_os_version` is deprecated and will be removed in 2.0.0; use `minimum_os_version` instead: buildozer 'rename min_os_version minimum_os_version' //...:%flutter_application
+INFO: Analyzed target //app/mini_client:mini_client_ios (113 packages loaded, 9771 targets configured, 828 aspect applications).
+INFO: Found 1 target...
+Target //app/mini_client:mini_client_ios up-to-date:
+  bazel-bin/app/mini_client/mini_client_ios.ipa
+INFO: Elapsed time: 1.434s, Critical Path: 0.53s
+INFO: 1 process: 1176 action cache hit, 1 internal.
+INFO: Build completed successfully, 1 total action

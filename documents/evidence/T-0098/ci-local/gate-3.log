@@ -1,0 +1,13 @@
+INFO: Invocation ID: 7948b316-9e1a-422e-a919-7d5482809850
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build option --@@ai_rules_dart+//dart:analyzer_fix_outputs has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: 905 targets (0 packages loaded, 0 targets configured)
+Analyzing: 905 targets (0 packages loaded, 188 targets configured)
+
+INFO: Analyzed 905 targets (0 packages loaded, 4185 targets configured, 3595 aspect applications).
+INFO: Found 905 targets...
+INFO: Elapsed time: 1.247s, Critical Path: 0.36s
+INFO: 1 process: 9589 action cache hit, 1 internal.
+INFO: Build completed successfully, 1 total action

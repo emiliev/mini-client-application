@@ -1,0 +1,25 @@
+{
+  "bench_version": 3,
+  "repo_sha": "c1811bf18a06c2a44f5c5c8a4cef17587f209ac0",
+  "bazel": "bazel 9.3.0",
+  "flutter": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510",
+  "dart": "Dart SDK version: 3.13.5 (stable) (Tue Sep 29 01:00:52 2026 -0700) on \"macos_arm64\"",
+  "xcode": "Xcode 26.2 Build version 17C52",
+  "macos": "26.6.2",
+  "machine_id": "2c55ba996a3868ff",
+  "power_source": "battery",
+  "thermal_state": "nominal",
+  "profile": "U",
+  "python": "3.9.6",
+  "machine_drift": false,
+  "tree": {
+    "ref": "HEAD",
+    "commit": "c1811bf18a06c2a44f5c5c8a4cef17587f209ac0",
+    "root": "/tmp/mc-perf-T-0082-T-0098-engineer-counts-tree/src",
+    "source": "/Users/emililiev/projects/flutter/mini-client/.claude/worktrees/agent-a6b537442d84a34ce"
+  },
+  "calibration": {
+    "sha256_1GiB_s": 0.311
+  },
+  "smoke": false
+}
