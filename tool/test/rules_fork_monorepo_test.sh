@@ -1,7 +1,7 @@
 #!/bin/bash
 # tool/test/rules_fork_monorepo_test.sh: tests for tool/rules_fork.sh on the monorepo layout (T-0090,
 # plan 06 M1). A fake upstream repository holds the module under a subdirectory (`rules_x/`), the way
-# Mivr/ai_rules_dart holds rules_dart/ and rules_flutter/. The consumer pins it in both forms:
+# SimpleSoftwareOrg/ai_rules_dart (formerly Mivr/) holds rules_dart/ and rules_flutter/. The consumer pins it in both forms:
 #   G: git_override(commit, remote, strip_prefix = "rules_x")
 #   A: archive_override(urls = [file://<tarball>], integrity, strip_prefix = "x-0.1.0") plus the
 #      `# rules_fork: remote=… commit=… subdir=rules_x` comment
