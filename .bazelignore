@@ -1,0 +1,3 @@
+# Agent worktrees of the fleet harness: full copies of this workspace. Without this line `//...` in the main
+# checkout loads them as packages (and their bazel-* symlinks), and every merge gate fails (T-0098, TL).
+.claude

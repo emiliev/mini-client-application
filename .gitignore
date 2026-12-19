@@ -46,3 +46,6 @@ app/**/assets/app_config.json
 
 # CI logs written by tool/ci/ci.sh in the workflow (T-0068)
 ci-logs/
+
+# Agent worktrees of the fleet harness (see .bazelignore)
+.claude/worktrees/
