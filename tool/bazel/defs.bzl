@@ -6,6 +6,11 @@ BUILD files call them by hand.
 
 load("@rules_flutter//flutter:defs.bzl", "flutter_test")
 
+# The iOS device families of every app (plan 03 §5: iPhone only). rules_flutter >= 1.0.0 defaults
+# `flutter_ios_app(families)` to iPhone and iPad, as stock `flutter create` does; iPad support is a product
+# decision that is not taken (T-0098 review).
+MC_IOS_FAMILIES = ["iphone"]
+
 # The committed generator outputs, by path inside a package (ADR-0019,
 # T-0086): `tool/gen.sh` writes them and `tool/gen.sh --check` guards them.
 # Libraries glob them as ordinary sources; this list is for the globs that

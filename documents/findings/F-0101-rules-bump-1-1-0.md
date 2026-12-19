@@ -61,9 +61,10 @@ All in `documents/evidence/T-0098/`:
    preset), `DartPatchSnapshot`, `DartModuleCompilerKernel`/`Snapshot`, `DartTestRunnerSnapshot`,
    `FlutterAssetsToolKernel`/`Snapshot`, and the pools `DartAnalyzeBig`, `DartAnalyzerSummaryBig` (none of our
    packages is big enough). `tool/perf`'s `KERNEL` tuples and `bounds/*.json` know none of the new ones (P-146 c).
-6. **The app changes in two visible ways** (rules_flutter 1.0.0): `UIDeviceFamily` is `[1,2]` (iPhone and iPad,
-   as stock `flutter create`; `families = ["iphone"]` opts out), and the version comes from the pubspec (0.1.0,
-   `CFBundleVersion` 0.1.0).
+6. **Two app defaults changed** (rules_flutter 1.0.0). `flutter_ios_app` now defaults to iPhone and iPad
+   (`UIDeviceFamily` `[1,2]`, as stock `flutter create`). Plan 03 §5 says iPhone only and iPad support is a
+   product decision not taken, so every app sets `families = MC_IOS_FAMILIES` (`["iphone"]`, `tool/bazel/defs.bzl`)
+   and is `[1]` again (T-0098 review). The version now comes from the pubspec (0.1.0, `CFBundleVersion` 0.1.0); kept.
 7. **`test_data`**: our packages are rules_flutter projects, so a `flutter_test` gets every non-Dart file under
    its package's `test/` as data. The BDD suites read none of them; `mc_bdd_tests` now passes `test_data = False`
    (181 files off the 86 suites, all pass).
