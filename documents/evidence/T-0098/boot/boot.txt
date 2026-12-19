@@ -1,0 +1,10 @@
+INFO: Build completed successfully, 1 total action
+app: mini_client_ios.app, bundle id com.emiliev.miniclient, version 0.1.0 (0.1.0), device family Array{12}
+created mc-T-0098-engineer
+installed
+launched (pid 45518)
+running after 12 s: yes
+screenshot: boot-dev.png (1200 px high)
+deleted mc-T-0098-engineer (0C0A281F-851A-43D5-B821-A45EF2C7F670)
+simctl list before vs after (names, states aside): IDENTICAL
+simulators named mc-T-0098* now: 0
