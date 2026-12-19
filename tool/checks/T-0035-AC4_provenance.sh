@@ -45,7 +45,7 @@ if curl -sfL https://pub.dev/api/archives/flow_builder-0.1.0.tar.gz -o "$tmp/fb.
 fi
 
 # Hosted-copy references, outside the vendored directory and build output.
-PRUNE=( \( -path ./.git -o -path "./bazel-*" -o -path ./third_party/flow_builder -o -name .dart_tool \) -prune -o )
+PRUNE=( \( -path ./.git -o -path ./.claude -o -path "./bazel-*" -o -path ./third_party/flow_builder -o -name .dart_tool \) -prune -o )
 bazel_refs=$(find . "${PRUNE[@]}" -type f \( -name BUILD -o -name BUILD.bazel -o -name '*.bzl' \) \
   -exec grep -l 'pub_deps//:flow_builder' {} + 2>/dev/null | tr '\n' ' ')
 pubspec_refs=$(find . "${PRUNE[@]}" -type f -name pubspec.yaml -exec /usr/bin/python3 -I -c '
