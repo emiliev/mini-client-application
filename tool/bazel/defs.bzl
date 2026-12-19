@@ -96,6 +96,11 @@ def mc_bdd_tests(
         package_name = package_name,
         language_version = language_version,
         data = ["//utility/mc_ds_theme:fonts"] + data,
+        # T-0098 (rules_flutter >= 0.51.0, upstream #214, our U-0010 / #196): no implicit `test/` fixtures.
+        # In a project's package `flutter_test` adds every non-Dart file under `test/` to `data` (the
+        # `.feature` files, and the golden PNGs of the exemplars): read by no suite, they re-ran it on every
+        # edit. A suite that reads a file names it in `data` above.
+        test_data = kwargs.pop("test_data", False),
         # The suite entry file is not formatter-stable (it is the retired
         # bdd_suite_main's bytes, F-0086); tool/checks/lib/format_gate.sh
         # checks the hand-written step files.
