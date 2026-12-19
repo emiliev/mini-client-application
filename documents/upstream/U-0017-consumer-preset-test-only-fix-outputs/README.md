@@ -24,7 +24,7 @@ line under `common`: only that first `build` does. Every command runs 1 action (
 analysis is lost).
 
 ## In mini-client
-Our `.bazelrc` keeps the preset verbatim (T-0098, the TL's instruction to re-sync with 1.1.0). Nothing of ours
-uses `dart_fix` (`git grep dart_fix` is empty), so moving the line to `common` would cost us nothing and would
-also drop the 722 `DartFix` actions the lint build declares (`documents/evidence/T-0098/step9/mnemonics-lint-graph.txt`).
-Proposed to the TL as a follow-up rather than done, since it departs from the preset.
+Nothing of ours uses `dart_fix` (`git grep dart_fix` is empty). Since the T-0098 review round our `.bazelrc`
+sets the line under `common`, a stated deviation from the preset (TL decision): `build //...`, `test //...` and
+`build --config=lint //...` in a row no longer discard the analysis cache, and the lint graph declares 0 `DartFix`
+actions instead of 722 (`documents/evidence/T-0098/review/item2_fix_outputs_common.md`).
