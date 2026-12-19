@@ -53,14 +53,17 @@ All in `documents/evidence/T-0098/`:
    Gate 15 sets that one rules-owned action aside (it fails if there are more than one).
 4. **The consumer preset now caps worker pools** (`dart/consumer.bazelrc`): `DartAnalyze=2` (small
    `DartAnalyzerSummary` actions share that pool through `worker-key-mnemonic`), `DartKernelLink=1` and
-   `DartFormat=1` (now multiplex workers), the `*Big` pools 1. On 0.44 a clean lint had 8 analyzer workers alive;
+   `DartFormat=1`, the `*Big` pools 1. Only `DartAnalyze=2` binds (2 singleplex workers): `DartKernelLink` and
+   `DartFormat` are multiplex workers, one process per worker key whatever `--worker_max_instances` says, and
+   Bazel ran 8 `DartFormat` and 4 `DartKernelLink` requests at once; `--worker_max_multiplex_instances` is the
+   flag that bounds them (T-0098 review, `review/item4_workers_*.md`, draft U-0018). On 0.44 a clean lint had 8 analyzer workers alive;
    the counts run shows 2 resident after the clean build (5.4 GiB in 13 processes, against 7.2 GiB in 24 in
    T-0097's counts, not a like-for-like measurement). The TL's timed window should compare the caps.
 5. **Graph mnemonics** (`step9/mnemonics-*-graph.txt`): `DartOutlineStable` is gone; new are `DartFix` (722
    declared in the lint graph, run only for the `dart_fix_*` output groups; `test` turns them off through the
    preset), `DartPatchSnapshot`, `DartModuleCompilerKernel`/`Snapshot`, `DartTestRunnerSnapshot`,
    `FlutterAssetsToolKernel`/`Snapshot`, and the pools `DartAnalyzeBig`, `DartAnalyzerSummaryBig` (none of our
-   packages is big enough). `tool/perf`'s `KERNEL` tuples and `bounds/*.json` know none of the new ones (P-146 c).
+   packages is big enough). `tool/perf` knows them since the T-0098 review (P-146 c): `DartOutlineStable` is a hi-only member of K for trees on the old rules; bounds `rules-0.44-ba2fb23.json` and `rules-1.1.0-33073b0.json`.
 6. **Two app defaults changed** (rules_flutter 1.0.0). `flutter_ios_app` now defaults to iPhone and iPad
    (`UIDeviceFamily` `[1,2]`, as stock `flutter create`). Plan 03 §5 says iPhone only and iPad support is a
    product decision not taken, so every app sets `families = MC_IOS_FAMILIES` (`["iphone"]`, `tool/bazel/defs.bzl`)

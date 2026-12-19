@@ -85,6 +85,36 @@ Append-only, newest last.
   - **Breaking changes that reached us:** #241 (the excludes, above); 1.0.0 "project `flutter_test`s share one asset tree" (not our tests: no pubspec; the shared shader bundle made gate 15 change); "iOS apps build for iPhone and iPad by default" (the app's `UIDeviceFamily` is now `[1,2]`, as stock `flutter create`; kept); "iOS apps take their version from the pubspec" (0.1.0; kept); "`analyzer_split_summaries` experimental" (kept, above); 1.1.0's consumer preset worker caps (taken, above); "renamed `min_os_version`" (a deprecation notice on `flutter_application`: renamed to `minimum_os_version` in the three hand-written app BUILD files, `5152856a`; no template uses it). Checked and not reaching us: `dart_analyze` stages only the options files above a target and a relative `include:` must point up (ours is `package:`); `.bzl` files under `internal/` (we load only `defs.bzl`, `ios.bzl`, `extensions.bzl`, `analyze.bzl`); the whole `Assets.xcassets` (the app builds and boots); `flutter_test` fails on zero tests (504 pass); `--bundle-min-kernels` 2 (no change needed); the Android, macOS, Linux, Windows, xtool, SwiftPM and CocoaPods entries (iOS without plugins).
   - New finding **F-0101**. Gates and the rest: see the Outcome.
 
+- 2026-12-19 (Engineer, review fix round; one commit per item, evidence in `documents/evidence/T-0098/review/`):
+  1. **iPhone only** (`9c0892c5`): `MC_IOS_FAMILIES = ["iphone"]` in `tool/bazel/defs.bzl`, `families =` on the three
+     `flutter_ios_app`s; each built app's `UIDeviceFamily` is `[1]` (`item1_device_family.md`). Plan 03 §5.
+  2. **`analyzer_fix_outputs=false` under `common`** (`fbb7e163`), a stated deviation from the preset (U-0017):
+     `build //...`, `test //...`, `build --config=lint //...` print no "discarding analysis cache"; `DartFix` in
+     the lint graph 722 → 0 (`item2_fix_outputs_common.md`).
+  3. **`tool/perf` knows 1.1.0** (`33073b01`, `36fe64b2`): mnemonics from aquery summaries of the bumped test, lint
+     and app graphs (`item3_mnemonics_*.txt`). `edits.GROUPS` K / Az take the `*Big` pools; `DartOutlineStable`
+     (old rules) is a hi-only member of K (`edits.HI_ONLY`, `resolve_terms(hi=True)`); `NOT_UNDER_ANALYZE`,
+     `test_anatomy.KERNEL`, `buildstats.FAMILIES`, `analyzer_report` follow; new `tests/test_t0098_mnemonics.py`;
+     the harness's 242 tests pass (`item3_perf_unittest.log`). New bounds for both A/B arms:
+     `tool/perf/bounds/rules-0.44-ba2fb23.json` and `rules-1.1.0-33073b0.json` (`item3_bounds_summary.md`; the older
+     0.38 / 0.42 files are left as they were). **Full-cache-hit cell:** `run_matrix.py ab` has none. Its clean cells
+     pass `--disk_cache=` (empty), `N` is a warm null build, `NR` a null build after a restart in the same output
+     base; `run`'s `o1` (two clones sharing a fresh disk cache) is the nearest, but it is not an A/B. Smallest
+     addition: in `run_ab`'s clean loop, a cell label (say `--clean B3:D:dc`, recorded as `C-dc`) that first fills a
+     run-owned disk cache per side with one unmeasured build (its own throwaway output base), then measures each
+     repeat on a fresh server and an empty output base with `disk_cache=` that directory (`run_build` already takes
+     `disk_cache`); about 30 lines in `run_ab` and the CLI parser, plus a unit test with the fake Bazel. With a disk
+     cache, `test //...` also takes the test results from it, so that cell measures "nothing executes".
+  4. **Worker caps** (`eb1f5072`): `DartKernelLink` and `DartFormat` are non-sandboxed multiplex workers, also under
+     `--config=ci`; `--worker_max_instances=…=1` binds nothing (8 `DartFormat` and 4 `DartKernelLink` requests at
+     once, one process per worker key); a control shows `--worker_max_multiplex_instances` governs them
+     (`item4_workers_plain.md`, `item4_workers_ci.md`, `item4_workers_control.md`). `.bazelrc` comments corrected,
+     values unchanged; new draft **U-0018**.
+  5. **`tool/README.md`** (`8059b43e`): gate 15 and 14 rows, the remote name.
+  6. **The seed script** (`75464f1d`): `exclude_seed.py` takes the seed kind; `error` (the recorded numbers) is the default.
+  7. **`tool/checks/T-0098-AC1_empty_queue.sh`** (`97f565ad`): PASS, and FAIL on a stray patch
+     (`item7_T-0098-AC1_empty_queue.md`). AC2 and AC3 checks named in the Outcome.
+
 ## Outcome
 **Part 1 (the bump) and AC1 to AC3: done by the engineer, 2026-12-19.** AC4 and AC5 (the timed windows) are the TL's.
 
@@ -107,11 +137,12 @@ Append-only, newest last.
 | T-0098-AC3 | `step9/counts.md`: 0 of 721 `DartAnalyze` in source mode; E01-E04 re-run 1 / 25 / 1 / 469 |
 
 Per-AC summaries: `T-0098-AC1_queue_and_gates.md`, `T-0098-AC2_parity_and_seeds.md`, `T-0098-AC3_counts.md`.
+Checks by AC: **AC1** `tool/checks/T-0098-AC1_empty_queue.sh` (new; not a CI gate); **AC2** the existing `tool/checks/T-0097-AC2_analyzer_parity.sh` and `tool/checks/T-0097-S3_split_summaries_seeds.sh`; **AC3** the existing `tool/perf/run_matrix.py run --cells series:B4 --counts-only --shared-machine --edits E01 E02 E03 E04` with `tool/perf/analyzer_report.py` (the command is in `T-0098-AC3_counts.md`).
 
 - **Verification** (own output base `/tmp/mc-ob-T-0098-engineer`, never a shared server): `tool/ci/ci.sh` 17 of 17 (`ci-local/`, and on the handoff head `ci-local-final/`); `rules_fork.sh check`; the flake check `test //... --runs_per_test=3 --nocache_test_results`, 504 of 504, 0 failures; the `--config=sim` app (and the sandbox and spike apps) build, and the app boots on `mc-T-0098-engineer` (created and deleted); `tool/e2e_ios.sh` 24 of 24 on `mc-T-0098-engineer-85999` (created and deleted). Every config parses; one pre-existing `dart format` difference in `spike/` fails `T-0014-AC8`'s last row on `main` too.
 - **Tests and gates changed:** gate 15 (`tool/checks/T-0095-AC1_one_test_asset_tree.sh`) sets aside the rules' one shared shader bundle and fails if there are more (rule behaviour, rules_flutter 1.0.0); its assertion and its negative control are unchanged. Gate 13's kind list gained a kind (stricter). No test deleted, skipped or weakened; no `// ignore:`; no golden changed.
 - **Experiments:** 4a (`RULES_DART_TOOLS=source` removed): kept. 4b (`dart_version` pin removed): the build passes, gate 14 fails: reverted.
 - **Decisions** (the engineer's, for review): kept `analyzer_split_summaries` (0 vs 274 source-mode analyses); kept `//:test_assets` (it is upstream's mechanism); took the 1.1.0 preset verbatim, worker caps included; kept the pubspec version (0.1.0); **iPhone only** (review fix: `families = MC_IOS_FAMILIES`, `["iphone"]`, on the three iOS apps, so `UIDeviceFamily` is `[1]` again as plan 03 §5 says; `review/item1_device_family.md`); `test_data = False` in `mc_bdd_tests`; `gen_l10n = False` not applied (no-op); gate 12 kept.
-- **Proposed, not done:** (1) ADR-0020: the pins move to 1.1.0 / 1.1.0 (`bdb14f9e`, `f7406d15`) from `SimpleSoftwareOrg/ai_rules_dart`; the queue empty again; `RULES_DART_TOOLS=source` gone; `dart_version = "3.13.5"` kept only for gate 14; "no macOS prebuilt tools" no longer true (the scanner and `exe` tools are prebuilt; AOT snapshot tools still build from source for Dart 3.13.5). (2) Gate 14 checks the module compiler the Dart actions use (`dart_module_compiler_<v>` = Flutter's `dart-sdk/version`), then the pin goes. (3) `analyzer_fix_outputs=false` under `common` instead of `test` (U-0017: every `build` ↔ `test` switch discards the analysis cache). (4) Gate 12 kept or dropped (now caught by the rules except for sub-packages).
-- **Follow-ups:** `tool/perf` (P-146 c): `DartOutlineStable` is gone and `DartFix`, `DartPatchSnapshot`, `DartModuleCompiler*`, `DartTestRunnerSnapshot`, `FlutterAssetsTool*` are new (`step9/mnemonics-*-graph.txt`); the timed round should compare the new worker caps (an arm without them); `tool/README.md` still names `Mivr/ai_rules_dart` in one example (a README, not edited here); buildgen's explicit `data = ["pubspec.yaml"]` is now redundant.
+- **Proposed, not done:** (1) ADR-0020: the pins move to 1.1.0 / 1.1.0 (`bdb14f9e`, `f7406d15`) from `SimpleSoftwareOrg/ai_rules_dart`; the queue empty again; `RULES_DART_TOOLS=source` gone; `dart_version = "3.13.5"` kept only for gate 14; "no macOS prebuilt tools" no longer true (the scanner and `exe` tools are prebuilt; AOT snapshot tools still build from source for Dart 3.13.5). (2) Gate 14 checks the module compiler the Dart actions use (`dart_module_compiler_<v>` = Flutter's `dart-sdk/version`), then the pin goes. (3) done in the review round. (4) Gate 12 kept or dropped (now caught by the rules except for sub-packages).
+- **Follow-ups:** the timed round should compare the new worker caps (an arm without them); buildgen's explicit `data = ["pubspec.yaml"]` is now redundant; `run_matrix.py ab` has no "fresh output base, full disk cache" cell (see the review-round log entry). (`tool/perf` and `tool/README.md`: done in the review round.)
 - **Docs:** F-0101; upstream draft U-0017 (no rules bug blocks the bump; no queue patch added).
