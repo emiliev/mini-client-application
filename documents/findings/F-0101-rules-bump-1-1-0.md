@@ -82,3 +82,6 @@ All in `documents/evidence/T-0098/`:
 - Gate 14 checks a coupling the build no longer has. Proposed: check that the `dart_module_compiler_<version>` the
   Dart actions read equals the Flutter SDK's `dart-sdk/version`, then drop the `dart_version` pin.
 - The timed round (T-0098 Parts 2 and 3) should include an arm without the new worker caps.
+- The preset's `test --@rules_dart//dart:analyzer_fix_outputs=false` makes every switch between `bazel build` and
+  `bazel test` discard the analysis cache (outputs stay shared; nothing re-runs). Draft **U-0017** with a standalone
+  repro; moving the line to `common` here costs nothing (nothing of ours uses `dart_fix`) and is proposed to the TL.

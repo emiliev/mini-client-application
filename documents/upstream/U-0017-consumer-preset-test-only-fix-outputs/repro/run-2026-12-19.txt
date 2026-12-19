@@ -1,0 +1,23 @@
+== workspace: $WORKDIR
+== 1. dart/consumer.bazelrc of rules_dart-v1.1.0, verbatim:
+50:test --@rules_dart//dart:analyzer_fix_outputs=false
+-- bazel build //:lib
+   WARNING: Build options --build_runfile_links and --incompatible_exclude_starlark_flags_from_exec_config have changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+   INFO: Build completed successfully, 1 total action
+-- bazel test //:lib
+   WARNING: Build option --@@ai_rules_dart+//dart:analyzer_fix_outputs has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+   INFO: Build completed successfully, 1 total action
+   ERROR: No test targets were found, yet testing was requested
+-- bazel build //:lib
+   WARNING: Build option --@@ai_rules_dart+//dart:analyzer_fix_outputs has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+   INFO: Build completed successfully, 1 total action
+== 2. the same with the line under `common`:
+50:common --@rules_dart//dart:analyzer_fix_outputs=false
+-- bazel build //:lib
+   WARNING: Build option --@@ai_rules_dart+//dart:analyzer_fix_outputs has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+   INFO: Build completed successfully, 1 total action
+-- bazel test //:lib
+   INFO: Build completed successfully, 1 total action
+   ERROR: No test targets were found, yet testing was requested
+-- bazel build //:lib
+   INFO: Build completed successfully, 1 total action
