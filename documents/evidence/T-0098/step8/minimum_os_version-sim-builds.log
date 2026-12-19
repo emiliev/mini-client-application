@@ -1,0 +1,30 @@
+INFO: Invocation ID: 1c9dbd4d-6057-426b-89c7-ee7007ec0896
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build options --compilation_mode and --ios_multi_cpus have changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: 3 targets (3 packages loaded, 0 targets configured)
+Analyzing: 3 targets (3 packages loaded, 0 targets configured)
+
+INFO: Analyzed 3 targets (295 packages loaded, 18139 targets configured, 938 aspect applications).
+[781 / 1,429] ProcessEntitlementsFiles app/sandbox/universe_sandbox/universe_sandbox_ios_entitlements.entitlements; 0s disk-cache, darwin-sandbox ... (13 actions, 12 running)
+[1,232 / 1,429] StoryboardCompile app/sandbox/universe_sandbox/universe_sandbox_ios-intermediates/Base.lproj_storyboardc/LaunchScreen.storyboardc; 1s local, disk-cache ... (12 actions, 11 running)
+[1,269 / 1,429] StoryboardCompile app/sandbox/universe_sandbox/universe_sandbox_ios-intermediates/Base.lproj_storyboardc/LaunchScreen.storyboardc; 2s local, disk-cache ... (12 actions, 11 running)
+[1,288 / 1,429] StoryboardCompile app/sandbox/universe_sandbox/universe_sandbox_ios-intermediates/Base.lproj_storyboardc/LaunchScreen.storyboardc; 3s local, disk-cache ... (10 actions, 9 running)
+[1,294 / 1,429] StoryboardCompile app/sandbox/universe_sandbox/universe_sandbox_ios-intermediates/Base.lproj_storyboardc/LaunchScreen.storyboardc; 4s local, disk-cache ... (9 actions, 8 running)
+[1,313 / 1,429] AssetCatalogCompile app/sandbox/universe_sandbox/universe_sandbox_ios-intermediates/xcassets; 6s local, disk-cache ... (3 actions running)
+[1,317 / 1,429] Compiling Dart kernel module app/sandbox/universe_sandbox/universe_sandbox_app.flavour/ai_rules_flutter++flutter+pub_deps__flutter/_/flutter.app_debug.tracked.flutter.kmod; 5s disk-cache, darwin-sandbox ... (2 actions running)
+[1,321 / 1,429] Compiling Dart kernel module app/sandbox/universe_sandbox/universe_sandbox_app.flavour/_main/third_party/flow_builder/flow_builder.app_debug.tracked.flutter.kmod; 0s disk-cache, darwin-sandbox ... (7 actions running)
+[1,323 / 1,429] Compiling Dart kernel module app/sandbox/universe_sandbox/universe_sandbox_app.flavour/ai_rules_flutter++flutter+pub_deps__flutter_web_plugins/_/flutter_web_plugins.app_debug.tracked.flutter.kmod; 1s disk-cache, darwin-sandbox ... (6 actions, 5 running)
+[1,357 / 1,429] Compiling Dart kernel module app/sandbox/universe_sandbox/universe_sandbox_app.flavour/ai_rules_flutter++flutter+pub_deps__retrofit/_/retrofit.app_debug.tracked.flutter.kmod; 0s disk-cache, darwin-sandbox ... (6 actions, 5 running)
+[1,388 / 1,429] Compiling Dart kernel module app/sandbox/universe_sandbox/universe_sandbox_app.flavour/_main/utility/mc_feature_flow/mc_feature_flow.app_debug.tracked.flutter.kmod; 1s disk-cache, darwin-sandbox ... (4 actions, 3 running)
+[1,395 / 1,429] Compiling Dart kernel module app/sandbox/universe_sandbox/universe_sandbox_app.flavour/_main/app/wiring/app_core/app_core.app_debug.tracked.flutter.kmod; 1s disk-cache, darwin-sandbox ... (13 actions running)
+[1,396 / 1,429] Compiling Dart kernel module app/sandbox/universe_sandbox/universe_sandbox_app.flavour/_main/app/wiring/app_core/app_core.app_debug.tracked.flutter.kmod; 2s disk-cache, darwin-sandbox ... (13 actions, 12 running)
+[1,401 / 1,429] Compiling Dart kernel module app/sandbox/universe_sandbox/universe_sandbox_app.flavour/_main/app/wiring/app_core/app_core.app_debug.tracked.flutter.kmod; 4s disk-cache, darwin-sandbox ... (10 actions running)
+[1,402 / 1,429] Compiling Dart kernel module app/sandbox/universe_sandbox/universe_sandbox_app.flavour/_main/feature/locations/locations_details/locations_details.app_debug.tracked.flutter.kmod; 5s disk-cache, darwin-sandbox ... (10 actions, 9 running)
+[1,406 / 1,429] Compiling Dart kernel module app/sandbox/universe_sandbox/universe_sandbox_app.flavour/_main/feature/teams/teams_details/teams_details.app_debug.tracked.flutter.kmod; 6s disk-cache, darwin-sandbox ... (8 actions, 7 running)
+[1,427 / 1,429] [Prepa] Processing and signing universe_sandbox_ios
+INFO: Found 3 targets...
+INFO: Elapsed time: 21.168s, Critical Path: 18.77s
+INFO: 253 processes: 1176 action cache hit, 93 internal, 145 darwin-sandbox, 10 local, 5 worker.
+INFO: Build completed successfully, 253 total actions
