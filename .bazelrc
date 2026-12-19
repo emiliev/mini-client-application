@@ -43,19 +43,19 @@ build:lint    --aspects=@rules_dart//dart:analyze.bzl%dart_analyze
 build:analyze --aspects=@rules_dart//dart:analyze.bzl%dart_analyze
 common --@rules_dart//dart:analysis_config=//:analysis_config
 # T-0097 step 3 (U-0014, upstream #237, F-0100): summaries for a package split across targets
-# (mc_test_utils, mc_test_steps: T-0094 OPT 3). Without it every target that reaches two of their targets
-# is analysed from the sources of its whole closure. The flag exists only with rules patch queue
-# `ai_rules_dart/0001` (upstream's #242, unreleased); it leaves at the next bump, with the patch. Upstream keeps
-# it opt-in because a `part` listed in another target than its library cannot be told apart in Starlark;
-# tool/checks/T-0097-S3_dart_files_in_targets.sh fails on a cross-target part.
+# (mc_test_utils, mc_test_steps: T-0094 OPT 3). Without it every target that reaches one of their targets
+# is analysed from the sources of its whole closure: on rules_dart 1.1.0, 274 of 719 `DartAnalyze` actions
+# with it off, 0 with it on (T-0098, documents/evidence/T-0098/step3/split_summaries_on_off.md). Upstream's
+# #242, #291, #295 and #334, released in rules_dart 0.45.0; opt-in, and marked experimental since 1.0.0
+# (it may change in any release: re-check it at every bump). Upstream keeps it opt-in because a `part`
+# listed in another target than its library cannot be told apart in Starlark;
+# tool/checks/T-0097-S3_dart_files_in_targets.sh (CI gate 17) fails on a cross-target part.
 common --@rules_dart//dart:analyzer_split_summaries=true
-# T-0095 (U-0007): every pubspec-less `flutter_test` runs with one shared asset tree (`//:test_assets`)
-# instead of bundling its own (343 FlutterAssets -> 1). The flag exists only with rules patch queue
-# `ai_rules_flutter/0001`; drop this line, and `//:test_assets`, with that patch. Without the patch,
-# every build, test and cquery fails at option loading, and so does any query that loads the root
-# package (`query //...`; a query of one other target still passes):
-#   Error loading option @rules_flutter//flutter:test_assets: no such target
-#   '@@ai_rules_flutter+//flutter:test_assets': target 'test_assets' not declared in package 'flutter'
+# T-0095 (U-0007, upstream #213, rules_flutter >= 0.51.0): every pubspec-less `flutter_test` runs with one
+# shared asset tree (`//:test_assets`) instead of bundling its own (343 FlutterAssets -> 1). This is
+# upstream's mechanism for tests without a pubspec; rules_flutter 1.0.0's automatic per-package sharing
+# applies only to tests whose `pubspec` is their package's `pubspec.yaml`, which ours do not name.
+# CI gate 15 (tool/checks/T-0095-AC1_one_test_asset_tree.sh) checks it, with a negative control.
 common --@rules_flutter//flutter:test_assets=//:test_assets
 test --flaky_test_attempts=1 --test_output=errors   # ADR-0006 §4; P5 owns the test:* configs
 test --local_test_jobs=8

@@ -1,5 +1,5 @@
 #!/bin/bash
-# T-0097 step 3: with rules patches ai_rules_dart/0001-0004 (upstream #242, #291, #295) and
+# T-0097 step 3: with upstream #242, #291, #295 and #334 (rules_dart >= 0.45.0; queue patches until T-0098) and
 # `--@rules_dart//dart:analyzer_split_summaries=true` (.bazelrc), every split library gets a summary, its dependents
 # are analysed against summaries, and an analyzer error is still found in a split library, in a dependent of several
 # split libraries and in a dependent of a diamond of them, with the flag on and off.
