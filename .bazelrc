@@ -20,7 +20,10 @@ common --worker_extra_flag=DartKernelLink=--max-cache-mb=512
 common --worker_max_instances=DartFormat=1
 common --worker_max_instances=DartBuildRunner=1
 common --worker_max_instances=DartAnalyze=2
-test --@rules_dart//dart:analyzer_fix_outputs=false
+# Deviation from the preset (T-0098, TL decision): the preset sets this under `test` only. A Starlark flag that
+# only `test` sets makes every switch between `build` and `test` discard Bazel's analysis cache (upstream draft
+# U-0017). Nothing here uses `dart_fix`, so it is off for every command; the lint graph declares no DartFix.
+common --@rules_dart//dart:analyzer_fix_outputs=false
 # Hygiene / caching
 common --lockfile_mode=update
 build  --incompatible_strict_action_env
