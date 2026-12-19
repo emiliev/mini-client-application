@@ -33,14 +33,12 @@ archive_override(
     strip_prefix = "rules_flutter-1.1.0",
 )
 
-# rules_dart's default SDK, the host SDK of its own tools (the pub archive scanner, the module compiler):
-# Dart 3.13.5, Flutter 3.47.7's own Dart, as on rules_dart 0.38 (T-0093, F-0093). rules_dart >= 0.40
-# defaults to 3.14.2, and on macOS arm64 its dartaotruntime is SIGKILLed (exit 137) by the `app-aot-elf`
-# snapshot the rules compile the pub scanner to, so every pub fetch fails (upstream draft U-0006).
-# COUPLED TO flutter_version BELOW: this must be the Dart inside that Flutter SDK (its dart-sdk/version),
-# or the rules' repository-phase tools (the pub scanner) run on another Dart than the build, whose
-# actions all use the Flutter SDK's Dart. Move both together;
-# tool/checks/T-0093-AC3_dart_matches_flutter.sh (CI gate 14, a TL merge gate) fails when they differ.
+# rules_dart's SDK pinned to Dart 3.13.5, Flutter 3.47.7's own Dart (T-0093, F-0093). Since rules_dart 0.45.0
+# (#207) the macOS failure that made it necessary is gone (T-0098 experiment 4b): the build passes without it,
+# and every build action uses the Flutter SDK's Dart and the 3.13.5 module compiler either way (the release's
+# prebuilt pub scanner and `exe` tools are Dart 3.14.4's, also either way). It stays because
+# tool/checks/T-0093-AC3_dart_matches_flutter.sh (CI gate 14, a TL merge gate) requires rules_dart's SDK to
+# equal the pinned Flutter's Dart and fails without it. COUPLED TO flutter_version BELOW: move both together.
 dart = use_extension("@rules_dart//dart:extensions.bzl", "dart")
 dart.toolchain(dart_version = "3.13.5")
 

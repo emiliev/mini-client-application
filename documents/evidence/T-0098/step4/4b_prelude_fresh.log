@@ -1,0 +1,31 @@
+Starting local Bazel server (9.3.0) and connecting to it...
+INFO: Invocation ID: e7567b96-cf56-4d6b-be1e-1f59d4938441
+Computing main repo mapping: 
+Loading: 
+Loading: 2 packages loaded
+Analyzing: 2 targets (7 packages loaded, 6 targets configured)
+Analyzing: 2 targets (7 packages loaded, 6 targets configured)
+
+DEBUG: /private/tmp/mc-ob-T-0098-engineer-4b/external/ai_rules_flutter+/flutter/extensions.bzl:526:18: NOTE: Flutter toolchain flutter uses 3.47.7 requested by the root module, which is older than 3.47.9 requested by a dependency
+Analyzing: 2 targets (102 packages loaded, 2418 targets configured)
+
+Analyzing: 2 targets (107 packages loaded, 4228 targets configured)
+
+Analyzing: 2 targets (107 packages loaded, 4228 targets configured)
+
+Analyzing: 2 targets (109 packages loaded, 5292 targets configured)
+
+Analyzing: 2 targets (109 packages loaded, 5292 targets configured)
+
+Analyzing: 2 targets (109 packages loaded, 5292 targets configured)
+
+Analyzing: 2 targets (178 packages loaded, 7358 targets configured, 58 aspect applications)
+[1 / 1] no actions running
+INFO: Analyzed 2 targets (185 packages loaded, 8037 targets configured, 355 aspect applications).
+[88 / 92] Linking Dart kernel @@ai_rules_flutter++flutter+pub_deps__test//:test_library; 0s disk-cache ... (2 actions, 0 running)
+INFO: Found 2 targets...
+Target //utility/mc_prelude:result_test up-to-date:
+  bazel-out/darwin_arm64-fastbuild-ST-5d9b44f4dbf9/bin/utility/mc_prelude/result_test
+INFO: Elapsed time: 15.189s, Critical Path: 0.23s
+INFO: 92 processes: 68 disk cache hit, 24 internal.
+INFO: Build completed successfully, 92 total actions
