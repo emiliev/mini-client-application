@@ -1,11 +1,21 @@
 #!/usr/bin/env python3
-"""exclude_seed.py: seed one `unnecessary_new` lint into every Dart file an exclude pattern of the workspace
-could cover, plus a few control files no pattern covers, so a lint build shows which files the Bazel analysis
-reports on (T-0098 step 8, the #241 comparison).
+"""exclude_seed.py: seed one diagnostic into every Dart file an exclude pattern of the workspace could cover,
+plus a few control files no pattern covers, so an analysis build shows which files the Bazel analysis reports
+on (T-0098 step 8, the #241 comparison).
 
-  exclude_seed.py list <tree> <tracked-dart-files.txt> <out.tsv>   classify (pattern per file, or CONTROL)
-  exclude_seed.py seed <tree> <out.tsv>                             append the seed to every listed file
-  exclude_seed.py parse <lint-log> <out.tsv> <report.tsv>           which listed files the lint build reported
+  exclude_seed.py list <tree> <tracked-dart-files.txt> <out.tsv>        classify (pattern per file, or CONTROL)
+  exclude_seed.py seed <tree> <out.tsv> [error|lint]                     append the seed to every listed file
+  exclude_seed.py parse <log> <out.tsv> <report.tsv> [error|lint]        which listed files the build reported
+
+Seed kinds (the default, `error`, is the one the recorded comparison used):
+  error  `var mcSeed98x<hash> = mcUndefinedSeed98;`, an `undefined_identifier` error. Generated files carry
+         `// ignore_for_file: type=lint` (and some `type=warning`), which cannot hide an error. Build with
+         `--config=analyze --keep_going` (analysis only: the error breaks no kernel). See seeded_analyze.sh.
+  lint   `var mcSeed98x<hash> = new Object();`, an `unnecessary_new` lint (the first round; hidden by those
+         `ignore_for_file` headers, so it shows only `*.g.dart`). Build with `--config=lint --keep_going`.
+
+Re-run at a pin move: export two trees (before and after) with `git archive`, `list` on the tracked files,
+`seed` both trees, run seeded_analyze.sh, `parse` both logs, compare the `reported` columns.
 
 Patterns are those of the root options file and of the ruleset it includes
 (utility/mc_analysis/lib/analysis_options.yaml), matched from the workspace root; a leading `**/` is one or more
@@ -70,18 +80,23 @@ def seed_name(f):
     return "mcSeed98x" + hashlib.sha1(f.encode()).hexdigest()[:10]
 
 
-def cmd_seed(tree, out):
+SEEDS = {"error": ("mcUndefinedSeed98", "undefined_identifier"), "lint": ("new Object()", "unnecessary_new")}
+
+
+def cmd_seed(tree, out, kind="error"):
+    value = SEEDS[kind][0]
     n = 0
     for line in open(out):
         f, _ = line.rstrip("\n").split("\t")
         p = f"{tree}/{f}"
         with open(p, "a") as fh:
-            fh.write(f"\n// T-0098 exclude seed\nvar {seed_name(f)} = new Object();\n")
+            fh.write(f"\n// T-0098 exclude seed\nvar {seed_name(f)} = {value};\n")
         n += 1
     print(f"seeded {n}")
 
 
-def cmd_parse(log, out, report, code="unnecessary_new"):
+def cmd_parse(log, out, report, kind="error"):
+    code = SEEDS[kind][1]
     text = open(log, errors="replace").read()
     rows = [line.rstrip("\n").split("\t") for line in open(out)]
     names = {seed_name(f): f for f, _ in rows}

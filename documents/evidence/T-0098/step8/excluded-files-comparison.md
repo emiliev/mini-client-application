@@ -19,6 +19,9 @@ committed generated code; its own `exclude:` adds `**/build/**`, `**/test/fixtur
   (86 of 151 before, 0 after).
 - `tool/bazelw build --config=analyze --keep_going //...` on each tree (`scripts/seeded_analyze.sh`): the analysis
   only, so a seeded error breaks no kernel. A file counts as analysed when the build reports its seed.
+- To re-run at the next pin move: `scripts/exclude_seed.py` (`list`, then `seed <tree> <tsv> error` on both trees,
+  `scripts/seeded_analyze.sh`, then `parse <log> <tsv> <report> error`); its docstring has the steps. `error` is
+  the default seed kind and the one these numbers come from; `lint` is the first round's.
 
 ## Result
 
