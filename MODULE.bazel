@@ -4,7 +4,7 @@ module(name = "mini_client")
 
 bazel_dep(name = "ai_rules_dart", version = "1.1.0", repo_name = "rules_dart")
 bazel_dep(name = "ai_rules_flutter", version = "1.1.0", repo_name = "rules_flutter")
-bazel_dep(name = "rules_apple", version = "5.2.0")
+bazel_dep(name = "rules_apple", version = "5.5.0")
 bazel_dep(name = "rules_swift", version = "4.5.0")
 bazel_dep(name = "apple_support", version = "2.14.0")
 bazel_dep(name = "rules_cc", version = "0.2.31")
