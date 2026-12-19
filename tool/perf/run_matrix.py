@@ -1739,7 +1739,7 @@ def _resolve(run_id, repo, tree, clone_fn, expect_absent=()):
     try:
         pairs = {b: aquery_pairs(bz, b) for b in BUILDS}
         out = {"bench_version": BENCH_VERSION, "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-               "groups": editsmod.GROUPS, "edits": {}, "terms": {}, "pair_counts": {},
+               "groups": editsmod.GROUPS, "hi_only": editsmod.HI_ONLY, "edits": {}, "terms": {}, "pair_counts": {},
                "rules": editsmod.RULES, "bounds_version": editsmod.BOUNDS_VERSION,
                "pins": rules_pins(repo),
                "commit": git_head(repo),
@@ -1750,7 +1750,7 @@ def _resolve(run_id, repo, tree, clone_fn, expect_absent=()):
             for b in e.builds:
                 terms = editsmod.expected_terms(e, b, repo)
                 lo = editsmod.resolve_terms(terms["lo"], q, pairs[b])
-                hi = editsmod.resolve_terms(terms["hi"], q, pairs[b]) | lo
+                hi = editsmod.resolve_terms(terms["hi"], q, pairs[b], hi=True) | lo
                 out["edits"].setdefault(eid, {})[b] = {"lo": sorted(lo), "hi": sorted(hi)}
                 out["terms"].setdefault(eid, {})[b] = terms
         out["expected_absent"] = expect_absent

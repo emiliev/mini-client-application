@@ -47,9 +47,12 @@ RULES = "old-pins-committed-codegen"  # the rules generation these bounds are wr
 BOUNDS_VERSION = 4  # 1-2: T-0082 (codegen in Bazel); 3: T-0089 (committed generated code);
 # 4: T-0089 step 0, the corrections the new pins showed (E02, E11, E13, DEVPKG; see the edits)
 GROUPS = {
-    "K": ["DartKernel", "DartAnalyzerSummary"],  # read the deps' outlines: dependents can re-run
+    # T-0098 (rules_dart 1.1.0): the *Big twins (a module or package of 2,048+ sources; none here yet) are the
+    # same actions in their own worker pools.
+    "K": ["DartKernel", "DartKernelBig", "DartAnalyzerSummary",  # read the deps' outlines: dependents can re-run
+          "DartAnalyzerSummaryBig"],
     "IC": ["DartImportCheck"],  # own sources only
-    "Az": ["DartAnalyze"],  # own sources plus the deps' summaries
+    "Az": ["DartAnalyze", "DartAnalyzeBig"],  # own sources plus the deps' summaries
     "Fmt": ["DartFormat", "DartFix"],  # own sources only
     "L": ["DartKernelLink"],
     "LT": ["FlutterExtractLibraryTags"],  # one constant output for every test: hi only
@@ -68,6 +71,12 @@ GROUPS = {
     # so it re-runs when the dill changes: hi, as FlutterConstFinder is.
     "DEVPKG": ["FlutterConstFinder", "FlutterIOSCopyAssets", "FlutterAssets"],
 }
+
+# T-0098: mnemonics a group may run but never must, added to its hi set only. DartOutlineStable (rules_dart
+# 0.40 to 0.45; gone in 1.x) copies a recompiled module's `.koutline.raw` to `.koutline`: it runs where K
+# recompiles a module and is an action-cache hit when the outline is unchanged (a body edit). Kept so a tree on
+# the old rules (the A arm of T-0098's timed A/B) is still classified.
+HI_ONLY = {"K": ["DartOutlineStable"]}
 
 # Build kind -> plan 02 config. B4 (lint) builds //... with the analyze groups: `test` minus TR.
 CONFIG_OF = {"B1": "sim", "B2": "device", "B3": "test", "B4": "lint"}
@@ -473,7 +482,8 @@ def _t0097(E):
 
 
 # T-0097: what arm A (`--output_groups=dart_analyze,dart_format`, i.e. `--config=analyze`) does not run of B4.
-NOT_UNDER_ANALYZE = ("DartKernel", "DartKernelLink", "FlutterExtractLibraryTags", "TestRunner")
+NOT_UNDER_ANALYZE = ("DartKernel", "DartKernelBig", "DartOutlineStable", "DartKernelLink",
+                     "FlutterExtractLibraryTags", "TestRunner")
 
 
 def analyze_only(bounds):
@@ -895,13 +905,14 @@ def expected_terms(edit, build, root=REPO):
     return _swap(terms, _label(edit.path, root), _label(rel, root))
 
 
-def resolve_terms(terms, query_fn, pairs):
+def resolve_terms(terms, query_fn, pairs, hi=False):
     """terms -> set of (mnemonic, label) present in `pairs` (the build kind's action graph).
-    `query_fn(expr)` returns the labels of a bazel query expression (memoised by the caller)."""
+    `query_fn(expr)` returns the labels of a bazel query expression (memoised by the caller).
+    With `hi`, a group also takes its HI_ONLY mnemonics (T-0098)."""
     out = set()
     for group, expr in terms:
         labels = set(query_fn(expr))
-        mnems = set(GROUPS[group])
+        mnems = set(GROUPS[group]) | (set(HI_ONLY.get(group, ())) if hi else set())
         out |= {(m, l) for (m, l) in pairs if m in mnems and l in labels}
     return out
 

@@ -31,9 +31,13 @@ import execlog  # noqa: E402
 # T-0094 after T-0093 (rules_dart-v0.44.0): DartOutlineStable copies each module's outline
 # (`.koutline.raw` -> `.koutline`), DartKernelBig is the module compile of a 2,048+ source library,
 # DartLinkCheck a binary's dart:mirrors check.
+# T-0098 (rules_dart 1.1.0, read from `aquery --output=summary` of the test, lint and app graphs): no
+# DartOutlineStable any more (kept for trees on the old rules); the one-off tool builds DartPatchSnapshot and
+# FlutterAssetsToolKernel/Snapshot (present on 0.44 too) are counted with the other tool builds.
 KERNEL = ("DartKernel", "DartKernelBig", "DartKernelLink", "DartOutlineStable", "DartLinkCheck",
           "DartModuleCompilerKernel", "DartModuleCompilerSnapshot", "FlutterKernelCompile",
-          "DartTestRunnerSnapshot", "DartCompile")
+          "DartTestRunnerSnapshot", "DartCompile", "DartPatchSnapshot", "FlutterAssetsToolKernel",
+          "FlutterAssetsToolSnapshot")
 PER_TEST = ("TestRunner", "FlutterAssets", "FlutterExtractLibraryTags")
 CFG = re.compile(r"^bazel-out/([^/]+)/bin/")
 

@@ -29,6 +29,8 @@ import edits as editsmod  # noqa: E402
 
 REPO = editsmod.REPO
 DIRECTIVE = re.compile(r"""^\s*(?:import|export|part)\s+['"]([^'"]+)['"]""", re.M)
+# T-0098: DartOutlineStable is gone on rules_dart 1.x and kept for trees on the old rules; the tool builds
+# (DartModuleCompiler*, DartPatchSnapshot, DartTestRunnerSnapshot, FlutterAssetsTool*) never re-run on an edit.
 KERNEL = ("DartKernel", "DartKernelBig", "DartKernelLink", "DartOutlineStable")  # + v0.44.0's two
 
 
