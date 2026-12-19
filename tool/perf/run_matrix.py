@@ -1599,9 +1599,31 @@ def run_ab(run, perf_lock, base_ref, builds=("B1", "B3"), edit_ids=("E01", "E03"
                     editors[s].revert_all()
                     bz.shutdown()
                     rm_tree(bz.output_base)
-        for build, arm in clean_cells:
-            label = "C" if arm == "D" else "C" + arm
+        for cell in clean_cells:
+            build, arm = cell[0], cell[1]
+            # T-0098: `BUILD:ARM:dc` is the full-cache-hit cell: a fresh server and an empty output base
+            # against a disk cache that one unmeasured build of the same side has filled. Every action
+            # (and, for `test`, every test result) comes from the cache; nothing executes.
+            cached = len(cell) > 2 and cell[2] == "dc"
+            label = ("C" if arm == "D" else "C" + arm) + ("dc" if cached else "")
             requested["%s-%s" % (build, label)] = clean_pairs
+            caches = {}
+            if cached:
+                for s in ("A", "B"):
+                    caches[s] = OB_PREFIX + "%s-ab%s-%s-%s-cache" % (run.id, s, build, label)
+                    rm_tree(caches[s])
+                    ob = OB_PREFIX + "%s-ab%s-%s-%s-fill" % (run.id, s, build, label)
+                    rm_tree(ob)
+                    if hasattr(perf_lock, "own_output_bases"):
+                        perf_lock.own_output_bases.extend([ob, os.path.realpath(ob)])
+                    bz = Bazel(ob, roots[s], startup=ARMS[arm][0])
+                    try:
+                        st = run_build(bz, build, arm, run.cell_dir("AB", s, build, label, "fill"),
+                                       perf_lock, disk_cache=caches[s], classes=run.classes)
+                    finally:
+                        bz.shutdown()
+                        rm_tree(ob)
+                    require_ok(st, "A/B %s %s disk-cache fill %s" % (s, build, arm))
             for i in range(clean_pairs):
                 for s in abba_order(i):
                     for attempt in range(max_attempts):
@@ -1613,7 +1635,7 @@ def run_ab(run, perf_lock, base_ref, builds=("B1", "B3"), edit_ids=("E01", "E03"
                         bz = Bazel(ob, roots[s], startup=ARMS[arm][0])
                         try:
                             st = run_build(bz, build, arm, run.cell_dir("AB", s, build, label, "p%d" % i),
-                                           perf_lock, classes=run.classes)
+                                           perf_lock, disk_cache=caches.get(s), classes=run.classes)
                         finally:
                             bz.shutdown()
                             rm_tree(ob)
@@ -1629,6 +1651,8 @@ def run_ab(run, perf_lock, base_ref, builds=("B1", "B3"), edit_ids=("E01", "E03"
                             continue
                         run.record(dict(base, stats=run.lean(st)))
                         break
+            for c in caches.values():
+                rm_tree(c)
     finally:
         for s in roots:
             editors[s].revert_all()
@@ -2221,7 +2245,8 @@ def main(argv=None):
     b.add_argument("--nr-pairs", type=int, default=0,
                    help="ABBA pairs of null builds after a server restart (NR)")
     b.add_argument("--clean", nargs="*", default=None, metavar="BUILD:ARM",
-                   help="clean cells, e.g. B1:D B1:T B2:D (default: arm D of --builds)")
+                   help="clean cells, e.g. B1:D B1:T B2:D (default: arm D of --builds); BUILD:ARM:dc is a "
+                        "fresh server and output base against a full disk cache (full cache hit)")
     b.add_argument("--clean-pairs", type=int, default=2, help="ABBA pairs per clean cell (>= 2)")
     b.add_argument("--no-control", action="store_true",
                    help="no control cell (old against new rules: every cell may move); the verdict "
@@ -2247,7 +2272,7 @@ def main(argv=None):
             print("FAILED: %s" % e, file=sys.stderr)
             return 1
     if a.cmd == "ab":
-        clean = None if a.clean is None else [tuple(c.split(":", 1)) if ":" in c else (c, "D")
+        clean = None if a.clean is None else [tuple(c.split(":")) if ":" in c else (c, "D")
                                               for c in a.clean]
         try:
             return run_cells(a.run_id, ["ab"], smoke=a.smoke, counts_only=a.counts_only,
