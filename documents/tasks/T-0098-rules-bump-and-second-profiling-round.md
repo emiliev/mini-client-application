@@ -2,12 +2,12 @@
 
 | Field | Value |
 |---|---|
-| Status | Blocked: waiting for the upstream release that follows `rules_dart-v0.44.0` and `rules_flutter-v0.50.0` |
+| Status | In Progress: Part 1 (the bump) dispatched 2026-12-19 to `rules_dart-v1.1.0` and `rules_flutter-v1.1.0`; the timed windows of Parts 2 and 3 follow on mains power |
 | Owner | crew: Engineer (Opus, worktree) for the bump, the counts and the parity check; the TL for the timed windows |
 | Verification | ADR-0015: `/code-review`, one fix round, the TL merge gates; a narrow Verifier if any queue patch remains or is added (ADR-0015's exception for rules patches) |
-| Branch | `fleet/T-0098-rules-bump` (not created yet) |
+| Branch | `fleet/T-0098-rules-bump` |
 | Created | 2026-12-13 |
-| Updated | 2026-12-13 |
+| Updated | 2026-12-19 |
 | Depends on | the upstream release (checked at every session start: `https://api.github.com/repos/SimpleSoftwareOrg/ai_rules_dart/releases`) |
 | Related | [ADR-0020](../adr/0020-rules-monorepo-release-pins.md) (the pins), [T-0093](T-0093-rules-bump-latest.md) (the last bump), [F-0097](../findings/F-0097-test-build-timings.md) (test timings), [F-0100](../findings/F-0100-bazel-analyzer-against-flutter-analyze.md) (analyzer timings), [upstream index](../upstream/README.md), P-146, P-150 |
 
@@ -60,5 +60,10 @@ The PO's "next set of profiling". Same method as F-0097 (ABBA pairs, quiet machi
 ## Log
 Append-only, newest last.
 - 2026-12-13: Created by the TL when T-0097 closed, so that what waits for the release is written down in one place. Not dispatched: no release yet. Upstream `main` at `3371bd9e` has #241 and #334 merged (our #238 and #330), with #336 and #337.
+- 2026-12-19 (TL): **Unblocked.** The PO: "Update bazel rules to latest stable version". Upstream released `rules_dart-v1.0.0` and `rules_flutter-v1.0.0` on 2026-12-17 and **`rules_dart-v1.1.0` and `rules_flutter-v1.1.0` on 2026-12-18** (neither a pre-release); between them and our pins lie `rules_dart` 0.45.0, 0.45.1 and `rules_flutter` 0.50.0, 0.51.0. Target: 1.1.0 for both. TL decisions for the dispatch:
+  - This dispatch is Part 1 plus the counts and the parity check (AC1 to AC3). The timed windows (AC4, AC5) stay with the TL and need mains power; the Mac is on battery today.
+  - The PO said "bazel rules", so the other rule modules in `MODULE.bazel` move too (`rules_apple`, `rules_swift`, `apple_support`, `rules_cc`, `platforms`, `bazel_skylib`): to the newest Bazel Central Registry version that the release's `docs/SUPPORT.md` does not rule out and that passes the gates, each as its own commit so one can be reverted alone. Bazel itself (9.3.0) is not a rule and stays unless the release requires a newer one.
+  - Flutter stays 3.47.7 (`.fvmrc`, ADR-0008) if 1.1.0 still lists it. The release's default is 3.47.9 and its prebuilt tools exist only for 3.47.9, so the tools may have to stay built from source. If 3.47.7 is no longer listed, the engineer stops and reports: moving the Flutter SDK is a TL decision with an install on the PO's machine.
+  - The 1.0.0 notes list about 60 breaking changes. Those that can reach us: `dart_analyze` stages only the `analysis_options.yaml` files above each target and a relative `include:` must point upward or use `package:`; the 0.45.0 `exclude:` changes (#241); project `flutter_test`s share one asset tree by default (our patch `ai_rules_flutter/0001` and `//:test_assets` should go); iOS apps build for iPhone and iPad by default; iOS apps take their version from the pubspec; the whole `Runner/Assets.xcassets` is compiled; `.bzl` files moved under `internal/`; `analyzer_split_summaries` is marked experimental; `flutter_test` fails when zero tests are discovered; `--bundle-min-kernels` is 2. The upgrade page is `docs/upgrading.md` upstream.
 
 ## Outcome
