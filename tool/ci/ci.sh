@@ -171,7 +171,7 @@ g_no_generator() { "$ROOT/tool/checks/T-0091-AC3_no_generator_in_build.sh"; }
 # T-0093 (F-0093): rules_dart's Dart SDK (its repository-phase tools) is the pinned Flutter SDK's Dart. Repository
 # mappings and a fetch of the two SDK repositories; no build.
 g_dart_matches_flutter() { "$ROOT/tool/checks/T-0093-AC3_dart_matches_flutter.sh"; }
-# T-0095 (U-0007, queue patch ai_rules_flutter/0001): the tests share one asset tree, //:test_assets (1 FlutterAssets,
+# T-0095 (U-0007, upstream #213): the tests share one asset tree, //:test_assets (1 FlutterAssets,
 # not one per test), with a negative control. Two aqueries; no action runs.
 g_one_test_asset_tree() { "$ROOT/tool/checks/T-0095-AC1_one_test_asset_tree.sh"; }
 # T-0097: every tracked .dart file is checked by the Bazel analyzer or allow-listed with a reason (queries only).

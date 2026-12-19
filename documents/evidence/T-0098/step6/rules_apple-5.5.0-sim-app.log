@@ -1,0 +1,21 @@
+INFO: Invocation ID: bf491796-3e60-4287-9455-ad28450b6d72
+Computing main repo mapping: 
+Loading: 
+Loading: 2 packages loaded
+WARNING: Build options --@@ai_rules_dart+//dart:analyzer_fix_outputs, --compilation_mode, and --ios_multi_cpus have changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: target //app/mini_client:mini_client_ios (7 packages loaded, 6 targets configured)
+Analyzing: target //app/mini_client:mini_client_ios (7 packages loaded, 6 targets configured)
+
+DEBUG: /private/tmp/mc-ob-T-0098-engineer/external/ai_rules_flutter+/flutter/private/validation.bzl:536:14: @@//app/mini_client:mini_client_app: `min_os_version` is deprecated and will be removed in 2.0.0; use `minimum_os_version` instead: buildozer 'rename min_os_version minimum_os_version' //...:%flutter_application
+INFO: Analyzed target //app/mini_client:mini_client_ios (462 packages loaded, 23181 targets configured, 917 aspect applications).
+[1,167 / 1,177] StoryboardCompile app/mini_client/mini_client_ios-intermediates/Base.lproj_storyboardc/LaunchScreen.storyboardc; 1s local, disk-cache ... (4 actions running)
+[1,168 / 1,177] StoryboardCompile app/mini_client/mini_client_ios-intermediates/Base.lproj_storyboardc/LaunchScreen.storyboardc; 2s local, disk-cache ... (3 actions running)
+[1,172 / 1,177] AssetCatalogCompile app/mini_client/mini_client_ios-intermediates/xcassets; 3s local, disk-cache
+[1,174 / 1,177] [Prepa] Bundling mini_client_ios
+INFO: Found 1 target...
+Target //app/mini_client:mini_client_ios up-to-date:
+  bazel-bin/app/mini_client/mini_client_ios.ipa
+INFO: Elapsed time: 6.537s, Critical Path: 5.49s
+INFO: 16 processes: 1161 action cache hit, 7 internal, 4 darwin-sandbox, 5 local.
+INFO: Build completed successfully, 16 total actions
+sim app rc=0

@@ -1,0 +1,33 @@
+Starting local Bazel server (9.3.0) and connecting to it...
+INFO: Invocation ID: 36156430-394e-4105-917d-ceae58233e3e
+Computing main repo mapping: 
+Loading: 
+Loading: 2 packages loaded
+DEBUG: /private/tmp/mc-ob-T-0098-engineer-4a/external/ai_rules_dart+/dart/extensions.bzl:92:18: NOTE: Dart toolchain dart uses 3.13.5 requested by the root module, which is older than 3.14.4 requested by a dependency
+Analyzing: 2 targets (7 packages loaded, 6 targets configured)
+Analyzing: 2 targets (7 packages loaded, 6 targets configured)
+
+DEBUG: /private/tmp/mc-ob-T-0098-engineer-4a/external/ai_rules_flutter+/flutter/extensions.bzl:526:18: NOTE: Flutter toolchain flutter uses 3.47.7 requested by the root module, which is older than 3.47.9 requested by a dependency
+Analyzing: 2 targets (100 packages loaded, 1810 targets configured)
+
+Analyzing: 2 targets (107 packages loaded, 4228 targets configured)
+
+Analyzing: 2 targets (108 packages loaded, 4228 targets configured)
+
+Analyzing: 2 targets (109 packages loaded, 5292 targets configured)
+
+Analyzing: 2 targets (109 packages loaded, 5292 targets configured)
+
+Analyzing: 2 targets (109 packages loaded, 5292 targets configured)
+
+Analyzing: 2 targets (117 packages loaded, 6058 targets configured)
+[1 / 1] no actions running
+Analyzing: 2 targets (159 packages loaded, 6740 targets configured)
+[1 / 1] no actions running
+INFO: Analyzed 2 targets (206 packages loaded, 8377 targets configured, 401 aspect applications).
+INFO: Found 2 targets...
+Target //utility/mc_prelude:result_test up-to-date:
+  bazel-out/darwin_arm64-fastbuild-ST-5d9b44f4dbf9/bin/utility/mc_prelude/result_test
+INFO: Elapsed time: 16.204s, Critical Path: 0.22s
+INFO: 116 processes: 93 disk cache hit, 23 internal.
+INFO: Build completed successfully, 116 total actions

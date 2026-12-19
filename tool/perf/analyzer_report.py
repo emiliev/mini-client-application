@@ -53,7 +53,7 @@ def source_mode(exec_path, threshold=100):
         objs = list(execlog.iter_json_objects(f))
     src, n, wall, wall_src = [], 0, 0.0, 0.0
     for sp in objs:
-        if sp.get("mnemonic") != "DartAnalyze":
+        if sp.get("mnemonic") not in ("DartAnalyze", "DartAnalyzeBig"):  # T-0098: the big pool (rules_dart 1.x)
             continue
         n += 1
         w = float((sp.get("metrics") or {}).get("executionWallTime", "0s").rstrip("s") or 0)

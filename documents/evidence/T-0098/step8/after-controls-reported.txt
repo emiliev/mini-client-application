@@ -1,0 +1,3 @@
+  error - utility/mc_prelude/lib/src/result.dart:156:27 - Undefined name 'mcUndefinedSeed98'. Try correcting the name to one that is defined, or defining the name. - undefined_identifier
+  error - feature/trivia/trivia_quiz/lib/src/flags/trivia_quiz_flags.dart:21:27 - Undefined name 'mcUndefinedSeed98'. Try correcting the name to one that is defined, or defining the name. - undefined_identifier
+  error - app/mini_client/lib/main.dart:23:27 - Undefined name 'mcUndefinedSeed98'. Try correcting the name to one that is defined, or defining the name. - undefined_identifier

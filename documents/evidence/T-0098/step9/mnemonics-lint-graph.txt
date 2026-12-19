@@ -1,0 +1,29 @@
+Mnemonics:
+  DartModuleCompilerKernel: 1
+  FlutterAssetsToolSnapshot: 1
+  DartModuleCompilerSnapshot: 1
+  DartTestRunnerSnapshot: 1
+  FlutterAssetsToolKernel: 1
+  DartFormatOptions: 2
+  FlutterAssets: 2
+  DartAnalyzerSdkSummary: 3
+  DartLinkCheck: 5
+  DartPatchSnapshot: 5
+  DartCompile: 13
+  Genrule: 177
+  FlutterExtractLibraryTags: 347
+  DartAnalyzerSummary: 368
+  TestRunner: 506
+  ExecutableSymlink: 511
+  DartKernelLink: 513
+  RepoMappingManifest: 529
+  SourceSymlinkManifest: 529
+  RunfilesTree: 529
+  DartFormat: 549
+  Symlink: 600
+  DartAnalyze: 721
+  DartFix: 722
+  DartImportCheck: 759
+  DartKernel: 1050
+  FileWrite: 4798
+

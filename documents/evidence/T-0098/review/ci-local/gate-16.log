@@ -1,0 +1,143 @@
+test_T_0081_AC5_an_ordinary_tool_file_is_not_a_mechanism_path (test_t0081_ac5.CiMechanismTest) ... ok
+test_T_0081_AC5_each_ci_mechanism_path_selects_everything (test_t0081_ac5.CiMechanismTest) ... ok
+test_T_0081_AC5_the_listed_paths_are_the_ones_the_selector_knows (test_t0081_ac5.CiMechanismTest) ... ok
+test_T_0081_AC5_a_deleted_file_maps_to_its_package_not_to_its_own_label (test_t0081_ac5.DeletedFilesTest) ... ok
+test_T_0081_AC5_docs_only_change_selects_nothing (test_t0081_ac5.DeletedFilesTest) ... ok
+test_T_0081_AC5_the_old_side_of_a_rename_selects_its_package (test_t0081_ac5.DeletedFilesTest) ... ok
+test_T_0081_AC5_without_a_presence_check_a_file_keeps_its_label (test_t0081_ac5.DeletedFilesTest) ... ok
+test_T_0081_AC5_a_file_moved_between_packages_selects_both_packages (test_t0081_ac5.KindsTest) ... ok
+test_T_0081_AC5_a_new_file_in_an_existing_package_selects_the_package_for_every_kind (test_t0081_ac5.KindsTest) ... ok
+test_T_0081_AC5_all_kind_asks_for_rule_targets_of_the_closure_without_manual (test_t0081_ac5.KindsTest) ... ok
+test_T_0081_AC5_app_kind_uses_the_app_target_as_the_universe (test_t0081_ac5.KindsTest) ... ok
+test_T_0081_AC5_tests_kind_leaves_out_manual_targets (test_t0081_ac5.KindsTest) ... ok
+test_T_0094_AC1_a_label_no_target_declares_falls_back_to_its_package (test_t0094_ac1.AffectedTest) ... ok
+test_T_0094_AC1_a_moved_file_counts_in_both_packages (test_t0094_ac1.AffectedTest) ... ok
+test_T_0094_AC1_changed_files_map_to_labels_and_packages (test_t0094_ac1.AffectedTest) ... ok
+test_T_0094_AC1_graph_changes_mean_every_test (test_t0094_ac1.AffectedTest) ... ok
+test_T_0094_AC1_measured_reruns_never_exceed_the_affected_set (test_t0094_ac1.AffectedTest)
+Soundness on recorded data: every test a measured edit re-ran is in its floor, which is ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.102s
+
+OK
+PASS T-0081 gen.sh --check: exit 0 passes through
+PASS T-0081 gen.sh --check: the child made a directory (the fake works)
+PASS T-0081 gen.sh --check: no temporary directory left after a normal exit
+PASS T-0081 gen.sh --check: exit 1 passes through and nothing is left
+PASS T-0081 gen.sh --check: SIGTERM removes the temporary directory
+PASS T-0081 gen.sh --check: SIGTERM ends the run quickly (not after the child)
+PASS T-0081 gen.sh --check: SIGINT removes the temporary directory
+PASS T-0081 gen.sh --check: SIGINT ends the run quickly (not after the child)
+PASS T-0081 tl_merge_gates: too little free space exits 2 with the message
+PASS T-0081 tl_merge_gates: enough free space passes the preflight
+PASS T-0081 ci.sh: no merge base runs //... and passes
+PASS T-0081 ci.sh: no merge base is a GitHub warning annotation
+PASS T-0081 ci.sh: no merge base is written into the job summary
+PASS T-0081 ci.sh: the gate name says no merge base
+PASS T-0081 ci.sh: nothing selected passes without running Bazel and says so
+PASS T-0081 ci.sh: the gate name says nothing was selected
+PASS T-0081 ci.sh: gate 10 is skipped when the app closure is unchanged
+PASS T-0081 ci.sh: gate 3 lints nothing when nothing is selected
+PASS T-0081 ci.sh: the target list reaches Bazel as a pattern file
+PASS T-0081 ci.sh: the gate name carries the target count
+PASS T-0081 ci.sh: gate 10 builds when the app closure changed
+PASS T-0081 ci.sh: a graph change runs //... and the name says so
+PASS T-0081 ci.sh: without --affected gate 2 runs //... under its plain name
+PASS T-0081 ci.sh: without --affected gate 10 always builds
+PASS T-0081 ci.sh: MC_CI_AFFECTED=1 is the same as --affected
+PASS T-0097-S2 ci.sh: gate 3 without --affected builds --config=lint //...
+PASS T-0097-S2 ci.sh: gate 3 in affected mode builds --config=lint over the target list
+PASS T-0097-S2 tl_merge_gates: the lint step builds --config=lint //...
+PASS T-0097-S2 .bazelrc: lint adds the two check groups to default (its meaning before T-0097)
+PASS T-0097-S2 .bazelrc: analyze asks for the two check groups only (no + : default is not built)
+PASS T-0097-S2 .bazelrc: the aspect is attached under lint and analyze and nowhere else
+PASS T-0081 selector: two startup options and a query option reach one Bazel invocation, in order
+PASS T-0081 selector: a startup option before --output_base is not mistaken for a flag of the selector
+PASS T-0081 selector: --kind all asks for rule targets and leaves out manual ones
+PASS T-0081 selector: --kind app looks only inside the app target's closure
+PASS T-0081-AC5 selector: manual tests are excluded from the tests query
+
+ci_infra_test: 36 passed, 0 failed
+PASS T-0081 gen.sh --check: exit 0 passes through
+PASS T-0081 gen.sh --check: the child made a directory (the fake works)
+PASS T-0081 gen.sh --check: no temporary directory left after a normal exit
+PASS T-0081 gen.sh --check: exit 1 passes through and nothing is left
+PASS T-0081 gen.sh --check: SIGTERM removes the temporary directory
+PASS T-0081 gen.sh --check: SIGTERM ends the run quickly (not after the child)
+PASS T-0081 gen.sh --check: SIGINT removes the temporary directory
+PASS T-0081 gen.sh --check: SIGINT ends the run quickly (not after the child)
+PASS T-0081 tl_merge_gates: too little free space exits 2 with the message
+PASS T-0081 tl_merge_gates: enough free space passes the preflight
+PASS T-0081 ci.sh: no merge base runs //... and passes
+PASS T-0081 ci.sh: no merge base is a GitHub warning annotation
+PASS T-0081 ci.sh: no merge base is written into the job summary
+PASS T-0081 ci.sh: the gate name says no merge base
+PASS T-0081 ci.sh: nothing selected passes without running Bazel and says so
+PASS T-0081 ci.sh: the gate name says nothing was selected
+PASS T-0081 ci.sh: gate 10 is skipped when the app closure is unchanged
+PASS T-0081 ci.sh: gate 3 lints nothing when nothing is selected
+PASS T-0081 ci.sh: the target list reaches Bazel as a pattern file
+PASS T-0081 ci.sh: the gate name carries the target count
+PASS T-0081 ci.sh: gate 10 builds when the app closure changed
+PASS T-0081 ci.sh: a graph change runs //... and the name says so
+PASS T-0081 ci.sh: without --affected gate 2 runs //... under its plain name
+PASS T-0081 ci.sh: without --affected gate 10 always builds
+PASS T-0081 ci.sh: MC_CI_AFFECTED=1 is the same as --affected
+PASS T-0097-S2 ci.sh: gate 3 without --affected builds --config=lint //...
+PASS T-0097-S2 ci.sh: gate 3 in affected mode builds --config=lint over the target list
+PASS T-0097-S2 tl_merge_gates: the lint step builds --config=lint //...
+PASS T-0097-S2 .bazelrc: lint adds the two check groups to default (its meaning before T-0097)
+PASS T-0097-S2 .bazelrc: analyze asks for the two check groups only (no + : default is not built)
+PASS T-0097-S2 .bazelrc: the aspect is attached under lint and analyze and nowhere else
+PASS T-0081 selector: two startup options and a query option reach one Bazel invocation, in order
+PASS T-0081 selector: a startup option before --output_base is not mistaken for a flag of the selector
+PASS T-0081 selector: --kind all asks for rule targets and leaves out manual ones
+PASS T-0081 selector: --kind app looks only inside the app target's closure
+PASS T-0081-AC5 selector: manual tests are excluded from the tests query
+
+ci_infra_test: 36 passed, 0 failed
+PASS T-0097-S2 analyze.sh: diagnostics exit 1
+PASS T-0097-S2 analyze.sh: asks Bazel for the checks-only build of the affected targets, keep going
+PASS T-0097-S2 analyze.sh: the selector is asked for every rule target since origin/main
+PASS T-0097-S2 analyze.sh: one sorted line per diagnostic, duplicates across targets dropped
+PASS T-0097-S2 analyze.sh: a staged file the format check would change is named by its workspace path
+PASS T-0097-S2 analyze.sh: a workspace path under lib/src/ is kept whole, and two files of one basename stay two
+PASS T-0097-S2 analyze.sh: a one-line summary with the counts
+PASS T-0097-S2 analyze.sh: Bazel's own lines are not printed when only checks failed, and no temporary directory is left
+PASS T-0097-S2 analyze.sh: the manual targets the selected dart_analysis_tests check are asked about
+PASS T-0097-S2 analyze.sh: ... and added to the build's patterns (--config=analyze builds no test runfiles)
+PASS T-0097-S2 analyze.sh: nothing found exits 0 and says so
+PASS T-0097-S2 analyze.sh: nothing affected runs no Bazel and exits 0
+PASS T-0097-S2 analyze.sh: a graph change analyzes //...
+PASS T-0097-S2 analyze.sh: --all analyzes //... without the selector, and passes arguments through
+PASS T-0097-S2 analyze.sh: explicit target patterns are analysed as given, without the selector
+PASS T-0097-S2 analyze.sh: --base names the ref of the merge base
+PASS T-0097-S2 analyze.sh: MC_BAZEL_STARTUP options come before the command
+PASS T-0097-S2 analyze.sh: a build failure without a diagnostic keeps Bazel's exit code, shows its ERROR lines, keeps the log
+PASS T-0097-S2 analyze.sh: a diagnostic plus an unrelated build error: both printed, the analysis called incomplete, the log kept, exit 1
+PASS T-0097-S2 analyze.sh: a failing selector exits 2 and leaves no temporary directory
+PASS T-0097-S2 analyze.sh: --stock runs flutter analyze --no-pub at the root and no Bazel
+PASS T-0097-S2 analyze.sh: an unknown argument exits 2
+
+analyze_test: 22 passed, 0 failed
+PASS T-0097-S3 every file analysed or allow-listed passes
+PASS T-0097-S3 the summary counts analysed and allow-listed files
+PASS T-0097-S3 a file in no target and not allow-listed fails, named
+PASS T-0097-S3 an allow-list entry that matches nothing fails as stale
+PASS T-0097-S3 an entry without a reason fails
+PASS T-0097-S3 an entry that hides an analysed file fails
+PASS T-0097-S3 a file reached only through a dart_analysis_test counts as analysed and says which commands check it
+PASS T-0097-S3 globs: ** spans directories, * stays in one; labels map to paths
+PASS T-0097-S3 the committed allow-list gives a reason for every entry
+PASS T-0097-S3 parts listed with their libraries pass
+PASS T-0097-S3 a part listed in another target than its library fails, named
+
+dart_files_in_targets_test: 11 passed, 0 failed
+PASS T-0097-S3 options: only the shared include and covered excludes pass; tool packages and vendored code are exempt
+PASS T-0097-S3 options: a lint rule a package enables for itself fails, named
+PASS T-0097-S3 options: an exclude the root does not cover and an errors: section fail
+PASS T-0097-S3 options: a file without the shared include fails, empty or with only a covered exclude
+PASS T-0097-S3 options: the committed tree passes
+
+options_files_test: 5 passed, 0 failed

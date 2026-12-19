@@ -4,16 +4,32 @@
 common --java_runtime_version=remotejdk_25
 common --tool_java_language_version=25
 common --tool_java_runtime_version=remotejdk_25
-# rules_dart consumer preset (dart/consumer.bazelrc @ rules_dart-v0.44.0, unchanged since v0.38.0; T-0093)
-common --reuse_sandbox_directories
+# rules_dart consumer preset: the settings of dart/consumer.bazelrc @ rules_dart-v1.1.0, verbatim (T-0098).
+# 1.1.0 dropped --reuse_sandbox_directories (Bazel 9's default) and --experimental_shrink_worker_pool, and
+# added the worker pool caps below. What they bound, measured in clean lint builds (T-0098 review,
+# documents/evidence/T-0098/review/item4_workers_*.md):
+# - DartAnalyze=2 binds: 2 singleplex analyzer workers (8 on rules_dart 0.44, T-0097's counts). Small
+#   DartAnalyzerSummary actions share that pool (`worker-key-mnemonic`), so it bounds both.
+# - DartKernelLink=1 and DartFormat=1 bind nothing: both are multiplex workers (`supports-multiplex-workers`,
+#   no multiplex sandboxing, so also under --worker_sandboxing), one process per worker key whatever this flag
+#   says; their concurrency is --worker_max_multiplex_instances (Bazel's default 8: 8 DartFormat and 4
+#   DartKernelLink requests in flight in a clean lint build). Kept verbatim; upstream draft U-0018.
+# - The *Big and DartBuildRunner caps: no such action here.
+# The TL's timed round compares the caps against rules_dart 0.44 (an arm without them, if the timings move).
 common --nobuild_runfile_links
-common --experimental_shrink_worker_pool
 common --incompatible_exclude_starlark_flags_from_exec_config
-# T-0093 (F-0093): no prebuilt rules tools. The release's prebuilt pub archive scanner is used on any host the
-# table lists, whatever the SDK; its macos-arm64 build (an `app-aot-elf` snapshot under Dart 3.14.2's
-# dartaotruntime) is SIGKILLed (exit 137), so every pub fetch fails. With this line the scanner compiles
-# from the default SDK, pinned to 3.13.5 in MODULE.bazel, as on rules_dart 0.38. Upstream draft U-0006.
-common --repo_env=RULES_DART_TOOLS=source
+common --worker_max_instances=DartAnalyzeBig=1
+common --worker_max_instances=DartAnalyzerSummaryBig=1
+common --worker_max_instances=DartKernelBig=1
+common --worker_max_instances=DartKernelLink=1
+common --worker_extra_flag=DartKernelLink=--max-cache-mb=512
+common --worker_max_instances=DartFormat=1
+common --worker_max_instances=DartBuildRunner=1
+common --worker_max_instances=DartAnalyze=2
+# Deviation from the preset (T-0098, TL decision): the preset sets this under `test` only. A Starlark flag that
+# only `test` sets makes every switch between `build` and `test` discard Bazel's analysis cache (upstream draft
+# U-0017). Nothing here uses `dart_fix`, so it is off for every command; the lint graph declares no DartFix.
+common --@rules_dart//dart:analyzer_fix_outputs=false
 # Hygiene / caching
 common --lockfile_mode=update
 build  --incompatible_strict_action_env
@@ -43,19 +59,19 @@ build:lint    --aspects=@rules_dart//dart:analyze.bzl%dart_analyze
 build:analyze --aspects=@rules_dart//dart:analyze.bzl%dart_analyze
 common --@rules_dart//dart:analysis_config=//:analysis_config
 # T-0097 step 3 (U-0014, upstream #237, F-0100): summaries for a package split across targets
-# (mc_test_utils, mc_test_steps: T-0094 OPT 3). Without it every target that reaches two of their targets
-# is analysed from the sources of its whole closure. The flag exists only with rules patch queue
-# `ai_rules_dart/0001` (upstream's #242, unreleased); it leaves at the next bump, with the patch. Upstream keeps
-# it opt-in because a `part` listed in another target than its library cannot be told apart in Starlark;
-# tool/checks/T-0097-S3_dart_files_in_targets.sh fails on a cross-target part.
+# (mc_test_utils, mc_test_steps: T-0094 OPT 3). Without it every target that reaches one of their targets
+# is analysed from the sources of its whole closure: on rules_dart 1.1.0, 274 of 719 `DartAnalyze` actions
+# with it off, 0 with it on (T-0098, documents/evidence/T-0098/step3/split_summaries_on_off.md). Upstream's
+# #242, #291, #295 and #334, released in rules_dart 0.45.0; opt-in, and marked experimental since 1.0.0
+# (it may change in any release: re-check it at every bump). Upstream keeps it opt-in because a `part`
+# listed in another target than its library cannot be told apart in Starlark;
+# tool/checks/T-0097-S3_dart_files_in_targets.sh (CI gate 17) fails on a cross-target part.
 common --@rules_dart//dart:analyzer_split_summaries=true
-# T-0095 (U-0007): every pubspec-less `flutter_test` runs with one shared asset tree (`//:test_assets`)
-# instead of bundling its own (343 FlutterAssets -> 1). The flag exists only with rules patch queue
-# `ai_rules_flutter/0001`; drop this line, and `//:test_assets`, with that patch. Without the patch,
-# every build, test and cquery fails at option loading, and so does any query that loads the root
-# package (`query //...`; a query of one other target still passes):
-#   Error loading option @rules_flutter//flutter:test_assets: no such target
-#   '@@ai_rules_flutter+//flutter:test_assets': target 'test_assets' not declared in package 'flutter'
+# T-0095 (U-0007, upstream #213, rules_flutter >= 0.51.0): every pubspec-less `flutter_test` runs with one
+# shared asset tree (`//:test_assets`) instead of bundling its own (343 FlutterAssets -> 1). This is
+# upstream's mechanism for tests without a pubspec; rules_flutter 1.0.0's automatic per-package sharing
+# applies only to tests whose `pubspec` is their package's `pubspec.yaml`, which ours do not name.
+# CI gate 15 (tool/checks/T-0095-AC1_one_test_asset_tree.sh) checks it, with a negative control.
 common --@rules_flutter//flutter:test_assets=//:test_assets
 test --flaky_test_attempts=1 --test_output=errors   # ADR-0006 §4; P5 owns the test:* configs
 test --local_test_jobs=8
@@ -76,10 +92,16 @@ build:budget16 --local_resources=memory=9000 --local_resources=cpu=14 --jobs=14
 build:budget16 --worker_max_instances=DartKernel=2              # singleplex kernel workers
 build:budget16 --worker_max_multiplex_instances=DartKernel=4    # rules_dart multiplex kernel workers
 build:budget16 --worker_max_instances=DartKernelBig=1           # modules of >= 2,048 sources (rules_dart >= 0.43; none here yet)
-# No multiplex twin for DartKernelBig: at rules_dart 0.44.0 the module compile (DartKernel and DartKernelBig,
-# dart/private/dart_kernel.bzl `kernel_module_action`) declares only supports-workers, "Not multiplexed: the
-# front end compiles one module at a time", and no rules_dart or rules_flutter action sets
-# supports-multiplex-workers. So the DartKernel multiplex cap above is inert too (P4 owns that value; T-0093).
+# No multiplex twin for DartKernelBig: at rules_dart 1.1.0 (as at 0.44.0) the module compile (DartKernel and
+# DartKernelBig, dart/private/dart_kernel.bzl `kernel_module_action`) declares only supports-workers, "Not
+# multiplexed: the front end compiles one module at a time". So the DartKernel multiplex cap above is inert
+# (P4 owns that value; T-0093). Since rules_dart 1.1.0 the multiplex workers are DartKernelLink and DartFormat
+# (T-0098): `--worker_max_instances` does not bound them (one process per worker key); only
+# `--worker_max_multiplex_instances=<mnemonic>=N` limits their concurrent requests (default 8). So the
+# DartKernelLink=1 below is inert too, as the preset's is; DartAnalyze=2 equals the preset's and binds.
+# DartAnalyzerSummary: inert since rules_dart 1.1.0, whose small summary actions run in the DartAnalyze pool
+# (`worker-key-mnemonic`) and whose big ones are DartAnalyzerSummaryBig (capped at 1 by the preset); kept
+# so that P4 sees the value it chose.
 build:budget16 --worker_max_instances=DartAnalyzerSummary=2
 build:budget16 --worker_max_instances=DartAnalyze=2 --worker_max_instances=DartKernelLink=1
 build:budget16 --worker_max_instances=FlutterKernelCompile=1

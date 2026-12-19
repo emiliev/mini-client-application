@@ -1,0 +1,32 @@
+## tool/rules_fork.sh with MC_FORK_DIR=$tmp (private clones of the remote MODULE.bazel names), 2026-12-19T09:37:41Z
+fork: /private$tmp/ai_rules_dart (branch 'fork', pin bdb14f9e3e3abeddbd2621dc86a75c8af670b3f8, 0 queued patch(es) applied)
+module: /private$tmp/ai_rules_dart/rules_dart (archive_override, subdir 'rules_dart')
+wrote $worktree/.bazelrc.user (absolute --override_module)
+fork: /private$tmp/ai_rules_flutter (branch 'fork', pin f7406d15450d5f1fe7bc484bf602c568cb717486, 0 queued patch(es) applied)
+module: /private$tmp/ai_rules_flutter/rules_flutter (archive_override, subdir 'rules_flutter')
+wrote $worktree/.bazelrc.user (absolute --override_module)
+## check
+check ai_rules_dart: queue empty, OK
+  (pin format valid; commit and subdir present locally; url tag rules_dart-v1.1.0 is the commit)
+check ai_rules_flutter: queue empty, OK
+  (pin format valid; commit and subdir present locally; url tag rules_flutter-v1.1.0 is the commit)
+check rc=0
+## status
+ai_rules_dart: pin bdb14f9e3e3a, queue 0 patch(es)
+  form: archive_override, remote https://github.com/SimpleSoftwareOrg/ai_rules_dart.git, module subdir 'rules_dart', strip_prefix 'rules_dart-1.1.0'
+  MODULE.bazel: patches match the queue (names and order)
+  fork: $tmp/ai_rules_dart (0 commit(s) over pin, 0 dirty file(s))
+  override: ACTIVE in .bazelrc.user (builds use the fork, not the queue)
+ai_rules_flutter: pin f7406d15450d, queue 0 patch(es)
+  form: archive_override, remote https://github.com/SimpleSoftwareOrg/ai_rules_dart.git, module subdir 'rules_flutter', strip_prefix 'rules_flutter-1.1.0'
+  MODULE.bazel: patches match the queue (names and order)
+  fork: $tmp/ai_rules_flutter (0 commit(s) over pin, 0 dirty file(s))
+  override: ACTIVE in .bazelrc.user (builds use the fork, not the queue)
+status rc=0
+## after cleanup: .bazelrc.user and the fork dirs removed
+check ai_rules_dart: queue empty, OK
+  (pin format valid; commit, subdir, url tag not verified: no local clone has pin bdb14f9e3e3a)
+check ai_rules_flutter: queue empty, OK
+  (pin format valid; commit, subdir, url tag not verified: no local clone has pin f7406d15450d)
+check rc=0
+ls: .bazelrc.user: No such file or directory

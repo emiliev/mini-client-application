@@ -1,0 +1,16 @@
+INFO: Invocation ID: 1077ce95-d3af-4580-bded-683776b6a9ae
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build option --@@ai_rules_dart+//dart:analyzer_fix_outputs has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: 905 targets (0 packages loaded, 0 targets configured)
+Analyzing: 905 targets (0 packages loaded, 39 targets configured)
+[0 / 1] checking cached actions
+Analyzing: 905 targets (0 packages loaded, 4173 targets configured, 3594 aspect applications)
+[6,704 / 8,863] Writing file app/wiring/app_core/links_and_hooks_test.dart_analyze.format_manifest; 0s local ... (7 actions, 1 running)
+INFO: Analyzed 905 targets (0 packages loaded, 4173 targets configured, 3595 aspect applications).
+INFO: Found 905 targets...
+INFO: Elapsed time: 1.849s, Critical Path: 0.13s
+INFO: 3954 processes: 5613 action cache hit, 2140 disk cache hit, 1814 internal.
+INFO: Build completed successfully, 3954 total actions
+rc=0

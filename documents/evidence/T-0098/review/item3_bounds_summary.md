@@ -1,0 +1,46 @@
+## rules-0.44-ba2fb23.json
+- commit ba2fb237, pins {'rules_dart': '0.44.0', 'rules_flutter': '0.49.0'}, bounds_version 4, hi_only {'K': ['DartOutlineStable']}
+- pair_counts {'B1': 1453, 'B2': 377, 'B3': 6136, 'B4': 8417}; absent_targets []
+  - BundleApp: lo 9, hi 9
+  - CreateCombinedDossierZip: lo 0, hi 9
+  - DartAnalyze: lo 15, hi 529
+  - DartAnalyzerSummary: lo 16, hi 282
+  - DartFix: lo 6, hi 7
+  - DartFormat: lo 2, hi 2
+  - DartImportCheck: lo 38, hi 38
+  - DartKernel: lo 36, hi 1176
+  - DartKernelLink: lo 25, hi 2507
+  - DartOutlineStable: lo 0, hi 449
+  - FlutterAotMacho: lo 2, hi 5
+  - FlutterAssets: lo 2, hi 9
+  - FlutterExtractLibraryTags: lo 0, hi 2348
+  - FlutterIOSCopyAssets: lo 1, hi 8
+  - FlutterIOSDebugAssets: lo 1, hi 1
+  - FlutterIOSRetagDylib: lo 2, hi 5
+  - FlutterKernelCompile: lo 7, hi 7
+  - GenerateCodesigningDossier: lo 0, hi 9
+  - ProcessAndSign: lo 9, hi 9
+  - TestRunner: lo 32, hi 2070
+
+## rules-1.1.0-33073b0.json
+- commit 33073b01, pins {'rules_dart': '1.1.0', 'rules_flutter': '1.1.0'}, bounds_version 4, hi_only {'K': ['DartOutlineStable']}
+- pair_counts {'B1': 1425, 'B2': 318, 'B3': 6135, 'B4': 7695}; absent_targets []
+  - BundleApp: lo 9, hi 9
+  - CreateCombinedDossierZip: lo 0, hi 9
+  - DartAnalyze: lo 15, hi 529
+  - DartAnalyzerSummary: lo 16, hi 282
+  - DartFormat: lo 2, hi 2
+  - DartImportCheck: lo 38, hi 38
+  - DartKernel: lo 36, hi 1176
+  - DartKernelLink: lo 25, hi 2507
+  - FlutterAotMacho: lo 2, hi 5
+  - FlutterAssets: lo 2, hi 9
+  - FlutterExtractLibraryTags: lo 0, hi 2348
+  - FlutterIOSCopyAssets: lo 1, hi 8
+  - FlutterIOSDebugAssets: lo 1, hi 1
+  - FlutterIOSRetagDylib: lo 2, hi 5
+  - FlutterKernelCompile: lo 7, hi 7
+  - GenerateCodesigningDossier: lo 0, hi 9
+  - ProcessAndSign: lo 9, hi 9
+  - TestRunner: lo 32, hi 2070
+

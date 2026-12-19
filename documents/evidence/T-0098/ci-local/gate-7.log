@@ -1,0 +1,16 @@
+INFO: Invocation ID: 4ab66720-9c2b-46b2-9931-eedbf8d5fd3e
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //tool/l10n_check:bin (0 packages loaded, 0 targets configured)
+Analyzing: target //tool/l10n_check:bin (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //tool/l10n_check:bin (0 packages loaded, 0 targets configured).
+INFO: Found 1 target...
+Target //tool/l10n_check:bin up-to-date:
+  bazel-bin/tool/l10n_check/bin
+INFO: Elapsed time: 0.255s, Critical Path: 0.00s
+INFO: 1 process: 6 action cache hit, 1 internal.
+INFO: Build completed successfully, 1 total action
+INFO: Running command line: bazel-bin/tool/l10n_check/bin <args omitted>
+l10n_check: OK (/Users/emililiev/projects/flutter/mini-client/.claude/worktrees/agent-a6b537442d84a34ce)

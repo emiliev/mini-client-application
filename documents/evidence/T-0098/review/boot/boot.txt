@@ -1,0 +1,13 @@
+INFO: Build completed successfully, 1 total action
+app: mini_client_ios.app, bundle id com.emiliev.miniclient, version 0.1.0 (0.1.0), device family Array{1}
+created mc-T-0098-engineer
+installed
+launched (pid 53142)
+running after 12 s (pid 53142 alive): yes; launchctl inside the simulator: not listed
+screenshot: boot-dev.png (1200 px high)
+deleted mc-T-0098-engineer (C93F5A06-FA68-4EAE-A4A3-D63E6540493F)
+simctl list before vs after (names, states aside): IDENTICAL
+simulators named mc-T-0098* now: 0
+
+## Note (T-0098 review)
+A first run of this check on the same head printed "running after 12 s: NO" while its screenshot, taken after the probe, showed the app on its home screen. That probe grepped `launchctl list` inside the simulator for `UIKitApplication:com.emiliev.miniclient`. The probe now checks the launched pid (a simulated app is a host process) and records the launchctl listing beside it: above, the pid is alive and launchctl does not list the app, so the launchctl grep was the wrong signal, not the app.

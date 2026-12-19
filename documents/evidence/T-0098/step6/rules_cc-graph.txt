@@ -1,0 +1,10 @@
+<root> (mini_client@_)
+├───ai_rules_dart@_ 
+├───ai_rules_flutter@_ 
+├───apple_support@2.9.1 
+├───bazel_skylib@1.9.2 
+├───platforms@1.1.0 
+├───rules_apple@5.2.0 
+├───rules_cc@0.2.31 
+└───rules_swift@4.1.2 
+

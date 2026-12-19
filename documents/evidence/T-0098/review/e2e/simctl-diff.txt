@@ -1,0 +1,1 @@
+simctl list before vs after (names, states aside): IDENTICAL; simulators named mc-T-0098* now: 0

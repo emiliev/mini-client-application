@@ -28,8 +28,8 @@ run_q() {  # run_q <query> <out file>
 }
 run_q "$q_direct" "$q_out"
 run_q "$q_test" "$p_out"
-# T-0097 step 3: no `part` listed by other targets than its library (the case rules patch
-# ai_rules_dart/0001's `analyzer_split_summaries` cannot see; see the logic's docstring).
+# T-0097 step 3: no `part` listed by other targets than its library (the case
+# rules_dart's `analyzer_split_summaries` cannot see; see the logic's docstring).
 if ! bzw query --noshow_progress --lockfile_mode=error --output=build 'kind(".* rule", //...)' > "$b_out" 2> "$q_err"; then
   report "The rules query failed; its stderr:" '```'
   report "$(tail -40 "$q_err")"

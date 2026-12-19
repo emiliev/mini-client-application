@@ -6,6 +6,11 @@ BUILD files call them by hand.
 
 load("@rules_flutter//flutter:defs.bzl", "flutter_test")
 
+# The iOS device families of every app (plan 03 §5: iPhone only). rules_flutter >= 1.0.0 defaults
+# `flutter_ios_app(families)` to iPhone and iPad, as stock `flutter create` does; iPad support is a product
+# decision that is not taken (T-0098 review).
+MC_IOS_FAMILIES = ["iphone"]
+
 # The committed generator outputs, by path inside a package (ADR-0019,
 # T-0086): `tool/gen.sh` writes them and `tool/gen.sh --check` guards them.
 # Libraries glob them as ordinary sources; this list is for the globs that
@@ -96,6 +101,11 @@ def mc_bdd_tests(
         package_name = package_name,
         language_version = language_version,
         data = ["//utility/mc_ds_theme:fonts"] + data,
+        # T-0098 (rules_flutter >= 0.51.0, upstream #214, our U-0010 / #196): no implicit `test/` fixtures.
+        # In a project's package `flutter_test` adds every non-Dart file under `test/` to `data` (the
+        # `.feature` files, and the golden PNGs of the exemplars): read by no suite, they re-ran it on every
+        # edit. A suite that reads a file names it in `data` above.
+        test_data = kwargs.pop("test_data", False),
         # The suite entry file is not formatter-stable (it is the retired
         # bdd_suite_main's bytes, F-0086); tool/checks/lib/format_gate.sh
         # checks the hand-written step files.

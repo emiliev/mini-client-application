@@ -1,0 +1,15 @@
+ai_rules_dart/0001	PR #242 merged=2026-12-12T14:12:20Z	24f61a7d74f6	ahead	(behind_by=0)	perf(analyze): summarize a target that adds libraries to a split package
+ai_rules_dart/0001	PR #242 merged=2026-12-12T14:12:20Z	817cfdfc	ahead	(behind_by=0)	perf(analyze): summarize a target that adds libraries to a split package
+ai_rules_dart/0002	PR #291 merged=2026-12-12T23:19:28Z	c38bf4f8a37a	ahead	(behind_by=0)	perf(analyze): summarize a target that depends on two siblings of a split package
+ai_rules_dart/0002	PR #291 merged=2026-12-12T23:19:28Z	ee5a95f3	ahead	(behind_by=0)	perf(analyze): summarize a target that depends on two siblings of a split package
+ai_rules_dart/0003	PR #295 merged=2026-12-13T00:30:15Z	952f01f4e6fd	ahead	(behind_by=0)	perf(analyze): summarize a target that depends on a diamond of a split package
+ai_rules_dart/0003	PR #295 merged=2026-12-13T00:30:15Z	b54f2a49	ahead	(behind_by=0)	perf(analyze): summarize a target that depends on a diamond of a split package
+ai_rules_dart/0004	PR #295 merged=2026-12-13T00:30:15Z	952f01f4e6fd	ahead	(behind_by=0)	perf(analyze): summarize a target that depends on a diamond of a split package
+ai_rules_dart/0004	PR #295 merged=2026-12-13T00:30:15Z	193d770f	ahead	(behind_by=0)	perf(analyze): summarize a target that depends on a diamond of a split package
+ai_rules_flutter/0001	PR #213 merged=2026-12-11T18:00:03Z	1c4ffb860dbc	ahead	(behind_by=0)	feat(rules_flutter): share one test asset tree with flutter_test_assets
+(#334, U-0016 fix)	PR #334 merged=2026-12-13T16:47:16Z	3371bd9ef1de	ahead	(behind_by=0)	perf(analyze): analyze a split package's targets against their siblings' summaries
+(#241, exclude)	PR #241 merged=2026-12-13T16:24:14Z	95154ea38f5c	ahead	(behind_by=0)	fix(analyze)!: an included exclude applies from the options that include it
+(#336, offsets)	PR #336 merged=2026-12-13T15:51:11Z	ba9f40cad5c4	ahead	(behind_by=0)	fix(analyze): report base/final subtypes and unpromoted properties across packages
+(#207, Mach-O)	PR #207 merged=2026-12-11T15:30:58Z	bcbcf093a379	ahead	(behind_by=0)	fix(rules_dart): link AOT snapshot tools as Mach-O on macOS
+(#214, test_data)	PR #214 merged=2026-12-11T17:42:28Z	83554a51a117	ahead	(behind_by=0)	feat: test_data = False leaves test/ fixtures out of a test's data
+(#204, pubspec data)	PR #204 merged=2026-12-11T14:52:07Z	209a21a5b113	ahead	(behind_by=0)	fix(flutter): add a flutter_library's pubspec.yaml to its data

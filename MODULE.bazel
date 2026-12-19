@@ -2,65 +2,43 @@
 
 module(name = "mini_client")
 
-bazel_dep(name = "ai_rules_dart", version = "0.44.0", repo_name = "rules_dart")
-bazel_dep(name = "ai_rules_flutter", version = "0.49.0", repo_name = "rules_flutter")
-bazel_dep(name = "rules_apple", version = "5.2.0")
-bazel_dep(name = "rules_swift", version = "4.1.2")
-bazel_dep(name = "apple_support", version = "2.9.1")
-bazel_dep(name = "rules_cc", version = "0.2.26")
+bazel_dep(name = "ai_rules_dart", version = "1.1.0", repo_name = "rules_dart")
+bazel_dep(name = "ai_rules_flutter", version = "1.1.0", repo_name = "rules_flutter")
+bazel_dep(name = "rules_apple", version = "5.5.0")
+bazel_dep(name = "rules_swift", version = "4.5.0")
+bazel_dep(name = "apple_support", version = "2.14.0")
+bazel_dep(name = "rules_cc", version = "0.2.31")
 bazel_dep(name = "platforms", version = "1.1.0")
 bazel_dep(name = "bazel_skylib", version = "1.9.2")
 
-# Pinned release archives (ADR-0020; T-0091, bumped in T-0093). Both modules come from the Mivr/ai_rules_dart
-# monorepo, under rules_dart/ and rules_flutter/. The `# rules_fork:` comment names the repository
-# and the release tag's commit for tool/rules_fork.sh (T-0090); `check` ties it to the url's tag.
-# The patch queue holds ai_rules_flutter/0001 (T-0095, upstream draft U-0007) and ai_rules_dart/0001-0004 (T-0097,
-# upstream #242, #291, #295; temporary until the next bump: summaries for split packages). ai_rules_flutter/0001: one asset
-# tree for every test that bundles nothing of its own, used by //:test_assets and the
-# --@rules_flutter//flutter:test_assets line in .bazelrc. The old
-# 0001 to 0003 left with ADR-0019 (documents/upstream/U-D-*); 0004 is fixed upstream (U-0003).
+# Pinned release archives (ADR-0020; T-0091, bumped in T-0093 and T-0098). Both modules come from the
+# SimpleSoftwareOrg/ai_rules_dart monorepo (it moved from Mivr/ai_rules_dart on 2026-12-12), under
+# rules_dart/ and rules_flutter/. The `# rules_fork:` comment names the repository and the release tag's
+# commit (the peeled commit, not the annotated tag object) for tool/rules_fork.sh (T-0090); `check` ties
+# it to the url's tag. The patch queue is empty (T-0098): the five patches T-0095 and T-0097 carried are
+# upstream's #213, #242, #291 and #295, all in these releases.
 archive_override(
     module_name = "ai_rules_dart",
-    # rules_fork: remote=https://github.com/Mivr/ai_rules_dart.git commit=5bdd71e4f72f8dce1c6ea6b44d2565a73a5f6d0f subdir=rules_dart
-    urls = ["https://github.com/Mivr/ai_rules_dart/releases/download/rules_dart-v0.44.0/rules_dart-v0.44.0.tar.gz"],
-    integrity = "sha256-clUNo0MW/MnABNXZjp1FzRZxYNhYVF3aygNT5TvhQy8=",
-    strip_prefix = "rules_dart-0.44.0",
-    patch_strip = 1,
-    patches = [
-        # T-0097 step 3 (U-0014, upstream #237): upstream's #242 (817cfdfc, unreleased), rules_dart/ part only:
-        # `//dart:analyzer_split_summaries` lets a target that only adds libraries to a split package have a
-        # summary. Used by one .bazelrc line; temporary: it leaves at the next bump (the release that has it).
-        "//third_party/rules_patches/ai_rules_dart:0001-perf-analyze-opt-in-summaries-for-a-package-split-ac.patch",
-        # T-0097 step 3 (U-0015, upstream #283): upstream's #291 (ee5a95f3, a target on two nested siblings) and
-        # #295 (b54f2a49 and 193d770f, a target on a diamond of siblings); unreleased; same flag. All four leave
-        # at the next bump.
-        "//third_party/rules_patches/ai_rules_dart:0002-perf-analyze-summarize-a-target-that-depends-on-two-.patch",
-        "//third_party/rules_patches/ai_rules_dart:0003-perf-analyze-summarize-a-target-that-depends-on-a-di.patch",
-        "//third_party/rules_patches/ai_rules_dart:0004-docs-analyze-document-the-dep-parameter-of-_summary_.patch",
-    ],
+    # rules_fork: remote=https://github.com/SimpleSoftwareOrg/ai_rules_dart.git commit=bdb14f9e3e3abeddbd2621dc86a75c8af670b3f8 subdir=rules_dart
+    urls = ["https://github.com/SimpleSoftwareOrg/ai_rules_dart/releases/download/rules_dart-v1.1.0/rules_dart-v1.1.0.tar.gz"],
+    integrity = "sha256-ghgASPT3WY5YxMl3CobaNkSVKx8nat32CeAX2LlZfk0=",
+    strip_prefix = "rules_dart-1.1.0",
 )
 
 archive_override(
     module_name = "ai_rules_flutter",
-    # rules_fork: remote=https://github.com/Mivr/ai_rules_dart.git commit=234c191a826d3967808f4d3dad2a745d0ca479a6 subdir=rules_flutter
-    urls = ["https://github.com/Mivr/ai_rules_dart/releases/download/rules_flutter-v0.49.0/rules_flutter-v0.49.0.tar.gz"],
-    integrity = "sha256-JImfkQ8a/2kqknTW+Qnwj8O+o4plbcEszdvF6hlmN30=",
-    strip_prefix = "rules_flutter-0.49.0",
-    patch_strip = 1,
-    patches = [
-        # T-0095 patch 1: one asset tree for the tests that hold nothing of their own (U-0007).
-        "//third_party/rules_patches/ai_rules_flutter:0001-perf-test-bundle-one-asset-tree-for-the-tests-that-h.patch",
-    ],
+    # rules_fork: remote=https://github.com/SimpleSoftwareOrg/ai_rules_dart.git commit=f7406d15450d5f1fe7bc484bf602c568cb717486 subdir=rules_flutter
+    urls = ["https://github.com/SimpleSoftwareOrg/ai_rules_dart/releases/download/rules_flutter-v1.1.0/rules_flutter-v1.1.0.tar.gz"],
+    integrity = "sha256-UKB8oCwX4bbc98qRHFFK2DE0PA+aKrgA60BKCDqPQ8k=",
+    strip_prefix = "rules_flutter-1.1.0",
 )
 
-# rules_dart's default SDK, the host SDK of its own tools (the pub archive scanner, the module compiler):
-# Dart 3.13.5, Flutter 3.47.7's own Dart, as on rules_dart 0.38 (T-0093, F-0093). rules_dart >= 0.40
-# defaults to 3.14.2, and on macOS arm64 its dartaotruntime is SIGKILLed (exit 137) by the `app-aot-elf`
-# snapshot the rules compile the pub scanner to, so every pub fetch fails (upstream draft U-0006).
-# COUPLED TO flutter_version BELOW: this must be the Dart inside that Flutter SDK (its dart-sdk/version),
-# or the rules' repository-phase tools (the pub scanner) run on another Dart than the build, whose
-# actions all use the Flutter SDK's Dart. Move both together;
-# tool/checks/T-0093-AC3_dart_matches_flutter.sh (CI gate 14, a TL merge gate) fails when they differ.
+# rules_dart's SDK pinned to Dart 3.13.5, Flutter 3.47.7's own Dart (T-0093, F-0093). Since rules_dart 0.45.0
+# (#207) the macOS failure that made it necessary is gone (T-0098 experiment 4b): the build passes without it,
+# and every build action uses the Flutter SDK's Dart and the 3.13.5 module compiler either way (the release's
+# prebuilt pub scanner and `exe` tools are Dart 3.14.4's, also either way). It stays because
+# tool/checks/T-0093-AC3_dart_matches_flutter.sh (CI gate 14, a TL merge gate) requires rules_dart's SDK to
+# equal the pinned Flutter's Dart and fails without it. COUPLED TO flutter_version BELOW: move both together.
 dart = use_extension("@rules_dart//dart:extensions.bzl", "dart")
 dart.toolchain(dart_version = "3.13.5")
 

@@ -11,7 +11,9 @@ citing ADR-0019) and exits 1 on any, else 0:
 
 The kinds and mnemonics are read from the pinned rules' source (rules_dart-v0.38.0 /
 rules_flutter-v0.42.0 in T-0091; re-derived at rules_dart-v0.44.0 / rules_flutter-v0.49.0 in T-0093,
-unchanged): every rule whose action writes Dart source for the build. Re-derive at every pin move.
+unchanged; at rules_dart-v1.1.0 / rules_flutter-v1.1.0 in T-0098: one new runner rule,
+`build_runner_unavailable_binary`, the mnemonics unchanged): every rule whose action writes Dart source for
+the build. Re-derive at every pin move.
 """
 import os
 import re
@@ -22,7 +24,7 @@ import sys
 # package with an l10n.yaml (`l10n_attach`). rules_dart dart/build_runner/private/build_runner.bzl:
 # `dart_build_runner_rule` (the `dart_build_runner` macro; mnemonic DartBuildRunner) and the rules of
 # its runner: `build_runner_entry`, `build_runner_tool`, `build_runner_facts`, `build_runner_sdk_summary`,
-# `build_runner_unavailable`.
+# `build_runner_unavailable`, `build_runner_unavailable_binary` (rules_dart >= 1.0).
 GENERATOR_KINDS = (
     'flutter_gen_l10n',
     'dart_build_runner_rule',
@@ -31,6 +33,7 @@ GENERATOR_KINDS = (
     'build_runner_facts',
     'build_runner_sdk_summary',
     'build_runner_unavailable',
+    'build_runner_unavailable_binary',
 )
 GENERATOR_MNEMONICS = (
     'FlutterGenL10n',

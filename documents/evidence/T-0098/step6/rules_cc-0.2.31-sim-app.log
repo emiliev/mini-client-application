@@ -1,0 +1,61 @@
+INFO: Invocation ID: ccc283ab-f7a5-4f32-8786-08c7bbb5b5aa
+Computing main repo mapping: 
+Loading: 
+Loading: 2 packages loaded
+WARNING: Build options --compilation_mode and --ios_multi_cpus have changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: target //app/mini_client:mini_client_ios (7 packages loaded, 6 targets configured)
+Analyzing: target //app/mini_client:mini_client_ios (7 packages loaded, 6 targets configured)
+
+DEBUG: /private/tmp/mc-ob-T-0098-engineer/external/ai_rules_flutter+/flutter/private/validation.bzl:536:14: @@//app/mini_client:mini_client_app: `min_os_version` is deprecated and will be removed in 2.0.0; use `minimum_os_version` instead: buildozer 'rename min_os_version minimum_os_version' //...:%flutter_application
+Analyzing: target //app/mini_client:mini_client_ios (428 packages loaded, 17749 targets configured, 879 aspect applications)
+
+Analyzing: target //app/mini_client:mini_client_ios (431 packages loaded, 20052 targets configured, 879 aspect applications)
+
+Analyzing: target //app/mini_client:mini_client_ios (454 packages loaded, 20653 targets configured, 879 aspect applications)
+
+Analyzing: target //app/mini_client:mini_client_ios (454 packages loaded, 20674 targets configured, 879 aspect applications)
+
+INFO: Analyzed target //app/mini_client:mini_client_ios (457 packages loaded, 23132 targets configured, 910 aspect applications).
+[357 / 1,176] Compiling Dart kernel @@ai_rules_flutter+//flutter/private/tools:plist_values [for tool]; 0s disk-cache, darwin-sandbox ... (14 actions, 12 running)
+[492 / 1,176] ImportedDynamicFrameworkProcessor app/mini_client/mini_client_ios-intermediates/_imported_frameworks/Flutter.framework.zip; 1s disk-cache, darwin-sandbox ... (14 actions, 13 running)
+[565 / 1,176] ImportedDynamicFrameworkProcessor app/mini_client/mini_client_ios-intermediates/_imported_frameworks/Flutter.framework.zip; 2s disk-cache, darwin-sandbox ... (14 actions, 12 running)
+[607 / 1,176] ImportedDynamicFrameworkProcessor app/mini_client/mini_client_ios-intermediates/_imported_frameworks/Flutter.framework.zip; 3s disk-cache, darwin-sandbox ... (14 actions, 13 running)
+[644 / 1,176] ImportedDynamicFrameworkProcessor app/mini_client/mini_client_ios-intermediates/_imported_frameworks/Flutter.framework.zip; 4s disk-cache, darwin-sandbox ... (6 actions, 5 running)
+[650 / 1,176] Compiling Dart kernel module ../ai_rules_flutter++flutter+pub_deps__flutter/flutter.app_debug.tracked.flutter.kmod; 2s disk-cache, worker ... (2 actions running)
+[651 / 1,176] Compiling Dart kernel module ../ai_rules_flutter++flutter+pub_deps__flutter/flutter.app_debug.tracked.flutter.kmod; 6s disk-cache, worker ... (2 actions, 1 running)
+[653 / 1,176] Compiling Dart kernel module utility/mc_ds_tokens/mc_ds_tokens.app_debug.tracked.flutter.kmod; 0s disk-cache, worker ... (8 actions, 6 running)
+[702 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/ai_rules_flutter++flutter+pub_deps__flutter/_/flutter.app_debug.tracked.flutter.kmod; 1s disk-cache, darwin-sandbox ... (8 actions, 5 running)
+[729 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/ai_rules_flutter++flutter+pub_deps__flutter/_/flutter.app_debug.tracked.flutter.kmod; 2s disk-cache, darwin-sandbox ... (14 actions, 5 running)
+[763 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/ai_rules_flutter++flutter+pub_deps__flutter/_/flutter.app_debug.tracked.flutter.kmod; 3s disk-cache, darwin-sandbox ... (14 actions, 6 running)
+[805 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/ai_rules_flutter++flutter+pub_deps__flutter/_/flutter.app_debug.tracked.flutter.kmod; 4s disk-cache, darwin-sandbox ... (14 actions, 5 running)
+[841 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/ai_rules_flutter++flutter+pub_deps__flutter/_/flutter.app_debug.tracked.flutter.kmod; 5s disk-cache, darwin-sandbox ... (13 actions, 5 running)
+[877 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/ai_rules_flutter++flutter+pub_deps__flutter/_/flutter.app_debug.tracked.flutter.kmod; 6s disk-cache, darwin-sandbox ... (14 actions, 6 running)
+[907 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/ai_rules_flutter++flutter+pub_deps__flutter/_/flutter.app_debug.tracked.flutter.kmod; 7s disk-cache, darwin-sandbox ... (3 actions running)
+[912 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/ai_rules_flutter++flutter+pub_deps__flutter_web_plugins/_/flutter_web_plugins.app_debug.tracked.flutter.kmod; 0s disk-cache, darwin-sandbox ... (7 actions running)
+[922 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/ai_rules_flutter++flutter+pub_deps__scc__dio__dio_web_adapter/_/merged.app_debug.tracked.flutter.kmod; 1s disk-cache, darwin-sandbox ... (6 actions, 5 running)
+[958 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/_main/utility/mc_api_client/mc_api_client.app_debug.tracked.flutter.kmod; 0s disk-cache, darwin-sandbox ... (7 actions running)
+[980 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/_main/utility/mc_ds_charts/mc_ds_charts.app_debug.tracked.flutter.kmod; 1s disk-cache, darwin-sandbox ... (4 actions running)
+[986 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/_main/app/wiring/app_core/app_core.app_debug.tracked.flutter.kmod; 1s disk-cache, darwin-sandbox ... (14 actions running)
+[987 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/_main/app/wiring/app_core/app_core.app_debug.tracked.flutter.kmod; 3s disk-cache, darwin-sandbox ... (14 actions, 13 running)
+[997 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/_main/feature/teams/teams_details/teams_details.app_debug.tracked.flutter.kmod; 4s disk-cache, darwin-sandbox ... (14 actions, 13 running)
+[1,005 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/_main/feature/teams/teams_details/teams_details.app_debug.tracked.flutter.kmod; 5s disk-cache, darwin-sandbox ... (14 actions, 13 running)
+[1,009 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/_main/feature/teams/teams_details/teams_details.app_debug.tracked.flutter.kmod; 6s disk-cache, darwin-sandbox ... (14 actions, 13 running)
+[1,028 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/_main/feature/locations/locations_list/locations_list.app_debug.tracked.flutter.kmod; 7s disk-cache, darwin-sandbox ... (14 actions, 12 running)
+[1,047 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/_main/feature/characters/characters_details/characters_details.app_debug.tracked.flutter.kmod; 1s disk-cache, darwin-sandbox ... (14 actions, 13 running)
+[1,075 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/_main/feature/library/library_reading_list_editor/library_reading_list_editor.app_debug.tracked.flutter.kmod; 1s disk-cache, darwin-sandbox ... (13 actions, 10 running)
+[1,085 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/_main/app/wiring/universe_wiring/universe_wiring.app_debug.tracked.flutter.kmod; 1s disk-cache, darwin-sandbox ... (14 actions, 13 running)
+[1,106 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/_main/app/wiring/universe_wiring/universe_wiring.app_debug.tracked.flutter.kmod; 2s disk-cache, darwin-sandbox ... (14 actions running)
+[1,126 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/_main/app/wiring/publishing_wiring/publishing_wiring.app_debug.tracked.flutter.kmod; 3s disk-cache, darwin-sandbox ... (14 actions running)
+[1,138 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/_main/app/wiring/publishing_wiring/publishing_wiring.app_debug.tracked.flutter.kmod; 4s disk-cache, darwin-sandbox ... (13 actions running)
+[1,162 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/_main/app/wiring/discovery_wiring/discovery_wiring.app_debug.tracked.flutter.kmod; 2s disk-cache, darwin-sandbox ... (4 actions running)
+[1,164 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flavour/_main/app/wiring/commerce_wiring/commerce_wiring.app_debug.tracked.flutter.kmod; 1s disk-cache, darwin-sandbox ... (3 actions running)
+[1,170 / 1,176] Compiling Dart kernel module app/mini_client/mini_client_app.flutter_entry.kmod; 0s disk-cache, darwin-sandbox
+[1,173 / 1,176] Bundling mini_client_ios; 0s disk-cache, darwin-sandbox
+[1,174 / 1,176] [Prepa] Processing and signing mini_client_ios
+INFO: Found 1 target...
+Target //app/mini_client:mini_client_ios up-to-date:
+  bazel-bin/app/mini_client/mini_client_ios.ipa
+INFO: Elapsed time: 48.387s, Critical Path: 34.00s
+INFO: 1155 processes: 21 action cache hit, 179 disk cache hit, 466 internal, 331 darwin-sandbox, 5 local, 174 worker.
+INFO: Build completed successfully, 1155 total actions
+sim app rc=0

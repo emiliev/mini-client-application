@@ -7,7 +7,7 @@ load("@rules_dart//dart:defs.bzl", "dart_analysis_test")
 load("@rules_flutter//flutter:defs.bzl", "flutter_application", "flutter_library", "flutter_test")
 load("@rules_flutter//flutter:ios.bzl", "IOS_MINIMUM_OS_VERSION", "flutter_ios_app")
 load("//app/mini_client:wirings.bzl", "WIRINGS")
-load("//tool/bazel:defs.bzl", "mc_bdd_tests")
+load("//tool/bazel:defs.bzl", "MC_IOS_FAMILIES", "mc_bdd_tests")
 
 package(default_visibility = ["//visibility:private"])
 
@@ -354,7 +354,7 @@ flutter_application(
     main = "lib/main.dart",
     # The pubspec names assets/app_config.json; this is the env-selected copy (R13, T-0091).
     pubspec_srcs = [":app_config_asset"],
-    min_os_version = IOS_MINIMUM_OS_VERSION,
+    minimum_os_version = IOS_MINIMUM_OS_VERSION,
     tags = ["manual"],
     deps = _RUNTIME_DEPS,
 )
@@ -362,6 +362,7 @@ flutter_application(
 flutter_ios_app(
     name = "mini_client_ios",
     application = ":mini_client_app",
+    families = MC_IOS_FAMILIES,
     bundle_id = "com.emiliev.miniclient",
     tags = ["manual"],
 )

@@ -16,7 +16,7 @@ Prints one line per problem, then a summary, and exits 1 if there is any:
 
 With RULES (`bazel query --output=build` of the rules) and the tree's ROOT after VIA_TEST,
 it also checks that every `part '...';` of a tracked library is listed by exactly the targets that list the
-library (T-0097 step 3). `//dart:analyzer_split_summaries` (rules patch ai_rules_dart/0001) summarizes a
+library (T-0097 step 3). `//dart:analyzer_split_summaries` (rules_dart >= 0.45.0, experimental) summarizes a
 target that adds libraries to a package split across targets; a part listed in another target than its
 library looks the same in Starlark and would be in neither summary, so a dependent that uses what the
 part declares would get an error the stock analyzer does not give (upstream kept the flag opt-in for that).

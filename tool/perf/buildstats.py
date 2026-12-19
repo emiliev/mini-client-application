@@ -140,14 +140,20 @@ def phases(trace):
 
 FAMILIES = {
     "codegen": ("DartCodegen", "DartSqlCodegen", "DartAggregateCodegen", "FlutterGenL10n"),
-    "kernel": ("DartKernel", "DartKernelLink", "DartAnalyzerSummary", "DartImportCheck"),
-    "analyze": ("DartAnalyze", "DartFix", "DartFormat"),
+    # T-0098: the *Big pools (rules_dart >= 0.43 / 1.0), DartOutlineStable (0.40 to 0.45) and the tool builds.
+    "kernel": ("DartKernel", "DartKernelBig", "DartKernelLink", "DartAnalyzerSummary", "DartAnalyzerSummaryBig",
+               "DartImportCheck", "DartOutlineStable", "DartLinkCheck", "DartAnalyzerSdkSummary"),
+    "analyze": ("DartAnalyze", "DartAnalyzeBig", "DartFix", "DartFormat", "DartFormatOptions"),
+    "tools": ("DartModuleCompilerKernel", "DartModuleCompilerSnapshot", "DartPatchSnapshot", "DartTestRunnerSnapshot",
+              "FlutterAssetsToolKernel", "FlutterAssetsToolSnapshot", "DartCompile"),
     "aot": ("FlutterKernelCompile", "FlutterAotMacho", "FlutterConstFinder", "FlutterIOSRetagDylib"),
     "native": ("CppCompile", "SwiftCompile", "ObjcLink", "CppLink", "SwiftPrecompileCModule",
                "CppArchive", "SwiftCompileModuleInterface"),
-    "bundle": ("FlutterAssetBundle", "FlutterIOSDebugAssets", "FlutterIOSCopyAssets", "BundleApp",
+    "bundle": ("FlutterAssetBundle", "FlutterAssets", "FlutterIOSDebugAssets", "FlutterIOSCopyAssets", "BundleApp",
+               "FlutterPlistMerge", "FlutterAppVersion", "FlutterAppleBundleVersion", "FlutterAppleInfoPlistVersion",
+               "FlutterApplePlistValues",
                "ProcessAndSign", "StoryboardCompile", "AssetCatalogCompile"),
-    "test": ("TestRunner",),
+    "test": ("TestRunner", "FlutterExtractLibraryTags"),
 }
 
 
