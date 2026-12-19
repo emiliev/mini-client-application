@@ -21,11 +21,6 @@ common --worker_max_instances=DartFormat=1
 common --worker_max_instances=DartBuildRunner=1
 common --worker_max_instances=DartAnalyze=2
 test --@rules_dart//dart:analyzer_fix_outputs=false
-# T-0093 (F-0093): no prebuilt rules tools. The release's prebuilt pub archive scanner is used on any host the
-# table lists, whatever the SDK; its macos-arm64 build (an `app-aot-elf` snapshot under Dart 3.14.2's
-# dartaotruntime) is SIGKILLed (exit 137), so every pub fetch fails. With this line the scanner compiles
-# from the default SDK, pinned to 3.13.5 in MODULE.bazel, as on rules_dart 0.38. Upstream draft U-0006.
-common --repo_env=RULES_DART_TOOLS=source
 # Hygiene / caching
 common --lockfile_mode=update
 build  --incompatible_strict_action_env
